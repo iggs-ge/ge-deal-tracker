@@ -1,0 +1,77 @@
+using GeDeals.Api;
+using GeDeals.Api.Endpoints;
+using GeDeals.Api.Worker;
+using GeDeals.Collectors;
+using GeDeals.Core.Config;
+using GeDeals.Core.Data;
+using GeDeals.Valuation;
+using Microsoft.Extensions.FileProviders;
+
+var builder = WebApplication.CreateBuilder(args);
+builder.Configuration.AddJsonFile(ProjectPaths.SecretsFile, optional: false);
+// Set in code, so that no setting or environment variable can open the app to the network.
+builder.WebHost.ConfigureKestrel(kestrel => LocalOnly.Listen(kestrel));
+
+builder.Services.AddDbContext<AppDbContext>((services, options) =>
+    AppDbContext.Configure(options, services.GetRequiredService<IConfiguration>().GetConnectionString("Default")!));
+builder.Services.AddSingleton(TimeProvider.System);
+builder.Services.ConfigureHttpJsonOptions(options =>
+{
+    JsonDefaults.Apply(options.SerializerOptions);
+    // A missing or null member that the contract requires is a 400, not a crash later.
+    options.SerializerOptions.RespectNullableAnnotations = true;
+    options.SerializerOptions.RespectRequiredConstructorParameters = true;
+});
+builder.Services.Configure<RouteHandlerOptions>(options => options.ThrowOnBadRequest = false); // 400 in every environment
+builder.Services.AddProblemDetails();
+builder.Services.AddGeDealsCollectors();
+builder.Services.AddGeDealsValuation();
+builder.Services.AddSingleton(services =>
+{
+    var database = services.GetRequiredService<IConfiguration>().GetConnectionString("Default")!;
+    return new Backup(Backup.FolderOf(database), Backup.PgDump, database);
+});
+builder.Services.AddSingleton<JobQueue>();
+builder.Services.AddSingleton<JobRunner>();
+builder.Services.AddHostedService<CollectionWorker>();
+
+var app = builder.Build();
+
+await DatabaseStart.RunAsync(app.Services, app.Logger);
+
+app.UseExceptionHandler();
+app.UseStatusCodePages();
+app.UseLocalOnly();
+
+var webFolder = app.Configuration["WebDist"] ?? ProjectPaths.WebDist;
+if (Directory.Exists(webFolder))
+{
+    var files = new StaticFileOptions
+    {
+        FileProvider = new PhysicalFileProvider(webFolder),
+        // The other files have a hash in their name. The page itself must be asked for again after an update.
+        OnPrepareResponse = file =>
+        {
+            if (file.File.Name == "index.html")
+                file.Context.Response.Headers.CacheControl = "no-cache";
+        },
+    };
+    app.UseStaticFiles(files);
+    app.MapFallbackToFile("index.html", files);
+}
+
+var api = app.MapGroup("/api");
+api.MapSystem();
+api.MapSources();
+api.MapFocusTargets();
+api.MapListings();
+api.MapAdvisor();
+api.MapMarket();
+api.MapCollecting();
+api.MapRules();
+api.MapFlips();
+api.Map("/{**path}", () => Results.NotFound());
+
+app.Run();
+
+public partial class Program;

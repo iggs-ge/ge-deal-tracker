@@ -1,0 +1,80 @@
+using GeDeals.Core.Model;
+
+namespace GeDeals.Core.Config;
+
+/// <summary>
+/// Divides the requests a site gets on one Tbilisi day between the ways of reading it, so that none of them uses up the day
+/// (docs/TECHNICAL.md, section 4.1). The collectors, the worker and the coverage on screen all take their numbers from here.
+/// </summary>
+public static class DailyPages
+{
+    /// <summary>From this hour on the whole-market reading may also use what the other ways have left.</summary>
+    public const int LeftoversFromHour = 23;
+
+    /// <summary>Most pages the whole-market reading takes at once.</summary>
+    public const int RotationSlice = 5;
+
+    /// <summary>Most requests of one kind on one day.</summary>
+    public static int Quota(string source, int dailyLimit, RunKind kind)
+    {
+        var (focus, sweep, rotation) = (dailyLimit * 3 / 10, dailyLimit / 10, dailyLimit / 5);
+        var check = SourceCodes.WithDirectChecks.Contains(source) ? dailyLimit / 10 : 0;
+        return kind switch
+        {
+            RunKind.Focus => focus,
+            RunKind.Sweep => sweep,
+            RunKind.Check => check,
+            RunKind.Rotation or RunKind.Catalog => rotation, // one quota for both
+            RunKind.LiveCheck => dailyLimit - focus - sweep - check - rotation,
+            _ => dailyLimit, // exchange rates and evidence: their sources are asked for nothing else
+        };
+    }
+
+    /// <summary>How many requests of this kind may be sent now.</summary>
+    /// <param name="used">Requests already sent today, from source_usage.</param>
+    /// <param name="atOnce">The customer pressed "run now": the pages of watched products are not spread over the day.</param>
+    public static int Free(
+        string source, int dailyLimit, IReadOnlyDictionary<RunKind, int> used, RunKind kind, DateTimeOffset now, bool atOnce = false)
+    {
+        var left = Math.Max(0, dailyLimit - used.Values.Sum());
+        var time = now.ToOffset(TbilisiTime.Offset).TimeOfDay;
+        if (kind == RunKind.Rotation && time.Hours >= LeftoversFromHour)
+            return left;
+        var quota = Quota(source, dailyLimit, kind);
+        if (kind == RunKind.Focus && !atOnce)
+            quota = Math.Min(quota, (int)(quota * time.Ticks / TimeSpan.TicksPerDay) + 1);
+        var sent = kind is RunKind.Rotation or RunKind.Catalog
+            ? used.GetValueOrDefault(RunKind.Rotation) + used.GetValueOrDefault(RunKind.Catalog)
+            : used.GetValueOrDefault(kind);
+        return Math.Clamp(quota - sent, 0, left);
+    }
+
+    /// <summary>When watched products get their next page on this site: now, later today, or tomorrow. Null when their quota is 0.</summary>
+    public static DateTimeOffset? NextFocusPage(string source, int dailyLimit, IReadOnlyDictionary<RunKind, int> used, DateTimeOffset now)
+    {
+        var quota = Quota(source, dailyLimit, RunKind.Focus);
+        if (quota == 0)
+            return null;
+        if (Free(source, dailyLimit, used, RunKind.Focus, now) > 0)
+            return now;
+        var day = TbilisiTime.DayOf(now);
+        var sent = used.GetValueOrDefault(RunKind.Focus);
+        return sent < quota && used.Values.Sum() < dailyLimit
+            ? TbilisiTime.StartOfDayUtc(day) + TimeSpan.FromDays(1) * sent / quota
+            : TbilisiTime.StartOfDayUtc(day.AddDays(1));
+    }
+
+    /// <summary>
+    /// Days the whole-market reading needs for one category of a site. Every slice begins with the newest page, which brings the
+    /// pass nothing forward. Null when the limit leaves it no pages.
+    /// </summary>
+    /// <param name="categories">How many categories of the site it reads in turn.</param>
+    public static int? DaysForFullPass(string source, int dailyLimit, int totalPages, int categories)
+    {
+        var quota = Quota(source, dailyLimit, RunKind.Rotation);
+        if (quota == 0)
+            return null;
+        var slices = (quota + RotationSlice - 1) / RotationSlice;
+        return (int)Math.Ceiling((decimal)totalPages * categories / Math.Max(1, quota - slices));
+    }
+}

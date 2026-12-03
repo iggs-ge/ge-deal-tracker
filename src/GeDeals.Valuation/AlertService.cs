@@ -1,0 +1,44 @@
+using GeDeals.Core.Contracts;
+using GeDeals.Core.Data;
+using GeDeals.Core.Entities;
+using GeDeals.Core.Model;
+using Microsoft.EntityFrameworkCore;
+
+namespace GeDeals.Valuation;
+
+internal sealed class AlertService(AppDbContext db, ITelegramSender telegram, AlertDispatcher dispatcher, TimeProvider clock) : IAlertService
+{
+    public bool TelegramConnected => telegram.Configured;
+
+    public async Task CheckHealthAsync(IReadOnlyList<int> runIds, CancellationToken ct)
+    {
+        var now = clock.GetUtcNow();
+        var yesterday = now.AddHours(-24);
+        var language = (await db.GetSettingsAsync(ct)).MessageLanguage;
+        var alerts = new List<Alert>();
+        foreach (var run in await db.CollectionRuns.AsNoTracking().Where(r => runIds.Contains(r.Id)).OrderBy(r => r.Id).ToListAsync(ct))
+        {
+            // Pages that the limit of the day did not allow are no problem of the site.
+            var code = run.Status switch
+            {
+                RunStatus.Blocked => await db.Sources.AnyAsync(s => s.Code == run.SourceCode && s.BlockedKind == StopKind.RateLimited, ct) ? "rateLimited" : "refused",
+                RunStatus.Failed => "failed",
+                _ when await SuddenlyEmptyAsync(run, ct) => "empty",
+                _ => null,
+            };
+            if (code is null || alerts.Any(a => (a.SourceCode, a.Code) == (run.SourceCode, code))
+                || await db.Alerts.AnyAsync(a => a.Kind == AlertKind.Health && a.SourceCode == run.SourceCode && a.CreatedAt > yesterday && a.Code == code, ct))
+                continue;
+            alerts.Add(new Alert
+            {
+                Kind = AlertKind.Health, SourceCode = run.SourceCode, Code = code, CreatedAt = now, Text = AlertTexts.Health(run.SourceCode, code, run.Error, language),
+            });
+        }
+        await dispatcher.SaveAndSendAsync(alerts, alerts.Count, ct);
+    }
+
+    private async Task<bool> SuddenlyEmptyAsync(CollectionRun run, CancellationToken ct) =>
+        run is { Kind: RunKind.Focus, ItemsSeen: 0, PagesFetched: > 0, Status: RunStatus.Ok or RunStatus.Partial }
+        && await db.CollectionRuns.AnyAsync(r => r.Id < run.Id && r.Kind == RunKind.Focus && r.SourceCode == run.SourceCode
+                                                 && r.FocusTargetId == run.FocusTargetId && r.ItemsSeen > 0, ct);
+}

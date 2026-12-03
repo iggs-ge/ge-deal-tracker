@@ -1,0 +1,95 @@
+using GeDeals.Api.Worker;
+using GeDeals.Core.Catalog;
+using GeDeals.Core.Config;
+using GeDeals.Core.Contracts;
+using GeDeals.Core.Data;
+using GeDeals.Core.Dtos;
+using GeDeals.Core.Model;
+using Microsoft.EntityFrameworkCore;
+
+namespace GeDeals.Api.Endpoints;
+
+/// <summary>Health, status, settings and catalog.</summary>
+internal static class SystemEndpoints
+{
+    public static void MapSystem(this RouteGroupBuilder api)
+    {
+        api.MapGet("/health", async (AppDbContext db, CancellationToken ct) =>
+            await db.Database.CanConnectAsync(ct)
+                ? Results.Ok(new { status = "ok" })
+                : Results.Json(new { status = "database unavailable" }, statusCode: StatusCodes.Status503ServiceUnavailable));
+        api.MapGet("/status", StatusAsync);
+        api.MapGet("/settings", (AppDbContext db, CancellationToken ct) => db.AppSettingsAsync(ct));
+        api.MapPut("/settings", SaveSettingsAsync);
+        api.MapGet("/catalog", CatalogAsync);
+    }
+
+    public static async Task<AppSettings> AppSettingsAsync(this AppDbContext db, CancellationToken ct) =>
+        (await db.Settings.AsNoTracking().SingleAsync(ct)).Data;
+
+    private static async Task<StatusDto> StatusAsync(AppDbContext db, JobQueue queue, IAlertService alerts, Backup backup, TimeProvider clock, CancellationToken ct)
+    {
+        var settings = await db.AppSettingsAsync(ct);
+        var since = await db.ListingSnapshots.MinAsync(s => (DateTimeOffset?)s.SeenAt, ct);
+        var history = since is null ? 0 : (int)(clock.GetUtcNow() - since.Value).TotalDays;
+        var today = TbilisiTime.Today(clock);
+        var rate = await db.ExchangeRates.Where(r => r.Currency == "USD" && r.ValidFrom <= today).OrderByDescending(r => r.ValidFrom).FirstOrDefaultAsync(ct);
+        return new StatusDto(
+            since, history, settings.MinHistoryDays, history < settings.MinHistoryDays ? DataState.Collecting : DataState.Ok,
+            await db.Listings.CountAsync(ct), await db.Listings.CountAsync(l => l.Status == ListingStatus.Active, ct), await db.ListingSnapshots.CountAsync(ct),
+            queue.Running?.Name, queue.WaitingCount,
+            rate?.GelPerUnit, rate?.ValidFrom,
+            alerts.TelegramConnected,
+            await db.Sources.Where(s => s.Enabled && s.BlockedAt != null).OrderBy(s => s.Code).Select(s => s.Code).ToListAsync(ct),
+            await db.Listings.MaxAsync(l => (DateTimeOffset?)l.FirstSeen, ct),
+            await db.CurrentDeals().Where(d => d.Status == DealStatus.New).Select(d => d.Listing!.DuplicateKey ?? d.ListingId.ToString()).Distinct().CountAsync(ct),
+            await db.Database.SqlQueryRaw<long>("select pg_database_size(current_database()) as \"Value\"").SingleAsync(ct),
+            backup.LastAt);
+    }
+
+    private static async Task<IResult> SaveSettingsAsync(AppSettings input, AppDbContext db, JobQueue queue, CancellationToken ct)
+    {
+        var check = new Validation();
+        check.Range(input.SweepPagesPerDay, 1, 200, "sweepPagesPerDay");
+        check.Range(input.FocusMaxPages, 1, 20, "focusMaxPages");
+        check.Range(input.FocusStopAfterUnchanged, 1, 365, "focusStopAfterUnchanged");
+        check.Range(input.HeartbeatHours, 1, 365, "heartbeatHours");
+        check.Range(input.DirectChecksPerSourcePerDay, 0, 200, "directChecksPerSourcePerDay");
+        check.Range(input.DirectCheckAfterDays, 1, 365, "directCheckAfterDays");
+        check.Range(input.MinComparables, 5, 100, "minComparables");
+        check.Range(input.ComparableWindowDays, 1, 365, "comparableWindowDays");
+        check.Range(input.MinHistoryDays, 1, 365, "minHistoryDays");
+        check.Range(input.MinRemovedForResaleTime, 1, 365, "minRemovedForResaleTime");
+        check.Range(input.FirstOfferPct, 0, 90, "firstOfferPct");
+        check.Range(input.SuspiciousBelowPct, 0, 90, "suspiciousBelowPct");
+        check.Range(input.MarginPct, 0, 90, "marginPct");
+        check.Range(input.OldAdDays, 1, 365, "oldAdDays");
+        check.Range(input.LiveCheckMaxPages, 1, 30, "liveCheckMaxPages");
+        check.Range(input.TelegramMaxPerRun, 1, 365, "telegramMaxPerRun");
+        check.Check(input.MessageLanguage is "ka" or "en", "messageLanguage", "Use ka or en.");
+        if (check.Failed)
+            return check.Problem();
+
+        (await db.Settings.SingleAsync(ct)).Data = input;
+        await db.SaveChangesAsync(ct);
+        queue.Add(new Job(JobKind.Valuation));
+        return Results.Ok(input);
+    }
+
+    private static async Task<CatalogDto> CatalogAsync(AppDbContext db, CancellationToken ct)
+    {
+        var stored = (await db.CatalogOptions.AsNoTracking().ToListAsync(ct)).ToLookup(o => (o.Category, o.Field));
+
+        // Fixed values have their own labels. The others come from the sites; two sites can offer the same value.
+        List<OptionDto> Options(string category, FieldDef field) => field.Options is { } options
+            ? [.. options.Select(o => new OptionDto(o.Value, o.LabelKa, o.LabelEn, null))]
+            : [.. stored[(category, field.Key)].DistinctBy(o => (o.Value.ToUpperInvariant(), o.ParentValue.ToUpperInvariant()))
+                .OrderBy(o => o.Value, StringComparer.OrdinalIgnoreCase)
+                .Select(o => new OptionDto(o.Value, o.LabelKa ?? o.Value, o.LabelEn ?? o.Value, o.ParentValue.Length > 0 ? o.ParentValue : null))];
+
+        return new CatalogDto([.. CategoryCatalog.All.Select(c => new CategoryDto(c.Code, c.LabelKa, c.LabelEn, c.Valued, c.SourceCodes,
+            [.. c.Fields.Select(f => new FieldDto(f.Key, f.Type, f.LabelKa, f.LabelEn, f.Segment, f.Unit, f.ParentKey, f.IncompleteOn ?? [],
+                f.Type == FieldType.Multi ? Options(c.Code, f) : []))]))],
+            await db.Listings.Where(l => l.City != null && l.Status == ListingStatus.Active && l.DealType == DealType.Sale).Select(l => l.City!).Distinct().Order().ToListAsync(ct));
+    }
+}

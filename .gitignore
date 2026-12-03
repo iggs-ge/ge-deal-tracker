@@ -1,0 +1,21 @@
+# secrets and local config
+.secrets/
+appsettings.Local.json
+.env
+.env.*
+
+# build output
+bin/
+obj/
+node_modules/
+dist/
+*.tsbuildinfo
+TestResults/
+.vs/
+
+# collected data and logs
+/data/
+/logs/
+*.log
+
+.artifacts/

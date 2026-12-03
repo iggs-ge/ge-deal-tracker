@@ -1,0 +1,137 @@
+using System.Net;
+using System.Net.Http.Json;
+using System.Text;
+using System.Text.Json;
+using GeDeals.Api.Worker;
+using GeDeals.Collectors;
+using GeDeals.Collectors.Http;
+using GeDeals.Core.Config;
+using GeDeals.Core.Data;
+using GeDeals.TestSupport;
+using Microsoft.AspNetCore.Hosting;
+using Microsoft.AspNetCore.Mvc.Testing;
+using Microsoft.AspNetCore.TestHost;
+using Microsoft.Extensions.Configuration;
+using Microsoft.Extensions.DependencyInjection;
+
+namespace GeDeals.Api.Tests;
+
+/// <summary>
+/// The real app on its own test database. The clock and the network to the sites are replaced, the background worker (unless
+/// <see cref="WithWorker"/>) and Telegram are off. A request to a site that a test does not expect fails.
+/// </summary>
+public class ApiFactory : WebApplicationFactory<Program>, IAsyncLifetime
+{
+    /// <summary>22:00 in Tbilisi.</summary>
+    public static readonly DateTimeOffset Start = new(2026, 12, 2, 18, 0, 0, TimeSpan.Zero);
+
+    /// <summary>As strict as the contract: every member must be there, and null only where the contract says so.</summary>
+    private static readonly JsonSerializerOptions Strict = new(JsonDefaults.Api) { RespectNullableAnnotations = true, RespectRequiredConstructorParameters = true };
+
+    private readonly string _folder = Path.Combine(Path.GetTempPath(), "ge-deals-tests", Guid.NewGuid().ToString("N"));
+
+    public bool WithWorker { get; set; }
+    public string PgDump { get; set; } = Backup.PgDump;
+    public string Backups => Path.Combine(_folder, "backups");
+    public TestDatabase Database { get; } = new();
+    internal JumpClock Clock { get; } = new(Start);
+    internal FakeSites Sites { get; } = new();
+    internal JobQueue Queue => Services.GetRequiredService<JobQueue>();
+    internal JobRunner Runner => Services.GetRequiredService<JobRunner>();
+
+    protected override void ConfigureWebHost(IWebHostBuilder builder)
+    {
+        Directory.CreateDirectory(Path.Combine(_folder, "web"));
+        File.WriteAllText(Path.Combine(_folder, "web", "index.html"), "<!doctype html><title>test page</title>");
+        File.WriteAllText(Path.Combine(_folder, "web", "app.js"), "// test script");
+
+        builder.ConfigureAppConfiguration(config => config.AddInMemoryCollection(new Dictionary<string, string?>
+        {
+            ["ConnectionStrings:Default"] = Database.ConnectionString,
+            ["Telegram:BotToken"] = "",
+            ["Telegram:ChatId"] = "",
+            ["WebDist"] = Path.Combine(_folder, "web"),
+        }));
+        builder.ConfigureTestServices(services =>
+        {
+            if (!WithWorker)
+                services.Remove(services.Single(s => s.ImplementationType == typeof(CollectionWorker)));
+            services.AddSingleton<TimeProvider>(Clock);
+            services.AddSingleton(new RawStore(Path.Combine(_folder, "raw")));
+            services.AddSingleton(new Backup(Backups, PgDump, Database.ConnectionString));
+            services.AddHttpClient(SiteClient.HttpClientName).ConfigurePrimaryHttpMessageHandler(() => Sites);
+        });
+    }
+
+    public AppDbContext Db() => Database.NewContext();
+
+    public async Task SaveAsync(params object[] entities)
+    {
+        await using var db = Db();
+        db.AddRange(entities);
+        await db.SaveChangesAsync();
+    }
+
+    public async Task<T> GetAsync<T>(string path)
+    {
+        var response = await CreateClient().GetAsync("/api" + path);
+        return await ReadAsync<T>(response, HttpStatusCode.OK);
+    }
+
+    public Task<HttpResponseMessage> SendAsync(HttpMethod method, string path, object? body = null) =>
+        CreateClient().SendAsync(new HttpRequestMessage(method, "/api" + path)
+        {
+            Content = body is null ? null : JsonContent.Create(body, options: JsonDefaults.Api),
+        });
+
+    public async Task<T> SendAsync<T>(HttpMethod method, string path, object body, HttpStatusCode expected = HttpStatusCode.OK) =>
+        await ReadAsync<T>(await SendAsync(method, path, body), expected);
+
+    /// <summary>Expects a 400 and returns the fields with a problem.</summary>
+    public async Task<string[]> RefusedAsync(HttpMethod method, string path, object body)
+    {
+        var response = await SendAsync(method, path, body);
+        Assert.Equal(HttpStatusCode.BadRequest, response.StatusCode);
+        using var problem = JsonDocument.Parse(await response.Content.ReadAsStringAsync());
+        return [.. problem.RootElement.GetProperty("errors").EnumerateObject().Select(e => e.Name)];
+    }
+
+    private static async Task<T> ReadAsync<T>(HttpResponseMessage response, HttpStatusCode expected)
+    {
+        var text = await response.Content.ReadAsStringAsync();
+        Assert.True(response.StatusCode == expected, $"{(int)response.StatusCode} {text}");
+        return JsonSerializer.Deserialize<T>(text, Strict)!;
+    }
+
+    public async Task InitializeAsync()
+    {
+        await Database.InitializeAsync();
+        _ = Services; // starts the app, which creates the configuration
+    }
+
+    async Task IAsyncLifetime.DisposeAsync()
+    {
+        await DisposeAsync();
+        await Database.DisposeAsync();
+        if (Directory.Exists(_folder))
+            Directory.Delete(_folder, true);
+    }
+}
+
+/// <summary>Stands between the app and the internet.</summary>
+internal sealed class FakeSites : HttpMessageHandler
+{
+    public List<string> Requests { get; } = [];
+    public Func<string, HttpResponseMessage> Answer { get; set; } = url => throw new InvalidOperationException($"Unexpected request to {url}");
+
+    public static HttpResponseMessage Ok(string body) => new(HttpStatusCode.OK) { Content = new StringContent(body, Encoding.UTF8, "application/json") };
+
+    public static string Fixture(string name) => File.ReadAllText(Path.Combine(AppContext.BaseDirectory, "Fixtures", name));
+
+    protected override Task<HttpResponseMessage> SendAsync(HttpRequestMessage request, CancellationToken ct)
+    {
+        var url = request.RequestUri!.ToString();
+        Requests.Add(url);
+        return Task.FromResult(Answer(url));
+    }
+}

@@ -1,0 +1,145 @@
+namespace GeDeals.Core.Model;
+
+// Types stored in jsonb columns and also sent by the API.
+
+/// <summary>
+/// Normalized attributes. One class for all categories; unused ones stay null.
+/// The camelCase JSON name is the filter key (docs/TECHNICAL.md, "Catalog and filters").
+/// </summary>
+public sealed record ListingAttributes
+{
+    // cars and parts (for parts: the car the part fits)
+    public string? Make { get; init; }
+    /// <summary>Car model, or device model for electronics.</summary>
+    public string? Model { get; init; }
+    public int? Year { get; init; }
+    /// <summary>Engine volume in litres, one decimal (1.8).</summary>
+    public decimal? Engine { get; init; }
+    public string? Fuel { get; init; }
+    public string? Gearbox { get; init; }
+    public int? Mileage { get; init; }
+    public bool? CustomsCleared { get; init; }
+    /// <summary>The steering wheel is on the right, as in cars from Japan. They usually sell for less. Not said means left.</summary>
+    public bool? RightHandDrive { get; init; }
+
+    // real estate (city and area are columns on Listing)
+    public string? PropertyType { get; init; }
+    public string? District { get; init; }
+    public int? Rooms { get; init; }
+    public int? Floor { get; init; }
+    public int? TotalFloors { get; init; }
+    public string? BuildingStatus { get; init; }
+
+    // parts
+    public string? PartType { get; init; }
+
+    // electronics and general goods (condition also for parts)
+    public string? Subcategory { get; init; }
+    public string? Brand { get; init; }
+    public int? StorageGb { get; init; }
+    public string? Condition { get; init; }
+    /// <summary>The measure that decides which goods are alike: "205/55 R16", "160x200", "42".</summary>
+    public string? Size { get; init; }
+    /// <summary>Pieces for this price (four tires), from the title. Not the field "quantity" of mymarket: a shop had 20 there next to the price of one phone.</summary>
+    public int? Quantity { get; init; }
+}
+
+/// <summary>One filter of a focus target. Only the members that fit the field type are set.</summary>
+public sealed record FilterValue
+{
+    /// <summary>multi: any of these values.</summary>
+    public string[]? In { get; init; }
+    /// <summary>range and price: inclusive limits.</summary>
+    public decimal? Min { get; init; }
+    public decimal? Max { get; init; }
+    /// <summary>price only: GEL or USD.</summary>
+    public string? Currency { get; init; }
+    /// <summary>bool.</summary>
+    public bool? Is { get; init; }
+    /// <summary>text: every word is in the title, the place or the brand, in Georgian or Latin letters.</summary>
+    public string? Contains { get; init; }
+}
+
+public sealed record RuleCondition
+{
+    public RuleSignal Signal { get; init; }
+    /// <summary>Threshold; unused for belowSiteEstimate, sellerType and goodDeal.</summary>
+    public decimal? Value { get; init; }
+    /// <summary>Look-back window for priceDropCount and priceDropPct.</summary>
+    public int? Days { get; init; }
+    /// <summary>For sellerType only.</summary>
+    public SellerType? Seller { get; init; }
+}
+
+/// <summary>Why a rule fired or why the advisor suggests something, as structured facts.</summary>
+public sealed record Reason
+{
+    public RuleSignal Signal { get; init; }
+    /// <summary>The measured value (17.5 for "17.5% below market").</summary>
+    public decimal? Value { get; init; }
+    public decimal? Threshold { get; init; }
+    public int? Days { get; init; }
+    public int? Comparables { get; init; }
+    public SellerType? Seller { get; init; }
+    /// <summary>English text, used for Telegram and as a UI fallback.</summary>
+    public string Text { get; init; } = "";
+}
+
+public sealed record CostItem
+{
+    public string Name { get; init; } = "";
+    public CostType Type { get; init; }
+    /// <summary>GEL for fixed, GEL for each m² for perM2, percent (5 = 5%) otherwise. A saved perM2 cost does not count for land.</summary>
+    public decimal Value { get; init; }
+    /// <summary>Set when the cost applies only when selling on this site.</summary>
+    public string? SellSourceCode { get; init; }
+}
+
+public sealed record ActualCost
+{
+    public string Name { get; init; } = "";
+    public decimal AmountGel { get; init; }
+}
+
+/// <summary>Settings the user can change in the app. Defaults are the values used on first start.</summary>
+public sealed record AppSettings
+{
+    /// <summary>Most sweep pages per focus target per Tbilisi day, shared by its sources.</summary>
+    public int SweepPagesPerDay { get; init; } = 20;
+    public int FocusMaxPages { get; init; } = 5;
+    public int FocusStopAfterUnchanged { get; init; } = 15;
+    public int HeartbeatHours { get; init; } = 24;
+    public int DirectChecksPerSourcePerDay { get; init; } = 30;
+    public int DirectCheckAfterDays { get; init; } = 3;
+
+    public int MinComparables { get; init; } = 12;
+    public int ComparableWindowDays { get; init; } = 30;
+    /// <summary>Days of history needed before resale time and trends are shown.</summary>
+    public int MinHistoryDays { get; init; } = 14;
+    public int MinRemovedForResaleTime { get; init; } = 5;
+    public decimal FirstOfferPct { get; init; } = 5;
+    public decimal SuspiciousBelowPct { get; init; } = 30;
+    /// <summary>Part of the buying price that must be left: as profit, and for the costs while they are not set.</summary>
+    public decimal MarginPct { get; init; } = 10;
+    /// <summary>An ad that is on the site for longer, without a price drop, is not presented as a good deal.</summary>
+    public int OldAdDays { get; init; } = 90;
+
+    /// <summary>The slow reading of the whole market.</summary>
+    public bool RotationEnabled { get; init; } = true;
+    /// <summary>Most pages of one "Check now" on each site.</summary>
+    public int LiveCheckMaxPages { get; init; } = 10;
+
+    public int TelegramMaxPerRun { get; init; } = 10;
+    /// <summary>Language of Telegram messages: ka or en.</summary>
+    public string MessageLanguage { get; init; } = "ka";
+}
+
+/// <summary>What the customer looks for: a category of the common tree and optional filters (keys of CategoryCatalog).</summary>
+public sealed record ProductQuery(string CategoryCode, IReadOnlyDictionary<string, FilterValue> Filters);
+
+/// <summary>What the customer tells about an item they found themselves. No seller data and no description.</summary>
+/// <param name="Url">Only to find the item again. The app never opens it.</param>
+/// <param name="Costs">For this item only. Null: the costs saved for the category.</param>
+public sealed record DealCheckInputDto(
+    string CategoryCode, string Title, ListingAttributes Attributes, string? City, decimal? AreaM2,
+    decimal Price, string Currency, string? Url, string? Vin, IReadOnlyList<CostItem>? Costs);

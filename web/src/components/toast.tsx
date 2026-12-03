@@ -1,0 +1,47 @@
+import { createContext, useCallback, useContext, useEffect, useState, type ReactNode } from 'react'
+
+interface Toast {
+  text: string
+  undo?: { label: string; run: () => void }
+}
+
+const Context = createContext<(toast: Toast) => void>(() => {})
+
+/** A short confirmation at the bottom of the window. */
+export const useToast = () => useContext(Context)
+
+export function ToastProvider({ children }: { children: ReactNode }) {
+  const [toast, setToast] = useState<Toast | null>(null)
+  const show = useCallback((next: Toast) => setToast(next), [])
+
+  useEffect(() => {
+    if (!toast) return
+    const timer = setTimeout(() => setToast(null), toast.undo ? 8000 : 4000)
+    return () => clearTimeout(timer)
+  }, [toast])
+
+  return (
+    <Context value={show}>
+      {children}
+      <div role="status" className="pointer-events-none fixed inset-x-4 bottom-24 z-50 flex justify-center lg:bottom-8">
+        {toast && (
+          <div className="pointer-events-auto flex items-center gap-4 rounded-full bg-ink px-5 py-2.5 text-sm text-canvas shadow-xl">
+            {toast.text}
+            {toast.undo && (
+              <button
+                type="button"
+                className="font-semibold underline underline-offset-2"
+                onClick={() => {
+                  toast.undo!.run()
+                  setToast(null)
+                }}
+              >
+                {toast.undo.label}
+              </button>
+            )}
+          </div>
+        )}
+      </div>
+    </Context>
+  )
+}

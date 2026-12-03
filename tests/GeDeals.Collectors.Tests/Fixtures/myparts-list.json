@@ -1,0 +1,341 @@
+{
+ "statusCode": 1,
+ "statusMessage": "Success",
+ "data": [
+  {
+   "product_id": 920001,
+   "pr_type_id": 1,
+   "cond_type_id": 1,
+   "order_date": "2026-12-02 14:50",
+   "v_type_id": 0,
+   "vip": 20,
+   "color": null,
+   "stickers": null,
+   "sticker_icons": [],
+   "title": "TOYOTA Prius 2000-2026",
+   "description": "FAKE_TEXT call 599 00 11 22",
+   "subtitle": "წინა საქარე მინა",
+   "images": [
+    {
+     "large": "FAKE_TEXT call 599 00 11 22",
+     "thumbs": "FAKE_TEXT call 599 00 11 22",
+     "forEdit": "FAKE_TEXT call 599 00 11 22"
+    }
+   ],
+   "no_image": "FAKE_TEXT call 599 00 11 22",
+   "city": "თბილისი",
+   "address": "FAKE_STREET 7",
+   "price": {
+    "currency": {
+     "GEL": 150,
+     "USD": 57.91
+    },
+    "discount": null,
+    "old_price": {
+     "GEL": 0,
+     "USD": 0
+    },
+    "installment_prices": null
+   },
+   "price_status": {
+    "status": "low",
+    "position": "26%",
+    "min": 80,
+    "max": 350,
+    "avg": 174.48
+   },
+   "is_favorite": false,
+   "add_to_card": false,
+   "write_message": false,
+   "installment": false,
+   "user_comment": "",
+   "specifications": [
+    {
+     "id": 317,
+     "value_id": 0,
+     "label": "FAKE_TEXT call 599 00 11 22",
+     "value": "FAKE_TEXT call 599 00 11 22"
+    }
+   ],
+   "manufacturers": [
+    {
+     "id": 41,
+     "name": "TOYOTA",
+     "models": [
+      {
+       "id": 1124,
+       "name": "Prius",
+       "year": 2000,
+       "year_to": 2026,
+       "engine": 0
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "product_id": 920002,
+   "pr_type_id": 1,
+   "cond_type_id": 0,
+   "order_date": "2026-11-29 07:36",
+   "v_type_id": 0,
+   "vip": 20,
+   "color": null,
+   "stickers": null,
+   "sticker_icons": [],
+   "title": "BMW X6 2023-2026",
+   "description": "FAKE_TEXT call 599 00 11 22",
+   "subtitle": "წინა საქარე მინა",
+   "images": [
+    {
+     "large": "FAKE_TEXT call 599 00 11 22",
+     "thumbs": "FAKE_TEXT call 599 00 11 22",
+     "forEdit": "FAKE_TEXT call 599 00 11 22"
+    }
+   ],
+   "no_image": "FAKE_TEXT call 599 00 11 22",
+   "city": "თბილისი",
+   "address": "",
+   "price": {
+    "currency": {
+     "GEL": 4662.72,
+     "USD": 1800
+    },
+    "discount": null,
+    "old_price": {
+     "GEL": 0,
+     "USD": 0
+    },
+    "installment_prices": null
+   },
+   "price_status": {
+    "status": "",
+    "position": "0",
+    "min": 0,
+    "max": 0,
+    "avg": 0
+   },
+   "is_favorite": false,
+   "add_to_card": false,
+   "write_message": false,
+   "installment": false,
+   "user_comment": "",
+   "specifications": [
+    {
+     "id": 317,
+     "value_id": 1,
+     "label": "FAKE_TEXT call 599 00 11 22",
+     "value": "FAKE_TEXT call 599 00 11 22"
+    }
+   ],
+   "manufacturers": [
+    {
+     "id": 3,
+     "name": "BMW",
+     "models": [
+      {
+       "id": 1501,
+       "name": "X6",
+       "year": 2023,
+       "year_to": 2026,
+       "engine": 0
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "product_id": 920003,
+   "pr_type_id": 1,
+   "cond_type_id": 2,
+   "order_date": "2026-12-02 15:38",
+   "v_type_id": 0,
+   "vip": 20,
+   "color": null,
+   "stickers": null,
+   "sticker_icons": [],
+   "title": "tool ATT, tel. 599-00-11-22",
+   "description": "FAKE_TEXT call 599 00 11 22",
+   "subtitle": "წნევით სარეცხი აპარატი",
+   "images": [
+    {
+     "large": "FAKE_TEXT call 599 00 11 22",
+     "thumbs": "FAKE_TEXT call 599 00 11 22",
+     "forEdit": "FAKE_TEXT call 599 00 11 22"
+    }
+   ],
+   "no_image": "FAKE_TEXT call 599 00 11 22",
+   "city": "თბილისი",
+   "address": "",
+   "price": {
+    "currency": {
+     "GEL": 2500,
+     "USD": 965.1
+    },
+    "discount": null,
+    "old_price": {
+     "GEL": 0,
+     "USD": 0
+    },
+    "installment_prices": null
+   },
+   "price_status": {
+    "status": "",
+    "position": "0",
+    "min": 0,
+    "max": 0,
+    "avg": 0
+   },
+   "is_favorite": false,
+   "add_to_card": false,
+   "write_message": false,
+   "installment": false,
+   "user_comment": "",
+   "specifications": [],
+   "manufacturers": []
+  },
+  {
+   "product_id": 920004,
+   "pr_type_id": 4,
+   "cond_type_id": 0,
+   "order_date": "2026-12-02 18:59",
+   "v_type_id": 0,
+   "vip": 20,
+   "color": null,
+   "stickers": null,
+   "sticker_icons": [],
+   "title": "x",
+   "description": "FAKE_TEXT call 599 00 11 22",
+   "subtitle": "უკანა სავარძელი",
+   "images": [
+    {
+     "large": "FAKE_TEXT call 599 00 11 22",
+     "thumbs": "FAKE_TEXT call 599 00 11 22",
+     "forEdit": "FAKE_TEXT call 599 00 11 22"
+    }
+   ],
+   "no_image": "FAKE_TEXT call 599 00 11 22",
+   "city": "თბილისი",
+   "address": "FAKE_STREET 7",
+   "price": {
+    "currency": {
+     "GEL": 1100,
+     "USD": 424.64
+    },
+    "discount": null,
+    "old_price": {
+     "GEL": 0,
+     "USD": 0
+    },
+    "installment_prices": null
+   },
+   "price_status": {
+    "status": "",
+    "position": "0",
+    "min": 0,
+    "max": 0,
+    "avg": 0
+   },
+   "is_favorite": false,
+   "add_to_card": false,
+   "write_message": false,
+   "installment": false,
+   "user_comment": "",
+   "specifications": [
+    {
+     "id": 171,
+     "value_id": 184,
+     "label": "FAKE_TEXT call 599 00 11 22",
+     "value": "FAKE_TEXT call 599 00 11 22"
+    }
+   ],
+   "manufacturers": [
+    {
+     "id": 25,
+     "name": "MERCEDES-BENZ",
+     "models": [
+      {
+       "id": 734,
+       "name": "Sprinter",
+       "year": 2008,
+       "year_to": 2017,
+       "engine": 0
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "product_id": 920005,
+   "pr_type_id": 1,
+   "cond_type_id": 1,
+   "order_date": "2026-11-26 12:02",
+   "v_type_id": 0,
+   "vip": 0,
+   "color": null,
+   "stickers": null,
+   "sticker_icons": [],
+   "title": "HYUNDAI Elantra 2006-2024",
+   "description": "FAKE_TEXT call 599 00 11 22",
+   "subtitle": "შლეიფი",
+   "images": [
+    {
+     "large": "FAKE_TEXT call 599 00 11 22",
+     "thumbs": "FAKE_TEXT call 599 00 11 22",
+     "forEdit": "FAKE_TEXT call 599 00 11 22"
+    }
+   ],
+   "no_image": "FAKE_TEXT call 599 00 11 22",
+   "city": "ბათუმი",
+   "address": "FAKE_STREET 7",
+   "price": {
+    "currency": {
+     "GEL": 1,
+     "USD": 0.39
+    },
+    "discount": null
+   },
+   "price_status": {
+    "status": "low",
+    "position": "0%",
+    "min": 0.01,
+    "max": 999999.99,
+    "avg": 467.44
+   },
+   "is_favorite": false,
+   "add_to_card": false,
+   "write_message": false,
+   "installment": false,
+   "user_comment": "",
+   "specifications": [
+    {
+     "id": 317,
+     "value_id": 1,
+     "label": "FAKE_TEXT call 599 00 11 22",
+     "value": "FAKE_TEXT call 599 00 11 22"
+    }
+   ],
+   "manufacturers": [
+    {
+     "id": 16,
+     "name": "HYUNDAI",
+     "models": [
+      {
+       "id": 1556,
+       "name": "Elantra",
+       "year": 2006,
+       "year_to": 2024,
+       "engine": 0
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "pagination": {
+  "current_page": 1,
+  "total_pages": 1,
+  "total_count": 5,
+  "per_page": 20
+ }
+}

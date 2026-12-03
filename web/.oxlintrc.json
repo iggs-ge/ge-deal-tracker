@@ -1,0 +1,16 @@
+{
+  "$schema": "./node_modules/oxlint/configuration_schema.json",
+  "plugins": ["typescript", "react", "jsx-a11y", "unicorn", "oxc"],
+  "categories": { "correctness": "error", "suspicious": "warn" },
+  "rules": {
+    "react/react-in-jsx-scope": "off",
+    "react/rules-of-hooks": "error",
+    "react/exhaustive-deps": "error",
+    "react/jsx-no-target-blank": "error",
+    "react/no-unstable-nested-components": ["warn", { "allowAsProps": true }],
+    "jsx-a11y/prefer-tag-over-role": "off",
+    "no-restricted-imports": ["error", { "patterns": [{ "group": ["**/dev/*"], "message": "The mock is development tooling and must stay out of src." }] }]
+  },
+  "overrides": [{ "files": ["dev/**"], "rules": { "unicorn/consistent-function-scoping": "off" } }, { "files": ["tests/**", "vite.config.ts"], "rules": { "no-restricted-imports": "off" } }],
+  "ignorePatterns": ["dist"]
+}

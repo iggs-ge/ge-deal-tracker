@@ -1,0 +1,81 @@
+@import 'tailwindcss';
+
+@theme {
+  --font-sans: -apple-system, BlinkMacSystemFont, 'Inter', 'Segoe UI', sans-serif;
+
+  --color-canvas: light-dark(#f5f5f7, #000000);
+  --color-surface: light-dark(#ffffff, #1c1c1e);
+  --color-well: light-dark(#f2f2f4, #2c2c2e);
+  --color-ink: light-dark(#1d1d1f, #f5f5f7);
+  --color-muted: light-dark(#66666b, #a1a1a6);
+  --color-line: light-dark(#dededf, #3a3a3c);
+  --color-edge: light-dark(#86868b, #7c7c82);
+
+  --color-accent: #0071e3;
+  --color-accent-press: #0062c4;
+  --color-link: light-dark(#0066cc, #4da3ff);
+  --color-series: light-dark(#0071e3, #2997ff);
+
+  --color-good: light-dark(#1b7a3a, #3ddc68);
+  --color-warn: light-dark(#8f5400, #ffb84d);
+  --color-bad: light-dark(#c3232b, #ff7a73);
+
+  --shadow-card: 0 1px 2px light-dark(rgb(0 0 0 / 0.05), transparent), 0 10px 30px -12px light-dark(rgb(0 0 0 / 0.1), transparent);
+}
+
+@layer base {
+  :root {
+    color-scheme: light dark;
+  }
+  :root[data-theme='light'] {
+    color-scheme: light;
+  }
+  :root[data-theme='dark'] {
+    color-scheme: dark;
+  }
+  /* On a phone the header and the menu lie over the page. A field that gets the focus must not end up below them. */
+  @media (width < 64rem) {
+    html {
+      scroll-padding: 6rem 0;
+    }
+  }
+  body {
+    @apply bg-canvas text-ink text-[15px] leading-normal antialiased;
+  }
+  h1,
+  h2,
+  h3 {
+    text-wrap: balance;
+  }
+  /* Browsers give fieldsets a minimum width that breaks narrow screens. */
+  fieldset {
+    min-width: 0;
+  }
+  button:not(:disabled),
+  summary,
+  select,
+  label:has(input[type='checkbox'], input[type='radio']) {
+    cursor: pointer;
+  }
+  :focus-visible {
+    outline: 3px solid color-mix(in srgb, var(--color-series) 60%, transparent);
+    outline-offset: 2px;
+  }
+  main:focus {
+    outline: none;
+  }
+  dialog::backdrop {
+    background: rgb(0 0 0 / 0.4);
+    backdrop-filter: blur(4px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

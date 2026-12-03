@@ -1,0 +1,13 @@
+<Project Sdk="Microsoft.NET.Sdk.Web">
+
+  <ItemGroup>
+    <ProjectReference Include="../GeDeals.Core/GeDeals.Core.csproj" />
+    <ProjectReference Include="../GeDeals.Collectors/GeDeals.Collectors.csproj" />
+    <ProjectReference Include="../GeDeals.Valuation/GeDeals.Valuation.csproj" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <InternalsVisibleTo Include="GeDeals.Api.Tests" />
+  </ItemGroup>
+
+</Project>

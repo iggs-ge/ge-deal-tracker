@@ -1,0 +1,22 @@
+{
+  "Count": 1,
+  "Message": "Results returned successfully. NOTE: Any missing decoded values should be interpreted as NHTSA does not have data on the specific variable. Missing value should NOT be interpreted as an indication that a feature or technology is unavailable for a vehicle.",
+  "SearchCriteria": "VIN(s): 5UXWX7C50BA*",
+  "Results": [
+    {
+      "BodyClass": "Sport Utility Vehicle [SUV]/Multipurpose Vehicle [MPV]",
+      "DisplacementL": "3.0",
+      "ErrorCode": "6",
+      "ErrorText": "6 - Incomplete VIN",
+      "FuelTypePrimary": "Gasoline",
+      "Make": "BMW",
+      "Manufacturer": "BMW MANUFACTURER CORPORATION / BMW NORTH AMERICA",
+      "Model": "X3",
+      "ModelYear": "2011",
+      "PlantCountry": "GERMANY",
+      "Trim": "xDrive35i",
+      "VIN": "5UXWX7C50BA*",
+      "VehicleType": "MULTIPURPOSE PASSENGER VEHICLE (MPV)"
+    }
+  ]
+}

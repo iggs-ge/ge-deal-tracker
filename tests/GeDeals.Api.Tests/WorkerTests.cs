@@ -1,0 +1,535 @@
+using GeDeals.Api.Worker;
+using GeDeals.Core.Contracts;
+using GeDeals.Core.Entities;
+using GeDeals.Core.Model;
+using GeDeals.TestSupport;
+using Microsoft.EntityFrameworkCore;
+using Microsoft.Extensions.DependencyInjection;
+using Microsoft.Extensions.Logging.Abstractions;
+
+namespace GeDeals.Api.Tests;
+
+/// <summary>What the worker does and when, with recorded instead of real services.</summary>
+public class WorkerTests : IAsyncLifetime
+{
+    private static readonly DateTimeOffset Start = ApiFactory.Start;
+    private readonly ApiFactory _app = new();
+    private readonly Recorder _recorder = new();
+    private ServiceProvider _services = null!;
+    private JobRunner _runner = null!;
+
+    private JumpClock Clock => _app.Clock;
+    private JobQueue Queue { get; } = new() { ReadsSites = true };
+
+    public async Task InitializeAsync()
+    {
+        await _app.InitializeAsync();
+        (_recorder.Db, _recorder.Clock) = (_app.Db, Clock);
+        _services = new ServiceCollection().AddScoped(_ => _app.Db())
+            .AddSingleton<ICollectionService>(_recorder).AddSingleton<IRateService>(_recorder).AddSingleton<IValuationService>(_recorder)
+            .AddSingleton<IRuleService>(_recorder).AddSingleton<IAlertService>(_recorder)
+            .AddSingleton<ILiveCheckService>(_recorder).AddSingleton<IEvidenceCollector>(_recorder).BuildServiceProvider();
+        _runner = NewRunner();
+    }
+
+    public async Task DisposeAsync()
+    {
+        await _services.DisposeAsync();
+        await ((IAsyncLifetime)_app).DisposeAsync();
+    }
+
+    private JobRunner NewRunner(Backup? backup = null) => new(
+        _services.GetRequiredService<IServiceScopeFactory>(), Queue, backup ?? _app.Services.GetRequiredService<Backup>(), Clock, NullLogger<JobRunner>.Instance);
+
+    /// <summary>Runs everything that is due and returns the calls.</summary>
+    private async Task<string> RunAllAsync()
+    {
+        _recorder.Calls.Clear();
+        for (var i = 0; await _runner.RunNextAsync(default); i++)
+            Assert.True(i < 50, "The worker does not come to rest: " + string.Join(", ", _recorder.Calls));
+        return string.Join(" ", _recorder.Calls);
+    }
+
+    private async Task ResumeAllAsync()
+    {
+        await using var db = _app.Db();
+        await db.Sources.ExecuteUpdateAsync(s => s.SetProperty(x => x.BlockedAt, (DateTimeOffset?)null));
+    }
+
+    [Fact]
+    public async Task First_start_follows_the_order_and_then_waits()
+    {
+        await ResumeAllAsync();
+        Assert.Equal(
+            "rates health catalog " +
+            "focus:1 health value:cars rules:1 focus:2 health value:real_estate rules:2 focus:3 health value:electronics rules:3 focus:4 health value:parts rules:4 " +
+            "sweep:1 health value:cars rules:1 sweep:2 health value:real_estate rules:2 sweep:3 health value:electronics rules:3 sweep:4 health value:parts rules:4 " +
+            "check value:all rules:1 rules:2 rules:3 rules:4 evidence rotation expired", await RunAllAsync());
+        Assert.Equal("", await RunAllAsync());
+
+        // One target every 15 minutes, the others every hour. The whole market every 15 minutes, after the watched products.
+        await using (var db = _app.Db())
+            await db.FocusTargets.Where(t => t.Id == 2).ExecuteUpdateAsync(s => s.SetProperty(t => t.RefreshMinutes, 15));
+        Clock.Advance(TimeSpan.FromMinutes(14));
+        Assert.Equal("", await RunAllAsync());
+        Clock.Advance(TimeSpan.FromMinutes(1));
+        Assert.Equal("focus:2 health value:real_estate rules:2 rotation", await RunAllAsync());
+
+        // The next Tbilisi day: rates first, then focus runs, sweeps, checks and the daily calculation.
+        Clock.Advance(TimeSpan.FromHours(2));
+        var nextDay = await RunAllAsync();
+        Assert.StartsWith("rates health focus:", nextDay);
+        foreach (var call in new[] { "sweep:1", "sweep:2", "sweep:3", "sweep:4", "check", "value:all", "evidence" })
+            Assert.Single(nextDay.Split(' '), call);
+    }
+
+    [Fact]
+    public async Task Blocked_switched_off_and_paused_are_not_collected()
+    {
+        // As after the first start: only ss.ge and gancxadebebi.ge may be called, and no target watches the last one.
+        Assert.Equal("rates health catalog focus:2 health value:real_estate rules:2 "
+            + "sweep:2 health value:real_estate rules:2 "
+            + "value:all rules:1 rules:2 rules:3 rules:4 evidence rotation expired", // these sites have no direct checks
+            await RunAllAsync());
+
+        Clock.Advance(TimeSpan.FromHours(1));
+        await using (var db = _app.Db())
+            await db.Sources.ExecuteUpdateAsync(s => s.SetProperty(x => x.Enabled, x => x.BlockedAt != null));
+        Assert.Equal("expired", await RunAllAsync());
+
+        await ResumeAllAsync();
+        await using (var db = _app.Db())
+            await db.FocusTargets.Where(t => t.Id != 4).ExecuteUpdateAsync(s => s.SetProperty(t => t.Active, false));
+        Assert.Equal("focus:4 health value:parts rules:4 sweep:4 health value:parts rules:4 check rotation", await RunAllAsync());
+    }
+
+    [Fact]
+    public async Task Work_from_the_user_comes_before_the_schedule_and_also_for_paused_targets()
+    {
+        await ResumeAllAsync();
+        await RunAllAsync();
+        Clock.Advance(TimeSpan.FromHours(1));
+        await using (var db = _app.Db())
+            await db.FocusTargets.Where(t => t.Id == 4).ExecuteUpdateAsync(s => s.SetProperty(t => t.Active, false));
+        Assert.True(Queue.Add(new Job(JobKind.Sweep, 4)));
+        Assert.True(Queue.Add(new Job(JobKind.Valuation, Category: Categories.Cars)));
+        Assert.True(Queue.Add(new Job(JobKind.Evaluate, 3)));
+        Assert.False(Queue.Add(new Job(JobKind.Evaluate, 3)));
+        Assert.StartsWith("sweep:4 health value:parts value:cars rules:1 rules:3 focus:1 ", await RunAllAsync());
+        Assert.Equal((0, null), (Queue.WaitingCount, Queue.Running));
+    }
+
+    /// <summary>New costs change the numbers of every listing, also of those that no site has shown since.</summary>
+    [Fact]
+    public async Task Costs_settings_and_the_new_day_recompute_everything_and_a_reading_only_what_it_touched()
+    {
+        await RunAllAsync();
+        Assert.Equal(["all"], _recorder.Everything); // the daily one, not those after the focus run and the sweep
+        Queue.Add(new Job(JobKind.Valuation, Category: Categories.Cars)); // what PUT /cost-profiles/cars adds
+        Queue.Add(new Job(JobKind.Valuation)); // what PUT /settings adds
+        await RunAllAsync();
+        Assert.Equal(["all", "cars", "all"], _recorder.Everything);
+    }
+
+    [Fact]
+    public async Task A_calculation_that_is_running_is_queued_again_but_a_collection_is_not()
+    {
+        Queue.Running = new Job(JobKind.Valuation);
+        Assert.True(Queue.Add(new Job(JobKind.Valuation)));
+        Queue.Running = new Job(JobKind.Focus, 1);
+        Assert.False(Queue.Add(new Job(JobKind.Focus, 1)));
+        Assert.True(Queue.Add(new Job(JobKind.Sweep, 1)));
+        await Task.CompletedTask;
+    }
+
+    [Fact]
+    public async Task Without_exchange_rates_no_site_is_called_and_the_bank_is_asked_again_later()
+    {
+        await ResumeAllAsync();
+        _recorder.RatesStatus = RunStatus.Failed;
+        Assert.Equal("rates health catalog value:all rules:1 rules:2 rules:3 rules:4 evidence expired", await RunAllAsync());
+        Clock.Advance(TimeSpan.FromMinutes(14));
+        Assert.Equal("", await RunAllAsync());
+        Clock.Advance(TimeSpan.FromMinutes(1));
+        _recorder.RatesStatus = RunStatus.Ok;
+        Assert.StartsWith("rates health focus:1", await RunAllAsync());
+    }
+
+    /// <summary>start.ps1 -NoCollect.</summary>
+    [Fact]
+    public async Task Without_reading_sites_everything_else_is_still_done()
+    {
+        await ResumeAllAsync();
+        await AddCheckAsync(); // from before the restart
+        await AddCheckAsync(LiveCheckStatus.Running, Start.AddMinutes(-1));
+        Queue.ReadsSites = false;
+        await _runner.MarkInterruptedRunsAsync(default);
+        await using (var db = _app.Db()) // nobody waits for what cannot happen
+            Assert.All(await db.LiveChecks.ToListAsync(), c => Assert.Equal((LiveCheckStatus.Failed, "failed", Start, Start.AddDays(1)), (c.Status, c.Problem, c.FinishedAt!.Value, c.ExpiresAt!.Value)));
+        Assert.Equal("value:all rules:1 rules:2 rules:3 rules:4 expired", await RunAllAsync());
+        Queue.Add(new Job(JobKind.Catalog)); // what continuing mymarket.ge adds
+        Queue.Add(new Job(JobKind.Valuation, Category: Categories.Cars)); // what PUT /cost-profiles/cars adds
+        Assert.Equal("value:cars rules:1", await RunAllAsync());
+        Queue.Add(new Job(JobKind.Catalog));
+        Assert.Equal("", await RunAllAsync());
+        Assert.Equal((0, null), (Queue.WaitingCount, Queue.Running)); // the status does not say that it runs
+        Clock.Advance(TimeSpan.FromDays(1));
+        Assert.Equal("value:all rules:1 rules:2 rules:3 rules:4 expired", await RunAllAsync());
+        Assert.Equal(["ge_deals-2026-12-02.dump", "ge_deals-2026-12-03.dump"], Directory.GetFiles(_app.Backups).Select(Path.GetFileName).Order());
+    }
+
+    [Fact]
+    public async Task Rates_are_not_asked_for_when_the_bank_is_switched_off()
+    {
+        await using (var db = _app.Db())
+            await db.Sources.Where(s => s.Code == SourceCodes.Nbg).ExecuteUpdateAsync(s => s.SetProperty(x => x.Enabled, false));
+        Assert.DoesNotContain("rates", await RunAllAsync());
+    }
+
+    [Fact]
+    public async Task A_failing_job_does_not_stop_the_others()
+    {
+        await ResumeAllAsync();
+        _recorder.FailOn = "value:cars";
+        _recorder.Calls.Clear();
+        Assert.True(await _runner.RunNextAsync(default)); // backup
+        Assert.True(await _runner.RunNextAsync(default)); // rates
+        Assert.True(await _runner.RunNextAsync(default)); // catalog
+        Assert.False(await _runner.RunNextAsync(default)); // focus:1 fails while calculating: the worker pauses
+        Assert.Null(Queue.Running);
+        Assert.StartsWith("focus:2 health value:real_estate", await RunAllAsync());
+    }
+
+    [Fact]
+    public async Task A_restart_continues_the_schedule()
+    {
+        await ResumeAllAsync();
+        await RunAllAsync();
+        await _app.SaveAsync(new CollectionRun { SourceCode = SourceCodes.SsGe, StartedAt = Start, Status = RunStatus.Running });
+
+        _runner = NewRunner();
+        await _runner.MarkInterruptedRunsAsync(default);
+        await using (var db = _app.Db())
+            Assert.Equal((StopReason.Interrupted, 1), ((await db.CollectionRuns.SingleAsync(r => r.Status == RunStatus.Interrupted)).StopReason,
+                await db.CollectionRuns.CountAsync(r => r.Status == RunStatus.Interrupted)));
+        // No focus run, sweep, list of categories or rotation again: they ran today. The others have their own daily limit.
+        Assert.Equal("check value:all rules:1 rules:2 rules:3 rules:4 evidence expired", await RunAllAsync());
+    }
+
+    // ---- pages of the day ----
+
+    private Task UsedAsync(string source, RunKind kind, int pages) => _app.SaveAsync(new SourceUsage { SourceCode = source, Day = new(2026, 12, 2), Kind = kind, Pages = pages });
+
+    [Fact]
+    public async Task A_target_without_a_free_page_waits_and_keeps_its_time()
+    {
+        await using (var db = _app.Db())
+            await db.FocusTargets.Where(t => t.Id != 2).ExecuteUpdateAsync(s => s.SetProperty(t => t.Active, false));
+        await UsedAsync(SourceCodes.SsGe, RunKind.Focus, 3); // all for watched products
+        await UsedAsync(SourceCodes.SsGe, RunKind.Sweep, 1);
+        Assert.DoesNotContain("focus:2", await RunAllAsync());
+        await using (var db = _app.Db())
+            Assert.Equal((null, null), await db.FocusTargets.Where(t => t.Id == 2).Select(t => new ValueTuple<DateTimeOffset?, DateTimeOffset?>(t.LastFocusRunAt, t.LastSweepAt)).SingleAsync());
+        Clock.Advance(TimeSpan.FromHours(2)); // midnight
+        var calls = await RunAllAsync();
+        Assert.Contains("focus:2", calls);
+        Assert.Contains("sweep:2", calls);
+    }
+
+    [Fact]
+    public async Task A_target_whose_category_no_site_knows_is_not_due()
+    {
+        await ResumeAllAsync();
+        await using (var db = _app.Db())
+        {
+            await db.FocusTargets.ExecuteUpdateAsync(s => s.SetProperty(t => t.Active, false));
+            await db.SourceCategories.Where(c => c.SourceCode == SourceCodes.MyMarket).ExecuteDeleteAsync();
+        }
+        await _app.SaveAsync(new FocusTarget { Name = "Chairs", Category = Categories.General, CategoryCode = "chairs", SourceCodes = [SourceCodes.MyMarket], UpdatedAt = Start, CreatedAt = Start });
+        Assert.DoesNotContain("focus", await RunAllAsync());
+        await _app.SaveAsync(new SourceCategory { SourceCode = SourceCodes.MyMarket, ExternalId = "77", Name = "სკამები", CategoryCode = "chairs" });
+        Assert.Contains("focus:5 health value:general rules:5 sweep:5", await RunAllAsync());
+    }
+
+    [Fact]
+    public async Task Run_now_says_that_the_customer_started_it()
+    {
+        await ResumeAllAsync();
+        await using (var db = _app.Db())
+            await db.FocusTargets.Where(t => t.Id > 2).ExecuteUpdateAsync(s => s.SetProperty(t => t.Active, false));
+        await RunAllAsync();
+        Assert.Equal([false, false], _recorder.AtOnce); // cars and flats
+        Queue.Add(new Job(JobKind.Focus, 2, AtOnce: true));
+        await RunAllAsync();
+        Assert.Equal([false, false, true], _recorder.AtOnce);
+    }
+
+    // ---- the whole market ----
+
+    [Fact]
+    public async Task What_the_slow_reading_brought_is_calculated_once_an_hour()
+    {
+        await RunAllAsync();
+        _recorder.RotationReads = SourceCodes.SsGe;
+        async Task<string> AfterAsync(int minutes)
+        {
+            Clock.Advance(TimeSpan.FromMinutes(minutes));
+            await _app.SaveAsync(new Listing
+            {
+                SourceCode = SourceCodes.SsGe, ExternalId = $"{Clock.GetUtcNow().Ticks}", Url = "https://example.test/1", Title = "x", Category = Categories.RealEstate, CategoryCode = "flats",
+                FirstSeen = Clock.GetUtcNow(), LastSeen = Clock.GetUtcNow(),
+            });
+            return await RunAllAsync();
+        }
+        Assert.Equal("rotation health value:real_estate rules:2", await AfterAsync(15));
+        Assert.Equal("rotation health", await AfterAsync(15));
+        Assert.DoesNotContain("value:real_estate", (await AfterAsync(15)).Split("rotation")[1]);
+        Assert.Contains("value:real_estate", await AfterAsync(31));
+        Assert.Equal([], _recorder.Everything[1..]);
+    }
+
+    // ---- live check ----
+
+    private async Task<int> AddCheckAsync(LiveCheckStatus status = LiveCheckStatus.Queued, DateTimeOffset? startedAt = null, int? target = null)
+    {
+        var check = new LiveCheck { Name = "x", CategoryCode = "cars", SourceCodes = [SourceCodes.MyAuto], Status = status, CreatedAt = Start, StartedAt = startedAt, FocusTargetId = target };
+        await _app.SaveAsync(check);
+        return check.Id;
+    }
+
+    [Fact]
+    public async Task A_live_check_comes_before_everything_else_that_reads()
+    {
+        await ResumeAllAsync();
+        var (first, second) = (await AddCheckAsync(target: 1), await AddCheckAsync());
+        Queue.Add(new Job(JobKind.Evaluate, 3));
+        Assert.StartsWith($"rates health livecheck:{first} rules:1 livecheck:{second} catalog rules:3 focus:1", await RunAllAsync());
+    }
+
+    [Theory]
+    [InlineData("focus:2", "livecheck:1 focus:2 ")]
+    [InlineData("sweep:2", "livecheck:1 sweep:2 ")]
+    [InlineData("rotation", "livecheck:1 expired")] // it comes back by itself
+    public async Task Reading_for_nobody_stops_when_the_customer_wants_to_know_now(string running, string next)
+    {
+        _recorder.During = async call =>
+        {
+            if (call != running)
+                return;
+            _recorder.During = null;
+            await AddCheckAsync();
+            Queue.GiveWay();
+        };
+        var calls = await RunAllAsync();
+        Assert.Contains($"{running} {next}", calls);
+        Assert.Equal((0, null), (Queue.WaitingCount, Queue.Running));
+    }
+
+    [Fact]
+    public async Task A_calculation_is_finished_before_a_live_check()
+    {
+        _recorder.During = async call =>
+        {
+            if (call != "value:all")
+                return;
+            _recorder.During = null;
+            await AddCheckAsync();
+            Queue.GiveWay();
+        };
+        Assert.Contains("value:all rules:1 rules:2 rules:3 rules:4 livecheck:1", await RunAllAsync());
+    }
+
+    /// <summary>"Save and follow" while something is calculated: what the check finds would be new, and told, although the customer looks at it.</summary>
+    [Fact]
+    public async Task What_is_followed_by_a_check_is_not_evaluated_before_the_check()
+    {
+        _recorder.During = async call =>
+        {
+            if (call != "value:all")
+                return;
+            _recorder.During = null;
+            await _app.SaveAsync(new FocusTarget { Name = "Audi", Category = Categories.Cars, CategoryCode = "cars", SourceCodes = [SourceCodes.MyAuto], UpdatedAt = Start, CreatedAt = Start });
+            await AddCheckAsync(target: 5);
+        };
+        Assert.Contains("value:all rules:1 rules:2 rules:3 rules:4 livecheck:1 rules:5", await RunAllAsync());
+        Queue.Add(new Job(JobKind.Valuation));
+        Assert.StartsWith("value:all rules:1 rules:2 rules:3 rules:4 rules:5", await RunAllAsync());
+    }
+
+    [Fact]
+    public async Task A_check_that_was_cut_off_is_done_again_when_somebody_may_still_wait()
+    {
+        var recent = await AddCheckAsync(LiveCheckStatus.Running, Start.AddMinutes(-59));
+        var old = await AddCheckAsync(LiveCheckStatus.Running, Start.AddMinutes(-61));
+        await _runner.MarkInterruptedRunsAsync(default);
+        await using var db = _app.Db();
+        var checks = await db.LiveChecks.ToDictionaryAsync(c => c.Id);
+        Assert.Equal((LiveCheckStatus.Queued, null), (checks[recent].Status, checks[recent].FinishedAt));
+        Assert.Equal((LiveCheckStatus.Failed, Start), (checks[old].Status, checks[old].FinishedAt!.Value));
+    }
+
+    // ---- failures ----
+
+    [Fact]
+    public async Task One_target_that_cannot_be_evaluated_does_not_silence_the_others()
+    {
+        _recorder.FailOn = "rules:2";
+        Assert.Contains("value:all rules:1 rules:2 rules:3 rules:4 evidence", await RunAllAsync());
+    }
+
+    [Fact]
+    public async Task A_failed_backup_is_told_once_and_tried_again_after_an_hour()
+    {
+        _runner = NewRunner(new Backup(_app.Backups, "no-such-program.exe", _app.Database.ConnectionString));
+        Assert.StartsWith("rates", await RunAllAsync()); // everything else goes on
+        Clock.Advance(TimeSpan.FromHours(1));
+        await RunAllAsync();
+        await using (var db = _app.Db())
+            Assert.Equal((AlertKind.Health, "failed", null), await db.Alerts.Select(a => new ValueTuple<AlertKind, string?, string?>(a.Kind, a.Code, a.SourceCode)).SingleAsync());
+        Assert.Null((await _app.GetAsync<Core.Dtos.StatusDto>("/status")).LastBackupAt);
+
+        _runner = NewRunner();
+        await RunAllAsync();
+        Assert.Equal(["ge_deals-2026-12-02.dump"], Directory.GetFiles(_app.Backups).Select(Path.GetFileName));
+        Assert.NotNull((await _app.GetAsync<Core.Dtos.StatusDto>("/status")).LastBackupAt);
+    }
+
+    /// <summary>Writes down the calls and leaves the same marks in the database as the real services.</summary>
+    private sealed class Recorder : ICollectionService, IRateService, IValuationService, IRuleService, IAlertService, ILiveCheckService, IEvidenceCollector
+    {
+        public Func<Core.Data.AppDbContext> Db = null!;
+        public TimeProvider Clock = null!;
+        public List<string> Calls { get; } = [];
+        /// <summary>The calculations that included listings without any news.</summary>
+        public List<string> Everything { get; } = [];
+        public RunStatus RatesStatus { get; set; } = RunStatus.Ok;
+        public string? FailOn { get; set; }
+        public bool TelegramConnected => false;
+        /// <summary>What every focus run was told.</summary>
+        public List<bool> AtOnce { get; } = [];
+        /// <summary>Happens in the middle of a job that reads a site or calculates.</summary>
+        public Func<string, Task>? During { get; set; }
+        /// <summary>The site the slow reading has a run for. Null: nothing was due.</summary>
+        public string? RotationReads { get; set; }
+
+        private void Call(string name)
+        {
+            Calls.Add(name);
+            if (name == FailOn)
+                throw new InvalidOperationException("Test failure");
+        }
+
+        private async Task MiddleAsync(string name, CancellationToken ct)
+        {
+            if (During is { } during)
+                await during(name);
+            ct.ThrowIfCancellationRequested();
+        }
+
+        private async Task<CollectionResult> CollectAsync(RunKind kind, int target, CancellationToken ct)
+        {
+            Call($"{kind.ToString().ToLowerInvariant()}:{target}");
+            await using var db = Db();
+            var now = Clock.GetUtcNow();
+            var row = await db.FocusTargets.SingleAsync(t => t.Id == target, ct);
+            if (kind == RunKind.Focus)
+                row.LastFocusRunAt = now;
+            else
+                row.LastSweepAt = now;
+            var run = new CollectionRun { Kind = kind, SourceCode = row.SourceCodes[0], FocusTargetId = target, StartedAt = now, Status = RunStatus.Ok, ItemsSeen = 5 };
+            db.Add(run);
+            await db.SaveChangesAsync(ct);
+            await MiddleAsync(Calls[^1], ct);
+            return new CollectionResult([run.Id], 5, 0, 0);
+        }
+
+        public Task<CollectionResult> RunFocusTargetAsync(int focusTargetId, bool atOnce, CancellationToken ct)
+        {
+            AtOnce.Add(atOnce);
+            return CollectAsync(RunKind.Focus, focusTargetId, ct);
+        }
+
+        public Task<CollectionResult> SweepFocusTargetAsync(int focusTargetId, CancellationToken ct) => CollectAsync(RunKind.Sweep, focusTargetId, ct);
+
+        public async Task<CollectionResult> RotateAsync(CancellationToken ct)
+        {
+            Call("rotation");
+            await MiddleAsync("rotation", ct);
+            await using var db = Db();
+            var run = new CollectionRun { Kind = RunKind.Rotation, SourceCode = RotationReads ?? SourceCodes.SsGe, StartedAt = Clock.GetUtcNow(), Status = RunStatus.Ok, ItemsSeen = 5 };
+            db.Add(run);
+            await db.SaveChangesAsync(ct);
+            return new CollectionResult(RotationReads is null ? [] : [run.Id], 0, 0, 0);
+        }
+
+        public async Task<CollectionResult> RunAsync(int liveCheckId, CancellationToken ct)
+        {
+            Call($"livecheck:{liveCheckId}");
+            await using var db = Db();
+            await db.LiveChecks.Where(c => c.Id == liveCheckId).ExecuteUpdateAsync(s => s.SetProperty(c => c.Status, LiveCheckStatus.Done), ct);
+            return new CollectionResult([], 0, 0, 0);
+        }
+
+        public Task DeleteExpiredAsync(CancellationToken ct)
+        {
+            Call("expired");
+            return Task.CompletedTask;
+        }
+
+        Task<CollectionResult> IEvidenceCollector.RefreshAsync(CancellationToken ct)
+        {
+            Call("evidence");
+            return Task.FromResult(new CollectionResult([], 0, 0, 0));
+        }
+
+        public Task<Core.Dtos.LiveCheckEstimateDto> EstimateAsync(ProductQuery query, CancellationToken ct) => throw new NotSupportedException();
+        public Task<int?> KeepAsync(int liveCheckId, int refreshMinutes, bool alerts, CancellationToken ct) => throw new NotSupportedException();
+
+        public Task<CollectionResult> CheckMissingListingsAsync(CancellationToken ct)
+        {
+            Call("check");
+            return Task.FromResult(new CollectionResult([], 0, 0, 0));
+        }
+
+        public async Task<IReadOnlyList<int>> RefreshCatalogAsync(CancellationToken ct)
+        {
+            Call("catalog");
+            await using var db = Db();
+            db.Add(new CollectionRun { Kind = RunKind.Catalog, SourceCode = SourceCodes.MyMarket, StartedAt = Clock.GetUtcNow(), Status = RunStatus.Ok });
+            await db.SaveChangesAsync(ct);
+            return [];
+        }
+
+        public async Task RefreshAsync(CancellationToken ct)
+        {
+            Call("rates");
+            await using var db = Db();
+            var now = Clock.GetUtcNow();
+            db.Add(new CollectionRun { Kind = RunKind.Rates, SourceCode = SourceCodes.Nbg, StartedAt = now, Status = RatesStatus });
+            if (RatesStatus == RunStatus.Ok && !await db.ExchangeRates.AnyAsync(ct))
+                db.Add(new ExchangeRate { Currency = "USD", ValidFrom = new DateOnly(2026, 12, 2), GelPerUnit = 2.5m });
+            await db.SaveChangesAsync(ct);
+        }
+
+        public async Task RecomputeAsync(string? category, bool everything, CancellationToken ct)
+        {
+            if (everything)
+                Everything.Add(category ?? "all");
+            Call("value:" + (category ?? "all"));
+            await MiddleAsync(Calls[^1], ct);
+        }
+
+        public Task<int> EvaluateAsync(int focusTargetId, CancellationToken ct)
+        {
+            Call($"rules:{focusTargetId}");
+            return Task.FromResult(0);
+        }
+
+        public Task CheckHealthAsync(IReadOnlyList<int> runIds, CancellationToken ct)
+        {
+            Assert.Single(runIds);
+            Call("health");
+            return Task.CompletedTask;
+        }
+    }
+}

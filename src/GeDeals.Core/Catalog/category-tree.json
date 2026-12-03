@@ -1,0 +1,115 @@
+[
+  { "code": "vehicles", "ka": "ტრანსპორტი", "en": "Vehicles", "size": "vehicle", "children": [
+    { "code": "cars", "ka": "ავტომობილები", "en": "Cars", "category": "cars", "words": ["car", "auto", "მანქანა", "ავტო", "manqana"], "names": { "toyota": ["ტოიოტა"], "prius": [], "land cruiser": [], "prado": ["პრადო"], "camry": ["კამრი"], "corolla": ["კოროლა"], "rav4": [], "highlander": [], "aqua": [], "tacoma": [], "lexus": ["ლექსუსი"], "honda": ["ჰონდა"], "civic": [], "accord": [], "fit": [], "nissan": ["ნისანი"], "mazda": ["მაზდა"], "subaru": ["სუბარუ"], "forester": [], "mitsubishi": ["მიცუბიში"], "pajero": ["პაჯერო"], "suzuki": [], "hyundai": ["ჰიუნდაი"], "elantra": ["ელანტრა"], "sonata": ["სონატა"], "tucson": ["ტუსონი"], "kia": ["კია"], "sportage": [], "bmw": ["ბმვ"], "mercedes": ["მერსედესი", "მერსი"], "audi": ["აუდი"], "volkswagen": ["vw", "ფოლცვაგენი"], "golf": ["გოლფი"], "passat": ["პასატი"], "jetta": [], "opel": ["ოპელი"], "ford": ["ფორდი"], "fusion": [], "chevrolet": ["შევროლე"], "cruze": [], "jeep": ["ჯიპი"], "tesla": ["ტესლა"], "skoda": [], "volvo": [], "porsche": [] }, "sites": { "myauto": ["cars"], "autopapa": ["cars"] } },
+    { "code": "motorcycles", "ka": "მოტოციკლები და მოპედები", "en": "Motorcycles and mopeds", "words": ["motorcycle", "moto", "bike", "scooter", "მოტო", "სკუტერი"], "names": { "yamaha": ["იამაჰა"] } },
+    { "code": "trucks", "ka": "სატვირთო და სპეცტექნიკა", "en": "Trucks and machinery", "words": ["truck", "tractor", "excavator", "ტრაქტორი", "სატვირთო"] },
+    { "code": "boats", "ka": "ნავები და კატერები", "en": "Boats", "words": ["boat", "ნავი"] }
+  ] },
+  { "code": "wheels-parts", "ka": "საბურავები, დისკები და ნაწილები", "en": "Tires, wheels and parts", "size": "medium", "children": [
+    { "code": "tires", "ka": "საბურავები", "en": "Tires", "words": ["tire", "tyre", "wheel", "ბორბალი", "ბორბლები", "საბურავი", "რეზინი"], "names": { "michelin": ["მიშლენი"], "bridgestone": [], "continental": [], "pirelli": [], "goodyear": [], "hankook": [], "nokian": [], "yokohama": [], "dunlop": [] }, "namesKa": ["საბურავი"] },
+    { "code": "rims", "ka": "დისკები", "en": "Wheel rims", "words": ["rim", "wheel", "alloy", "დისკი", "ბორბალი", "ბორბლები"], "namesKa": ["საბურავის დისკები", "დისკი"] },
+    { "code": "car-parts", "ka": "ავტონაწილები", "en": "Car parts", "category": "parts", "words": ["part", "spare", "ნაწილი"], "names": { "ფარი": ["headlight"], "ძრავი": ["engine"], "გადაცემათა": ["gearbox"], "ბამპერი": ["bumper"] }, "sites": { "myparts": ["nawilebi/manqana"] } },
+    { "code": "car-audio", "ka": "ავტო ელექტრონიკა და აუდიო", "en": "Car electronics and audio", "size": "small", "words": ["navigation", "camera", "მაგნიტოლა"] },
+    { "code": "car-accessories", "ka": "ავტოაქსესუარები", "en": "Car accessories", "size": "small" },
+    { "code": "moto-parts", "ka": "მოტონაწილები", "en": "Motorcycle parts" }
+  ] },
+  { "code": "real-estate", "ka": "უძრავი ქონება", "en": "Real estate", "category": "real_estate", "size": "fixed", "words": ["property", "home", "სახლი"], "children": [
+    { "code": "flats", "ka": "ბინები", "en": "Flats", "words": ["flat", "apartment", "ბინა"], "sites": { "ssge": ["bina"], "myhome": ["1"] } },
+    { "code": "houses", "ka": "კერძო სახლები", "en": "Houses", "words": ["house", "სახლი", "კოტეჯი"], "sites": { "ssge": ["kerdzo-saxli"], "myhome": ["2"] } },
+    { "code": "cottages", "ka": "აგარაკები", "en": "Summer houses", "words": ["cottage", "dacha", "აგარაკი"], "sites": { "ssge": ["agaraki"], "myhome": ["3"] } },
+    { "code": "land", "ka": "მიწის ნაკვეთები", "en": "Land", "words": ["plot", "მიწა", "ნაკვეთი"], "sites": { "ssge": ["mitsis-nakveti"], "myhome": ["4"] } },
+    { "code": "commercial", "ka": "კომერციული ფართები", "en": "Commercial property", "words": ["office", "shop", "ოფისი", "მაღაზია"], "sites": { "ssge": ["komerciuli"], "myhome": ["5"] } },
+    { "code": "hotels", "ka": "სასტუმროები", "en": "Hotels", "words": ["hotel", "სასტუმრო"], "sites": { "ssge": ["sastumro"], "myhome": ["6"] } }
+  ] },
+  { "code": "phones-tablets", "ka": "ტელეფონები და პლანშეტები", "en": "Phones and tablets", "category": "electronics", "size": "small", "children": [
+    { "code": "phones", "ka": "მობილური ტელეფონები", "en": "Mobile phones", "words": ["phone", "smartphone", "ტელეფონი", "სმარტფონი"], "names": { "iphone": ["აიფონი"], "apple": ["ეფლი"], "samsung": ["სამსუნგი"], "galaxy": [], "xiaomi": ["შაომი", "ქსიაომი"], "redmi": [], "huawei": [], "honor": [], "pixel": [] }, "sites": { "mymarket": ["69"] } },
+    { "code": "tablets", "ka": "პლანშეტები", "en": "Tablets", "words": ["tablet", "პლანშეტი"], "names": { "ipad": ["აიპადი"] }, "namesKa": ["პლანშეტი", "პლანშეტური კომპიუტერები"] },
+    { "code": "smart-watches", "ka": "სმარტ საათები", "en": "Smart watches", "words": ["smartwatch", "apple watch"], "namesKa": ["სმარტ საათი", "ჭკვიანი საათები"] },
+    { "code": "phone-accessories", "ka": "ტელეფონის აქსესუარები", "en": "Phone accessories", "category": "general", "words": ["case", "charger", "დამტენი", "ქეისი"], "namesKa": ["მობილურის აქსესუარები"] }
+  ] },
+  { "code": "computers", "ka": "კომპიუტერები", "en": "Computers", "category": "electronics", "size": "small", "children": [
+    { "code": "laptops", "ka": "ლეპტოპები", "en": "Laptops", "words": ["laptop", "notebook", "ლეპტოპი", "ნოუთბუქი"], "names": { "macbook": ["მაკბუქი"], "thinkpad": [], "lenovo": ["ლენოვო"], "asus": [], "acer": [], "dell": [], "hp": [] }, "namesKa": ["ნოუთბუქები", "ლეპტოპი", "ნოუთბუქი"] },
+    { "code": "desktops", "ka": "კომპიუტერები და სისტემური ბლოკები", "en": "Desktop computers", "size": "medium", "words": ["pc", "desktop", "კომპიუტერი"], "namesKa": ["პერსონალური კომპიუტერები"] },
+    { "code": "monitors", "ka": "მონიტორები", "en": "Monitors", "size": "medium", "words": ["monitor", "მონიტორი"], "namesKa": ["მონიტორი"] },
+    { "code": "computer-parts", "ka": "კომპიუტერის ნაწილები", "en": "Computer parts", "words": ["graphics card", "gpu", "processor", "ram", "ვიდეო დაფა", "პროცესორი"], "namesKa": ["კომპიუტერის კომპონენტები"] },
+    { "code": "printers", "ka": "პრინტერები და სკანერები", "en": "Printers and scanners", "size": "medium", "words": ["printer", "პრინტერი"], "namesKa": ["პრინტერები", "პრინტერი"] }
+  ] },
+  { "code": "electronics", "ka": "ტელევიზორი, აუდიო, თამაშები", "en": "TV, audio and games", "category": "electronics", "size": "small", "children": [
+    { "code": "tvs", "ka": "ტელევიზორები", "en": "TVs", "size": "medium", "words": ["tv", "television", "ტელევიზორი"], "names": { "samsung": [], "lg": [] }, "namesKa": ["ტელევიზორი"] },
+    { "code": "audio", "ka": "აუდიო ტექნიკა", "en": "Audio", "words": ["speaker", "headphones", "ყურსასმენი", "დინამიკი"], "names": { "airpods": [], "jbl": [], "marshall": [] }, "namesKa": ["აუდიო", "ყურსასმენები"] },
+    { "code": "cameras", "ka": "ფოტო და ვიდეო", "en": "Photo and video", "words": ["camera", "lens", "კამერა", "ფოტოაპარატი"], "names": { "canon": [], "nikon": [], "gopro": [] }, "namesKa": ["ფოტოაპარატები", "ფოტო/ვიდეო"] },
+    { "code": "game-consoles", "ka": "სათამაშო კონსოლები", "en": "Game consoles", "words": ["კონსოლი"], "names": { "playstation": ["პლეისთეიშენი"], "ps5": [], "ps4": [], "xbox": [], "nintendo": [] }, "namesKa": ["კონსოლები", "სათამაშო კონსოლი"] },
+    { "code": "video-games", "ka": "ვიდეო თამაშები", "en": "Video games", "category": "general", "words": ["game"], "namesKa": ["თამაშები"] }
+  ] },
+  { "code": "appliances", "ka": "საყოფაცხოვრებო ტექნიკა", "en": "Home appliances", "size": "large", "children": [
+    { "code": "fridges", "ka": "მაცივრები", "en": "Fridges and freezers", "words": ["fridge", "refrigerator", "freezer", "მაცივარი", "საყინულე", "macivari"], "names": { "samsung": [], "lg": [], "bosch": [], "beko": [] }, "namesKa": ["მაცივარი", "მაცივრები და საყინულეები"] },
+    { "code": "washing-machines", "ka": "სარეცხი და საშრობი მანქანები", "en": "Washing machines and dryers", "words": ["washing machine", "dryer", "სარეცხი"], "names": { "samsung": [], "lg": [], "bosch": [], "beko": [] }, "namesKa": ["სარეცხი მანქანები", "სარეცხი მანქანა"] },
+    { "code": "dishwashers", "ka": "ჭურჭლის სარეცხი მანქანები", "en": "Dishwashers", "words": ["dishwasher", "ჭურჭლის სარეცხი"], "namesKa": ["ჭურჭლის სარეცხი მანქანა"] },
+    { "code": "cookers", "ka": "გაზქურები და ღუმელები", "en": "Cookers and ovens", "words": ["oven", "stove", "cooker", "გაზქურა", "ღუმელი"], "namesKa": ["გაზქურები", "ღუმელები", "გაზქურა"] },
+    { "code": "air-conditioners", "ka": "კონდიციონერები", "en": "Air conditioners", "words": ["air conditioner", "კონდიციონერი"], "namesKa": ["კონდიციონერი"] },
+    { "code": "heaters", "ka": "გამათბობლები და წყლის გამაცხელებლები", "en": "Heaters and boilers", "size": "medium", "words": ["heater", "boiler", "გამათბობელი", "ბოილერი", "კარმა"], "namesKa": ["გამათბობლები", "გამათბობელი"] },
+    { "code": "vacuum-cleaners", "ka": "მტვერსასრუტები", "en": "Vacuum cleaners", "size": "medium", "words": ["vacuum", "მტვერსასრუტი"], "names": { "dyson": [] }, "namesKa": ["მტვერსასრუტი"] },
+    { "code": "small-appliances", "ka": "სამზარეულოს წვრილი ტექნიკა", "en": "Small kitchen appliances", "size": "small", "words": ["coffee machine", "microwave", "blender", "ყავის აპარატი", "მიკროტალღური"], "namesKa": ["სამზარეულოს ტექნიკა"] }
+  ] },
+  { "code": "furniture", "ka": "ავეჯი", "en": "Furniture", "size": "large", "words": ["furniture"], "children": [
+    { "code": "chairs", "ka": "სკამები", "en": "Chairs", "size": "medium", "words": ["chair", "office chair", "gaming chair", "stool", "სკამი", "საოფისე სკამი"], "namesKa": ["სკამი", "სკამები და ტაბურეტები"] },
+    { "code": "tables", "ka": "მაგიდები", "en": "Tables and desks", "words": ["table", "desk", "მაგიდა"], "namesKa": ["მაგიდა", "მაგიდები და სკამები"] },
+    { "code": "sofas", "ka": "დივნები და სავარძლები", "en": "Sofas and armchairs", "words": ["sofa", "couch", "armchair", "დივანი", "სავარძელი"], "namesKa": ["დივნები", "რბილი ავეჯი"] },
+    { "code": "beds", "ka": "საწოლები და მატრასები", "en": "Beds and mattresses", "words": ["bed", "mattress", "საწოლი", "მატრასი"], "namesKa": ["საწოლები", "საძინებელი"] },
+    { "code": "wardrobes", "ka": "კარადები და კომოდები", "en": "Wardrobes and chests", "words": ["wardrobe", "closet", "კარადა", "კომოდი"], "namesKa": ["კარადები"] },
+    { "code": "kitchen-furniture", "ka": "სამზარეულოს ავეჯი", "en": "Kitchen furniture", "words": ["kitchen", "სამზარეულო"], "namesKa": ["სამზარეულო"] },
+    { "code": "office-furniture", "ka": "საოფისე ავეჯი", "en": "Office furniture", "words": ["office", "ოფისი"] }
+  ] },
+  { "code": "home-garden", "ka": "სახლი და ბაღი", "en": "Home and garden", "size": "medium", "children": [
+    { "code": "lighting", "ka": "განათება", "en": "Lighting", "words": ["lamp", "chandelier", "ჭაღი", "სანათი"], "namesKa": ["ჭაღები"] },
+    { "code": "decor", "ka": "დეკორი და ხალიჩები", "en": "Decor and carpets", "words": ["carpet", "rug", "mirror", "ხალიჩა", "სარკე"], "namesKa": ["დეკორი", "ხალიჩები"] },
+    { "code": "dishes", "ka": "ჭურჭელი", "en": "Dishes and cookware", "size": "small", "words": ["pan", "pot", "ქვაბი"], "namesKa": ["ჭურჭელი"] },
+    { "code": "garden", "ka": "ბაღი და ეზო", "en": "Garden and yard", "words": ["garden", "lawn mower", "pool", "ბაღი", "აუზი", "სათიბი"], "namesKa": ["ბაღი"] },
+    { "code": "plants", "ka": "მცენარეები", "en": "Plants", "size": "small", "words": ["plant", "tree", "ყვავილი", "ნერგი"], "namesKa": ["მცენარეები და ყვავილები"] }
+  ] },
+  { "code": "tools-building", "ka": "ხელსაწყოები და მშენებლობა", "en": "Tools and building", "size": "medium", "children": [
+    { "code": "power-tools", "ka": "ელექტრო ხელსაწყოები", "en": "Power tools", "size": "small", "words": ["drill", "grinder", "saw", "დრელი", "ბურღი", "ხერხი"], "names": { "bosch": [], "makita": [], "dewalt": [] }, "namesKa": ["ელექტრო ინსტრუმენტები"] },
+    { "code": "hand-tools", "ka": "ხელის ხელსაწყოები", "en": "Hand tools", "size": "small", "words": ["tool", "ინსტრუმენტი"], "namesKa": ["ხელსაწყოები", "ინსტრუმენტები"] },
+    { "code": "generators", "ka": "გენერატორები და კომპრესორები", "en": "Generators and compressors", "words": ["generator", "compressor", "გენერატორი", "კომპრესორი"], "namesKa": ["გენერატორები"] },
+    { "code": "building-materials", "ka": "სამშენებლო მასალები", "en": "Building materials", "size": "large", "words": ["brick", "cement", "tile", "ფილა", "ცემენტი", "ლამინატი"], "namesKa": ["სამშენებლო მასალა"] },
+    { "code": "doors-windows", "ka": "კარ-ფანჯარა", "en": "Doors and windows", "size": "large", "words": ["door", "window", "კარი", "ფანჯარა"], "namesKa": ["კარები და ფანჯრები"] },
+    { "code": "plumbing", "ka": "სანტექნიკა", "en": "Plumbing", "words": ["bath", "toilet", "tap", "აბაზანა", "უნიტაზი"], "namesKa": ["სანტექნიკა"] }
+  ] },
+  { "code": "kids", "ka": "საბავშვო", "en": "Children's goods", "size": "medium", "words": ["baby", "child", "ბავშვი"], "children": [
+    { "code": "strollers", "ka": "ეტლები", "en": "Strollers", "words": ["stroller", "pram", "ეტლი"], "namesKa": ["საბავშვო ეტლები", "ეტლი"] },
+    { "code": "car-seats", "ka": "ავტოსავარძლები", "en": "Car seats", "words": ["car seat", "ავტოსავარძელი"], "namesKa": ["საბავშვო ავტოსავარძლები", "ბავშვის ავტოსავარძელი"] },
+    { "code": "kids-furniture", "ka": "საბავშვო ავეჯი", "en": "Children's furniture", "size": "large", "words": ["crib", "cot", "საბავშვო საწოლი"], "namesKa": ["საბავშვო საწოლები"] },
+    { "code": "toys", "ka": "სათამაშოები", "en": "Toys", "size": "small", "words": ["toy", "სათამაშო"], "names": { "lego": ["ლეგო"] }, "namesKa": ["სათამაშო"] },
+    { "code": "kids-clothes", "ka": "საბავშვო ტანსაცმელი და ფეხსაცმელი", "en": "Children's clothes and shoes", "size": "small", "namesKa": ["საბავშვო ტანსაცმელი"] }
+  ] },
+  { "code": "sport", "ka": "სპორტი და დასვენება", "en": "Sport and leisure", "size": "medium", "children": [
+    { "code": "bicycles", "ka": "ველოსიპედები", "en": "Bicycles", "words": ["bicycle", "bike", "ველოსიპედი"], "namesKa": ["ველოსიპედი"] },
+    { "code": "e-scooters", "ka": "ელექტრო სკუტერები", "en": "Electric scooters", "words": ["scooter", "სკუტერი"], "namesKa": ["სკუტერები"] },
+    { "code": "fitness", "ka": "სავარჯიშოები", "en": "Fitness equipment", "size": "large", "words": ["treadmill", "dumbbell", "სარბენი ბილიკი", "ჰანტელი"], "namesKa": ["ტრენაჟორები", "ფიტნესი"] },
+    { "code": "winter-sport", "ka": "თხილამურები და სნოუბორდი", "en": "Skis and snowboards", "words": ["ski", "snowboard", "თხილამური", "სნოუბორდი"], "namesKa": ["ზამთრის სპორტი"] },
+    { "code": "camping", "ka": "ლაშქრობა და კემპინგი", "en": "Hiking and camping", "words": ["tent", "backpack", "კარავი", "ზურგჩანთა"], "namesKa": ["ტურიზმი", "კემპინგი"] },
+    { "code": "hunting-fishing", "ka": "თევზაობა და ნადირობა", "en": "Fishing and hunting", "words": ["fishing", "ანკესი"], "namesKa": ["ნადირობა და თევზაობა"] }
+  ] },
+  { "code": "fashion", "ka": "ტანსაცმელი და აქსესუარები", "en": "Clothes and accessories", "size": "small", "children": [
+    { "code": "clothes", "ka": "ტანსაცმელი", "en": "Clothes", "words": ["jacket", "dress", "jeans", "ქურთუკი", "კაბა"], "namesKa": ["ქალის ტანსაცმელი", "მამაკაცის ტანსაცმელი"] },
+    { "code": "shoes", "ka": "ფეხსაცმელი", "en": "Shoes", "words": ["sneakers", "boots", "ბოტასი"], "names": { "nike": [], "adidas": [], "jordan": [] }, "namesKa": ["ქალის ფეხსაცმელი", "მამაკაცის ფეხსაცმელი"] },
+    { "code": "bags", "ka": "ჩანთები", "en": "Bags", "words": ["bag", "ჩანთა"], "namesKa": ["ჩანთა"] },
+    { "code": "watches", "ka": "საათები", "en": "Watches", "words": ["watch", "საათი"], "namesKa": ["მაჯის საათები", "საათი"] },
+    { "code": "jewellery", "ka": "სამკაულები", "en": "Jewellery", "words": ["ring", "gold", "ბეჭედი", "ოქრო"], "namesKa": ["სამკაული", "საიუველირო ნაწარმი"] },
+    { "code": "perfume", "ka": "სუნამოები და კოსმეტიკა", "en": "Perfume and cosmetics", "words": ["perfume", "სუნამო"], "namesKa": ["პარფიუმერია და კოსმეტიკა"] }
+  ] },
+  { "code": "hobby", "ka": "ჰობი და კოლექცია", "en": "Hobby and collecting", "size": "small", "children": [
+    { "code": "musical-instruments", "ka": "მუსიკალური ინსტრუმენტები", "en": "Musical instruments", "size": "medium", "words": ["guitar", "piano", "გიტარა", "პიანინო"], "names": { "yamaha": ["იამაჰა"] }, "namesKa": ["მუსიკალური ინსტრუმენტი"] },
+    { "code": "books", "ka": "წიგნები", "en": "Books", "words": ["book", "წიგნი"], "namesKa": ["წიგნი", "წიგნები და ჟურნალები"] },
+    { "code": "collectibles", "ka": "ანტიკვარიატი და კოლექცია", "en": "Antiques and collectibles", "words": ["antique", "coin", "stamp", "ანტიკვარული", "მონეტა"], "namesKa": ["ანტიკვარიატი", "კოლექცია"] },
+    { "code": "art", "ka": "ხელოვნება", "en": "Art", "words": ["painting", "ნახატი"], "namesKa": ["ნახატები", "ხელოვნების ნიმუშები"] }
+  ] },
+  { "code": "business", "ka": "ბიზნესი და აღჭურვილობა", "en": "Business equipment", "size": "large", "children": [
+    { "code": "shop-equipment", "ka": "სავაჭრო აღჭურვილობა", "en": "Shop equipment", "words": ["shelf", "showcase", "ვიტრინა", "სტელაჟი"], "namesKa": ["სავაჭრო ინვენტარი"] },
+    { "code": "restaurant-equipment", "ka": "კაფისა და რესტორნის აღჭურვილობა", "en": "Café and restaurant equipment", "words": ["restaurant", "cafe", "რესტორანი", "კაფე"], "namesKa": ["სარესტორნო აღჭურვილობა"] },
+    { "code": "medical-equipment", "ka": "სამედიცინო აღჭურვილობა", "en": "Medical equipment", "words": ["medical", "wheelchair"], "namesKa": ["სამედიცინო ტექნიკა"] },
+    { "code": "farm-equipment", "ka": "სოფლის მეურნეობა", "en": "Farm equipment", "words": ["farm", "tractor", "ფერმა"], "namesKa": ["აგრო"] }
+  ] },
+  { "code": "pets", "ka": "ცხოველების მოვლა", "en": "Pet supplies", "size": "small", "words": ["pet", "dog", "cat", "aquarium", "ძაღლი", "კატა", "აკვარიუმი"], "namesKa": ["ცხოველების აქსესუარები"] },
+  { "code": "other", "ka": "სხვა", "en": "Everything else", "size": "medium" }
+]

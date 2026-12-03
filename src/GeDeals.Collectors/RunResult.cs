@@ -1,0 +1,43 @@
+using System.Text.Json;
+using GeDeals.Collectors.Http;
+using GeDeals.Core.Entities;
+using GeDeals.Core.Model;
+
+namespace GeDeals.Collectors;
+
+internal static class RunResult
+{
+    public static void Finish(this CollectionRun run, RunStatus status, StopReason reason, string? error = null) =>
+        (run.Status, run.StopReason, run.Error) = (status, reason, string.Join(' ', new[] { run.Error, error }.OfType<string>()) is { Length: > 0 } text ? text : null);
+
+    /// <summary>Turns an exception into a status and a short message without response text.</summary>
+    public static void Finish(this CollectionRun run, Exception e, CancellationToken ct)
+    {
+        var page = run.FirstPage is null ? "" : $" Page {(run.LastPage ?? run.FirstPage - 1) + 1}.";
+        var failed = run.ItemsSeen > 0 ? RunStatus.Partial : RunStatus.Failed;
+        switch (e)
+        {
+            case SiteBlockedException:
+                run.Finish(RunStatus.Blocked, StopReason.Blocked, e.Message);
+                break;
+            case DailyLimitException limit:
+                run.Finish(limit.PageMissing ? RunStatus.Partial : RunStatus.Ok, StopReason.DailyLimit);
+                break;
+            case SourceOffException:
+                run.Finish(RunStatus.Interrupted, StopReason.Interrupted, e.Message);
+                break;
+            case OperationCanceledException when ct.IsCancellationRequested:
+                run.Finish(RunStatus.Interrupted, StopReason.Interrupted);
+                break;
+            case SiteErrorException:
+                run.Finish(failed, StopReason.Error, e.Message + page);
+                break;
+            case FormatException or JsonException:
+                run.Finish(failed, StopReason.Error, "The answer had an unexpected format." + page);
+                break;
+            default:
+                run.Finish(failed, StopReason.Error, $"Internal error ({e.GetType().Name})." + page);
+                break;
+        }
+    }
+}

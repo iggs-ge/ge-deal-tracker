@@ -76,8 +76,8 @@ internal sealed class MyAutoConnector : ISiteConnector
         return new ListingDraft
         {
             ExternalId = id,
-            Url = $"https://www.myauto.ge/ka/pr/{id}",
-            Title = string.Join(' ', new[] { make, model, year?.ToString(CultureInfo.InvariantCulture) }.OfType<string>()),
+            Url = Url(id),
+            Title = Title(make, model, year),
             Category = Categories.Cars,
             DealType = item["for_rent"].Flag() switch { true => DealType.Rent, false => DealType.Sale, null => DealType.Unknown },
             SellerType = SiteValues.Seller(item),
@@ -113,6 +113,11 @@ internal sealed class MyAutoConnector : ISiteConnector
             Options = options,
         };
     }
+
+    internal static string Url(string id) => $"https://www.myauto.ge/ka/pr/{id}";
+
+    internal static string Title(string make, string? model, int? year) =>
+        string.Join(' ', new[] { make, model, year?.ToString(CultureInfo.InvariantCulture) }.OfType<string>());
 
     private static string Range(string name, FilterValue filter) =>
         (filter.Min is { } min ? $"&{name}From={min.ToString("0", CultureInfo.InvariantCulture)}" : "")

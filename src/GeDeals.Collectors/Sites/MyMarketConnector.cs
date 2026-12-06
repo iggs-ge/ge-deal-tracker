@@ -109,6 +109,8 @@ internal sealed partial class MyMarketConnector : ISiteConnector
         }
     }
 
+    public JsonObject? ReadPageItem(JsonObject source) => Scrub(source);
+
     public ListingDraft? Normalize(JsonObject item, SiteCatalog catalog)
     {
         if (!item.ContainsKey("price"))

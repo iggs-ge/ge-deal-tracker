@@ -1,0 +1,309 @@
+[
+ {
+  "id": 7840,
+  "name": "ძაღლის გადასაყვანი გალიას ბამპერის დამცავი THULE Wide",
+  "type": "simple",
+  "permalink": "https://rik.ge/product/dzaghlis-gadasaqhvani-galias-bamperis-damtsavi-thule-wide/",
+  "sku": "770101",
+  "on_sale": false,
+  "prices": {
+   "price": "24000",
+   "regular_price": "24000",
+   "sale_price": "24000",
+   "price_range": null,
+   "currency_code": "GEL",
+   "currency_symbol": "₾",
+   "currency_minor_unit": 2,
+   "currency_decimal_separator": ",",
+   "currency_thousand_separator": "",
+   "currency_prefix": "",
+   "currency_suffix": " ₾"
+  },
+  "categories": [],
+  "brands": [],
+  "attributes": [],
+  "variations": [],
+  "has_options": false,
+  "is_in_stock": false,
+  "is_purchasable": true,
+  "low_stock_remaining": 0,
+  "stock_availability": {
+   "text": "არ არის მარაგში",
+   "class": "out-of-stock"
+  }
+ },
+ {
+  "id": 7839,
+  "name": "ძაღლის გადასაყვანი გალია THULE Allax double car L Compact",
+  "type": "simple",
+  "permalink": "https://rik.ge/product/dzaghlis-gadasaqhvani-galia-thule-allax-double-car-l-compact/",
+  "sku": "770024",
+  "on_sale": false,
+  "prices": {
+   "price": "350000",
+   "regular_price": "350000",
+   "sale_price": "350000",
+   "price_range": null,
+   "currency_code": "GEL",
+   "currency_symbol": "₾",
+   "currency_minor_unit": 2,
+   "currency_decimal_separator": ",",
+   "currency_thousand_separator": "",
+   "currency_prefix": "",
+   "currency_suffix": " ₾"
+  },
+  "categories": [
+   {
+    "id": 472,
+    "name": "ძაღლი მანქანაში",
+    "slug": "dzaghli-manqanashi",
+    "link": "https://rik.ge/product-category/dzaghli-manqanashi/"
+   }
+  ],
+  "brands": [],
+  "attributes": [
+   {
+    "id": 2,
+    "name": "ბრენდი",
+    "taxonomy": "pa_brand",
+    "has_variations": false,
+    "terms": [
+     {
+      "id": 301,
+      "name": "Thule",
+      "slug": "thule-2"
+     }
+    ]
+   },
+   {
+    "id": 3,
+    "name": "ფერი",
+    "taxonomy": "pa_color",
+    "has_variations": false,
+    "terms": [
+     {
+      "id": 475,
+      "name": "ალუმინი",
+      "slug": "alumini"
+     }
+    ]
+   }
+  ],
+  "variations": [],
+  "has_options": false,
+  "is_in_stock": false,
+  "is_purchasable": true,
+  "low_stock_remaining": 0,
+  "stock_availability": {
+   "text": "არ არის მარაგში",
+   "class": "out-of-stock"
+  }
+ },
+ {
+  "id": 7838,
+  "name": "ძაღლის გადასაყვანი გალია LAMPA №6",
+  "type": "simple",
+  "permalink": "https://rik.ge/product/dzaghlis-gadasaqhvani-galia-lampa-6/",
+  "sku": "60506",
+  "on_sale": false,
+  "prices": {
+   "price": "83000",
+   "regular_price": "83000",
+   "sale_price": "83000",
+   "price_range": null,
+   "currency_code": "GEL",
+   "currency_symbol": "₾",
+   "currency_minor_unit": 2,
+   "currency_decimal_separator": ",",
+   "currency_thousand_separator": "",
+   "currency_prefix": "",
+   "currency_suffix": " ₾"
+  },
+  "categories": [
+   {
+    "id": 472,
+    "name": "ძაღლი მანქანაში",
+    "slug": "dzaghli-manqanashi",
+    "link": "https://rik.ge/product-category/dzaghli-manqanashi/"
+   }
+  ],
+  "brands": [],
+  "attributes": [
+   {
+    "id": 2,
+    "name": "ბრენდი",
+    "taxonomy": "pa_brand",
+    "has_variations": false,
+    "terms": [
+     {
+      "id": 474,
+      "name": "Lampa",
+      "slug": "lampa"
+     }
+    ]
+   },
+   {
+    "id": 3,
+    "name": "ფერი",
+    "taxonomy": "pa_color",
+    "has_variations": false,
+    "terms": [
+     {
+      "id": 475,
+      "name": "ალუმინი",
+      "slug": "alumini"
+     }
+    ]
+   }
+  ],
+  "variations": [],
+  "has_options": false,
+  "is_in_stock": true,
+  "is_purchasable": true,
+  "low_stock_remaining": 1,
+  "stock_availability": {
+   "text": "მხოლოდ 1 ცალია მარაგში",
+   "class": "in-stock"
+  }
+ },
+ {
+  "id": 7837,
+  "name": "ძაღლის გადასაყვანი გალია LAMPA №2",
+  "type": "simple",
+  "permalink": "https://rik.ge/product/dzaghlis-gadasaqhvani-galia-lampa-2/",
+  "sku": "60502",
+  "on_sale": false,
+  "prices": {
+   "price": "93000",
+   "regular_price": "93000",
+   "sale_price": "93000",
+   "price_range": null,
+   "currency_code": "GEL",
+   "currency_symbol": "₾",
+   "currency_minor_unit": 2,
+   "currency_decimal_separator": ",",
+   "currency_thousand_separator": "",
+   "currency_prefix": "",
+   "currency_suffix": " ₾"
+  },
+  "categories": [
+   {
+    "id": 472,
+    "name": "ძაღლი მანქანაში",
+    "slug": "dzaghli-manqanashi",
+    "link": "https://rik.ge/product-category/dzaghli-manqanashi/"
+   }
+  ],
+  "brands": [],
+  "attributes": [
+   {
+    "id": 2,
+    "name": "ბრენდი",
+    "taxonomy": "pa_brand",
+    "has_variations": false,
+    "terms": [
+     {
+      "id": 474,
+      "name": "Lampa",
+      "slug": "lampa"
+     }
+    ]
+   },
+   {
+    "id": 3,
+    "name": "ფერი",
+    "taxonomy": "pa_color",
+    "has_variations": false,
+    "terms": [
+     {
+      "id": 475,
+      "name": "ალუმინი",
+      "slug": "alumini"
+     }
+    ]
+   }
+  ],
+  "variations": [],
+  "has_options": false,
+  "is_in_stock": true,
+  "is_purchasable": true,
+  "low_stock_remaining": 1,
+  "stock_availability": {
+   "text": "მხოლოდ 1 ცალია მარაგში",
+   "class": "in-stock"
+  }
+ },
+ {
+  "id": 7747,
+  "name": "Thule-ის ბარგის ორგანიზერების ნაკრები – ნაზი ბეჟისფერი",
+  "type": "simple",
+  "permalink": "https://rik.ge/product/thule-packing-cube-set-gentle-beige/",
+  "sku": "3205579",
+  "on_sale": false,
+  "prices": {
+   "price": "13500",
+   "regular_price": "13500",
+   "sale_price": "13500",
+   "price_range": null,
+   "currency_code": "GEL",
+   "currency_symbol": "₾",
+   "currency_minor_unit": 2,
+   "currency_decimal_separator": ",",
+   "currency_thousand_separator": "",
+   "currency_prefix": "",
+   "currency_suffix": " ₾"
+  },
+  "categories": [
+   {
+    "id": 33,
+    "name": "ჩემოდნები და ჩანთები",
+    "slug": "chemodnebi-da-chantebi",
+    "link": "https://rik.ge/product-category/chemodnebi-da-chantebi/"
+   },
+   {
+    "id": 99,
+    "name": "ბარგის აქსესუარები",
+    "slug": "bargis-aqsesuarebi",
+    "link": "https://rik.ge/product-category/bargis-aqsesuarebi/"
+   }
+  ],
+  "brands": [],
+  "attributes": [
+   {
+    "id": 2,
+    "name": "ბრენდი",
+    "taxonomy": "pa_brand",
+    "has_variations": false,
+    "terms": [
+     {
+      "id": 301,
+      "name": "Thule",
+      "slug": "thule-2"
+     }
+    ]
+   },
+   {
+    "id": 3,
+    "name": "ფერი",
+    "taxonomy": "pa_color",
+    "has_variations": false,
+    "terms": [
+     {
+      "id": 55,
+      "name": "ბეჟი",
+      "slug": "bezhi"
+     }
+    ]
+   }
+  ],
+  "variations": [],
+  "has_options": false,
+  "is_in_stock": true,
+  "is_purchasable": true,
+  "low_stock_remaining": 2,
+  "stock_availability": {
+   "text": "მხოლოდ 2 ცალია მარაგში",
+   "class": "in-stock"
+  }
+ }
+]

@@ -1,0 +1,810 @@
+[
+ {
+  "id": 2185,
+  "name": "ტუმბო რკინის კარკასით",
+  "slug": "%e1%83%a2%e1%83%a3%e1%83%9b%e1%83%91%e1%83%9d-%e1%83%a0%e1%83%99%e1%83%98%e1%83%9c%e1%83%98%e1%83%a1-%e1%83%99%e1%83%90%e1%83%a0%e1%83%99%e1%83%90%e1%83%a1%e1%83%98%e1%83%97",
+  "parent": 0,
+  "type": "simple",
+  "variation": "",
+  "permalink": "https://liva.ge/shop/karada/%e1%83%a2%e1%83%a3%e1%83%9b%e1%83%91%e1%83%9d-%e1%83%a0%e1%83%99%e1%83%98%e1%83%9c%e1%83%98%e1%83%a1-%e1%83%99%e1%83%90%e1%83%a0%e1%83%99%e1%83%90%e1%83%a1%e1%83%98%e1%83%97/",
+  "sku": "",
+  "on_sale": true,
+  "prices": {
+   "price": "19000",
+   "regular_price": "30000",
+   "sale_price": "19000",
+   "price_range": null,
+   "currency_code": "GEL",
+   "currency_symbol": "₾",
+   "currency_minor_unit": 2,
+   "currency_decimal_separator": ",",
+   "currency_thousand_separator": "",
+   "currency_prefix": "",
+   "currency_suffix": " ₾"
+  },
+  "categories": [
+   {
+    "id": 26,
+    "name": "კარადა",
+    "slug": "karada",
+    "link": "https://liva.ge/product-category/karada/"
+   },
+   {
+    "id": 34,
+    "name": "საძინებელი",
+    "slug": "sadzinebeli",
+    "link": "https://liva.ge/product-category/sadzinebeli/"
+   },
+   {
+    "id": 32,
+    "name": "შემოსასვლელი",
+    "slug": "shemosasvleli",
+    "link": "https://liva.ge/product-category/shemosasvleli/"
+   }
+  ],
+  "tags": [],
+  "brands": [],
+  "attributes": [],
+  "variations": [],
+  "grouped_products": [],
+  "has_options": false,
+  "is_purchasable": true,
+  "is_in_stock": true,
+  "is_on_backorder": false,
+  "low_stock_remaining": null,
+  "stock_availability": {
+   "text": "",
+   "class": "in-stock"
+  },
+  "sold_individually": false
+ },
+ {
+  "id": 2085,
+  "name": "ტრანსფორმერი მაგიდა",
+  "slug": "%e1%83%a2%e1%83%a0%e1%83%90%e1%83%9c%e1%83%a1%e1%83%a4%e1%83%9d%e1%83%a0%e1%83%9b%e1%83%94%e1%83%a0%e1%83%98-%e1%83%9b%e1%83%90%e1%83%92%e1%83%98%e1%83%93%e1%83%90",
+  "parent": 0,
+  "type": "variable",
+  "variation": "",
+  "permalink": "https://liva.ge/shop/magida/%e1%83%a2%e1%83%a0%e1%83%90%e1%83%9c%e1%83%a1%e1%83%a4%e1%83%9d%e1%83%a0%e1%83%9b%e1%83%94%e1%83%a0%e1%83%98-%e1%83%9b%e1%83%90%e1%83%92%e1%83%98%e1%83%93%e1%83%90/",
+  "sku": "",
+  "on_sale": true,
+  "prices": {
+   "price": "35000",
+   "regular_price": "50000",
+   "sale_price": "35000",
+   "price_range": null,
+   "currency_code": "GEL",
+   "currency_symbol": "₾",
+   "currency_minor_unit": 2,
+   "currency_decimal_separator": ",",
+   "currency_thousand_separator": "",
+   "currency_prefix": "",
+   "currency_suffix": " ₾"
+  },
+  "categories": [
+   {
+    "id": 33,
+    "name": "მაგიდა",
+    "slug": "magida",
+    "link": "https://liva.ge/product-category/magida/"
+   }
+  ],
+  "tags": [],
+  "brands": [],
+  "attributes": [
+   {
+    "id": 4,
+    "name": "ფერი",
+    "taxonomy": "pa_color",
+    "has_variations": true,
+    "terms": [
+     {
+      "id": 82,
+      "name": "ვენგე",
+      "slug": "%e1%83%95%e1%83%94%e1%83%9c%e1%83%92%e1%83%94"
+     },
+     {
+      "id": 77,
+      "name": "მუხა",
+      "slug": "naturalmeshe"
+     },
+     {
+      "id": 79,
+      "name": "სონომო",
+      "slug": "%e1%83%a1%e1%83%9d%e1%83%9c%e1%83%9d%e1%83%9b%e1%83%9d"
+     }
+    ]
+   }
+  ],
+  "variations": [
+   {
+    "id": 2105,
+    "attributes": [
+     {
+      "name": "ფერი",
+      "value": "%e1%83%95%e1%83%94%e1%83%9c%e1%83%92%e1%83%94"
+     }
+    ]
+   },
+   {
+    "id": 2106,
+    "attributes": [
+     {
+      "name": "ფერი",
+      "value": "naturalmeshe"
+     }
+    ]
+   },
+   {
+    "id": 2107,
+    "attributes": [
+     {
+      "name": "ფერი",
+      "value": "%e1%83%a1%e1%83%9d%e1%83%9c%e1%83%9d%e1%83%9b%e1%83%9d"
+     }
+    ]
+   }
+  ],
+  "grouped_products": [],
+  "has_options": true,
+  "is_purchasable": true,
+  "is_in_stock": true,
+  "is_on_backorder": false,
+  "low_stock_remaining": null,
+  "stock_availability": {
+   "text": "",
+   "class": "in-stock"
+  },
+  "sold_individually": false
+ },
+ {
+  "id": 2059,
+  "name": "მაგიდის ტუმბო",
+  "slug": "%e1%83%9b%e1%83%90%e1%83%92%e1%83%98%e1%83%93%e1%83%98%e1%83%a1-%e1%83%a2%e1%83%a3%e1%83%9b%e1%83%91%e1%83%9d",
+  "parent": 0,
+  "type": "variable",
+  "variation": "",
+  "permalink": "https://liva.ge/shop/komodi/%e1%83%9b%e1%83%90%e1%83%92%e1%83%98%e1%83%93%e1%83%98%e1%83%a1-%e1%83%a2%e1%83%a3%e1%83%9b%e1%83%91%e1%83%9d/",
+  "sku": "TM-475",
+  "on_sale": false,
+  "prices": {
+   "price": "30000",
+   "regular_price": "30000",
+   "sale_price": "30000",
+   "price_range": null,
+   "currency_code": "GEL",
+   "currency_symbol": "₾",
+   "currency_minor_unit": 2,
+   "currency_decimal_separator": ",",
+   "currency_thousand_separator": "",
+   "currency_prefix": "",
+   "currency_suffix": " ₾"
+  },
+  "categories": [
+   {
+    "id": 25,
+    "name": "კომოდი",
+    "slug": "komodi",
+    "link": "https://liva.ge/product-category/komodi/"
+   },
+   {
+    "id": 33,
+    "name": "მაგიდა",
+    "slug": "magida",
+    "link": "https://liva.ge/product-category/magida/"
+   }
+  ],
+  "tags": [],
+  "brands": [],
+  "attributes": [
+   {
+    "id": 4,
+    "name": "ფერი",
+    "taxonomy": "pa_color",
+    "has_variations": true,
+    "terms": [
+     {
+      "id": 80,
+      "name": "თეთრი",
+      "slug": "%e1%83%97%e1%83%94%e1%83%97%e1%83%a0%e1%83%98"
+     },
+     {
+      "id": 93,
+      "name": "თეთრი/სონომო",
+      "slug": "%e1%83%97%e1%83%94%e1%83%97%e1%83%a0%e1%83%98-%e1%83%a1%e1%83%9d%e1%83%9c%e1%83%9d%e1%83%9b%e1%83%9d"
+     },
+     {
+      "id": 92,
+      "name": "შავი/სონომო",
+      "slug": "%e1%83%a8%e1%83%90%e1%83%95%e1%83%98-%e1%83%a1%e1%83%9d%e1%83%9c%e1%83%9d%e1%83%9b%e1%83%9d"
+     }
+    ]
+   }
+  ],
+  "variations": [
+   {
+    "id": 2070,
+    "attributes": [
+     {
+      "name": "ფერი",
+      "value": "%e1%83%97%e1%83%94%e1%83%97%e1%83%a0%e1%83%98"
+     }
+    ]
+   },
+   {
+    "id": 2071,
+    "attributes": [
+     {
+      "name": "ფერი",
+      "value": "%e1%83%97%e1%83%94%e1%83%97%e1%83%a0%e1%83%98-%e1%83%a1%e1%83%9d%e1%83%9c%e1%83%9d%e1%83%9b%e1%83%9d"
+     }
+    ]
+   },
+   {
+    "id": 2072,
+    "attributes": [
+     {
+      "name": "ფერი",
+      "value": "%e1%83%a8%e1%83%90%e1%83%95%e1%83%98-%e1%83%a1%e1%83%9d%e1%83%9c%e1%83%9d%e1%83%9b%e1%83%9d"
+     }
+    ]
+   }
+  ],
+  "grouped_products": [],
+  "has_options": true,
+  "is_purchasable": true,
+  "is_in_stock": true,
+  "is_on_backorder": false,
+  "low_stock_remaining": null,
+  "stock_availability": {
+   "text": "",
+   "class": "in-stock"
+  },
+  "sold_individually": false
+ },
+ {
+  "id": 2020,
+  "name": "მაგიდა რკინის ფეხით",
+  "slug": "%e1%83%9b%e1%83%90%e1%83%92%e1%83%98%e1%83%93%e1%83%90-%e1%83%a0%e1%83%99%e1%83%98%e1%83%9c%e1%83%98%e1%83%a1-%e1%83%a4%e1%83%94%e1%83%ae%e1%83%98%e1%83%97",
+  "parent": 0,
+  "type": "variable",
+  "variation": "",
+  "permalink": "https://liva.ge/shop/magida/%e1%83%9b%e1%83%90%e1%83%92%e1%83%98%e1%83%93%e1%83%90-%e1%83%a0%e1%83%99%e1%83%98%e1%83%9c%e1%83%98%e1%83%a1-%e1%83%a4%e1%83%94%e1%83%ae%e1%83%98%e1%83%97/",
+  "sku": "STT-1201",
+  "on_sale": true,
+  "prices": {
+   "price": "30000",
+   "regular_price": "35000",
+   "sale_price": "30000",
+   "price_range": null,
+   "currency_code": "GEL",
+   "currency_symbol": "₾",
+   "currency_minor_unit": 2,
+   "currency_decimal_separator": ",",
+   "currency_thousand_separator": "",
+   "currency_prefix": "",
+   "currency_suffix": " ₾"
+  },
+  "categories": [
+   {
+    "id": 33,
+    "name": "მაგიდა",
+    "slug": "magida",
+    "link": "https://liva.ge/product-category/magida/"
+   }
+  ],
+  "tags": [],
+  "brands": [],
+  "attributes": [
+   {
+    "id": 4,
+    "name": "ფერი",
+    "taxonomy": "pa_color",
+    "has_variations": true,
+    "terms": [
+     {
+      "id": 80,
+      "name": "თეთრი",
+      "slug": "%e1%83%97%e1%83%94%e1%83%97%e1%83%a0%e1%83%98"
+     },
+     {
+      "id": 79,
+      "name": "სონომო",
+      "slug": "%e1%83%a1%e1%83%9d%e1%83%9c%e1%83%9d%e1%83%9b%e1%83%9d"
+     },
+     {
+      "id": 92,
+      "name": "შავი/სონომო",
+      "slug": "%e1%83%a8%e1%83%90%e1%83%95%e1%83%98-%e1%83%a1%e1%83%9d%e1%83%9c%e1%83%9d%e1%83%9b%e1%83%9d"
+     }
+    ]
+   },
+   {
+    "id": 5,
+    "name": "რკინა",
+    "taxonomy": "pa_რკინა",
+    "has_variations": true,
+    "terms": [
+     {
+      "id": 91,
+      "name": "თეთრი",
+      "slug": "%e1%83%97%e1%83%94%e1%83%97%e1%83%a0%e1%83%98"
+     },
+     {
+      "id": 90,
+      "name": "შავი",
+      "slug": "%e1%83%a8%e1%83%90%e1%83%95%e1%83%98"
+     }
+    ]
+   }
+  ],
+  "variations": [
+   {
+    "id": 2054,
+    "attributes": [
+     {
+      "name": "ფერი",
+      "value": "%e1%83%97%e1%83%94%e1%83%97%e1%83%a0%e1%83%98"
+     },
+     {
+      "name": "რკინა",
+      "value": null
+     }
+    ]
+   },
+   {
+    "id": 2055,
+    "attributes": [
+     {
+      "name": "ფერი",
+      "value": "%e1%83%a1%e1%83%9d%e1%83%9c%e1%83%9d%e1%83%9b%e1%83%9d"
+     },
+     {
+      "name": "რკინა",
+      "value": null
+     }
+    ]
+   },
+   {
+    "id": 2056,
+    "attributes": [
+     {
+      "name": "ფერი",
+      "value": "%e1%83%a8%e1%83%90%e1%83%95%e1%83%98-%e1%83%a1%e1%83%9d%e1%83%9c%e1%83%9d%e1%83%9b%e1%83%9d"
+     },
+     {
+      "name": "რკინა",
+      "value": null
+     }
+    ]
+   }
+  ],
+  "grouped_products": [],
+  "has_options": true,
+  "is_purchasable": true,
+  "is_in_stock": true,
+  "is_on_backorder": false,
+  "low_stock_remaining": null,
+  "stock_availability": {
+   "text": "",
+   "class": "in-stock"
+  },
+  "sold_individually": false
+ },
+ {
+  "id": 2001,
+  "name": "TV კედელი 340სმ",
+  "slug": "tv-%e1%83%99%e1%83%94%e1%83%93%e1%83%94%e1%83%9a%e1%83%98-340%e1%83%a1%e1%83%9b",
+  "parent": 0,
+  "type": "variable",
+  "variation": "",
+  "permalink": "https://liva.ge/shop/tv_kedeli/tv-%e1%83%99%e1%83%94%e1%83%93%e1%83%94%e1%83%9a%e1%83%98-340%e1%83%a1%e1%83%9b/",
+  "sku": "TVW-340",
+  "on_sale": true,
+  "prices": {
+   "price": "130000",
+   "regular_price": "150000",
+   "sale_price": "130000",
+   "price_range": null,
+   "currency_code": "GEL",
+   "currency_symbol": "₾",
+   "currency_minor_unit": 2,
+   "currency_decimal_separator": ",",
+   "currency_thousand_separator": "",
+   "currency_prefix": "",
+   "currency_suffix": " ₾"
+  },
+  "categories": [
+   {
+    "id": 35,
+    "name": "TV კედელი",
+    "slug": "tv_kedeli",
+    "link": "https://liva.ge/product-category/tv_kedeli/"
+   }
+  ],
+  "tags": [],
+  "brands": [],
+  "attributes": [
+   {
+    "id": 4,
+    "name": "ფერი",
+    "taxonomy": "pa_color",
+    "has_variations": true,
+    "terms": [
+     {
+      "id": 88,
+      "name": "ანტრაციტი/უდი",
+      "slug": "%e1%83%90%e1%83%9c%e1%83%a2%e1%83%a0%e1%83%90%e1%83%aa%e1%83%98%e1%83%a2%e1%83%98-%e1%83%a3%e1%83%93%e1%83%98"
+     },
+     {
+      "id": 89,
+      "name": "შავი/თეთრი",
+      "slug": "%e1%83%a8%e1%83%90%e1%83%95%e1%83%98-%e1%83%97%e1%83%94%e1%83%97%e1%83%a0%e1%83%98"
+     }
+    ]
+   }
+  ],
+  "variations": [
+   {
+    "id": 2017,
+    "attributes": [
+     {
+      "name": "ფერი",
+      "value": "%e1%83%90%e1%83%9c%e1%83%a2%e1%83%a0%e1%83%90%e1%83%aa%e1%83%98%e1%83%a2%e1%83%98-%e1%83%a3%e1%83%93%e1%83%98"
+     }
+    ]
+   },
+   {
+    "id": 2018,
+    "attributes": [
+     {
+      "name": "ფერი",
+      "value": "%e1%83%a8%e1%83%90%e1%83%95%e1%83%98-%e1%83%97%e1%83%94%e1%83%97%e1%83%a0%e1%83%98"
+     }
+    ]
+   }
+  ],
+  "grouped_products": [],
+  "has_options": true,
+  "is_purchasable": true,
+  "is_in_stock": true,
+  "is_on_backorder": false,
+  "low_stock_remaining": null,
+  "stock_availability": {
+   "text": "",
+   "class": "in-stock"
+  },
+  "sold_individually": false
+ },
+ {
+  "id": 1985,
+  "name": "ტელევიზორის მაგიდა 100სმ",
+  "slug": "%e1%83%a2%e1%83%94%e1%83%9a%e1%83%94%e1%83%95%e1%83%98%e1%83%96%e1%83%9d%e1%83%a0%e1%83%98%e1%83%a1-%e1%83%9b%e1%83%90%e1%83%92%e1%83%98%e1%83%93%e1%83%90-100%e1%83%a1%e1%83%9b-2",
+  "parent": 0,
+  "type": "variable",
+  "variation": "",
+  "permalink": "https://liva.ge/shop/tv_kedeli/%e1%83%a2%e1%83%94%e1%83%9a%e1%83%94%e1%83%95%e1%83%98%e1%83%96%e1%83%9d%e1%83%a0%e1%83%98%e1%83%a1-%e1%83%9b%e1%83%90%e1%83%92%e1%83%98%e1%83%93%e1%83%90-100%e1%83%a1%e1%83%9b-2/",
+  "sku": "TV-100U",
+  "on_sale": true,
+  "prices": {
+   "price": "15000",
+   "regular_price": "26000",
+   "sale_price": "15000",
+   "price_range": null,
+   "currency_code": "GEL",
+   "currency_symbol": "₾",
+   "currency_minor_unit": 2,
+   "currency_decimal_separator": ",",
+   "currency_thousand_separator": "",
+   "currency_prefix": "",
+   "currency_suffix": " ₾"
+  },
+  "categories": [
+   {
+    "id": 35,
+    "name": "TV კედელი",
+    "slug": "tv_kedeli",
+    "link": "https://liva.ge/product-category/tv_kedeli/"
+   }
+  ],
+  "tags": [],
+  "brands": [],
+  "attributes": [
+   {
+    "id": 4,
+    "name": "ფერი",
+    "taxonomy": "pa_color",
+    "has_variations": true,
+    "terms": [
+     {
+      "id": 80,
+      "name": "თეთრი",
+      "slug": "%e1%83%97%e1%83%94%e1%83%97%e1%83%a0%e1%83%98"
+     },
+     {
+      "id": 79,
+      "name": "სონომო",
+      "slug": "%e1%83%a1%e1%83%9d%e1%83%9c%e1%83%9d%e1%83%9b%e1%83%9d"
+     },
+     {
+      "id": 87,
+      "name": "შავი",
+      "slug": "%e1%83%a8%e1%83%90%e1%83%95%e1%83%98"
+     }
+    ]
+   }
+  ],
+  "variations": [
+   {
+    "id": 1997,
+    "attributes": [
+     {
+      "name": "ფერი",
+      "value": "%e1%83%97%e1%83%94%e1%83%97%e1%83%a0%e1%83%98"
+     }
+    ]
+   },
+   {
+    "id": 1998,
+    "attributes": [
+     {
+      "name": "ფერი",
+      "value": "%e1%83%a1%e1%83%9d%e1%83%9c%e1%83%9d%e1%83%9b%e1%83%9d"
+     }
+    ]
+   },
+   {
+    "id": 1999,
+    "attributes": [
+     {
+      "name": "ფერი",
+      "value": "%e1%83%a8%e1%83%90%e1%83%95%e1%83%98"
+     }
+    ]
+   }
+  ],
+  "grouped_products": [],
+  "has_options": true,
+  "is_purchasable": true,
+  "is_in_stock": true,
+  "is_on_backorder": false,
+  "low_stock_remaining": null,
+  "stock_availability": {
+   "text": "",
+   "class": "in-stock"
+  },
+  "sold_individually": false
+ },
+ {
+  "id": 1961,
+  "name": "ტელევიზორის მაგიდა 200სმ",
+  "slug": "%e1%83%a2%e1%83%94%e1%83%9a%e1%83%94%e1%83%95%e1%83%98%e1%83%96%e1%83%9d%e1%83%a0%e1%83%98%e1%83%a1-%e1%83%9b%e1%83%90%e1%83%92%e1%83%98%e1%83%93%e1%83%90-200%e1%83%a1%e1%83%9b",
+  "parent": 0,
+  "type": "variable",
+  "variation": "",
+  "permalink": "https://liva.ge/shop/tv_kedeli/%e1%83%a2%e1%83%94%e1%83%9a%e1%83%94%e1%83%95%e1%83%98%e1%83%96%e1%83%9d%e1%83%a0%e1%83%98%e1%83%a1-%e1%83%9b%e1%83%90%e1%83%92%e1%83%98%e1%83%93%e1%83%90-200%e1%83%a1%e1%83%9b/",
+  "sku": "TV-200",
+  "on_sale": true,
+  "prices": {
+   "price": "34000",
+   "regular_price": "50000",
+   "sale_price": "34000",
+   "price_range": {
+    "min_amount": "34000",
+    "max_amount": "39000"
+   },
+   "currency_code": "GEL",
+   "currency_symbol": "₾",
+   "currency_minor_unit": 2,
+   "currency_decimal_separator": ",",
+   "currency_thousand_separator": "",
+   "currency_prefix": "",
+   "currency_suffix": " ₾"
+  },
+  "categories": [
+   {
+    "id": 35,
+    "name": "TV კედელი",
+    "slug": "tv_kedeli",
+    "link": "https://liva.ge/product-category/tv_kedeli/"
+   }
+  ],
+  "tags": [],
+  "brands": [],
+  "attributes": [
+   {
+    "id": 4,
+    "name": "ფერი",
+    "taxonomy": "pa_color",
+    "has_variations": true,
+    "terms": [
+     {
+      "id": 81,
+      "name": "ბეტონი",
+      "slug": "%e1%83%91%e1%83%94%e1%83%a2%e1%83%9d%e1%83%9c%e1%83%98"
+     },
+     {
+      "id": 83,
+      "name": "გრანიტი",
+      "slug": "%e1%83%92%e1%83%a0%e1%83%90%e1%83%9c%e1%83%98%e1%83%a2%e1%83%98"
+     },
+     {
+      "id": 82,
+      "name": "ვენგე",
+      "slug": "%e1%83%95%e1%83%94%e1%83%9c%e1%83%92%e1%83%94"
+     },
+     {
+      "id": 80,
+      "name": "თეთრი",
+      "slug": "%e1%83%97%e1%83%94%e1%83%97%e1%83%a0%e1%83%98"
+     }
+    ]
+   }
+  ],
+  "variations": [
+   {
+    "id": 1979,
+    "attributes": [
+     {
+      "name": "ფერი",
+      "value": "%e1%83%91%e1%83%94%e1%83%a2%e1%83%9d%e1%83%9c%e1%83%98"
+     }
+    ]
+   },
+   {
+    "id": 1980,
+    "attributes": [
+     {
+      "name": "ფერი",
+      "value": "%e1%83%92%e1%83%a0%e1%83%90%e1%83%9c%e1%83%98%e1%83%a2%e1%83%98"
+     }
+    ]
+   },
+   {
+    "id": 1981,
+    "attributes": [
+     {
+      "name": "ფერი",
+      "value": "%e1%83%95%e1%83%94%e1%83%9c%e1%83%92%e1%83%94"
+     }
+    ]
+   },
+   {
+    "id": 1982,
+    "attributes": [
+     {
+      "name": "ფერი",
+      "value": "%e1%83%97%e1%83%94%e1%83%97%e1%83%a0%e1%83%98"
+     }
+    ]
+   }
+  ],
+  "grouped_products": [],
+  "has_options": true,
+  "is_purchasable": true,
+  "is_in_stock": true,
+  "is_on_backorder": false,
+  "low_stock_remaining": null,
+  "stock_availability": {
+   "text": "",
+   "class": "in-stock"
+  },
+  "sold_individually": false
+ },
+ {
+  "id": 1938,
+  "name": "ტელევიზორის მაგიდა 120სმ",
+  "slug": "%e1%83%a2%e1%83%94%e1%83%9a%e1%83%94%e1%83%95%e1%83%98%e1%83%96%e1%83%9d%e1%83%a0%e1%83%98%e1%83%a1-%e1%83%9b%e1%83%90%e1%83%92%e1%83%98%e1%83%93%e1%83%90-120%e1%83%a1%e1%83%9b",
+  "parent": 0,
+  "type": "variable",
+  "variation": "",
+  "permalink": "https://liva.ge/shop/tv_kedeli/%e1%83%a2%e1%83%94%e1%83%9a%e1%83%94%e1%83%95%e1%83%98%e1%83%96%e1%83%9d%e1%83%a0%e1%83%98%e1%83%a1-%e1%83%9b%e1%83%90%e1%83%92%e1%83%98%e1%83%93%e1%83%90-120%e1%83%a1%e1%83%9b/",
+  "sku": "TV-120",
+  "on_sale": true,
+  "prices": {
+   "price": "25000",
+   "regular_price": "37000",
+   "sale_price": "25000",
+   "price_range": {
+    "min_amount": "25000",
+    "max_amount": "27000"
+   },
+   "currency_code": "GEL",
+   "currency_symbol": "₾",
+   "currency_minor_unit": 2,
+   "currency_decimal_separator": ",",
+   "currency_thousand_separator": "",
+   "currency_prefix": "",
+   "currency_suffix": " ₾"
+  },
+  "categories": [
+   {
+    "id": 35,
+    "name": "TV კედელი",
+    "slug": "tv_kedeli",
+    "link": "https://liva.ge/product-category/tv_kedeli/"
+   }
+  ],
+  "tags": [],
+  "brands": [],
+  "attributes": [
+   {
+    "id": 4,
+    "name": "ფერი",
+    "taxonomy": "pa_color",
+    "has_variations": true,
+    "terms": [
+     {
+      "id": 81,
+      "name": "ბეტონი",
+      "slug": "%e1%83%91%e1%83%94%e1%83%a2%e1%83%9d%e1%83%9c%e1%83%98"
+     },
+     {
+      "id": 83,
+      "name": "გრანიტი",
+      "slug": "%e1%83%92%e1%83%a0%e1%83%90%e1%83%9c%e1%83%98%e1%83%a2%e1%83%98"
+     },
+     {
+      "id": 82,
+      "name": "ვენგე",
+      "slug": "%e1%83%95%e1%83%94%e1%83%9c%e1%83%92%e1%83%94"
+     },
+     {
+      "id": 80,
+      "name": "თეთრი",
+      "slug": "%e1%83%97%e1%83%94%e1%83%97%e1%83%a0%e1%83%98"
+     }
+    ]
+   }
+  ],
+  "variations": [
+   {
+    "id": 1956,
+    "attributes": [
+     {
+      "name": "ფერი",
+      "value": "%e1%83%91%e1%83%94%e1%83%a2%e1%83%9d%e1%83%9c%e1%83%98"
+     }
+    ]
+   },
+   {
+    "id": 1957,
+    "attributes": [
+     {
+      "name": "ფერი",
+      "value": "%e1%83%92%e1%83%a0%e1%83%90%e1%83%9c%e1%83%98%e1%83%a2%e1%83%98"
+     }
+    ]
+   },
+   {
+    "id": 1958,
+    "attributes": [
+     {
+      "name": "ფერი",
+      "value": "%e1%83%95%e1%83%94%e1%83%9c%e1%83%92%e1%83%94"
+     }
+    ]
+   },
+   {
+    "id": 1959,
+    "attributes": [
+     {
+      "name": "ფერი",
+      "value": "%e1%83%97%e1%83%94%e1%83%97%e1%83%a0%e1%83%98"
+     }
+    ]
+   }
+  ],
+  "grouped_products": [],
+  "has_options": true,
+  "is_purchasable": true,
+  "is_in_stock": true,
+  "is_on_backorder": false,
+  "low_stock_remaining": null,
+  "stock_availability": {
+   "text": "",
+   "class": "in-stock"
+  },
+  "sold_individually": false
+ }
+]

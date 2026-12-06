@@ -1,0 +1,271 @@
+[
+ {
+  "id": 22484,
+  "name": "კასრი",
+  "type": "simple",
+  "permalink": "https://ravachuqo.ge/product/kasri/",
+  "sku": "",
+  "on_sale": false,
+  "prices": {
+   "price": "35",
+   "regular_price": "35",
+   "sale_price": "35",
+   "price_range": null,
+   "currency_code": "GEL",
+   "currency_symbol": "₾",
+   "currency_minor_unit": 0,
+   "currency_decimal_separator": ".",
+   "currency_thousand_separator": ",",
+   "currency_prefix": "",
+   "currency_suffix": "₾"
+  },
+  "categories": [],
+  "brands": [],
+  "attributes": [],
+  "variations": [],
+  "has_options": false,
+  "is_in_stock": true,
+  "is_purchasable": true,
+  "low_stock_remaining": null,
+  "stock_availability": {
+   "text": "",
+   "class": "in-stock"
+  }
+ },
+ {
+  "id": 22461,
+  "name": "ალუმინის ფურცლის პრემიუმ სავიზიტო ბარათი სასურველი დიზაინით",
+  "type": "simple",
+  "permalink": "https://ravachuqo.ge/product/aluminis-phurtslis-premium-savizito-barathi-sasurveli-dizainith/",
+  "sku": "",
+  "on_sale": false,
+  "prices": {
+   "price": "10",
+   "regular_price": "10",
+   "sale_price": "10",
+   "price_range": null,
+   "currency_code": "GEL",
+   "currency_symbol": "₾",
+   "currency_minor_unit": 0,
+   "currency_decimal_separator": ".",
+   "currency_thousand_separator": ",",
+   "currency_prefix": "",
+   "currency_suffix": "₾"
+  },
+  "categories": [],
+  "brands": [],
+  "attributes": [],
+  "variations": [],
+  "has_options": false,
+  "is_in_stock": true,
+  "is_purchasable": true,
+  "low_stock_remaining": null,
+  "stock_availability": {
+   "text": "",
+   "class": "in-stock"
+  }
+ },
+ {
+  "id": 22437,
+  "name": "მოგზაურობის მოსანიშნი მსოფლიო რუკა",
+  "type": "simple",
+  "permalink": "https://ravachuqo.ge/product/mogzaurobis-mosanishni-msophlio-ruka/",
+  "sku": "",
+  "on_sale": false,
+  "prices": {
+   "price": "700",
+   "regular_price": "700",
+   "sale_price": "700",
+   "price_range": null,
+   "currency_code": "GEL",
+   "currency_symbol": "₾",
+   "currency_minor_unit": 0,
+   "currency_decimal_separator": ".",
+   "currency_thousand_separator": ",",
+   "currency_prefix": "",
+   "currency_suffix": "₾"
+  },
+  "categories": [
+   {
+    "id": 294,
+    "name": "დაბადების დღის საჩუქრები",
+    "slug": "dabadebis-dghis-sachuqrebi",
+    "link": "https://ravachuqo.ge/product-category/khelnakethi-sachuqari/dabadebis-dghis-sachuqrebi/"
+   },
+   {
+    "id": 242,
+    "name": "კედლის დეკორაცია",
+    "slug": "kedlis-dekoratsia",
+    "link": "https://ravachuqo.ge/product-category/sakhli-da-satskhovrebeli/kedlis-dekoratsia/"
+   },
+   {
+    "id": 1525,
+    "name": "ხის ნამუშევრები",
+    "slug": "wooden-items",
+    "link": "https://ravachuqo.ge/product-category/wooden-items/"
+   }
+  ],
+  "brands": [],
+  "attributes": [],
+  "variations": [],
+  "has_options": false,
+  "is_in_stock": true,
+  "is_purchasable": true,
+  "low_stock_remaining": null,
+  "stock_availability": {
+   "text": "",
+   "class": "in-stock"
+  }
+ },
+ {
+  "id": 22418,
+  "name": "მანქანის სადგამი ორგმინის დეკორაციით",
+  "type": "variable",
+  "permalink": "https://ravachuqo.ge/product/manqanis-sadgami-orgminis-dekoratsiith/",
+  "sku": "",
+  "on_sale": false,
+  "prices": {
+   "price": "110",
+   "regular_price": "110",
+   "sale_price": "110",
+   "price_range": {
+    "min_amount": "110",
+    "max_amount": "135"
+   },
+   "currency_code": "GEL",
+   "currency_symbol": "₾",
+   "currency_minor_unit": 0,
+   "currency_decimal_separator": ".",
+   "currency_thousand_separator": ",",
+   "currency_prefix": "",
+   "currency_suffix": "₾"
+  },
+  "categories": [
+   {
+    "id": 299,
+    "name": "სამაგიდე საჩუქრები",
+    "slug": "samagide-sachuqrebi",
+    "link": "https://ravachuqo.ge/product-category/khelnakethi-sachuqari/samagide-sachuqrebi/"
+   },
+   {
+    "id": 249,
+    "name": "სანათები",
+    "slug": "sanathebi",
+    "link": "https://ravachuqo.ge/product-category/sakhli-da-satskhovrebeli/sanathebi/"
+   }
+  ],
+  "brands": [],
+  "attributes": [
+   {
+    "id": 0,
+    "name": "აირჩიე",
+    "taxonomy": null,
+    "has_variations": true,
+    "terms": [
+     {
+      "id": 0,
+      "name": "განათებით",
+      "slug": "განათებით"
+     },
+     {
+      "id": 0,
+      "name": "განათების გარეშე",
+      "slug": "განათების გარეშე"
+     }
+    ]
+   }
+  ],
+  "variations": [
+   {
+    "id": 22420,
+    "attributes": [
+     {
+      "name": "აირჩიე",
+      "value": "განათების გარეშე"
+     }
+    ]
+   },
+   {
+    "id": 22421,
+    "attributes": [
+     {
+      "name": "აირჩიე",
+      "value": "განათებით"
+     }
+    ]
+   }
+  ],
+  "has_options": true,
+  "is_in_stock": true,
+  "is_purchasable": true,
+  "low_stock_remaining": null,
+  "stock_availability": {
+   "text": "",
+   "class": "in-stock"
+  }
+ },
+ {
+  "id": 22404,
+  "name": "მოტოციკლის სანომრე ნიშანი",
+  "type": "simple",
+  "permalink": "https://ravachuqo.ge/product/mototsiklis-sanomre-nishani/",
+  "sku": "",
+  "on_sale": false,
+  "prices": {
+   "price": "35",
+   "regular_price": "35",
+   "sale_price": "35",
+   "price_range": null,
+   "currency_code": "GEL",
+   "currency_symbol": "₾",
+   "currency_minor_unit": 0,
+   "currency_decimal_separator": ".",
+   "currency_thousand_separator": ",",
+   "currency_prefix": "",
+   "currency_suffix": "₾"
+  },
+  "categories": [
+   {
+    "id": 291,
+    "name": "ბავშვის საჩუქრები",
+    "slug": "bavshvis-sachuqrebi",
+    "link": "https://ravachuqo.ge/product-category/khelnakethi-sachuqari/bavshvis-sachuqrebi/"
+   },
+   {
+    "id": 294,
+    "name": "დაბადების დღის საჩუქრები",
+    "slug": "dabadebis-dghis-sachuqrebi",
+    "link": "https://ravachuqo.ge/product-category/khelnakethi-sachuqari/dabadebis-dghis-sachuqrebi/"
+   },
+   {
+    "id": 293,
+    "name": "საიუბილეო საჩუქრები",
+    "slug": "saiubileo-sachuqrebi",
+    "link": "https://ravachuqo.ge/product-category/khelnakethi-sachuqari/saiubileo-sachuqrebi/"
+   },
+   {
+    "id": 290,
+    "name": "საჩუქრები კაცისთვის",
+    "slug": "sachuqrebi-katsisthvis",
+    "link": "https://ravachuqo.ge/product-category/khelnakethi-sachuqari/sachuqrebi-katsisthvis/"
+   },
+   {
+    "id": 289,
+    "name": "საჩუქრები ქალისთვის",
+    "slug": "sachuqrebi-qalisthvis",
+    "link": "https://ravachuqo.ge/product-category/sachuqrebi-qalisthvis/"
+   }
+  ],
+  "brands": [],
+  "attributes": [],
+  "variations": [],
+  "has_options": false,
+  "is_in_stock": true,
+  "is_purchasable": true,
+  "low_stock_remaining": null,
+  "stock_availability": {
+   "text": "ხელმისაწვდომია წინასწარი შეკვეთისათვის",
+   "class": "available-on-backorder"
+  }
+ }
+]

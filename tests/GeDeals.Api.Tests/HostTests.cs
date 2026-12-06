@@ -2,6 +2,7 @@ using System.Net;
 using System.Net.Http.Json;
 using GeDeals.Core.Config;
 using GeDeals.Core.Data;
+using GeDeals.Core.Shops;
 using Microsoft.AspNetCore.Builder;
 using Microsoft.AspNetCore.Hosting;
 using Microsoft.AspNetCore.Mvc.Testing;
@@ -32,7 +33,7 @@ public class HostTests(ApiFactory factory) : IClassFixture<ApiFactory>
     [Fact]
     public void No_source_file_is_ignored_by_git()
     {
-        var git = new System.Diagnostics.ProcessStartInfo("git", "ls-files -o -i --exclude-standard -- src tests web/src web/tests web/dev")
+        var git = new System.Diagnostics.ProcessStartInfo("git", "ls-files -o -i --exclude-standard -- src tests extension web/src web/tests web/dev")
         {
             WorkingDirectory = ProjectPaths.Root, RedirectStandardOutput = true,
         };
@@ -50,7 +51,7 @@ public class HostTests(ApiFactory factory) : IClassFixture<ApiFactory>
         using var scope = factory.Services.CreateScope();
         var db = scope.ServiceProvider.GetRequiredService<AppDbContext>();
         Assert.Equal(factory.Database.Name, db.Database.GetDbConnection().Database);
-        Assert.Equal(10, await db.Sources.CountAsync());
+        Assert.Equal(23 + ShopSites.All.Count, await db.Sources.CountAsync());
     }
 
     [Theory]

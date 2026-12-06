@@ -59,11 +59,20 @@ public class Alert
     public long? ListingId { get; set; }
     public Listing? Listing { get; set; }
     public string? SourceCode { get; set; }
-    /// <summary>Health alerts: refused, rateLimited, failed or empty. The web app translates it.</summary>
+    /// <summary>Health alerts: refused, rateLimited, failed or empty. The web app writes the sentence.</summary>
     public string? Code { get; set; }
-    /// <summary>Deal alerts: why, so that the web app can say it in the chosen language.</summary>
+    /// <summary>Deal alerts: why, so that the web app can write the sentence.</summary>
     public List<Reason> Reasons { get; set; } = [];
     /// <summary>As sent to Telegram.</summary>
     public required string Text { get; set; }
     public DateTimeOffset? SentAt { get; set; }
+    // Shop finds only.
+    public int? ShopTargetId { get; set; }
+    public ShopTarget? ShopTarget { get; set; }
+    public long? ShopItemId { get; set; }
+    public ShopItem? ShopItem { get; set; }
+    public DateTimeOffset? SeenAt { get; set; }
+    /// <summary>The purchase that a message of "Hold or sell" is about (docs/PLAN_0.9.md, section 6.3). It also tells that it was told.</summary>
+    public int? FlipId { get; set; }
+    public Flip? Flip { get; set; }
 }

@@ -13,6 +13,7 @@ using Microsoft.AspNetCore.Mvc.Testing;
 using Microsoft.AspNetCore.TestHost;
 using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
+using Microsoft.Extensions.DependencyInjection.Extensions;
 
 namespace GeDeals.Api.Tests;
 
@@ -31,6 +32,8 @@ public class ApiFactory : WebApplicationFactory<Program>, IAsyncLifetime
     private readonly string _folder = Path.Combine(Path.GetTempPath(), "ge-deals-tests", Guid.NewGuid().ToString("N"));
 
     public bool WithWorker { get; set; }
+    /// <summary>The plan for the shops too. Without it nothing of a shop is ever due.</summary>
+    public bool WithShops { get; set; }
     public string PgDump { get; set; } = Backup.PgDump;
     public string Backups => Path.Combine(_folder, "backups");
     public TestDatabase Database { get; } = new();
@@ -56,6 +59,8 @@ public class ApiFactory : WebApplicationFactory<Program>, IAsyncLifetime
         {
             if (!WithWorker)
                 services.Remove(services.Single(s => s.ImplementationType == typeof(CollectionWorker)));
+            if (!WithShops)
+                services.RemoveAll<IShopConnector>();
             services.AddSingleton<TimeProvider>(Clock);
             services.AddSingleton(new RawStore(Path.Combine(_folder, "raw")));
             services.AddSingleton(new Backup(Backups, PgDump, Database.ConnectionString));

@@ -2,6 +2,7 @@ using System.Net;
 using GeDeals.Collectors.Http;
 using GeDeals.Core.Config;
 using GeDeals.Core.Contracts;
+using GeDeals.Core.Shops;
 using Microsoft.Extensions.DependencyInjection;
 
 namespace GeDeals.Collectors;
@@ -13,17 +14,21 @@ public static class CollectorsRegistration
         services.AddHttpClient(SiteClient.HttpClientName, http =>
             {
                 http.Timeout = TimeSpan.FromSeconds(30);
+                http.MaxResponseContentBufferSize = 10 * 1024 * 1024; // the largest answer seen has 4.3 MB
                 // The same plain browser headers as in docs/research/georgian-sites.md.
                 http.DefaultRequestHeaders.TryAddWithoutValidation("User-Agent",
                     "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36");
                 http.DefaultRequestHeaders.TryAddWithoutValidation("Accept", "*/*");
             })
-            .ConfigurePrimaryHttpMessageHandler(() => new SocketsHttpHandler
+            .ConfigurePrimaryHttpMessageHandler(services => new SocketsHttpHandler
             {
                 UseCookies = false, AllowAutoRedirect = false, AutomaticDecompression = DecompressionMethods.All,
+                // A proxy would look for the address by itself.
+                UseProxy = false, ConnectCallback = services.GetRequiredService<SafeAddresses>().ConnectAsync,
             })
             .RemoveAllLoggers();
 
+        services.AddSingleton(_ => new SafeAddresses());
         services.AddSingleton<SiteLimiter>();
         services.AddSingleton(_ => new RawStore(ProjectPaths.RawData));
         services.AddSingleton<ISiteConnector, MyAutoConnector>();
@@ -33,11 +38,19 @@ public static class CollectorsRegistration
         services.AddSingleton<ISiteConnector, MyHomeConnector>();
         services.AddSingleton<ISiteConnector, AutoPapaConnector>();
         services.AddSingleton<ISiteConnector, GancxadebebiConnector>();
+        foreach (var site in ShopReader.Sites)
+            services.AddSingleton(site);
+        foreach (var row in ShopSites.All)
+            services.AddSingleton<IShopConnector>(new ShopSystemConnector(row));
         services.AddScoped<SiteClient>();
         services.AddScoped<SiteCategories>();
         services.AddScoped<PageReader>();
         services.AddScoped<ICollectionService, CollectionService>();
         services.AddScoped<ILiveCheckService, LiveCheckService>();
+        services.AddScoped<IPageImportService, PageImporter>();
+        services.AddScoped<IShopReader, ShopReader>();
+        services.AddScoped<IShopLookService, ShopLooker>();
+        services.AddScoped<IShopPageImportService, ShopPageImporter>();
         services.AddScoped<IEvidenceCollector, EvidenceCollector>();
         services.AddScoped<IRateService, RateService>();
         return services;

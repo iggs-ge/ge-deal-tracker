@@ -1,0 +1,203 @@
+{
+ "products": [
+  {
+   "id": 15574217982266,
+   "title": "Firefly Wedding, Vol. 4",
+   "handle": "firefly-wedding-vol-4",
+   "vendor": "Mikiri - Manga, Comics and Pokemon TCG Store",
+   "product_type": "Manga",
+   "tags": [
+    "Manga"
+   ],
+   "updated_at": "2026-12-04T21:24:32+04:00",
+   "options": [
+    {
+     "name": "Title",
+     "position": 1,
+     "values": [
+      "Default Title"
+     ]
+    }
+   ],
+   "variants": [
+    {
+     "id": 68191066980666,
+     "title": "Default Title",
+     "option1": "Default Title",
+     "option2": null,
+     "option3": null,
+     "sku": null,
+     "requires_shipping": true,
+     "taxable": false,
+     "available": true,
+     "price": "39.00",
+     "grams": 0,
+     "compare_at_price": null,
+     "position": 1,
+     "product_id": 15574217982266,
+     "created_at": "2026-12-04T21:15:29+04:00",
+     "updated_at": "2026-12-04T21:24:32+04:00"
+    }
+   ]
+  },
+  {
+   "id": 15574217916730,
+   "title": "Firefly Wedding, Vol. 2",
+   "handle": "firefly-wedding-vol-2",
+   "vendor": "Mikiri - Manga, Comics and Pokemon TCG Store",
+   "product_type": "Manga",
+   "tags": [],
+   "updated_at": "2026-12-04T21:24:32+04:00",
+   "options": [
+    {
+     "name": "Title",
+     "position": 1,
+     "values": [
+      "Default Title"
+     ]
+    }
+   ],
+   "variants": [
+    {
+     "id": 68191066915130,
+     "title": "Default Title",
+     "option1": "Default Title",
+     "option2": null,
+     "option3": null,
+     "sku": null,
+     "requires_shipping": true,
+     "taxable": false,
+     "available": true,
+     "price": "39.00",
+     "grams": 0,
+     "compare_at_price": null,
+     "position": 1,
+     "product_id": 15574217916730,
+     "created_at": "2026-12-04T21:15:27+04:00",
+     "updated_at": "2026-12-04T21:24:32+04:00"
+    }
+   ]
+  },
+  {
+   "id": 15574217851194,
+   "title": "The Batman Who Laughs: The Deluxe Edition",
+   "handle": "the-batman-who-laughs-the-deluxe-edition",
+   "vendor": "Mikiri - Manga, Comics and Pokemon TCG Store",
+   "product_type": "Comics",
+   "tags": [
+    "Comics",
+    "DC"
+   ],
+   "updated_at": "2026-12-04T21:24:32+04:00",
+   "options": [
+    {
+     "name": "Title",
+     "position": 1,
+     "values": [
+      "Default Title"
+     ]
+    }
+   ],
+   "variants": [
+    {
+     "id": 68191066816826,
+     "title": "Default Title",
+     "option1": "Default Title",
+     "option2": null,
+     "option3": null,
+     "sku": null,
+     "requires_shipping": true,
+     "taxable": false,
+     "available": true,
+     "price": "119.00",
+     "grams": 0,
+     "compare_at_price": null,
+     "position": 1,
+     "product_id": 15574217851194,
+     "created_at": "2026-12-04T21:15:25+04:00",
+     "updated_at": "2026-12-04T21:24:32+04:00"
+    }
+   ]
+  },
+  {
+   "id": 15574217785658,
+   "title": "K-ON!: The Complete Omnibus Edition",
+   "handle": "k-on-the-complete-omnibus-edition",
+   "vendor": "Mikiri - Manga, Comics and Pokemon TCG Store",
+   "product_type": "Manga",
+   "tags": [
+    "Manga"
+   ],
+   "updated_at": "2026-12-04T21:24:32+04:00",
+   "options": [
+    {
+     "name": "Title",
+     "position": 1,
+     "values": [
+      "Default Title"
+     ]
+    }
+   ],
+   "variants": [
+    {
+     "id": 68191066718522,
+     "title": "Default Title",
+     "option1": "Default Title",
+     "option2": null,
+     "option3": null,
+     "sku": null,
+     "requires_shipping": true,
+     "taxable": false,
+     "available": true,
+     "price": "119.00",
+     "grams": 0,
+     "compare_at_price": null,
+     "position": 1,
+     "product_id": 15574217785658,
+     "created_at": "2026-12-04T21:15:24+04:00",
+     "updated_at": "2026-12-04T21:24:32+04:00"
+    }
+   ]
+  },
+  {
+   "id": 15574217752890,
+   "title": "Classroom of the Elite (Manga) Vol. 6",
+   "handle": "classroom-of-the-elite-manga-vol-6",
+   "vendor": "Mikiri - Manga, Comics and Pokemon TCG Store",
+   "product_type": "Manga",
+   "tags": [
+    "Manga"
+   ],
+   "updated_at": "2026-12-04T21:24:32+04:00",
+   "options": [
+    {
+     "name": "Title",
+     "position": 1,
+     "values": [
+      "Default Title"
+     ]
+    }
+   ],
+   "variants": [
+    {
+     "id": 68191066685754,
+     "title": "Default Title",
+     "option1": "Default Title",
+     "option2": null,
+     "option3": null,
+     "sku": null,
+     "requires_shipping": true,
+     "taxable": false,
+     "available": true,
+     "price": "39.00",
+     "grams": 0,
+     "compare_at_price": null,
+     "position": 1,
+     "product_id": 15574217752890,
+     "created_at": "2026-12-04T21:15:22+04:00",
+     "updated_at": "2026-12-04T21:24:32+04:00"
+    }
+   ]
+  }
+ ]
+}

@@ -1,6 +1,7 @@
 using GeDeals.Api.Worker;
 using GeDeals.Core.Contracts;
 using GeDeals.Core.Data;
+using GeDeals.Core.Shops;
 using Microsoft.EntityFrameworkCore;
 
 namespace GeDeals.Api;
@@ -21,6 +22,9 @@ internal static class DatabaseStart
         }
         await db.Database.MigrateAsync();
         await DatabaseSeeder.EnsureAsync(db, clock);
+        if (await new ShopRepair(db).RunAsync(default) is { } repaired)
+            logger.LogInformation("Goods of shops after the update: {Kinds} kinds, {Sizes} sizes, {Brands} brands and {Barcodes} barcodes corrected, {Joined} products joined",
+                repaired.Kinds, repaired.Sizes, repaired.Brands, repaired.Barcodes, repaired.Joined);
 
         // After an update the listings have no advice. The worker can be switched off, so it is not left to it.
         if (await db.Listings.AnyAsync() && !await db.ListingValuations.AnyAsync())
@@ -31,6 +35,18 @@ internal static class DatabaseStart
             catch (Exception e)
             {
                 logger.LogError(e, "The first calculation failed. The app opens without advice");
+            }
+
+        // The lists read a table that did not exist before version 0.8. Later versions of it are made by the worker.
+        if ((await db.Settings.AsNoTracking().SingleAsync()).FindsVersion is null && (await db.ShopItems.AnyAsync() || await db.Listings.AnyAsync()))
+            try
+            {
+                logger.LogInformation("Goods of shops sorted by the rules of this version: {Moved} products got another kind", await new ShopSorter(db).SortAllAsync(default));
+                await scope.ServiceProvider.GetRequiredService<IShopPriceService>().RecalculateAsync(null, default);
+            }
+            catch (Exception e)
+            {
+                logger.LogError(e, "The table behind the lists could not be written. The worker tries it again");
             }
     }
 }

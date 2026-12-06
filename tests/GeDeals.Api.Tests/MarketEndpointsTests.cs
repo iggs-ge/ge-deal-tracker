@@ -28,8 +28,8 @@ public class MarketEndpointsTests : IAsyncLifetime
         {
             SourceCode = SourceCodes.MyAuto, ExternalId = $"{++_nextId}", Url = "https://example.test/1", Title = $"Toyota Prius {_nextId}",
             Category = Categories.Cars, CategoryCode = "cars", City = "თბილისი", DealType = DealType.Sale, SellerType = SellerType.Private,
-            Attributes = new() { Make = "Toyota", Model = "Prius", Year = 2016, Engine = 1.8m, Fuel = "hybrid", Gearbox = "automatic", CustomsCleared = true, Mileage = 100_000 + 1000 * _nextId },
-            Price = priceGel, Currency = "GEL", PriceGel = priceGel, PriceUsd = priceGel / 2.5m, FirstSeen = ApiFactory.Start.AddDays(-20), LastSeen = ApiFactory.Start,
+            Attributes = new() { Make = "Toyota", Model = "Prius", Year = 2016, Engine = 1.8m, Fuel = "hybrid", Gearbox = "automatic", CustomsCleared = true, RightHandDrive = false, Mileage = 100_000 + 1000 * _nextId },
+            Price = priceGel, Currency = "GEL", PriceGel = priceGel, PriceUsd = priceGel / 2.5m, FirstSeen = ApiFactory.Start.AddDays(-20), LastSeen = ApiFactory.Start, MarketSeenAt = ApiFactory.Start,
         };
         x.SearchText = SearchText.Of(x);
         return x;
@@ -97,7 +97,11 @@ public class MarketEndpointsTests : IAsyncLifetime
         Assert.Equal(bargain.Id, Assert.Single((await _app.GetAsync<DiscoverDto>("/discover")).GoodDeals).Id);
         Assert.Single((await _app.GetAsync<DiscoverDto>("/discover?budgetGel=16500&category=vehicles")).GoodDeals); // also below a place with different kinds
         // 15,000 and the 10% that are kept for costs which are not known yet.
-        Assert.Empty((await _app.GetAsync<DiscoverDto>("/discover?budgetGel=16499")).GoodDeals);
+        var tooDear = await _app.GetAsync<DiscoverDto>("/discover?budgetGel=16499");
+        Assert.Empty(tooDear.GoodDeals);
+        Assert.Equal(1, tooDear.AboveBudget);
+        Assert.Equal(0, (await _app.GetAsync<DiscoverDto>("/discover?budgetGel=16500")).AboveBudget);
+        Assert.Equal(0, (await _app.GetAsync<DiscoverDto>("/discover")).AboveBudget);
         Assert.Empty((await _app.GetAsync<DiscoverDto>("/discover?maxSize=large")).GoodDeals);
         Assert.Empty((await _app.GetAsync<DiscoverDto>("/discover?category=chairs")).GoodDeals);
         Assert.Empty((await _app.GetAsync<DiscoverDto>("/discover?city=" + Uri.EscapeDataString("ბათუმი"))).GoodDeals);

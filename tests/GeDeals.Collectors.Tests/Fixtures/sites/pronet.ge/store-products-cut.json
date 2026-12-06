@@ -1,0 +1,260 @@
+[
+ {
+  "id": 10260,
+  "name": "SL400 F/U23 &#8211; F/UTP Cat6 23AWG კაბელი, გარე გამოყენების, სპილენძი, PE გარსით",
+  "slug": "%e1%83%92%e1%83%90%e1%83%a0%e1%83%94-%e1%83%92%e1%83%90%e1%83%9b%e1%83%9d%e1%83%a7%e1%83%94%e1%83%9c%e1%83%94%e1%83%91%e1%83%98%e1%83%a1-%e1%83%a5%e1%83%a1%e1%83%94%e1%83%9a%e1%83%98%e1%83%a1-2",
+  "parent": 0,
+  "type": "simple",
+  "variation": "",
+  "permalink": "https://pronet.ge/shop/%e1%83%92%e1%83%90%e1%83%a0%e1%83%94-%e1%83%92%e1%83%90%e1%83%9b%e1%83%9d%e1%83%a7%e1%83%94%e1%83%9c%e1%83%94%e1%83%91%e1%83%98%e1%83%a1-%e1%83%a5%e1%83%a1%e1%83%94%e1%83%9a%e1%83%98%e1%83%a1-2/",
+  "sku": "10200",
+  "on_sale": false,
+  "prices": {
+   "price": "67100",
+   "regular_price": "67100",
+   "sale_price": "67100",
+   "price_range": null,
+   "currency_code": "GEL",
+   "currency_symbol": "₾",
+   "currency_minor_unit": 2,
+   "currency_decimal_separator": ",",
+   "currency_thousand_separator": " ",
+   "currency_prefix": "",
+   "currency_suffix": " ₾"
+  },
+  "average_rating": "0",
+  "review_count": 0,
+  "categories": [
+   {
+    "id": 110,
+    "name": "კაბელი",
+    "slug": "cabeli",
+    "link": "https://pronet.ge/product-category/qseluri-mowyobileba/cabeli/"
+   }
+  ],
+  "tags": [],
+  "brands": [],
+  "attributes": [
+   {
+    "id": 1,
+    "name": "ბრენდები",
+    "taxonomy": "pa_brand",
+    "has_variations": false,
+    "terms": [
+     {
+      "id": 274,
+      "name": "Recber",
+      "slug": "recber"
+     }
+    ]
+   }
+  ],
+  "variations": [],
+  "grouped_products": [],
+  "has_options": false,
+  "is_purchasable": true,
+  "is_in_stock": true,
+  "is_on_backorder": true,
+  "low_stock_remaining": null,
+  "stock_availability": {
+   "text": "ხელმისაწვდომია წინასწარი შეკვეთისათვის",
+   "class": "available-on-backorder"
+  },
+  "sold_individually": false
+ },
+ {
+  "id": 10257,
+  "name": "SL200 U24 &#8211; UTP Cat5e 24AWG კაბელი, შიდა გამოყენების, სპილენძი, PVC გარსით",
+  "slug": "%e1%83%a8%e1%83%98%e1%83%93%e1%83%90-%e1%83%92%e1%83%90%e1%83%9b%e1%83%9d%e1%83%a7%e1%83%94%e1%83%9c%e1%83%94%e1%83%91%e1%83%98%e1%83%a1-%e1%83%a5%e1%83%a1%e1%83%94%e1%83%9a%e1%83%98%e1%83%a1-4",
+  "parent": 0,
+  "type": "simple",
+  "variation": "",
+  "permalink": "https://pronet.ge/shop/%e1%83%a8%e1%83%98%e1%83%93%e1%83%90-%e1%83%92%e1%83%90%e1%83%9b%e1%83%9d%e1%83%a7%e1%83%94%e1%83%9c%e1%83%94%e1%83%91%e1%83%98%e1%83%a1-%e1%83%a5%e1%83%a1%e1%83%94%e1%83%9a%e1%83%98%e1%83%a1-4/",
+  "sku": "10196",
+  "on_sale": false,
+  "prices": {
+   "price": "44070",
+   "regular_price": "44070",
+   "sale_price": "44070",
+   "price_range": null,
+   "currency_code": "GEL",
+   "currency_symbol": "₾",
+   "currency_minor_unit": 2,
+   "currency_decimal_separator": ",",
+   "currency_thousand_separator": " ",
+   "currency_prefix": "",
+   "currency_suffix": " ₾"
+  },
+  "average_rating": "0",
+  "review_count": 0,
+  "categories": [
+   {
+    "id": 110,
+    "name": "კაბელი",
+    "slug": "cabeli",
+    "link": "https://pronet.ge/product-category/qseluri-mowyobileba/cabeli/"
+   }
+  ],
+  "tags": [],
+  "brands": [],
+  "attributes": [
+   {
+    "id": 1,
+    "name": "ბრენდები",
+    "taxonomy": "pa_brand",
+    "has_variations": false,
+    "terms": [
+     {
+      "id": 274,
+      "name": "Recber",
+      "slug": "recber"
+     }
+    ]
+   }
+  ],
+  "variations": [],
+  "grouped_products": [],
+  "has_options": false,
+  "is_purchasable": true,
+  "is_in_stock": true,
+  "is_on_backorder": false,
+  "low_stock_remaining": null,
+  "stock_availability": {
+   "text": "",
+   "class": "in-stock"
+  },
+  "sold_individually": false
+ },
+ {
+  "id": 10253,
+  "name": "SL400 F/U23 LSZH &#8211; FTP Cat6 კაბელი, შიდა გამოყენების, სპილენძი, LSZH გარსით",
+  "slug": "%e1%83%a8%e1%83%98%e1%83%93%e1%83%90-%e1%83%92%e1%83%90%e1%83%9b%e1%83%9d%e1%83%a7%e1%83%94%e1%83%9c%e1%83%94%e1%83%91%e1%83%98%e1%83%a1-%e1%83%a5%e1%83%a1%e1%83%94%e1%83%9a%e1%83%98%e1%83%a1-3",
+  "parent": 0,
+  "type": "simple",
+  "variation": "",
+  "permalink": "https://pronet.ge/shop/%e1%83%a8%e1%83%98%e1%83%93%e1%83%90-%e1%83%92%e1%83%90%e1%83%9b%e1%83%9d%e1%83%a7%e1%83%94%e1%83%9c%e1%83%94%e1%83%91%e1%83%98%e1%83%a1-%e1%83%a5%e1%83%a1%e1%83%94%e1%83%9a%e1%83%98%e1%83%a1-3/",
+  "sku": "10134",
+  "on_sale": false,
+  "prices": {
+   "price": "66000",
+   "regular_price": "66000",
+   "sale_price": "66000",
+   "price_range": null,
+   "currency_code": "GEL",
+   "currency_symbol": "₾",
+   "currency_minor_unit": 2,
+   "currency_decimal_separator": ",",
+   "currency_thousand_separator": " ",
+   "currency_prefix": "",
+   "currency_suffix": " ₾"
+  },
+  "average_rating": "0",
+  "review_count": 0,
+  "categories": [
+   {
+    "id": 110,
+    "name": "კაბელი",
+    "slug": "cabeli",
+    "link": "https://pronet.ge/product-category/qseluri-mowyobileba/cabeli/"
+   }
+  ],
+  "tags": [],
+  "brands": [],
+  "attributes": [
+   {
+    "id": 1,
+    "name": "ბრენდები",
+    "taxonomy": "pa_brand",
+    "has_variations": false,
+    "terms": [
+     {
+      "id": 274,
+      "name": "Recber",
+      "slug": "recber"
+     }
+    ]
+   }
+  ],
+  "variations": [],
+  "grouped_products": [],
+  "has_options": false,
+  "is_purchasable": true,
+  "is_in_stock": true,
+  "is_on_backorder": false,
+  "low_stock_remaining": null,
+  "stock_availability": {
+   "text": "",
+   "class": "in-stock"
+  },
+  "sold_individually": false
+ },
+ {
+  "id": 2595,
+  "name": "RG-RAP2266 &#8211; AX3000 WiFi 6 ACCESS POINT, 1XGIGABIT პორტით, 512 კლიენტამდე",
+  "slug": "rg-rap2266-wi-fi-6-access-point",
+  "parent": 0,
+  "type": "simple",
+  "variation": "",
+  "permalink": "https://pronet.ge/shop/rg-rap2266-wi-fi-6-access-point/",
+  "sku": "50413",
+  "on_sale": false,
+  "prices": {
+   "price": "38401",
+   "regular_price": "38401",
+   "sale_price": "38401",
+   "price_range": null,
+   "currency_code": "GEL",
+   "currency_symbol": "₾",
+   "currency_minor_unit": 2,
+   "currency_decimal_separator": ",",
+   "currency_thousand_separator": " ",
+   "currency_prefix": "",
+   "currency_suffix": " ₾"
+  },
+  "average_rating": "0",
+  "review_count": 0,
+  "categories": [
+   {
+    "id": 104,
+    "name": "ქსელური მოწყობილობები",
+    "slug": "qseluri-mowyobileba",
+    "link": "https://pronet.ge/product-category/qseluri-mowyobileba/"
+   },
+   {
+    "id": 199,
+    "name": "უსადენო მოწყობილობები",
+    "slug": "usadeno-mowyobiloba",
+    "link": "https://pronet.ge/product-category/qseluri-mowyobileba/usadeno-mowyobiloba/"
+   }
+  ],
+  "tags": [],
+  "brands": [],
+  "attributes": [
+   {
+    "id": 1,
+    "name": "ბრენდები",
+    "taxonomy": "pa_brand",
+    "has_variations": false,
+    "terms": [
+     {
+      "id": 135,
+      "name": "Ruijie Reyee",
+      "slug": "ruiji-reyee"
+     }
+    ]
+   }
+  ],
+  "variations": [],
+  "grouped_products": [],
+  "has_options": false,
+  "is_purchasable": true,
+  "is_in_stock": true,
+  "is_on_backorder": false,
+  "low_stock_remaining": null,
+  "stock_availability": {
+   "text": "",
+   "class": "in-stock"
+  },
+  "sold_individually": false
+ }
+]

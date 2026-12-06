@@ -63,10 +63,10 @@ internal sealed record Costs(IReadOnlyList<CostItem> Items, bool Set, decimal Ne
     ];
 }
 
-/// <summary>The advisor formulas for one listing, rule version 3 (docs/TECHNICAL.md, section 7.3).</summary>
+/// <summary>The advisor formulas for one listing, rule version 4 (docs/TECHNICAL.md, section 7.3).</summary>
 internal static class ListingValuer
 {
-    public const int RuleVersion = 3;
+    public const int RuleVersion = 4;
 
     /// <summary>From here on nothing is a good deal, whatever the costs.</summary>
     private const decimal NeverBelowPct = 45;
@@ -121,6 +121,9 @@ internal static class ListingValuer
         if (market.TrendPct <= -5) result.Warnings.Add(WarningCode.FallingPrices);
         if (market.Comparables < 15 && !market.Own) result.Warnings.Add(WarningCode.FewComparables);
         if (market.AlikeByTitle) result.Warnings.Add(Grouping.AlikeOnlyByTitle(x.Category, x.Attributes) ? WarningCode.AlikeByTitle : WarningCode.DetailNotSaid);
+        // A saved page of myauto.ge does not always say it. Cars with the wheel on the right cost less and would look like good deals.
+        if (x.SourceCode == SourceCodes.MyAuto && x.Category == Categories.Cars && x.Attributes.RightHandDrive is null)
+            result.Warnings.Add(WarningCode.WheelNotSaid);
         if (realEstate && (market.MixedBuildings || x.Attributes.PropertyType is not ("flat" or "house" or "cottage") || x.Attributes.BuildingStatus is null))
             result.Warnings.Add(WarningCode.MixedBuildings);
         if (suspicious) result.Warnings.Add(WarningCode.SuspiciousPrice);
@@ -166,7 +169,7 @@ internal static class ListingValuer
 
     /// <summary>One of these is enough: the price is good, but an important fact is missing.</summary>
     public static bool IsDoubt(WarningCode code) => code is
-        WarningCode.MixedBuildings or WarningCode.UnknownMileage or WarningCode.AlikeByTitle or WarningCode.DetailNotSaid or WarningCode.OldAd or WarningCode.MaybeGone;
+        WarningCode.MixedBuildings or WarningCode.UnknownMileage or WarningCode.AlikeByTitle or WarningCode.DetailNotSaid or WarningCode.WheelNotSaid or WarningCode.OldAd or WarningCode.MaybeGone;
 
     public static (decimal Roi, decimal Speed, decimal Confidence) Factors(decimal r, decimal? daysOnMarket, Confidence confidence) => (
         Math.Clamp(r / 0.20m, 0, 1),

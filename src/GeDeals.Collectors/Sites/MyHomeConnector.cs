@@ -55,6 +55,8 @@ internal sealed class MyHomeConnector : ISiteConnector
         return new SitePage(list.At("state", "data", "data", "data").Objects().Select(Scrub).ToList(), null, null);
     }
 
+    public JsonObject? ReadPageItem(JsonObject source) => Scrub(source);
+
     public ListingDraft? Normalize(JsonObject item, SiteCatalog catalog)
     {
         var id = SiteValues.Required(item["id"].Id(), "id");

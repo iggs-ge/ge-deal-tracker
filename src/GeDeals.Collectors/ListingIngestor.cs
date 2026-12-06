@@ -10,12 +10,15 @@ namespace GeDeals.Collectors;
 /// <param name="Options">What the listing teaches about the site's values, for the kind it is stored as.</param>
 internal sealed record Sighting(Listing Listing, bool Promoted, bool IsNew, bool Changed, bool Unchanged, IReadOnlyList<SiteOption> Options);
 
+/// <summary>Who looked: the app, or the user, who saved the page. UserByPrice: a page that was sorted or filtered by price.</summary>
+internal enum SeenBy { App, User, UserByPrice }
+
 /// <summary>Turns drafts into listings and snapshots. Only adds to the context; the caller saves, once per page.</summary>
 internal sealed class ListingIngestor(AppDbContext db, SiteCategories categories)
 {
     /// <summary>Drafts must have different external ids.</summary>
     public async Task<List<Sighting>> ApplyAsync(
-        string sourceCode, IReadOnlyList<ListingDraft> drafts, RateTable rates, int heartbeatHours, DateTimeOffset now, CancellationToken ct)
+        string sourceCode, IReadOnlyList<ListingDraft> drafts, RateTable rates, int heartbeatHours, DateTimeOffset now, SeenBy seenBy, CancellationToken ct)
     {
         await categories.LoadAsync(ct);
         var ids = drafts.Select(d => d.ExternalId).ToList();
@@ -44,7 +47,7 @@ internal sealed class ListingIngestor(AppDbContext db, SiteCategories categories
             var unchanged = samePrice && listing.Status == ListingStatus.Active && listing.SiteOrderDate == draft.SiteOrderDate;
 
             var before = Version(listing, now);
-            Update(listing, draft, rates, now);
+            Update(listing, draft, rates, now, seenBy);
             AddVersion(listing, isNew ? null : before, now);
             SnapshotReason? reason = isNew ? SnapshotReason.First
                 : changed ? SnapshotReason.Change
@@ -123,8 +126,16 @@ internal sealed class ListingIngestor(AppDbContext db, SiteCategories categories
         AddSnapshot(listing, SnapshotReason.Change, rates, now);
     }
 
-    public static void MarkSeen(Listing listing, DateTimeOffset now) =>
+    public static void MarkSeen(Listing listing, DateTimeOffset now, SeenBy seenBy = SeenBy.App)
+    {
         (listing.LastSeen, listing.MissedSweeps, listing.LastMissedOn) = (now, 0, null);
+        if (seenBy != SeenBy.App)
+            listing.SavedAt = now;
+        if (seenBy == SeenBy.UserByPrice)
+            return;
+        listing.MarketSeenBefore = seenBy == SeenBy.User ? [.. listing.MarketSeenBefore, listing.MarketSeenAt] : [];
+        listing.MarketSeenAt = now;
+    }
 
     /// <summary>Nothing a listing said is lost: each change of its title, place or attributes is one more row.</summary>
     private void AddVersion(Listing listing, ListingVersion? before, DateTimeOffset now)
@@ -143,7 +154,7 @@ internal sealed class ListingIngestor(AppDbContext db, SiteCategories categories
         SellerType = x.SellerType, City = x.City, AreaM2 = x.AreaM2, Attributes = x.Attributes,
     };
 
-    private static void Update(Listing listing, ListingDraft draft, RateTable rates, DateTimeOffset now)
+    private static void Update(Listing listing, ListingDraft draft, RateTable rates, DateTimeOffset now, SeenBy seenBy)
     {
         listing.CategoryCode = draft.CategoryCode;
         listing.Url = draft.Url;
@@ -158,7 +169,7 @@ internal sealed class ListingIngestor(AppDbContext db, SiteCategories categories
         listing.SearchText = SearchText.Of(listing);
         listing.SiteOrderDate = draft.SiteOrderDate;
         listing.SitePostedDate = draft.SitePostedDate;
-        MarkSeen(listing, now);
+        MarkSeen(listing, now, seenBy);
         listing.Status = ListingStatus.Active;
         listing.RemovedAt = null;
         listing.Price = draft.Price;

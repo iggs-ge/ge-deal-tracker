@@ -1,4 +1,5 @@
 using System.Net;
+using System.Text.Json.Nodes;
 using System.Text;
 using GeDeals.Api.Worker;
 using GeDeals.Core.Data;
@@ -69,11 +70,11 @@ public class CollectingTests : IAsyncLifetime
         _app.Queue.ReadsSites = true;
         var estimate = await _app.SendAsync<LiveCheckEstimateDto>(Post, "/live-checks/estimate", Audis);
         Assert.Equal((0, "stopped"), (estimate.Pages, Assert.Single(estimate.Sites).Reason));
-        Assert.Equal(HttpStatusCode.Conflict, (await _app.SendAsync(Post, "/live-checks", Input(KeepMode.Follow))).StatusCode);
+        Assert.Equal("noSite", await ConflictAsync("/live-checks", Input(KeepMode.Follow)));
 
         await CanReadCarsAsync();
         _app.Queue.ReadsSites = false; // the app was started without reading: nobody would ever do it
-        Assert.Equal(HttpStatusCode.Conflict, (await _app.SendAsync(Post, "/live-checks", Input(KeepMode.Follow))).StatusCode);
+        Assert.Equal("readingOff", await ConflictAsync("/live-checks", Input(KeepMode.Follow)));
         Assert.Empty(await _app.GetAsync<LiveCheckDto[]>("/live-checks"));
         Assert.Equal(4, (await _app.GetAsync<FocusTargetDto[]>("/focus-targets")).Length); // and nothing is followed
     }
@@ -146,7 +147,7 @@ public class CollectingTests : IAsyncLifetime
         // Just this once: it is shown, and nothing of it is stored.
         var all = new ProductQuery("cars", new Dictionary<string, FilterValue>());
         var check = await StartAsync(Input(query: all));
-        Assert.Equal(HttpStatusCode.Conflict, (await _app.SendAsync(Post, $"/live-checks/{check.Id}/keep", new KeepLiveCheckDto(60, true))).StatusCode); // not read yet
+        Assert.Equal("checkRunning", await ConflictAsync($"/live-checks/{check.Id}/keep", new KeepLiveCheckDto(60, true))); // not read yet
         await RunWorkerAsync();
         var result = await _app.GetAsync<LiveCheckResultDto>($"/live-checks/{check.Id}");
         Assert.Equal((LiveCheckStatus.Done, Now.AddHours(24).Date), (result.Check.Status, result.Check.ExpiresAt!.Value.Date));
@@ -180,7 +181,15 @@ public class CollectingTests : IAsyncLifetime
         await SetAsync(check.Id, c => (c.Status, c.ExpiresAt) = (LiveCheckStatus.Done, Now));
         Assert.Empty(await _app.GetAsync<LiveCheckDto[]>("/live-checks"));
         Assert.Equal(HttpStatusCode.NotFound, (await _app.SendAsync(Get, $"/live-checks/{check.Id}")).StatusCode);
-        Assert.Equal(HttpStatusCode.Conflict, (await _app.SendAsync(Post, $"/live-checks/{check.Id}/keep", new KeepLiveCheckDto(60, true))).StatusCode);
+        Assert.Equal("resultsGone", await ConflictAsync($"/live-checks/{check.Id}/keep", new KeepLiveCheckDto(60, true)));
+    }
+
+    /// <summary>The interface has a sentence for each of these codes.</summary>
+    private async Task<string?> ConflictAsync(string path, object body)
+    {
+        var answer = await _app.SendAsync(Post, path, body);
+        Assert.Equal(HttpStatusCode.Conflict, answer.StatusCode);
+        return (string?)JsonNode.Parse(await answer.Content.ReadAsStringAsync())!["code"];
     }
 
     private async Task RunWorkerAsync()

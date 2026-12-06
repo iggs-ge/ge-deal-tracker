@@ -1,0 +1,168 @@
+[
+ {
+  "id": 33296,
+  "name": "GSM ავტოდამრეკი VOXOUT 2G",
+  "permalink": "https://innotech.ge/product/gsm-%e1%83%90%e1%83%95%e1%83%a2%e1%83%9d%e1%83%93%e1%83%90%e1%83%9b%e1%83%a0%e1%83%94%e1%83%99%e1%83%98-voxout-2g/",
+  "type": "simple",
+  "sku": "796922",
+  "prices": {
+   "price": "38400",
+   "regular_price": "38400",
+   "sale_price": "38400",
+   "price_range": null,
+   "currency_code": "GEL",
+   "currency_symbol": "₾",
+   "currency_minor_unit": 2,
+   "currency_decimal_separator": ",",
+   "currency_thousand_separator": "",
+   "currency_prefix": "",
+   "currency_suffix": " ₾"
+  },
+  "on_sale": false,
+  "is_in_stock": true,
+  "brands": [
+   {
+    "id": 6223,
+    "name": "AMC",
+    "slug": "amc",
+    "link": "https://innotech.ge/brand/amc/"
+   }
+  ],
+  "categories": [
+   {
+    "id": 5841,
+    "name": "დაცვითი სიგნალიზაცია",
+    "slug": "security-alarm",
+    "link": "https://innotech.ge/product-category/security-alarm/"
+   }
+  ],
+  "variations": []
+ },
+ {
+  "id": 32204,
+  "name": "SensoIRIS GAS სამისამართო ბუნებრივი და თხევადი აირის დეტექტორი",
+  "permalink": "https://innotech.ge/product/sensoiris-gas-%e1%83%a1%e1%83%90%e1%83%9b%e1%83%98%e1%83%a1%e1%83%90%e1%83%9b%e1%83%90%e1%83%a0%e1%83%97%e1%83%9d-%e1%83%91%e1%83%a3%e1%83%9c%e1%83%94%e1%83%91%e1%83%a0%e1%83%98%e1%83%95%e1%83%98/",
+  "type": "simple",
+  "sku": "40402207",
+  "prices": {
+   "price": "0",
+   "regular_price": "0",
+   "sale_price": "0",
+   "price_range": null,
+   "currency_code": "GEL",
+   "currency_symbol": "₾",
+   "currency_minor_unit": 2,
+   "currency_decimal_separator": ",",
+   "currency_thousand_separator": "",
+   "currency_prefix": "",
+   "currency_suffix": " ₾"
+  },
+  "on_sale": false,
+  "is_in_stock": true,
+  "brands": [
+   {
+    "id": 6224,
+    "name": "Teletek",
+    "slug": "teletek",
+    "link": "https://innotech.ge/brand/teletek/"
+   }
+  ],
+  "categories": [
+   {
+    "id": 5958,
+    "name": "დეტექტორები",
+    "slug": "fire-detectors",
+    "link": "https://innotech.ge/product-category/fire-alarm/fire-detectors/"
+   },
+   {
+    "id": 5843,
+    "name": "სახანძრო სიგნალიზაცია",
+    "slug": "fire-alarm",
+    "link": "https://innotech.ge/product-category/fire-alarm/"
+   }
+  ],
+  "variations": []
+ },
+ {
+  "id": 31869,
+  "name": "WG-1037 სამისამართო უსადენო (LoRa) სადგური. 32 მოწყობილობის მხარდაჭერით. ≤70mA@24VDC",
+  "permalink": "https://innotech.ge/product/wg-1037-%e1%83%a1%e1%83%90%e1%83%9b%e1%83%98%e1%83%a1%e1%83%90%e1%83%9b%e1%83%90%e1%83%a0%e1%83%97%e1%83%9d-%e1%83%a3%e1%83%a1%e1%83%90%e1%83%93%e1%83%94%e1%83%9c%e1%83%9d-lora-%e1%83%a1%e1%83%90/",
+  "type": "simple",
+  "sku": "582023",
+  "prices": {
+   "price": "16236",
+   "regular_price": "16236",
+   "sale_price": "16236",
+   "price_range": null,
+   "currency_code": "GEL",
+   "currency_symbol": "₾",
+   "currency_minor_unit": 2,
+   "currency_decimal_separator": ",",
+   "currency_thousand_separator": "",
+   "currency_prefix": "",
+   "currency_suffix": " ₾"
+  },
+  "on_sale": false,
+  "is_in_stock": false,
+  "brands": [
+   {
+    "id": 7111,
+    "name": "Wisualarm",
+    "slug": "wisualarm",
+    "link": "https://innotech.ge/brand/wisualarm/"
+   }
+  ],
+  "categories": [
+   {
+    "id": 5962,
+    "name": "აქსესუარები",
+    "slug": "fire-accessories",
+    "link": "https://innotech.ge/product-category/fire-alarm/fire-accessories/"
+   },
+   {
+    "id": 5843,
+    "name": "სახანძრო სიგნალიზაცია",
+    "slug": "fire-alarm",
+    "link": "https://innotech.ge/product-category/fire-alarm/"
+   }
+  ],
+  "variations": []
+ },
+ {
+  "id": 31376,
+  "name": "შლაგბაუმი, Hikvision, DS-TMG520-M(4m octagonal)",
+  "permalink": "https://innotech.ge/product/%e1%83%a8%e1%83%9a%e1%83%90%e1%83%92%e1%83%91%e1%83%90%e1%83%a3%e1%83%9b%e1%83%98-hikvision-ds-tmg520-m4m-octagonal/",
+  "sku": "21261",
+  "prices": {
+   "price": "0",
+   "regular_price": "0",
+   "sale_price": "0",
+   "price_range": null,
+   "currency_code": "GEL",
+   "currency_symbol": "₾",
+   "currency_minor_unit": 2,
+   "currency_decimal_separator": ",",
+   "currency_thousand_separator": "",
+   "currency_prefix": "",
+   "currency_suffix": " ₾"
+  },
+  "on_sale": false,
+  "is_in_stock": false,
+  "brands": [
+   {
+    "id": 909,
+    "name": "HIKVISION",
+    "slug": "hikvision",
+    "link": "https://innotech.ge/brand/hikvision/"
+   }
+  ],
+  "categories": [
+   {
+    "id": 5916,
+    "name": "შლაგბაუმი",
+    "slug": "shlagbaumi",
+    "link": "https://innotech.ge/product-category/access-control-ka-ge/shlagbaumi/"
+   }
+  ]
+ }
+]

@@ -1,0 +1,407 @@
+[
+ {
+  "id": 15119,
+  "name": "პროცესორის ქულერი: TermalRight Aqua Elite 240 ARGB White",
+  "slug": "termalright-aqua-elite-240-argb-white",
+  "parent": 0,
+  "type": "simple",
+  "variation": "",
+  "permalink": "https://gsshop.ge/product/termalright-aqua-elite-240-argb-white/",
+  "sku": "14120 (VRTX)",
+  "on_sale": false,
+  "prices": {
+   "price": "145",
+   "regular_price": "145",
+   "sale_price": "145",
+   "price_range": null,
+   "currency_code": "GEL",
+   "currency_symbol": "₾",
+   "currency_minor_unit": 0,
+   "currency_decimal_separator": ".",
+   "currency_thousand_separator": "",
+   "currency_prefix": "",
+   "currency_suffix": " ₾"
+  },
+  "categories": [
+   {
+    "id": 101,
+    "name": "ჰაერის გაგრილება",
+    "slug": "air-cooler",
+    "link": "https://gsshop.ge/product-category/electronics/pc-parts/cpu-cooler/air-cooler/"
+   }
+  ],
+  "tags": [],
+  "brands": [
+   {
+    "id": 583,
+    "name": "Thermal Right",
+    "slug": "thermal-right",
+    "link": "https://gsshop.ge/brand/thermal-right/"
+   }
+  ],
+  "attributes": [
+   {
+    "id": 14,
+    "name": "სოკეტი",
+    "taxonomy": "pa_socket",
+    "has_variations": false,
+    "terms": [
+     {
+      "id": 276,
+      "name": "AM4",
+      "slug": "am-4"
+     },
+     {
+      "id": 277,
+      "name": "AM5",
+      "slug": "am-5"
+     },
+     {
+      "id": 627,
+      "name": "AMD",
+      "slug": "amd"
+     },
+     {
+      "id": 635,
+      "name": "LGA 1156",
+      "slug": "lga-1156"
+     },
+     {
+      "id": 274,
+      "name": "LGA 1200",
+      "slug": "lga-1200"
+     },
+     {
+      "id": 275,
+      "name": "LGA 1700",
+      "slug": "lga-1700"
+     },
+     {
+      "id": 288,
+      "name": "LGA 1851",
+      "slug": "lga-1851"
+     },
+     {
+      "id": 408,
+      "name": "LGA1150",
+      "slug": "lga1150"
+     },
+     {
+      "id": 407,
+      "name": "LGA1151",
+      "slug": "lga1151"
+     },
+     {
+      "id": 409,
+      "name": "LGA1155",
+      "slug": "lga1155"
+     }
+    ]
+   },
+   {
+    "id": 23,
+    "name": "განათების ტიპი",
+    "taxonomy": "pa_led-type",
+    "has_variations": false,
+    "terms": [
+     {
+      "id": 405,
+      "name": "A-RGB",
+      "slug": "a-rgb"
+     }
+    ]
+   }
+  ],
+  "variations": [],
+  "grouped_products": [],
+  "has_options": false,
+  "is_purchasable": true,
+  "is_in_stock": true,
+  "is_on_backorder": false,
+  "low_stock_remaining": 2,
+  "stock_availability": {
+   "text": "2 საწყობშია",
+   "class": "in-stock wd-style-default"
+  },
+  "sold_individually": false,
+  "weight": "",
+  "dimensions": {
+   "length": "",
+   "width": "",
+   "height": ""
+  },
+  "formatted_weight": "არ არის",
+  "formatted_dimensions": "არ არის",
+  "is_password_protected": false
+ },
+ {
+  "id": 15115,
+  "name": "პროცესორის ქულერი: TermalRight Aqua Elite 240 ARGB",
+  "slug": "termalright-aqua-elite-240-argb",
+  "parent": 0,
+  "type": "simple",
+  "variation": "",
+  "permalink": "https://gsshop.ge/product/termalright-aqua-elite-240-argb/",
+  "sku": "14119 (VRTX)",
+  "on_sale": false,
+  "prices": {
+   "price": "140",
+   "regular_price": "140",
+   "sale_price": "140",
+   "price_range": null,
+   "currency_code": "GEL",
+   "currency_symbol": "₾",
+   "currency_minor_unit": 0,
+   "currency_decimal_separator": ".",
+   "currency_thousand_separator": "",
+   "currency_prefix": "",
+   "currency_suffix": " ₾"
+  },
+  "categories": [
+   {
+    "id": 101,
+    "name": "ჰაერის გაგრილება",
+    "slug": "air-cooler",
+    "link": "https://gsshop.ge/product-category/electronics/pc-parts/cpu-cooler/air-cooler/"
+   }
+  ],
+  "tags": [],
+  "brands": [
+   {
+    "id": 583,
+    "name": "Thermal Right",
+    "slug": "thermal-right",
+    "link": "https://gsshop.ge/brand/thermal-right/"
+   }
+  ],
+  "attributes": [
+   {
+    "id": 14,
+    "name": "სოკეტი",
+    "taxonomy": "pa_socket",
+    "has_variations": false,
+    "terms": [
+     {
+      "id": 276,
+      "name": "AM4",
+      "slug": "am-4"
+     },
+     {
+      "id": 277,
+      "name": "AM5",
+      "slug": "am-5"
+     },
+     {
+      "id": 627,
+      "name": "AMD",
+      "slug": "amd"
+     },
+     {
+      "id": 635,
+      "name": "LGA 1156",
+      "slug": "lga-1156"
+     },
+     {
+      "id": 274,
+      "name": "LGA 1200",
+      "slug": "lga-1200"
+     },
+     {
+      "id": 275,
+      "name": "LGA 1700",
+      "slug": "lga-1700"
+     },
+     {
+      "id": 288,
+      "name": "LGA 1851",
+      "slug": "lga-1851"
+     },
+     {
+      "id": 408,
+      "name": "LGA1150",
+      "slug": "lga1150"
+     },
+     {
+      "id": 407,
+      "name": "LGA1151",
+      "slug": "lga1151"
+     },
+     {
+      "id": 409,
+      "name": "LGA1155",
+      "slug": "lga1155"
+     }
+    ]
+   },
+   {
+    "id": 23,
+    "name": "განათების ტიპი",
+    "taxonomy": "pa_led-type",
+    "has_variations": false,
+    "terms": [
+     {
+      "id": 405,
+      "name": "A-RGB",
+      "slug": "a-rgb"
+     }
+    ]
+   }
+  ],
+  "variations": [],
+  "grouped_products": [],
+  "has_options": false,
+  "is_purchasable": true,
+  "is_in_stock": true,
+  "is_on_backorder": false,
+  "low_stock_remaining": 2,
+  "stock_availability": {
+   "text": "2 საწყობშია",
+   "class": "in-stock wd-style-default"
+  },
+  "sold_individually": false,
+  "weight": "",
+  "dimensions": {
+   "length": "",
+   "width": "",
+   "height": ""
+  },
+  "formatted_weight": "არ არის",
+  "formatted_dimensions": "არ არის",
+  "is_password_protected": false
+ },
+ {
+  "id": 15109,
+  "name": "პროცესორის ქულერი: TermalRight Aqua Elite 240 ARGB Black",
+  "slug": "termalright-aqua-elite-240-argb-black",
+  "parent": 0,
+  "type": "simple",
+  "variation": "",
+  "permalink": "https://gsshop.ge/product/termalright-aqua-elite-240-argb-black/",
+  "sku": "15079 (VRTX)",
+  "on_sale": false,
+  "prices": {
+   "price": "360",
+   "regular_price": "360",
+   "sale_price": "360",
+   "price_range": null,
+   "currency_code": "GEL",
+   "currency_symbol": "₾",
+   "currency_minor_unit": 0,
+   "currency_decimal_separator": ".",
+   "currency_thousand_separator": "",
+   "currency_prefix": "",
+   "currency_suffix": " ₾"
+  },
+  "categories": [
+   {
+    "id": 101,
+    "name": "ჰაერის გაგრილება",
+    "slug": "air-cooler",
+    "link": "https://gsshop.ge/product-category/electronics/pc-parts/cpu-cooler/air-cooler/"
+   }
+  ],
+  "tags": [],
+  "brands": [
+   {
+    "id": 583,
+    "name": "Thermal Right",
+    "slug": "thermal-right",
+    "link": "https://gsshop.ge/brand/thermal-right/"
+   }
+  ],
+  "attributes": [
+   {
+    "id": 14,
+    "name": "სოკეტი",
+    "taxonomy": "pa_socket",
+    "has_variations": false,
+    "terms": [
+     {
+      "id": 276,
+      "name": "AM4",
+      "slug": "am-4"
+     },
+     {
+      "id": 277,
+      "name": "AM5",
+      "slug": "am-5"
+     },
+     {
+      "id": 627,
+      "name": "AMD",
+      "slug": "amd"
+     },
+     {
+      "id": 635,
+      "name": "LGA 1156",
+      "slug": "lga-1156"
+     },
+     {
+      "id": 274,
+      "name": "LGA 1200",
+      "slug": "lga-1200"
+     },
+     {
+      "id": 275,
+      "name": "LGA 1700",
+      "slug": "lga-1700"
+     },
+     {
+      "id": 288,
+      "name": "LGA 1851",
+      "slug": "lga-1851"
+     },
+     {
+      "id": 408,
+      "name": "LGA1150",
+      "slug": "lga1150"
+     },
+     {
+      "id": 407,
+      "name": "LGA1151",
+      "slug": "lga1151"
+     },
+     {
+      "id": 409,
+      "name": "LGA1155",
+      "slug": "lga1155"
+     }
+    ]
+   },
+   {
+    "id": 23,
+    "name": "განათების ტიპი",
+    "taxonomy": "pa_led-type",
+    "has_variations": false,
+    "terms": [
+     {
+      "id": 405,
+      "name": "A-RGB",
+      "slug": "a-rgb"
+     }
+    ]
+   }
+  ],
+  "variations": [],
+  "grouped_products": [],
+  "has_options": false,
+  "is_purchasable": true,
+  "is_in_stock": true,
+  "is_on_backorder": false,
+  "low_stock_remaining": 2,
+  "stock_availability": {
+   "text": "2 საწყობშია",
+   "class": "in-stock wd-style-default"
+  },
+  "sold_individually": false,
+  "weight": "",
+  "dimensions": {
+   "length": "",
+   "width": "",
+   "height": ""
+  },
+  "formatted_weight": "არ არის",
+  "formatted_dimensions": "არ არის",
+  "is_password_protected": false
+ }
+]

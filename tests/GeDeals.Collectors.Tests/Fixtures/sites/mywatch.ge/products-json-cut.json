@@ -1,0 +1,288 @@
+{
+ "products": [
+  {
+   "id": 10922454581413,
+   "title": "TEST — BOG გადახდის ტესტი",
+   "handle": "bog-test-payment",
+   "published_at": "2026-11-24T16:46:19+04:00",
+   "created_at": "2026-11-24T16:46:09+04:00",
+   "updated_at": "2026-12-04T21:21:05+04:00",
+   "vendor": "Mywatch",
+   "product_type": "",
+   "tags": [
+    "auto-sale",
+    "bog-test",
+    "hide-from-collections"
+   ],
+   "variants": [
+    {
+     "id": 51308764561573,
+     "title": "Default Title",
+     "option1": "Default Title",
+     "option2": null,
+     "option3": null,
+     "sku": null,
+     "requires_shipping": false,
+     "taxable": false,
+     "available": true,
+     "price": "1.00",
+     "grams": 0,
+     "compare_at_price": "1.00",
+     "position": 1,
+     "product_id": 10922454581413,
+     "created_at": "2026-11-24T16:46:09+04:00",
+     "updated_at": "2026-12-04T21:21:05+04:00"
+    }
+   ],
+   "options": [
+    {
+     "name": "Title",
+     "position": 1,
+     "values": [
+      "Default Title"
+     ]
+    }
+   ]
+  },
+  {
+   "id": 10909179248805,
+   "title": "ANNE KLEIN AK-5240BKGB",
+   "handle": "anne-klein-ak-5240bkgb",
+   "published_at": "2026-11-20T15:59:19+04:00",
+   "created_at": "2026-11-20T14:48:24+04:00",
+   "updated_at": "2026-12-04T21:21:05+04:00",
+   "vendor": "Anne Klein",
+   "product_type": "მაჯის საათი",
+   "tags": [
+    "Anne Klein",
+    "auto-sale",
+    "col_kalis",
+    "col_majis_saathebi",
+    "კლასიკური",
+    "საათები",
+    "ქალის"
+   ],
+   "variants": [
+    {
+     "id": 51256158847141,
+     "title": "Default Title",
+     "option1": "Default Title",
+     "option2": null,
+     "option3": null,
+     "sku": "AK-5240BKGB",
+     "requires_shipping": true,
+     "taxable": true,
+     "available": true,
+     "price": "288.00",
+     "grams": 0,
+     "compare_at_price": "320.00",
+     "position": 1,
+     "product_id": 10909179248805,
+     "created_at": "2026-11-20T14:48:24+04:00",
+     "updated_at": "2026-12-04T21:21:05+04:00"
+    }
+   ],
+   "options": [
+    {
+     "name": "Title",
+     "position": 1,
+     "values": [
+      "Default Title"
+     ]
+    }
+   ]
+  },
+  {
+   "id": 10909179216037,
+   "title": "ANNE KLEIN AK-1412PKRG",
+   "handle": "anne-klein-ak-1412pkrg",
+   "published_at": "2026-11-20T15:59:18+04:00",
+   "created_at": "2026-11-20T14:48:23+04:00",
+   "updated_at": "2026-12-04T21:21:05+04:00",
+   "vendor": "Anne Klein",
+   "product_type": "მაჯის საათი",
+   "tags": [
+    "Anne Klein",
+    "auto-sale",
+    "col_kalis",
+    "col_majis_saathebi",
+    "კლასიკური",
+    "საათები",
+    "ქალის"
+   ],
+   "variants": [
+    {
+     "id": 51256158814373,
+     "title": "Default Title",
+     "option1": "Default Title",
+     "option2": null,
+     "option3": null,
+     "sku": "AK-1412PKRG",
+     "requires_shipping": true,
+     "taxable": true,
+     "available": true,
+     "price": "270.00",
+     "grams": 0,
+     "compare_at_price": "300.00",
+     "position": 1,
+     "product_id": 10909179216037,
+     "created_at": "2026-11-20T14:48:23+04:00",
+     "updated_at": "2026-12-04T21:21:05+04:00"
+    }
+   ],
+   "options": [
+    {
+     "name": "Title",
+     "position": 1,
+     "values": [
+      "Default Title"
+     ]
+    }
+   ]
+  },
+  {
+   "id": 10909179183269,
+   "title": "ANNE KLEIN AK-5132SVGB",
+   "handle": "anne-klein-ak-5132svgb",
+   "published_at": "2026-11-20T15:59:17+04:00",
+   "created_at": "2026-11-20T14:48:22+04:00",
+   "updated_at": "2026-12-04T21:21:05+04:00",
+   "vendor": "Anne Klein",
+   "product_type": "მაჯის საათი",
+   "tags": [
+    "Anne Klein",
+    "auto-sale",
+    "col_kalis",
+    "col_majis_saathebi",
+    "კლასიკური",
+    "საათები",
+    "ქალის"
+   ],
+   "variants": [
+    {
+     "id": 51256158781605,
+     "title": "Default Title",
+     "option1": "Default Title",
+     "option2": null,
+     "option3": null,
+     "sku": "AK-5132SVGB",
+     "requires_shipping": true,
+     "taxable": true,
+     "available": true,
+     "price": "279.00",
+     "grams": 0,
+     "compare_at_price": "310.00",
+     "position": 1,
+     "product_id": 10909179183269,
+     "created_at": "2026-11-20T14:48:23+04:00",
+     "updated_at": "2026-12-04T21:21:05+04:00"
+    }
+   ],
+   "options": [
+    {
+     "name": "Title",
+     "position": 1,
+     "values": [
+      "Default Title"
+     ]
+    }
+   ]
+  },
+  {
+   "id": 10909179150501,
+   "title": "ANNE KLEIN AK-5132BKGB",
+   "handle": "anne-klein-ak-5132bkgb",
+   "published_at": "2026-11-20T15:59:17+04:00",
+   "created_at": "2026-11-20T14:48:22+04:00",
+   "updated_at": "2026-12-04T21:21:05+04:00",
+   "vendor": "Anne Klein",
+   "product_type": "მაჯის საათი",
+   "tags": [
+    "Anne Klein",
+    "auto-sale",
+    "col_kalis",
+    "col_majis_saathebi",
+    "კლასიკური",
+    "საათები",
+    "ქალის"
+   ],
+   "variants": [
+    {
+     "id": 51256158748837,
+     "title": "Default Title",
+     "option1": "Default Title",
+     "option2": null,
+     "option3": null,
+     "sku": "AK-5132BKGB",
+     "requires_shipping": true,
+     "taxable": true,
+     "available": true,
+     "price": "279.00",
+     "grams": 0,
+     "compare_at_price": "310.00",
+     "position": 1,
+     "product_id": 10909179150501,
+     "created_at": "2026-11-20T14:48:22+04:00",
+     "updated_at": "2026-12-04T21:21:05+04:00"
+    }
+   ],
+   "options": [
+    {
+     "name": "Title",
+     "position": 1,
+     "values": [
+      "Default Title"
+     ]
+    }
+   ]
+  },
+  {
+   "id": 10909179117733,
+   "title": "ANNE KLEIN AK-5248RGRG",
+   "handle": "anne-klein-ak-5248rgrg",
+   "published_at": "2026-11-20T15:59:16+04:00",
+   "created_at": "2026-11-20T14:48:21+04:00",
+   "updated_at": "2026-12-04T21:21:05+04:00",
+   "vendor": "Anne Klein",
+   "product_type": "მაჯის საათი",
+   "tags": [
+    "Anne Klein",
+    "auto-sale",
+    "col_kalis",
+    "col_majis_saathebi",
+    "კლასიკური",
+    "საათები",
+    "ქალის"
+   ],
+   "variants": [
+    {
+     "id": 51256158716069,
+     "title": "Default Title",
+     "option1": "Default Title",
+     "option2": null,
+     "option3": null,
+     "sku": "AK-5248RGRG",
+     "requires_shipping": true,
+     "taxable": true,
+     "available": true,
+     "price": "269.00",
+     "grams": 0,
+     "compare_at_price": "299.00",
+     "position": 1,
+     "product_id": 10909179117733,
+     "created_at": "2026-11-20T14:48:21+04:00",
+     "updated_at": "2026-12-04T21:21:05+04:00"
+    }
+   ],
+   "options": [
+    {
+     "name": "Title",
+     "position": 1,
+     "values": [
+      "Default Title"
+     ]
+    }
+   ]
+  }
+ ]
+}

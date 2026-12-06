@@ -1,0 +1,387 @@
+[
+ {
+  "id": 82335,
+  "name": "Arabians Rose Leather",
+  "slug": "arabians-rose-leather-14-%e1%83%9b%e1%83%98%e1%83%9a%e1%83%98%e1%83%9a%e1%83%98%e1%83%a2%e1%83%a0%e1%83%98",
+  "parent": 82330,
+  "type": "variation",
+  "variation": "აირჩიეთ შესაძენი მოცულობა: 14 მილილიტრი",
+  "permalink": "https://aromati.ge/shop/arabians-rose-leather/?attribute_pa_volume=14ml",
+  "sku": "771236-14",
+  "on_sale": false,
+  "prices": {
+   "price": "8300",
+   "regular_price": "8300",
+   "sale_price": "8300",
+   "price_range": null,
+   "currency_code": "GEL",
+   "currency_symbol": "₾",
+   "currency_minor_unit": 2,
+   "currency_decimal_separator": ".",
+   "currency_thousand_separator": ",",
+   "currency_prefix": "",
+   "currency_suffix": "₾"
+  },
+  "categories": [],
+  "tags": [],
+  "brands": [],
+  "attributes": [],
+  "variations": [],
+  "grouped_products": [],
+  "has_options": false,
+  "is_purchasable": true,
+  "is_in_stock": true,
+  "is_on_backorder": false,
+  "low_stock_remaining": null,
+  "stock_availability": {
+   "text": "",
+   "class": "in-stock"
+  },
+  "sold_individually": false,
+  "weight": "",
+  "dimensions": {
+   "length": "",
+   "width": "",
+   "height": ""
+  },
+  "formatted_weight": "არ არის",
+  "formatted_dimensions": "არ არის",
+  "is_password_protected": false,
+  "_links": {
+   "self": [
+    {
+     "href": "https://aromati.ge/wp-json/wc/store/v1/products/82335",
+     "targetHints": {
+      "allow": [
+       "GET"
+      ]
+     }
+    }
+   ],
+   "collection": [
+    {
+     "href": "https://aromati.ge/wp-json/wc/store/v1/products"
+    }
+   ],
+   "up": [
+    {
+     "href": "https://aromati.ge/wp-json/wc/store/v1/products/82330"
+    }
+   ],
+   "related": [
+    {
+     "embeddable": true,
+     "href": "https://aromati.ge/wp-json/wc/store/v1/products?related=82335&per_page=10"
+    }
+   ]
+  }
+ },
+ {
+  "id": 82334,
+  "name": "Arabians Rose Leather",
+  "slug": "arabians-rose-leather-10-%e1%83%9b%e1%83%98%e1%83%9a%e1%83%98%e1%83%9a%e1%83%98%e1%83%a2%e1%83%a0%e1%83%98",
+  "parent": 82330,
+  "type": "variation",
+  "variation": "აირჩიეთ შესაძენი მოცულობა: 10 მილილიტრი",
+  "permalink": "https://aromati.ge/shop/arabians-rose-leather/?attribute_pa_volume=10ml",
+  "sku": "771236-10",
+  "on_sale": false,
+  "prices": {
+   "price": "6000",
+   "regular_price": "6000",
+   "sale_price": "6000",
+   "price_range": null,
+   "currency_code": "GEL",
+   "currency_symbol": "₾",
+   "currency_minor_unit": 2,
+   "currency_decimal_separator": ".",
+   "currency_thousand_separator": ",",
+   "currency_prefix": "",
+   "currency_suffix": "₾"
+  },
+  "categories": [],
+  "tags": [],
+  "brands": [],
+  "attributes": [],
+  "variations": [],
+  "grouped_products": [],
+  "has_options": false,
+  "is_purchasable": true,
+  "is_in_stock": true,
+  "is_on_backorder": false,
+  "low_stock_remaining": null,
+  "stock_availability": {
+   "text": "",
+   "class": "in-stock"
+  },
+  "sold_individually": false,
+  "weight": "",
+  "dimensions": {
+   "length": "",
+   "width": "",
+   "height": ""
+  },
+  "formatted_weight": "არ არის",
+  "formatted_dimensions": "არ არის",
+  "is_password_protected": false,
+  "_links": {
+   "self": [
+    {
+     "href": "https://aromati.ge/wp-json/wc/store/v1/products/82334",
+     "targetHints": {
+      "allow": [
+       "GET"
+      ]
+     }
+    }
+   ],
+   "collection": [
+    {
+     "href": "https://aromati.ge/wp-json/wc/store/v1/products"
+    }
+   ],
+   "up": [
+    {
+     "href": "https://aromati.ge/wp-json/wc/store/v1/products/82330"
+    }
+   ],
+   "related": [
+    {
+     "embeddable": true,
+     "href": "https://aromati.ge/wp-json/wc/store/v1/products?related=82334&per_page=10"
+    }
+   ]
+  }
+ },
+ {
+  "id": 82333,
+  "name": "Arabians Rose Leather",
+  "slug": "arabians-rose-leather-5-%e1%83%9b%e1%83%98%e1%83%9a%e1%83%98%e1%83%9a%e1%83%98%e1%83%a2%e1%83%a0%e1%83%98",
+  "parent": 82330,
+  "type": "variation",
+  "variation": "აირჩიეთ შესაძენი მოცულობა: 5 მილილიტრი",
+  "permalink": "https://aromati.ge/shop/arabians-rose-leather/?attribute_pa_volume=5ml",
+  "sku": "771236-5",
+  "on_sale": false,
+  "prices": {
+   "price": "3000",
+   "regular_price": "3000",
+   "sale_price": "3000",
+   "price_range": null,
+   "currency_code": "GEL",
+   "currency_symbol": "₾",
+   "currency_minor_unit": 2,
+   "currency_decimal_separator": ".",
+   "currency_thousand_separator": ",",
+   "currency_prefix": "",
+   "currency_suffix": "₾"
+  },
+  "categories": [],
+  "tags": [],
+  "brands": [],
+  "attributes": [],
+  "variations": [],
+  "grouped_products": [],
+  "has_options": false,
+  "is_purchasable": true,
+  "is_in_stock": true,
+  "is_on_backorder": false,
+  "low_stock_remaining": null,
+  "stock_availability": {
+   "text": "",
+   "class": "in-stock"
+  },
+  "sold_individually": false,
+  "weight": "",
+  "dimensions": {
+   "length": "",
+   "width": "",
+   "height": ""
+  },
+  "formatted_weight": "არ არის",
+  "formatted_dimensions": "არ არის",
+  "is_password_protected": false,
+  "_links": {
+   "self": [
+    {
+     "href": "https://aromati.ge/wp-json/wc/store/v1/products/82333",
+     "targetHints": {
+      "allow": [
+       "GET"
+      ]
+     }
+    }
+   ],
+   "collection": [
+    {
+     "href": "https://aromati.ge/wp-json/wc/store/v1/products"
+    }
+   ],
+   "up": [
+    {
+     "href": "https://aromati.ge/wp-json/wc/store/v1/products/82330"
+    }
+   ],
+   "related": [
+    {
+     "embeddable": true,
+     "href": "https://aromati.ge/wp-json/wc/store/v1/products?related=82333&per_page=10"
+    }
+   ]
+  }
+ },
+ {
+  "id": 82332,
+  "name": "Arabians Rose Leather",
+  "slug": "arabians-rose-leather-3-%e1%83%9b%e1%83%98%e1%83%9a%e1%83%98%e1%83%9a%e1%83%98%e1%83%a2%e1%83%a0%e1%83%98",
+  "parent": 82330,
+  "type": "variation",
+  "variation": "აირჩიეთ შესაძენი მოცულობა: 3 მილილიტრი",
+  "permalink": "https://aromati.ge/shop/arabians-rose-leather/?attribute_pa_volume=3ml",
+  "sku": "771236-3",
+  "on_sale": false,
+  "prices": {
+   "price": "1900",
+   "regular_price": "1900",
+   "sale_price": "1900",
+   "price_range": null,
+   "currency_code": "GEL",
+   "currency_symbol": "₾",
+   "currency_minor_unit": 2,
+   "currency_decimal_separator": ".",
+   "currency_thousand_separator": ",",
+   "currency_prefix": "",
+   "currency_suffix": "₾"
+  },
+  "categories": [],
+  "tags": [],
+  "brands": [],
+  "attributes": [],
+  "variations": [],
+  "grouped_products": [],
+  "has_options": false,
+  "is_purchasable": true,
+  "is_in_stock": true,
+  "is_on_backorder": false,
+  "low_stock_remaining": null,
+  "stock_availability": {
+   "text": "",
+   "class": "in-stock"
+  },
+  "sold_individually": false,
+  "weight": "",
+  "dimensions": {
+   "length": "",
+   "width": "",
+   "height": ""
+  },
+  "formatted_weight": "არ არის",
+  "formatted_dimensions": "არ არის",
+  "is_password_protected": false,
+  "_links": {
+   "self": [
+    {
+     "href": "https://aromati.ge/wp-json/wc/store/v1/products/82332",
+     "targetHints": {
+      "allow": [
+       "GET"
+      ]
+     }
+    }
+   ],
+   "collection": [
+    {
+     "href": "https://aromati.ge/wp-json/wc/store/v1/products"
+    }
+   ],
+   "up": [
+    {
+     "href": "https://aromati.ge/wp-json/wc/store/v1/products/82330"
+    }
+   ],
+   "related": [
+    {
+     "embeddable": true,
+     "href": "https://aromati.ge/wp-json/wc/store/v1/products?related=82332&per_page=10"
+    }
+   ]
+  }
+ },
+ {
+  "id": 82331,
+  "name": "Arabians Rose Leather",
+  "slug": "arabians-rose-leather-2-%e1%83%9b%e1%83%98%e1%83%9a%e1%83%98%e1%83%9a%e1%83%98%e1%83%a2%e1%83%a0%e1%83%98",
+  "parent": 82330,
+  "type": "variation",
+  "variation": "აირჩიეთ შესაძენი მოცულობა: 2 მილილიტრი",
+  "permalink": "https://aromati.ge/shop/arabians-rose-leather/?attribute_pa_volume=2ml",
+  "sku": "771236-2",
+  "on_sale": false,
+  "prices": {
+   "price": "1350",
+   "regular_price": "1350",
+   "sale_price": "1350",
+   "price_range": null,
+   "currency_code": "GEL",
+   "currency_symbol": "₾",
+   "currency_minor_unit": 2,
+   "currency_decimal_separator": ".",
+   "currency_thousand_separator": ",",
+   "currency_prefix": "",
+   "currency_suffix": "₾"
+  },
+  "categories": [],
+  "tags": [],
+  "brands": [],
+  "attributes": [],
+  "variations": [],
+  "grouped_products": [],
+  "has_options": false,
+  "is_purchasable": true,
+  "is_in_stock": true,
+  "is_on_backorder": false,
+  "low_stock_remaining": null,
+  "stock_availability": {
+   "text": "",
+   "class": "in-stock"
+  },
+  "sold_individually": false,
+  "weight": "",
+  "dimensions": {
+   "length": "",
+   "width": "",
+   "height": ""
+  },
+  "formatted_weight": "არ არის",
+  "formatted_dimensions": "არ არის",
+  "is_password_protected": false,
+  "_links": {
+   "self": [
+    {
+     "href": "https://aromati.ge/wp-json/wc/store/v1/products/82331",
+     "targetHints": {
+      "allow": [
+       "GET"
+      ]
+     }
+    }
+   ],
+   "collection": [
+    {
+     "href": "https://aromati.ge/wp-json/wc/store/v1/products"
+    }
+   ],
+   "up": [
+    {
+     "href": "https://aromati.ge/wp-json/wc/store/v1/products/82330"
+    }
+   ],
+   "related": [
+    {
+     "embeddable": true,
+     "href": "https://aromati.ge/wp-json/wc/store/v1/products?related=82331&per_page=10"
+    }
+   ]
+  }
+ }
+]

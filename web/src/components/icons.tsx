@@ -2,6 +2,19 @@ import type { ReactNode } from 'react'
 
 // One drawing style: 24 px grid, 1.7 px rounded lines, no fills.
 const paths = {
+  home: <path d="M4 11 12 4l8 7M6 9.5V19a1 1 0 0 0 1 1h10a1 1 0 0 0 1-1V9.5M10 20v-5.5h4V20" />,
+  list: <path d="M9.5 6.5H20M9.5 12H20M9.5 17.5H20M4 6.5l1.2 1.2L7.3 5.5M4 12l1.2 1.2L7.3 11M4 17.5l1.2 1.2 2.1-2.2" />,
+  // kinds of things in shops
+  food: <path d="M9 3.5h6M10 3.5v4L7.5 11v8.5a1 1 0 0 0 1 1h7a1 1 0 0 0 1-1V11L14 7.5v-4M7.5 13h9v4h-9" />,
+  household: <path d="M9 10.5V8h5v2.5M9 8V4.5h6l2 2.5M14 5v3M9 10.5c-2 1-2.5 2.5-2.5 4.5v4.5a1 1 0 0 0 1 1h8a1 1 0 0 0 1-1V15c0-2-.5-3.5-2.5-4.5H9Z" />,
+  used: <path d="M5 11.5a7 7 0 0 1 12.2-4L19 9.5M19 5v4.5h-4.5M19 12.5a7 7 0 0 1-12.2 4L5 14.5M5 19v-4.5h4.5" />,
+  'new-year': <path d="M12 3.5 7.5 9H10l-4 4.5h3L5 18h14l-4-4.5h3L14 9h2.5L12 3.5ZM12 18v2.5" />,
+  presents: <path d="M4.5 8.5h15v4h-15zM6 12.5V20h12v-7.5M12 8.5V20M12 8.5c-2 0-4.5-.7-4.5-2.7S10.5 3.5 12 8.5c1.5-5 4.5-4.7 4.5-2.7S14 8.5 12 8.5Z" />,
+  books: <path d="M12 6.5C10 5 7 4.5 4 5v13.5c3-.5 6 0 8 1.5 2-1.5 5-2 8-1.5V5c-3-.5-6 0-8 1.5ZM12 6.5V20" />,
+  tech: <path d="M4.5 5.5h15a1 1 0 0 1 1 1v9a1 1 0 0 1-1 1h-15a1 1 0 0 1-1-1v-9a1 1 0 0 1 1-1ZM8.5 20h7M12 16.5V20" />,
+  track: <path d="M4 7.5h4.5v5h5V9h6M16.5 6l3.5 3-3.5 3M4 18.5h16" />,
+  up: <path d="m5 14.5 7-7 7 7" />,
+  down: <path d="m5 9.5 7 7 7-7" />,
   deals: (
     <>
       <path d="M3.5 12.3V5a1.5 1.5 0 0 1 1.5-1.5h7.3a2 2 0 0 1 1.4.6l6.2 6.2a2 2 0 0 1 0 2.8l-6.8 6.8a2 2 0 0 1-2.8 0l-6.2-6.2a2 2 0 0 1-.6-1.4Z" />

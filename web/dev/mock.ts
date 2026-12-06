@@ -14,9 +14,6 @@ import type {
   DealsSeenDto,
   FieldDto,
   FilterValue,
-  FlipDto,
-  FlipInputDto,
-  FlipsDto,
   FocusTargetDto,
   FocusTargetInputDto,
   FollowInputDto,
@@ -29,11 +26,16 @@ import type {
   RuleDto,
   RuleInputDto,
   SourceDto,
+  SourceUpdateDto,
   StatusDto,
   ValuationDto,
   WarningCode,
 } from '../src/api/types'
 import { createMarket } from './mockMarket'
+import { createNiches, createSiteChanges } from './mockNiches'
+import { brief } from './mockBrief'
+import { createResell } from './mockResell'
+import { createShops } from './mockShops'
 import { codesBelow, kindOf } from './mockTree'
 
 /**
@@ -56,11 +58,10 @@ const dayAgo = (days: number) => ago(days * DAY).slice(0, 10)
 
 // ---- catalog: the same shape as GET /api/catalog ----
 
-const field = (key: string, type: FieldDto['type'], labelKa: string, labelEn: string, extra: Partial<FieldDto> = {}): FieldDto => ({
+const field = (key: string, type: FieldDto['type'], label: string, extra: Partial<FieldDto> = {}): FieldDto => ({
   key,
   type,
-  labelKa,
-  labelEn,
+  label,
   segment: false,
   unit: null,
   parentKey: null,
@@ -68,30 +69,29 @@ const field = (key: string, type: FieldDto['type'], labelKa: string, labelEn: st
   options: [],
   ...extra,
 })
-const option = (value: string, labelKa = value, labelEn = value, parentValue: string | null = null) => ({ value, labelKa, labelEn, parentValue })
+const option = (value: string, label = value, parentValue: string | null = null) => ({ value, label, parentValue })
 
-const price = field('price', 'price', 'ფასი', 'Price')
-const title = field('title', 'text', 'სათაური შეიცავს', 'Title contains')
-const seller = field('sellerType', 'multi', 'გამყიდველი', 'Seller', {
-  options: [option('private', 'კერძო', 'Private'), option('dealer', 'დილერი / მაღაზია', 'Dealer / shop')],
+const price = field('price', 'price', 'Price')
+const title = field('title', 'text', 'Words in the title')
+const seller = field('sellerType', 'multi', 'Seller', {
+  options: [option('private', 'Private seller'), option('dealer', 'Dealer or shop')],
 })
-const condition = field('condition', 'multi', 'მდგომარეობა', 'Condition', {
-  options: [option('new', 'ახალი', 'New'), option('used', 'მეორადი', 'Used'), option('for_parts', 'ნაწილებად', 'For parts')],
+const condition = field('condition', 'multi', 'Condition', {
+  options: [option('new', 'New'), option('used', 'Used'), option('for_parts', 'For parts')],
 })
 
 function catalog(full: boolean): CatalogDto {
   const known = (options: FieldDto['options']) => (full ? options : [])
-  const city = field('city', 'multi', 'ქალაქი', 'City', { options: known([option('თბილისი', 'თბილისი', 'Tbilisi'), option('ქუთაისი', 'ქუთაისი', 'Kutaisi'), option('ბათუმი', 'ბათუმი', 'Batumi')]) })
-  const make = field('make', 'multi', 'მწარმოებელი', 'Make', { segment: true, options: known([option('Toyota'), option('BMW'), option('Mercedes-Benz'), option('Honda')]) })
-  const model = field('model', 'multi', 'მოდელი', 'Model', {
+  const city = field('city', 'multi', 'City', { options: known([option('თბილისი', 'Tbilisi'), option('ქუთაისი', 'Kutaisi'), option('ბათუმი', 'Batumi')]) })
+  const make = field('make', 'multi', 'Make', { segment: true, options: known([option('Toyota'), option('BMW'), option('Mercedes-Benz'), option('Honda')]) })
+  const model = field('model', 'multi', 'Model', {
     segment: true,
     parentKey: 'make',
-    options: known([option('Prius', 'Prius', 'Prius', 'Toyota'), option('Corolla', 'Corolla', 'Corolla', 'Toyota'), option('X5', 'X5', 'X5', 'BMW'), option('Fit', 'Fit', 'Fit', 'Honda')]),
+    options: known([option('Prius', 'Prius', 'Toyota'), option('Corolla', 'Corolla', 'Toyota'), option('X5', 'X5', 'BMW'), option('Fit', 'Fit', 'Honda')]),
   })
-  const category = (code: string, labelKa: string, labelEn: string, sourceCodes: string[], fields: FieldDto[]): CategoryDto => ({
+  const category = (code: string, label: string, sourceCodes: string[], fields: FieldDto[]): CategoryDto => ({
     code,
-    labelKa,
-    labelEn,
+    label,
     valued: true,
     sourceCodes,
     fields,
@@ -99,55 +99,55 @@ function catalog(full: boolean): CatalogDto {
   return {
     cities: full ? ['ბათუმი', 'თბილისი', 'ქუთაისი'] : [],
     categories: [
-      category('cars', 'ავტომობილები', 'Cars', ['myauto', 'autopapa'], [
+      category('cars', 'Cars', ['myauto', 'autopapa'], [
         make,
         model,
-        field('year', 'range', 'წელი', 'Year'),
+        field('year', 'range', 'Year'),
         price,
-        field('fuel', 'multi', 'საწვავი', 'Fuel', { options: [option('petrol', 'ბენზინი', 'Petrol'), option('diesel', 'დიზელი', 'Diesel'), option('hybrid', 'ჰიბრიდი', 'Hybrid'), option('electric', 'ელექტრო', 'Electric')] }),
-        field('engine', 'range', 'ძრავის მოცულობა', 'Engine', { unit: 'l' }),
-        field('gearbox', 'multi', 'გადაცემათა კოლოფი', 'Gearbox', { options: [option('manual', 'მექანიკა', 'Manual'), option('automatic', 'ავტომატიკა', 'Automatic')] }),
-        field('mileage', 'range', 'გარბენი', 'Mileage', { unit: 'km' }),
-        field('customsCleared', 'bool', 'განბაჟებული', 'Customs cleared'),
-        field('rightHandDrive', 'bool', 'მარჯვენა საჭე', 'Right-hand drive'),
+        field('fuel', 'multi', 'Fuel', { options: [option('petrol', 'Petrol'), option('diesel', 'Diesel'), option('hybrid', 'Hybrid'), option('electric', 'Electric')] }),
+        field('engine', 'range', 'Engine', { unit: 'l' }),
+        field('gearbox', 'multi', 'Gearbox', { options: [option('manual', 'Manual'), option('automatic', 'Automatic')] }),
+        field('mileage', 'range', 'Mileage', { unit: 'km' }),
+        field('customsCleared', 'bool', 'Customs cleared'),
+        field('rightHandDrive', 'bool', 'Right-hand drive'),
         city,
         { ...seller, incompleteOn: ['autopapa'] },
         title,
       ]),
-      category('real_estate', 'უძრავი ქონება', 'Real estate', ['myhome', 'ssge'], [
-        field('propertyType', 'multi', 'ტიპი', 'Property type', { segment: true, options: [option('flat', 'ბინა', 'Flat'), option('house', 'კერძო სახლი', 'House'), option('cottage', 'აგარაკი', 'Cottage'), option('land', 'მიწის ნაკვეთი', 'Land'), option('commercial', 'კომერციული', 'Commercial'), option('hotel', 'სასტუმრო', 'Hotel')] }),
+      category('real_estate', 'Real estate', ['myhome', 'ssge'], [
+        field('propertyType', 'multi', 'Property type', { segment: true, options: [option('flat', 'Flat'), option('house', 'House'), option('cottage', 'Cottage'), option('land', 'Land'), option('commercial', 'Commercial'), option('hotel', 'Hotel')] }),
         { ...city, segment: true },
-        field('district', 'multi', 'უბანი', 'District', { segment: true, parentKey: 'city', options: known([option('ვაკე', 'ვაკე', 'Vake', 'თბილისი'), option('საბურთალო', 'საბურთალო', 'Saburtalo', 'თბილისი')]) }),
+        field('district', 'multi', 'District', { segment: true, parentKey: 'city', options: known([option('ვაკე', 'Vake', 'თბილისი'), option('საბურთალო', 'Saburtalo', 'თბილისი')]) }),
         price,
-        field('rooms', 'range', 'ოთახები', 'Rooms'),
-        field('area', 'range', 'ფართი', 'Area', { unit: 'm²' }),
-        field('floor', 'range', 'სართული', 'Floor'),
-        field('buildingStatus', 'multi', 'შენობის სტატუსი', 'Building', { options: [option('new', 'ახალი აშენებული', 'New'), option('old', 'ძველი აშენებული', 'Old')], incompleteOn: ['ssge'] }),
+        field('rooms', 'range', 'Rooms'),
+        field('area', 'range', 'Area', { unit: 'm²' }),
+        field('floor', 'range', 'Floor'),
+        field('buildingStatus', 'multi', 'Building', { options: [option('new', 'New'), option('old', 'Old')], incompleteOn: ['ssge'] }),
         { ...seller, incompleteOn: ['ssge'] },
         title,
       ]),
-      category('electronics', 'ტელეფონები და ელექტრონიკა', 'Phones & electronics', ['mymarket'], [
-        field('subcategory', 'multi', 'ქვეკატეგორია', 'Subcategory', { segment: true }),
-        field('brand', 'multi', 'ბრენდი', 'Brand', { segment: true, parentKey: 'subcategory', options: known([option('Apple'), option('Samsung')]) }),
-        field('model', 'multi', 'მოდელი', 'Model', { segment: true, parentKey: 'brand', options: known([option('iPhone 14 Pro', 'iPhone 14 Pro', 'iPhone 14 Pro', 'Apple'), option('Galaxy S23', 'Galaxy S23', 'Galaxy S23', 'Samsung')]) }),
+      category('electronics', 'Phones and electronics', ['mymarket'], [
+        field('subcategory', 'multi', 'Subcategory', { segment: true }),
+        field('brand', 'multi', 'Brand', { segment: true, parentKey: 'subcategory', options: known([option('Apple'), option('Samsung')]) }),
+        field('model', 'multi', 'Model', { segment: true, parentKey: 'brand', options: known([option('iPhone 14 Pro', 'iPhone 14 Pro', 'Apple'), option('Galaxy S23', 'Galaxy S23', 'Samsung')]) }),
         price,
-        field('storageGb', 'range', 'მეხსიერება', 'Storage', { unit: 'GB' }),
+        field('storageGb', 'range', 'Storage', { unit: 'GB' }),
         condition,
         city,
         seller,
         title,
       ]),
-      category('parts', 'ავტონაწილები', 'Auto parts', ['myparts'], [
-        field('partType', 'multi', 'ნაწილის ტიპი', 'Part type', { segment: true }),
-        { ...make, labelKa: 'მანქანის მწარმოებელი', labelEn: 'Car make' },
-        { ...model, labelKa: 'მანქანის მოდელი', labelEn: 'Car model' },
+      category('parts', 'Car parts', ['myparts'], [
+        field('partType', 'multi', 'Part type', { segment: true }),
+        { ...make, label: 'Car make' },
+        { ...model, label: 'Car model' },
         price,
         condition,
         city,
         title,
       ]),
-      category('general', 'სხვა ნივთები', 'General goods', ['mymarket'], [
-        field('subcategory', 'multi', 'ქვეკატეგორია', 'Subcategory', { segment: true }), field('brand', 'multi', 'ბრენდი', 'Brand', { segment: true }), field('model', 'multi', 'მოდელი', 'Model'), field('size', 'multi', 'ზომა', 'Size'), price, condition, city, seller, title,
+      category('general', 'Other goods', ['mymarket'], [
+        field('subcategory', 'multi', 'Subcategory', { segment: true }), field('brand', 'multi', 'Brand', { segment: true }), field('model', 'multi', 'Model'), field('size', 'multi', 'Size'), price, condition, city, seller, title,
       ]),
     ],
   }
@@ -272,6 +272,7 @@ function makeListings(scenario: Scenario): ListingSummaryDto[] {
         promoted: i === 3,
         firstSeen,
         lastSeen: removed ? ago(2 * DAY) : today ? firstSeen : i === 7 ? ago(6 * DAY) : ago(14 * MINUTE),
+        savedAt: today && g === 1 && i === 0 ? firstSeen : null, // the only one that the user saved
         sitePostedDate: spec.category === 'real_estate' ? ago((50 + i * 20) * DAY) : null,
         copies: i === 1 ? 2 : 1,
         groupId: spec.id,
@@ -319,6 +320,7 @@ function marketGroup(spec: GroupSpec, compared: boolean): MarketGroupDto {
     city: spec.city,
     keyAttributes: { ...noAttributes, ...spec.attributes },
     listingCount: full ? latest.activeCount : spec.few ? 3 : 5,
+    comparables: full ? latest.comparables : spec.few ? 2 : 5,
     state: full ? 'ok' : 'notEnoughData',
     notEnoughReason: full ? null : 'tooFew',
     latest: full ? latest : { ...latest, comparables: 5, medianGel: null, medianUsd: null, p25Gel: null, p75Gel: null, medianPerM2Gel: null, p25PerM2Gel: null, p75PerM2Gel: null, confidence: 'none' },
@@ -352,10 +354,10 @@ const reason = (part: Partial<Reason> & Pick<Reason, 'signal'>): Reason => ({ va
 
 const settings: AppSettings = {
   sweepPagesPerDay: 20, focusMaxPages: 5, focusStopAfterUnchanged: 15, heartbeatHours: 24, directChecksPerSourcePerDay: 30, directCheckAfterDays: 3, minComparables: 12,
-  comparableWindowDays: 30, minHistoryDays: 14, minRemovedForResaleTime: 5, firstOfferPct: 5, suspiciousBelowPct: 30, marginPct: 10, oldAdDays: 90, rotationEnabled: true, liveCheckMaxPages: 10, telegramMaxPerRun: 10, messageLanguage: 'ka',
+  comparableWindowDays: 30, minHistoryDays: 14, minRemovedForResaleTime: 5, firstOfferPct: 5, suspiciousBelowPct: 30, marginPct: 10, oldAdDays: 90, rotationEnabled: true, liveCheckMaxPages: 10, telegramMaxPerRun: 10,
 }
 
-export const problem = (status: number, detail: string, errors?: Record<string, string[]>): MockResponse => ({ status, body: { title: 'Problem', status, detail, errors } })
+export const problem = (status: number, detail: string, errors?: Record<string, string[]>, code?: string): MockResponse => ({ status, body: { title: 'Problem', status, detail, code, errors } })
 
 export function createMock(scenario: Scenario) {
   const full = scenario === 'full' || scenario === 'running'
@@ -363,6 +365,7 @@ export function createMock(scenario: Scenario) {
   const compared = full || today
   const hasListings = compared || scenario === 'early'
   const historyDays = full ? 120 : 0
+  const shops = createShops(scenario)
   let appSettings = settings
   let nextId = 100
 
@@ -401,13 +404,18 @@ export function createMock(scenario: Scenario) {
       blockedAt: blocked ? ago(68 * MINUTE) : null, blockedReason: blocked ? `HTTP 403 from ${name}` : null, blockedKind: limited ? 'rateLimited' : blocked ? 'refused' : null, retryAfter: limited ? ago(-16 * 60 * MINUTE) : null,
       dailyPageLimit: code === 'ssge' ? 10 : 30, pagesToday: hasListings ? 7 : 0, watchedPagesPerDay: code === 'ssge' ? 3 : 9, health: blocked ? 'blocked' : hasListings ? health : 'neverRun',
       listingCount: listings.filter((l) => l.sourceCode === code).length, lastRun: runs.find((r) => r.sourceCode === code) ?? null,
-      lastSuccessAt: today ? (limited || code === 'nbg' ? ago(8 * 60 * MINUTE) : null) : hasListings ? ago(20 * MINUTE) : null, errorsLast24h: hasListings && health === 'error' ? 2 : 0,
+      lastSuccessAt: today ? (limited || code === 'nbg' ? ago(8 * 60 * MINUTE) : null) : hasListings ? ago(20 * MINUTE) : null, savedAt: listings.find((l) => l.sourceCode === code && l.savedAt)?.savedAt ?? null, errorsLast24h: hasListings && health === 'error' ? 2 : 0,
+      group: code === 'nbg' ? 'other' : 'secondHand', readEveryDays: 1, shopItemCount: 0, notRecognisedCount: 0, roundDays: null, roundDoneOn: null, cutLists: 0,
+      reader: null, own: false, sells: [], siteGoods: null, goods: 0, nextOn: null, needsYou: null, termsUrl: null, firstForMe: false, shopGroup: null, offBecause: null,
     }
   })
+  sources.unshift(...shops.sources())
+  const siteChanges = createSiteChanges(sources)
+  const niches = createNiches(scenario, shops.inside)
 
   const rules: RuleDto[] = [
     { id: 5, name: 'Good deal', match: 'all', conditions: [{ signal: 'goodDeal' }], channel: 'telegram', enabled: true, isDefault: true, focusTargetIds: [1, 2, 3, 4], dealCount: full ? 4 : 0 },
-    { id: 1, name: '12% or more below market', match: 'all', conditions: [{ signal: 'belowMarketPct', value: 12 }], channel: 'telegram', enabled: true, isDefault: false, focusTargetIds: [1, 2, 3, 4], dealCount: full ? 5 : 0 },
+    { id: 1, name: '12% or more below the normal price', match: 'all', conditions: [{ signal: 'belowMarketPct', value: 12 }], channel: 'telegram', enabled: true, isDefault: false, focusTargetIds: [1, 2, 3, 4], dealCount: full ? 5 : 0 },
     { id: 2, name: 'Price dropped twice in 14 days', match: 'all', conditions: [{ signal: 'priceDropCount', value: 2, days: 14 }], channel: 'telegram', enabled: true, isDefault: false, focusTargetIds: [1, 2, 3, 4], dealCount: full ? 2 : 0 },
     { id: 3, name: "Below myauto's own estimate", match: 'all', conditions: [{ signal: 'belowSiteEstimate' }], channel: 'telegram', enabled: true, isDefault: false, focusTargetIds: [1], dealCount: 0 },
     ...(full ? [{ id: 4, name: 'Private and fresh', match: 'any', conditions: [{ signal: 'sellerType', seller: 'private' }, { signal: 'firstSeenWithinHours', value: 2 }], channel: 'app', enabled: false, isDefault: false, focusTargetIds: [], dealCount: 0 } satisfies RuleDto] : []),
@@ -438,28 +446,14 @@ export function createMock(scenario: Scenario) {
     minProfitGel: full && category === 'cars' ? 1000 : null,
   }))
 
-  const toFlip = (id: number, x: FlipInputDto, estimate: number | null): FlipDto => {
-    const totalCostsGel = x.actualCosts.reduce((sum, c) => sum + c.amountGel, 0)
-    const real = x.sellPriceGel === null ? null : x.sellPriceGel - x.buyPriceGel - totalCostsGel
-    const end = x.soldAt ? new Date(x.soldAt).getTime() : Date.now()
-    return {
-      ...x, id, totalCostsGel, marketPriceAtBuyGel: estimate === null ? null : x.buyPriceGel * 1.2, expectedResaleGel: estimate === null ? null : x.buyPriceGel * 1.14, expectedProfitGel: estimate,
-      realProfitGel: real, roiPct: real === null ? null : (real / (x.buyPriceGel + totalCostsGel)) * 100, daysHeld: Math.round((end - new Date(x.boughtAt).getTime()) / DAY),
-    }
-  }
-  const flip = (title_: string, category: string, buyPriceGel: number, days: number, sell: number | null): FlipInputDto => ({
-    listingId: null, title: title_, category, buyPriceGel, boughtAt: dayAgo(days), boughtWhere: 'myauto, ქუთაისი', actualCosts: [{ name: 'Transport', amountGel: 250 }, { name: 'Cleaning', amountGel: 120 }],
-    sellPriceGel: sell, soldAt: sell === null ? null : dayAgo(days - 21), soldWhere: sell === null ? null : 'myauto, თბილისი', notes: null,
-  })
-  let flips: FlipDto[] = full
-    ? [toFlip(1, flip('Toyota Prius 2015', 'cars', 15_800, 12, null), 1_450), toFlip(2, flip('Honda Fit 2014', 'cars', 11_200, 60, 13_100), 1_700), toFlip(3, flip('iPhone 13 128 GB', 'electronics', 1_250, 75, 1_500), null)]
-    : []
+  const resell = createResell(scenario, shops, () => profiles, niches.choices)
+  shops.connect(resell)
 
   const status = (): StatusDto => ({
     collectingSince: hasListings ? ago(Math.max(historyDays * DAY, today ? 9 * 60 * MINUTE : 40 * MINUTE)) : null, historyDays, minHistoryDays: appSettings.minHistoryDays, trendsState: full ? 'ok' : 'collecting',
     listingCount: listings.length, activeListingCount: listings.filter((l) => l.status === 'active').length, snapshotCount: listings.length * 3, runningJob: scenario === 'running' ? 'livecheck:1' : compared ? null : 'focus:1', queuedJobs: 0,
     usdRate: USD, usdRateValidFrom: dayAgo(0), telegramConnected: false, blockedSources: sources.filter((s) => s.blockedAt).map((s) => s.code),
-    lastNewListingAt: today ? ago(8 * 60 * MINUTE) : hasListings ? ago(14 * MINUTE) : null, newDealCount: deals.filter((d) => d.status === 'new').length, databaseBytes: 10_200_000, lastBackupAt: hasListings ? ago(9 * 60 * MINUTE) : null,
+    lastNewListingAt: today ? ago(8 * 60 * MINUTE) : hasListings ? ago(14 * MINUTE) : null, newDealCount: deals.filter((d) => d.status === 'new').length, databaseBytes: 10_200_000, lastBackupAt: hasListings ? ago(9 * 60 * MINUTE) : null, extensionFolder: 'C:\\ge-deal-tracker\\extension', readsSites: true, newShopFindCount: shops.newFinds(), shopPriceCount: shops.priceCount(),
   })
 
   let deals: DealDto[] = !full
@@ -476,9 +470,10 @@ export function createMock(scenario: Scenario) {
   const alerts: AlertDto[] = !full
     ? []
     : [
-        { id: 1, createdAt: ago(45 * MINUTE), kind: 'deal', channel: 'telegram', status: 'notSent', statusDetail: 'telegram_not_connected', code: null, listingId: 1, listingTitle: 'Toyota Prius 2016', reasons: [reason({ signal: 'belowMarketPct', value: 26, comparables: 38 })], sourceCode: null, text: 'Toyota Prius 2016', sentAt: null },
-        { id: 2, createdAt: ago(68 * MINUTE), kind: 'health', channel: 'telegram', status: 'failed', statusDetail: 'HTTP 400', code: 'refused', listingId: null, listingTitle: null, reasons: [], sourceCode: 'ssge', text: 'ss.ge refused a request. Collecting from it is stopped.', sentAt: null },
-        { id: 3, createdAt: ago(3 * DAY), kind: 'deal', channel: 'telegram', status: 'sent', statusDetail: null, code: null, listingId: 11, listingTitle: 'იყიდება 2 ოთახიანი ბინა ვაკეში', reasons: [], sourceCode: null, text: 'იყიდება 2 ოთახიანი ბინა ვაკეში', sentAt: ago(3 * DAY) },
+        ...shops.alerts(),
+        { id: 1, createdAt: ago(45 * MINUTE), kind: 'deal', channel: 'telegram', status: 'notSent', statusDetail: 'telegram_not_connected', code: null, listingId: 1, listingName: 'Toyota Prius 2016', reasons: [reason({ signal: 'belowMarketPct', value: 26, comparables: 38 })], sourceCode: null, text: 'Good deal\nToyota Prius 2016\n26% below 38 similar ones, which ask 17,900-21,300 GEL\nPrice: 15,200 GEL · Tbilisi', sentAt: null, shopProductId: null },
+        { id: 2, createdAt: ago(68 * MINUTE), kind: 'health', channel: 'telegram', status: 'failed', statusDetail: 'HTTP 400', code: 'refused', listingId: null, listingName: null, reasons: [], sourceCode: 'ssge', text: 'ss.ge refused to answer. We stopped reading it. To go on, press "Continue reading" in Settings, Sites.', sentAt: null, shopProductId: null },
+        { id: 3, createdAt: ago(3 * DAY), kind: 'deal', channel: 'telegram', status: 'sent', statusDetail: null, code: null, listingId: 11, listingName: '2-room flat, 61 m², Vake', reasons: [], sourceCode: null, text: 'იყიდება 2 ოთახიანი ბინა ვაკეში', sentAt: ago(3 * DAY), shopProductId: null },
       ]
 
   /** The plan of a listing, or of something the customer found. Costs that are given count for this one only. */
@@ -542,9 +537,9 @@ export function createMock(scenario: Scenario) {
               { code: 'recalls', sourceName: 'NHTSA (USA)', sourceUrl: 'https://www.nhtsa.gov', state: 'notChecked', effect: 'info', date: null, values: {} } as const,
             ]
           : []),
-        ...(listing.category === 'real_estate' ? [{ code: 'tbilisiPriceIndex', sourceName: 'Geostat', sourceUrl: 'https://www.geostat.ge', state: 'found', effect: 'info', date: dayAgo(40), values: { period: '2026 III', changeYearPct: '8.1' } } as const] : []),
+        ...(listing.category === 'real_estate' ? [{ code: 'tbilisiPriceIndex', sourceName: 'Geostat', sourceUrl: 'https://www.geostat.ge', state: 'found', effect: 'info', date: dayAgo(40), values: { period: '2026-Q3', changeYearPct: '5.86', changeQuarterPct: '1.5' } } as const] : []),
       ],
-      checklist: market.checklist(`listing-${id}`, listing.category, listing.categoryCode), flipId: flips.find((x) => x.listingId === id)?.id ?? null,
+      checklist: market.checklist(`listing-${id}`, listing.category, listing.categoryCode), flipId: resell.flipOf(id),
     }
   }
 
@@ -563,26 +558,16 @@ export function createMock(scenario: Scenario) {
     return { items: found.slice((page - 1) * pageSize, page * pageSize), total: found.length, page, pageSize }
   }
 
-  const flipsDto = (): FlipsDto => {
-    const sold = flips.filter((x) => x.realProfitGel !== null)
-    return {
-      items: flips,
-      summary: {
-        openCount: flips.length - sold.length, soldCount: sold.length, investedOpenGel: flips.filter((x) => x.realProfitGel === null).reduce((sum, x) => sum + x.buyPriceGel + x.totalCostsGel, 0),
-        realProfitGel: sold.reduce((sum, x) => sum + x.realProfitGel!, 0), averageDaysHeld: sold.length ? 21 : null, accuracy: full ? [{ category: 'cars', count: 3, expectedProfitGel: 4_700, realProfitGel: 3_950, measuredNegotiationPct: 6.2 }] : [],
-      },
-    }
-  }
-
   // ---- routes ----
 
   function handle(method: string, url: string, body?: unknown): MockResponse {
     if (scenario === 'error') return problem(500, 'The database does not answer.')
     const { pathname, searchParams: query } = new URL(url, 'http://mock')
-    const [, resource, id, action] = pathname.replace(/^\/api/, '').split('/')
+    const [, resource, id, action, part] = pathname.replace(/^\/api/, '').split('/')
     const ok = (value: unknown): MockResponse => (value == null ? problem(404, 'Not found') : { status: 200, body: value })
 
-    const answer = market.handle(method, resource, id, action, query, body)
+    if (method === 'GET' && resource === 'brief') return ok(brief(scenario, query.get('period') === 'week' ? 'week' : 'day'))
+    const answer = siteChanges.handle(method, resource, id, action, part, body) ?? resell.budget(method, pathname.slice('/api'.length), query, body) ?? niches.handle(method, resource, id, action, part, query, body) ?? shops.handle(method, pathname.slice('/api'.length), query, body) ?? resell.handle(method, resource, id, action, part, query, body) ?? market.handle(method, resource, id, action, query, body)
     if (answer) return answer
 
     if (method === 'GET') {
@@ -609,14 +594,13 @@ export function createMock(scenario: Scenario) {
         case 'rules': return ok(rules)
         case 'alerts': return ok(alerts)
         case 'cost-profiles': return ok(profiles)
-        case 'flips': return ok(flipsDto())
         default: return problem(404, 'Not found')
       }
     }
 
     switch (`${method} ${resource}`) {
       case 'PUT settings': appSettings = body as AppSettings; return ok(appSettings)
-      case 'PUT sources': return ok(Object.assign(sources.find((s) => s.code === id)!, body))
+      case 'PUT sources': return ok(Object.assign(sources.find((s) => s.code === id)!, body, { readEveryDays: (body as SourceUpdateDto).readEveryDays ?? sources.find((s) => s.code === id)!.readEveryDays }))
       case 'POST sources': return ok(Object.assign(sources.find((s) => s.code === id)!, { blockedAt: null, blockedReason: null, health: 'warning' }))
       case 'POST focus-targets': {
         if (action === 'run') return { status: 202, body: id === '3' ? { queued: false, reason: 'noSite' } : { queued: true, reason: null } }
@@ -632,9 +616,6 @@ export function createMock(scenario: Scenario) {
       case 'PUT rules': return ok(Object.assign(rules.find((r) => r.id === Number(id))!, body))
       case 'DELETE rules': rules.splice(rules.findIndex((r) => r.id === Number(id)), 1); return { status: 204 }
       case 'PUT cost-profiles': profiles = profiles.map((p) => (p.category === id ? { ...p, ...(body as CostProfileDto), costsSet: true } : p)); return ok(profiles.find((p) => p.category === id))
-      case 'POST flips': flips = [toFlip(nextId++, body as FlipInputDto, (body as FlipInputDto).listingId === null ? null : 1_500), ...flips]; return { status: 201, body: flips[0] }
-      case 'PUT flips': flips = flips.map((x) => (x.id === Number(id) ? toFlip(x.id, body as FlipInputDto, x.expectedProfitGel) : x)); return ok(flips.find((x) => x.id === Number(id)))
-      case 'DELETE flips': flips = flips.filter((x) => x.id !== Number(id)); return { status: 204 }
       default: return problem(404, 'Not found')
     }
   }

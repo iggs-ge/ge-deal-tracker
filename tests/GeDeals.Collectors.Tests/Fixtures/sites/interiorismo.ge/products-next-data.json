@@ -1,0 +1,218 @@
+[
+ {
+  "id": 110,
+  "name": "დივანი",
+  "slug": "sofa-110",
+  "price": "12800.00",
+  "sale_price": null,
+  "brand": "ინტერიორისმო",
+  "category": "დივნები",
+  "image_alt": "დივანი - დივნები | ინტერიორისმო - პრემიუმ ავეჯი",
+  "dimensions": "280x105x105 სმ",
+  "materials": [
+   "ტილო, ხე"
+  ],
+  "colors": [
+   "თეთრი"
+  ],
+  "rating": null,
+  "is_new": false,
+  "is_bestseller": true,
+  "featured": true,
+  "is_made_to_order": true,
+  "name_translations": {
+   "ka": "დივანი",
+   "en": "sofa",
+   "ru": "Диван"
+  }
+ },
+ {
+  "id": 1154,
+  "name": "ნაძვის ხე",
+  "slug": "christmas-tree-1154",
+  "price": "5400.00",
+  "sale_price": null,
+  "brand": "ინტერიორისმო",
+  "category": "აქსესუარები",
+  "image_alt": "ნაძვის ხე - აქსესუარები | ინტერიორისმო - პრემიუმ ავეჯი",
+  "dimensions": "სიმაღლე-310სმ; დიამეტრი- 210სმ",
+  "materials": [],
+  "colors": [
+   "მწვანე"
+  ],
+  "rating": null,
+  "is_new": false,
+  "is_bestseller": false,
+  "featured": false,
+  "is_made_to_order": false,
+  "name_translations": {
+   "ka": "ნაძვის ხე",
+   "en": "Christmas tree",
+   "ru": "Christmas tree"
+  }
+ },
+ {
+  "id": 1153,
+  "name": "ნაძვის ხე",
+  "slug": "christmas-tree-1153",
+  "price": "4900.00",
+  "sale_price": null,
+  "brand": "ინტერიორისმო",
+  "category": "აქსესუარები",
+  "image_alt": "ნაძვის ხე - აქსესუარები | ინტერიორისმო - პრემიუმ ავეჯი",
+  "dimensions": "სიმაღლე-280სმ; დიამეტრი-210სმ",
+  "materials": [],
+  "colors": [
+   "მწვანე"
+  ],
+  "rating": null,
+  "is_new": false,
+  "is_bestseller": false,
+  "featured": false,
+  "is_made_to_order": true,
+  "name_translations": {
+   "ka": "ნაძვის ხე",
+   "en": "Christmas tree",
+   "ru": "Christmas tree"
+  }
+ },
+ {
+  "id": 1152,
+  "name": "ნაძვის ხე",
+  "slug": "christmas-tree-1152",
+  "price": "3300.00",
+  "sale_price": null,
+  "brand": "ინტერიორისმო",
+  "category": "აქსესუარები",
+  "image_alt": "ნაძვის ხე - აქსესუარები | ინტერიორისმო - პრემიუმ ავეჯი",
+  "dimensions": "სიმაღლე-250სმ; დიამეტრი-180სმ",
+  "materials": [],
+  "colors": [
+   "მწვანე"
+  ],
+  "rating": null,
+  "is_new": false,
+  "is_bestseller": false,
+  "featured": false,
+  "is_made_to_order": true,
+  "name_translations": {
+   "ka": "ნაძვის ხე",
+   "en": "Christmas tree",
+   "ru": "Christmas tree"
+  }
+ },
+ {
+  "id": 1151,
+  "name": "ნაძვის ხე",
+  "slug": "christmas-tree-1151",
+  "price": "2100.00",
+  "sale_price": null,
+  "brand": "ინტერიორისმო",
+  "category": "აქსესუარები",
+  "image_alt": "ნაძვის ხე - აქსესუარები | ინტერიორისმო - პრემიუმ ავეჯი",
+  "dimensions": "სიმაღლე-190სმ; დიამეტრი-140სმ",
+  "materials": [
+   "სილიკონი, ლატუნი"
+  ],
+  "colors": [
+   "მწვანე"
+  ],
+  "rating": null,
+  "is_new": false,
+  "is_bestseller": false,
+  "featured": false,
+  "is_made_to_order": false,
+  "name_translations": {
+   "ka": "ნაძვის ხე",
+   "en": "Christmas tree",
+   "ru": "Christmas tree"
+  }
+ },
+ {
+  "id": 1150,
+  "name": "სკამი",
+  "slug": "chair-1150",
+  "price": "980.00",
+  "sale_price": null,
+  "brand": "ინტერიორისმო",
+  "category": "სკამები",
+  "image_alt": "სკამი - სკამები | ინტერიორისმო - პრემიუმ ავეჯი",
+  "dimensions": "70,5x54x59,5სმ",
+  "materials": [
+   "ხე",
+   "ქსოვილი"
+  ],
+  "colors": [
+   "თეთრი",
+   "მწვანე",
+   "ლურჯი"
+  ],
+  "rating": null,
+  "is_new": false,
+  "is_bestseller": false,
+  "featured": false,
+  "is_made_to_order": true,
+  "name_translations": {
+   "ka": "სკამი",
+   "en": "Chair",
+   "ru": "Chair"
+  }
+ },
+ {
+  "id": 1149,
+  "name": "სკამი",
+  "slug": "chair-1149",
+  "price": "980.00",
+  "sale_price": null,
+  "brand": "ინტერიორისმო",
+  "category": "სკამები",
+  "image_alt": "სკამი - სკამები | ინტერიორისმო - პრემიუმ ავეჯი",
+  "dimensions": "70.5x56x61სმ",
+  "materials": [
+   "ქსოვილი"
+  ],
+  "colors": [
+   "ბეჟი; მწვანე;ნარინჯისფერი"
+  ],
+  "rating": null,
+  "is_new": false,
+  "is_bestseller": false,
+  "featured": false,
+  "is_made_to_order": true,
+  "name_translations": {
+   "ka": "სკამი",
+   "en": "Chair",
+   "ru": "Chair"
+  }
+ },
+ {
+  "id": 1148,
+  "name": "სკამი",
+  "slug": "chair-1148",
+  "price": "980.00",
+  "sale_price": null,
+  "brand": "ინტერიორისმო",
+  "category": "სკამები",
+  "image_alt": "სკამი - სკამები | ინტერიორისმო - პრემიუმ ავეჯი",
+  "dimensions": "83x53.3x43.5სმ",
+  "materials": [
+   "მეტალი; რატანი"
+  ],
+  "colors": [
+   "ნარინჯისფერი",
+   "შავი",
+   "მწვანე",
+   "ღვინისფერი"
+  ],
+  "rating": null,
+  "is_new": false,
+  "is_bestseller": false,
+  "featured": false,
+  "is_made_to_order": true,
+  "name_translations": {
+   "ka": "სკამი",
+   "en": "Chair",
+   "ru": "Chair"
+  }
+ }
+]

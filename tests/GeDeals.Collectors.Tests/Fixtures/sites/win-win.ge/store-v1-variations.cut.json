@@ -1,0 +1,112 @@
+[
+ {
+  "id": 174906,
+  "name": "მულტიფუნქციური მასაჟორი",
+  "parent": 68776,
+  "variation": "ფერი: იასამნისფერი",
+  "permalink": "https://win-win.ge/product/%e1%83%9b%e1%83%a3%e1%83%9a%e1%83%a2%e1%83%98%e1%83%a4%e1%83%a3%e1%83%9c%e1%83%a5%e1%83%aa%e1%83%98%e1%83%a3%e1%83%a0%e1%83%98-%e1%83%9b%e1%83%90%e1%83%a1%e1%83%90%e1%83%9f%e1%83%9d%e1%83%a0%e1%83%98/?attribute_pa_color=%25e1%2583%2598%25e1%2583%2590%25e1%2583%25a1%25e1%2583%2590%25e1%2583%259b%25e1%2583%259c%25e1%2583%2598%25e1%2583%25a1%25e1%2583%25a4%25e1%2583%2594%25e1%2583%25a0%25e1%2583%2598",
+  "sku": "51451",
+  "prices": {
+   "price": "900",
+   "regular_price": "1000",
+   "sale_price": "900",
+   "price_range": null,
+   "currency_code": "GEL",
+   "currency_symbol": "₾",
+   "currency_minor_unit": 2,
+   "currency_decimal_separator": ",",
+   "currency_thousand_separator": "",
+   "currency_prefix": "",
+   "currency_suffix": " ₾"
+  },
+  "is_in_stock": true
+ },
+ {
+  "id": 174863,
+  "name": "World Famous ტატუს მელანი Moroccan 1/2 oz",
+  "parent": 174862,
+  "variation": "Brands: World Famous",
+  "permalink": "https://win-win.ge/product/world-famous-%e1%83%a2%e1%83%90%e1%83%a2%e1%83%a3%e1%83%a1-%e1%83%9b%e1%83%94%e1%83%9a%e1%83%90%e1%83%9c%e1%83%98-moroccan-1-2-oz/?attribute_pa_brands=world-famous",
+  "sku": "52259",
+  "prices": {
+   "price": "3800",
+   "regular_price": "4000",
+   "sale_price": "3800",
+   "price_range": null,
+   "currency_code": "GEL",
+   "currency_symbol": "₾",
+   "currency_minor_unit": 2,
+   "currency_decimal_separator": ",",
+   "currency_thousand_separator": "",
+   "currency_prefix": "",
+   "currency_suffix": " ₾"
+  },
+  "is_in_stock": true
+ },
+ {
+  "id": 174847,
+  "name": "World Famous ტატუს მელანი Galapagos Green 1/2 oz",
+  "parent": 174846,
+  "variation": "Brands: World Famous",
+  "permalink": "https://win-win.ge/product/world-famous-%e1%83%a2%e1%83%90%e1%83%a2%e1%83%a3%e1%83%a1-%e1%83%9b%e1%83%94%e1%83%9a%e1%83%90%e1%83%9c%e1%83%98-galapagos-green-1-2-oz/?attribute_pa_brands=world-famous",
+  "sku": "52259",
+  "prices": {
+   "price": "3800",
+   "regular_price": "4000",
+   "sale_price": "3800",
+   "price_range": null,
+   "currency_code": "GEL",
+   "currency_symbol": "₾",
+   "currency_minor_unit": 2,
+   "currency_decimal_separator": ",",
+   "currency_thousand_separator": "",
+   "currency_prefix": "",
+   "currency_suffix": " ₾"
+  },
+  "is_in_stock": true
+ },
+ {
+  "id": 174831,
+  "name": "World Famous ტატუს მელანი Bahama Blue 1/2 oz",
+  "parent": 174830,
+  "variation": "Brands: World Famous",
+  "permalink": "https://win-win.ge/product/world-famous-%e1%83%a2%e1%83%90%e1%83%a2%e1%83%a3%e1%83%a1-%e1%83%9b%e1%83%94%e1%83%9a%e1%83%90%e1%83%9c%e1%83%98-bahama-blue-1-2-oz/?attribute_pa_brands=world-famous",
+  "sku": "52259",
+  "prices": {
+   "price": "3800",
+   "regular_price": "4000",
+   "sale_price": "3800",
+   "price_range": null,
+   "currency_code": "GEL",
+   "currency_symbol": "₾",
+   "currency_minor_unit": 2,
+   "currency_decimal_separator": ",",
+   "currency_thousand_separator": "",
+   "currency_prefix": "",
+   "currency_suffix": " ₾"
+  },
+  "is_in_stock": true
+ },
+ {
+  "id": 174816,
+  "name": "World Famous ტატუს მელანი Bora Bora Peach 1/2 oz",
+  "parent": 174815,
+  "variation": "Brands: World Famous",
+  "permalink": "https://win-win.ge/product/world-famous-%e1%83%a2%e1%83%90%e1%83%a2%e1%83%a3%e1%83%a1-%e1%83%9b%e1%83%94%e1%83%9a%e1%83%90%e1%83%9c%e1%83%98-bora-bora-peach-1-2-oz/?attribute_pa_brands=world-famous",
+  "sku": "52259",
+  "prices": {
+   "price": "3800",
+   "regular_price": "4000",
+   "sale_price": "3800",
+   "price_range": null,
+   "currency_code": "GEL",
+   "currency_symbol": "₾",
+   "currency_minor_unit": 2,
+   "currency_decimal_separator": ",",
+   "currency_thousand_separator": "",
+   "currency_prefix": "",
+   "currency_suffix": " ₾"
+  },
+  "is_in_stock": true
+ }
+]

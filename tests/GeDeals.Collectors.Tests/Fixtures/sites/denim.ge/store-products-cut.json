@@ -1,0 +1,371 @@
+[
+ {
+  "id": 3517,
+  "name": "Trousers",
+  "type": "variable",
+  "permalink": "https://denim.ge/shop/sport-wear/trousers/",
+  "sku": "",
+  "on_sale": false,
+  "prices": {
+   "price": "5620",
+   "regular_price": "5620",
+   "sale_price": "5620",
+   "price_range": null,
+   "currency_code": "USD",
+   "currency_symbol": "$",
+   "currency_minor_unit": 2,
+   "currency_decimal_separator": ".",
+   "currency_thousand_separator": ",",
+   "currency_prefix": "",
+   "currency_suffix": " $"
+  },
+  "price_html": "<span class=\"woocs_price_code\" data-currency=\"\" data-redraw-id=\"6b12fb7d18183\" data-product-id=\"3517\" data-price-currency=\"USD\" data-live=\"1\"><span class=\"woocommerce-Price-amount amount\">56.20&nbsp;<span class=\"woocommerce-Price-currencySymbol\" dir=\"auto\">&#036;</span></span></span><div class=\"woocs_price_info\"><span class=\"woocs_price_info_icon\"></span><ul class=\"woocs_price_info_list\"><li><b>GEL</b>: <span class=\"woocs_amount\">₾&nbsp;145.00</span></li></ul></div>",
+  "categories": [
+   {
+    "id": 31,
+    "name": "Sport Wear",
+    "slug": "sport-wear",
+    "link": "https://denim.ge/product-category/sport-wear/"
+   }
+  ],
+  "brands": [],
+  "attributes": [
+   {
+    "id": 2,
+    "name": "Size",
+    "taxonomy": "pa_size",
+    "has_variations": true,
+    "terms": [
+     {
+      "id": 35,
+      "name": "L",
+      "slug": "large"
+     },
+     {
+      "id": 37,
+      "name": "M",
+      "slug": "medium"
+     },
+     {
+      "id": 40,
+      "name": "S",
+      "slug": "small"
+     }
+    ]
+   },
+   {
+    "id": 3,
+    "name": "Height",
+    "taxonomy": "pa_height",
+    "has_variations": true,
+    "terms": [
+     {
+      "id": 61,
+      "name": "1.50",
+      "slug": "1-50"
+     },
+     {
+      "id": 62,
+      "name": "1.51",
+      "slug": "1-51"
+     },
+     {
+      "id": 63,
+      "name": "1.52",
+      "slug": "1-52"
+     }
+    ]
+   },
+   {
+    "id": 4,
+    "name": "Weight",
+    "taxonomy": "pa_weight",
+    "has_variations": true,
+    "terms": [
+     {
+      "id": 180,
+      "name": "100",
+      "slug": "1-0-0"
+     },
+     {
+      "id": 116,
+      "name": "36",
+      "slug": "3-6"
+     },
+     {
+      "id": 117,
+      "name": "37",
+      "slug": "3-7"
+     }
+    ]
+   }
+  ],
+  "variations": [
+   {
+    "id": 3518,
+    "attributes": [
+     {
+      "name": "Size",
+      "value": null
+     },
+     {
+      "name": "Height",
+      "value": null
+     },
+     {
+      "name": "Weight",
+      "value": null
+     }
+    ]
+   }
+  ],
+  "is_in_stock": true,
+  "low_stock_remaining": null
+ },
+ {
+  "id": 3490,
+  "name": "Hoodie",
+  "type": "variable",
+  "permalink": "https://denim.ge/shop/sport-wear/hoodie/",
+  "sku": "",
+  "on_sale": false,
+  "prices": {
+   "price": "5620",
+   "regular_price": "5620",
+   "sale_price": "5620",
+   "price_range": null,
+   "currency_code": "USD",
+   "currency_symbol": "$",
+   "currency_minor_unit": 2,
+   "currency_decimal_separator": ".",
+   "currency_thousand_separator": ",",
+   "currency_prefix": "",
+   "currency_suffix": " $"
+  },
+  "price_html": "<span class=\"woocs_price_code\" data-currency=\"\" data-redraw-id=\"6b12fb7d2d0c0\" data-product-id=\"3490\" data-price-currency=\"USD\" data-live=\"1\"><span class=\"woocommerce-Price-amount amount\">56.20&nbsp;<span class=\"woocommerce-Price-currencySymbol\" dir=\"auto\">&#036;</span></span></span><div class=\"woocs_price_info\"><span class=\"woocs_price_info_icon\"></span><ul class=\"woocs_price_info_list\"><li><b>GEL</b>: <span class=\"woocs_amount\">₾&nbsp;145.00</span></li></ul></div>",
+  "categories": [
+   {
+    "id": 31,
+    "name": "Sport Wear",
+    "slug": "sport-wear",
+    "link": "https://denim.ge/product-category/sport-wear/"
+   }
+  ],
+  "brands": [],
+  "attributes": [
+   {
+    "id": 2,
+    "name": "Size",
+    "taxonomy": "pa_size",
+    "has_variations": true,
+    "terms": [
+     {
+      "id": 35,
+      "name": "L",
+      "slug": "large"
+     },
+     {
+      "id": 37,
+      "name": "M",
+      "slug": "medium"
+     },
+     {
+      "id": 40,
+      "name": "S",
+      "slug": "small"
+     }
+    ]
+   },
+   {
+    "id": 3,
+    "name": "Height",
+    "taxonomy": "pa_height",
+    "has_variations": true,
+    "terms": [
+     {
+      "id": 61,
+      "name": "1.50",
+      "slug": "1-50"
+     },
+     {
+      "id": 62,
+      "name": "1.51",
+      "slug": "1-51"
+     },
+     {
+      "id": 63,
+      "name": "1.52",
+      "slug": "1-52"
+     }
+    ]
+   },
+   {
+    "id": 4,
+    "name": "Weight",
+    "taxonomy": "pa_weight",
+    "has_variations": true,
+    "terms": [
+     {
+      "id": 180,
+      "name": "100",
+      "slug": "1-0-0"
+     },
+     {
+      "id": 116,
+      "name": "36",
+      "slug": "3-6"
+     },
+     {
+      "id": 117,
+      "name": "37",
+      "slug": "3-7"
+     }
+    ]
+   }
+  ],
+  "variations": [
+   {
+    "id": 3491,
+    "attributes": [
+     {
+      "name": "Size",
+      "value": null
+     },
+     {
+      "name": "Height",
+      "value": null
+     },
+     {
+      "name": "Weight",
+      "value": null
+     }
+    ]
+   }
+  ],
+  "is_in_stock": true,
+  "low_stock_remaining": null
+ },
+ {
+  "id": 3517,
+  "name": "Trousers",
+  "type": "variable",
+  "permalink": "https://denim.ge/shop/sport-wear/trousers/",
+  "sku": "",
+  "on_sale": false,
+  "prices": {
+   "price": "5620",
+   "regular_price": "5620",
+   "sale_price": "5620",
+   "price_range": null,
+   "currency_code": "USD",
+   "currency_symbol": "$",
+   "currency_minor_unit": 2,
+   "currency_decimal_separator": ".",
+   "currency_thousand_separator": ",",
+   "currency_prefix": "",
+   "currency_suffix": " $"
+  },
+  "price_html": "<span class=\"woocs_price_code\" data-currency=\"\" data-redraw-id=\"6b12fb7d18183\" data-product-id=\"3517\" data-price-currency=\"USD\" data-live=\"1\"><span class=\"woocommerce-Price-amount amount\">56.20&nbsp;<span class=\"woocommerce-Price-currencySymbol\" dir=\"auto\">&#036;</span></span></span><div class=\"woocs_price_info\"><span class=\"woocs_price_info_icon\"></span><ul class=\"woocs_price_info_list\"><li><b>GEL</b>: <span class=\"woocs_amount\">₾&nbsp;145.00</span></li></ul></div>",
+  "categories": [
+   {
+    "id": 31,
+    "name": "Sport Wear",
+    "slug": "sport-wear",
+    "link": "https://denim.ge/product-category/sport-wear/"
+   }
+  ],
+  "brands": [],
+  "attributes": [
+   {
+    "id": 2,
+    "name": "Size",
+    "taxonomy": "pa_size",
+    "has_variations": true,
+    "terms": [
+     {
+      "id": 35,
+      "name": "L",
+      "slug": "large"
+     },
+     {
+      "id": 37,
+      "name": "M",
+      "slug": "medium"
+     },
+     {
+      "id": 40,
+      "name": "S",
+      "slug": "small"
+     }
+    ]
+   },
+   {
+    "id": 3,
+    "name": "Height",
+    "taxonomy": "pa_height",
+    "has_variations": true,
+    "terms": [
+     {
+      "id": 61,
+      "name": "1.50",
+      "slug": "1-50"
+     },
+     {
+      "id": 62,
+      "name": "1.51",
+      "slug": "1-51"
+     },
+     {
+      "id": 63,
+      "name": "1.52",
+      "slug": "1-52"
+     }
+    ]
+   },
+   {
+    "id": 4,
+    "name": "Weight",
+    "taxonomy": "pa_weight",
+    "has_variations": true,
+    "terms": [
+     {
+      "id": 180,
+      "name": "100",
+      "slug": "1-0-0"
+     },
+     {
+      "id": 116,
+      "name": "36",
+      "slug": "3-6"
+     },
+     {
+      "id": 117,
+      "name": "37",
+      "slug": "3-7"
+     }
+    ]
+   }
+  ],
+  "variations": [
+   {
+    "id": 3518,
+    "attributes": [
+     {
+      "name": "Size",
+      "value": null
+     },
+     {
+      "name": "Height",
+      "value": null
+     },
+     {
+      "name": "Weight",
+      "value": null
+     }
+    ]
+   }
+  ],
+  "is_in_stock": true,
+  "low_stock_remaining": null
+ }
+]

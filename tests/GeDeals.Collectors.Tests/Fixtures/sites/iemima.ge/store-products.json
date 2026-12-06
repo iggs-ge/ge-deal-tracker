@@ -1,0 +1,341 @@
+[
+ {
+  "id": 23335,
+  "name": "Libre By Yves Saint Laurent Eau De Parfum Pour Femme 30ml • 50ml • 90ml",
+  "slug": "libre-yves-saint-laurent",
+  "parent": 0,
+  "type": "simple",
+  "variation": "",
+  "permalink": "https://iemima.ge/libre-yves-saint-laurent/",
+  "sku": "",
+  "on_sale": true,
+  "prices": {
+   "price": "185",
+   "regular_price": "220",
+   "sale_price": "185",
+   "price_range": null,
+   "currency_code": "GEL",
+   "currency_symbol": "₾",
+   "currency_minor_unit": 0,
+   "currency_decimal_separator": ".",
+   "currency_thousand_separator": ",",
+   "currency_prefix": "",
+   "currency_suffix": "₾"
+  },
+  "categories": [
+   {
+    "id": 372,
+    "name": "პარფიუმერია",
+    "slug": "parfiumeria",
+    "link": "https://iemima.ge/parfiumeria/"
+   },
+   {
+    "id": 28,
+    "name": "ქალის სუნამოები",
+    "slug": "kalis-sunamoebi",
+    "link": "https://iemima.ge/kalis-sunamoebi/"
+   }
+  ],
+  "tags": [
+   {
+    "id": 658,
+    "name": "Libre Yves Saint Laurent",
+    "slug": "libre-yves-saint-laurent",
+    "link": "https://iemima.ge/product-tag/libre-yves-saint-laurent/"
+   }
+  ],
+  "brands": [],
+  "attributes": [],
+  "variations": [],
+  "grouped_products": [],
+  "has_options": false,
+  "is_purchasable": true,
+  "is_in_stock": true,
+  "is_on_backorder": false,
+  "low_stock_remaining": null,
+  "stock_availability": {
+   "text": "",
+   "class": "in-stock"
+  },
+  "sold_individually": false,
+  "weight": "",
+  "dimensions": {
+   "length": "",
+   "width": "",
+   "height": ""
+  },
+  "formatted_weight": "არ არის",
+  "formatted_dimensions": "არ არის",
+  "is_password_protected": false
+ },
+ {
+  "id": 23325,
+  "name": "საპარსი ქაფი მგრძნობიარე კანის Balea Men Sensitive Rasierschaum 300ml",
+  "slug": "%e1%83%a1%e1%83%90%e1%83%9e%e1%83%90%e1%83%a0%e1%83%a1%e1%83%98-%e1%83%a5%e1%83%90%e1%83%a4%e1%83%98-%e1%83%9b%e1%83%92%e1%83%a0%e1%83%ab%e1%83%9c%e1%83%9d%e1%83%91%e1%83%98%e1%83%90%e1%83%a0%e1%83%94",
+  "parent": 0,
+  "type": "simple",
+  "variation": "",
+  "permalink": "https://iemima.ge/%e1%83%a1%e1%83%90%e1%83%9e%e1%83%90%e1%83%a0%e1%83%a1%e1%83%98-%e1%83%a5%e1%83%90%e1%83%a4%e1%83%98-%e1%83%9b%e1%83%92%e1%83%a0%e1%83%ab%e1%83%9c%e1%83%9d%e1%83%91%e1%83%98%e1%83%90%e1%83%a0%e1%83%94/",
+  "sku": "",
+  "on_sale": true,
+  "prices": {
+   "price": "18",
+   "regular_price": "30",
+   "sale_price": "18",
+   "price_range": null,
+   "currency_code": "GEL",
+   "currency_symbol": "₾",
+   "currency_minor_unit": 0,
+   "currency_decimal_separator": ".",
+   "currency_thousand_separator": ",",
+   "currency_prefix": "",
+   "currency_suffix": "₾"
+  },
+  "categories": [],
+  "tags": [],
+  "brands": [],
+  "attributes": [],
+  "variations": [],
+  "grouped_products": [],
+  "has_options": false,
+  "is_purchasable": true,
+  "is_in_stock": true,
+  "is_on_backorder": false,
+  "low_stock_remaining": null,
+  "stock_availability": {
+   "text": "",
+   "class": "in-stock"
+  },
+  "sold_individually": false,
+  "weight": "",
+  "dimensions": {
+   "length": "",
+   "width": "",
+   "height": ""
+  },
+  "formatted_weight": "არ არის",
+  "formatted_dimensions": "არ არის",
+  "is_password_protected": false
+ },
+ {
+  "id": 23311,
+  "name": "ტონალური კრემი Stay Water Resistant Foundation On Me No Transfer 30ml",
+  "slug": "%e1%83%a2%e1%83%9d%e1%83%9c%e1%83%90%e1%83%9a%e1%83%a3%e1%83%a0%e1%83%98-%e1%83%99%e1%83%a0%e1%83%94%e1%83%9b%e1%83%98-stay-water-resistant-foundation-on-me-no-transfer-30ml",
+  "parent": 0,
+  "type": "simple",
+  "variation": "",
+  "permalink": "https://iemima.ge/%e1%83%a2%e1%83%9d%e1%83%9c%e1%83%90%e1%83%9a%e1%83%a3%e1%83%a0%e1%83%98-%e1%83%99%e1%83%a0%e1%83%94%e1%83%9b%e1%83%98-stay-water-resistant-foundation-on-me-no-transfer-30ml/",
+  "sku": "",
+  "on_sale": true,
+  "prices": {
+   "price": "39",
+   "regular_price": "45",
+   "sale_price": "39",
+   "price_range": null,
+   "currency_code": "GEL",
+   "currency_symbol": "₾",
+   "currency_minor_unit": 0,
+   "currency_decimal_separator": ".",
+   "currency_thousand_separator": ",",
+   "currency_prefix": "",
+   "currency_suffix": "₾"
+  },
+  "categories": [],
+  "tags": [],
+  "brands": [],
+  "attributes": [],
+  "variations": [],
+  "grouped_products": [],
+  "has_options": false,
+  "is_purchasable": true,
+  "is_in_stock": true,
+  "is_on_backorder": false,
+  "low_stock_remaining": null,
+  "stock_availability": {
+   "text": "",
+   "class": "in-stock"
+  },
+  "sold_individually": false,
+  "weight": "",
+  "dimensions": {
+   "length": "",
+   "width": "",
+   "height": ""
+  },
+  "formatted_weight": "არ არის",
+  "formatted_dimensions": "არ არის",
+  "is_password_protected": false
+ },
+ {
+  "id": 23309,
+  "name": "შხაპის გელი მცენარეების ექსტრაქტით Siberian Herbs 250ml",
+  "slug": "%e1%83%a8%e1%83%ae%e1%83%90%e1%83%9e%e1%83%98%e1%83%a1-%e1%83%92%e1%83%94%e1%83%9a%e1%83%98-%e1%83%9b%e1%83%aa%e1%83%94%e1%83%9c%e1%83%90%e1%83%a0%e1%83%94%e1%83%94%e1%83%91%e1%83%98%e1%83%a1",
+  "parent": 0,
+  "type": "simple",
+  "variation": "",
+  "permalink": "https://iemima.ge/%e1%83%a8%e1%83%ae%e1%83%90%e1%83%9e%e1%83%98%e1%83%a1-%e1%83%92%e1%83%94%e1%83%9a%e1%83%98-%e1%83%9b%e1%83%aa%e1%83%94%e1%83%9c%e1%83%90%e1%83%a0%e1%83%94%e1%83%94%e1%83%91%e1%83%98%e1%83%a1/",
+  "sku": "",
+  "on_sale": true,
+  "prices": {
+   "price": "25",
+   "regular_price": "35",
+   "sale_price": "25",
+   "price_range": null,
+   "currency_code": "GEL",
+   "currency_symbol": "₾",
+   "currency_minor_unit": 0,
+   "currency_decimal_separator": ".",
+   "currency_thousand_separator": ",",
+   "currency_prefix": "",
+   "currency_suffix": "₾"
+  },
+  "categories": [],
+  "tags": [],
+  "brands": [],
+  "attributes": [],
+  "variations": [],
+  "grouped_products": [],
+  "has_options": false,
+  "is_purchasable": true,
+  "is_in_stock": true,
+  "is_on_backorder": false,
+  "low_stock_remaining": null,
+  "stock_availability": {
+   "text": "",
+   "class": "in-stock"
+  },
+  "sold_individually": false,
+  "weight": "",
+  "dimensions": {
+   "length": "",
+   "width": "",
+   "height": ""
+  },
+  "formatted_weight": "არ არის",
+  "formatted_dimensions": "არ არის",
+  "is_password_protected": false
+ },
+ {
+  "id": 22622,
+  "name": "სუნამო Lanvin Eclat D&#8217;arpege For Women Eau de parfum 30ml | 50ml | 100ml",
+  "slug": "lanvin-eclat-darpege",
+  "parent": 0,
+  "type": "variable",
+  "variation": "",
+  "permalink": "https://iemima.ge/lanvin-eclat-darpege/",
+  "sku": "",
+  "on_sale": true,
+  "prices": {
+   "price": "149",
+   "regular_price": "180",
+   "sale_price": "149",
+   "price_range": {
+    "min_amount": "149",
+    "max_amount": "249"
+   },
+   "currency_code": "GEL",
+   "currency_symbol": "₾",
+   "currency_minor_unit": 0,
+   "currency_decimal_separator": ".",
+   "currency_thousand_separator": ",",
+   "currency_prefix": "",
+   "currency_suffix": "₾"
+  },
+  "categories": [
+   {
+    "id": 615,
+    "name": "Lanvin",
+    "slug": "lanvin",
+    "link": "https://iemima.ge/lanvin/"
+   },
+   {
+    "id": 372,
+    "name": "პარფიუმერია",
+    "slug": "parfiumeria",
+    "link": "https://iemima.ge/parfiumeria/"
+   },
+   {
+    "id": 28,
+    "name": "ქალის სუნამოები",
+    "slug": "kalis-sunamoebi",
+    "link": "https://iemima.ge/kalis-sunamoebi/"
+   }
+  ],
+  "tags": [],
+  "brands": [],
+  "attributes": [
+   {
+    "id": 3,
+    "name": "აირჩიე აქედან სუნამოს სასურველი მოცულობა",
+    "taxonomy": "pa_sunamos-moculoba",
+    "has_variations": true,
+    "terms": [
+     {
+      "id": 53,
+      "name": "100ml",
+      "slug": "100-ml"
+     },
+     {
+      "id": 54,
+      "name": "30 ml",
+      "slug": "30-ml"
+     },
+     {
+      "id": 56,
+      "name": "50ml",
+      "slug": "50-ml"
+     }
+    ]
+   }
+  ],
+  "variations": [
+   {
+    "id": 22626,
+    "attributes": [
+     {
+      "name": "აირჩიე აქედან სუნამოს სასურველი მოცულობა",
+      "value": "100-ml"
+     }
+    ]
+   },
+   {
+    "id": 22627,
+    "attributes": [
+     {
+      "name": "აირჩიე აქედან სუნამოს სასურველი მოცულობა",
+      "value": "50-ml"
+     }
+    ]
+   },
+   {
+    "id": 22628,
+    "attributes": [
+     {
+      "name": "აირჩიე აქედან სუნამოს სასურველი მოცულობა",
+      "value": "30-ml"
+     }
+    ]
+   }
+  ],
+  "grouped_products": [],
+  "has_options": true,
+  "is_purchasable": true,
+  "is_in_stock": true,
+  "is_on_backorder": false,
+  "low_stock_remaining": null,
+  "stock_availability": {
+   "text": "",
+   "class": "in-stock"
+  },
+  "sold_individually": false,
+  "weight": "",
+  "dimensions": {
+   "length": "",
+   "width": "",
+   "height": ""
+  },
+  "formatted_weight": "არ არის",
+  "formatted_dimensions": "არ არის",
+  "is_password_protected": false
+ }
+]

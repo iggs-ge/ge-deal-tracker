@@ -1,0 +1,140 @@
+{
+ "data": [
+  {
+   "id": 1133,
+   "title": "Ferrari F40 Black 1987",
+   "link": "https://collectors.ge/ka/product/kyosho-118-ferrari-f40-black-1987-151",
+   "price": 1299,
+   "old_price": 1299,
+   "has_discount": false,
+   "discount_percent": 0,
+   "is_new": false,
+   "size": "1/18",
+   "brand": "Kyosho",
+   "in_stock": true
+  },
+  {
+   "id": 985,
+   "title": "ფერარი 250 GTO (1962) წითელი",
+   "link": "https://collectors.ge/ka/product/kyosho-118-ferrari-250-gto-1962-red-999",
+   "price": 1299,
+   "old_price": 1299,
+   "has_discount": false,
+   "discount_percent": 0,
+   "is_new": false,
+   "size": "1/18",
+   "brand": "Kyosho",
+   "in_stock": true
+  },
+  {
+   "id": 945,
+   "title": "ფერარი 250 GTO Sebring 1st GT 3.0 (1962) #24",
+   "link": "https://collectors.ge/ka/product/kyosho-118-ferrari-250-gto-sebring-1st-gt-30-1962-24-970",
+   "price": 1299,
+   "old_price": 1299,
+   "has_discount": false,
+   "discount_percent": 0,
+   "is_new": false,
+   "size": "1/18",
+   "brand": "Kyosho",
+   "in_stock": true
+  },
+  {
+   "id": 794,
+   "title": "Ferrari F40 - ყვითელი, 1987",
+   "link": "https://collectors.ge/ka/product/ferrari-f40-yellow-1987-122",
+   "price": 1299,
+   "old_price": 1299,
+   "has_discount": false,
+   "discount_percent": 0,
+   "is_new": false,
+   "size": "1/18",
+   "brand": "Kyosho",
+   "in_stock": true
+  },
+  {
+   "id": 1217,
+   "title": "BMW M3 CONVERTIBLE E93M MELBOURNE RED",
+   "link": "https://collectors.ge/ka/product/kyosho-118-bmw-m3-convertible-e93m-melbourne-red-729",
+   "price": 1199,
+   "old_price": 1199,
+   "has_discount": false,
+   "discount_percent": 0,
+   "is_new": false,
+   "size": "1/18",
+   "brand": "Kyosho",
+   "in_stock": true
+  },
+  {
+   "id": 1216,
+   "title": "BMW M3 CONVERTIBLE E93M BLACK",
+   "link": "https://collectors.ge/ka/product/kyosho-118-bmw-m3-convertible-e93m-black-470",
+   "price": 1199,
+   "old_price": 1199,
+   "has_discount": false,
+   "discount_percent": 0,
+   "is_new": false,
+   "size": "1/18",
+   "brand": "Kyosho",
+   "in_stock": true
+  },
+  {
+   "id": 1215,
+   "title": "BMW M3 CONVERTIBLE E93M ALPINE WHITE",
+   "link": "https://collectors.ge/ka/product/kyosho-118-bmw-m3-convertible-e93m-alpine-white-336",
+   "price": 1199,
+   "old_price": 1199,
+   "has_discount": false,
+   "discount_percent": 0,
+   "is_new": false,
+   "size": "1/18",
+   "brand": "Kyosho",
+   "in_stock": true
+  },
+  {
+   "id": 1032,
+   "title": "მერსედეს-ბენცი 300 SEL 6.8 Heyer/Schickentanz (1971)",
+   "link": "https://collectors.ge/ka/product/minichamps-118-mercedes-benz-300-sel-68-heyerschickentanz-1971-751",
+   "price": 1199,
+   "old_price": 0,
+   "has_discount": false,
+   "discount_percent": 0,
+   "is_new": false,
+   "size": "1/18",
+   "brand": "Minichamps",
+   "in_stock": true
+  },
+  {
+   "id": 1027,
+   "title": "მერსედეს-AMG GT Black Series (2021) შავი",
+   "link": "https://collectors.ge/ka/product/minichamps-118-mercedes-benz-amg-gt-black-series-2021-865",
+   "price": 1199,
+   "old_price": 1199,
+   "has_discount": false,
+   "discount_percent": 0,
+   "is_new": false,
+   "size": "1/18",
+   "brand": "Minichamps",
+   "in_stock": true
+  },
+  {
+   "id": 1219,
+   "title": "Nissan Fairlady Z SGT 2022",
+   "link": "https://collectors.ge/ka/product/kyosho-118-nissan-fairlady-z-sgt-2022-128",
+   "price": 999,
+   "old_price": 0,
+   "has_discount": false,
+   "discount_percent": 0,
+   "is_new": false,
+   "size": "1/18",
+   "brand": "Kyosho",
+   "in_stock": true
+  }
+ ],
+ "meta": {
+  "current_page": 1,
+  "last_page": 19,
+  "has_more": true,
+  "total": 911
+ }
+}

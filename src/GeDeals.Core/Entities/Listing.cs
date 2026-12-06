@@ -26,6 +26,15 @@ public class Listing
     /// <summary>When WE first saw it.</summary>
     public DateTimeOffset FirstSeen { get; set; }
     public DateTimeOffset LastSeen { get; set; }
+    /// <summary>When the user last saved a page with it ("Save this page"). Equal to <see cref="LastSeen"/>: the user saw it last, not the app.</summary>
+    public DateTimeOffset? SavedAt { get; set; }
+    /// <summary>Last time in a list that was not chosen by price. Only then its price says something about the normal price.</summary>
+    public DateTimeOffset? MarketSeenAt { get; set; }
+    /// <summary>
+    /// What <see cref="MarketSeenAt"/> was before each save of the user since the app saw it, oldest first. So a wrong "not sorted by price"
+    /// can be taken back. Empty: the date is not from a save of the user.
+    /// </summary>
+    public DateTimeOffset?[] MarketSeenBefore { get; set; } = [];
     /// <summary>The site's bump date. Not the posting date.</summary>
     public DateTimeOffset? SiteOrderDate { get; set; }
     /// <summary>True posting date, only where the site gives one (ss.ge).</summary>

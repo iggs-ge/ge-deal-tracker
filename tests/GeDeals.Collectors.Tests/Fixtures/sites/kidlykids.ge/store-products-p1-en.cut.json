@@ -1,0 +1,144 @@
+[
+ {
+  "id": 16013,
+  "name": "Baby&#8217;s Hair Clips – Hearts, 2 Pieces",
+  "slug": "babys-hair-clips-hearts-2-pieces",
+  "parent": 0,
+  "type": "simple",
+  "variation": "",
+  "permalink": "https://kidlykids.ge/en/product/babys-hair-clips-hearts-2-pieces/",
+  "sku": "",
+  "on_sale": false,
+  "prices": {
+   "price": "1200",
+   "regular_price": "1200",
+   "sale_price": "1200",
+   "price_range": null,
+   "currency_code": "GEL",
+   "currency_symbol": "₾",
+   "currency_minor_unit": 2,
+   "currency_decimal_separator": ".",
+   "currency_thousand_separator": ",",
+   "currency_prefix": "",
+   "currency_suffix": " ₾"
+  },
+  "categories": [
+   {
+    "id": 1362,
+    "name": "Accessories",
+    "slug": "accessories",
+    "link": "https://kidlykids.ge/en/product-category/accessories/"
+   },
+   {
+    "id": 1416,
+    "name": "Girls",
+    "slug": "girls",
+    "link": "https://kidlykids.ge/en/product-category/girls/"
+   },
+   {
+    "id": 1376,
+    "name": "Hair Accessories",
+    "slug": "hair-accessories",
+    "link": "https://kidlykids.ge/en/product-category/accessories/hair-accessories/"
+   }
+  ],
+  "tags": [],
+  "brands": [],
+  "attributes": [],
+  "variations": [],
+  "grouped_products": [],
+  "has_options": false,
+  "is_purchasable": true,
+  "is_in_stock": true,
+  "is_on_backorder": false,
+  "low_stock_remaining": null,
+  "stock_availability": {
+   "text": "",
+   "class": "in-stock"
+  },
+  "sold_individually": false,
+  "weight": "",
+  "dimensions": {
+   "length": "",
+   "width": "",
+   "height": ""
+  },
+  "formatted_weight": "არ არის",
+  "formatted_dimensions": "არ არის",
+  "is_password_protected": false
+ },
+ {
+  "id": 15812,
+  "name": "Baby&#8217;s Boots with Sock Collar",
+  "slug": "babys-boots-with-sock-collar-2",
+  "parent": 0,
+  "type": "simple",
+  "variation": "",
+  "permalink": "https://kidlykids.ge/en/product/babys-boots-with-sock-collar-2/",
+  "sku": "",
+  "on_sale": false,
+  "prices": {
+   "price": "4500",
+   "regular_price": "4500",
+   "sale_price": "4500",
+   "price_range": null,
+   "currency_code": "GEL",
+   "currency_symbol": "₾",
+   "currency_minor_unit": 2,
+   "currency_decimal_separator": ".",
+   "currency_thousand_separator": ",",
+   "currency_prefix": "",
+   "currency_suffix": " ₾"
+  },
+  "categories": [
+   {
+    "id": 1370,
+    "name": "Autumn Collection",
+    "slug": "autumn-collection",
+    "link": "https://kidlykids.ge/en/product-category/autumn-collection/"
+   },
+   {
+    "id": 1418,
+    "name": "Boys",
+    "slug": "boys",
+    "link": "https://kidlykids.ge/en/product-category/boys/"
+   },
+   {
+    "id": 1364,
+    "name": "Footwear",
+    "slug": "footwear",
+    "link": "https://kidlykids.ge/en/product-category/footwear/"
+   },
+   {
+    "id": 1416,
+    "name": "Girls",
+    "slug": "girls",
+    "link": "https://kidlykids.ge/en/product-category/girls/"
+   }
+  ],
+  "tags": [],
+  "brands": [],
+  "attributes": [],
+  "variations": [],
+  "grouped_products": [],
+  "has_options": false,
+  "is_purchasable": true,
+  "is_in_stock": true,
+  "is_on_backorder": false,
+  "low_stock_remaining": null,
+  "stock_availability": {
+   "text": "",
+   "class": "in-stock"
+  },
+  "sold_individually": false,
+  "weight": "",
+  "dimensions": {
+   "length": "",
+   "width": "",
+   "height": ""
+  },
+  "formatted_weight": "არ არის",
+  "formatted_dimensions": "არ არის",
+  "is_password_protected": false
+ }
+]

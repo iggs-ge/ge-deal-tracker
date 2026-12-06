@@ -1,0 +1,103 @@
+{
+ "url": "https://www.mymarket.ge/ka/search/69/mobiluri-telefonebi/",
+ "store": false,
+ "pricePage": null,
+ "items": [
+  {
+   "id": "910001",
+   "shown": [
+    {
+     "amount": 3999,
+     "currency": "GEL",
+     "per": null
+    },
+    {
+     "amount": 4300,
+     "currency": "GEL",
+     "per": null
+    },
+    {
+     "amount": 125.2,
+     "currency": "GEL",
+     "per": "time"
+    }
+   ],
+   "data": {
+    "product_id": 910001,
+    "title": "Apple iPhone 18 Pro Max 256/512",
+    "price": "3999.00",
+    "old_price": "4300.00",
+    "discount": 7,
+    "currency_id": 3,
+    "order_date": "2026-12-02 20:22:12",
+    "views": 5471,
+    "loc_id": 320,
+    "cond_type_id": 1,
+    "has_cond_type": true,
+    "adtype_id": 0,
+    "vip": 20,
+    "color": 0,
+    "brand_id": 42,
+    "brand_title": "Apple",
+    "model_id": 12776,
+    "model_title": "iPhone 18 Pro Max",
+    "quantity": 20,
+    "category_tree": [
+     {
+      "cat_id": 6930,
+      "title": "ტელეფონები და აქსესუარები"
+     },
+     {
+      "cat_id": 69,
+      "title": "მობილური ტელეფონები"
+     }
+    ],
+    "shop_id": null
+   },
+   "facts": null
+  },
+  {
+   "id": "910002",
+   "shown": [
+    {
+     "amount": 550,
+     "currency": "GEL",
+     "per": null
+    }
+   ],
+   "data": {
+    "product_id": 910002,
+    "title": "MOTOROLA g57, +[...]",
+    "price": "550.00",
+    "old_price": "0.00",
+    "discount": 0,
+    "currency_id": 3,
+    "order_date": "2026-12-02 20:21:54",
+    "views": 200,
+    "loc_id": 320,
+    "cond_type_id": 1,
+    "has_cond_type": true,
+    "adtype_id": 0,
+    "vip": 15,
+    "color": 0,
+    "brand_id": 8,
+    "brand_title": "MOTOROLA",
+    "model_id": 0,
+    "model_title": null,
+    "quantity": 1,
+    "category_tree": [
+     {
+      "cat_id": 6930,
+      "title": "ტელეფონები და აქსესუარები"
+     },
+     {
+      "cat_id": 69,
+      "title": "მობილური ტელეფონები"
+     }
+    ],
+    "shop_id": null
+   },
+   "facts": null
+  }
+ ]
+}

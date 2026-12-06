@@ -120,7 +120,7 @@ public class FamilyMarketTests
     {
         var stats = Market([
             .. Same(12, 10000), Car(null),
-            Car(10000, change: x => x.LastSeen = Now.AddDays(-31)),
+            Car(10000, change: x => x.MarketSeenAt = x.LastSeen = Now.AddDays(-31)),
             Car(130), Car(3499), Car(30001), Car(1_000_000)]).Stats(2016); // allowed: 3,500 to 30,000
         Assert.Equal((12, 10000m), (stats.Used.Count, stats.Median!.Value));
         Assert.Equal(14, Market([.. Same(12, 10000), Car(3500), Car(30000)]).Stats(2016).Used.Count);

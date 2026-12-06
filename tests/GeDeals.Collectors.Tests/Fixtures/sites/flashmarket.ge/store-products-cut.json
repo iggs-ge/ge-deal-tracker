@@ -1,0 +1,306 @@
+[
+ {
+  "id": 30827,
+  "name": "საყინულე Marazzi 244 ლიტრი",
+  "type": "simple",
+  "permalink": "https://flashmarket.ge/shop/digital-electronics/freezer-fridge/%e1%83%a1%e1%83%90%e1%83%a7%e1%83%98%e1%83%9c%e1%83%a3%e1%83%9a%e1%83%94-marazzi-244-%e1%83%9a%e1%83%98%e1%83%a2%e1%83%a0%e1%83%98-2/",
+  "sku": "",
+  "on_sale": false,
+  "prices": {
+   "price": "99900",
+   "regular_price": "99900",
+   "sale_price": "99900",
+   "price_range": null,
+   "currency_code": "GEL",
+   "currency_symbol": "₾",
+   "currency_minor_unit": 2,
+   "currency_decimal_separator": ".",
+   "currency_thousand_separator": ",",
+   "currency_prefix": "",
+   "currency_suffix": " ₾"
+  },
+  "categories": [
+   {
+    "id": 349,
+    "name": "საყინულე მაცივარი",
+    "slug": "freezer-fridge",
+    "link": "https://flashmarket.ge/product-category/digital-electronics/freezer-fridge/"
+   }
+  ],
+  "brands": [],
+  "attributes": [],
+  "variations": [],
+  "is_in_stock": true,
+  "low_stock_remaining": null,
+  "stock_availability": {
+   "text": "",
+   "class": "in-stock"
+  }
+ },
+ {
+  "id": 30798,
+  "name": "გაზქურა Beko",
+  "type": "simple",
+  "permalink": "https://flashmarket.ge/shop/digital-electronics/gas_stove/%e1%83%92%e1%83%90%e1%83%96%e1%83%a5%e1%83%a3%e1%83%a0%e1%83%90-beko-8/",
+  "sku": "",
+  "on_sale": false,
+  "prices": {
+   "price": "163900",
+   "regular_price": "163900",
+   "sale_price": "163900",
+   "price_range": null,
+   "currency_code": "GEL",
+   "currency_symbol": "₾",
+   "currency_minor_unit": 2,
+   "currency_decimal_separator": ".",
+   "currency_thousand_separator": ",",
+   "currency_prefix": "",
+   "currency_suffix": " ₾"
+  },
+  "categories": [
+   {
+    "id": 213,
+    "name": "გაზქურა",
+    "slug": "gas_stove",
+    "link": "https://flashmarket.ge/product-category/digital-electronics/gas_stove/"
+   }
+  ],
+  "brands": [],
+  "attributes": [],
+  "variations": [],
+  "is_in_stock": true,
+  "low_stock_remaining": null,
+  "stock_availability": {
+   "text": "",
+   "class": "in-stock"
+  }
+ },
+ {
+  "id": 30602,
+  "name": "საყინულე მაცივარი Alneo 100 ლიტრი",
+  "type": "simple",
+  "permalink": "https://flashmarket.ge/shop/digital-electronics/freezer-fridge/%e1%83%a1%e1%83%90%e1%83%a7%e1%83%98%e1%83%9c%e1%83%a3%e1%83%9a%e1%83%94-%e1%83%9b%e1%83%90%e1%83%aa%e1%83%98%e1%83%95%e1%83%90%e1%83%a0%e1%83%98-alneo-100-%e1%83%9a%e1%83%98%e1%83%a2%e1%83%a0/",
+  "sku": "",
+  "on_sale": false,
+  "prices": {
+   "price": "45000",
+   "regular_price": "45000",
+   "sale_price": "45000",
+   "price_range": null,
+   "currency_code": "GEL",
+   "currency_symbol": "₾",
+   "currency_minor_unit": 2,
+   "currency_decimal_separator": ".",
+   "currency_thousand_separator": ",",
+   "currency_prefix": "",
+   "currency_suffix": " ₾"
+  },
+  "categories": [
+   {
+    "id": 349,
+    "name": "საყინულე მაცივარი",
+    "slug": "freezer-fridge",
+    "link": "https://flashmarket.ge/product-category/digital-electronics/freezer-fridge/"
+   }
+  ],
+  "brands": [],
+  "attributes": [],
+  "variations": [],
+  "is_in_stock": true,
+  "low_stock_remaining": null,
+  "stock_availability": {
+   "text": "",
+   "class": "in-stock"
+  }
+ },
+ {
+  "id": 30426,
+  "name": "ალუმინის ქვაბი 30 ლიტრი",
+  "type": "simple",
+  "permalink": "https://flashmarket.ge/shop/kitchen_stoves/pots/%e1%83%90%e1%83%9a%e1%83%a3%e1%83%9b%e1%83%98%e1%83%9c%e1%83%98%e1%83%a1-%e1%83%a5%e1%83%95%e1%83%90%e1%83%91%e1%83%98-30-%e1%83%9a%e1%83%98%e1%83%a2%e1%83%a0%e1%83%98-2/",
+  "sku": "",
+  "on_sale": false,
+  "prices": {
+   "price": "13500",
+   "regular_price": "13500",
+   "sale_price": "13500",
+   "price_range": null,
+   "currency_code": "GEL",
+   "currency_symbol": "₾",
+   "currency_minor_unit": 2,
+   "currency_decimal_separator": ".",
+   "currency_thousand_separator": ",",
+   "currency_prefix": "",
+   "currency_suffix": " ₾"
+  },
+  "categories": [
+   {
+    "id": 101,
+    "name": "ქვაბები",
+    "slug": "pots",
+    "link": "https://flashmarket.ge/product-category/kitchen_stoves/pots/"
+   }
+  ],
+  "brands": [],
+  "attributes": [],
+  "variations": [],
+  "is_in_stock": true,
+  "low_stock_remaining": null,
+  "stock_availability": {
+   "text": "",
+   "class": "in-stock"
+  }
+ },
+ {
+  "id": 30122,
+  "name": "უჟანგავი მეტალის ქვაბების ნაკრები Bonera 5pcs",
+  "type": "simple",
+  "permalink": "https://flashmarket.ge/shop/kitchen_stoves/pots/%e1%83%a3%e1%83%9f%e1%83%90%e1%83%9c%e1%83%92%e1%83%90%e1%83%95%e1%83%98-%e1%83%9b%e1%83%94%e1%83%a2%e1%83%90%e1%83%9a%e1%83%98%e1%83%a1-%e1%83%a5%e1%83%95%e1%83%90%e1%83%91%e1%83%94%e1%83%91-9/",
+  "sku": "",
+  "on_sale": true,
+  "prices": {
+   "price": "44900",
+   "regular_price": "49900",
+   "sale_price": "44900",
+   "price_range": null,
+   "currency_code": "GEL",
+   "currency_symbol": "₾",
+   "currency_minor_unit": 2,
+   "currency_decimal_separator": ".",
+   "currency_thousand_separator": ",",
+   "currency_prefix": "",
+   "currency_suffix": " ₾"
+  },
+  "categories": [
+   {
+    "id": 101,
+    "name": "ქვაბები",
+    "slug": "pots",
+    "link": "https://flashmarket.ge/product-category/kitchen_stoves/pots/"
+   }
+  ],
+  "brands": [],
+  "attributes": [],
+  "variations": [],
+  "is_in_stock": true,
+  "low_stock_remaining": null,
+  "stock_availability": {
+   "text": "",
+   "class": "in-stock"
+  }
+ },
+ {
+  "id": 29414,
+  "name": "საყინულე Skytech 145 ლიტრი რუხი",
+  "type": "simple",
+  "permalink": "https://flashmarket.ge/shop/digital-electronics/freezer-fridge/%e1%83%a1%e1%83%90%e1%83%a7%e1%83%98%e1%83%9c%e1%83%a3%e1%83%9a%e1%83%94-skytech-200-%e1%83%9a%e1%83%98%e1%83%a2%e1%83%a0%e1%83%98-%e1%83%a0%e1%83%a3%e1%83%ae%e1%83%98-%e1%83%99%e1%83%9d%e1%83%9e/",
+  "sku": "",
+  "on_sale": false,
+  "prices": {
+   "price": "57500",
+   "regular_price": "57500",
+   "sale_price": "57500",
+   "price_range": null,
+   "currency_code": "GEL",
+   "currency_symbol": "₾",
+   "currency_minor_unit": 2,
+   "currency_decimal_separator": ".",
+   "currency_thousand_separator": ",",
+   "currency_prefix": "",
+   "currency_suffix": " ₾"
+  },
+  "categories": [
+   {
+    "id": 349,
+    "name": "საყინულე მაცივარი",
+    "slug": "freezer-fridge",
+    "link": "https://flashmarket.ge/product-category/digital-electronics/freezer-fridge/"
+   }
+  ],
+  "brands": [],
+  "attributes": [],
+  "variations": [],
+  "is_in_stock": true,
+  "low_stock_remaining": null,
+  "stock_availability": {
+   "text": "",
+   "class": "in-stock"
+  }
+ },
+ {
+  "id": 29367,
+  "name": "სარეცხი მანქანა Samsung 9 კგ",
+  "type": "simple",
+  "permalink": "https://flashmarket.ge/shop/digital-electronics/washing_machine/%e1%83%a1%e1%83%90%e1%83%a0%e1%83%94%e1%83%aa%e1%83%ae%e1%83%98-%e1%83%9b%e1%83%90%e1%83%9c%e1%83%a5%e1%83%90%e1%83%9c%e1%83%90-samsung-9-%e1%83%99%e1%83%92/",
+  "sku": "",
+  "on_sale": true,
+  "prices": {
+   "price": "129900",
+   "regular_price": "159900",
+   "sale_price": "129900",
+   "price_range": null,
+   "currency_code": "GEL",
+   "currency_symbol": "₾",
+   "currency_minor_unit": 2,
+   "currency_decimal_separator": ".",
+   "currency_thousand_separator": ",",
+   "currency_prefix": "",
+   "currency_suffix": " ₾"
+  },
+  "categories": [
+   {
+    "id": 132,
+    "name": "სარეცხი მანქანა",
+    "slug": "washing_machine",
+    "link": "https://flashmarket.ge/product-category/digital-electronics/washing_machine/"
+   }
+  ],
+  "brands": [],
+  "attributes": [],
+  "variations": [],
+  "is_in_stock": true,
+  "low_stock_remaining": null,
+  "stock_availability": {
+   "text": "",
+   "class": "in-stock"
+  }
+ },
+ {
+  "id": 29218,
+  "name": "გაზის გამათბობელი Karma Beta 4",
+  "type": "simple",
+  "permalink": "https://flashmarket.ge/shop/climatic_electronics/heater/gas_heater/%e1%83%92%e1%83%90%e1%83%96%e1%83%98%e1%83%a1-%e1%83%92%e1%83%90%e1%83%9b%e1%83%90%e1%83%97%e1%83%91%e1%83%9d%e1%83%91%e1%83%94%e1%83%9a%e1%83%98-karma-beta-4/",
+  "sku": "",
+  "on_sale": false,
+  "prices": {
+   "price": "89900",
+   "regular_price": "89900",
+   "sale_price": "89900",
+   "price_range": null,
+   "currency_code": "GEL",
+   "currency_symbol": "₾",
+   "currency_minor_unit": 2,
+   "currency_decimal_separator": ".",
+   "currency_thousand_separator": ",",
+   "currency_prefix": "",
+   "currency_suffix": " ₾"
+  },
+  "categories": [
+   {
+    "id": 336,
+    "name": "გაზის გამათბობელი",
+    "slug": "gas_heater",
+    "link": "https://flashmarket.ge/product-category/climatic_electronics/heater/gas_heater/"
+   }
+  ],
+  "brands": [],
+  "attributes": [],
+  "variations": [],
+  "is_in_stock": true,
+  "low_stock_remaining": null,
+  "stock_availability": {
+   "text": "",
+   "class": "in-stock"
+  }
+ }
+]

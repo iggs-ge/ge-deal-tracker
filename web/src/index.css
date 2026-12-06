@@ -6,6 +6,13 @@
   --color-canvas: light-dark(#f5f5f7, #000000);
   --color-surface: light-dark(#ffffff, #1c1c1e);
   --color-well: light-dark(#f2f2f4, #2c2c2e);
+  /* Lies on a surface or in a well: the chosen part of a row of buttons. */
+  --color-raised: light-dark(#ffffff, #48484a);
+  /* Lies over everything: the list of a field. */
+  --color-float: light-dark(#ffffff, #2c2c2e);
+  /* The ground of second buttons. */
+  --color-press: light-dark(rgb(0 0 0 / 0.08), rgb(255 255 255 / 0.16));
+  --color-press-more: light-dark(rgb(0 0 0 / 0.14), rgb(255 255 255 / 0.24));
   --color-ink: light-dark(#1d1d1f, #f5f5f7);
   --color-muted: light-dark(#66666b, #a1a1a6);
   --color-line: light-dark(#dededf, #3a3a3c);
@@ -15,12 +22,18 @@
   --color-accent-press: #0062c4;
   --color-link: light-dark(#0066cc, #4da3ff);
   --color-series: light-dark(#0071e3, #2997ff);
+  /* More lines in one chart, always in this order. Checked for colour blindness next to each other, in light and dark. */
+  --color-series2: light-dark(#c2570c, #e07a2f);
+  --color-series3: light-dark(#0f8a5f, #1fa574);
+  --color-series4: light-dark(#8a3ffc, #a974ff);
+  --color-series5: light-dark(#b5306f, #e0609a);
 
   --color-good: light-dark(#1b7a3a, #3ddc68);
   --color-warn: light-dark(#8f5400, #ffb84d);
   --color-bad: light-dark(#c3232b, #ff7a73);
 
-  --shadow-card: 0 1px 2px light-dark(rgb(0 0 0 / 0.05), transparent), 0 10px 30px -12px light-dark(rgb(0 0 0 / 0.1), transparent);
+  /* Shadows do not show on black. There a thin line says where a card ends. */
+  --shadow-card: 0 0 0 1px light-dark(transparent, rgb(255 255 255 / 0.1)), 0 1px 2px light-dark(rgb(0 0 0 / 0.05), transparent), 0 10px 30px -12px light-dark(rgb(0 0 0 / 0.1), transparent);
 }
 
 @layer base {
@@ -58,7 +71,7 @@
     cursor: pointer;
   }
   :focus-visible {
-    outline: 3px solid color-mix(in srgb, var(--color-series) 60%, transparent);
+    outline: 3px solid var(--color-series);
     outline-offset: 2px;
   }
   main:focus {

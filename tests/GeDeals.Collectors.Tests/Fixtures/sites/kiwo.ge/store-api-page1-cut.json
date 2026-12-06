@@ -1,0 +1,243 @@
+[
+ {
+  "id": 46098,
+  "name": "ART-SET სახატავი ნაკრები",
+  "type": "variable",
+  "permalink": "https://kiwo.ge/product/art-set-%e1%83%a1%e1%83%90%e1%83%ae%e1%83%90%e1%83%a2%e1%83%90%e1%83%95%e1%83%98-%e1%83%9c%e1%83%90%e1%83%99%e1%83%a0%e1%83%94%e1%83%91%e1%83%98-20/",
+  "sku": "",
+  "on_sale": false,
+  "prices": {
+   "price": "4500",
+   "regular_price": "4500",
+   "sale_price": "4500",
+   "price_range": null,
+   "currency_code": "GEL",
+   "currency_symbol": "₾",
+   "currency_minor_unit": 2,
+   "currency_decimal_separator": ".",
+   "currency_thousand_separator": ",",
+   "currency_prefix": "",
+   "currency_suffix": "₾"
+  },
+  "categories": [],
+  "brands": [],
+  "is_in_stock": true
+ },
+ {
+  "id": 46082,
+  "name": "ART-SET სახატავი ნაკრები",
+  "type": "simple",
+  "permalink": "https://kiwo.ge/product/art-set-%e1%83%a1%e1%83%90%e1%83%ae%e1%83%90%e1%83%a2%e1%83%90%e1%83%95%e1%83%98-%e1%83%9c%e1%83%90%e1%83%99%e1%83%a0%e1%83%94%e1%83%91%e1%83%98-19/",
+  "sku": "",
+  "on_sale": false,
+  "prices": {
+   "price": "5900",
+   "regular_price": "5900",
+   "sale_price": "5900",
+   "price_range": null,
+   "currency_code": "GEL",
+   "currency_symbol": "₾",
+   "currency_minor_unit": 2,
+   "currency_decimal_separator": ".",
+   "currency_thousand_separator": ",",
+   "currency_prefix": "",
+   "currency_suffix": "₾"
+  },
+  "categories": [
+   {
+    "id": 69,
+    "name": "საკანცელარიო",
+    "slug": "%e1%83%a1%e1%83%90%e1%83%99%e1%83%90%e1%83%9c%e1%83%aa%e1%83%94%e1%83%9a%e1%83%90%e1%83%a0%e1%83%98%e1%83%9d",
+    "link": "https://kiwo.ge/product-category/%e1%83%a1%e1%83%90%e1%83%99%e1%83%90%e1%83%9c%e1%83%aa%e1%83%94%e1%83%9a%e1%83%90%e1%83%a0%e1%83%98%e1%83%9d/"
+   }
+  ],
+  "brands": [],
+  "is_in_stock": true
+ },
+ {
+  "id": 46066,
+  "name": "ART-SET სახატავი ნაკრები",
+  "type": "variable",
+  "permalink": "https://kiwo.ge/product/46066/",
+  "sku": "",
+  "on_sale": false,
+  "prices": {
+   "price": "2900",
+   "regular_price": "2900",
+   "sale_price": "2900",
+   "price_range": null,
+   "currency_code": "GEL",
+   "currency_symbol": "₾",
+   "currency_minor_unit": 2,
+   "currency_decimal_separator": ".",
+   "currency_thousand_separator": ",",
+   "currency_prefix": "",
+   "currency_suffix": "₾"
+  },
+  "categories": [
+   {
+    "id": 69,
+    "name": "საკანცელარიო",
+    "slug": "%e1%83%a1%e1%83%90%e1%83%99%e1%83%90%e1%83%9c%e1%83%aa%e1%83%94%e1%83%9a%e1%83%90%e1%83%a0%e1%83%98%e1%83%9d",
+    "link": "https://kiwo.ge/product-category/%e1%83%a1%e1%83%90%e1%83%99%e1%83%90%e1%83%9c%e1%83%aa%e1%83%94%e1%83%9a%e1%83%90%e1%83%a0%e1%83%98%e1%83%9d/"
+   }
+  ],
+  "brands": [],
+  "is_in_stock": true
+ },
+ {
+  "id": 46059,
+  "name": "ART-SET სახატავი ნაკრები",
+  "type": "simple",
+  "permalink": "https://kiwo.ge/product/art-set-%e1%83%a1%e1%83%90%e1%83%ae%e1%83%90%e1%83%a2%e1%83%90%e1%83%95%e1%83%98-%e1%83%9c%e1%83%90%e1%83%99%e1%83%a0%e1%83%94%e1%83%91%e1%83%98-18/",
+  "sku": "",
+  "on_sale": false,
+  "prices": {
+   "price": "3900",
+   "regular_price": "3900",
+   "sale_price": "3900",
+   "price_range": null,
+   "currency_code": "GEL",
+   "currency_symbol": "₾",
+   "currency_minor_unit": 2,
+   "currency_decimal_separator": ".",
+   "currency_thousand_separator": ",",
+   "currency_prefix": "",
+   "currency_suffix": "₾"
+  },
+  "categories": [
+   {
+    "id": 69,
+    "name": "საკანცელარიო",
+    "slug": "%e1%83%a1%e1%83%90%e1%83%99%e1%83%90%e1%83%9c%e1%83%aa%e1%83%94%e1%83%9a%e1%83%90%e1%83%a0%e1%83%98%e1%83%9d",
+    "link": "https://kiwo.ge/product-category/%e1%83%a1%e1%83%90%e1%83%99%e1%83%90%e1%83%9c%e1%83%aa%e1%83%94%e1%83%9a%e1%83%90%e1%83%a0%e1%83%98%e1%83%9d/"
+   }
+  ],
+  "brands": [],
+  "is_in_stock": true
+ },
+ {
+  "id": 46048,
+  "name": "ART-SET სახატავი ნაკრები",
+  "type": "simple",
+  "permalink": "https://kiwo.ge/product/art-set-%e1%83%a1%e1%83%90%e1%83%ae%e1%83%90%e1%83%a2%e1%83%90%e1%83%95%e1%83%98-%e1%83%9c%e1%83%90%e1%83%99%e1%83%a0%e1%83%94%e1%83%91%e1%83%98-17/",
+  "sku": "",
+  "on_sale": false,
+  "prices": {
+   "price": "4500",
+   "regular_price": "4500",
+   "sale_price": "4500",
+   "price_range": null,
+   "currency_code": "GEL",
+   "currency_symbol": "₾",
+   "currency_minor_unit": 2,
+   "currency_decimal_separator": ".",
+   "currency_thousand_separator": ",",
+   "currency_prefix": "",
+   "currency_suffix": "₾"
+  },
+  "categories": [
+   {
+    "id": 69,
+    "name": "საკანცელარიო",
+    "slug": "%e1%83%a1%e1%83%90%e1%83%99%e1%83%90%e1%83%9c%e1%83%aa%e1%83%94%e1%83%9a%e1%83%90%e1%83%a0%e1%83%98%e1%83%9d",
+    "link": "https://kiwo.ge/product-category/%e1%83%a1%e1%83%90%e1%83%99%e1%83%90%e1%83%9c%e1%83%aa%e1%83%94%e1%83%9a%e1%83%90%e1%83%a0%e1%83%98%e1%83%9d/"
+   }
+  ],
+  "brands": [],
+  "is_in_stock": true
+ },
+ {
+  "id": 46040,
+  "name": "ბურთი",
+  "type": "simple",
+  "permalink": "https://kiwo.ge/product/%e1%83%91%e1%83%a3%e1%83%a0%e1%83%97%e1%83%98-34/",
+  "sku": "",
+  "on_sale": false,
+  "prices": {
+   "price": "5400",
+   "regular_price": "5400",
+   "sale_price": "5400",
+   "price_range": null,
+   "currency_code": "GEL",
+   "currency_symbol": "₾",
+   "currency_minor_unit": 2,
+   "currency_decimal_separator": ".",
+   "currency_thousand_separator": ",",
+   "currency_prefix": "",
+   "currency_suffix": "₾"
+  },
+  "categories": [
+   {
+    "id": 80,
+    "name": "ბურთი",
+    "slug": "%e1%83%91%e1%83%a3%e1%83%a0%e1%83%97%e1%83%98",
+    "link": "https://kiwo.ge/product-category/%e1%83%91%e1%83%a3%e1%83%a0%e1%83%97%e1%83%98/"
+   }
+  ],
+  "brands": [],
+  "is_in_stock": true
+ },
+ {
+  "id": 46037,
+  "name": "ბურთი",
+  "type": "simple",
+  "permalink": "https://kiwo.ge/product/%e1%83%91%e1%83%a3%e1%83%a0%e1%83%97%e1%83%98-33/",
+  "sku": "",
+  "on_sale": false,
+  "prices": {
+   "price": "3500",
+   "regular_price": "3500",
+   "sale_price": "3500",
+   "price_range": null,
+   "currency_code": "GEL",
+   "currency_symbol": "₾",
+   "currency_minor_unit": 2,
+   "currency_decimal_separator": ".",
+   "currency_thousand_separator": ",",
+   "currency_prefix": "",
+   "currency_suffix": "₾"
+  },
+  "categories": [
+   {
+    "id": 80,
+    "name": "ბურთი",
+    "slug": "%e1%83%91%e1%83%a3%e1%83%a0%e1%83%97%e1%83%98",
+    "link": "https://kiwo.ge/product-category/%e1%83%91%e1%83%a3%e1%83%a0%e1%83%97%e1%83%98/"
+   }
+  ],
+  "brands": [],
+  "is_in_stock": true
+ },
+ {
+  "id": 46034,
+  "name": "ბურთი",
+  "type": "simple",
+  "permalink": "https://kiwo.ge/product/%e1%83%91%e1%83%a3%e1%83%a0%e1%83%97%e1%83%98-32/",
+  "sku": "",
+  "on_sale": false,
+  "prices": {
+   "price": "3500",
+   "regular_price": "3500",
+   "sale_price": "3500",
+   "price_range": null,
+   "currency_code": "GEL",
+   "currency_symbol": "₾",
+   "currency_minor_unit": 2,
+   "currency_decimal_separator": ".",
+   "currency_thousand_separator": ",",
+   "currency_prefix": "",
+   "currency_suffix": "₾"
+  },
+  "categories": [
+   {
+    "id": 80,
+    "name": "ბურთი",
+    "slug": "%e1%83%91%e1%83%a3%e1%83%a0%e1%83%97%e1%83%98",
+    "link": "https://kiwo.ge/product-category/%e1%83%91%e1%83%a3%e1%83%a0%e1%83%97%e1%83%98/"
+   }
+  ],
+  "brands": [],
+  "is_in_stock": true
+ }
+]

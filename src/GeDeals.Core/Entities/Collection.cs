@@ -1,9 +1,13 @@
 using GeDeals.Core.Model;
+using GeDeals.Core.Shops;
 
 namespace GeDeals.Core.Entities;
 
 public class Source
 {
+    /// <summary>Without an answer for so many days a shop is probably closed. Then it is asked once a week.</summary>
+    public const int ClosedAfterDays = 14;
+
     /// <summary>Primary key, see <see cref="SourceCodes"/>.</summary>
     public required string Code { get; set; }
     public required string Name { get; set; }
@@ -21,6 +25,42 @@ public class Source
     public DateTimeOffset? RetryAfter { get; set; }
     /// <summary>Most requests on one Tbilisi day, for everything together. Starts low: ss.ge limited the app after a few dozen pages.</summary>
     public int DailyPageLimit { get; set; } = 30;
+    /// <summary>Shops only: 1, 2 or 7.</summary>
+    public int ReadEveryDays { get; set; } = 1;
+    // Shops only: what their robots.txt said, kept for a day (docs/TECHNICAL_SHOPS.md, section 8.2).
+    public string? RobotsText { get; set; }
+    public DateTimeOffset? RobotsReadAt { get; set; }
+    /// <summary>The last try without a usable answer. Null after a good one.</summary>
+    public DateTimeOffset? RobotsFailedAt { get; set; }
+
+    // Shops that are read by a row of shop-sites.json or of the customer (docs/PLAN_MARKET.md, section 3).
+    /// <summary>The shop system. Null: a reader in code, or no shop.</summary>
+    public string? Reader { get; set; }
+    /// <summary>Only of a shop that the customer added.</summary>
+    public ShopRow? ReaderRow { get; set; }
+    public bool FirstForMe { get; set; }
+    public string? TermsUrl { get; set; }
+    public DateOnly? TermsReadOn { get; set; }
+    /// <summary>So many words about programs, copying and personal use were in the terms at the last look.</summary>
+    public int? TermsWords { get; set; }
+    /// <summary>So many goods the shop says that it has.</summary>
+    public int? SiteGoods { get; set; }
+    /// <summary>What the customer said after reading the rules of the shop.</summary>
+    public RulesAnswer? RulesAnswer { get; set; }
+    public DateOnly? RulesAnsweredOn { get; set; }
+    /// <summary>What was wrong with its pages at the last reading. Null: nothing.</summary>
+    public SiteTrouble? Trouble { get; set; }
+    public DateOnly? TroubleSince { get; set; }
+    /// <summary>The customer looks at a shop that is not in the app yet. As long as this is here nothing else reads it.</summary>
+    public SiteLook? Look { get; set; }
+
+    public bool IsShop => Reader is not null || Look is not null || SourceCodes.Shops.Contains(Code);
+
+    /// <summary>A page of its rules was not read yet, or the customer is not sure of them. Nothing is asked before that.</summary>
+    public bool WaitsForRules => RulesAnswer != Model.RulesAnswer.Read && (Look is not null || ShopSites.Find(Code)?.Off == "rules");
+
+    /// <summary>Off for another reason than its rules, until the customer switches it on by itself: shopify (decision D1), adults.</summary>
+    public string? OffBecause => ShopSites.Find(Code)?.Off is { } off and not "rules" ? off : null;
 }
 
 /// <summary>
@@ -47,7 +87,9 @@ public class CategoryNode
     public CategoryNode? Parent { get; set; }
     /// <summary>Which fields, grouping and costs apply, see <see cref="Categories"/>.</summary>
     public required string Category { get; set; }
+    /// <summary>The Georgian name, for the search and for placing the categories of the sites.</summary>
     public required string LabelKa { get; set; }
+    /// <summary>What the customer sees.</summary>
     public required string LabelEn { get; set; }
     /// <summary>More words a customer may type for it, as <see cref="Catalog.SearchText.Normalize"/> writes them.</summary>
     public string Words { get; set; } = "";
@@ -167,7 +209,7 @@ public sealed record TemporaryListing
         {
             SourceCode = sourceCode, ExternalId = externalId, Url = Url, Title = Title, Category = Category, CategoryCode = CategoryCode,
             DealType = DealType, SellerType = SellerType, City = City, AreaM2 = AreaM2, Vin = Vin, Attributes = Attributes,
-            FirstSeen = seenAt, LastSeen = seenAt, SiteOrderDate = SiteOrderDate, SitePostedDate = SitePostedDate,
+            FirstSeen = seenAt, LastSeen = seenAt, MarketSeenAt = seenAt, SiteOrderDate = SiteOrderDate, SitePostedDate = SitePostedDate,
             Status = ListingStatus.Active, Price = Price, Currency = Currency, PriceGel = PriceGel, PriceUsd = PriceUsd,
             Views = Views, Promoted = Promoted,
             SiteEstimateGel = SiteEstimateGel, SiteEstimateMinGel = SiteEstimateMinGel, SiteEstimateMaxGel = SiteEstimateMaxGel,
@@ -180,6 +222,11 @@ public sealed record TemporaryListing
 /// <summary>An answer of an official source. Append-only: a new answer is a new row.</summary>
 public class ExternalFact
 {
+    /// <summary>With the name of the goods. How the price in the whole country changed: "2026-11" = 101.5, 100 is none. Replaced as a whole, it is no history of ours.</summary>
+    public const string PriceChanges = "cpi:";
+    /// <summary>Of the whole country, a row for each month: "Egg|10 piece" = 5.62 GEL.</summary>
+    public const string AveragePrices = "prices:country";
+
     public int Id { get; set; }
     public required string SourceCode { get; set; }
     /// <summary>What it is about: "vin:JTDKB20U403", "recalls:toyota:prius:2010", "rppi:tbilisi".</summary>
@@ -190,6 +237,9 @@ public class ExternalFact
     /// <summary>The page a person can open to see it.</summary>
     public required string Url { get; set; }
     public DateTimeOffset FetchedAt { get; set; }
+
+    /// <summary>The last day of a period like "2026-Q3".</summary>
+    public static DateOnly EndOfQuarter(string period) => new DateOnly(int.Parse(period[..4]), 3 * (period[^1] - '0'), 1).AddMonths(1).AddDays(-1);
 }
 
 public class FocusTarget
@@ -243,7 +293,7 @@ public class CollectionRun
     public required string SourceCode { get; set; }
     public int? FocusTargetId { get; set; }
     public FocusTarget? FocusTarget { get; set; }
-    /// <summary>The place in the common tree of the site category that was read. Null for runs that read no lists, and for old ones.</summary>
+    /// <summary>The place in the common tree of the site category that was read, or which numbers of Geostat. Null for other runs that read no lists, and for old ones.</summary>
     public string? CategoryCode { get; set; }
     public DateTimeOffset StartedAt { get; set; }
     public DateTimeOffset? FinishedAt { get; set; }
@@ -296,4 +346,11 @@ public class SettingsRow
     public AppSettings Data { get; set; } = new();
     /// <summary>Starter rules and focus targets were created once; deleting them must not bring them back.</summary>
     public bool StarterDataCreated { get; set; }
+    /// <summary>In a column of its own, so that saving the other settings cannot lose it.</summary>
+    public ShopSettings Shops { get; set; } = new();
+    /// <summary>What the rules of version 0.8 change in stored goods was done once, see <see cref="Core.Shops.ShopRepair"/>.</summary>
+    public bool ShopsRepaired { get; set; }
+    // Versions of the files behind stored facts and the table of finds. Another one: they are built again (docs/PLAN_MARKET.md, sections 5.1 and 6.2).
+    public string? FindsVersion { get; set; }
+    public string? FactsVersion { get; set; }
 }

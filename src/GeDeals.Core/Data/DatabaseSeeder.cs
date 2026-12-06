@@ -1,6 +1,7 @@
 using GeDeals.Core.Catalog;
 using GeDeals.Core.Entities;
 using GeDeals.Core.Model;
+using GeDeals.Core.Shops;
 using Microsoft.EntityFrameworkCore;
 
 namespace GeDeals.Core.Data;
@@ -10,11 +11,15 @@ public static class DatabaseSeeder
 {
     /// <summary>
     /// These sites answered with a challenge page: four our test requests (docs/research/georgian-sites.md), autopapa the first request of
-    /// the app (docs/research/new-sources.md). They start as blocked, so the app does not call them before the user decides to resume them.
+    /// the app (docs/research/new-sources.md), alta its third one on one day (docs/research/shops.md). They start as blocked, so the app does not call them before the user decides to resume them.
     /// </summary>
-    private static readonly string[] RefusedSources = [SourceCodes.MyAuto, SourceCodes.MyMarket, SourceCodes.MyParts, SourceCodes.MyHome, SourceCodes.AutoPapa];
-    private static DateTimeOffset RefusedAt(string code) =>
-        code == SourceCodes.AutoPapa ? new(2026, 12, 3, 2, 42, 0, TimeSpan.Zero) : new(2026, 12, 2, 17, 27, 0, TimeSpan.Zero);
+    private static readonly string[] RefusedSources = [SourceCodes.MyAuto, SourceCodes.MyMarket, SourceCodes.MyParts, SourceCodes.MyHome, SourceCodes.AutoPapa, SourceCodes.Alta];
+    private static DateTimeOffset RefusedAt(string code) => code switch
+    {
+        SourceCodes.Alta => new(2026, 12, 4, 16, 18, 0, TimeSpan.Zero), // docs/research/shops.md, section 14
+        SourceCodes.AutoPapa => new(2026, 12, 3, 2, 42, 0, TimeSpan.Zero),
+        _ => new(2026, 12, 2, 17, 27, 0, TimeSpan.Zero),
+    };
 
     public static async Task EnsureAsync(AppDbContext db, TimeProvider clock, CancellationToken ct = default)
     {
@@ -29,11 +34,26 @@ public static class DatabaseSeeder
             NewSource(SourceCodes.AutoPapa, "autopapa.ge", "https://autopapa.ge", 2),
             NewSource(SourceCodes.Gancxadebebi, "gancxadebebi.ge", "https://gancxadebebi.ge", 2),
             NewSource(SourceCodes.Nbg, "National Bank of Georgia", "https://nbg.gov.ge", 1),
-            NewSource(SourceCodes.Geostat, "Geostat", "https://www.geostat.ge", 1),
+            NewSource(SourceCodes.Geostat, "Geostat", "https://www.geostat.ge", 1, seconds: 5),
             NewSource(SourceCodes.Nhtsa, "NHTSA (US vehicle data)", "https://vpic.nhtsa.dot.gov", 1),
+            NewShopSource(SourceCodes.Ekalata, "ekalata.gov.ge", "https://ekalata.gov.ge", dailyPages: 2), // it has one page, and the other is for an error
+            NewShopSource(SourceCodes.Nabiji, "2nabiji.ge", "https://2nabiji.ge", dailyPages: 40),
+            NewShopSource(SourceCodes.Dressup, "dressup.ge", "https://dressup.ge", dailyPages: 30),
+            NewShopSource(SourceCodes.Europroduct, "europroduct.ge", "https://europroduct.ge", dailyPages: 35),
+            NewShopSource(SourceCodes.Zgapari, "online.zgapari.ge", "https://online.zgapari.ge", dailyPages: 20),
+            NewShopSource(SourceCodes.Domino, "domino.com.ge", "https://www.domino.com.ge", dailyPages: 20),
+            NewShopSource(SourceCodes.Gorgia, "gorgia.ge", "https://gorgia.ge", dailyPages: 20),
+            NewShopSource(SourceCodes.Pricechek, "pricechek.ge", "https://pricechek.ge", dailyPages: 20),
+            NewShopSource(SourceCodes.Topsport, "topsport.ge", "https://topsport.ge", dailyPages: 30),
+            NewShopSource(SourceCodes.Biblusi, "biblusi.ge", "https://biblusi.ge", dailyPages: 25),
+            NewShopSource(SourceCodes.Alta, "alta.ge", "https://alta.ge", dailyPages: 30),
+            NewShopSource(SourceCodes.Babyhouse, "babyhouse.ge", "https://babyhouse.ge", dailyPages: 25),
+            NewShopSource(SourceCodes.Breezy, "breezy.ge", "https://breezy.ge", dailyPages: 15),
         }.Where(s => !known.Contains(s.Code)).ToList();
         db.Sources.AddRange(added);
         await AddNewSitesAsync(db, [.. added.Select(s => s.Code)], ct);
+        var shops = await db.Shops.Select(s => s.Code).ToListAsync(ct);
+        db.Shops.AddRange(ShopFinder.Seeds().Where(s => !shops.Contains(s.Code)));
 
         var profiles = await db.CostProfiles.Select(p => p.Category).ToListAsync(ct);
         db.CostProfiles.AddRange(CategoryCatalog.All
@@ -50,7 +70,37 @@ public static class DatabaseSeeder
         }
         await AddDefaultRuleAsync(db, clock.GetUtcNow(), ct);
         await db.SaveChangesAsync(ct);
+        // Version 0.7 knew this shop only from pricechek.ge. Now its own site is read.
+        await db.Shops.Where(s => s.Code == SourceCodes.Alta && s.OwnSourceCode == null).ExecuteUpdateAsync(s => s.SetProperty(x => x.OwnSourceCode, SourceCodes.Alta), ct);
+        await SaveShopSitesAsync(db, ct);
         await SaveCategoriesAsync(db, ct);
+    }
+
+    /// <summary>
+    /// A source and a shop for each row of shop-sites.json. The file decides how a shop is read, the customer whether and how much. A row that is gone
+    /// switches its source off, and everything that was read there stays.
+    /// </summary>
+    private static async Task SaveShopSitesAsync(AppDbContext db, CancellationToken ct)
+    {
+        var sources = await db.Sources.ToDictionaryAsync(s => s.Code, ct);
+        var shops = await ShopFinder.LoadAsync(db, ct);
+        foreach (var row in ShopSites.All)
+        {
+            if (!sources.TryGetValue(row.SourceCode, out var source))
+            {
+                source = NewSource(row.SourceCode, row.Name, row.Url, 2, row.PagesADay, Math.Max(5, row.Pause ?? 5));
+                (source.Enabled, source.SiteGoods) = (row.Off is null, row.SiteGoods);
+                db.Add(source);
+            }
+            else if (source.ReaderRow is not null || source.Look is not null) // of the customer
+                continue;
+            (source.Reader, source.BaseUrl, source.TermsUrl) = (row.System, row.Url, row.Terms);
+            shops.OwnerOf(row);
+        }
+        foreach (var source in sources.Values.Where(s => s is { Reader: not null, ReaderRow: null, Enabled: true }
+            && ShopSites.Find(s.Code) is null && !ShopSites.Broken.ContainsKey(new Uri(s.BaseUrl).Host)))
+            (source.Enabled, source.BlockedReason) = (false, "This version does not read it any more.");
+        await db.SaveChangesAsync(ct);
     }
 
     /// <summary>
@@ -139,12 +189,14 @@ public static class DatabaseSeeder
             BlockedReason = RefusedSources.Contains(code) ? "Challenge page (HTTP 403) before the first start." : null,
         };
 
+    private static Source NewShopSource(string code, string name, string url, int dailyPages) => NewSource(code, name, url, 2, dailyPages, seconds: 5);
+
     private static void AddStarterData(AppDbContext db, DateTimeOffset now)
     {
         Rule NewRule(string name, RuleCondition condition) =>
             new() { Name = name, Match = MatchMode.All, Conditions = [condition], CreatedAt = now };
 
-        var belowMarket = NewRule("12% or more below market", new() { Signal = RuleSignal.BelowMarketPct, Value = 12 });
+        var belowMarket = NewRule("12% or more below the normal price", new() { Signal = RuleSignal.BelowMarketPct, Value = 12 });
         var twoDrops = NewRule("Price dropped twice in 14 days", new() { Signal = RuleSignal.PriceDropCount, Value = 2, Days = 14 });
         var belowEstimate = NewRule("Below myauto's own estimate", new() { Signal = RuleSignal.BelowSiteEstimate });
 

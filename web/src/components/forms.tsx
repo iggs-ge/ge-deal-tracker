@@ -1,20 +1,21 @@
-import { useEffect, useId, useRef, useState, type KeyboardEvent, type ReactNode } from 'react'
+import { useEffect, useId, useRef, useState, type ReactNode } from 'react'
 import { useI18n } from '../i18n'
-import { parseNumber } from '../lib/format'
-import { found, normalize } from '../lib/latin'
+import { isThousandsWithPoints, parseNumber } from '../lib/format'
+import { found, normalize, romanize } from '../lib/latin'
+import { Combobox } from './Combobox'
 import { Icon } from './icons'
 
 export const inputClass =
   'min-h-10 w-full rounded-lg border border-edge bg-surface px-3 py-1.5 text-ink placeholder:text-muted aria-invalid:border-bad'
 
-interface FieldProps {
+export interface FieldProps {
   label: string
   hint?: ReactNode
   error?: string
   hideLabel?: boolean
 }
 
-function FieldShell({
+export function FieldShell({
   id,
   label,
   hint,
@@ -38,10 +39,10 @@ function FieldShell({
 }
 
 /**
- * Blocks the form with our own text in the chosen language. A wrong value is named when the user leaves the field, an empty one only
+ * Blocks the form with our own text. A wrong value is named when the user leaves the field, an empty one only
  * after a try to send: a message on leaving would move the button that is being clicked.
  */
-function useValidity<T extends HTMLInputElement>(message: string) {
+export function useValidity<T extends HTMLInputElement>(message: string) {
   const ref = useRef<T>(null)
   const [touched, setTouched] = useState(false)
   useEffect(() => ref.current?.setCustomValidity(message), [message])
@@ -56,7 +57,6 @@ export function TextField({
   placeholder,
   max,
   min,
-  list,
   ...field
 }: FieldProps & {
   value: string
@@ -66,7 +66,6 @@ export function TextField({
   placeholder?: string
   min?: string
   max?: string
-  list?: string[]
 }) {
   const { t } = useI18n()
   const id = useId()
@@ -75,43 +74,37 @@ export function TextField({
   return (
     <FieldShell id={id} {...field} error={error}>
       {(describedBy) => (
-        <>
-          <input
-            ref={ref}
-            id={id}
-            type={type}
-            value={value}
-            onChange={(e) => onChange(e.target.value)}
-            placeholder={placeholder}
-            maxLength={type === 'date' ? undefined : 200}
-            min={min}
-            max={max}
-            list={list && `${id}-list`}
-            aria-required={required || undefined}
-            aria-invalid={Boolean(error) || undefined}
-            aria-describedby={describedBy}
-            className={inputClass}
-            {...events}
-          />
-          {list && (
-            <datalist id={`${id}-list`}>
-              {list.map((x) => (
-                <option key={x}>{x}</option>
-              ))}
-            </datalist>
-          )}
-        </>
+        <input
+          ref={ref}
+          id={id}
+          type={type}
+          value={value}
+          onChange={(e) => onChange(e.target.value)}
+          placeholder={placeholder}
+          maxLength={type === 'date' ? undefined : 200}
+          min={min}
+          max={max}
+          aria-required={required || undefined}
+          aria-invalid={Boolean(error) || undefined}
+          aria-describedby={describedBy}
+          className={inputClass}
+          {...events}
+        />
       )}
     </FieldShell>
   )
 }
 
-/** Accepts 10000, 10 000 and 10,000. Gives null for an empty field and blocks the form for anything else. */
+/**
+ * Accepts 10000, 10 000 and 10,000. "140.000" has two meanings, so it asks. Only an engine has three digits after the point. Gives null for an
+ * empty field and for everything that is wrong, also outside a form, so half a number or a number that cannot be is never used.
+ */
 export function NumberField({
   value,
   onChange,
   min,
   max,
+  tooHigh,
   integer = false,
   required = false,
   unit,
@@ -123,6 +116,8 @@ export function NumberField({
   onChange: (value: number | null) => void
   min?: number
   max?: number
+  /** What is wrong above the maximum, when the number alone does not say it. */
+  tooHigh?: string
   integer?: boolean
   required?: boolean
   unit?: string
@@ -132,15 +127,25 @@ export function NumberField({
   const { t, f } = useI18n()
   const id = useId()
   const [text, setText] = useState(value === null ? '' : String(value))
-  const parsed = parseNumber(text)
+  const [sent, setSent] = useState(value)
   // Follow a value that changed outside this field, but never rewrite what is being typed.
-  if (!Number.isNaN(parsed) && parsed !== value) setText(value === null ? '' : String(value))
+  if (value !== sent) {
+    setSent(value)
+    setText(value === null ? '' : String(value))
+  }
 
-  let problem = ''
-  if (parsed === null) problem = required ? t('form.required') : ''
-  else if (Number.isNaN(parsed) || (integer && !Number.isInteger(parsed))) problem = t(integer ? 'form.integer' : 'form.number')
-  else if (min !== undefined && parsed < min) problem = t('form.min', { min: f.num(min, 2) })
-  else if (max !== undefined && parsed > max) problem = t('form.max', { max: f.num(max, 2) })
+  function problemOf(typed: string) {
+    const number = parseNumber(typed)
+    if (number === null) return ''
+    if (unit !== 'l' && isThousandsWithPoints(typed)) {
+      const plain = typed.replace(/[\s.]/g, '')
+      return t('form.thousands', { plain, comma: f.num(Number(plain)) })
+    }
+    if (Number.isNaN(number) || (integer && !Number.isInteger(number))) return t(integer ? 'form.integer' : 'form.number')
+    if (min !== undefined && number < min) return t('form.min', { min: f.num(min, 2) })
+    return max !== undefined && number > max ? (tooHigh ?? t('form.max', { max: f.num(max, 2) })) : ''
+  }
+  const problem = required && !text.trim() ? t('form.required') : problemOf(text)
   const { ref, shown, ...events } = useValidity(problem)
   const error = field.error || shown
 
@@ -157,9 +162,11 @@ export function NumberField({
             value={text}
             placeholder={placeholder}
             onChange={(e) => {
-              setText(e.target.value)
-              const next = parseNumber(e.target.value)
-              if (!Number.isNaN(next)) onChange(next)
+              const typed = e.target.value
+              const next = problemOf(typed) ? null : parseNumber(typed)
+              setText(typed)
+              setSent(next)
+              if (next !== value) onChange(next)
             }}
             aria-required={required || undefined}
             aria-invalid={Boolean(error) || undefined}
@@ -224,7 +231,7 @@ export function Segmented<T extends string>({
       {options.map((o) => (
         <label
           key={o.value}
-          className="relative rounded-[10px] px-3 py-1.5 text-sm font-medium text-ink/80 transition-colors hover:text-ink has-checked:bg-surface has-checked:text-ink has-checked:shadow-sm has-focus-visible:outline-3 has-focus-visible:-outline-offset-3 has-focus-visible:outline-series"
+          className="relative rounded-[10px] px-3 py-1.5 text-sm font-medium text-ink/80 transition-colors hover:text-ink has-checked:bg-raised has-checked:text-ink has-checked:shadow-sm has-focus-visible:outline-3 has-focus-visible:-outline-offset-3 has-focus-visible:outline-series"
         >
           <input
             type="radio"
@@ -299,6 +306,15 @@ export function Checkbox({
 
 const MAX_SUGGESTIONS = 60
 
+export interface PickerOption extends Choice<string> {
+  /** Small, at the right: how many there are. */
+  note?: string
+  /** Steps below the first level of a tree. */
+  depth?: number
+  /** A heading. The options of one group stand together. */
+  group?: string
+}
+
 /**
  * Pick from the known values, or type your own. Leaving the field takes only a value that is known exactly, so half a word never
  * becomes a filter. Enter takes the first suggestion, and an own value when nothing fits.
@@ -311,72 +327,68 @@ export function MultiPicker({
   hint,
   single = false,
   required = false,
+  onlyKnown,
+  empty,
+  all = false,
+  examples = false,
 }: {
   label: string
   values: string[]
   onChange: (values: string[]) => void
-  options: Choice<string>[]
+  options: PickerOption[]
   hint?: string
   /** Only one value: choosing another one replaces it. */
   single?: boolean
   required?: boolean
+  /** No own values. The note says what to do when nothing fits, and other words can stand for a value: "prius" for cars. */
+  onlyKnown?: { note: string; alsoFits?: string[]; onType?: (text: string) => void }
+  /** Stands in the field while nothing is chosen. */
+  empty?: string
+  /** A list that everybody can look through, however long it is. */
+  all?: boolean
+  /** The options only help with typing. Another value is as good, so nothing is said about it. */
+  examples?: boolean
 }) {
   const { t } = useI18n()
   const id = useId()
   const [text, setText] = useState('')
   const { ref, shown: missing, onInvalid, onBlur: onLeave } = useValidity<HTMLInputElement>(required && values.length === 0 ? t(text.trim() ? 'form.chooseFromList' : 'form.required') : '')
-  const [open, setOpen] = useState(false)
-  const [active, setActive] = useState(-1)
 
   const query = text.trim()
   const free = options.filter((o) => !values.includes(o.value))
-  const fits = query ? free.filter((o) => found(`${o.label} ${o.value}`, query)) : free
+  const fits = query ? free.filter((o) => found(`${o.label} ${o.value}`, query) || onlyKnown?.alsoFits?.includes(o.value)) : free
   const exactly = (o: Choice<string>) => normalize(o.label) === normalize(query) || normalize(o.value) === normalize(query)
-  const matches = query ? fits.toSorted((a, b) => Number(exactly(b)) - Number(exactly(a)) || Number(normalize(b.label).startsWith(normalize(query))) - Number(normalize(a.label).startsWith(normalize(query)))) : fits
-  const unknown = options.length > 0 ? values.filter((v) => !options.some((o) => o.value === v)) : []
-  const shown = matches.slice(0, MAX_SUGGESTIONS)
-  const labelOf = (value: string) => options.find((o) => o.value === value)?.label ?? value
-  const expanded = open && shown.length > 0
+  const begins = (o: Choice<string>) => normalize(o.label).startsWith(normalize(query))
+  const matches = query ? fits.toSorted((a, b) => Number(exactly(b)) - Number(exactly(a)) || Number(begins(b)) - Number(begins(a))) : fits
+  const unknown = options.length > 0 && !examples ? values.filter((v) => !options.some((o) => normalize(o.value) === normalize(v))) : []
+  const shown = all ? matches : matches.slice(0, MAX_SUGGESTIONS)
+  const labelOf = (value: string) => options.find((o) => o.value === value)?.label ?? romanize(value)
+  // While something is typed, the best one is first, whatever its place in a tree is.
+  const titles = query ? [''] : [...new Set(shown.map((o) => o.group ?? ''))]
+
+  function type(next: string) {
+    setText(next)
+    onlyKnown?.onType?.(next)
+  }
 
   function add(value: string) {
+    if (onlyKnown && !options.some((o) => o.value === value)) return
     if (value && !values.includes(value)) onChange(single ? [value] : [...values, value])
-    setText('')
-    setActive(-1)
-    // Nothing more to choose. On a phone an open list would cover the next field.
-    if (single) setOpen(false)
+    type('')
   }
 
   function leave() {
-    setOpen(false)
     onLeave()
     if (!query) return
     const known = options.find(exactly)
     // Without any known values there is nothing to choose from, so the text itself is the value.
-    if (known || options.length === 0) add(known?.value ?? query)
-  }
-
-  function onKeyDown(e: KeyboardEvent) {
-    if (e.key === 'ArrowDown' || e.key === 'ArrowUp') {
-      e.preventDefault()
-      setOpen(true)
-      if (shown.length > 0) setActive((i) => (e.key === 'ArrowDown' ? (i + 1) % shown.length : (i <= 0 ? shown.length : i) - 1))
-    } else if (e.key === 'Enter') {
-      if (query || active >= 0) {
-        e.preventDefault()
-        add(shown[Math.max(0, active)]?.value ?? query)
-      }
-    } else if (e.key === 'Escape' && expanded) {
-      e.preventDefault()
-      setOpen(false)
-    } else if (e.key === 'Backspace' && text === '' && values.length > 0) {
-      onChange(values.slice(0, -1))
-    }
+    if (known || options.length === 0 || examples) add(known?.value ?? query)
   }
 
   const note =
     missing ||
-    (query && options.length > 0 && !options.some(exactly) ? t(matches.length > 0 ? 'form.chooseFromList' : 'form.enterAnyway') : '') ||
-    (unknown.length > 0 ? t('form.unknownValue', { value: unknown.join(', ') }) : '') ||
+    (query && options.length > 0 && !options.some(exactly) ? examples ? t('form.enterValue', { value: query }) : matches.length > 0 ? t('form.chooseFromList') : (onlyKnown?.note ?? t('form.enterAnyway')) : '') ||
+    (unknown.length > 0 ? t('form.unknownValue', { value: unknown.map(labelOf).join(', ') }) : '') ||
     hint
 
   return (
@@ -384,82 +396,52 @@ export function MultiPicker({
       <label htmlFor={id} className="mb-1 block text-sm font-medium">
         {label}
       </label>
-      <div className="relative">
-        <div className="flex min-h-10 flex-wrap items-center gap-1.5 rounded-lg border border-edge bg-surface px-2 py-1.5 has-aria-invalid:border-bad has-[input:focus-visible]:outline-3 has-[input:focus-visible]:outline-offset-2 has-[input:focus-visible]:outline-series/60">
-          {values.map((value) => (
-            <span key={value} className="inline-flex max-w-full items-center gap-1 rounded-md bg-well py-0.5 pr-1 pl-2 text-sm">
-              <span className="truncate">{labelOf(value)}</span>
-              <button
-                type="button"
-                aria-label={t('form.removeValue', { value: labelOf(value) })}
-                onClick={() => onChange(values.filter((v) => v !== value))}
-                className="grid size-6 place-items-center rounded text-muted hover:text-ink"
-              >
-                <Icon name="close" className="size-3" />
-              </button>
-            </span>
-          ))}
-          <input
-            ref={ref}
-            id={id}
-            role="combobox"
-            aria-expanded={expanded}
-            aria-controls={`${id}-list`}
-            aria-autocomplete="list"
-            aria-activedescendant={expanded && active >= 0 ? `${id}-${active}` : undefined}
-            aria-describedby={note ? `${id}-note` : undefined}
-            aria-required={required || undefined}
-            aria-invalid={Boolean(missing) || undefined}
-            autoComplete="off"
-            value={text}
-            placeholder={values.length > 0 ? '' : single ? t(options.length > 0 ? 'form.pickOne' : 'form.typeOne') : t(options.length > 0 ? 'form.pickAny' : 'form.typeAny')}
-            onChange={(e) => {
-              setText(e.target.value)
-              setActive(-1)
-              setOpen(true)
-            }}
-            onFocus={() => setOpen(true)}
-            onClick={() => setOpen(true)}
-            onBlur={leave}
-            onInvalid={onInvalid}
-            onKeyDown={onKeyDown}
-            className="min-w-28 flex-1 bg-transparent px-1 outline-none placeholder:text-muted"
-          />
-        </div>
-        {expanded && (
-          <div
-            id={`${id}-list`}
-            role="listbox"
-            aria-label={label}
-            className="absolute z-20 mt-1 max-h-64 w-full overflow-y-auto rounded-xl border border-line bg-surface p-1 shadow-xl"
-          >
-            {shown.map((o, i) => (
-              // Keyboard choice happens in the input, which points here with aria-activedescendant.
-              // eslint-disable-next-line jsx-a11y/click-events-have-key-events
-              <div
-                key={o.value}
-                id={`${id}-${i}`}
-                role="option"
-                tabIndex={-1}
-                aria-selected={i === active}
-                ref={(node) => {
-                  if (i === active) node?.scrollIntoView({ block: 'nearest' })
-                }}
-                onMouseDown={(e) => e.preventDefault()}
-                onClick={() => add(o.value)}
-                className={`cursor-pointer rounded-lg px-2.5 py-1.5 text-sm ${i === active ? 'bg-accent text-white' : 'hover:bg-well'}`}
-              >
-                {o.label}
-              </div>
-            ))}
-            {matches.length > shown.length && (
-              <div role="presentation" className="px-2.5 py-1.5 text-sm text-muted">
-                {t('form.typeToNarrow', { n: matches.length - shown.length })}
-              </div>
-            )}
-          </div>
-        )}
-      </div>
+      <Combobox
+        id={id}
+        label={label}
+        text={text}
+        onText={type}
+        groups={titles.map((title) => ({
+          title,
+          options: shown
+            .filter((o) => query || (o.group ?? '') === title)
+            .map((o) => ({ key: o.value, text: o.label, note: o.note, depth: query ? 0 : o.depth, onPick: () => add(o.value) })),
+        }))}
+        more={matches.length > shown.length ? t('form.typeToNarrow', { n: matches.length - shown.length }) : undefined}
+        onEnter={() => {
+          // Enter takes only what begins with the words: "mil" is no pipe (მილი), whatever the search finds. Anything else leaves the list open.
+          const best = examples ? shown.find(exactly) : shown.find((o) => exactly(o) || begins(o) || normalize(o.value).startsWith(normalize(query)))
+          if (query && (best || examples || matches.length === 0)) add(best?.value ?? query)
+          return query !== ''
+        }}
+        onLeave={leave}
+        // With one value there is nothing more to choose. On a phone an open list would cover the next field.
+        stayOpen={!single}
+        boxClass="flex min-h-10 flex-wrap items-center gap-1.5 rounded-lg border border-edge bg-surface px-2 py-1.5 has-aria-invalid:border-bad has-[input:focus-visible]:outline-3 has-[input:focus-visible]:outline-offset-2 has-[input:focus-visible]:outline-series"
+        before={values.map((value) => (
+          <span key={value} className="inline-flex max-w-full items-center gap-1 rounded-md bg-well py-0.5 pr-1 pl-2 text-sm">
+            <span className="truncate">{labelOf(value)}</span>
+            <button
+              type="button"
+              aria-label={t('form.removeValue', { value: labelOf(value) })}
+              onClick={() => onChange(values.filter((v) => v !== value))}
+              className="grid size-6 place-items-center rounded text-muted hover:text-ink"
+            >
+              <Icon name="close" className="size-3" />
+            </button>
+          </span>
+        ))}
+        inputRef={ref}
+        aria-describedby={note ? `${id}-note` : undefined}
+        aria-required={required || undefined}
+        aria-invalid={Boolean(missing) || undefined}
+        placeholder={values.length > 0 ? '' : (empty ?? (single ? t(options.length > 0 ? 'form.pickOne' : 'form.typeOne') : t(options.length > 0 ? 'form.pickAny' : 'form.typeAny')))}
+        onInvalid={onInvalid}
+        onKeyDown={(e) => {
+          if (e.key === 'Backspace' && text === '' && values.length > 0) onChange(values.slice(0, -1))
+        }}
+        className="min-w-20 flex-1 bg-transparent px-1 outline-none placeholder:text-muted"
+      />
       {note && (
         <p id={`${id}-note`} className={`mt-1 text-sm ${missing ? 'text-bad' : 'text-muted'}`}>
           {note}

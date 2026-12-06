@@ -2,6 +2,7 @@ using System.Text.Json;
 using GeDeals.Core.Config;
 using GeDeals.Core.Entities;
 using GeDeals.Core.Model;
+using GeDeals.Core.Shops;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore.ChangeTracking;
 using Microsoft.EntityFrameworkCore.Design;
@@ -42,6 +43,18 @@ public class AppDbContext(DbContextOptions<AppDbContext> options) : DbContext(op
     public DbSet<DealCheck> DealChecks => Set<DealCheck>();
     public DbSet<ChecklistTick> ChecklistTicks => Set<ChecklistTick>();
     public DbSet<ExternalFact> ExternalFacts => Set<ExternalFact>();
+    public DbSet<Shop> Shops => Set<Shop>();
+    public DbSet<ShopProduct> ShopProducts => Set<ShopProduct>();
+    public DbSet<ShopItem> ShopItems => Set<ShopItem>();
+    public DbSet<ShopPrice> ShopPrices => Set<ShopPrice>();
+    public DbSet<ShopListState> ShopLists => Set<ShopListState>();
+    public DbSet<ShopTarget> ShopTargets => Set<ShopTarget>();
+    public DbSet<ShopStockDay> ShopStock => Set<ShopStockDay>();
+    public DbSet<SiteKindChoice> SiteKinds => Set<SiteKindChoice>();
+    public DbSet<Find> Finds => Set<Find>();
+    public DbSet<Niche> Niches => Set<Niche>();
+    public DbSet<NicheMark> NicheMarks => Set<NicheMark>();
+    public DbSet<Brief> Briefs => Set<Brief>();
 
     public static void Configure(DbContextOptionsBuilder options, string connectionString) =>
         options.UseNpgsql(connectionString).UseSnakeCaseNamingConvention()
@@ -56,7 +69,13 @@ public class AppDbContext(DbContextOptions<AppDbContext> options) : DbContext(op
 
     protected override void OnModelCreating(ModelBuilder model)
     {
-        model.Entity<Source>().HasKey(x => x.Code);
+        model.Entity<Source>(e =>
+        {
+            e.HasKey(x => x.Code);
+            e.Property(x => x.ReadEveryDays).HasDefaultValue(1);
+            Json(e.Property(x => x.ReaderRow));
+            Json(e.Property(x => x.Look));
+        });
 
         model.Entity<SourceUsage>().HasKey(x => new { x.SourceCode, x.Day, x.Kind });
 
@@ -107,6 +126,7 @@ public class AppDbContext(DbContextOptions<AppDbContext> options) : DbContext(op
             e.ToTable("settings");
             e.Property(x => x.Id).ValueGeneratedNever();
             Json(e.Property(x => x.Data));
+            Json(e.Property(x => x.Shops)).HasDefaultValueSql("'{}'");
         });
 
         model.Entity<Listing>(e =>
@@ -180,6 +200,17 @@ public class AppDbContext(DbContextOptions<AppDbContext> options) : DbContext(op
         {
             Json(e.Property(x => x.ActualCosts));
             e.HasOne(x => x.Listing).WithMany().OnDelete(DeleteBehavior.SetNull);
+            e.HasOne(x => x.ShopProduct).WithMany().OnDelete(DeleteBehavior.SetNull);
+            e.Property(x => x.Pieces).HasDefaultValue(1);
+            e.Property(x => x.HopedPriceGel).HasPrecision(12, 2);
+            e.Property(x => x.SellingFeePct).HasPrecision(5, 2);
+            Json(e.Property(x => x.Sales)).HasDefaultValueSql("'[]'");
+            Json(e.Property(x => x.Evidence));
+            e.ToTable(t =>
+            {
+                t.HasCheckConstraint("ck_flips_pieces", "pieces >= 1");
+                t.HasCheckConstraint("ck_flips_selling_fee_pct", "selling_fee_pct between 0 and 50");
+            });
         });
 
         model.Entity<Rule>(e =>
@@ -246,13 +277,129 @@ public class AppDbContext(DbContextOptions<AppDbContext> options) : DbContext(op
         {
             e.HasIndex(x => x.CreatedAt);
             e.HasOne(x => x.Listing).WithMany().OnDelete(DeleteBehavior.Restrict);
+            e.HasOne(x => x.ShopTarget).WithMany().OnDelete(DeleteBehavior.SetNull);
+            e.HasOne(x => x.ShopItem).WithMany().OnDelete(DeleteBehavior.SetNull);
+            e.HasOne(x => x.Flip).WithMany().OnDelete(DeleteBehavior.SetNull);
             Json(e.Property(x => x.Reasons));
+        });
+
+        model.Entity<Shop>(e =>
+        {
+            e.HasKey(x => x.Code);
+            e.Property(x => x.Evidence).HasDefaultValue(true);
+            e.HasOne<Source>().WithMany().HasForeignKey(x => x.OwnSourceCode).OnDelete(DeleteBehavior.Restrict);
+        });
+
+        model.Entity<ShopProduct>(e =>
+        {
+            e.HasIndex(x => x.Barcode).IsUnique();
+            e.HasIndex(x => x.CodeKey).IsUnique();
+            e.HasIndex(x => x.NameKey);
+            e.HasIndex(x => x.ModelKey);
+            e.HasIndex(x => x.KindCode);
+            e.HasIndex(x => x.FactKey);
+            e.Property(x => x.Apart).HasDefaultValueSql("'{}'");
+            e.Property(x => x.SizeAmount).HasPrecision(12, 4);
+            e.Property(x => x.Condition).HasDefaultValue(ShopCondition.New);
+            Json(e.Property(x => x.Facts)).HasDefaultValueSql("'{}'");
+        });
+
+        model.Entity<ShopItem>(e =>
+        {
+            e.HasIndex(x => new { x.ReadOn, x.ExternalId }).IsUnique();
+            e.HasIndex(x => x.SeenOn);
+            e.HasIndex(x => x.FirstSeenAt);
+            e.HasOne(x => x.Product).WithMany(x => x.Items).OnDelete(DeleteBehavior.Restrict);
+            e.HasOne(x => x.Shop).WithMany().HasForeignKey(x => x.ShopCode).OnDelete(DeleteBehavior.Restrict);
+            e.Property(x => x.SizeAmount).HasPrecision(12, 4);
+            e.Property(x => x.UnitPrice).HasPrecision(14, 4);
+            e.Property(x => x.RankPct).HasPrecision(6, 2);
+            e.Property(x => x.CheckedPrice).HasPrecision(12, 2);
+            e.HasIndex(x => x.ShopRef);
+            e.Property(x => x.Condition).HasDefaultValue(ShopCondition.New);
+            Json(e.Property(x => x.Attributes)).HasDefaultValueSql("'{}'");
+            Json(e.Property(x => x.Sizes));
+            Json(e.Property(x => x.Facts));
+        });
+
+        model.Entity<ShopPrice>(e =>
+        {
+            e.HasIndex(x => new { x.ItemId, x.FirstSeenAt });
+            e.HasOne(x => x.Item).WithMany(x => x.Prices).OnDelete(DeleteBehavior.Restrict);
+            e.Property(x => x.Currency).HasDefaultValue(ShopMoney.Gel);
+            e.Property(x => x.Condition).HasDefaultValue(ShopCondition.New);
+        });
+
+        model.Entity<ShopStockDay>(e =>
+        {
+            e.ToTable("shop_stock");
+            e.HasKey(x => new { x.ItemId, x.Day });
+            e.HasOne<ShopItem>().WithMany().HasForeignKey(x => x.ItemId).OnDelete(DeleteBehavior.Cascade);
+        });
+
+        model.Entity<SiteKindChoice>(e =>
+        {
+            e.ToTable("site_kinds");
+            e.HasKey(x => new { x.SourceCode, x.SiteKind });
+        });
+
+        model.Entity<Find>(e =>
+        {
+            e.HasIndex(x => x.ProductId).IsUnique();
+            e.HasIndex(x => x.ListingId).IsUnique();
+            e.HasIndex(x => x.Words).HasMethod("gin");
+            e.HasIndex(x => x.Shops).HasMethod("gin");
+            e.HasIndex(x => x.ModelKey);
+            e.HasIndex(x => new { x.KindCode, x.Price });
+            e.HasIndex(x => new { x.KindCode, x.Rank, x.RankPct });
+            e.HasIndex(x => new { x.Rank, x.RankPct, x.Price, x.Id }).IsDescending(false, true, false, false);
+            // Ideas, "the biggest difference" and "ends soon" read the first rows of these.
+            e.HasIndex(x => new { x.GapGel, x.Id }).IsDescending(true, false).HasFilter("gap_gel > 0");
+            e.HasIndex(x => x.OfferUntil).HasFilter("offer_pct is not null");
+            e.HasOne<ShopProduct>().WithMany().HasForeignKey(x => x.ProductId).OnDelete(DeleteBehavior.Cascade);
+            e.HasOne<Listing>().WithMany().HasForeignKey(x => x.ListingId).OnDelete(DeleteBehavior.Cascade);
+            e.Property(x => x.UnitPrice).HasPrecision(14, 4);
+            e.Property(x => x.RankPct).HasPrecision(6, 2);
+            e.Property(x => x.GapPct).HasPrecision(6, 2);
+            e.Property(x => x.OfferPct).HasPrecision(6, 2);
+            Json(e.Property(x => x.Facts)).HasDefaultValueSql("'{}'");
+            e.ToTable(t => t.HasCheckConstraint("ck_finds_what", "(product_id is null) <> (listing_id is null)"));
+        });
+
+        model.Entity<Niche>(e =>
+        {
+            e.HasKey(x => x.Key);
+            Json(e.Property(x => x.Facts)).HasDefaultValueSql("'{}'");
+        });
+
+        model.Entity<NicheMark>().HasKey(x => x.Key);
+
+        model.Entity<Brief>().HasKey(x => new { x.Day, x.Period });
+
+        model.Entity<ShopListState>(e =>
+        {
+            e.HasKey(x => new { x.SourceCode, x.Key });
+            e.HasOne<Source>().WithMany().HasForeignKey(x => x.SourceCode).OnDelete(DeleteBehavior.Cascade);
+        });
+
+        model.Entity<ShopTarget>(e =>
+        {
+            e.HasOne(x => x.Product).WithMany().OnDelete(DeleteBehavior.Restrict);
+            e.HasOne(x => x.Shop).WithMany().HasForeignKey(x => x.ShopCode).OnDelete(DeleteBehavior.Restrict);
+            e.Property(x => x.SizeAmount).HasPrecision(12, 4);
+            Json(e.Property(x => x.Told)).HasDefaultValueSql("'[]'");
+            e.Property(x => x.StartPrice).HasPrecision(12, 2);
+            e.ToTable(t =>
+            {
+                t.HasCheckConstraint("ck_shop_targets_what", "(product_id is null) <> (kind_code is null)");
+                t.HasCheckConstraint("ck_shop_targets_look_again_days", "look_again_days in (3, 7, 14)");
+                t.HasCheckConstraint("ck_shop_targets_remind_month", "remind_month between 1 and 12");
+            });
         });
     }
 
     /// <summary>Stores a property as jsonb. Change a value by assigning a new object or by editing a list or dictionary in place.</summary>
-    private static void Json<T>(PropertyBuilder<T> property) where T : class
-    {
+    private static PropertyBuilder<T> Json<T>(PropertyBuilder<T> property) where T : class? =>
         property.HasColumnType("jsonb").HasConversion(
             value => JsonSerializer.Serialize(value, JsonDefaults.Storage),
             json => JsonSerializer.Deserialize<T>(json, JsonDefaults.Storage)!,
@@ -260,7 +407,6 @@ public class AppDbContext(DbContextOptions<AppDbContext> options) : DbContext(op
                 (a, b) => JsonSerializer.Serialize(a, JsonDefaults.Storage) == JsonSerializer.Serialize(b, JsonDefaults.Storage),
                 value => JsonSerializer.Serialize(value, JsonDefaults.Storage).GetHashCode(),
                 value => JsonSerializer.Deserialize<T>(JsonSerializer.Serialize(value, JsonDefaults.Storage), JsonDefaults.Storage)!));
-    }
 }
 
 /// <summary>Used by the dotnet-ef tool only.</summary>

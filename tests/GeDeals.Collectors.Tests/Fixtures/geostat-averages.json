@@ -1,0 +1,134 @@
+[
+ {
+  "product_id": 741,
+  "product_name_ka": "ატამი",
+  "product_name_en": "Peach",
+  "unit_of_measure": "1 კილოგრამი",
+  "unit_of_measure_en": "1 kilogram",
+  "category_ka": "ხილი და ბოსტნეული",
+  "category_en": "Fruits and Vegetables",
+  "price": null,
+  "change_yoy": null
+ },
+ {
+  "product_id": 788,
+  "product_name_ka": "ბენზინი",
+  "product_name_en": "Gasoline",
+  "unit_of_measure": "1 ლიტრი",
+  "unit_of_measure_en": "1 litre",
+  "category_ka": "საწვავი",
+  "category_en": "Fuel",
+  "price": 4.1607,
+  "change_yoy": 37.9
+ },
+ {
+  "product_id": 789,
+  "product_name_ka": "დიზელის საწვავი",
+  "product_name_en": "Diesel fuel",
+  "unit_of_measure": "1 ლიტრი",
+  "unit_of_measure_en": "1 litre",
+  "category_ka": "საწვავი",
+  "category_en": "Fuel",
+  "price": 4.9367,
+  "change_yoy": 60.1
+ },
+ {
+  "product_id": 737,
+  "product_name_ka": "ვაშლი",
+  "product_name_en": "Apple",
+  "unit_of_measure": "1 კილოგრამი",
+  "unit_of_measure_en": "1 kilogram",
+  "category_ka": "ხილი და ბოსტნეული",
+  "category_en": "Fruits and Vegetables",
+  "price": 3.1932,
+  "change_yoy": -0.5
+ },
+ {
+  "product_id": 726,
+  "product_name_ka": "კვერცხი",
+  "product_name_en": "Egg",
+  "unit_of_measure": "10 ცალი",
+  "unit_of_measure_en": "10 piece",
+  "category_ka": "რძე, ყველი, კვერცხი",
+  "category_en": "Milk, Dairy and Eggs",
+  "price": 5.6158,
+  "change_yoy": 0.2
+ },
+ {
+  "product_id": 780,
+  "product_name_ka": "კოლას ტიპის სასმელები",
+  "product_name_en": "Drinks of Coca-cola type",
+  "unit_of_measure": "1.5 ლიტრი",
+  "unit_of_measure_en": "1.5 litre",
+  "category_ka": "ყავა, ჩაი, გამაგრილებელი სასმელები",
+  "category_en": "Coffee, Tea and Soft Drinks",
+  "price": 3.7024,
+  "change_yoy": 0
+ },
+ {
+  "product_id": 732,
+  "product_name_ka": "მანდარინი",
+  "product_name_en": "Tangerine",
+  "unit_of_measure": "1 კილოგრამი",
+  "unit_of_measure_en": "1 kilogram",
+  "category_ka": "ხილი და ბოსტნეული",
+  "category_en": "Fruits and Vegetables",
+  "price": 3.6645,
+  "change_yoy": 5
+ },
+ {
+  "product_id": 747,
+  "product_name_ka": "პომიდორი",
+  "product_name_en": "Tomato",
+  "unit_of_measure": "1 კილოგრამი",
+  "unit_of_measure_en": "1 kilogram",
+  "category_ka": "ხილი და ბოსტნეული",
+  "category_en": "Fruits and Vegetables",
+  "price": 5.2559,
+  "change_yoy": 22.6
+ },
+ {
+  "product_id": 754,
+  "product_name_ka": "საზამთრო",
+  "product_name_en": "Watermelon",
+  "unit_of_measure": "1 კილოგრამი",
+  "unit_of_measure_en": "1 kilogram",
+  "category_ka": "ხილი და ბოსტნეული",
+  "category_en": "Fruits and Vegetables",
+  "price": null,
+  "change_yoy": null
+ },
+ {
+  "product_id": 718,
+  "product_name_ka": "ქარხნული რძე",
+  "product_name_en": "Manufactured milk",
+  "unit_of_measure": "1 ლიტრი",
+  "unit_of_measure_en": "1 litre",
+  "category_ka": "რძე, ყველი, კვერცხი",
+  "category_en": "Milk, Dairy and Eggs",
+  "price": 5.0048,
+  "change_yoy": -14
+ },
+ {
+  "product_id": 693,
+  "product_name_ka": "ხორბლის პური",
+  "product_name_en": "Wheat bread",
+  "unit_of_measure": "1 კილოგრამი",
+  "unit_of_measure_en": "1 kilogram",
+  "category_ka": "პური და პურპროდუქტები",
+  "category_en": "Bread and Grain Products",
+  "price": 3.1198,
+  "change_yoy": 2.5
+ },
+ {
+  "product_id": 773,
+  "product_name_ka": "ხსნადი ყავა",
+  "product_name_en": "Instant coffee",
+  "unit_of_measure": "0.1 კილოგრამი",
+  "unit_of_measure_en": "0.1 kilogram",
+  "category_ka": "ყავა, ჩაი, გამაგრილებელი სასმელები",
+  "category_en": "Coffee, Tea and Soft Drinks",
+  "price": 16.3383,
+  "change_yoy": 10
+ }
+]

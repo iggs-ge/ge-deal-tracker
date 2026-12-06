@@ -1,0 +1,400 @@
+[
+ {
+  "id": 9279,
+  "name": "ჩებურაშკა 10გრ",
+  "slug": "%e1%83%a9%e1%83%94%e1%83%91%e1%83%a3%e1%83%a0%e1%83%90%e1%83%a8%e1%83%99%e1%83%90-10%e1%83%92%e1%83%a0",
+  "parent": 0,
+  "type": "simple",
+  "variation": "",
+  "permalink": "https://n1fish.ge/product/%e1%83%a9%e1%83%94%e1%83%91%e1%83%a3%e1%83%a0%e1%83%90%e1%83%a8%e1%83%99%e1%83%90-10%e1%83%92%e1%83%a0/",
+  "sku": "",
+  "on_sale": false,
+  "prices": {
+   "price": "70",
+   "regular_price": "70",
+   "sale_price": "70",
+   "price_range": null,
+   "currency_code": "GEL",
+   "currency_symbol": "₾",
+   "currency_minor_unit": 2,
+   "currency_decimal_separator": ".",
+   "currency_thousand_separator": ",",
+   "currency_prefix": "",
+   "currency_suffix": "₾"
+  },
+  "categories": [
+   {
+    "id": 88,
+    "name": "ჩებურაშკა - ჯიგრიგი",
+    "slug": "%e1%83%a9%e1%83%94%e1%83%91%e1%83%a3%e1%83%a0%e1%83%90%e1%83%a8%e1%83%99%e1%83%90-%e1%83%af%e1%83%98%e1%83%92%e1%83%a0%e1%83%98%e1%83%92%e1%83%98",
+    "link": "https://n1fish.ge/product-category/%e1%83%a9%e1%83%94%e1%83%91%e1%83%a3%e1%83%a0%e1%83%90%e1%83%a8%e1%83%99%e1%83%90-%e1%83%af%e1%83%98%e1%83%92%e1%83%a0%e1%83%98%e1%83%92%e1%83%98/"
+   }
+  ],
+  "tags": [],
+  "brands": [],
+  "attributes": [],
+  "variations": [],
+  "grouped_products": [],
+  "has_options": false,
+  "is_purchasable": true,
+  "is_in_stock": true,
+  "is_on_backorder": false,
+  "low_stock_remaining": null,
+  "stock_availability": {
+   "text": "21 საწყობშია",
+   "class": "in-stock"
+  },
+  "sold_individually": false,
+  "weight": "",
+  "dimensions": {
+   "length": "",
+   "width": "",
+   "height": ""
+  },
+  "formatted_weight": "არ არის",
+  "formatted_dimensions": "არ არის",
+  "is_password_protected": false
+ },
+ {
+  "id": 9271,
+  "name": "ჯიგ-რიგი 3.5გრ",
+  "slug": "%e1%83%af%e1%83%98%e1%83%92-%e1%83%a0%e1%83%98%e1%83%92%e1%83%98-3-5%e1%83%92%e1%83%a0",
+  "parent": 0,
+  "type": "simple",
+  "variation": "",
+  "permalink": "https://n1fish.ge/product/%e1%83%af%e1%83%98%e1%83%92-%e1%83%a0%e1%83%98%e1%83%92%e1%83%98-3-5%e1%83%92%e1%83%a0/",
+  "sku": "",
+  "on_sale": false,
+  "prices": {
+   "price": "40",
+   "regular_price": "40",
+   "sale_price": "40",
+   "price_range": null,
+   "currency_code": "GEL",
+   "currency_symbol": "₾",
+   "currency_minor_unit": 2,
+   "currency_decimal_separator": ".",
+   "currency_thousand_separator": ",",
+   "currency_prefix": "",
+   "currency_suffix": "₾"
+  },
+  "categories": [
+   {
+    "id": 88,
+    "name": "ჩებურაშკა - ჯიგრიგი",
+    "slug": "%e1%83%a9%e1%83%94%e1%83%91%e1%83%a3%e1%83%a0%e1%83%90%e1%83%a8%e1%83%99%e1%83%90-%e1%83%af%e1%83%98%e1%83%92%e1%83%a0%e1%83%98%e1%83%92%e1%83%98",
+    "link": "https://n1fish.ge/product-category/%e1%83%a9%e1%83%94%e1%83%91%e1%83%a3%e1%83%a0%e1%83%90%e1%83%a8%e1%83%99%e1%83%90-%e1%83%af%e1%83%98%e1%83%92%e1%83%a0%e1%83%98%e1%83%92%e1%83%98/"
+   }
+  ],
+  "tags": [],
+  "brands": [],
+  "attributes": [],
+  "variations": [],
+  "grouped_products": [],
+  "has_options": false,
+  "is_purchasable": true,
+  "is_in_stock": true,
+  "is_on_backorder": false,
+  "low_stock_remaining": null,
+  "stock_availability": {
+   "text": "10 საწყობშია",
+   "class": "in-stock"
+  },
+  "sold_individually": false,
+  "weight": "",
+  "dimensions": {
+   "length": "",
+   "width": "",
+   "height": ""
+  },
+  "formatted_weight": "არ არის",
+  "formatted_dimensions": "არ არის",
+  "is_password_protected": false
+ },
+ {
+  "id": 9270,
+  "name": "ჯიგ-რიგი 5გრ",
+  "slug": "%e1%83%af%e1%83%98%e1%83%92-%e1%83%a0%e1%83%98%e1%83%92%e1%83%98-5%e1%83%92%e1%83%a0",
+  "parent": 0,
+  "type": "simple",
+  "variation": "",
+  "permalink": "https://n1fish.ge/product/%e1%83%af%e1%83%98%e1%83%92-%e1%83%a0%e1%83%98%e1%83%92%e1%83%98-5%e1%83%92%e1%83%a0/",
+  "sku": "",
+  "on_sale": false,
+  "prices": {
+   "price": "50",
+   "regular_price": "50",
+   "sale_price": "50",
+   "price_range": null,
+   "currency_code": "GEL",
+   "currency_symbol": "₾",
+   "currency_minor_unit": 2,
+   "currency_decimal_separator": ".",
+   "currency_thousand_separator": ",",
+   "currency_prefix": "",
+   "currency_suffix": "₾"
+  },
+  "categories": [
+   {
+    "id": 88,
+    "name": "ჩებურაშკა - ჯიგრიგი",
+    "slug": "%e1%83%a9%e1%83%94%e1%83%91%e1%83%a3%e1%83%a0%e1%83%90%e1%83%a8%e1%83%99%e1%83%90-%e1%83%af%e1%83%98%e1%83%92%e1%83%a0%e1%83%98%e1%83%92%e1%83%98",
+    "link": "https://n1fish.ge/product-category/%e1%83%a9%e1%83%94%e1%83%91%e1%83%a3%e1%83%a0%e1%83%90%e1%83%a8%e1%83%99%e1%83%90-%e1%83%af%e1%83%98%e1%83%92%e1%83%a0%e1%83%98%e1%83%92%e1%83%98/"
+   }
+  ],
+  "tags": [],
+  "brands": [],
+  "attributes": [],
+  "variations": [],
+  "grouped_products": [],
+  "has_options": false,
+  "is_purchasable": true,
+  "is_in_stock": true,
+  "is_on_backorder": false,
+  "low_stock_remaining": null,
+  "stock_availability": {
+   "text": "42 საწყობშია",
+   "class": "in-stock"
+  },
+  "sold_individually": false,
+  "weight": "",
+  "dimensions": {
+   "length": "",
+   "width": "",
+   "height": ""
+  },
+  "formatted_weight": "არ არის",
+  "formatted_dimensions": "არ არის",
+  "is_password_protected": false
+ },
+ {
+  "id": 9185,
+  "name": "Flagman Hitomi 1.1",
+  "slug": "flagman-hitomi-1-1",
+  "parent": 0,
+  "type": "variable",
+  "variation": "",
+  "permalink": "https://n1fish.ge/product/flagman-hitomi-1-1/",
+  "sku": "FLG-HITOMI-1.1",
+  "on_sale": false,
+  "prices": {
+   "price": "800",
+   "regular_price": "800",
+   "sale_price": "800",
+   "price_range": null,
+   "currency_code": "GEL",
+   "currency_symbol": "₾",
+   "currency_minor_unit": 2,
+   "currency_decimal_separator": ".",
+   "currency_thousand_separator": ",",
+   "currency_prefix": "",
+   "currency_suffix": "₾"
+  },
+  "categories": [
+   {
+    "id": 29,
+    "name": "სილიკონის სატყუარები",
+    "slug": "%e1%83%a1%e1%83%98%e1%83%9a%e1%83%98%e1%83%99%e1%83%9d%e1%83%9c%e1%83%98%e1%83%a1-%e1%83%a1%e1%83%90%e1%83%a2%e1%83%a7%e1%83%a3%e1%83%90%e1%83%a0%e1%83%94%e1%83%91%e1%83%98",
+    "link": "https://n1fish.ge/product-category/%e1%83%a1%e1%83%98%e1%83%9a%e1%83%98%e1%83%99%e1%83%9d%e1%83%9c%e1%83%98%e1%83%a1-%e1%83%a1%e1%83%90%e1%83%a2%e1%83%a7%e1%83%a3%e1%83%90%e1%83%a0%e1%83%94%e1%83%91%e1%83%98/"
+   }
+  ],
+  "tags": [],
+  "brands": [
+   {
+    "id": 140,
+    "name": "Flagman",
+    "slug": "flagman",
+    "link": "https://n1fish.ge/brand/flagman/"
+   }
+  ],
+  "attributes": [
+   {
+    "id": 1,
+    "name": "ფერი",
+    "taxonomy": "pa_12345",
+    "has_variations": true,
+    "terms": [
+     {
+      "id": 184,
+      "name": "105 Lox",
+      "slug": "105-lox"
+     },
+     {
+      "id": 185,
+      "name": "105 Violet",
+      "slug": "105-violet"
+     },
+     {
+      "id": 183,
+      "name": "119 Caramel",
+      "slug": "119-caramel"
+     },
+     {
+      "id": 182,
+      "name": "120 Green Pumpkin",
+      "slug": "120-green-pumpkin"
+     },
+     {
+      "id": 181,
+      "name": "133 Motor oil",
+      "slug": "133-motor-oil"
+     }
+    ]
+   }
+  ],
+  "variations": [
+   {
+    "id": 9186,
+    "attributes": [
+     {
+      "name": "ფერი",
+      "value": "133-motor-oil"
+     }
+    ]
+   },
+   {
+    "id": 9187,
+    "attributes": [
+     {
+      "name": "ფერი",
+      "value": "120-green-pumpkin"
+     }
+    ]
+   },
+   {
+    "id": 9188,
+    "attributes": [
+     {
+      "name": "ფერი",
+      "value": "119-caramel"
+     }
+    ]
+   },
+   {
+    "id": 9189,
+    "attributes": [
+     {
+      "name": "ფერი",
+      "value": "105-lox"
+     }
+    ]
+   },
+   {
+    "id": 9190,
+    "attributes": [
+     {
+      "name": "ფერი",
+      "value": "105-violet"
+     }
+    ]
+   }
+  ],
+  "grouped_products": [],
+  "has_options": true,
+  "is_purchasable": true,
+  "is_in_stock": true,
+  "is_on_backorder": false,
+  "low_stock_remaining": null,
+  "stock_availability": {
+   "text": "",
+   "class": "in-stock"
+  },
+  "sold_individually": false,
+  "weight": "",
+  "dimensions": {
+   "length": "",
+   "width": "",
+   "height": ""
+  },
+  "formatted_weight": "არ არის",
+  "formatted_dimensions": "არ არის",
+  "is_password_protected": false
+ },
+ {
+  "id": 9180,
+  "name": "Flagman Ammer 14გრ",
+  "slug": "flagman-ammer-14%e1%83%92%e1%83%a0",
+  "parent": 0,
+  "type": "variable",
+  "variation": "",
+  "permalink": "https://n1fish.ge/product/flagman-ammer-14%e1%83%92%e1%83%a0/",
+  "sku": "FLG-AMMER-14",
+  "on_sale": false,
+  "prices": {
+   "price": "1000",
+   "regular_price": "1000",
+   "sale_price": "1000",
+   "price_range": null,
+   "currency_code": "GEL",
+   "currency_symbol": "₾",
+   "currency_minor_unit": 2,
+   "currency_decimal_separator": ".",
+   "currency_thousand_separator": ",",
+   "currency_prefix": "",
+   "currency_suffix": "₾"
+  },
+  "categories": [
+   {
+    "id": 85,
+    "name": "ყანყალა - ტრიალა",
+    "slug": "%e1%83%a7%e1%83%90%e1%83%9c%e1%83%a7%e1%83%90%e1%83%9a%e1%83%90-%e1%83%a2%e1%83%a0%e1%83%98%e1%83%90%e1%83%9a%e1%83%90",
+    "link": "https://n1fish.ge/product-category/%e1%83%a7%e1%83%90%e1%83%9c%e1%83%a7%e1%83%90%e1%83%9a%e1%83%90-%e1%83%a2%e1%83%a0%e1%83%98%e1%83%90%e1%83%9a%e1%83%90/"
+   }
+  ],
+  "tags": [],
+  "brands": [
+   {
+    "id": 140,
+    "name": "Flagman",
+    "slug": "flagman",
+    "link": "https://n1fish.ge/brand/flagman/"
+   }
+  ],
+  "attributes": [
+   {
+    "id": 1,
+    "name": "ფერი",
+    "taxonomy": "pa_12345",
+    "has_variations": true,
+    "terms": [
+     {
+      "id": 178,
+      "name": "01 Silver",
+      "slug": "01-silver"
+     }
+    ]
+   }
+  ],
+  "variations": [
+   {
+    "id": 9181,
+    "attributes": [
+     {
+      "name": "ფერი",
+      "value": "01-silver"
+     }
+    ]
+   }
+  ],
+  "grouped_products": [],
+  "has_options": true,
+  "is_purchasable": true,
+  "is_in_stock": true,
+  "is_on_backorder": false,
+  "low_stock_remaining": null,
+  "stock_availability": {
+   "text": "",
+   "class": "in-stock"
+  },
+  "sold_individually": false,
+  "weight": "",
+  "dimensions": {
+   "length": "",
+   "width": "",
+   "height": ""
+  },
+  "formatted_weight": "არ არის",
+  "formatted_dimensions": "არ არის",
+  "is_password_protected": false
+ }
+]

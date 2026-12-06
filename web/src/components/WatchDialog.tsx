@@ -4,7 +4,7 @@ import { api } from '../api/client'
 import { useAction, useSources, useStatus } from '../api/hooks'
 import type { CategoryNodeDto, CategorySiteDto, FocusTargetDto, FollowInputDto, ProductQuery } from '../api/types'
 import { useI18n } from '../i18n'
-import { canRead, isStopped, useDomain } from './domain'
+import { canRead, isStopped, SaveLink, useDomain } from './domain'
 import { SelectField, Switch, TextField } from './forms'
 import { useToast } from './toast'
 import { ActionError, Button, Dialog, linkClass, Notice } from './ui'
@@ -87,7 +87,8 @@ export function WatchDialog({ query, node, sites, onClose }: { query: ProductQue
         )}
         {!wider && notRead.length > 0 && (
           <Notice tone="warn">
-            {t(read.length > 0 ? 'watch.someStopped' : sites.some(isStopped) ? 'watch.allStopped' : 'watch.noCategory', { sites: domain.siteNames(notRead.map((s) => s.sourceCode)) })}
+            {t(read.length > 0 ? 'watch.someStopped' : sites.some(isStopped) ? 'watch.allStopped' : 'watch.noCategory', { sites: domain.siteNames(notRead.map((s) => s.sourceCode)) })}{' '}
+            <SaveLink sources={notRead.filter(isStopped).map((s) => s.sourceCode)} />
           </Notice>
         )}
         <div className="flex flex-wrap items-center justify-end gap-3">

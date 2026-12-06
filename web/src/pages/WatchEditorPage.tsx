@@ -6,6 +6,7 @@ import type { CategoryDto, FocusTargetDto, FocusTargetInputDto, RuleDto } from '
 import { useDomain } from '../components/domain'
 import { FilterField, hasReversed } from '../components/FilterField'
 import { Checkbox, SelectField, Switch, TextField } from '../components/forms'
+import { LeaveGuard } from '../components/LeaveGuard'
 import { useToast } from '../components/toast'
 import { ActionError, BackLink, Button, ButtonLink, Card, EmptyState, Loaded, Page } from '../components/ui'
 import { REFRESH_CHOICES, TelegramSwitch } from '../components/WatchDialog'
@@ -42,7 +43,7 @@ function Editor({ category, target }: { category: CategoryDto; target: FocusTarg
   const domain = useDomain()
   const navigate = useNavigate()
   const toast = useToast()
-  const [draft, setDraft] = useState<FocusTargetInputDto>(() => ({
+  const [first] = useState<FocusTargetInputDto>(() => ({
     name: target.name,
     category: target.category,
     categoryCode: target.categoryCode,
@@ -53,6 +54,7 @@ function Editor({ category, target }: { category: CategoryDto; target: FocusTarg
     alertsEnabled: target.alertsEnabled,
     active: target.active,
   }))
+  const [draft, setDraft] = useState(first)
   const save = useAction((input: FocusTargetInputDto) => api.put<FocusTargetDto>(`/focus-targets/${target.id}`, input))
   const change = (part: Partial<FocusTargetInputDto>) => setDraft((current) => ({ ...current, ...part }))
   const reversed = hasReversed(draft.filters, category)
@@ -62,6 +64,7 @@ function Editor({ category, target }: { category: CategoryDto; target: FocusTarg
 
   return (
     <Page title={target.name} lead={target.categoryCode ? domain.nodeLabel(target.categoryCode) : domain.categoryLabel(target.category)}>
+      <LeaveGuard changed={!save.isSuccess && JSON.stringify(draft) !== JSON.stringify(first)} />
       <form
         className="space-y-6"
         onSubmit={(e) => {
@@ -89,7 +92,7 @@ function Editor({ category, target }: { category: CategoryDto; target: FocusTarg
           <h2 className="text-lg font-semibold">{t('editor.what')}</h2>
           <div className="grid gap-5 sm:grid-cols-2">
             {fieldsFor(target.categoryCode ?? '', category).map((field) => (
-              <FilterField
+              <FilterField category={category.code}
                 key={field.key}
                 field={field}
                 filters={draft.filters}

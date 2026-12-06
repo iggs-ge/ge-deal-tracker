@@ -11,6 +11,11 @@ internal static class LocalOnly
 {
     public const int Port = 5080;
 
+    /// <summary>The extension of "Save this page". Chrome makes this id from the key in extension/manifest.json, so no website and no other extension of the store can have it.</summary>
+    public const string ExtensionId = "fmiggcdhcliimlcegbnhjnpogjgbnmic";
+    /// <summary>The only change the extension may make, and only it.</summary>
+    public const string ImportPath = "/api/page-imports";
+
     private static readonly string[] Hosts = ["127.0.0.1", "localhost"];
 
     public static void Listen(KestrelServerOptions kestrel, int port = Port)
@@ -35,7 +40,10 @@ internal static class LocalOnly
             }
             var origin = context.Request.Headers.Origin.ToString();
             var reads = HttpMethods.IsGet(context.Request.Method) || HttpMethods.IsHead(context.Request.Method);
-            if (!reads && origin.Length > 0 && !origins.Contains(origin))
+            // A website or another extension cannot choose its origin. Programs on this PC can, but they can read the database anyway.
+            var allowed = context.Request.Path.StartsWithSegments(ImportPath)
+                ? origin == $"chrome-extension://{ExtensionId}" : origin.Length == 0 || origins.Contains(origin);
+            if (!reads && !allowed)
             {
                 context.Response.StatusCode = StatusCodes.Status403Forbidden;
                 return;

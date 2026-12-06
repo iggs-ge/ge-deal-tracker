@@ -22,6 +22,16 @@ public class DailyPagesTests
         Assert.Equal(limit, live + focus + sweep + check + rotation);
     }
 
+    /// <summary>The customer sets the pages of a shop. robots.txt is looked at also when they are used up, and takes none of them.</summary>
+    [Fact]
+    public void The_rules_of_a_shop_have_their_own_requests()
+    {
+        int Free(RunKind kind, int limit, int shop, int robots) =>
+            DailyPages.Free(SourceCodes.Nabiji, limit, new Dictionary<RunKind, int> { [RunKind.Shop] = shop, [RunKind.Robots] = robots }, kind, Midnight);
+        Assert.Equal((10, 4), (Free(RunKind.Shop, 10, 0, 4), Free(RunKind.Robots, 10, 10, 0)));
+        Assert.Equal((0, 0), (Free(RunKind.Shop, 10, 10, 0), Free(RunKind.Robots, 10, 0, 4)));
+    }
+
     /// <summary>A whole day of the worker on ss.ge with one watched product, looking every 5 minutes in the order of section 5.</summary>
     [Theory]
     [InlineData(true)]
@@ -63,7 +73,7 @@ public class DailyPagesTests
         var used = new Dictionary<RunKind, int> { [RunKind.Rotation] = 1, [RunKind.Catalog] = 1, [RunKind.LiveCheck] = 3 };
         Assert.Equal(0, DailyPages.Free(SourceCodes.SsGe, 10, used, RunKind.Rotation, Midnight)); // the list of categories counts too
         Assert.Equal(1, DailyPages.Free(SourceCodes.SsGe, 10, used, RunKind.LiveCheck, Midnight));
-        Assert.All(Enum.GetValues<RunKind>(), kind => Assert.Equal(0, DailyPages.Free(SourceCodes.SsGe, 4, used, kind, Midnight.AddHours(23))));
+        Assert.All(Enum.GetValues<RunKind>().Where(k => k != RunKind.Robots), kind => Assert.Equal(0, DailyPages.Free(SourceCodes.SsGe, 4, used, kind, Midnight.AddHours(23))));
     }
 
     [Fact]

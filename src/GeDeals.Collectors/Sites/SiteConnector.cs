@@ -31,6 +31,12 @@ internal interface ISiteConnector
     /// <summary>Returns only allow-listed fields. Throws FormatException when the page does not look as expected.</summary>
     SitePage ReadList(string body);
 
+    /// <summary>
+    /// The scrubbed item of a listing from the data inside a page that the user saved. The caller trusts nothing in it.
+    /// Null: the data of such pages was never seen.
+    /// </summary>
+    JsonObject? ReadPageItem(JsonObject source) => null;
+
     /// <summary>Reads a scrubbed item. Null: not part of any category we follow. FormatException: a required field is missing.</summary>
     ListingDraft? Normalize(JsonObject item, SiteCatalog catalog);
 

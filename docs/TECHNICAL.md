@@ -4,6 +4,9 @@ Scope comes from `PRODUCT.md`. Site facts come from `research/georgian-sites.md`
 "(unverified)" means nobody has seen it work yet: check it before relying on it, and record the result in `research/georgian-sites.md`.
 
 Version 0.5 adds the whole market, products, the live check, "Check a deal", evidence and history for analytics. All of it is in the code.
+Version 0.6 adds "Save this page": section 4.15, its endpoint in section 8 and its tests in section 10.
+
+**Version 0.7 adds new goods in shops: [TECHNICAL_SHOPS.md](TECHNICAL_SHOPS.md).** Ten more sources (ekalata, 2nabiji, dressup, europroduct, zgapari, domino, gorgia, pricechek, topsport, biblusi), tables, rules and addresses of their own. Nothing of the rules for second-hand changes. The menu and the home page are new: its section 15.1.
 
 **The code is the exact contract.** Where this file and the code differ on a name, the code wins:
 
@@ -349,7 +352,7 @@ Each connector turns (category, filters, page) into one request and one response
 When `RefreshCatalogAsync` reads the category list of a site, each category gets its place in this order:
 1. A row in `source_categories` exists: keep its place, update name, parent and `readable`.
 2. Its name, trimmed and compared with `SearchText.Normalize`, equals a node's Georgian or English name or one of its `namesKa`, and the site has the kind of that node (`CategoryCatalog`). Car parts on mymarket are goods: they get a node of their own by the next rules, because the node `car-parts` needs part type and car, which only myparts gives.
-3. Its parent has a place: a new node `{source}-{id}` below it, with the parent's kind and size, and the site's name in both languages.
+3. Its parent has a place: a new node `{source}-{id}` below it, with the parent's kind and size, the site's name as the Georgian name, and the same name in Latin letters for the customer.
 4. Otherwise the same below `other`.
 
 `readable` is false for a category whose children are read, for rentals and for services. Nodes that a site brought are never deleted or renamed by the seeder.
@@ -395,7 +398,7 @@ Everything read is stored as always. A rotation never marks a listing as missing
 
 **Run** (`RunAsync`): one site after the other, newest first, with `FocusFilters.Similar(kind, filters)`: without price, seller and (except real estate) city, and one year wider. A market price needs the similar ones, not only the cheap ones.
 - A run of kind `LiveCheck` per site category (`tree.ToRead`, 4.10). Several share the pages of the site: each gets `ceil(pages left / categories left)`, the largest first. After each page it saves the listings and `pages_read`, `listings_read`, `new_count`, `current_source`, so the page can show progress.
-- Before each page it looks at `stop_requested`. Status: `Done`, `Stopped`, or `Failed` when no site gave a page. `problem` says when one site did not give everything.
+- Before each page it looks at `stop_requested`. Status: `Done`, `Stopped` by the customer, or `Failed` when no site gave a page or the app gave it up. `problem` says when one site did not give everything (`refused`, `rateLimited`, `dailyLimit`, `failed`) or why the app gave up: `appClosed` (closed during the check) or `readingOff` (started without reading). The page says what to do for these two, and with 0 pages read it never says "nothing that fits was found".
 - A category ends at the end of its results, when its pages are used, or when its last 2 pages had nothing that passes `Similar`. All together never read more than `liveCheckMaxPages` on a site.
 - **The same limits as all other reading**: pauses, daily limit, stop rules. It is only first in the queue.
 
@@ -414,14 +417,179 @@ Raw files of a check stay as for any run: they are scrubbed and hold no seller d
 |---|---|---|---|
 | NHTSA vPIC | `GET https://vpic.nhtsa.dot.gov/api/vehicles/DecodeVinValues/{first 11 characters}*?format=json`, seen working on 2026-12-03 | `vin:{11 characters}`: make, model, year, engine, body | Once per VIN, at most 20 a day: cars with a deal, a purchase, the verdict Buy or CheckFirst, and entered items |
 | NHTSA recalls: **not built**, the service answered 403 (`research/external-evidence.md`) | `GET https://api.nhtsa.gov/recalls/recallsByVehicle?make=&model=&modelYear=` (unverified) | `recalls:{make}:{model}:{year}` lower case: count | Only for decoded US cars, again after 90 days |
-| Geostat: **no reader**, its files were never opened | The residential property price index from pc-axis.geostat.ge or the published file (address unverified) | `rppi:tbilisi`, period `2026-Q3`: changeQuarterPct, changeYearPct | Weekly, until a newer quarter is there |
+| Geostat, seen working on 2026-12-03 | `GET https://www.geostat.ge/en/modules/categories/698/residential-property-price-index`, then the two XLSX files it links, as `PersonalPriceReader/1.0` | `rppi:tbilisi`, period `2026-Q3`: changeQuarterPct, changeYearPct | When there is none. Else from the first day after the **next** quarter, every 7 days until it is there. After a run without any answer on the next day |
 
 - **Never send the serial part of a VIN.** `vin[..11]` is cut in one place, with a test on the request address.
-- If Geostat cannot be read without a browser, leave it out and say so. The evidence then is "not checked".
+- **Geostat** (`PriceIndex.cs`): the addresses of the files change with each release, so they are found by the headings of the page ("RPPI over the previous quarter", "RPPI over the same quarter of the previous year"), always on `www.geostat.ge`. In a file: the title names the base (so the two cannot be mixed up), years in row 3, quarters I to IV in row 4 without a gap, the row "Total" (flats and houses). The newest column with a number counts. It must be between 50 and 150, its quarter must be over, and both files must be about the same one. **Anything else fails the run and stores nothing.** The run is an error in Settings, Sites, and a message like any failed reading.
+- Published numbers are final (technical manual of Geostat), so a stored quarter is not read again.
+- Since 0.8 the same source also gives prices of goods in the whole country: [TECHNICAL_SHOPS.md](TECHNICAL_SHOPS.md), 21.9.
 - Public Registry, maps.gov.ge, police, inspection and rs.ge are never called. They are links in the checklist.
 - NBG needs nothing new: the rates are stored.
 
 ---
+
+### 4.15 Save this page (v0.6)
+
+> Built on 2026-12-03 as designed here, with the differences written into the text. Product flow and limits: `PRODUCT.md`, 3.7. Nobody looked at a site for it: what is known about the pages comes from `research/georgian-sites.md`, `research/new-sources.md`, the connectors and the fixtures. The rest is (unverified), and then the code says that it cannot read the page. It never guesses a price.
+
+The user looks at a result page in their own browser and clicks the extension. The extension collects the listings that stand on that page, the app says what it would store, the user confirms. No request goes to the site, from the extension or from the app.
+
+```
+click -> page.js reads the open page once -> popup.js POST store=false -> app scrubs, checks, answers (nothing stored)
+      -> the user looks, answers one question, presses Save -> POST store=true with the same items -> listings, snapshots, recompute
+```
+
+**The extension collects, the app decides.** The rules about prices are in C# only, and the preview is the same code in a transaction that is rolled back. So what is shown is what will be stored.
+
+#### The extension
+
+Folder `extension/`: `manifest.json`, `popup.html`, `popup.css`, `popup.js` (window, calls to the app, texts in English), `page.js` (reads the page). Plain JavaScript, no build, nothing loaded from elsewhere.
+
+| Manifest | Value | Why |
+|---|---|---|
+| `manifest_version` | 3 | |
+| `permissions` | `activeTab`, `scripting` | Access to one tab, only after the click, until the tab goes to another site |
+| `host_permissions` | `http://127.0.0.1:5080/*` | The app, and nothing else |
+| `action.default_popup` | `popup.html` | The click |
+| `key` | Public key | Gives the unpacked extension the same id on every PC. The app knows this id |
+| Not used | content scripts, background worker, `tabs`, `cookies`, `webRequest`, `storage`, site addresses | It cannot run by itself |
+
+The key: create an RSA key pair of 2048 bits once, put the public key (SPKI, DER, base64, one line) into `key` and throw the private one away. The id is the first 16 bytes of the SHA-256 of the DER bytes as hex, each digit `0-f` written as `a-p`. A test compares the key with the id in `LocalOnly.cs`. That Chrome shows the same id is step 3 of the check below.
+
+`popup.js` looks at the address of the tab first. Only `https` and the sites of the table below, with the same host or a name that ends with `.` + host. Elsewhere it says which sites work, and runs nothing. Then one `chrome.scripting.executeScript({ target: { tabId }, files: ['page.js'] })`: top frame, isolated world, once per opening of the window. Everything from a page and from the app is shown with `textContent`, never as HTML. A listing is called by `name`. When that is neither its title nor a home with its area, "Title on the site: ..." stands below it. Amounts are written as on the sites: `62,000 $`. Requests come from the window, not from the page, because a script in the page would send as the site.
+
+#### How a page is read
+
+Two ways, and each site has exactly one:
+
+| Site | Way | Known | (unverified) |
+|---|---|---|---|
+| ss.ge | Data inside the page: `__NEXT_DATA__`, objects with `applicationId` and `price` | Seen, fixture | The visible card |
+| myhome | The same, `id`, `dynamic_title` and `price` | Seen, fixture | The visible card |
+| autopapa | JSON-LD, `item` with `url` and `name`, plus city, customs state, side of the wheel and paid place from `article.result[data-car-id]` | Seen, fixture with the card | |
+| mymarket | `__NEXT_DATA__`, objects with `product_id` and `price` | The page has this data (research). The fields were seen in the API | That the page has the same fields as the API |
+| myparts | `self.__next_f.push([1,"..."])`: read the text of the scripts, never run it. Join the strings, parse the lines `id:JSON`, take objects with `product_id` and `price` | The page has this data (research) | The same, and that it parses this way |
+| myauto | Visible cards only | The address `/pr/{id}` as the connector builds it | That the site uses this address, and everything about the card |
+
+**1. Find the cards, on every site.**
+- Links whose path has the number of a listing: for sites with data a number that is an id in the data, or the address form that the connector builds; for myauto `/pr/{id}`. A link to another host does not count.
+- The card is the highest element around the link that contains links to this one listing only. It never reaches `body` or `main`. One card per id, the first one.
+- A card that is not visible (`checkVisibility()`, no size) does not count. The page is not scrolled, so what is not loaded is not saved.
+
+**2. Read the amounts of a card** from its `innerText`, line by line: a number next to `₾`, `ლ`, `ლარი`, `GEL`, `$`, `USD`, `€` or `EUR`. Thousands are separated by a space (also a narrow or fixed one) or a comma, one or two digits after a point are the decimals. `38.000` and everything else that can be read in two ways gets `amount: null`. A litre is no lari: `1.8 ლ` is an engine, so `ლ` alone counts only after a number of at least 10 without decimals. `per` is `m2` when `მ²`, `m²`, `მ2`, `m2` or `კვ.მ` follows the amount directly, also at the start of the next line alone (not anywhere in the line: `60 მ² 38 000 $` is a price), and `time` when it has a word for a month or a day next to the amount (`თვე`, `თვეში`, `თვიურად`, `ყოველთვიურად`, `/თვ`, `month`, `/mo`, `დღეში`, `დღიურად`, `/დღე`, `per day`), also when that word stands alone on the next line. A card without a currency sign has no amount. A sign between two numbers (`5 $500`), a range and a negative number have `amount: null`.
+   - A line with one amount is also a rate when a word in it begins with `თვე`, `თვიურ`, `დღიურ`, `კვირ`, `month` or `week` (`დღეს` is today, no rate), and so is an amount next to a line that has such a word and no number.
+   - **Where only the card says the price (myauto)** the rule is the other way round: an amount is `null` unless all of this is true. It is strict on purpose, and a card that is left out has the reason `unclearPrice`.
+     - Its line has nothing else but this and other amounts, and the word `ფასი` or `price` at the start. So `$12k`, `9 000 ₾-დან`, `350 ₾ x 48`, `ავანსი 500 $`, `12 000 $ დღეს` are `null`. An amount with `per` keeps its number, because it is never taken as the price.
+     - The nearest line with letters before it is the title of the listing, has a number (`2016 წ.`, `150 000 კმ`), or has only words that we know are no label: fuel, gearbox, customs state, side of the wheel, `ფასი`, `price`. After any other line (`განბაჟება`, `ფასი შეთანხმებით`, also a city) it is `null`.
+     - The lines directly before and after do not name another amount (`NOT_THE_PRICE`: customs, down payment, discount, instalments, `x 48`, `48 თვე`) and the next line is no `ათასი` or `-დან`.
+     - No other currency sign stands on a line of its own on the card. `12 500`, `₾`, `$` is a switch, and the text does not say which one is on.
+     - No number alone on the line before or after can be another price (with thousands separators, or 4 to 6 digits and no year), and it cannot be two numbers in one (`2 380 000 $` with spaces, 7 digits or more without). So a car for more than a million in this spelling is left out.
+
+**3. What is sent.** For each listing its id, the amounts, and one of these:
+- `data`: the object of the page, only with the fields of the connector (`Fields` in `Sites/*.cs`), copied by name. `title~` fields go through the same phone expression as `Scrubber.RedactPhones`. Also the part of the link that `_slug` comes from (`detailUrl`, `dynamic_slug`). For the seller type only `userInfo.userType` (ss.ge), `user_type.type` (myhome) and `shop_id` as `1` or null (mymarket) are added.
+- `facts` (myauto): the title of the link (first line, up to 120 characters, phones removed), and only from lines that are completely such a value: year (`2016`, `2016 წ.`, `2016 წელი`), mileage (`150 000 კმ`), engine (`1.8 ლ`, or `1.8` before a fuel word; a number alone can be the stars of a seller), fuel, gearbox, customs state and side of the wheel by the words of `AutoPapaConnector` and `CategoryCatalog`. A fact counts when the card has exactly one value for it. **Other text of the card never leaves the page**, because names, phones and descriptions can stand there.
+
+**Old data after navigation.** These sites can change the list without loading the page again, and then the data inside the page is still the one of the first load. That is why the visible cards lead: an object of the data is used only when its id has a visible card **and** its price stands on that card. Everything else is `reload`: "Press F5 and click again". The user reloads, not the extension.
+
+**An old tab.** The data and the cards of a tab that was opened yesterday are equally old and agree with each other. So `page.js` also gives the age of the page (`Date.now() - performance.timeOrigin`), and the window sends nothing when it is more than 30 minutes: "This page is old. Press F5". This is the time since the page was loaded, not since the list last changed. A page that the browser shows again from its cache, for example after a restart, can still be old although it counts as new (unverified).
+
+**When nothing was recognised**, the window says so and stores nothing. It also shows the most frequent forms of the links of the page (the first three parts of the path, digits as `#`, short words of plain letters as they are, everything else as `*`), so that the user can tell us what the site looks like. This is not sent anywhere.
+
+#### How the app accepts it
+
+`POST /api/page-imports`, in `Endpoints/PageImportEndpoints.cs`. DTOs in `Dtos/PageImportDtos.cs` and `types.ts`:
+
+| `PageImportInputDto` | |
+|---|---|
+| `url` | Address of the page without the part after `#`. Only for the site and for "sorted by price". Not stored, not logged |
+| `store` | false: answer only |
+| `pricePage` | The user's answer: was this page sorted or filtered by price or discount. Null is allowed for `store: false`, and when the app detected it |
+| `items` | In the order of the page: `id`, `shown: [{ amount, currency, per }]`, and `data` (object) or `facts` or neither (a card without data) |
+
+| `PageImportDto` | |
+|---|---|
+| `sourceCode`, `stored` | |
+| `listings` | `id` (its page in the app, null when not stored), `externalId`, `name` (English), `title` (as on the site), price, currency, and `new`, `changed` (with the old price) or `unchanged` |
+| `skipped` | Number per reason: `reload`, `notInList`, `noPrice`, `severalPrices`, `unclearPrice`, `rate`, `notForSale`, `unknownModel`, `otherLanguage` (the app reads the sites in Georgian; "Tbilisi" would be another city), `unreadable` |
+| `pricePage`, `pricePageDetected` | Detected: the customer cannot say no |
+| `listings[].counts` | As it is stored now, so in the first look as before the save: does this listing count for the normal price, and `savedAt`, the user's save that made it so (null: the app read it) |
+
+`POST /api/page-imports/take-back` with `url` and `items: [{ id, savedAt }]` (1 to 200) is the action "I answered wrong", see below. It answers with the new `counts`.
+
+**Who may send** (`LocalOnly.cs`):
+
+| Request | Origin | Answer |
+|---|---|---|
+| `POST /api/page-imports` | `chrome-extension://<our id>` | allowed |
+| `POST /api/page-imports` | anything else, also none and the app itself | 403 |
+| every other change | our extension | 403, as for every foreign origin |
+
+A web page or another extension cannot choose its `Origin` in a normal request. There is still no CORS header and no answer to a preflight: the window of an extension with the address in `host_permissions` needs none. Seen in Chrome 158 on 2026-12-03 with a copy of the extension, a page made from a fixture and a small local server instead of the app: the id was right, `Origin` was the extension, no preflight and no cookie was sent, and the page itself asked for nothing after the click. The check is against other websites and extensions, not against programs that run on this PC: they can read the database anyway.
+
+**Everything in the body is hostile**, also from our own extension, because a page decides what it reads:
+- Body up to 512 KB (`RequestSizeLimit`, tested with a real server as in `HostTests`), up to 200 items, up to 10 amounts per item, JSON depth up to 16, ids `^\d{1,20}$`, texts up to 300 characters. Larger or wrong: 413 or 400, nothing stored.
+- The host of `url` decides the source and so the connector, with a fixed list. No address of the body is ever opened. Links are built by the connector from the id and the checked slug. The link of autopapa comes from the data: it must start with `https://autopapa.ge/`, otherwise `unreadable`.
+- `data` goes through the `Scrub` of the connector again (allow-list, phones, slug, seller type), then through `Normalize`. For this `ISiteConnector` has `JsonObject? ReadPageItem(JsonObject source)`, null for sites without this way. `_sellerType` and `_slug` of the body are dropped by the allow-list.
+- Codes in `facts` must be values of `CategoryCatalog`. Year 1950 to next year, mileage 0 to 2,000,000, engine 0.1 to 10.
+- Nothing of the body is logged, also not in errors.
+
+**The price of one listing** (`PageImporter` in Collectors, the rules as pure functions):
+1. A site with data, but the card has none: `notInList` when another listing of the page fits (ss.ge shows 5 advertisements that are not in its data, seen on 2026-12-03), else `reload`.
+2. With `data`: the price from `Normalize` must be **the lowest** of the shown amounts of its currency, without `m2` and `time`. Same currency: equal after rounding to whole units. If the card shows only another currency: within 3% of the amount at today's NBG rate, because the sites convert themselves. Otherwise `reload`, and `noPrice` when the data has no price either. Why the lowest: the data can be from before a discount, and the card then shows the old price crossed out beside the new one. A card with another small amount is left out, also after F5.
+3. myauto, without `data`: exactly one amount without `m2`. None: `noPrice`. Any `amount: null`: `unclearPrice`. Any `time`: `rate`. Two different ones: `severalPrices`, also an old and a new one, and GEL and USD next to each other.
+4. With data that does not say "for sale": `notForSale`, not stored. Rentals help nobody here. A myauto card cannot say it: the window says "Save only things that are for sale", and a card with a word for renting has `rate`.
+
+**myauto cards**: make and model come from the title. Take away a known make (`MyAutoData.Makes`) at the start and the year; what is left must be **exactly** a known model of this make (stored `catalog_options` of cars, `AutoPapaData`), compared with `SearchText.Normalize`. "Prius Plus" is not taken for "Prius": `unknownModel`. The stored title is make, model and year, as the connector writes it, and no text of the ad. The year must be known from the title or the facts, and the same in both, else `unreadable`.
+
+#### Into the history
+
+`PageImporter` runs in the request, not in the worker: it waits for no site.
+1. `RateTable` of today. Without a rate: 409 "no exchange rate".
+2. The part of `PageReader.FetchAsync` after the raw file (normalize, learn categories, place) becomes a method that both use. Then `PageReader.AddAsync`, so `ListingIngestor` stays the only place that writes listings, versions and snapshots. `store: false`: the same inside a transaction that is rolled back.
+3. Identity is source and external id, as always: the second save gives a `Change` snapshot for another price, a `Heartbeat` after 24 hours, otherwise only a new `last_seen`.
+4. Cards say less than the API. **Before `AddAsync`, what a myauto card does not say is taken from the stored listing** (VIN, facts, seller, city, deal type, dates, views, estimate, promoted), so a save never empties a field and makes no false version. When the card shows another currency than the stored one and the amounts are within 3% of each other, the stored price and currency stay: the customer only switched the display.
+5. One row in `collection_runs`: new kind `Import` (text, no migration), status `Ok`, items, new, changed, **`pages_fetched = 0`**. So `source_usage`, coverage, `LastReadAt` and `sweep_states` do not move. `SourceHealthAsync`, `SourceDto.lastRun` and its last success leave this kind out: a save says nothing about whether the app may read the site. No raw file.
+6. `blocked_at`, pauses and limits are neither read nor written. Never `MarkRemoved`, never a missed sweep.
+7. After the save a `Recompute` job for each kind that was touched, also when the app runs without reading sites. It evaluates the watched products as after a reading, so a find can give an alert.
+8. Two saves at once, or a save during a reading: the unique index decides, 409 "Try again".
+
+**Migrations `SavedPages` and `SavedPagesTakeBack`**, three columns of `listings`, nothing else:
+
+| Column | Meaning | Old rows |
+|---|---|---|
+| `saved_at` | Last time the user's own save showed it. Equal to `last_seen`: the user saw it last, not the app | null |
+| `market_seen_at` | Last time it was seen in a list that was **not** chosen by price | `last_seen` |
+| `market_seen_before` | List of what `market_seen_at` was before each of the user's own saves since the app last saw it. For "I answered wrong" | empty |
+
+`ListingSummaryDto.savedAt` (only when the user saw it last), `CategorySiteDto.savedAt` and `SourceDto.savedAt` (the newest of the listings there). Text: "You saved it on 3 December, 21:10" instead of "last seen". A stopped site stays "stopped", with "You last saved a page from it yesterday, 21:10" behind it.
+
+#### A page that was sorted or filtered by price
+
+Twenty phones from "cheapest first" are not the normal price. With "most expensive first" every ordinary phone would look like a good deal, and that costs money. So:
+- **Listings of such a page are judged, but they do not make the normal price.** `market_seen_at` is not touched. `FamilyMarket` takes as comparables what has `market_seen_at` (not `last_seen`) within the window of 7.2. It is a date and no mark, because otherwise repeated saves of the cheapest ones would keep only these in the window while all others leave it.
+- All other sightings (collecting, live check, direct check, saves of ordinary pages) set both dates. Set it also for listings that exist only in memory: `TemporaryListing.ToListing`, own prices, samples in tests.
+- The user is asked before saving: **"Did you sort or filter this page by price or discount?"** Nothing is preselected, and Save waits for the answer.
+- It is **detected**, and then not asked, when the address says it (a parameter whose name contains `price` and has a value, or a sort parameter whose value contains `price`; `SortID` or `SortOrder` with 3 or 4, as in the research, and the same for `discount` and `SortID` 7), or when the prices of the page go up or down: at least 5 neighbours with different prices, and 80% of them in one direction. The second works without knowing the address of any site. For random prices it happens seldom and on short pages only (about 1 in 40 for 8 listings), and then a save only helps less.
+- What stays: the first page has more paid ads than the rest, as for every collected page. The limits of 7.2 (12 similar ones, spread, outliers) and 7.3 (too cheap) are unchanged.
+- After such a save the window says: "We will say which of them are cheap. They do not change the normal price. For that, also save a page that is not sorted by price." When some of the listings count from before, it says how many instead.
+- **A wrong "No" can be taken back**, in the window after the save ("I answered wrong: it was sorted or filtered by price"). When the window is closed: save a page with these listings again and say "Yes", then the window offers it for the earlier saves. It puts `market_seen_at` of exactly the listings of that save back to the value before (one step of `market_seen_before`, only when `market_seen_at` is still that save), and calculates the whole kind again (`Valuation` job, because `Recompute` looks only at what was seen since). Listings, prices and history stay. When the same listings were saved twice as an ordinary page, the older save still counts after that. The window then says how many do, asks whether that page was sorted too, and has a button for it. It never takes the older save back alone: that answer can have been right. Not corrected: daily prices of earlier days, and alerts that were already sent.
+- "Yes" alone takes nothing back, because the same listing can have been on an ordinary page before, and then it counts rightly.
+
+**Missing facts keep the doubt rules.** No mileage: `UnknownMileage`. No engine, gearbox or customs state: the group "not said", low confidence, `DetailNotSaid`. No fuel: no group, "cannot be compared". ss.ge flats without building status: as today. One addition to 7.3: **a stored myauto car whose side of the wheel is not said** has `WheelNotSaid`, because "not said = left" was safe only as long as the connectors refused such cars. Cars with the wheel on the right cost less and would look like deals. Every sentence with an amount then begins with "Only if the wheel is on the left", also in alerts. `RuleVersion` becomes 4; no listing that is stored today changes by it.
+
+#### Check it on one real page
+
+With ss.ge flats, because its data is known best. A person does this; no agent opens the site.
+1. Start the app. It must show the old listings, and "Save a page" must open.
+2. Read the terms of the site. "Save a page" has the links. If they forbid it, stop here.
+3. `chrome://extensions`, switch on "Developer mode", "Load unpacked", choose the folder `extension` of the project. The id on the card must be the one that "Save a page" shows. The details may name no site but this PC (127.0.0.1).
+4. Open a result page of flats for sale, newest first, as always. Press F5. Click the extension.
+5. Compare: the number of listings with the ads on the page, and **title, price and currency of five listings** with what you see. Nothing is stored yet: the number of listings of ss.ge in Settings, Sites is the same.
+6. Answer the question with "No", press "Save". The window says how many are new. Open the listings in the app: five of them have the right price, area, floor and district, and "You saved it on ...". After some seconds they have advice or an honest reason why not.
+7. Click again on the same page and save: 0 new, 0 changed, no second entry in the price history.
+8. Change the search on the page without F5 and click: the window must ask for F5 or show the listings of the new search, never those of the old one. Sort by price: it must say by itself that the page is sorted by price.
+9. Settings, Sites: ss.ge is still stopped, and the pages used today have not changed.
+10. Then one page of each other site, steps 2 and 4 to 6. "We could not read this page" is an honest result there: note the forms of the links that the window shows. **A wrong price is not**: do not save, and report it.
 
 ## 5. Worker
 
@@ -448,7 +616,7 @@ One `BackgroundService` in `GeDeals.Api`, one job at a time, one DI scope per jo
 - A source that is off or stopped is skipped. A target without a usable source is not due. Reading waits until there is an exchange rate, because no price can be stored without one.
 - **First calculation.** After migrations and seeding, before the port opens, `Program.cs` calls `RecomputeAsync(null, everything: true)` when there are listings and not one row in `listing_valuations`. That is the case after the upgrade to v0.5. It calls no site and does not need the worker, so it also happens with `start.ps1 -NoCollect`, where nothing else would ever calculate. When it fails, the error is logged and the app opens without verdicts.
 - The worker starts only when port 5080 is open. A second copy of the app stops there and calls no site.
-- Due times come from the database, so a restart continues where it stopped. Limits are counted there too. At start, runs left `Running` are set to `Interrupted`, and live checks left `Running` are `Queued` again when younger than an hour, else `Failed`. A start without reading sets waiting and running checks to `Failed`, because nobody would ever do them.
+- Due times come from the database, so a restart continues where it stopped. Limits are counted there too. At start, runs left `Running` are set to `Interrupted`, and live checks left `Running` are `Queued` again when younger than an hour, else `Failed` with `appClosed`. A start without reading sets waiting and running checks to `Failed` with `readingOff`, because nobody would ever do them.
 - `last_focus_run_at` and `last_sweep_at` are set when the run **starts**. A failing site is therefore retried at the next interval, not in a loop.
 - An exception in a job is logged and the worker goes on.
 - `StatusDto.runningJob`: `focus:3`, `sweep:3`, `livecheck:7`, `rotation`, `backup`, `evidence` and so on.
@@ -473,9 +641,9 @@ One `BackgroundService` in `GeDeals.Api`, one job at a time, one DI scope per jo
 
 ---
 
-## 7. Valuation and advisor (rule version 3)
+## 7. Valuation and advisor (rule version 4)
 
-The promise: **better no deal today than one we cannot stand behind.** The old rules called 85 of 239 flats "worth buying", with profits up to 748,694 GEL, all from mixed groups, without costs and with low confidence. `RuleVersion = 3` in `advice_history` (3 since 2026-12-03: the size rule, the two spread checks and the maximum of `Skip` below).
+The promise: **better no deal today than one we cannot stand behind.** The old rules called 85 of 239 flats "worth buying", with profits up to 748,694 GEL, all from mixed groups, without costs and with low confidence. `RuleVersion = 4` in `advice_history` (3 since 2026-12-03: the size rule, the two spread checks and the maximum of `Skip` below).
 
 Pure functions do the work in memory and are tested without a database. `RecomputeAsync(category, everything)`:
 - `everything = false` after a reading. It does not read the whole category again after every page: it finds the families with a listing seen, changed or removed since their last calculation, and recomputes only those, in batches, without change tracking.
@@ -508,7 +676,7 @@ It writes groups, products, today's `market_prices`, `listing_valuations` and `a
 
 ### 7.2 Normal price of a group
 
-Comparables of one listing = listings of the group that are `Sale`, have a price, and were last seen in the last `comparableWindowDays` (30), active or removed, one per item, **without the listing itself and its copies**.
+Comparables of one listing = listings of the group that are `Sale`, have a price, and were last seen in the last `comparableWindowDays` (30) in a list that was not chosen by price (`market_seen_at`, 4.15), active or removed, one per item, **without the listing itself and its copies**.
 
 1. Cars with a known mileage: only those within ±30% of it. Comparables without mileage do not count then.
 2. Real estate with a known building status: when at least `minComparables` have the same one, only those count. Otherwise those known to be different are left out.
@@ -560,6 +728,8 @@ roi        = net / (asking + costs)
 
 **Doubts.** `MixedBuildings` (real estate: what decides the price is not known): a flat, house or cottage whose building status is unknown, or that has a comparable with another or an unknown one; **land, commercial property and hotels always**, also from myhome with a building status, because our data never says what may be built on a plot, or if a shop is a bare frame or finished. `UnknownMileage`. `AlikeByTitle`: goods without a model, compared by the words of their titles. `DetailNotSaid`: the ad does not say a detail that decides the price (7.1). `OldAd`: older than `oldAdDays` (90), from the posted date where known, without a price drop in the last 30 days. `MaybeGone`: not seen for more than `directCheckAfterDays` (3). `CustomsNotCleared` is a fact, not a doubt: such cars have their own group.
 
+`WheelNotSaid`: a saved car of myauto without the side of the wheel (4.15). For cars the interface names what `DetailNotSaid` is about (customs, engine, gearbox), also when that leaves too few similar ones.
+
 **Proven** = confidence at least Medium and no doubt.
 
 **Too cheap to be true** (warning `SuspiciousPrice`):
@@ -601,7 +771,7 @@ So a flat from ss.ge, which never says the condition of the building, is at best
 
 **Other warnings**: `SlowSeller` days > 60 · `FallingPrices` trend ≤ -5% · `FewComparables` < 15 · `CostsNotSet` · `FirstFloor`, `LastFloor` for flats.
 
-**Position** for the first line of every listing ("12% below 26 similar ones, they ask 355,000-470,000 GEL"): the web app takes it from `comparables`, `marketLow`, `marketHigh` and `below` of the valuation.
+**Position** for the first line of every listing ("12% below 26 similar ones. Similar ones ask 355,000-470,000 GEL"): the web app takes it from `comparables`, `marketLow`, `marketHigh` and `below` of the valuation.
 
 **Worked example (use it as a test).** Car, median 20,000, P25 18,500, P75 22,500, so spread 0.20; 38 comparables, 24 days on market; negotiation 5%, fixed costs 800, margin 10%, no minimum profit; asking 14,800, online for 10 days.
 
@@ -646,7 +816,8 @@ A **product** is what a customer names. Every group belongs to one, and recomput
 ### 7.5 Search
 
 `SearchAsync(text)`, at most 200 characters. **It must lead somewhere before anything of that kind is stored.** Nobody should have to know our categories or whether a site is stopped:
-- **Link or number first**: a text with a known host (`home.ss.ge`, `www.myauto.ge`, ...) or only digits (5+) is compared with `external_id` (the last run of 5+ digits of the address). Found: `link`. An unknown address is not opened: the interface offers "Check a deal".
+- **A highest price is read first** (`SearchChoices.HighestPrice`): "flat under 300,000", "up to $120k", "300000-მდე" are the words without it and a price filter, GEL without a sign. It also limits `listings`. "Up to 3 rooms", "under 150 000 km" and "pro max 256" are no prices.
+- **Link or number first**: a text with a known host (`home.ss.ge`, `www.myauto.ge`, ...) or only digits (5+) is compared with `external_id` (the last run of 5+ digits of the address). Found: `link`. An unknown address is not opened: the interface offers "Check a price" and "Save a page yourself", and no products that fit words of the address.
 - `choices` = `SearchChoices.Of(text, tree, catalog_options, this year)`: a category **with** filters, best 5. "Toyota Prius 2016" is Cars with make Toyota, year 2016 and "prius" in the title. Makes, districts and cities come from `catalog_options` (168 car makes today), years and "2 ოთახი" are read as numbers, well-known names and their Georgian spelling from `names` in `category-tree.json`, and all other words become the title filter, which also looks in make, brand and model. Each choice opens the product page. That page then says why there is nothing ("myauto.ge has stopped us") and offers "Check a price", own prices and "Watch this".
 - `categories` = `SearchChoices.Categories(text, tree)`: nodes where **at least one** word fits, the node with exactly that name first, then the most words, best 8, also without listings.
 - `products`: every word in `search_text`, most active listings first, best 10. A year and "2 ოთახი" are left out here, because a product has neither, and go into `choices`.
@@ -664,7 +835,7 @@ A model that is only a number counts only next to its make ("mazda 6" is a car, 
 
 - Listings = `db.SearchListings(kind, node and below, filters)`, active, `Sale`, one per item. `listingCount` = how many. `judgedCount` = how many of them have a `marketPriceGel` in their valuation, so "we can judge 38 of 48" is true. Having a group is not enough: many groups have no price.
 - `sites` from `CategoryCoverage` (4.12).
-- `emptyReason` only without listings, first match: `siteStopped` when all of `sites` are stopped or off · `noSite` when no usable one has a known category for this (`categoryKnown`) · `notReadYet` when one of those has no `lastReadAt` · else `nothingFound`.
+- `emptyReason` only without listings, first match: `nothingFound` when there are some without the filters for title, price, city and seller. Those are wishes, so the site is not the reason. `withoutWordsCount` is the number without the title words only, so the page can say "Without the words in the title there are 222" · `siteStopped` when all of `sites` are stopped or off · `noSite` when no usable one has a known category for this (`categoryKnown`) · `notReadYet` when one of those has no `lastReadAt` · else `nothingFound`.
 - **`normalPrice` is the price of one group, and says of which one** (`groupName`). A choice such as "Prius 2015-2018" or "flats, Vake, 2 rooms" holds several groups: years, sizes, floors, with and without customs. Their prices are never mixed into one range, because a 2018 price would then be the most to pay for a 2015 car.
   1. Take the active `Sale` listings of `FocusFilters.ForPrice(kind, filters)`: the choice without price, seller and (except real estate) city. "Up to 12,000 USD" must not make the market cheap.
   2. `groups` = all groups in there, the most listings (one per item) first, up to 20. **Every line says how many there are and the price, or why there is none**: `listingCount` (of the choice, one per item) is always there, `notEnoughReason` is there when `latest` has no median. Both come from the same calculation in memory as the price, because a group that never had a price has no row in `market_prices` (7.2), and that is the normal case: in the calculation of the third review 51 of 196 different flats have no price because the prices are too different, and 33 because there are too few. `/market/groups` fills them in the same way for the groups of its page. Their `name` says everything that differs between them, also the floor class (`first floor`, `low building`) and the customs status.
@@ -683,12 +854,13 @@ A model that is only a number counts only next to its make ("mazda 6" is a car, 
 
 `DiscoverAsync(budgetGel, city, maxSize, categoryCode)`: **what is worth buying, over all kinds of product.**
 - `goodDeals`: the best 5 of all by score, seen in the last 3 days. `checkFirst`: the best 5 of all in the order of 7.4, of any age, with `lastSeen`. Both pass the filters below. While every site is stopped, the second list is what home has to show.
-- Budget: total cost (asking + costs, or asking x (1 + margin) while costs are not set) ≤ budget. City: the listing's. `maxSize` is only `small`, `medium` or `large` (`small < medium < large`, others are 400): vehicles and property are then left out. Without it everything passes.
+- Budget: total cost ≤ budget. A good deal has `totalCostGel`. One to check first has no resale price, so it is asking + the costs of buying (fixed, per m² and percent of the price, not percent of the sale). Asking x (1 + margin) while costs are not set. `moneyNeededGel` is the same number. City: the listing's. `maxSize` is only `small`, `medium` or `large` (`small < medium < large`, others are 400): vehicles and property are then left out. Without it everything passes.
 - `products`: grouped by product. `score` = the mean of its three best deals x (0.5 + 0.5 x min(1, good deals / 5)): believable return, speed and confidence are in the deal's score, the second part is how many there are. First those with good deals by score, then those with something to check by `check_first_count`.
-- `typicalReturnPct` = median of `roi` (or `room / asking` while costs are not set) of its good deals. `moneyNeededGel` = the smallest total cost of its good deals, else of its listings to check. A product with only "check first" has no return.
+- `typicalReturnPct` = median of `roi` (or `room / asking` while costs are not set) of its good deals. `costsSet` says which, and the interface calls the second one "room for costs and profit", never a return. `moneyNeededGel` = the smallest total cost of its good deals, else of its listings to check. A product with only "check first" has no return.
+- `aboveBudget` = good deals and things to check first that the budget hides, with their costs (or `marginPct` where none are saved).
 - `lowestPriceGel` = cheapest active listing that passes city and size, for "you need at least".
 - `canReadAnySite`: one marketplace is usable.
-- In SQL with window functions and `ix_listing_valuations_verdict_score`, not by loading all listings. Target: under 300 ms with 200,000 listings.
+- In SQL only those with a verdict `Buy` or `CheckFirst` and a price up to the budget are loaded. The costs are added in memory. Target: under 300 ms with 200,000 listings.
 
 `GetLiveCheckResultAsync(id)`: comparables = the check's listings plus stored ones that pass `FocusFilters.Similar` and were seen in the last 30 days, one per item. Groups, prices and verdicts are calculated in memory by the same functions, `normalPrice`, `groups`, `notEnoughReason`, `mostToPayGel` and `others` exactly as in 7.6, so a check never ends without a price and without a reason, and it shows the matching offers it has read. For "Just this once" this is the only place where they can be seen. **Nothing is written.** `matchCount` and the lists hold only listings that pass all filters of the customer. Stored listings keep their id, the others have id 0. It works while the check runs. History for confidence is what the stored listings have.
 
@@ -722,7 +894,7 @@ A model that is only a number counts only next to its make ("mazda 6" is a car, 
 |---|---|---|---|---|
 | `usdRate` | Real estate and cars | NBG | rate, date, changePct30 | Info |
 | `siteEstimate` | myauto listings with an estimate | myauto | estimate, min, max, asking | For below min, against above max, else info |
-| `tbilisiPriceIndex` | Real estate in თბილისი | Geostat | period, changeYearPct, changeQuarterPct | For from +3% a year, against from -3%, else info. The text says: new dwellings in Tbilisi only |
+| `tbilisiPriceIndex` | Real estate in თბილისი | Geostat | period, changeYearPct, changeQuarterPct | For from +3% a year, against from -3%, else info. Only info when the quarter ended more than 180 days ago. The text names the quarter and says: new flats and houses in Tbilisi only |
 | `vinDecoded` | Cars with a VIN | NHTSA | make, model, year, engine, body | Against when make or year differ from the ad. For when both are equal. Info when the ad does not say |
 | `recalls` | Decoded cars | NHTSA | count, make, model, year | Info. For this model and year, not for this car |
 | `registry` | Real estate | Public Registry, checked by the customer | | From the ticks `owner`, `mortgage`, `shared`, `area`: all ok = for, one problem = against, else not checked |
@@ -757,7 +929,7 @@ A model that is only a number counts only next to its make ("mazda 6" is a car, 
 - A **drop** is a snapshot whose price is at least 1% lower than the previous priced snapshot, in the **same currency**, or in USD when the seller changed currency. An exchange-rate move is never a drop.
 - `OldAd` listings give no deal, except after a price drop.
 - **The first evaluation** of a target (`last_evaluated_at` null) records its deals with status `Seen` and sends no alert: the customer has just seen that product page. It sets `last_evaluated_at`. Only later finds are `New`. The same happens once for all targets after the upgrade to v0.5, so the number of new finds starts at 0 and counts only what the new rules find.
-- **`new` ends when the customer sees it**: the screen "New on your watch list" sends the listings it has shown to `POST /deals/seen` (`New` becomes `Seen`, `Dismissed` stays). "Not interested" is `PATCH /deals/{listingId}` with `dismissed`. `StatusDto.newDealCount` = items with a `New` deal of a target and a rule that still exist, active listings only.
+- **`new` ends when the customer sees it**: the screen "New finds" sends the listings it has shown to `POST /deals/seen` (`New` becomes `Seen`, `Dismissed` stays). "Not interested" is `PATCH /deals/{listingId}` with `dismissed`. `StatusDto.newDealCount` = items with a `New` deal of a target and a rule that still exist, active listings only.
 - **No repeats**: the same item (duplicates count as one), target and rule fire again only when the price is at least 1% below the last deal's price.
 - A rule or target that is deleted while it is evaluated must not stop the evaluation of the others: both stay as rows, so no foreign key fails.
 - Every new deal creates one `alerts` row per listing and evaluation, with `reasons` (all rules joined). The web app shows listing and reasons, not `text`.
@@ -769,7 +941,7 @@ A model that is only a number counts only next to its make ("mazda 6" is a car, 
 | More than `telegramMaxPerRun` (10) in one evaluation | `NotSent`, `limit_reached`. Best score first |
 | Sent or error | `Sent` or `Failed` with a short reason |
 
-- **Telegram text** in `messageLanguage` (`ka` or `en`): title, position against similar ones, price, most to pay when there is one, link. No profit without costs. Only for `Buy` it says "good deal", for `CheckFirst` "cheap, check it first" with the doubt, for other rules the reason that fired.
+- **Telegram text** in English: the name (`ListingName.Of`: "2-room flat, 61 m², Vake"), position against similar ones, price, most to pay when there is one, link. No profit without costs. Only for `Buy` it says "good deal", for `CheckFirst` "cheap, check it first" with the doubt, for other rules the reason that fired.
 - Optional keys `Telegram:BotToken` and `Telegram:ChatId` in the secrets file. `POST https://api.telegram.org/bot{token}/sendMessage`. The token is part of the URL: `RemoveAllLoggers()` on that client, and never store exception texts. Tests use a fake handler. Nobody sends a real message while developing.
 - **Health** (`CheckHealthAsync`): `code` = `refused`, `rateLimited`, `failed`, or `empty` (a focus run returned 0 items although an earlier one returned some). At most one per source and code in 24 h. A limit of the day is not an alert. A failed daily backup is one too, with `code = failed` and without a source.
 
@@ -777,7 +949,7 @@ A model that is only a number counts only next to its make ("mazda 6" is a car, 
 
 ## 8. HTTP API
 
-Base `/api`, JSON, camelCase, enums as camelCase strings, nulls included. **Every body type below is an interface of the same name in `web/src/api/types.ts`**, which is the exact JSON shape. Errors are problem documents: 400 with `errors` per field, 404, 409. Unknown `/api/*` paths return 404. Timestamps are UTC, days `YYYY-MM-DD`.
+Base `/api`, JSON, camelCase, enums as camelCase strings, nulls included. **Every body type below is an interface of the same name in `web/src/api/types.ts`**, which is the exact JSON shape. Errors are problem documents: 400 with `errors` per field, 404, 409. Every 409 has a `code`: `readingOff`, `noSite`, `checkRunning`, `resultsGone`, `targetRunning` (the interface has a sentence with the next step for each, `useErrorText`), and `noRate`, `busy` for the extension. Unknown `/api/*` paths return 404. Timestamps are UTC, days `YYYY-MM-DD`.
 
 ### Endpoints
 
@@ -849,6 +1021,8 @@ Bodies are in `Dtos/MarketDtos.cs`. None of them calls another site: `POST /live
 | GET `/own-prices?categoryCode=` | | `OwnPriceDto[]` of the node and below, newest first | Advice |
 | POST `/own-prices` | `OwnPriceInputDto[]`, 1 to 50 | 201 `OwnPriceDto[]` | Advice |
 | DELETE `/own-prices/{id}` | | 204 | Advice |
+| POST `/page-imports` | `PageImportInputDto`, only from the extension (4.15) | `PageImportDto`, 400, 403, 409, 413 | Data |
+| POST `/page-imports/take-back` | `PageImportTakeBackDto`, only from the extension (4.15) | `PageImportCountDto[]`, 400, 403 | Data |
 
 Rules for them:
 - `ProductQuery` is checked with `FocusEndpoints.CheckQuery`, then written in one way with `Follows.Normalize`: without empty filters, and the node of a property type always with its `propertyType`, because ss.ge and myhome need it and older targets have it. Unknown category or filter, or a node with different kinds below it: 400 with the field.
@@ -863,7 +1037,8 @@ Rules for them:
 - `GET /alerts` leaves out alerts of kind `Deal` without `reasons`. They are from before v0.5 (7 today), and their text names amounts of the old rules. The rows stay.
 - `GET /listings` gets `categoryCode`, and `q` searches words in `search_text`. An unknown `source` is 400. Lists show one row per item with `copies`.
 - `DELETE /rules/{id}` and `/focus-targets/{id}` hide the row. Deals stay for analytics and are no longer shown.
-- `StatusDto`: counts may be cached until a job ends. `lastNewListingAt` uses `ix_listings_first_seen`.
+- `CatalogDto`: where no site offers a list of cities (goods), the field `city` has the cities of the stored listings. A city is compared in Latin letters, so "Tbilisi" finds "თბილისი".
+- `StatusDto`: `readsSites` is false when the app was started with `-NoCollect`. Counts may be cached until a job ends. `extensionFolder` is the folder of the extension (4.15) on this PC. `lastNewListingAt` uses `ix_listings_first_seen`.
 
 Example, `POST /api/products/view`: `{ "categoryCode": "flats", "filters": { "city": { "in": ["თბილისი"] }, "district": { "in": ["ვაკე"] }, "rooms": { "min": 2, "max": 2 } } }`
 
@@ -884,12 +1059,12 @@ Example, `POST /api/live-checks`: `{ "query": { "categoryCode": "cars", "filters
 
 ### Behaviour the JSON does not show
 
-- **Validation**: names are required and up to 200 characters. Category, sources and filter keys must exist in the catalog, and the sources must belong to the category. `min <= max`. `refreshMinutes` 15-1440 (15-10080 from v0.5 on). `minSecondsBetweenRequests` 3-600. Settings: `sweepPagesPerDay` 1-200, `focusMaxPages` 1-20, `directChecksPerSourcePerDay` 0-200, `minComparables` 5-100, `liveCheckMaxPages` 1-30, percentages 0-90, the other counts 1-365, `messageLanguage` `ka` or `en`. A rule needs at least one condition with the members its signal needs. Percentages in cost profiles 0-100, amounts not negative. `soldAt` and `sellPriceGel` come together, and `soldAt >= boughtAt`. Neither is in the future, and `boughtAt` is not before 2000. An address with the character 0 gets 400.
+- **Validation**: names are required and up to 200 characters. Category, sources and filter keys must exist in the catalog, and the sources must belong to the category. `min <= max`. `refreshMinutes` 15-1440 (15-10080 from v0.5 on). `minSecondsBetweenRequests` 3-600. Settings: `sweepPagesPerDay` 1-200, `focusMaxPages` 1-20, `directChecksPerSourcePerDay` 0-200, `minComparables` 5-100, `liveCheckMaxPages` 1-30, percentages 0-90, the other counts 1-365. `messageLanguage` of an older version is ignored. A rule needs at least one condition with the members its signal needs. Percentages in cost profiles 0-100, amounts not negative. `soldAt` and `sellPriceGel` come together, and `soldAt >= boughtAt`. Neither is in the future, and `boughtAt` is not before 2000. An address with the character 0 gets 400.
 - **`SourceDto.health`**: `off` disabled, `blocked` when `blockedAt` is set, `neverRun`, `error` when the last run failed, `warning` when the last run was `partial` or had 0 items or there were errors in the last 24 h, else `ok`. `categories` comes from the catalog (empty for NBG).
 - **`CoverageDto`**: from `sweep_states`. `pagesCovered = nextPage - 1`, or all pages right after a full pass (`last_full_pass_at >= pass_started_at`). `pageCapPerDay` = the daily cap divided by the number of usable sources. `daysForFullPass = ceil(totalPages / pageCapPerDay)`.
 - **Only this PC, only this app** (`LocalOnly.cs`): Kestrel listens on 127.0.0.1 only, and addresses in settings (`Kestrel:Endpoints`, `urls`) are ignored. A `Host` other than `127.0.0.1` or `localhost` gets 400, which stops DNS rebinding. Anything but GET and HEAD with a foreign `Origin` gets 403. There is no CORS header. Pages cannot be framed.
-- **Group names** are built in English. The web app translates their fixed words in the Georgian interface, and the search in `/market/groups` finds them in both languages.
-- **`RunQueuedDto`**: `queued: false` with the reason `alreadyQueued` (also when running), `noSite` (no usable source, or none with a known category for it), `sweepDone` (today's sweep cap is used up), `dailyLimit` (no page of this kind left today on any of its sites) or `workerOff`. The web app translates them.
+- **English only.** Labels have one text, `label`. Group names are built in English with the places as the sites write them, and the web app shows those in Latin letters. The search in `/market/groups` goes word by word in any order ("Tbilisi, Vake, 2-room flat"), in both spellings, and knows the Georgian words of the fixed values (`OptionDef.Georgian`). `MarketGroupDto.comparables` is how many count for the normal price, also when they are too few. It can be less than `listingCount`. Georgian names of categories stay for the search and for placing site categories (`label_ka`, in the API `labelKa` of a node). `ListingName.Of` names a listing in English for alerts (`listingName`) and saved pages (`listings[].name`): a home by size and place, a title in Latin letters as it is, everything else by category, make, model and size.
+- **`RunQueuedDto`**: `queued: false` with the reason `alreadyQueued` (also when running), `noSite` (no usable source, or none with a known category for it), `sweepDone` (today's sweep cap is used up), `dailyLimit` (no page of this kind left today on any of its sites) or `workerOff`. The web app has a text for each.
 - **`FocusTargetDto.nextFocusRunAt`** is null when the target is paused or has no usable source.
 - **Query values** that are names (`status=dismissed`, `dealType=rent`) are read without regard to case. Unknown ones get 400.
 - **DELETE of a focus target** that is being collected gets 409.
@@ -907,7 +1082,7 @@ Example, `POST /api/live-checks`: `{ "query": { "categoryCode": "cars", "filters
 { "collectingSince": "2026-12-02T17:20:00+00:00", "historyDays": 0, "minHistoryDays": 14, "trendsState": "collecting",
   "listingCount": 0, "activeListingCount": 0, "snapshotCount": 0, "runningJob": "focus:1", "queuedJobs": 0,
   "usdRate": 2.5904, "usdRateValidFrom": "2026-12-02", "telegramConnected": false, "blockedSources": [],
-  "lastNewListingAt": null, "newDealCount": 0, "databaseBytes": 10223616, "lastBackupAt": null }
+  "lastNewListingAt": null, "newDealCount": 0, "databaseBytes": 10223616, "lastBackupAt": null, "extensionFolder": "C:/ge-deal-tracker/extension", "readsSites": true }
 ```
 
 `PUT /api/cost-profiles/cars`
@@ -945,19 +1120,20 @@ Vite, React, TypeScript, Tailwind 4 (theme in `src/index.css`), `react-router`, 
 
 | Menu | Route | Screen | Calls |
 |---|---|---|---|
-| Good deals | `/` | Search and tiles, budget, at most 5 good deals, what is worth buying by kind, at most 5 cheap ones to check with the date they were last seen | `/discover`, `/search`, `/categories`, `/live-checks` |
-| | `/new` | **New on your watch list**: new finds first, then those of the last 7 days. Each with its product, what fired in plain words, "Not interested". Empty: "Nothing new. Next look at 16:00" or the site that has stopped | `/deals?days=7`, `/deals/seen`, `PATCH /deals/{id}`, `/focus-targets` |
+| Second-hand | `/second-hand` (until 0.6: `/`) | Search and tiles, budget, at most 5 good deals, what is worth buying by kind, at most 5 cheap ones to check with the date they were last seen | `/discover`, `/search`, `/categories`, `/live-checks` |
+| | `/new` | **New finds** (until 0.6 "New on your watch list", now with a part "In shops"): new finds first, then those of the last 7 days. Each with its product, what fired in plain words, "Not interested". Empty: "Nothing new. Next look at 16:00" or the site that has stopped | `/deals?days=7`, `/deals/seen`, `PATCH /deals/{id}`, `/focus-targets` |
 | | `/products?c=<node>&f=<filters as JSON>` | Product page with filters, "Watch this", "Check now", own prices | `/products/view`, `/follows`, `/live-checks/estimate` |
 | | `/categories/:code?` | Tree with what can and cannot be seen. For a node with `mixed`, or with children: child tiles, then what is worth buying below it. Takes budget, city and size along in the address | `/categories`, `/discover?category=` |
 | | `/checks/:id` | Live check: progress, results, keep | `/live-checks/{id}` every 3 s while queued or running |
 | | `/listings/:id` | One listing | `/listings/{id}`, `/listings/{id}/plan`, checklist |
 | | `/listings` | All listings with filters, sort, paging (was Explore) | `/listings` |
+| | `/save-page` | **Save a page** (4.15): what it does and does not do, how to install the extension and its id, the sites with the last save, links to their terms, why it asks about sorting. Linked from stopped sites, from "nothing here" and from Settings, Sites | `/sources` |
 | Check a price | `/check`, `/check/:id` | Form, answer, own prices. `/check?tab=own&check=<id>` adds own prices for that check and leads back to it | `/deal-checks`, `/own-prices` |
 | Prices | `/market`, `/market/:groupId` | Normal prices over time | `/market/groups` |
 | My purchases | `/flips` | Purchases, results, costs | `/flips`, `/cost-profiles` |
 | Settings | `/settings/watch`, `/watch/:id`, `/alerts`, `/sites`, `/data` | Watch list, alerts and rules, sites with pages used today, whole market switches, backup, export | existing ones, `/categories`, `/export` |
 
-Old addresses redirect: `/ideas` to `/`, `/deals` to `/new`, `/focus` to `/settings/watch`, `/explore` to `/listings`, `/sources` to `/settings/sites`, `/rules` to `/settings/alerts`.
+Old addresses redirect: `/ideas` to `/second-hand`, `/deals` to `/new`, `/focus` to `/settings/watch`, `/explore` to `/listings`, `/sources` to `/settings/sites`, `/rules` to `/settings/alerts`.
 
 **Rules**
 - **The number of new finds** (`StatusDto.newDealCount`) stands in the header of every page and is a link to `/new`. When the list has loaded, the page sends the new ones it shows to `/deals/seen`, refreshes the status and keeps them marked as new until the customer leaves. It is called "New on your watch list", not "good deals": some are "Cheap, check it first".
@@ -966,9 +1142,9 @@ Old addresses redirect: `/ideas` to `/`, `/deals` to `/new`, `/focus` to `/setti
 - **Other offers** (`others`) is the third list of the product page and of a live check, shown whenever it is not empty. Each listing has its verdict ("Only at a lower price" with the most to pay where there is one, "Normal price", "Expensive", or why it cannot be compared). When the first two lists are empty, one line says so and this list follows directly. A line of `groups` has "Show them", which opens `/listings?groupId=`.
 - **A site with `categoryKnown = false`** is named too: "mymarket.ge: we have not found this category there yet", or with `widerCode` "gancxadebebi.ge: there it is part of Furniture". In the live check estimate the reason `categoryUnknown` says the same. No text claims that a site does not sell something.
 - **One component for "nothing here"** (`emptyReason`, `notEnoughReason`, stopped sites): the true reason, then what works now: Check a deal, enter own prices, watch it, Check now when a site can be read. Never "in progress" for something that does not run.
-- **Plain words** in both languages. Not in the interface: median, comparables, confidence, score, focus target, rule fired, group, sweep, segment, valuation. Instead: normal price, similar listings, how sure we are, watch list, good deals. Code names stay.
+- **Plain words.** Not in the interface: median, comparables, confidence, score, focus target, rule fired, group, sweep, segment, valuation. Instead: normal price, similar listings, how sure we are, watch list, good deals. Code names stay.
 - **Verdicts**: `buy` "Good deal" · `checkFirst` "Cheap, check it first" · `negotiate` "Only at a lower price" · `skip` "Normal price" or "Expensive" from `marketHighGel`, and "Not worth it after your costs" when costs are set and it is more than 5% under `marketLowGel` · `notEnoughData` with its reason · `noPrice` · `notValued` "Cannot be compared" · no valuation (null) "Not calculated yet". The doubt `mixedBuildings` has one sentence per type of property (7.10), never "old and new buildings" for land.
-- First line of a listing: its position ("12% below 26 similar ones, they ask 355,000-470,000 GEL"). Then the plan. A profit only when `netProfitGel` is there; with `costsSet = false` the sentence is "room for your costs and profit: X" from `roomGel` with "Enter costs". **No field that is null is calculated in the browser.** "Where to sell" has amounts you would get only for good deals.
+- First line of a listing: its position ("12% below 26 similar ones. Similar ones ask 355,000-470,000 GEL"). Then the plan. A profit only when `netProfitGel` is there; with `costsSet = false` the sentence is "room for your costs and profit: X" from `roomGel` with "Enter costs". **No field that is null is calculated in the browser.** "Where to sell" has amounts you would get only for good deals.
 - **One advice everywhere** (`useAdvice`): with `mixedBuildings` the amounts and their condition are one sentence, "If it is in the same condition as the others: offer X, pay at most Y. Take off what the repair costs.", for land "If the same may be built there". `skip`: "To sell it again, do not pay more than about X." Telegram has the same (`AlertTexts.cs`).
 - **Stopped sites**: a kind without listings says "Its sites do not let us read them" instead of "Not read yet" when a site refused and no other can be read (`isRefused`). The home page names such kinds in one sentence directly under the tiles, but only where the app knew the place on the site, otherwise it would be 44 names.
 - "Not alike enough to compare" stands once, above a list or in the notice of the page, not in every row.
@@ -983,9 +1159,11 @@ Old addresses redirect: `/ideas` to `/`, `/deals` to `/new`, `/focus` to `/setti
 - Live check: before the start the estimate in words ("ss.ge: up to 4 pages, about 64 ads, about 5 minutes. That uses today's pages for checks"), the choice "Just this once" or "Save and follow", and the stopped sites. If `recent` is set, its results first. While it runs: pages, listings, "Stop". After it: `expiresAt`, and "Save and follow". Opening another page does not stop it.
 - Evidence: list "What we checked" with for, against, information and "not checked". Checklist "Before you pay" with links, one tick per point.
 - Sites: raising `dailyPageLimit` above 30 (ss.ge above 10) warns that ss.ge limited the app on 2026-12-03 after a few dozen pages. "Continue reading" says what happened and, for `rateLimited`, from when it makes sense.
-- Alerts are shown from `code`, `listingTitle`, `reasons`. `text` is only for Telegram.
-- Pickers: leaving the field adds only an exact known value, Enter takes the first suggestion. A value nobody has is allowed and says so.
-- `src/lib/latin.ts` has the table of `SearchText.cs` for pickers and lists. Generic texts for validation errors, translated by field.
+- Alerts are shown from `code`, `listingName`, `reasons`. `text` is for Telegram. Only its first line (the answer with its doubt) and its price are shown too, because they are stored nowhere else.
+- Pickers: leaving the field adds only an exact known value, Enter takes the first suggestion. A value nobody has is allowed and says so. "What is it?" takes only known kinds, and the words of the search lead to them too ("prius", "ბინა").
+- Numbers: "140.000" is refused with "Write 140000 or 140,000", because it has two meanings. Only an engine has three digits after the point. A field with a wrong number gives null, also outside a form, so half a number is never used as a filter.
+- `src/lib/latin.ts` has the table of `SearchText.cs` for pickers and lists. It also writes places and values of the sites in Latin letters.
+- **English only.** All texts are in `src/i18n/en.ts`, and there is no choice of language. A `lang` that an older version left in the browser is not read. `listingName` (`src/lib/listing.ts`) has the rule of `ListingName.cs`, with the same test cases: goods without a brand get the name of the place that their Georgian title names ("Beds and mattresses" for a bed in Furniture), else "Something in Furniture". Part types of myparts.ge and new categories of a site are written in Latin letters, not translated. The countries of myauto.ge have a small table (`SearchText.Romanize`, `latin.ts`). Where a name says only the kind ("Furniture"), `SiteTitle` adds "Title on the site: ...". A test looks for Georgian letters anywhere else on every screen.
 - Apple-like, system fonts, one accent colour, light and dark, phone width from 375 px without sideways scrolling, input borders with 3:1 contrast, remove buttons at least 24 px, an `h2` over every list, texts instead of `title` attributes.
 - Links to listings: `target="_blank" rel="noreferrer"`. No remote fonts, images or scripts.
 - Mock server (`npm run dev:mock`): add all endpoints of 8, with the scenarios of today (all sites stopped, old flats), empty, a running check, and a full one. It says that its data is made up.
@@ -1002,7 +1180,7 @@ Old addresses redirect: `/ideas` to `/`, `/deals` to `/new`, `/focus` to `/setti
 | Collectors | Scrubber drops every personal field also when nested, unknown fields are dropped, phone formats in titles, dates and VIN untouched · each connector parses its fixture · price 0/1 · rent against sale · NBG quantity 100, weekend, tomorrow's rate · snapshot only on change and heartbeat, no snapshot for a rate move · bump does not change `first_seen` · focus run with a VIP block and the unchanged stop · sweep cap, rolling start, two sources sharing the cap, scope change · removal only after two complete sweeps or a 404, never after a capped, filtered or failed run · reactivation · rate limiter spacing with a fake clock · 401/403/429/challenge blocks the source and no further request is made |
 | Valuation | Worked example 7.3 · median and percentiles · bands and their limits · widening to neighbours · below minimum gives no amounts · rentals and no-price excluded · outliers · VIN duplicates · costs not set, percentage costs, site-specific cost · verdict table · confidence table · resale time and trend states on day 1 and with history · budget · channels · every rule signal, all/any, unknown data · currency move is not a drop · no repeated deal · Telegram absent, limit, failure with a fake handler, token never in stored text · health alerts |
 | Api | Every endpoint: success, validation, 404 · paging, sort, nulls last · deals grouped by listing · status when empty · worker: due times, order, restart, failing job · origin check · `ContractTests` |
-| web | `npm run build` (type check included), `npm run lint`, `npm test`: every screen in four mock scenarios, changes and their request bodies, formatting, both dictionaries |
+| web | `npm run build` (type check included), `npm run lint`, `npm test`: every screen in four mock scenarios, changes and their request bodies, formatting, no Georgian letters on any screen |
 
 **New in v0.5: what "done" means**
 
@@ -1010,7 +1188,20 @@ Old addresses redirect: `/ideas` to `/`, `/deals` to `/new`, `/focus` to `/setti
 |---|---|
 | Data | **The request of a watched product, a sweep and a live check for laptops, chairs, tires and motorcycles: none, with `categoryUnknown`, while only phones are known; after the category list the right `CatID`, never 69, never without one, and never myparts or myauto · flats: `bina` on ss.ge and type 1 on myhome · Furniture: focus runs take turns, a live check shares its pages, no sweep** · a complete sweep of chairs does not remove sofas · a phone case from an electronics category is stored as goods, `SearchListings` finds it in its node, and a second sighting, with and without a site category, keeps place and kind · a continued site loads its category list at once · "Run now" passes `atOnce` · every run that reads lists has a `category_code` · Every request counts for its kind, also a failed one · **one simulated day of the worker on ss.ge with two watched products: at most 10 requests, focus pages at 3 different times, the rotation advances, a live check at 19:00 still has 4 pages, unused pages go to the rotation after 23:00** (`DailyPagesTests` does it for the numbers alone) · a job without a free page does not start and does not change its time · `nextFocusRunAt` · limit reached: run `DailyLimit`, next day continues at the same page · `rateLimited` and refused are stored differently, nothing resumes by itself · rotation: order, newest page once a day, position after an error, switches above a node, never removes a listing · new site category gets its place by each of the 4 rules · live check: first in the queue, cancels a rotation and queues a cancelled focus run again, stop, progress, known listings continue their history, unknown ones are in no other table, expiry, keep moves them once · **first calculation: after the upgrade the listings have verdicts when the app answers its first request, with the worker off; nothing is calculated when there are some already; a failure does not stop the start** · quantity from the title, never from mymarket's field (its 20 phones) · VIN request holds 11 characters · versions on a changed title or attribute and none otherwise · backup: file, failed program, keeping 14 and one per month, other files untouched · CSV quoting, formula cells, wrong name · the hosted worker starts and runs one job |
 | Advice | Both worked examples of 7.3 · **new costs with `everything = true`: a listing that was not seen again has a new `netProfitGel` and `maxBuyGel`; with `false` it is not touched** · groups without any price say how many and why, on the product page, in a live check and in `/market/groups` · **five own prices of chairs without a name give a range with low confidence, four do not, and another condition or size does not count** · a brand from `category-tree.json` gives a group before any brand is stored · an entered building status alone does not prove a flat, 12 with the same status do · verdict table with every doubt · **a cheap plot and a cheap shop with 15 similar ones are `CheckFirst` without a profit, from ss.ge and, with one and the same building status, from myhome; `goodDeal` fires for both** (`ValuationServiceTests` still expects no `MixedBuildings` for a plot: that is rule version 1) · a plot ignores a saved cost per m² and counts one entered for it, a flat counts both · **1,000 groups of random prices (spread 0.10 to 0.45, 16 to 60 items) give less than 5% `Buy`, without costs and with 10%** · **planted bargains: for spread 0.20 and 0.30 and costs of 0, 5 and 10% some price gives `Buy`**, so the first test cannot pass with "never" · real estate stays at 30%, and nothing is `Buy` at 45% below or more · product page: Vake 2 rooms and Prius 2015-2018 with cleared and uncleared cars show the price of one named group, a price filter does not change it, two districts give none · **a choice with only `Skip`, `Negotiate` and listings without a group returns them in `others`, in that order and one per item, also in a live check that stores nothing** · `judgedCount` without the listings of a group that has no price · live check with the same choices · check-first lists with listings last seen 10 days ago, good deals without them · `goodDeal` for a flat without building status and for goods alike by title, not for a suspicious one or an old ad · first evaluation is `Seen`, later ones `New`, `/deals/seen` · an old `new` deal is in `/deals` · mixed nodes: 400, and `/discover` below them finds cars · one absurd price is never first · a project ad, first floor, low building, mileage · own prices 4 and 5, mixed with collected ones, never in `market_prices` · **own prices of one tire and of sets of four are not mixed, a chair without quantity is one chair, an entered flat in a 2-floor house is not compared with ordinary ones** · groups without a listing and old deal alerts are not shown · goods with and without a model, title signature, broken items · products and their counts · search in both alphabets, link, number · each `EmptyReason` · budget, city, size · live check results are not written · first evaluation sends nothing, the same item twice gives one deal · deleting a rule and a target during an evaluation · 200,000 listings: discovery under 300 ms, a page with 20 changed listings recomputes in seconds |
-| Web | Every screen in every mock scenario and both languages · the number in the header, its list, and 0 after it was opened · "prius", "toyota", "iphone 13" with an empty database end on a page that says why and what works · the tile Vehicles leads to cars · no amount where the API sent null · a product without good deals shows its other offers · the costs dialog names what it changes, and "only for this one" is preselected · the form asks for pieces and for the floors of the building · empty states name the right reason · live check from estimate to keep · 375 px · no forbidden word in `en.ts` and `ka.ts` |
+| Web | Every screen in every mock scenario, without Georgian letters except in titles of the sites · the number in the header, its list, and 0 after it was opened · "prius", "toyota", "iphone 13" with an empty database end on a page that says why and what works · the tile Vehicles leads to cars · no amount where the API sent null · a product without good deals shows its other offers · the costs dialog names what it changes, and "only for this one" is preselected · the form asks for pieces and for the floors of the building · empty states name the right reason · live check from estimate to keep · 375 px · no forbidden word in `en.ts` |
+
+**"Save this page" (4.15): what "done" means**
+
+| Part | Must cover |
+|---|---|
+| Extension (`web/tests`, with `npm test`: `page.js` is run on the page fixtures) | The fixtures of ss.ge and myhome have data but no cards: the test adds made-up cards and says so · the result is equal to `tests/Shared/PageImport/{site}.json`, **which the .NET tests use as the body**, so both sides are tested with the same content · no `FAKE_` value, phone, user id, street, description or photo in what is sent · data without a visible card is not sent, a card without data is sent without data · hidden card, link to another host, two cards of one id, one link around the whole list · amounts: spaces, commas, decimals, `38.000`, m², month, no sign, `1.8 ლ`, "5 days ago" is no rate, and for myauto thousands, "from", two prices with one sign, two numbers in one, a switch for the currency in every order, instalments, customs and down payment on the same line and on the line before or after, an unknown word before the amount · a page older than 30 minutes sends nothing · "I answered wrong" sends exactly the counted listings · myauto: two fuels give none, other lines are not sent · a page without listings · window: titles with HTML are text, nothing is read before the click, Save only after the answer, app not running, app refused, other site |
+| Manifest | Exactly the permissions of 4.15, no content script, no background, the `key` gives the id in `LocalOnly.cs`, no address in the folder but the app, the sites and the links to the terms |
+| Collectors | The price rules 1 to 4 with each reason · the old price on a card does not confirm old data · a wrong "No" is taken back save by save, not what the app saw later · rising prices are seen although the answer was "No" · changed price on the card with old data: `reload` · second save: no snapshot, changed price: `Change`, after 24 hours `Heartbeat` · a collected listing continues with the same id · a card empties no field and gives no version · other currency within 3% is no change · unknown model, "Prius Plus" · rentals · `store: false` leaves every table as it was, also `source_categories` and `catalog_options` · listings that are not on the page stay active, their `missed_sweeps` too · a stopped source stays stopped with the same date, `source_usage` and `sweep_states` unchanged · **no request is sent: the fake network fails every one** · seller data and phones put into every field of the body are in no table, file or log |
+| Valuation | 20 listings of a price page change no normal price, but get a verdict from 15 ordinary ones · ordinary ones older than the window do not count, also when the cheap ones were saved again · a car without the side of the wheel is never `Buy` · detection: rising, falling, random, few prices, paid ads first, the address |
+| Api | The table of origins in 4.15, also the other methods · after "I answered wrong" every number is as before the save · limits: size (real server), number, depth, wrong ids, foreign host, `http`, a link of autopapa to another host · no rate: 409 · after a save the listing is in `/listings` with `savedAt`, health and last reading are unchanged, advice is there after the job · migration with rows in the table: `market_seen_at = last_seen`, all else equal, and the normal prices are equal after the next calculation |
+| Web | `/save-page` at 375 px, "You saved it on ...", the kind `Import` in the log of readings |
+
+Not covered by any test: the real pages. That is the check at the end of 4.15. The way from the window of Chrome to a local server was looked at once by hand (4.15).
 
 `MarketDataTests` covers the shared base: search text, tree file, seeder keeps the user's choices, `ListingSearch` equals `FocusFilters`, `Follows`, one kind per choice, protected history, and the upgrade with rows in the tables, down and up. `SearchChoicesTests`: what typed words lead to, with and without data. `CategoryCoverageTests`: which sites and site categories belong to a place, counts, progress, last reading, sight. `DailyPagesTests`: the parts of a day.
 
@@ -1024,7 +1215,7 @@ Old addresses redirect: `/ideas` to `/`, `/deals` to `/new`, `/focus` to `/setti
 
 ```bash
 source /c/Users/giorg/ge-deal-tools/env.sh
-cd /c/Users/giorg/projects/ge-deal-tracker
+cd /c/Users/giorg/OneDrive/Desktop/Personal/ge-deal-tracker
 
 # PostgreSQL, only if it is not running
 /c/Users/giorg/ge-deal-tools/postgres/pgsql/bin/pg_isready -h 127.0.0.1 -p 5433 || \
@@ -1065,11 +1256,14 @@ Configuration: `.secrets/appsettings.Local.json` (git-ignored) holds `Connection
 - Direct checks exist for myauto only. On the other sites a listing is removed only after complete sweeps on two days.
 - **Land, shops and hotels are never more than "check first"**, on any site. Whether ss.ge or myhome can filter by permitted use or state is (unverified). The customer finds these points in the checklist.
 - ss.ge gives no building status in its lists, so its flats are never more than "check first". Whether its search accepts a filter for the condition is not checked.
-- Not opened by us (unverified): most links of the checklists. US recalls answered 403 and are not built. Geostat publishes its index as XLSX files that were never opened, so there is no reader and the fact says "not checked".
+- Not opened by us (unverified): most links of the checklists. US recalls answered 403 and are not built.
+- The reader of Geostat was built from one release (third quarter of 2026). That the headings and the layout stay the same is (unverified) until January 2027. A change is an error, never a wrong number.
 - Numbers that are our choice and need real sales to check: margin 10%, suspicious from 30% (with costs up to 45%), 12 similar ones, spread 0.40, old ad 90 days, parts of the daily limit.
 - **Looking 3 times a day on ss.ge is slow** for "tell me first". More is only possible with a higher daily limit, and that is the user's decision.
 - The names in `category-tree.json` (about 100 makes, brands and models) are our own list of common ones. A name that is missing still finds its make, or the main categories.
-- The HTTP client sends the browser-like `User-Agent` of the research (`CollectorsRegistration.cs`), except to the two newer sites, which get `PersonalPriceReader/1.0`.
+- The HTTP client sends the browser-like `User-Agent` of the research (`CollectorsRegistration.cs`), except to the two newer sites, NHTSA and Geostat, which get `PersonalPriceReader/1.0`.
 - Terms of use of TNET and ss.ge: not checked (see `PRODUCT.md`).
 - Everything marked (unverified) above, mainly: site parameters for model, district, brand and part make; the id tables of myauto; the meaning of `for_rent`; the currency of myauto's estimate; the cities of mymarket; the currency rule of myparts; the filters of myhome; detail calls of mymarket, myparts, ss.ge and myhome.
 - The PC must be on for collection and backup to run.
+- **"Save this page" was designed without opening a site** (4.15). Open until a person tries it: the visible cards of all sites but autopapa, the data inside the pages of mymarket and myparts, and the addresses of listings on myauto. A site can also change its page at any time. Then the window says that it cannot read it.
+- Found while designing 4.15, not changed: a watched product with a price filter sends that filter to myauto, and its pages count for the normal price. With `market_seen_at` this can be corrected when myauto can be read again.

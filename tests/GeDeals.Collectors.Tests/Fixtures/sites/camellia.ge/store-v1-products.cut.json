@@ -1,0 +1,282 @@
+[
+ {
+  "id": 26672,
+  "name": "სამგლოვიარო გვირგვინი",
+  "slug": "%e1%83%a1%e1%83%90%e1%83%9b%e1%83%92%e1%83%9a%e1%83%9d%e1%83%95%e1%83%98%e1%83%90%e1%83%a0%e1%83%9d-%e1%83%92%e1%83%95%e1%83%98%e1%83%a0%e1%83%92%e1%83%95%e1%83%98%e1%83%9c%e1%83%98-2",
+  "parent": 0,
+  "type": "simple",
+  "variation": "",
+  "permalink": "https://camellia.ge/product/%e1%83%a1%e1%83%90%e1%83%9b%e1%83%92%e1%83%9a%e1%83%9d%e1%83%95%e1%83%98%e1%83%90%e1%83%a0%e1%83%9d-%e1%83%92%e1%83%95%e1%83%98%e1%83%a0%e1%83%92%e1%83%95%e1%83%98%e1%83%9c%e1%83%98-2/",
+  "sku": "",
+  "on_sale": false,
+  "prices": {
+   "price": "150000",
+   "regular_price": "150000",
+   "sale_price": "150000",
+   "price_range": null,
+   "currency_code": "GEL",
+   "currency_symbol": "₾",
+   "currency_minor_unit": 2,
+   "currency_decimal_separator": ".",
+   "currency_thousand_separator": ",",
+   "currency_prefix": "",
+   "currency_suffix": "₾"
+  },
+  "categories": [
+   {
+    "id": 320,
+    "name": "სამგლოვიარო გვირგვინები",
+    "slug": "%e1%83%a1%e1%83%90%e1%83%9b%e1%83%92%e1%83%9a%e1%83%9d%e1%83%95%e1%83%98%e1%83%90%e1%83%a0%e1%83%9d-%e1%83%95%e1%83%94%e1%83%9c%e1%83%9d%e1%83%99%e1%83%98",
+    "link": "https://camellia.ge/product-category/%e1%83%a1%e1%83%90%e1%83%9b%e1%83%92%e1%83%9a%e1%83%9d%e1%83%95%e1%83%98%e1%83%90%e1%83%a0%e1%83%9d-%e1%83%95%e1%83%94%e1%83%9c%e1%83%9d%e1%83%99%e1%83%98/"
+   }
+  ],
+  "tags": [],
+  "brands": [],
+  "attributes": [],
+  "variations": [],
+  "grouped_products": [],
+  "has_options": false,
+  "is_purchasable": true,
+  "is_in_stock": true,
+  "is_on_backorder": true,
+  "low_stock_remaining": null,
+  "stock_availability": {
+   "text": "ხელმისაწვდომია წინასწარი შეკვეთისათვის",
+   "class": "available-on-backorder"
+  },
+  "sold_individually": false,
+  "weight": "",
+  "dimensions": {
+   "length": "",
+   "width": "",
+   "height": ""
+  },
+  "formatted_weight": "არ არის",
+  "formatted_dimensions": "არ არის",
+  "is_password_protected": false
+ },
+ {
+  "id": 26640,
+  "name": "ჰოლანდიური ყვავილების თაიგული",
+  "slug": "%e1%83%97%e1%83%90%e1%83%98%e1%83%92%e1%83%a3%e1%83%9a%e1%83%98",
+  "parent": 0,
+  "type": "simple",
+  "variation": "",
+  "permalink": "https://camellia.ge/product/%e1%83%97%e1%83%90%e1%83%98%e1%83%92%e1%83%a3%e1%83%9a%e1%83%98/",
+  "sku": "T-17",
+  "on_sale": false,
+  "prices": {
+   "price": "40000",
+   "regular_price": "40000",
+   "sale_price": "40000",
+   "price_range": null,
+   "currency_code": "GEL",
+   "currency_symbol": "₾",
+   "currency_minor_unit": 2,
+   "currency_decimal_separator": ".",
+   "currency_thousand_separator": ",",
+   "currency_prefix": "",
+   "currency_suffix": "₾"
+  },
+  "categories": [
+   {
+    "id": 340,
+    "name": "შერეული",
+    "slug": "%e1%83%a8%e1%83%94%e1%83%a0%e1%83%94%e1%83%a3%e1%83%9a%e1%83%98",
+    "link": "https://camellia.ge/product-category/%e1%83%97%e1%83%90%e1%83%98%e1%83%92%e1%83%a3%e1%83%9a%e1%83%98/%e1%83%a8%e1%83%94%e1%83%a0%e1%83%94%e1%83%a3%e1%83%9a%e1%83%98/"
+   }
+  ],
+  "tags": [],
+  "brands": [],
+  "attributes": [],
+  "variations": [],
+  "grouped_products": [],
+  "has_options": false,
+  "is_purchasable": true,
+  "is_in_stock": true,
+  "is_on_backorder": false,
+  "low_stock_remaining": null,
+  "stock_availability": {
+   "text": "",
+   "class": "in-stock"
+  },
+  "sold_individually": false,
+  "weight": "",
+  "dimensions": {
+   "length": "",
+   "width": "",
+   "height": ""
+  },
+  "formatted_weight": "არ არის",
+  "formatted_dimensions": "არ არის",
+  "is_password_protected": false
+ },
+ {
+  "id": 26605,
+  "name": "ჰოლანდიური ყვავილების მიქსი",
+  "slug": "%e1%83%b0%e1%83%9d%e1%83%9a%e1%83%90%e1%83%9c%e1%83%93%e1%83%98%e1%83%a3%e1%83%a0%e1%83%98-%e1%83%a7%e1%83%95%e1%83%90%e1%83%95%e1%83%98%e1%83%9a%e1%83%94%e1%83%91%e1%83%98%e1%83%a1-%e1%83%9b%e1%83%98",
+  "parent": 0,
+  "type": "simple",
+  "variation": "",
+  "permalink": "https://camellia.ge/product/%e1%83%b0%e1%83%9d%e1%83%9a%e1%83%90%e1%83%9c%e1%83%93%e1%83%98%e1%83%a3%e1%83%a0%e1%83%98-%e1%83%a7%e1%83%95%e1%83%90%e1%83%95%e1%83%98%e1%83%9a%e1%83%94%e1%83%91%e1%83%98%e1%83%a1-%e1%83%9b%e1%83%98/",
+  "sku": "T-16",
+  "on_sale": false,
+  "prices": {
+   "price": "35000",
+   "regular_price": "35000",
+   "sale_price": "35000",
+   "price_range": null,
+   "currency_code": "GEL",
+   "currency_symbol": "₾",
+   "currency_minor_unit": 2,
+   "currency_decimal_separator": ".",
+   "currency_thousand_separator": ",",
+   "currency_prefix": "",
+   "currency_suffix": "₾"
+  },
+  "categories": [
+   {
+    "id": 340,
+    "name": "შერეული",
+    "slug": "%e1%83%a8%e1%83%94%e1%83%a0%e1%83%94%e1%83%a3%e1%83%9a%e1%83%98",
+    "link": "https://camellia.ge/product-category/%e1%83%97%e1%83%90%e1%83%98%e1%83%92%e1%83%a3%e1%83%9a%e1%83%98/%e1%83%a8%e1%83%94%e1%83%a0%e1%83%94%e1%83%a3%e1%83%9a%e1%83%98/"
+   }
+  ],
+  "tags": [],
+  "brands": [],
+  "attributes": [],
+  "variations": [],
+  "grouped_products": [],
+  "has_options": false,
+  "is_purchasable": true,
+  "is_in_stock": true,
+  "is_on_backorder": false,
+  "low_stock_remaining": null,
+  "stock_availability": {
+   "text": "",
+   "class": "in-stock"
+  },
+  "sold_individually": false,
+  "weight": "",
+  "dimensions": {
+   "length": "",
+   "width": "",
+   "height": ""
+  },
+  "formatted_weight": "არ არის",
+  "formatted_dimensions": "არ არის",
+  "is_password_protected": false
+ },
+ {
+  "id": 26599,
+  "name": "სამგლოვიარო გვირგვინი",
+  "slug": "%e1%83%a1%e1%83%90%e1%83%9b%e1%83%92%e1%83%9a%e1%83%9d%e1%83%95%e1%83%98%e1%83%90%e1%83%a0%e1%83%9d-%e1%83%92%e1%83%95%e1%83%98%e1%83%a0%e1%83%92%e1%83%95%e1%83%98%e1%83%9c%e1%83%98",
+  "parent": 0,
+  "type": "simple",
+  "variation": "",
+  "permalink": "https://camellia.ge/product/%e1%83%a1%e1%83%90%e1%83%9b%e1%83%92%e1%83%9a%e1%83%9d%e1%83%95%e1%83%98%e1%83%90%e1%83%a0%e1%83%9d-%e1%83%92%e1%83%95%e1%83%98%e1%83%a0%e1%83%92%e1%83%95%e1%83%98%e1%83%9c%e1%83%98/",
+  "sku": "SP-10",
+  "on_sale": false,
+  "prices": {
+   "price": "135000",
+   "regular_price": "135000",
+   "sale_price": "135000",
+   "price_range": null,
+   "currency_code": "GEL",
+   "currency_symbol": "₾",
+   "currency_minor_unit": 2,
+   "currency_decimal_separator": ".",
+   "currency_thousand_separator": ",",
+   "currency_prefix": "",
+   "currency_suffix": "₾"
+  },
+  "categories": [
+   {
+    "id": 320,
+    "name": "სამგლოვიარო გვირგვინები",
+    "slug": "%e1%83%a1%e1%83%90%e1%83%9b%e1%83%92%e1%83%9a%e1%83%9d%e1%83%95%e1%83%98%e1%83%90%e1%83%a0%e1%83%9d-%e1%83%95%e1%83%94%e1%83%9c%e1%83%9d%e1%83%99%e1%83%98",
+    "link": "https://camellia.ge/product-category/%e1%83%a1%e1%83%90%e1%83%9b%e1%83%92%e1%83%9a%e1%83%9d%e1%83%95%e1%83%98%e1%83%90%e1%83%a0%e1%83%9d-%e1%83%95%e1%83%94%e1%83%9c%e1%83%9d%e1%83%99%e1%83%98/"
+   }
+  ],
+  "tags": [],
+  "brands": [],
+  "attributes": [],
+  "variations": [],
+  "grouped_products": [],
+  "has_options": false,
+  "is_purchasable": true,
+  "is_in_stock": true,
+  "is_on_backorder": true,
+  "low_stock_remaining": null,
+  "stock_availability": {
+   "text": "ხელმისაწვდომია წინასწარი შეკვეთისათვის",
+   "class": "available-on-backorder"
+  },
+  "sold_individually": false,
+  "weight": "",
+  "dimensions": {
+   "length": "",
+   "width": "",
+   "height": ""
+  },
+  "formatted_weight": "არ არის",
+  "formatted_dimensions": "არ არის",
+  "is_password_protected": false
+ },
+ {
+  "id": 26585,
+  "name": "სამგლოვიარო კომპოზიცია",
+  "slug": "%e1%83%a1%e1%83%90%e1%83%9b%e1%83%92%e1%83%9a%e1%83%9d%e1%83%95%e1%83%98%e1%83%90%e1%83%a0%e1%83%9d-%e1%83%99%e1%83%9d%e1%83%9b%e1%83%9e%e1%83%9d%e1%83%96%e1%83%98%e1%83%aa%e1%83%98%e1%83%90",
+  "parent": 0,
+  "type": "simple",
+  "variation": "",
+  "permalink": "https://camellia.ge/product/%e1%83%a1%e1%83%90%e1%83%9b%e1%83%92%e1%83%9a%e1%83%9d%e1%83%95%e1%83%98%e1%83%90%e1%83%a0%e1%83%9d-%e1%83%99%e1%83%9d%e1%83%9b%e1%83%9e%e1%83%9d%e1%83%96%e1%83%98%e1%83%aa%e1%83%98%e1%83%90/",
+  "sku": "SP-09",
+  "on_sale": false,
+  "prices": {
+   "price": "65000",
+   "regular_price": "65000",
+   "sale_price": "65000",
+   "price_range": null,
+   "currency_code": "GEL",
+   "currency_symbol": "₾",
+   "currency_minor_unit": 2,
+   "currency_decimal_separator": ".",
+   "currency_thousand_separator": ",",
+   "currency_prefix": "",
+   "currency_suffix": "₾"
+  },
+  "categories": [
+   {
+    "id": 320,
+    "name": "სამგლოვიარო გვირგვინები",
+    "slug": "%e1%83%a1%e1%83%90%e1%83%9b%e1%83%92%e1%83%9a%e1%83%9d%e1%83%95%e1%83%98%e1%83%90%e1%83%a0%e1%83%9d-%e1%83%95%e1%83%94%e1%83%9c%e1%83%9d%e1%83%99%e1%83%98",
+    "link": "https://camellia.ge/product-category/%e1%83%a1%e1%83%90%e1%83%9b%e1%83%92%e1%83%9a%e1%83%9d%e1%83%95%e1%83%98%e1%83%90%e1%83%a0%e1%83%9d-%e1%83%95%e1%83%94%e1%83%9c%e1%83%9d%e1%83%99%e1%83%98/"
+   }
+  ],
+  "tags": [],
+  "brands": [],
+  "attributes": [],
+  "variations": [],
+  "grouped_products": [],
+  "has_options": false,
+  "is_purchasable": true,
+  "is_in_stock": true,
+  "is_on_backorder": true,
+  "low_stock_remaining": null,
+  "stock_availability": {
+   "text": "ხელმისაწვდომია წინასწარი შეკვეთისათვის",
+   "class": "available-on-backorder"
+  },
+  "sold_individually": false,
+  "weight": "",
+  "dimensions": {
+   "length": "",
+   "width": "",
+   "height": ""
+  },
+  "formatted_weight": "არ არის",
+  "formatted_dimensions": "არ არის",
+  "is_password_protected": false
+ }
+]

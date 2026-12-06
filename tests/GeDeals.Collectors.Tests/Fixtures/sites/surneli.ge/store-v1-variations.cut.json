@@ -1,0 +1,112 @@
+[
+ {
+  "id": 13425,
+  "name": "Aquatica",
+  "parent": 11678,
+  "type": "variation",
+  "variation": "აირჩიეთ შესაძენი მოცულობა: 100მლ (სრული ფლაკონი)",
+  "permalink": "https://surneli.ge/sunamo/rayhaan-aquatica/?attribute_%25e1%2583%2590%25e1%2583%2598%25e1%2583%25a0%25e1%2583%25a9%25e1%2583%2598%25e1%2583%2594%25e1%2583%2597-%25e1%2583%25a8%25e1%2583%2594%25e1%2583%25a1%25e1%2583%2590%25e1%2583%25ab%25e1%2583%2594%25e1%2583%259c%25e1%2583%2598-%25e1%2583%259b%25e1%2583%259d%25e1%2583%25aa%25e1%2583%25a3%25e1%2583%259a%25e1%2583%259d%25e1%2583%2591=100%E1%83%9B%E1%83%9A+%28%E1%83%A1%E1%83%A0%E1%83%A3%E1%83%9A%E1%83%98+%E1%83%A4%E1%83%9A%E1%83%90%E1%83%99%E1%83%9D%E1%83%9C%E1%83%98%29",
+  "prices": {
+   "price": "22900",
+   "regular_price": "25000",
+   "sale_price": "22900",
+   "price_range": null,
+   "currency_code": "GEL",
+   "currency_symbol": "₾",
+   "currency_minor_unit": 2,
+   "currency_decimal_separator": ",",
+   "currency_thousand_separator": " ",
+   "currency_prefix": "",
+   "currency_suffix": " ₾"
+  },
+  "is_in_stock": true
+ },
+ {
+  "id": 13415,
+  "name": "Light Blue Eau Intense",
+  "parent": 9038,
+  "type": "variation",
+  "variation": "აირჩიე შესაძენი მოცულობა: 10 მლ (200 შესხურება)",
+  "permalink": "https://surneli.ge/sunamo/light-blue-eau-intense-pour-homme/?attribute_%25e1%2583%2590%25e1%2583%2598%25e1%2583%25a0%25e1%2583%25a9%25e1%2583%2598%25e1%2583%2594-%25e1%2583%25a8%25e1%2583%2594%25e1%2583%25a1%25e1%2583%2590%25e1%2583%25ab%25e1%2583%2594%25e1%2583%259c%25e1%2583%2598-%25e1%2583%259b%25e1%2583%259d%25e1%2583%25aa%25e1%2583%25a3%25e1%2583%259a%25e1%2583%259d%25e1%2583%2591%25e1%2583%2590=10+%E1%83%9B%E1%83%9A+%28200+%E1%83%A8%E1%83%94%E1%83%A1%E1%83%AE%E1%83%A3%E1%83%A0%E1%83%94%E1%83%91%E1%83%90%29",
+  "prices": {
+   "price": "3990",
+   "regular_price": "3990",
+   "sale_price": "3990",
+   "price_range": null,
+   "currency_code": "GEL",
+   "currency_symbol": "₾",
+   "currency_minor_unit": 2,
+   "currency_decimal_separator": ",",
+   "currency_thousand_separator": " ",
+   "currency_prefix": "",
+   "currency_suffix": " ₾"
+  },
+  "is_in_stock": true
+ },
+ {
+  "id": 13414,
+  "name": "Light Blue Eau Intense",
+  "parent": 9038,
+  "type": "variation",
+  "variation": "აირჩიე შესაძენი მოცულობა: 5 მლ (100 შესხურება)",
+  "permalink": "https://surneli.ge/sunamo/light-blue-eau-intense-pour-homme/?attribute_%25e1%2583%2590%25e1%2583%2598%25e1%2583%25a0%25e1%2583%25a9%25e1%2583%2598%25e1%2583%2594-%25e1%2583%25a8%25e1%2583%2594%25e1%2583%25a1%25e1%2583%2590%25e1%2583%25ab%25e1%2583%2594%25e1%2583%259c%25e1%2583%2598-%25e1%2583%259b%25e1%2583%259d%25e1%2583%25aa%25e1%2583%25a3%25e1%2583%259a%25e1%2583%259d%25e1%2583%2591%25e1%2583%2590=5+%E1%83%9B%E1%83%9A+%28100+%E1%83%A8%E1%83%94%E1%83%A1%E1%83%AE%E1%83%A3%E1%83%A0%E1%83%94%E1%83%91%E1%83%90%29",
+  "prices": {
+   "price": "2450",
+   "regular_price": "2450",
+   "sale_price": "2450",
+   "price_range": null,
+   "currency_code": "GEL",
+   "currency_symbol": "₾",
+   "currency_minor_unit": 2,
+   "currency_decimal_separator": ",",
+   "currency_thousand_separator": " ",
+   "currency_prefix": "",
+   "currency_suffix": " ₾"
+  },
+  "is_in_stock": true
+ },
+ {
+  "id": 13413,
+  "name": "Light Blue Eau Intense",
+  "parent": 9038,
+  "type": "variation",
+  "variation": "აირჩიე შესაძენი მოცულობა: 3 მლ (60 შესხურება)",
+  "permalink": "https://surneli.ge/sunamo/light-blue-eau-intense-pour-homme/?attribute_%25e1%2583%2590%25e1%2583%2598%25e1%2583%25a0%25e1%2583%25a9%25e1%2583%2598%25e1%2583%2594-%25e1%2583%25a8%25e1%2583%2594%25e1%2583%25a1%25e1%2583%2590%25e1%2583%25ab%25e1%2583%2594%25e1%2583%259c%25e1%2583%2598-%25e1%2583%259b%25e1%2583%259d%25e1%2583%25aa%25e1%2583%25a3%25e1%2583%259a%25e1%2583%259d%25e1%2583%2591%25e1%2583%2590=3+%E1%83%9B%E1%83%9A+%2860+%E1%83%A8%E1%83%94%E1%83%A1%E1%83%AE%E1%83%A3%E1%83%A0%E1%83%94%E1%83%91%E1%83%90%29",
+  "prices": {
+   "price": "1850",
+   "regular_price": "1850",
+   "sale_price": "1850",
+   "price_range": null,
+   "currency_code": "GEL",
+   "currency_symbol": "₾",
+   "currency_minor_unit": 2,
+   "currency_decimal_separator": ",",
+   "currency_thousand_separator": " ",
+   "currency_prefix": "",
+   "currency_suffix": " ₾"
+  },
+  "is_in_stock": true
+ },
+ {
+  "id": 13412,
+  "name": "Light Blue Eau Intense",
+  "parent": 9038,
+  "type": "variation",
+  "variation": "აირჩიე შესაძენი მოცულობა: 2 მლ (40 შესხურება)",
+  "permalink": "https://surneli.ge/sunamo/light-blue-eau-intense-pour-homme/?attribute_%25e1%2583%2590%25e1%2583%2598%25e1%2583%25a0%25e1%2583%25a9%25e1%2583%2598%25e1%2583%2594-%25e1%2583%25a8%25e1%2583%2594%25e1%2583%25a1%25e1%2583%2590%25e1%2583%25ab%25e1%2583%2594%25e1%2583%259c%25e1%2583%2598-%25e1%2583%259b%25e1%2583%259d%25e1%2583%25aa%25e1%2583%25a3%25e1%2583%259a%25e1%2583%259d%25e1%2583%2591%25e1%2583%2590=2+%E1%83%9B%E1%83%9A+%2840+%E1%83%A8%E1%83%94%E1%83%A1%E1%83%AE%E1%83%A3%E1%83%A0%E1%83%94%E1%83%91%E1%83%90%29",
+  "prices": {
+   "price": "1300",
+   "regular_price": "1300",
+   "sale_price": "1300",
+   "price_range": null,
+   "currency_code": "GEL",
+   "currency_symbol": "₾",
+   "currency_minor_unit": 2,
+   "currency_decimal_separator": ",",
+   "currency_thousand_separator": " ",
+   "currency_prefix": "",
+   "currency_suffix": " ₾"
+  },
+  "is_in_stock": true
+ }
+]

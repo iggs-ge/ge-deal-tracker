@@ -68,6 +68,7 @@ export function makeNodes(sources: SourceDto[], listings: ListingSummaryDto[], o
         percent: read ? 11.2 : null,
         daysForFullPass: read && !stopped ? 15 : null,
         lastReadAt: read ? here.map((l) => l.lastSeen).toSorted().at(-1)! : null,
+        savedAt: here.map((l) => (l.sourceCode === sourceCode && l.savedAt) || '').toSorted().at(-1) || null,
         lastFullPassAt: null,
         widerCode: null,
       }
@@ -76,8 +77,8 @@ export function makeNodes(sources: SourceDto[], listings: ListingSummaryDto[], o
       code: place.seed.code,
       parentCode: place.parent?.seed.code ?? null,
       category: place.category,
+      label: place.seed.en,
       labelKa: place.seed.ka,
-      labelEn: place.seed.en,
       size: place.size,
       mixed: place.below.some((x) => x.category !== place.category),
       sight: here.length > 0 ? 'partly' : 'notYet',
@@ -134,23 +135,23 @@ export function searchTree(text: string, catalog: CatalogDto): { choices: Produc
 
 // ---- checklists: the points of Checklists.cs that the screens need ----
 
-const item = (code: string, labelKa: string, labelEn: string, url: string | null = null): ChecklistItemDto => ({ code, labelKa, labelEn, url, result: null, checkedAt: null })
-const noPrepay = item('noPrepay', 'ნახვამდე ფულს არ ვრიცხავ', 'I send no money before I see it')
+const item = (code: string, label: string, url: string | null = null): ChecklistItemDto => ({ code, label, url, result: null, checkedAt: null })
+const noPrepay = item('noPrepay', 'I send no money before I see it')
 
 export function checklistFor(category: string, categoryCode: string | null): ChecklistItemDto[] {
   if (category === 'cars')
     return [
-      item('vin', 'VIN კოდი მანქანაზე და საბუთებში ერთნაირია', 'The VIN on the car and in the papers is the same'),
-      item('customs', 'განბაჟება შემოწმებულია', 'Customs clearance is checked', 'https://www.rs.ge'),
-      item('mileage', 'გარბენი ჰგავს მანქანის მდგომარეობას', 'The mileage fits the condition of the car'),
+      item('vin', 'The VIN on the car and in the papers is the same'),
+      item('customs', 'Customs is cleared', 'https://www.rs.ge'),
+      item('mileage', 'The mileage fits the condition of the car'),
       noPrepay,
     ]
   if (category === 'real_estate')
     return [
-      item('owner', 'ამონაწერში მესაკუთრე ის არის, ვინც ყიდის', 'The owner in the registry extract is the person who sells', 'https://napr.gov.ge'),
-      ...(categoryCode === 'land' ? [item('use', 'ვიცი, რისი აშენება შეიძლება', 'I know what may be built there', 'https://maps.gov.ge')] : [item('condition', 'რემონტის მდგომარეობა და ღირებულება ვიცი', 'I know the condition and what the repair will cost')]),
+      item('owner', 'The owner in the registry extract is the person who sells', 'https://napr.gov.ge'),
+      ...(categoryCode === 'land' ? [item('use', 'I know what may be built there', 'https://maps.gov.ge')] : [item('condition', 'I know the condition and what the repair will cost')]),
       noPrepay,
     ]
-  if (categoryCode === 'tires' || categoryCode === 'rims') return [item('size', 'ზომა ჩემს მანქანას ერგება', 'The size fits the car'), item('count', 'ვიცი, ფასი ერთის არის თუ კომპლექტის', 'I know if the price is for one or for the set'), noPrepay]
-  return [item('seen', 'ნივთი თვითონ ვნახე', 'I have seen the item myself'), item('defects', 'ნაკლი შევამოწმე', 'I have checked it for defects'), noPrepay]
+  if (categoryCode === 'tires' || categoryCode === 'rims') return [item('size', 'The size fits the car'), item('count', 'I know if the price is for one or for the set'), noPrepay]
+  return [item('seen', 'I have seen the item myself'), item('defects', 'I have checked it for defects'), noPrepay]
 }

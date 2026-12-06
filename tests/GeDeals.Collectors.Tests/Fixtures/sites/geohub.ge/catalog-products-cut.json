@@ -1,0 +1,165 @@
+[
+ {
+  "id": "dff72ff1-b30a-48be-a00a-ec4bb6bd62ce",
+  "vendor_id": "1c1cf363-0ac5-4e2c-902c-ef9dfa750a4f",
+  "name": "არაქისის კარაქი 250გ",
+  "price": 899,
+  "unit": "ქილა",
+  "product_code": "V012-P01",
+  "tags": [
+   "ბუნებრივი",
+   "Peanut",
+   "კარაქი"
+  ],
+  "in_stock": true,
+  "sort_order": 1,
+  "external_url": "https://peanut.ge/products/araqisis_karaqi_250g"
+ },
+ {
+  "id": "01f05d5f-2790-432a-8e84-acbbbe7c498f",
+  "vendor_id": "eb8753ce-705c-4b63-a3f3-af78a923d02f",
+  "name": "ვაშლის ძმარი 0.5ლ (მინის ბოთლი)",
+  "price": 1000,
+  "unit": "ბოთლი",
+  "product_code": "V011-P01",
+  "tags": [
+   "ბუნებრივი",
+   "ვინ ეგარი",
+   "ლეჩხუმი",
+   "ძმარი"
+  ],
+  "in_stock": true,
+  "sort_order": 1,
+  "external_url": "https://www.vinegar.ge/product/1"
+ },
+ {
+  "id": "f9579b50-7010-4d8a-ab1e-18bfb6c77a89",
+  "vendor_id": "a81d5ad7-c159-46d0-8062-93208c8f7447",
+  "name": "მიწის თხილი 100გ",
+  "price": 120,
+  "unit": "შეფუთვა",
+  "product_code": "V009-P01",
+  "tags": [
+   "ბუნებრივი",
+   "ონისი",
+   "თხილეული"
+  ],
+  "in_stock": true,
+  "sort_order": 1,
+  "external_url": "https://onisi.ge/products/arakisi"
+ },
+ {
+  "id": "ac9a0c6f-8e92-421f-8510-d27296235d43",
+  "vendor_id": "1c1cf363-0ac5-4e2c-902c-ef9dfa750a4f",
+  "name": "არაქისის კარაქი 500გ",
+  "price": 1699,
+  "unit": "ქილა",
+  "product_code": "V012-P02",
+  "tags": [
+   "ბუნებრივი",
+   "Peanut",
+   "კარაქი"
+  ],
+  "in_stock": true,
+  "sort_order": 2,
+  "external_url": "https://peanut.ge/products/araqisis_karaqi_500g"
+ },
+ {
+  "id": "1dfd6f21-a8cf-46b0-bc21-1097bf49a7f1",
+  "vendor_id": "eb8753ce-705c-4b63-a3f3-af78a923d02f",
+  "name": "ჩამოსასხმელი ვაშლის ძმარი 1ლ",
+  "price": 1500,
+  "unit": "ბოთლი",
+  "product_code": "V011-P02",
+  "tags": [
+   "ბუნებრივი",
+   "ვინ ეგარი",
+   "ლეჩხუმი",
+   "ძმარი"
+  ],
+  "in_stock": true,
+  "sort_order": 2,
+  "external_url": "https://www.vinegar.ge/product/2"
+ },
+ {
+  "id": "6c2bd049-9756-48bd-8e4f-1a23a245efc5",
+  "vendor_id": "a81d5ad7-c159-46d0-8062-93208c8f7447",
+  "name": "ბლანშირებული მიწის თხილი 100გ",
+  "price": 160,
+  "unit": "შეფუთვა",
+  "product_code": "V009-P02",
+  "tags": [
+   "ბუნებრივი",
+   "ონისი",
+   "თხილეული"
+  ],
+  "in_stock": true,
+  "sort_order": 2,
+  "external_url": "https://onisi.ge/products/araqisi"
+ },
+ {
+  "id": "0c63fa82-7c75-4801-b7d3-423500901ecc",
+  "vendor_id": "1c1cf363-0ac5-4e2c-902c-ef9dfa750a4f",
+  "name": "ნუშის კარაქი 250გ",
+  "price": 1699,
+  "unit": "ქილა",
+  "product_code": "V012-P03",
+  "tags": [
+   "ბუნებრივი",
+   "Peanut",
+   "კარაქი"
+  ],
+  "in_stock": true,
+  "sort_order": 3,
+  "external_url": "https://peanut.ge/products/nushis_karaqi_250"
+ },
+ {
+  "id": "bc109ae4-311b-406b-8793-2682cb487868",
+  "vendor_id": "eb8753ce-705c-4b63-a3f3-af78a923d02f",
+  "name": "ვაშლის ძმარი თაფლით",
+  "price": 1500,
+  "unit": "ბოთლი",
+  "product_code": "V011-P03",
+  "tags": [
+   "ბუნებრივი",
+   "ვინ ეგარი",
+   "ლეჩხუმი",
+   "ძმარი"
+  ],
+  "in_stock": true,
+  "sort_order": 3,
+  "external_url": "https://www.vinegar.ge/product/3"
+ },
+ {
+  "id": "08a70686-884f-4526-b283-d511f5daaabf",
+  "vendor_id": "a81d5ad7-c159-46d0-8062-93208c8f7447",
+  "name": "მოხალული მიწის თხილი მარილიანი 100გ",
+  "price": 200,
+  "unit": "შეფუთვა",
+  "product_code": "V009-P03",
+  "tags": [
+   "ბუნებრივი",
+   "ონისი",
+   "თხილეული"
+  ],
+  "in_stock": true,
+  "sort_order": 3,
+  "external_url": "https://onisi.ge/products/miwis-txili"
+ },
+ {
+  "id": "665b2b40-2b07-4cf2-a725-408e7ba09386",
+  "vendor_id": "a81d5ad7-c159-46d0-8062-93208c8f7447",
+  "name": "ქართული ნუში 100გ",
+  "price": 270,
+  "unit": "შეფუთვა",
+  "product_code": "V009-P04",
+  "tags": [
+   "ბუნებრივი",
+   "ონისი",
+   "თხილეული"
+  ],
+  "in_stock": true,
+  "sort_order": 4,
+  "external_url": "https://onisi.ge/products/kartuli-nushi"
+ }
+]

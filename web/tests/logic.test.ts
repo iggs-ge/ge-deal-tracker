@@ -1,25 +1,21 @@
 import { describe, expect, test } from 'vitest'
+import { readFileSync } from 'node:fs'
 import { createMock } from '../dev/mock'
-import type { CatalogDto, CategoryTreeDto, SnapshotDto } from '../src/api/types'
-import { translate, type Key, type Params } from '../src/i18n/dictionary'
+import type { CatalogDto, CategoryTreeDto, ListingSummaryDto, SnapshotDto } from '../src/api/types'
+import { translate, type Key } from '../src/i18n/dictionary'
 import { en } from '../src/i18n/en'
-import { ka } from '../src/i18n/ka'
 import { describeFilters, isReversed, setFilter } from '../src/lib/filters'
-import { createFormat, parseNumber, today } from '../src/lib/format'
+import { createFormat, isThousandsWithPoints, parseNumber, today } from '../src/lib/format'
 import { fromQuery, isNeeded, needsQuantity, toQuery } from '../src/lib/item'
 import { found, normalize, romanize } from '../src/lib/latin'
-import { groupName, isWebUrl, priceSeries, rulerPositions } from '../src/lib/listing'
+import { attributeFacts, isWebUrl, listingName, priceSeries, rulerPositions, siteTitle } from '../src/lib/listing'
 import { checkPath, fieldsFor, nodePath, productPath, queryName, readFilters } from '../src/lib/products'
 import { describeReason, describeRule } from '../src/lib/rules'
 import { niceTicks } from '../src/lib/ticks'
 
-const tEn = (key: Key, params?: Params) => translate('en', key, params)
-const tKa = (key: Key, params?: Params) => translate('ka', key, params)
-const fEn = createFormat('en', tEn)
-const fKa = createFormat('ka', tKa)
+const f = createFormat(translate)
 const nb = '\u00a0'
-const names = (text: string) => [...new Set([...text.matchAll(/\{(\w+)/g)].map((m) => m[1]))].filter((x) => x !== 'n')
-const label = (x: { labelEn: string }) => x.labelEn
+const pairs = (file: string, pair: RegExp) => [...readFileSync(file, 'utf8').matchAll(pair)].map((x) => `${x[1]}=${x[2]}`).toSorted()
 const snapshot = (seenAt: string, priceGel: number | null, status: SnapshotDto['status'] = 'active'): SnapshotDto => ({
   seenAt,
   reason: 'change',
@@ -33,51 +29,42 @@ const snapshot = (seenAt: string, priceGel: number | null, status: SnapshotDto['
 })
 
 describe('dictionary', () => {
-  test.each(Object.keys(en) as Key[])('%s uses the same values in both languages', (key) => {
-    expect(names(ka[key]).toSorted()).toEqual(names(en[key]).toSorted())
-  })
-
   test('plural and values', () => {
-    expect(tEn('status.listings', { n: 1, count: '1' })).toBe('1 listing collected')
-    expect(tEn('status.listings', { n: 1200, count: '1,200' })).toBe('1,200 listings collected')
-    expect(tKa('time.day', { n: 3 })).toBe('3 დღე')
+    expect(translate('status.listings', { n: 1, count: '1' })).toBe('1 listing collected')
+    expect(translate('status.listings', { n: 1200, count: '1,200' })).toBe('1,200 listings collected')
   })
 })
 
 /** Words of statistics and of the code. The customer never asked for them. */
 describe('plain words', () => {
   const EN = /\b(median|comparables?|confidence|score|focus target|rule fired|groups?|sweep|segment|valuation|flips?|arbitrage|liquidity)\b/i
-  const KA = /მედიანა|სანდოობა|ქულა|ჯგუფ|გარიგებ|სეგმენტ/
   test.each(Object.keys(en) as Key[])('%s', (key) => {
     expect(en[key].replace(/\{[^}]*\}/g, '')).not.toMatch(EN)
-    expect(ka[key].replace(/\{[^}]*\}/g, '')).not.toMatch(KA)
   })
 })
 
 describe('format', () => {
   test('money', () => {
-    expect(fEn.gel(17_500.4)).toBe(`17,500${nb}₾`)
-    expect(fKa.gel(17_500)).toBe(`17${nb}500${nb}₾`)
-    expect(fEn.money(-1200, 'USD')).toBe('−$1,200')
-    expect(fEn.gel(12.5)).toBe(`12.5${nb}₾`)
-    expect(fKa.gel(12.5)).toBe(`12,5${nb}₾`)
-    expect(fEn.signedGel(1700)).toBe(`+1,700${nb}₾`)
-    expect(fEn.gel(-0.001)).toBe(`0${nb}₾`)
+    expect(f.gel(17_500.4)).toBe(`17,500${nb}₾`)
+    expect(f.money(-1200, 'USD')).toBe('−$1,200')
+    expect(f.gel(12.5)).toBe(`12.5${nb}₾`)
+    expect(f.signedGel(1700)).toBe(`+1,700${nb}₾`)
+    expect(f.gel(-0.001)).toBe(`0${nb}₾`)
+    expect(f.price(1499.99)).toBe(`1,499.99${nb}₾`)
   })
 
   test('dates are Tbilisi dates', () => {
-    expect(fEn.dateTime('2026-12-02T21:30:00Z')).toBe('3 Dec 2026, 01:30')
-    expect(fKa.date('2026-12-02T10:00:00Z')).toBe('2 დეკ 2026')
-    expect(fEn.day('2026-12-02')).toBe('2 Dec 2026')
+    expect(f.dateTime('2026-12-02T21:30:00Z')).toBe('3 Dec 2026, 01:30')
+    expect(f.day('2026-12-02')).toBe('2 Dec 2026')
     expect(today(Date.parse('2026-12-02T20:30:00Z'))).toBe('2026-12-03')
   })
 
   test('relative time', () => {
     const now = Date.parse('2026-12-02T12:00:00Z')
-    expect(fEn.relative('2026-12-02T11:55:00Z', now)).toBe('5 min ago')
-    expect(fEn.relative('2026-12-02T14:00:00Z', now)).toBe('in 2 h')
-    expect(fEn.relative('2026-12-01T11:00:00Z', now)).toBe('1 day ago')
-    expect(fEn.relative('2026-11-01T12:00:00Z', now)).toBe('1 Nov 2026')
+    expect(f.relative('2026-12-02T11:55:00Z', now)).toBe('5 min ago')
+    expect(f.relative('2026-12-02T14:00:00Z', now)).toBe('in 2 h')
+    expect(f.relative('2026-12-01T11:00:00Z', now)).toBe('1 day ago')
+    expect(f.relative('2026-11-01T12:00:00Z', now)).toBe('1 Nov 2026')
   })
 
   test.each([
@@ -91,6 +78,16 @@ describe('format', () => {
     ['abc', Number.NaN],
     ['1-2', Number.NaN],
   ])('parseNumber(%j)', (text, expected) => expect(parseNumber(text)).toEqual(expected))
+
+  test.each([
+    ['140.000', true],
+    ['1.250.000', true],
+    [' -2.500 ', true],
+    ['140.5', false],
+    ['0.500', false],
+    ['1400.000', false],
+    ['140,000', false],
+  ])('a point before three digits has two meanings: %j', (text, expected) => expect(isThousandsWithPoints(text)).toBe(expected))
 })
 
 describe('filters', () => {
@@ -110,7 +107,7 @@ describe('filters', () => {
 
   test('summary in field order', () => {
     const filters = { customsCleared: { is: true }, price: { max: 25_000, currency: 'USD' }, year: { min: 2018, max: 2022 }, fuel: { in: ['hybrid'] }, mileage: { min: 1000 } }
-    expect(describeFilters(filters, cars, tEn, fEn, label).map((x) => `${x.label}: ${x.text}`)).toEqual([
+    expect(describeFilters(filters, cars, translate, f).map((x) => `${x.label}: ${x.text}`)).toEqual([
       'Year: 2018–2022',
       'Price: up to $25,000',
       'Fuel: Hybrid',
@@ -134,35 +131,58 @@ describe('rules and reasons', () => {
       { signal: 'belowMarketPct' as const, value: 12 },
       { signal: 'priceDropCount' as const, value: 2, days: 14 },
     ]
-    expect(describeRule({ match: 'all', conditions }, tEn, fEn)).toBe('At least 12% below the normal price and price dropped at least 2 times in 14 days')
-    expect(describeRule({ match: 'any', conditions }, tKa, fKa)).toContain(' ან ')
+    expect(describeRule({ match: 'all', conditions }, translate, f)).toBe('At least 12% below the normal price and price dropped at least 2 times in 14 days')
+    expect(describeRule({ match: 'any', conditions }, translate, f)).toContain(' or ')
   })
 
   test('reasons come from the numbers, the server text is the fallback', () => {
-    expect(describeReason({ ...reason, signal: 'belowMarketPct', value: 17.5, comparables: 38 }, tEn, fEn)).toBe('17.5% below 38 similar listings')
-    expect(describeReason({ ...reason, signal: 'belowMarketPct', value: 17.5 }, tEn, fEn)).toBe('17.5% below the normal price')
-    expect(describeReason({ ...reason, signal: 'belowMarketPct' }, tEn, fEn)).toBe('server text')
-    expect(describeReason({ ...reason, signal: 'minNetProfitGel', value: 1700 }, tEn, fEn)).toBe(`Expected profit 1,700${nb}₾`)
-    expect(describeReason({ ...reason, signal: 'belowSiteEstimate' }, tKa, fKa)).toBe('საიტის საკუთარ შეფასებაზე იაფია')
+    expect(describeReason({ ...reason, signal: 'belowMarketPct', value: 17.5, comparables: 38 }, translate, f)).toBe('17.5% below 38 similar listings')
+    expect(describeReason({ ...reason, signal: 'belowMarketPct', value: 17.5 }, translate, f)).toBe('17.5% below the normal price')
+    expect(describeReason({ ...reason, signal: 'belowMarketPct' }, translate, f)).toBe('server text')
+    expect(describeReason({ ...reason, signal: 'minNetProfitGel', value: 1700 }, translate, f)).toBe(`Expected profit 1,700${nb}₾`)
+    expect(describeReason({ ...reason, signal: 'belowSiteEstimate' }, translate, f)).toBe(translate('reason.belowSiteEstimate'))
   })
 })
 
-describe('group names', () => {
-  const { categories } = createMock('full').handle('GET', '/api/catalog').body as CatalogDto
-  const of = (code: string) => categories.find((c) => c.code === code)
+describe('names of listings', () => {
+  const mock = createMock('full')
+  const { categories } = mock.handle('GET', '/api/catalog').body as CatalogDto
+  const { nodes } = mock.handle('GET', '/api/categories').body as CategoryTreeDto
+  const nothing = { propertyType: null, rooms: null, district: null, make: null, brand: null, model: null, year: null, size: null, storageGb: null }
+  // The same cases as ListingName.cs: Latin titles stay, the rest is named by its facts.
   test.each([
-    ['real_estate', 'თბილისი, ვაკე, 2-room flat, 60-79 m²', 'თბილისი, ვაკე, 2-⁠ოთახიანი ბინა, 60-79 მ²', 'Tbilisi, Vake, 2-room flat, 60-79 m²'], // the dictionary keeps "2-" and the word together
-    ['real_estate', 'თბილისი, წყნეთი, land, 600-999 m²', 'თბილისი, წყნეთი, მიწის ნაკვეთი, 600-999 მ²', 'Tbilisi, Tsqneti, land, 600-999 m²'],
-    ['cars', 'Toyota Prius 2016, 1.8 l, hybrid, automatic, customs not cleared', 'Toyota Prius 2016, 1.8 ლ, ჰიბრიდი, ავტომატიკა, განუბაჟებელი', 'Toyota Prius 2016, 1.8 l, hybrid, automatic, customs not cleared'],
-    ['cars', 'Nissan Note 2005, petrol, customs cleared, right-hand drive', 'Nissan Note 2005, ბენზინი, განბაჟებული, მარჯვენა საჭე', 'Nissan Note 2005, petrol, customs cleared, right-hand drive'],
-    ['general', 'Michelin, 205/55 R16, used, 4 pieces', 'Michelin, 205/55 R16, მეორადი, 4 ცალი', 'Michelin, 205/55 R16, used, 4 pieces'],
-    ['general', 'Michelin, used, 1 piece', 'Michelin, მეორადი, 1 ცალი', 'Michelin, used, 1 piece'],
-    ['general', 'Michelin, used, number of pieces not said', 'Michelin, მეორადი, რაოდენობა არ წერია', 'Michelin, used, number of pieces not said'],
-    ['electronics', 'Apple iPhone 13, 128 GB, for parts', 'Apple iPhone 13, 128 GB, ნაწილებად', 'Apple iPhone 13, 128 GB, for parts'],
-  ])('%s in both languages', (code, name, expected, english) => {
-    expect(groupName(name, of(code), 'ka', tKa, fKa)).toBe(expected)
-    expect(groupName(name, of(code), 'en', tEn, fEn)).toBe(english)
-    expect(groupName(name, undefined, 'ka', tKa, fKa)).toContain(name.split(', ')[0])
+    ['real_estate', 'flats', 'იყიდება ბინა', 61, { propertyType: 'flat', rooms: 2, district: 'ვაკე' }, '2-room flat, 61 m², Vake', null],
+    ['real_estate', 'flats', 'იყიდება ბინა', null, {}, 'Flats', 'იყიდება ბინა'],
+    ['general', 'tires', 'Michelin 205/55 R16', null, { size: '205/55 R16' }, 'Michelin 205/55 R16', null],
+    ['general', 'tires', 'საბურავები', null, { brand: 'Michelin', size: '205/55 R16' }, 'Tires, Michelin, 205/55 R16', 'საბურავები'],
+    ['cars', 'cars', 'ტოიოტა', null, { make: 'Toyota', model: 'Prius', year: 2016 }, 'Toyota Prius 2016', 'ტოიოტა'],
+    ['electronics', 'phones', 'ტელეფონი', null, { storageGb: 128 }, 'Mobile phones, 128 GB', 'ტელეფონი'],
+    // The same cases as in MarketDataTests.cs.
+    ['general', 'chairs', 'იყიდება სკამი', null, {}, 'Chairs', 'იყიდება სკამი'],
+    ['general', 'furniture', 'იყიდება სკამები', null, {}, 'Chairs', 'იყიდება სკამები'],
+    ['general', 'furniture', 'საწოლი მატრასით', null, {}, 'Beds and mattresses', 'საწოლი მატრასით'],
+    ['general', 'furniture', 'სავარძელი', null, {}, 'Sofas and armchairs', 'სავარძელი'],
+    ['general', 'furniture', 'ავეჯი დასამზადებლად', null, {}, 'Furniture', 'ავეჯი დასამზადებლად'],
+    ['general', 'furniture', 'სარკე', null, {}, 'Something in Furniture', 'სარკე'],
+    ['general', 'furniture', 'იუგოსლავიის რბილი ავეჯი სამეული-ოთხეული: დივანი, ორი (2) სავარძელი, ჟურნალის მაგიდა ყავის მაგიდა', null, {}, 'Furniture', 'იუგოსლავიის რბილი ავეჯი სამეული-ოთხეული: დივანი, ორი (2) სავარძელი, ჟურნალის მაგიდა ყავის მაგიდა'],
+    ['general', 'furniture', 'ორი (2) სავარძელი და ჟურნალის მაგიდა', null, {}, 'Something in Furniture', 'ორი (2) სავარძელი და ჟურნალის მაგიდა'],
+    ['general', 'furniture', 'საძინებელი გარნიტური კომპლექტი პუფი რბილი სკამი', null, {}, 'Something in Furniture', 'საძინებელი გარნიტური კომპლექტი პუფი რბილი სკამი'],
+    ['general', 'appliances', 'მაცივარი Samsung', null, {}, 'Fridges and freezers', 'მაცივარი Samsung'],
+    ['general', 'washing-machines', 'ფილტრი', null, {}, 'Something in Washing machines and dryers', 'ფილტრი'],
+    ['general', 'chairs', 'Стул', null, {}, 'Something in Chairs', 'Стул'],
+    ['general', 'other', 'სარკე', null, {}, 'Other goods', 'სარკე'],
+    ['general', null, 'სარკე', null, {}, 'Other goods', 'სარკე'],
+  ])('%s, %s, %s', (code, categoryCode, title, areaM2, attributes, expected, shownTitle) => {
+    const listing = { category: code, categoryCode, title, areaM2, city: 'თბილისი', attributes: { ...nothing, ...attributes } } as unknown as ListingSummaryDto
+    const name = listingName(listing, nodes, categories.find((c) => c.code === code), translate, f)
+    expect(name).toBe(expected)
+    expect(siteTitle(listing, name)).toBe(shownTitle)
+  })
+
+  test('the facts do not repeat the place in the words of the site', () => {
+    const attributes = { ...nothing, quantity: null, subcategory: 'სკამები', condition: 'used' } as unknown as ListingSummaryDto['attributes']
+    const facts = attributeFacts(attributes, categories.find((c) => c.code === 'general'), translate, f)
+    expect(facts.map((x) => x.key)).toEqual(['condition'])
   })
 })
 
@@ -218,6 +238,18 @@ describe('both alphabets', () => {
   })
 
   test('place names in English', () => expect(romanize('დიდი დიღომი')).toBe('Didi Dighomi'))
+  test.each([
+    ['გერმანია', 'Germany'],
+    ['გზაში საქ.-სკენ', 'On the way to Georgia'],
+    ['ფოთის გეზ-ი', 'Poti free zone'],
+    ['ვაკე, სხვა', 'Vake, Other'],
+  ])('countries of myauto.ge: %s', (value, expected) => expect(romanize(value)).toBe(expected))
+  test('the table of countries is the same as in the server', () => {
+    const server = pairs('../src/GeDeals.Core/Catalog/SearchText.cs', /\["([^"]{2,})"\] = "([^"]+)"/g)
+    expect(server.length).toBeGreaterThan(20)
+    expect(pairs('src/lib/latin.ts', /'?([ა-ჰ][ა-ჰ .-]+?)'?: '([A-Z][^']+)'/g)).toEqual(server)
+  })
+  test('names of groups', () => expect(romanize('თბილისი, ვაკე, 2-room flat, 60-79 m²')).toBe('Tbilisi, Vake, 2-room flat, 60-79 m²'))
 })
 
 describe('products', () => {
@@ -226,7 +258,7 @@ describe('products', () => {
   const { nodes } = mock.handle('GET', '/api/categories').body as CategoryTreeDto
   const node = (code: string) => nodes.find((x) => x.code === code)!
   const category = (code: string) => categories.find((x) => x.code === node(code).category)!
-  const nameOf = (code: string, filters: Parameters<typeof productPath>[0]['filters']) => queryName({ categoryCode: code, filters }, node(code), category(code), tEn, fEn, label)
+  const nameOf = (code: string, filters: Parameters<typeof productPath>[0]['filters']) => queryName({ categoryCode: code, filters }, node(code), category(code), translate, f)
 
   const keys = (code: string) => fieldsFor(code, category(code)).map((x) => x.key)
 

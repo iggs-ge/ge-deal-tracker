@@ -1,0 +1,153 @@
+{
+ "url": "https://autopapa.ge/ge/usd/search?order=date_desc&page=2",
+ "store": false,
+ "pricePage": null,
+ "items": [
+  {
+   "id": "900001",
+   "shown": [
+    {
+     "amount": 38000,
+     "currency": "USD",
+     "per": null
+    }
+   ],
+   "data": {
+    "id": "900001",
+    "cleared": false,
+    "rightHand": false,
+    "top": false,
+    "city": "რუსთავი",
+    "name": "Toyota 4runner 2023",
+    "url": "https://autopapa.ge/ge/toyota/4runner/900001",
+    "brand": {
+     "name": "Toyota"
+    },
+    "model": "4runner",
+    "vehicleModelDate": "2023",
+    "mileageFromOdometer": {
+     "value": 12800
+    },
+    "vehicleEngine": {
+     "engineDisplacement": {
+      "value": 4
+     }
+    },
+    "fuelType": "ბენზინზე",
+    "vehicleTransmission": "ავტომატიკა",
+    "offers": {
+     "price": 38000,
+     "priceCurrency": "USD"
+    }
+   },
+   "facts": null
+  },
+  {
+   "id": "900002",
+   "shown": [
+    {
+     "amount": 2750,
+     "currency": "USD",
+     "per": null
+    }
+   ],
+   "data": {
+    "id": "900002",
+    "cleared": true,
+    "rightHand": true,
+    "top": false,
+    "city": "რუსთავი",
+    "name": "Nissan Note 2005",
+    "url": "https://autopapa.ge/ge/nissan/note/900002",
+    "brand": {
+     "name": "Nissan"
+    },
+    "model": "Note",
+    "vehicleModelDate": "2005",
+    "mileageFromOdometer": {
+     "value": 189000
+    },
+    "vehicleEngine": {
+     "engineDisplacement": {
+      "value": 1.5
+     }
+    },
+    "fuelType": "ბენზინზე",
+    "vehicleTransmission": "ავტომატიკა",
+    "offers": {
+     "price": 2750,
+     "priceCurrency": "USD"
+    }
+   },
+   "facts": null
+  },
+  {
+   "id": "900003",
+   "shown": [
+    {
+     "amount": 29000,
+     "currency": "USD",
+     "per": null
+    }
+   ],
+   "data": {
+    "id": "900003",
+    "cleared": false,
+    "rightHand": false,
+    "top": false,
+    "city": "რუსთავი",
+    "name": "Toyota Highlander 2021",
+    "url": "https://autopapa.ge/ge/toyota/highlander/900003",
+    "brand": {
+     "name": "Toyota"
+    },
+    "model": "Highlander",
+    "vehicleModelDate": "2021",
+    "mileageFromOdometer": {
+     "value": 262400
+    },
+    "vehicleEngine": {
+     "engineDisplacement": {
+      "value": 2.5
+     }
+    },
+    "fuelType": "ჰიბრიდი",
+    "vehicleTransmission": "ავტომატიკა",
+    "offers": {
+     "price": 29000,
+     "priceCurrency": "USD"
+    }
+   },
+   "facts": null
+  },
+  {
+   "id": "900004",
+   "shown": [],
+   "data": {
+    "id": "900004",
+    "cleared": false,
+    "rightHand": false,
+    "top": true,
+    "city": "რუსთავი",
+    "name": "Toyota Highlander 2025",
+    "url": "https://autopapa.ge/ge/toyota/highlander/900004",
+    "brand": {
+     "name": "Toyota"
+    },
+    "model": "Highlander",
+    "vehicleModelDate": "2025",
+    "mileageFromOdometer": {
+     "value": 6240
+    },
+    "vehicleEngine": {
+     "engineDisplacement": {
+      "value": 2.4
+     }
+    },
+    "fuelType": "ბენზინზე",
+    "vehicleTransmission": "ავტომატიკა"
+   },
+   "facts": null
+  }
+ ]
+}

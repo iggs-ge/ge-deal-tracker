@@ -1,4 +1,5 @@
 using GeDeals.Api.Worker;
+using GeDeals.Core.Catalog;
 using GeDeals.Core.Config;
 using GeDeals.Core.Data;
 using GeDeals.Core.Dtos;
@@ -52,9 +53,10 @@ internal static class RuleEndpoints
             return check.Failed
                 ? check.Problem()
                 // Messages about deals without reasons are from before v0.5: their text names amounts of the old rules.
-                : Results.Ok(await db.Alerts.FromSql($"select * from alerts where kind <> 'Deal' or jsonb_array_length(reasons) > 0").OrderByDescending(a => a.Id).Take(limit).Select(a => new AlertDto(
+                : Results.Ok((await db.Alerts.FromSql($"select * from alerts where kind <> 'Deal' or jsonb_array_length(reasons) > 0")
+                    .AsNoTracking().Include(a => a.Listing).Include(a => a.ShopItem).OrderByDescending(a => a.Id).Take(limit).ToListAsync(ct)).Select(a => new AlertDto(
                     a.Id, a.CreatedAt, a.Kind, a.Channel, a.Status, a.StatusDetail, a.Code,
-                    a.ListingId, a.Listing == null ? null : a.Listing.Title, a.SourceCode, a.Reasons, a.Text, a.SentAt)).ToListAsync(ct));
+                    a.ListingId, a.Listing is null ? null : ListingName.Of(a.Listing), a.SourceCode, a.Reasons, a.Text, a.SentAt, a.ShopItem?.ProductId, a.FlipId)));
         });
     }
 

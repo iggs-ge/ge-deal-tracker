@@ -1,0 +1,105 @@
+[
+ {
+  "s": "DAHUA-PFM920I-5EUN",
+  "u": "DAHUA-PFM920I-5EUN",
+  "n": "Dahua PFM920I-5EUN — U/UTP sCAT5E კაბელი, 0.45 მმ, PVC, CPR Eca, თეთრი (305 მ)",
+  "b": "Dahua",
+  "g": "network",
+  "c": "cables",
+  "p": 0.89,
+  "f": 1
+ },
+ {
+  "s": "DAHUA-PFM920I-5EU-C",
+  "u": "DAHUA-PFM920I-5EU-C",
+  "n": "Dahua PFM920I-5EU-C — U/UTP CAT5E კაბელი, 24AWG, PVC, CPR Eca, თეთრი (305 მ)",
+  "b": "Dahua",
+  "g": "network",
+  "c": "cables",
+  "p": 1.04,
+  "f": 1
+ },
+ {
+  "s": "DAHUA-PFM920-5EU",
+  "u": "DAHUA-PFM920-5EU",
+  "n": "Dahua PFM920-5EU — გარე U/UTP CAT5E კაბელი, 24AWG, PE გარსი, შავი (305 მ)",
+  "b": "Dahua",
+  "g": "network",
+  "c": "cables",
+  "p": 1.3,
+  "f": 1
+ },
+ {
+  "s": "DAHUA-G3416GW",
+  "u": "DAHUA-G3416GW",
+  "n": "Dahua G3416GW — კაბელის ჰერმეტული შემყვანი, G3/4, IP68",
+  "b": "Dahua",
+  "g": "cctv",
+  "c": "cctv-accessories",
+  "p": 5.21,
+  "f": 1
+ },
+ {
+  "s": "DAHUA-HY-RI151",
+  "u": "DAHUA-HY-RI151",
+  "n": "Dahua HY-RI151 — დისტანციური ინდიკატორი, 3.3/24 ვ",
+  "b": "Dahua",
+  "g": "fire",
+  "c": "fire-alarm",
+  "p": 14.06,
+  "f": 1
+ },
+ {
+  "s": "V380-558",
+  "u": "V380-558",
+  "n": "V380 SQ21-W-F — Wi-Fi კამერა, PTZ + ცილინდრული, 4 მპ",
+  "b": "V380",
+  "g": "cctv",
+  "c": "cameras",
+  "p": 41.8,
+  "q": 66.5,
+  "f": 1
+ },
+ {
+  "s": "V380-557",
+  "u": "V380-557",
+  "n": "V380 SC23-W-F-DL — Wi-Fi კამერა, PTZ + ცილინდრული, 4 მპ",
+  "b": "V380",
+  "g": "cctv",
+  "c": "cameras",
+  "p": 81.4,
+  "q": 129.5,
+  "f": 1
+ },
+ {
+  "s": "V380-555",
+  "u": "V380-555",
+  "n": "V380 VTS02-W-H-DL — Wi-Fi კამერა მზის პანელით, PTZ + ცილინდრული, 4 მპ",
+  "b": "V380",
+  "g": "cctv",
+  "c": "cameras",
+  "p": 123.2,
+  "q": 196,
+  "f": 1
+ },
+ {
+  "s": "DAHUA-HY-C122",
+  "u": "DAHUA-HY-C122",
+  "n": "Dahua HY-C122 — ჩვეულებრივი ხელის ამძვრელი, 16–28 ვ, CE",
+  "b": "Dahua",
+  "g": "fire",
+  "c": "fire-detectors",
+  "p": 33.02,
+  "o": 1
+ },
+ {
+  "s": "DAHUA-HY-1420",
+  "u": "DAHUA-HY-1420",
+  "n": "Dahua HY-1420 — მისამართიანი გამოსასვლელი მოდული, რელე 30 ვ/1 ა",
+  "b": "Dahua",
+  "g": "fire",
+  "c": "fire-alarm",
+  "p": 36.12,
+  "o": 1
+ }
+]

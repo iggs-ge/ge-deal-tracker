@@ -1,0 +1,284 @@
+{
+ "products": [
+  {
+   "id": 15568342974712,
+   "title": "WINTER REFLECTOR",
+   "handle": "sidas-27w-winter-reflector_39-41",
+   "published_at": "2026-12-03T21:03:55+04:00",
+   "created_at": "2026-12-02T17:39:19+04:00",
+   "updated_at": "2026-12-04T21:20:20+04:00",
+   "vendor": "THERMIC",
+   "product_type": "თერმული წინდა",
+   "tags": [
+    "Sidas 27W",
+    "THERMIC",
+    "აქსესუარი",
+    "თერმული წინდა",
+    "კაცი",
+    "ქალი",
+    "წინდა"
+   ],
+   "variants": [
+    {
+     "id": 68417601536248,
+     "title": "39-41",
+     "option1": "39-41",
+     "option2": null,
+     "option3": null,
+     "sku": "T25-1340-101_03",
+     "requires_shipping": true,
+     "taxable": true,
+     "available": true,
+     "price": "120.00",
+     "grams": 0,
+     "compare_at_price": null,
+     "position": 1,
+     "product_id": 15568342974712,
+     "created_at": "2026-12-02T17:39:19+04:00",
+     "updated_at": "2026-12-04T21:20:20+04:00"
+    },
+    {
+     "id": 68417601569016,
+     "title": "42-44",
+     "option1": "42-44",
+     "option2": null,
+     "option3": null,
+     "sku": "T25-1340-101_04",
+     "requires_shipping": true,
+     "taxable": true,
+     "available": true,
+     "price": "120.00",
+     "grams": 0,
+     "compare_at_price": null,
+     "position": 2,
+     "product_id": 15568342974712,
+     "created_at": "2026-12-02T17:39:19+04:00",
+     "updated_at": "2026-12-04T21:20:20+04:00"
+    }
+   ],
+   "options": [
+    {
+     "name": "ზომა",
+     "position": 1,
+     "values": [
+      "39-41",
+      "42-44"
+     ]
+    }
+   ]
+  },
+  {
+   "id": 15558418792696,
+   "title": "CHARGER MIPS HELMET",
+   "handle": "dakine-27w-charger-mips-helmet_black",
+   "published_at": "2026-12-01T18:55:15+04:00",
+   "created_at": "2026-11-29T20:58:44+04:00",
+   "updated_at": "2026-12-04T21:20:20+04:00",
+   "vendor": "DAKINE",
+   "product_type": "ჩაფხუტი",
+   "tags": [
+    "DAKINE",
+    "DAKINE 27W",
+    "ზამთრის სპორტი",
+    "კაცი",
+    "ქალი",
+    "ჩაფხუტი"
+   ],
+   "variants": [
+    {
+     "id": 68368908779768,
+     "title": "Black / L/XL",
+     "option1": "Black",
+     "option2": "L/XL",
+     "option3": null,
+     "sku": "D1011088002_BlaBla-L/XL",
+     "requires_shipping": true,
+     "taxable": true,
+     "available": true,
+     "price": "405.00",
+     "grams": 0,
+     "compare_at_price": null,
+     "position": 1,
+     "product_id": 15558418792696,
+     "created_at": "2026-11-29T20:58:44+04:00",
+     "updated_at": "2026-12-04T21:20:20+04:00"
+    },
+    {
+     "id": 68368908812536,
+     "title": "Black / M/L",
+     "option1": "Black",
+     "option2": "M/L",
+     "option3": null,
+     "sku": "D1011088002_BlaBla-M/L",
+     "requires_shipping": true,
+     "taxable": true,
+     "available": true,
+     "price": "405.00",
+     "grams": 0,
+     "compare_at_price": null,
+     "position": 2,
+     "product_id": 15558418792696,
+     "created_at": "2026-11-29T20:58:44+04:00",
+     "updated_at": "2026-12-04T21:20:20+04:00"
+    }
+   ],
+   "options": [
+    {
+     "name": "ფერი",
+     "position": 1,
+     "values": [
+      "Black"
+     ]
+    },
+    {
+     "name": "ზომა",
+     "position": 2,
+     "values": [
+      "L/XL",
+      "M/L"
+     ]
+    }
+   ]
+  },
+  {
+   "id": 15534672150776,
+   "title": "CLOUDBREAKER STRETCH JKT",
+   "handle": "volcom-27w-cloudbreaker-stretch-jkt_black",
+   "published_at": "2026-11-27T19:50:44+04:00",
+   "created_at": "2026-11-21T22:05:12+04:00",
+   "updated_at": "2026-12-04T21:20:20+04:00",
+   "vendor": "VOLCOM",
+   "product_type": "ქურთუკი",
+   "tags": [
+    "VOLCOM",
+    "Volcom 27W",
+    "დათბილული",
+    "სასრიალო",
+    "ტანსაცმელი",
+    "ქალი",
+    "ქურთუკი"
+   ],
+   "variants": [
+    {
+     "id": 68242341429496,
+     "title": "BLACK / XS",
+     "option1": "BLACK",
+     "option2": "XS",
+     "option3": null,
+     "sku": "H0652651-BLK-XX-XS",
+     "requires_shipping": true,
+     "taxable": true,
+     "available": true,
+     "price": "930.00",
+     "grams": 0,
+     "compare_at_price": null,
+     "position": 1,
+     "product_id": 15534672150776,
+     "created_at": "2026-11-21T22:05:12+04:00",
+     "updated_at": "2026-12-04T21:20:20+04:00"
+    },
+    {
+     "id": 68242341462264,
+     "title": "BLACK / S",
+     "option1": "BLACK",
+     "option2": "S",
+     "option3": null,
+     "sku": "H0652651-BLK-XX-S",
+     "requires_shipping": true,
+     "taxable": true,
+     "available": true,
+     "price": "930.00",
+     "grams": 0,
+     "compare_at_price": null,
+     "position": 2,
+     "product_id": 15534672150776,
+     "created_at": "2026-11-21T22:05:12+04:00",
+     "updated_at": "2026-12-04T21:20:20+04:00"
+    },
+    {
+     "id": 68242341495032,
+     "title": "BLACK / M",
+     "option1": "BLACK",
+     "option2": "M",
+     "option3": null,
+     "sku": "H0652651-BLK-XX-M",
+     "requires_shipping": true,
+     "taxable": true,
+     "available": true,
+     "price": "930.00",
+     "grams": 0,
+     "compare_at_price": null,
+     "position": 3,
+     "product_id": 15534672150776,
+     "created_at": "2026-11-21T22:05:12+04:00",
+     "updated_at": "2026-12-04T21:20:20+04:00"
+    }
+   ],
+   "options": [
+    {
+     "name": "ფერი",
+     "position": 1,
+     "values": [
+      "BLACK"
+     ]
+    },
+    {
+     "name": "ზომა",
+     "position": 2,
+     "values": [
+      "XS",
+      "S",
+      "M",
+      "L"
+     ]
+    }
+   ]
+  },
+  {
+   "id": 15506909069560,
+   "title": "BOND black",
+   "handle": "k2-27w-bond-black_m",
+   "published_at": "2026-11-26T19:23:33+04:00",
+   "created_at": "2026-11-13T22:41:42+04:00",
+   "updated_at": "2026-12-04T21:20:20+04:00",
+   "vendor": "K2",
+   "product_type": "სნოუბორდის სამაგრი",
+   "tags": [
+    "K2",
+    "K2 27W",
+    "ზამთრის სპორტი",
+    "კაცი",
+    "სნოუბორდის სამაგრი"
+   ],
+   "variants": [
+    {
+     "id": 68091650670840,
+     "title": "M",
+     "option1": "M",
+     "option2": null,
+     "option3": null,
+     "sku": "11M1002.1.1.M",
+     "requires_shipping": true,
+     "taxable": true,
+     "available": false,
+     "price": "915.00",
+     "grams": 0,
+     "compare_at_price": null,
+     "position": 1,
+     "product_id": 15506909069560,
+     "created_at": "2026-11-13T22:41:42+04:00",
+     "updated_at": "2026-12-04T21:20:20+04:00"
+    }
+   ],
+   "options": [
+    {
+     "name": "ზომა",
+     "position": 1,
+     "values": [
+      "M"
+     ]
+    }
+   ]
+  }
+ ]
+}

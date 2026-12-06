@@ -11,6 +11,7 @@ using GeDeals.Core.Model;
 using GeDeals.TestSupport;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.DependencyInjection;
+using Microsoft.Extensions.DependencyInjection.Extensions;
 
 namespace GeDeals.Collectors.Tests;
 
@@ -29,31 +30,38 @@ internal sealed class SiteHarness : HttpMessageHandler, IAsyncDisposable
     public string RawFolder { get; } = Path.Combine(Path.GetTempPath(), "ge-deals-tests", Guid.NewGuid().ToString("N"));
     public Func<SentRequest, HttpResponseMessage> Answer { get; set; } = _ => throw new InvalidOperationException("No request expected.");
 
-    private SiteHarness(TestDatabase database)
+    /// <param name="shops">Made-up shops instead of the real ones.</param>
+    private SiteHarness(TestDatabase database, IShopConnector[]? shops)
     {
         _database = database;
         var services = new ServiceCollection();
         services.AddLogging().AddSingleton<TimeProvider>(Clock).AddScoped(_ => database.NewContext()).AddGeDealsCollectors();
         services.AddSingleton(new RawStore(RawFolder));
         services.AddHttpClient(SiteClient.HttpClientName).ConfigurePrimaryHttpMessageHandler(() => this);
+        if (shops is not null)
+        {
+            services.RemoveAll<IShopConnector>();
+            foreach (var shop in shops)
+                services.AddSingleton(shop);
+        }
         _services = services.BuildServiceProvider();
     }
 
     /// <summary>An empty database with the seeded configuration and rates USD 2.5, EUR 3.</summary>
-    public static async Task<SiteHarness> CreateAsync(TestDatabase database, bool withRates = true)
+    public static async Task<SiteHarness> CreateAsync(TestDatabase database, bool withRates = true, IShopConnector[]? shops = null)
     {
-        var harness = new SiteHarness(database);
+        var harness = new SiteHarness(database, shops);
         await using var db = database.NewContext();
         await db.Database.ExecuteSqlRawAsync("""
             truncate listings, listing_snapshots, collection_runs, sweep_states, catalog_options, exchange_rates,
                 focus_targets, rules, sources, settings, cost_profiles, flips, source_usage, source_categories, category_nodes,
-                live_checks, live_check_listings, external_facts, deal_checks restart identity cascade
+                live_checks, live_check_listings, external_facts, deal_checks, shop_products, shops restart identity cascade
             """);
         await DatabaseSeeder.EnsureAsync(db, harness.Clock);
         // As after Resume, and with more pages a day than any test reads. The tests of the limits set their own. NewSourceTests switches
         // the two later sites on.
         await db.Sources.ExecuteUpdateAsync(x => x.SetProperty(s => s.BlockedAt, (DateTimeOffset?)null).SetProperty(s => s.DailyPageLimit, 10_000)
-            .SetProperty(s => s.Enabled, s => s.Code != SourceCodes.AutoPapa && s.Code != SourceCodes.Gancxadebebi));
+            .SetProperty(s => s.Enabled, s => s.Code != SourceCodes.AutoPapa && s.Code != SourceCodes.Gancxadebebi && s.Reader == null && !SourceCodes.Shops.Contains(s.Code)));
         if (withRates)
         {
             db.ExchangeRates.Add(new ExchangeRate { Currency = "USD", ValidFrom = new DateOnly(2026, 12, 1), GelPerUnit = 2.5m });
@@ -163,8 +171,11 @@ internal sealed class SiteHarness : HttpMessageHandler, IAsyncDisposable
     {
         var body = request.Content is null ? null : await request.Content.ReadAsStringAsync(ct);
         var sent = new SentRequest(request.RequestUri!.ToString(), body, Clock.GetUtcNow(), request);
-        Sent.Add(sent);
-        return Answer(sent);
+        lock (Sent)
+        {
+            Sent.Add(sent);
+            return Answer(sent);
+        }
     }
 
     public static HttpResponseMessage Ok(string body) =>

@@ -88,7 +88,7 @@ internal sealed class RuleService(AppDbContext db, AlertDispatcher alerts, TimeP
             .Select(f => new Alert
             {
                 Kind = AlertKind.Deal, ListingId = f.Listing.Id, SourceCode = f.Listing.SourceCode, CreatedAt = now, Reasons = f.Reasons,
-                Text = AlertTexts.Deal(target.Name, f.Listing, f.Reasons, settings.MessageLanguage),
+                Text = AlertTexts.Deal(target.Name, f.Listing, f.Reasons),
             }).ToList();
         await alerts.SaveAndSendAsync(newAlerts, settings.TelegramMaxPerRun, ct);
         if (rules.Count > 0)

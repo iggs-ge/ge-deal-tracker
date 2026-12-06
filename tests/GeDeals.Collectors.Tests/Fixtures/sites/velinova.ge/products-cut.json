@@ -1,0 +1,340 @@
+{
+ "products": [
+  {
+   "id": 10507883184423,
+   "title": "სასანთლე 21.5სმ",
+   "handle": "sasantle-3",
+   "published_at": "2026-10-26T00:53:08+04:00",
+   "created_at": "2026-10-22T15:48:30+04:00",
+   "updated_at": "2026-12-04T21:29:27+04:00",
+   "vendor": "Diamond",
+   "product_type": "სასანთლე",
+   "tags": [
+    "სასანთლე"
+   ],
+   "variants": [
+    {
+     "id": 52405729820967,
+     "title": "Default Title",
+     "option1": "Default Title",
+     "option2": null,
+     "option3": null,
+     "sku": "NW-2068",
+     "requires_shipping": true,
+     "taxable": false,
+     "available": true,
+     "price": "24.00",
+     "grams": 0,
+     "compare_at_price": null,
+     "position": 1,
+     "product_id": 10507883184423,
+     "created_at": "2026-10-22T15:48:31+04:00",
+     "updated_at": "2026-12-04T21:29:27+04:00"
+    }
+   ],
+   "options": [
+    {
+     "name": "Title",
+     "position": 1,
+     "values": [
+      "Default Title"
+     ]
+    }
+   ]
+  },
+  {
+   "id": 10507883020583,
+   "title": "ბროლის სასანთლე 20სმ",
+   "handle": "sasantle-2",
+   "published_at": "2026-10-26T00:53:07+04:00",
+   "created_at": "2026-10-22T15:48:29+04:00",
+   "updated_at": "2026-12-04T21:29:27+04:00",
+   "vendor": "Diamond",
+   "product_type": "ბროლის სასანთლე",
+   "tags": [
+    "ბროლის სასანთლე"
+   ],
+   "variants": [
+    {
+     "id": 52405729263911,
+     "title": "Default Title",
+     "option1": "Default Title",
+     "option2": null,
+     "option3": null,
+     "sku": "NW-2067",
+     "requires_shipping": true,
+     "taxable": false,
+     "available": true,
+     "price": "27.00",
+     "grams": 0,
+     "compare_at_price": null,
+     "position": 1,
+     "product_id": 10507883020583,
+     "created_at": "2026-10-22T15:48:29+04:00",
+     "updated_at": "2026-12-04T21:29:27+04:00"
+    }
+   ],
+   "options": [
+    {
+     "name": "Title",
+     "position": 1,
+     "values": [
+      "Default Title"
+     ]
+    }
+   ]
+  },
+  {
+   "id": 10507882922279,
+   "title": "ბროლის სასანთლე 16სმ",
+   "handle": "sasantle-1",
+   "published_at": "2026-10-26T00:53:07+04:00",
+   "created_at": "2026-10-22T15:48:27+04:00",
+   "updated_at": "2026-12-04T21:29:27+04:00",
+   "vendor": "Diamond",
+   "product_type": "ბროლის სასანთლე",
+   "tags": [
+    "ბროლის სასანთლე"
+   ],
+   "variants": [
+    {
+     "id": 52405729001767,
+     "title": "Default Title",
+     "option1": "Default Title",
+     "option2": null,
+     "option3": null,
+     "sku": "NW-2066",
+     "requires_shipping": true,
+     "taxable": false,
+     "available": true,
+     "price": "33.00",
+     "grams": 0,
+     "compare_at_price": null,
+     "position": 1,
+     "product_id": 10507882922279,
+     "created_at": "2026-10-22T15:48:27+04:00",
+     "updated_at": "2026-12-04T21:29:27+04:00"
+    }
+   ],
+   "options": [
+    {
+     "name": "Title",
+     "position": 1,
+     "values": [
+      "Default Title"
+     ]
+    }
+   ]
+  },
+  {
+   "id": 10507882758439,
+   "title": "მანათობელი დეკორაცია 18სმ",
+   "handle": "manatobeli-dekoracia-13-9",
+   "published_at": "2026-10-26T00:53:06+04:00",
+   "created_at": "2026-10-22T15:48:26+04:00",
+   "updated_at": "2026-12-04T21:29:27+04:00",
+   "vendor": "Diamond",
+   "product_type": "მანათობელი დეკორაცია",
+   "tags": [
+    "მანათობელი დეკორაცია"
+   ],
+   "variants": [
+    {
+     "id": 52405728444711,
+     "title": "Default Title",
+     "option1": "Default Title",
+     "option2": null,
+     "option3": null,
+     "sku": "NW-2065",
+     "requires_shipping": true,
+     "taxable": false,
+     "available": true,
+     "price": "38.00",
+     "grams": 0,
+     "compare_at_price": null,
+     "position": 1,
+     "product_id": 10507882758439,
+     "created_at": "2026-10-22T15:48:26+04:00",
+     "updated_at": "2026-12-04T21:29:27+04:00"
+    }
+   ],
+   "options": [
+    {
+     "name": "Title",
+     "position": 1,
+     "values": [
+      "Default Title"
+     ]
+    }
+   ]
+  },
+  {
+   "id": 10507882660135,
+   "title": "მანათობელი დეკორაცია 20სმ",
+   "handle": "manatobeli-dekoracia-15-11",
+   "published_at": "2026-10-26T00:53:05+04:00",
+   "created_at": "2026-10-22T15:48:24+04:00",
+   "updated_at": "2026-12-04T21:29:27+04:00",
+   "vendor": "Diamond",
+   "product_type": "მანათობელი დეკორაცია",
+   "tags": [
+    "მანათობელი დეკორაცია"
+   ],
+   "variants": [
+    {
+     "id": 52405728149799,
+     "title": "Default Title",
+     "option1": "Default Title",
+     "option2": null,
+     "option3": null,
+     "sku": "NW-2064",
+     "requires_shipping": true,
+     "taxable": false,
+     "available": true,
+     "price": "35.00",
+     "grams": 0,
+     "compare_at_price": null,
+     "position": 1,
+     "product_id": 10507882660135,
+     "created_at": "2026-10-22T15:48:24+04:00",
+     "updated_at": "2026-12-04T21:29:27+04:00"
+    }
+   ],
+   "options": [
+    {
+     "name": "Title",
+     "position": 1,
+     "values": [
+      "Default Title"
+     ]
+    }
+   ]
+  },
+  {
+   "id": 10507882496295,
+   "title": "საახალწლო სანუგბარე თავსახურით 20სმ",
+   "handle": "keramikuli-sakamfete-tavsaxurit-15",
+   "published_at": "2026-10-26T00:53:05+04:00",
+   "created_at": "2026-10-22T15:48:23+04:00",
+   "updated_at": "2026-12-04T21:29:27+04:00",
+   "vendor": "Diamond",
+   "product_type": "კერამიკული საკამფეტე",
+   "tags": [
+    "კერამიკული საკამფეტე"
+   ],
+   "variants": [
+    {
+     "id": 52405727854887,
+     "title": "Default Title",
+     "option1": "Default Title",
+     "option2": null,
+     "option3": null,
+     "sku": "NW-2063",
+     "requires_shipping": true,
+     "taxable": false,
+     "available": true,
+     "price": "54.00",
+     "grams": 0,
+     "compare_at_price": null,
+     "position": 1,
+     "product_id": 10507882496295,
+     "created_at": "2026-10-22T15:48:23+04:00",
+     "updated_at": "2026-12-04T21:29:27+04:00"
+    }
+   ],
+   "options": [
+    {
+     "name": "Title",
+     "position": 1,
+     "values": [
+      "Default Title"
+     ]
+    }
+   ]
+  },
+  {
+   "id": 10507882397991,
+   "title": "კერამიკული ნაძვის ხე განათებით",
+   "handle": "keramikuli-nadzvis-xe-1",
+   "published_at": "2026-10-26T00:53:04+04:00",
+   "created_at": "2026-10-22T15:48:21+04:00",
+   "updated_at": "2026-12-04T21:29:27+04:00",
+   "vendor": "Diamond",
+   "product_type": "კერამიკული ნაძვის ხე",
+   "tags": [
+    "კერამიკული ნაძვის ხე"
+   ],
+   "variants": [
+    {
+     "id": 52405727396135,
+     "title": "Default Title",
+     "option1": "Default Title",
+     "option2": null,
+     "option3": null,
+     "sku": "NW-2062",
+     "requires_shipping": true,
+     "taxable": false,
+     "available": true,
+     "price": "33.00",
+     "grams": 0,
+     "compare_at_price": null,
+     "position": 1,
+     "product_id": 10507882397991,
+     "created_at": "2026-10-22T15:48:21+04:00",
+     "updated_at": "2026-12-04T21:29:27+04:00"
+    }
+   ],
+   "options": [
+    {
+     "name": "Title",
+     "position": 1,
+     "values": [
+      "Default Title"
+     ]
+    }
+   ]
+  },
+  {
+   "id": 10507882201383,
+   "title": "ჩირაღდანი - მანათობელი დეკორაცია",
+   "handle": "saaxalwlo-chiraghdani-manatobeli-5",
+   "published_at": "2026-10-26T00:53:03+04:00",
+   "created_at": "2026-10-22T15:48:19+04:00",
+   "updated_at": "2026-12-04T21:29:27+04:00",
+   "vendor": "Diamond",
+   "product_type": "ჩირაღდანი - საახალწლო",
+   "tags": [
+    "ჩირაღდანი - საახალწლო"
+   ],
+   "variants": [
+    {
+     "id": 52405727232295,
+     "title": "Default Title",
+     "option1": "Default Title",
+     "option2": null,
+     "option3": null,
+     "sku": "NW-2061",
+     "requires_shipping": true,
+     "taxable": false,
+     "available": true,
+     "price": "25.00",
+     "grams": 0,
+     "compare_at_price": null,
+     "position": 1,
+     "product_id": 10507882201383,
+     "created_at": "2026-10-22T15:48:19+04:00",
+     "updated_at": "2026-12-04T21:29:27+04:00"
+    }
+   ],
+   "options": [
+    {
+     "name": "Title",
+     "position": 1,
+     "values": [
+      "Default Title"
+     ]
+    }
+   ]
+  }
+ ]
+}

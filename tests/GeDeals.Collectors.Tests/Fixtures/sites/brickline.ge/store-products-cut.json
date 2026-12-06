@@ -1,0 +1,116 @@
+[
+ {
+  "id": 23238,
+  "name": "LEGO® DREAMZzz™ Cooper’s Robot Dinosaur C-Rex Toy 71484",
+  "type": "simple",
+  "permalink": "https://brickline.ge/product/lego-dreamzzz-coopers-robot-dinosaur-c-rex-toy-71484/",
+  "sku": "71484-ERC",
+  "prices": {
+   "price": "21800",
+   "regular_price": "39900",
+   "sale_price": "21800",
+   "price_range": null,
+   "currency_code": "GEL",
+   "currency_symbol": "₾",
+   "currency_minor_unit": 2,
+   "currency_decimal_separator": ".",
+   "currency_thousand_separator": "",
+   "currency_prefix": "",
+   "currency_suffix": " ₾"
+  },
+  "categories": [
+   {
+    "id": 197,
+    "name": "LEGO DREAMZzz™",
+    "slug": "lego-dreamzzz",
+    "link": "https://brickline.ge/product-category/lego-dreamzzz/"
+   }
+  ],
+  "brands": [
+   {
+    "id": 1968,
+    "name": "LEGO",
+    "slug": "lego-en",
+    "link": "https://brickline.ge/brand/lego-en/"
+   }
+  ],
+  "is_in_stock": true,
+  "low_stock_remaining": null
+ },
+ {
+  "id": 23239,
+  "name": "LEGO® Classic Creative Space Planets Kit 11037",
+  "type": "simple",
+  "permalink": "https://brickline.ge/product/lego-classic-creative-space-planets-kit-11037/",
+  "sku": "11037-ERC",
+  "prices": {
+   "price": "7500",
+   "regular_price": "14900",
+   "sale_price": "7500",
+   "price_range": null,
+   "currency_code": "GEL",
+   "currency_symbol": "₾",
+   "currency_minor_unit": 2,
+   "currency_decimal_separator": ".",
+   "currency_thousand_separator": "",
+   "currency_prefix": "",
+   "currency_suffix": " ₾"
+  },
+  "categories": [
+   {
+    "id": 221,
+    "name": "LEGO Classic",
+    "slug": "lego-classic",
+    "link": "https://brickline.ge/product-category/lego-classic/"
+   }
+  ],
+  "brands": [
+   {
+    "id": 1968,
+    "name": "LEGO",
+    "slug": "lego-en",
+    "link": "https://brickline.ge/brand/lego-en/"
+   }
+  ],
+  "is_in_stock": true,
+  "low_stock_remaining": null
+ },
+ {
+  "id": 23240,
+  "name": "LEGO® DREAMZzz™ Zoey’s Cat Motorcycle Bike Toy 71479",
+  "type": "simple",
+  "permalink": "https://brickline.ge/product/lego-dreamzzz-zoeys-cat-motorcycle-bike-toy-71479/",
+  "sku": "71479-ERC",
+  "prices": {
+   "price": "5500",
+   "regular_price": "11500",
+   "sale_price": "5500",
+   "price_range": null,
+   "currency_code": "GEL",
+   "currency_symbol": "₾",
+   "currency_minor_unit": 2,
+   "currency_decimal_separator": ".",
+   "currency_thousand_separator": "",
+   "currency_prefix": "",
+   "currency_suffix": " ₾"
+  },
+  "categories": [
+   {
+    "id": 197,
+    "name": "LEGO DREAMZzz™",
+    "slug": "lego-dreamzzz",
+    "link": "https://brickline.ge/product-category/lego-dreamzzz/"
+   }
+  ],
+  "brands": [
+   {
+    "id": 1968,
+    "name": "LEGO",
+    "slug": "lego-en",
+    "link": "https://brickline.ge/brand/lego-en/"
+   }
+  ],
+  "is_in_stock": true,
+  "low_stock_remaining": null
+ }
+]

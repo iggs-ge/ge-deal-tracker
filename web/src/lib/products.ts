@@ -2,8 +2,7 @@ import type { CategoryDto, CategoryNodeDto, FieldDto, ProductQuery } from '../ap
 import type { Translate } from '../i18n'
 import { describeFilters, type Filters } from './filters'
 import type { Format } from './format'
-
-type Label = (item: { labelKa: string; labelEn: string }) => string
+import { normalize } from './latin'
 
 /** The address of a product page holds the whole choice, so it can be kept and shared. */
 export function productPath({ categoryCode, filters }: ProductQuery) {
@@ -46,11 +45,21 @@ export const fieldsFor = (nodeCode: string, category: CategoryDto): FieldDto[] =
     (x) => x.key !== 'subcategory' && !(x.key === 'propertyType' && PROPERTY_TYPE[nodeCode]) && !NOT_THERE[nodeCode]?.includes(x.key),
   )
 
+/**
+ * A word for the titles of a wider category, in Latin letters: "skam" is in სკამები and in სკამი. Empty where the word changes inside
+ * (სავარძლები, სავარძელი).
+ */
+export const titleWord = (node: CategoryNodeDto | undefined) => normalize(/^(\S*[აეიოუ][^\sაეიოუ])ები$/.exec(node?.labelKa ?? '')?.[1] ?? '')
+
 /** What a choice is called ("Toyota Prius 2016", "Flats, Vake, 2 rooms") and the filters that are not in the name. */
-export function queryName(query: ProductQuery, node: CategoryNodeDto, category: CategoryDto | undefined, t: Translate, f: Format, label: Label) {
-  const all = category ? describeFilters(query.filters, { ...category, fields: fieldsFor(node.code, category) }, t, f, label) : []
-  const text = (key: string) => (key === 'title' ? (query.filters.title?.contains ?? '') : (all.find((x) => x.key === key)?.text ?? ''))
-  const kind = label(node)
+export function queryName(query: ProductQuery, node: CategoryNodeDto, category: CategoryDto | undefined, t: Translate, f: Format, nodes: CategoryNodeDto[] = []) {
+  const all = category ? describeFilters(query.filters, { ...category, fields: fieldsFor(node.code, category) }, t, f) : []
+  const title = query.filters.title?.contains ?? ''
+  const alone = node.category === 'cars' || node.category === 'electronics'
+  // Nobody has to read "skam" where it stands for chairs.
+  const inside = title && nodes.find((x) => x.parentCode === node.code && titleWord(x) === title)?.label
+  const text = (key: string) => (key === 'title' ? (inside ? (alone ? inside : inside.toLowerCase()) : title) : (all.find((x) => x.key === key)?.text ?? ''))
+  const kind = node.label
   const inName = new Set(
     node.category === 'real_estate' ? ['district', 'rooms', ...(query.filters.district ? [] : ['city'])] : ['partType', 'make', 'brand', 'model', 'title', ...(node.category === 'cars' ? ['year'] : [])],
   )
@@ -58,7 +67,6 @@ export function queryName(query: ProductQuery, node: CategoryNodeDto, category: 
     node.category === 'real_estate'
       ? [text('district') || text('city'), text('rooms') && t('listing.rooms', { n: text('rooms') })].filter(Boolean).join(', ')
       : [text('partType'), text('make'), text('brand'), text('model'), text('title'), node.category === 'cars' ? text('year') : ''].filter(Boolean).join(' ')
-  const alone = node.category === 'cars' || node.category === 'electronics'
   return { name: !words ? kind : alone ? words : `${kind}, ${words}`, kind, rest: all.filter((x) => !inName.has(x.key)) }
 }
 

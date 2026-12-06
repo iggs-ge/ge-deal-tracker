@@ -12,7 +12,7 @@ import { useDraft, useFilterParams } from '../lib/useParams'
 
 /** What similar things normally cost, and how that changed. */
 export function MarketPage() {
-  const { t, label } = useI18n()
+  const { t } = useI18n()
   const { get, set } = useFilterParams()
   const category = get('category')
   const page = Math.max(1, Number(get('page')) || 1)
@@ -28,9 +28,10 @@ export function MarketPage() {
         </div>
         <SelectField
           label={t('common.category')}
+          hint={category === 'general' ? t('common.otherGoods') : undefined}
           value={category}
           onChange={(value) => set({ category: value })}
-          options={[{ value: '', label: t('common.all') }, ...categories.map((c) => ({ value: c.code, label: label(c) }))]}
+          options={[{ value: '', label: t('common.all') }, ...categories.map((c) => ({ value: c.code, label: c.label }))]}
         />
       </div>
       <Loaded query={groups} rows={5}>
@@ -85,13 +86,14 @@ function GroupRow({ group }: { group: MarketGroupDto }) {
       <div className="min-w-0">
         <h2 className="font-semibold break-words">
           <Link to={`/market/${group.id}`} className="hover:text-link">
-            {domain.groupName(group.name, group.category)}
+            {domain.groupName(group.name)}
           </Link>
         </h2>
         <Meta items={[domain.categoryLabel(group.category), t('count.listings', { n: group.listingCount, count: f.num(group.listingCount) })]} />
       </div>
       <div className="text-sm sm:text-right">
-        <p className={price ? 'text-base font-semibold' : 'text-muted'}>{price ?? domain.whyNot(group.notEnoughReason, group.listingCount)}</p>
+        <p className={price ? 'text-base font-semibold' : 'text-muted'}>{price ?? domain.whyNot(group.notEnoughReason, group.comparables)}</p>
+        {price && group.latest?.confidence === 'low' && <p className="text-muted">{t('sure.lowShort')}</p>}
         {group.trend.state === 'ok' && <p className="text-muted">{domain.trend(group.trend)}</p>}
         {group.resaleTime.state === 'ok' && <p className="text-muted">{t('discover.time', { time: domain.resale(group.resaleTime) })}</p>}
       </div>
@@ -140,7 +142,7 @@ function GroupDetail({ data, period }: { data: MarketGroupDetailDto; period: Rea
 
   return (
     <Page
-      title={domain.groupName(group.name, group.category)}
+      title={domain.groupName(group.name)}
       lead={[domain.categoryLabel(group.category), group.city && f.place(group.city)].filter(Boolean).join(', ')}
       actions={
         <ButtonLink kind="primary" to={`/listings?groupId=${group.id}`}>
@@ -164,7 +166,7 @@ function GroupDetail({ data, period }: { data: MarketGroupDetailDto; period: Rea
           </p>
         </Card>
       ) : (
-        <Notice title={t('normal.none')}>{domain.whyNot(group.notEnoughReason, group.listingCount)}</Notice>
+        <Notice title={t('normal.none')}>{domain.whyNot(group.notEnoughReason, group.comparables)}</Notice>
       )}
 
       <Section title={t(perM2 ? 'market.chartM2' : 'market.chart')} hint={t('market.chartHint')} actions={period}>

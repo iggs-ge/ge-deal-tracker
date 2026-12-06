@@ -1,0 +1,174 @@
+[
+ {
+  "id": 75636,
+  "name": "სასაჩუქრე ყუთი (2026)",
+  "slug": "sasachuqre-qhuthi-2026",
+  "parent": 0,
+  "type": "simple",
+  "variation": "",
+  "permalink": "https://miniso.ge/product/sasachuqre-qhuthi-2026/",
+  "sku": "1009_ka",
+  "on_sale": false,
+  "prices": {
+   "price": "1295",
+   "regular_price": "1295",
+   "sale_price": "1295",
+   "price_range": null,
+   "currency_code": "GEL",
+   "currency_symbol": "₾",
+   "currency_minor_unit": 2,
+   "currency_decimal_separator": ".",
+   "currency_thousand_separator": ",",
+   "currency_prefix": "₾",
+   "currency_suffix": ""
+  },
+  "categories": [
+   {
+    "id": 76,
+    "name": "ჩანთები",
+    "slug": "chanthebi-116",
+    "link": "https://miniso.ge/product-category/chanthebi-da-aqse-35/chanthebi-116/"
+   },
+   {
+    "id": 54,
+    "name": "ჩანთები და აქსესუარები",
+    "slug": "chanthebi-da-aqse-35",
+    "link": "https://miniso.ge/product-category/chanthebi-da-aqse-35/"
+   }
+  ],
+  "tags": [],
+  "brands": [],
+  "attributes": [],
+  "variations": [],
+  "grouped_products": [],
+  "has_options": false,
+  "is_purchasable": true,
+  "is_in_stock": true,
+  "is_on_backorder": false,
+  "low_stock_remaining": null,
+  "stock_availability": {
+   "text": "56 საწყობშია",
+   "class": "in-stock"
+  },
+  "sold_individually": false
+ },
+ {
+  "id": 75625,
+  "name": "რბილი სათამაშო",
+  "slug": "rbili-sathamasho-366",
+  "parent": 0,
+  "type": "simple",
+  "variation": "",
+  "permalink": "https://miniso.ge/product/rbili-sathamasho-366/",
+  "sku": "6942633887327_ka",
+  "on_sale": false,
+  "prices": {
+   "price": "5995",
+   "regular_price": "5995",
+   "sale_price": "5995",
+   "price_range": null,
+   "currency_code": "GEL",
+   "currency_symbol": "₾",
+   "currency_minor_unit": 2,
+   "currency_decimal_separator": ".",
+   "currency_thousand_separator": ",",
+   "currency_prefix": "₾",
+   "currency_suffix": ""
+  },
+  "categories": [
+   {
+    "id": 82,
+    "name": "რბილი სათამაშოები",
+    "slug": "rbili-sathamashoe-152",
+    "link": "https://miniso.ge/product-category/sathamashoebi-12/rbili-sathamashoe-152/"
+   },
+   {
+    "id": 46,
+    "name": "სათამაშოები",
+    "slug": "sathamashoebi-12",
+    "link": "https://miniso.ge/product-category/sathamashoebi-12/"
+   }
+  ],
+  "tags": [
+   {
+    "id": 168,
+    "name": "New Year",
+    "slug": "new-year",
+    "link": "https://miniso.ge/product-tag/new-year/"
+   },
+   {
+    "id": 150,
+    "name": "პინგვინები",
+    "slug": "pingvinebi",
+    "link": "https://miniso.ge/product-tag/pingvinebi/"
+   }
+  ],
+  "brands": [],
+  "attributes": [],
+  "variations": [],
+  "grouped_products": [],
+  "has_options": false,
+  "is_purchasable": true,
+  "is_in_stock": true,
+  "is_on_backorder": false,
+  "low_stock_remaining": null,
+  "stock_availability": {
+   "text": "8 საწყობშია",
+   "class": "in-stock"
+  },
+  "sold_individually": false
+ },
+ {
+  "id": 75623,
+  "name": "კისრის ბალიში",
+  "slug": "kisris-balishi-110",
+  "parent": 0,
+  "type": "simple",
+  "variation": "",
+  "permalink": "https://miniso.ge/product/kisris-balishi-110/",
+  "sku": "6942764411194_ka",
+  "on_sale": false,
+  "prices": {
+   "price": "2995",
+   "regular_price": "2995",
+   "sale_price": "2995",
+   "price_range": null,
+   "currency_code": "GEL",
+   "currency_symbol": "₾",
+   "currency_minor_unit": 2,
+   "currency_decimal_separator": ".",
+   "currency_thousand_separator": ",",
+   "currency_prefix": "₾",
+   "currency_suffix": ""
+  },
+  "categories": [
+   {
+    "id": 50,
+    "name": "საყოფაცხოვრებო ნივთები",
+    "slug": "saqhophatskhovrebo-28",
+    "link": "https://miniso.ge/product-category/saqhophatskhovrebo-28/"
+   },
+   {
+    "id": 72,
+    "name": "სახლის აქსესუარები",
+    "slug": "sakhlis-aqsesuar-97",
+    "link": "https://miniso.ge/product-category/saqhophatskhovrebo-28/sakhlis-aqsesuar-97/"
+   }
+  ],
+  "tags": [],
+  "brands": [],
+  "attributes": [],
+  "variations": [],
+  "grouped_products": [],
+  "has_options": false,
+  "is_purchasable": true,
+  "is_in_stock": true,
+  "is_on_backorder": false,
+  "low_stock_remaining": null,
+  "stock_availability": {
+   "text": "6 საწყობშია",
+   "class": "in-stock"
+  },
+  "sold_individually": false
+ }
+]

@@ -1,0 +1,2168 @@
+[
+ {
+  "id": 84520,
+  "name": "HOGAN",
+  "slug": "hogan-223",
+  "parent": 0,
+  "type": "simple",
+  "variation": "",
+  "permalink": "https://pavon.ge/product/hogan-223/",
+  "sku": "KBW01YC0100VBE0001 0228",
+  "on_sale": true,
+  "prices": {
+   "price": "171200",
+   "regular_price": "214000",
+   "sale_price": "171200",
+   "price_range": null,
+   "currency_code": "GEL",
+   "currency_symbol": "₾",
+   "currency_minor_unit": 2,
+   "currency_decimal_separator": ".",
+   "currency_thousand_separator": ",",
+   "currency_prefix": "",
+   "currency_suffix": " ₾"
+  },
+  "price_html": "<del> <span class=\"screen-reader-text\">Original price was: 2,140.00&nbsp;&#x20be;.</span><ins aria-hidden=\"true\"><span class=\"woocommerce-Price-amount amount\">1,712.00&nbsp;<span class=\"woocommerce-Price-currencySymbol\" dir=\"auto\">&#x20be;</span></span></ins><span class=\"screen-reader-text\">Current price is: 1,712.00&nbsp;&#x20be;.</span></del>&nbsp;<ins><span class=\"woocommerce-Price-amount amount\">1,626.40&nbsp;<span class=\"woocommerce-Price-currencySymbol\" dir=\"auto\">&#x20be;</span></span></ins>",
+  "categories": [
+   {
+    "id": 100,
+    "name": "Bags",
+    "slug": "women-bags",
+    "link": "https://pavon.ge/product-category/women/women-bags/"
+   },
+   {
+    "id": 420,
+    "name": "Bags",
+    "slug": "bags-women",
+    "link": "https://pavon.ge/product-category/women/women-bags/bags-women/"
+   },
+   {
+    "id": 68,
+    "name": "Brands",
+    "slug": "brands",
+    "link": "https://pavon.ge/product-category/brands/"
+   },
+   {
+    "id": 430,
+    "name": "Hogan",
+    "slug": "hogan",
+    "link": "https://pavon.ge/product-category/women/hogan/"
+   },
+   {
+    "id": 110,
+    "name": "SALE",
+    "slug": "women-sale",
+    "link": "https://pavon.ge/product-category/women/women-sale/"
+   },
+   {
+    "id": 70,
+    "name": "Women",
+    "slug": "women-new",
+    "link": "https://pavon.ge/product-category/new/women-new/"
+   }
+  ],
+  "tags": [],
+  "brands": [],
+  "attributes": [
+   {
+    "id": 1,
+    "name": "Brand",
+    "taxonomy": "pa_brand",
+    "has_variations": false,
+    "terms": [
+     {
+      "id": 173,
+      "name": "Hogan",
+      "slug": "hogan"
+     }
+    ]
+   },
+   {
+    "id": 2,
+    "name": "Color",
+    "taxonomy": "pa_color",
+    "has_variations": false,
+    "terms": [
+     {
+      "id": 24,
+      "name": "Black",
+      "slug": "black"
+     },
+     {
+      "id": 233,
+      "name": "White",
+      "slug": "white"
+     }
+    ]
+   }
+  ],
+  "variations": [],
+  "grouped_products": [],
+  "has_options": false,
+  "is_purchasable": true,
+  "is_in_stock": true,
+  "is_on_backorder": false,
+  "low_stock_remaining": null,
+  "stock_availability": {
+   "text": "",
+   "class": "in-stock"
+  },
+  "sold_individually": false,
+  "weight": "",
+  "dimensions": {
+   "length": "",
+   "width": "",
+   "height": ""
+  },
+  "formatted_weight": "N/A",
+  "formatted_dimensions": "N/A",
+  "is_password_protected": false
+ },
+ {
+  "id": 84509,
+  "name": "HOGAN Cool",
+  "slug": "hogan-cool-14",
+  "parent": 0,
+  "type": "variable",
+  "variation": "",
+  "permalink": "https://pavon.ge/product/hogan-cool-14/",
+  "sku": "HXW6470FB6CVHQ0R1Y 0198",
+  "on_sale": true,
+  "prices": {
+   "price": "112000",
+   "regular_price": "140000",
+   "sale_price": "112000",
+   "price_range": null,
+   "currency_code": "GEL",
+   "currency_symbol": "₾",
+   "currency_minor_unit": 2,
+   "currency_decimal_separator": ".",
+   "currency_thousand_separator": ",",
+   "currency_prefix": "",
+   "currency_suffix": " ₾"
+  },
+  "price_html": "<del><span class=\"woocommerce-Price-amount amount\">1,120.00&nbsp;<span class=\"woocommerce-Price-currencySymbol\" dir=\"auto\">&#x20be;</span></span></del><br><ins><span class=\"woocommerce-Price-amount amount\">1,064.00&nbsp;<span class=\"woocommerce-Price-currencySymbol\" dir=\"auto\">&#x20be;</span></span></ins>",
+  "categories": [
+   {
+    "id": 430,
+    "name": "Hogan",
+    "slug": "hogan",
+    "link": "https://pavon.ge/product-category/women/hogan/"
+   },
+   {
+    "id": 70,
+    "name": "Women",
+    "slug": "women-new",
+    "link": "https://pavon.ge/product-category/new/women-new/"
+   },
+   {
+    "id": 68,
+    "name": "Brands",
+    "slug": "brands",
+    "link": "https://pavon.ge/product-category/brands/"
+   },
+   {
+    "id": 99,
+    "name": "Shoes",
+    "slug": "women-shoes",
+    "link": "https://pavon.ge/product-category/women/women-shoes/"
+   },
+   {
+    "id": 397,
+    "name": "Sneakers",
+    "slug": "sneakers",
+    "link": "https://pavon.ge/product-category/women/women-shoes/sneakers/"
+   },
+   {
+    "id": 110,
+    "name": "SALE",
+    "slug": "women-sale",
+    "link": "https://pavon.ge/product-category/women/women-sale/"
+   }
+  ],
+  "tags": [],
+  "brands": [],
+  "attributes": [
+   {
+    "id": 1,
+    "name": "Brand",
+    "taxonomy": "pa_brand",
+    "has_variations": false,
+    "terms": [
+     {
+      "id": 173,
+      "name": "Hogan",
+      "slug": "hogan"
+     }
+    ]
+   },
+   {
+    "id": 2,
+    "name": "Color",
+    "taxonomy": "pa_color",
+    "has_variations": false,
+    "terms": [
+     {
+      "id": 24,
+      "name": "Black",
+      "slug": "black"
+     },
+     {
+      "id": 233,
+      "name": "White",
+      "slug": "white"
+     }
+    ]
+   },
+   {
+    "id": 4,
+    "name": "Shoe Size",
+    "taxonomy": "pa_shoe-size",
+    "has_variations": true,
+    "terms": [
+     {
+      "id": 241,
+      "name": "36",
+      "slug": "36"
+     },
+     {
+      "id": 242,
+      "name": "37",
+      "slug": "37"
+     },
+     {
+      "id": 291,
+      "name": "37.5",
+      "slug": "37-5"
+     },
+     {
+      "id": 243,
+      "name": "38",
+      "slug": "38"
+     },
+     {
+      "id": 292,
+      "name": "38.5",
+      "slug": "38-5"
+     },
+     {
+      "id": 244,
+      "name": "39",
+      "slug": "39"
+     },
+     {
+      "id": 294,
+      "name": "39.5",
+      "slug": "39-5"
+     },
+     {
+      "id": 245,
+      "name": "40",
+      "slug": "40"
+     },
+     {
+      "id": 246,
+      "name": "41",
+      "slug": "41"
+     }
+    ]
+   }
+  ],
+  "variations": [
+   {
+    "id": 84510,
+    "attributes": [
+     {
+      "name": "Shoe Size",
+      "value": "36"
+     }
+    ]
+   },
+   {
+    "id": 84511,
+    "attributes": [
+     {
+      "name": "Shoe Size",
+      "value": "37"
+     }
+    ]
+   },
+   {
+    "id": 84512,
+    "attributes": [
+     {
+      "name": "Shoe Size",
+      "value": "37-5"
+     }
+    ]
+   },
+   {
+    "id": 84513,
+    "attributes": [
+     {
+      "name": "Shoe Size",
+      "value": "38"
+     }
+    ]
+   },
+   {
+    "id": 84514,
+    "attributes": [
+     {
+      "name": "Shoe Size",
+      "value": "38-5"
+     }
+    ]
+   },
+   {
+    "id": 84515,
+    "attributes": [
+     {
+      "name": "Shoe Size",
+      "value": "39"
+     }
+    ]
+   },
+   {
+    "id": 84517,
+    "attributes": [
+     {
+      "name": "Shoe Size",
+      "value": "40"
+     }
+    ]
+   },
+   {
+    "id": 84518,
+    "attributes": [
+     {
+      "name": "Shoe Size",
+      "value": "41"
+     }
+    ]
+   }
+  ],
+  "grouped_products": [],
+  "has_options": true,
+  "is_purchasable": true,
+  "is_in_stock": true,
+  "is_on_backorder": false,
+  "low_stock_remaining": null,
+  "stock_availability": {
+   "text": "",
+   "class": "in-stock"
+  },
+  "sold_individually": false,
+  "weight": "",
+  "dimensions": {
+   "length": "",
+   "width": "",
+   "height": ""
+  },
+  "formatted_weight": "N/A",
+  "formatted_dimensions": "N/A",
+  "is_password_protected": false
+ },
+ {
+  "id": 84498,
+  "name": "HOGAN Cool",
+  "slug": "hogan-cool-21",
+  "parent": 0,
+  "type": "variable",
+  "variation": "",
+  "permalink": "https://pavon.ge/product/hogan-cool-21/",
+  "sku": "HXW7230FB6TBTMB999 0210",
+  "on_sale": true,
+  "prices": {
+   "price": "122400",
+   "regular_price": "153000",
+   "sale_price": "122400",
+   "price_range": null,
+   "currency_code": "GEL",
+   "currency_symbol": "₾",
+   "currency_minor_unit": 2,
+   "currency_decimal_separator": ".",
+   "currency_thousand_separator": ",",
+   "currency_prefix": "",
+   "currency_suffix": " ₾"
+  },
+  "price_html": "<del><span class=\"woocommerce-Price-amount amount\">1,224.00&nbsp;<span class=\"woocommerce-Price-currencySymbol\" dir=\"auto\">&#x20be;</span></span></del><br><ins><span class=\"woocommerce-Price-amount amount\">1,162.80&nbsp;<span class=\"woocommerce-Price-currencySymbol\" dir=\"auto\">&#x20be;</span></span></ins>",
+  "categories": [
+   {
+    "id": 68,
+    "name": "Brands",
+    "slug": "brands",
+    "link": "https://pavon.ge/product-category/brands/"
+   },
+   {
+    "id": 430,
+    "name": "Hogan",
+    "slug": "hogan",
+    "link": "https://pavon.ge/product-category/women/hogan/"
+   },
+   {
+    "id": 110,
+    "name": "SALE",
+    "slug": "women-sale",
+    "link": "https://pavon.ge/product-category/women/women-sale/"
+   },
+   {
+    "id": 99,
+    "name": "Shoes",
+    "slug": "women-shoes",
+    "link": "https://pavon.ge/product-category/women/women-shoes/"
+   },
+   {
+    "id": 397,
+    "name": "Sneakers",
+    "slug": "sneakers",
+    "link": "https://pavon.ge/product-category/women/women-shoes/sneakers/"
+   },
+   {
+    "id": 70,
+    "name": "Women",
+    "slug": "women-new",
+    "link": "https://pavon.ge/product-category/new/women-new/"
+   }
+  ],
+  "tags": [],
+  "brands": [],
+  "attributes": [
+   {
+    "id": 1,
+    "name": "Brand",
+    "taxonomy": "pa_brand",
+    "has_variations": false,
+    "terms": [
+     {
+      "id": 173,
+      "name": "Hogan",
+      "slug": "hogan"
+     }
+    ]
+   },
+   {
+    "id": 2,
+    "name": "Color",
+    "taxonomy": "pa_color",
+    "has_variations": false,
+    "terms": [
+     {
+      "id": 24,
+      "name": "Black",
+      "slug": "black"
+     }
+    ]
+   },
+   {
+    "id": 4,
+    "name": "Shoe Size",
+    "taxonomy": "pa_shoe-size",
+    "has_variations": true,
+    "terms": [
+     {
+      "id": 241,
+      "name": "36",
+      "slug": "36"
+     },
+     {
+      "id": 242,
+      "name": "37",
+      "slug": "37"
+     },
+     {
+      "id": 291,
+      "name": "37.5",
+      "slug": "37-5"
+     },
+     {
+      "id": 243,
+      "name": "38",
+      "slug": "38"
+     },
+     {
+      "id": 292,
+      "name": "38.5",
+      "slug": "38-5"
+     },
+     {
+      "id": 244,
+      "name": "39",
+      "slug": "39"
+     },
+     {
+      "id": 294,
+      "name": "39.5",
+      "slug": "39-5"
+     },
+     {
+      "id": 245,
+      "name": "40",
+      "slug": "40"
+     },
+     {
+      "id": 246,
+      "name": "41",
+      "slug": "41"
+     }
+    ]
+   }
+  ],
+  "variations": [
+   {
+    "id": 84500,
+    "attributes": [
+     {
+      "name": "Shoe Size",
+      "value": "36"
+     }
+    ]
+   },
+   {
+    "id": 84501,
+    "attributes": [
+     {
+      "name": "Shoe Size",
+      "value": "37"
+     }
+    ]
+   },
+   {
+    "id": 84502,
+    "attributes": [
+     {
+      "name": "Shoe Size",
+      "value": "37-5"
+     }
+    ]
+   },
+   {
+    "id": 84503,
+    "attributes": [
+     {
+      "name": "Shoe Size",
+      "value": "38"
+     }
+    ]
+   },
+   {
+    "id": 84504,
+    "attributes": [
+     {
+      "name": "Shoe Size",
+      "value": "38-5"
+     }
+    ]
+   },
+   {
+    "id": 84505,
+    "attributes": [
+     {
+      "name": "Shoe Size",
+      "value": "39"
+     }
+    ]
+   },
+   {
+    "id": 84506,
+    "attributes": [
+     {
+      "name": "Shoe Size",
+      "value": "39-5"
+     }
+    ]
+   },
+   {
+    "id": 84507,
+    "attributes": [
+     {
+      "name": "Shoe Size",
+      "value": "40"
+     }
+    ]
+   },
+   {
+    "id": 84508,
+    "attributes": [
+     {
+      "name": "Shoe Size",
+      "value": "41"
+     }
+    ]
+   }
+  ],
+  "grouped_products": [],
+  "has_options": true,
+  "is_purchasable": true,
+  "is_in_stock": true,
+  "is_on_backorder": false,
+  "low_stock_remaining": null,
+  "stock_availability": {
+   "text": "",
+   "class": "in-stock"
+  },
+  "sold_individually": false,
+  "weight": "",
+  "dimensions": {
+   "length": "",
+   "width": "",
+   "height": ""
+  },
+  "formatted_weight": "N/A",
+  "formatted_dimensions": "N/A",
+  "is_password_protected": false
+ },
+ {
+  "id": 84487,
+  "name": "HOGAN Cool",
+  "slug": "hogan-cool-20",
+  "parent": 0,
+  "type": "variable",
+  "variation": "",
+  "permalink": "https://pavon.ge/product/hogan-cool-20/",
+  "sku": "HXW6470FB6BVI50R2E 0195",
+  "on_sale": true,
+  "prices": {
+   "price": "92000",
+   "regular_price": "115000",
+   "sale_price": "92000",
+   "price_range": null,
+   "currency_code": "GEL",
+   "currency_symbol": "₾",
+   "currency_minor_unit": 2,
+   "currency_decimal_separator": ".",
+   "currency_thousand_separator": ",",
+   "currency_prefix": "",
+   "currency_suffix": " ₾"
+  },
+  "price_html": "<del><span class=\"woocommerce-Price-amount amount\">920.00&nbsp;<span class=\"woocommerce-Price-currencySymbol\" dir=\"auto\">&#x20be;</span></span></del><br><ins><span class=\"woocommerce-Price-amount amount\">874.00&nbsp;<span class=\"woocommerce-Price-currencySymbol\" dir=\"auto\">&#x20be;</span></span></ins>",
+  "categories": [
+   {
+    "id": 68,
+    "name": "Brands",
+    "slug": "brands",
+    "link": "https://pavon.ge/product-category/brands/"
+   },
+   {
+    "id": 430,
+    "name": "Hogan",
+    "slug": "hogan",
+    "link": "https://pavon.ge/product-category/women/hogan/"
+   },
+   {
+    "id": 110,
+    "name": "SALE",
+    "slug": "women-sale",
+    "link": "https://pavon.ge/product-category/women/women-sale/"
+   },
+   {
+    "id": 99,
+    "name": "Shoes",
+    "slug": "women-shoes",
+    "link": "https://pavon.ge/product-category/women/women-shoes/"
+   },
+   {
+    "id": 397,
+    "name": "Sneakers",
+    "slug": "sneakers",
+    "link": "https://pavon.ge/product-category/women/women-shoes/sneakers/"
+   },
+   {
+    "id": 70,
+    "name": "Women",
+    "slug": "women-new",
+    "link": "https://pavon.ge/product-category/new/women-new/"
+   }
+  ],
+  "tags": [],
+  "brands": [],
+  "attributes": [
+   {
+    "id": 1,
+    "name": "Brand",
+    "taxonomy": "pa_brand",
+    "has_variations": false,
+    "terms": [
+     {
+      "id": 173,
+      "name": "Hogan",
+      "slug": "hogan"
+     }
+    ]
+   },
+   {
+    "id": 2,
+    "name": "Color",
+    "taxonomy": "pa_color",
+    "has_variations": false,
+    "terms": [
+     {
+      "id": 25,
+      "name": "Brown",
+      "slug": "brown"
+     }
+    ]
+   },
+   {
+    "id": 4,
+    "name": "Shoe Size",
+    "taxonomy": "pa_shoe-size",
+    "has_variations": true,
+    "terms": [
+     {
+      "id": 241,
+      "name": "36",
+      "slug": "36"
+     },
+     {
+      "id": 242,
+      "name": "37",
+      "slug": "37"
+     },
+     {
+      "id": 291,
+      "name": "37.5",
+      "slug": "37-5"
+     },
+     {
+      "id": 243,
+      "name": "38",
+      "slug": "38"
+     },
+     {
+      "id": 292,
+      "name": "38.5",
+      "slug": "38-5"
+     },
+     {
+      "id": 244,
+      "name": "39",
+      "slug": "39"
+     },
+     {
+      "id": 294,
+      "name": "39.5",
+      "slug": "39-5"
+     },
+     {
+      "id": 245,
+      "name": "40",
+      "slug": "40"
+     },
+     {
+      "id": 246,
+      "name": "41",
+      "slug": "41"
+     }
+    ]
+   }
+  ],
+  "variations": [
+   {
+    "id": 84489,
+    "attributes": [
+     {
+      "name": "Shoe Size",
+      "value": "36"
+     }
+    ]
+   },
+   {
+    "id": 84490,
+    "attributes": [
+     {
+      "name": "Shoe Size",
+      "value": "37"
+     }
+    ]
+   },
+   {
+    "id": 84491,
+    "attributes": [
+     {
+      "name": "Shoe Size",
+      "value": "37-5"
+     }
+    ]
+   },
+   {
+    "id": 84493,
+    "attributes": [
+     {
+      "name": "Shoe Size",
+      "value": "38-5"
+     }
+    ]
+   },
+   {
+    "id": 84494,
+    "attributes": [
+     {
+      "name": "Shoe Size",
+      "value": "39"
+     }
+    ]
+   },
+   {
+    "id": 84495,
+    "attributes": [
+     {
+      "name": "Shoe Size",
+      "value": "39-5"
+     }
+    ]
+   },
+   {
+    "id": 84496,
+    "attributes": [
+     {
+      "name": "Shoe Size",
+      "value": "40"
+     }
+    ]
+   },
+   {
+    "id": 84497,
+    "attributes": [
+     {
+      "name": "Shoe Size",
+      "value": "41"
+     }
+    ]
+   }
+  ],
+  "grouped_products": [],
+  "has_options": true,
+  "is_purchasable": true,
+  "is_in_stock": true,
+  "is_on_backorder": false,
+  "low_stock_remaining": null,
+  "stock_availability": {
+   "text": "",
+   "class": "in-stock"
+  },
+  "sold_individually": false,
+  "weight": "",
+  "dimensions": {
+   "length": "",
+   "width": "",
+   "height": ""
+  },
+  "formatted_weight": "N/A",
+  "formatted_dimensions": "N/A",
+  "is_password_protected": false
+ },
+ {
+  "id": 84484,
+  "name": "HOGAN",
+  "slug": "hogan-222",
+  "parent": 0,
+  "type": "simple",
+  "variation": "",
+  "permalink": "https://pavon.ge/product/hogan-222/",
+  "sku": "KBW01YC1100VFA0001 0229",
+  "on_sale": true,
+  "prices": {
+   "price": "165600",
+   "regular_price": "207000",
+   "sale_price": "165600",
+   "price_range": null,
+   "currency_code": "GEL",
+   "currency_symbol": "₾",
+   "currency_minor_unit": 2,
+   "currency_decimal_separator": ".",
+   "currency_thousand_separator": ",",
+   "currency_prefix": "",
+   "currency_suffix": " ₾"
+  },
+  "price_html": "<del> <span class=\"screen-reader-text\">Original price was: 2,070.00&nbsp;&#x20be;.</span><ins aria-hidden=\"true\"><span class=\"woocommerce-Price-amount amount\">1,656.00&nbsp;<span class=\"woocommerce-Price-currencySymbol\" dir=\"auto\">&#x20be;</span></span></ins><span class=\"screen-reader-text\">Current price is: 1,656.00&nbsp;&#x20be;.</span></del>&nbsp;<ins><span class=\"woocommerce-Price-amount amount\">1,573.20&nbsp;<span class=\"woocommerce-Price-currencySymbol\" dir=\"auto\">&#x20be;</span></span></ins>",
+  "categories": [
+   {
+    "id": 100,
+    "name": "Bags",
+    "slug": "women-bags",
+    "link": "https://pavon.ge/product-category/women/women-bags/"
+   },
+   {
+    "id": 420,
+    "name": "Bags",
+    "slug": "bags-women",
+    "link": "https://pavon.ge/product-category/women/women-bags/bags-women/"
+   },
+   {
+    "id": 68,
+    "name": "Brands",
+    "slug": "brands",
+    "link": "https://pavon.ge/product-category/brands/"
+   },
+   {
+    "id": 430,
+    "name": "Hogan",
+    "slug": "hogan",
+    "link": "https://pavon.ge/product-category/women/hogan/"
+   },
+   {
+    "id": 110,
+    "name": "SALE",
+    "slug": "women-sale",
+    "link": "https://pavon.ge/product-category/women/women-sale/"
+   },
+   {
+    "id": 70,
+    "name": "Women",
+    "slug": "women-new",
+    "link": "https://pavon.ge/product-category/new/women-new/"
+   }
+  ],
+  "tags": [],
+  "brands": [],
+  "attributes": [
+   {
+    "id": 1,
+    "name": "Brand",
+    "taxonomy": "pa_brand",
+    "has_variations": false,
+    "terms": [
+     {
+      "id": 173,
+      "name": "Hogan",
+      "slug": "hogan"
+     }
+    ]
+   },
+   {
+    "id": 2,
+    "name": "Color",
+    "taxonomy": "pa_color",
+    "has_variations": false,
+    "terms": [
+     {
+      "id": 24,
+      "name": "Black",
+      "slug": "black"
+     },
+     {
+      "id": 233,
+      "name": "White",
+      "slug": "white"
+     }
+    ]
+   }
+  ],
+  "variations": [],
+  "grouped_products": [],
+  "has_options": false,
+  "is_purchasable": true,
+  "is_in_stock": true,
+  "is_on_backorder": false,
+  "low_stock_remaining": null,
+  "stock_availability": {
+   "text": "",
+   "class": "in-stock"
+  },
+  "sold_individually": false,
+  "weight": "",
+  "dimensions": {
+   "length": "",
+   "width": "",
+   "height": ""
+  },
+  "formatted_weight": "N/A",
+  "formatted_dimensions": "N/A",
+  "is_password_protected": false
+ },
+ {
+  "id": 84476,
+  "name": "HOGAN Cool",
+  "slug": "hogan-cool-19",
+  "parent": 0,
+  "type": "variable",
+  "variation": "",
+  "permalink": "https://pavon.ge/product/hogan-cool-19/",
+  "sku": "HXW6470FB60U3X0RZZ 0193",
+  "on_sale": true,
+  "prices": {
+   "price": "92000",
+   "regular_price": "115000",
+   "sale_price": "92000",
+   "price_range": null,
+   "currency_code": "GEL",
+   "currency_symbol": "₾",
+   "currency_minor_unit": 2,
+   "currency_decimal_separator": ".",
+   "currency_thousand_separator": ",",
+   "currency_prefix": "",
+   "currency_suffix": " ₾"
+  },
+  "price_html": "<del><span class=\"woocommerce-Price-amount amount\">920.00&nbsp;<span class=\"woocommerce-Price-currencySymbol\" dir=\"auto\">&#x20be;</span></span></del><br><ins><span class=\"woocommerce-Price-amount amount\">874.00&nbsp;<span class=\"woocommerce-Price-currencySymbol\" dir=\"auto\">&#x20be;</span></span></ins>",
+  "categories": [
+   {
+    "id": 430,
+    "name": "Hogan",
+    "slug": "hogan",
+    "link": "https://pavon.ge/product-category/women/hogan/"
+   },
+   {
+    "id": 70,
+    "name": "Women",
+    "slug": "women-new",
+    "link": "https://pavon.ge/product-category/new/women-new/"
+   },
+   {
+    "id": 68,
+    "name": "Brands",
+    "slug": "brands",
+    "link": "https://pavon.ge/product-category/brands/"
+   },
+   {
+    "id": 99,
+    "name": "Shoes",
+    "slug": "women-shoes",
+    "link": "https://pavon.ge/product-category/women/women-shoes/"
+   },
+   {
+    "id": 397,
+    "name": "Sneakers",
+    "slug": "sneakers",
+    "link": "https://pavon.ge/product-category/women/women-shoes/sneakers/"
+   },
+   {
+    "id": 110,
+    "name": "SALE",
+    "slug": "women-sale",
+    "link": "https://pavon.ge/product-category/women/women-sale/"
+   }
+  ],
+  "tags": [],
+  "brands": [],
+  "attributes": [
+   {
+    "id": 1,
+    "name": "Brand",
+    "taxonomy": "pa_brand",
+    "has_variations": false,
+    "terms": [
+     {
+      "id": 173,
+      "name": "Hogan",
+      "slug": "hogan"
+     }
+    ]
+   },
+   {
+    "id": 2,
+    "name": "Color",
+    "taxonomy": "pa_color",
+    "has_variations": false,
+    "terms": [
+     {
+      "id": 189,
+      "name": "Silver",
+      "slug": "silver"
+     }
+    ]
+   },
+   {
+    "id": 4,
+    "name": "Shoe Size",
+    "taxonomy": "pa_shoe-size",
+    "has_variations": true,
+    "terms": [
+     {
+      "id": 241,
+      "name": "36",
+      "slug": "36"
+     },
+     {
+      "id": 291,
+      "name": "37.5",
+      "slug": "37-5"
+     },
+     {
+      "id": 243,
+      "name": "38",
+      "slug": "38"
+     },
+     {
+      "id": 244,
+      "name": "39",
+      "slug": "39"
+     },
+     {
+      "id": 294,
+      "name": "39.5",
+      "slug": "39-5"
+     },
+     {
+      "id": 246,
+      "name": "41",
+      "slug": "41"
+     }
+    ]
+   }
+  ],
+  "variations": [
+   {
+    "id": 84477,
+    "attributes": [
+     {
+      "name": "Shoe Size",
+      "value": "36"
+     }
+    ]
+   },
+   {
+    "id": 84478,
+    "attributes": [
+     {
+      "name": "Shoe Size",
+      "value": "37-5"
+     }
+    ]
+   },
+   {
+    "id": 84479,
+    "attributes": [
+     {
+      "name": "Shoe Size",
+      "value": "38"
+     }
+    ]
+   },
+   {
+    "id": 84480,
+    "attributes": [
+     {
+      "name": "Shoe Size",
+      "value": "39"
+     }
+    ]
+   },
+   {
+    "id": 84481,
+    "attributes": [
+     {
+      "name": "Shoe Size",
+      "value": "39-5"
+     }
+    ]
+   },
+   {
+    "id": 84482,
+    "attributes": [
+     {
+      "name": "Shoe Size",
+      "value": "41"
+     }
+    ]
+   }
+  ],
+  "grouped_products": [],
+  "has_options": true,
+  "is_purchasable": true,
+  "is_in_stock": true,
+  "is_on_backorder": false,
+  "low_stock_remaining": null,
+  "stock_availability": {
+   "text": "",
+   "class": "in-stock"
+  },
+  "sold_individually": false,
+  "weight": "",
+  "dimensions": {
+   "length": "",
+   "width": "",
+   "height": ""
+  },
+  "formatted_weight": "N/A",
+  "formatted_dimensions": "N/A",
+  "is_password_protected": false
+ },
+ {
+  "id": 84465,
+  "name": "HOGAN Cool",
+  "slug": "hogan-cool-18",
+  "parent": 0,
+  "type": "variable",
+  "variation": "",
+  "permalink": "https://pavon.ge/product/hogan-cool-18/",
+  "sku": "HXW6470FB6TUIE0CP4 0199",
+  "on_sale": true,
+  "prices": {
+   "price": "92000",
+   "regular_price": "115000",
+   "sale_price": "92000",
+   "price_range": null,
+   "currency_code": "GEL",
+   "currency_symbol": "₾",
+   "currency_minor_unit": 2,
+   "currency_decimal_separator": ".",
+   "currency_thousand_separator": ",",
+   "currency_prefix": "",
+   "currency_suffix": " ₾"
+  },
+  "price_html": "<del><span class=\"woocommerce-Price-amount amount\">920.00&nbsp;<span class=\"woocommerce-Price-currencySymbol\" dir=\"auto\">&#x20be;</span></span></del><br><ins><span class=\"woocommerce-Price-amount amount\">874.00&nbsp;<span class=\"woocommerce-Price-currencySymbol\" dir=\"auto\">&#x20be;</span></span></ins>",
+  "categories": [
+   {
+    "id": 430,
+    "name": "Hogan",
+    "slug": "hogan",
+    "link": "https://pavon.ge/product-category/women/hogan/"
+   },
+   {
+    "id": 70,
+    "name": "Women",
+    "slug": "women-new",
+    "link": "https://pavon.ge/product-category/new/women-new/"
+   },
+   {
+    "id": 68,
+    "name": "Brands",
+    "slug": "brands",
+    "link": "https://pavon.ge/product-category/brands/"
+   },
+   {
+    "id": 99,
+    "name": "Shoes",
+    "slug": "women-shoes",
+    "link": "https://pavon.ge/product-category/women/women-shoes/"
+   },
+   {
+    "id": 397,
+    "name": "Sneakers",
+    "slug": "sneakers",
+    "link": "https://pavon.ge/product-category/women/women-shoes/sneakers/"
+   },
+   {
+    "id": 110,
+    "name": "SALE",
+    "slug": "women-sale",
+    "link": "https://pavon.ge/product-category/women/women-sale/"
+   }
+  ],
+  "tags": [],
+  "brands": [],
+  "attributes": [
+   {
+    "id": 1,
+    "name": "Brand",
+    "taxonomy": "pa_brand",
+    "has_variations": false,
+    "terms": [
+     {
+      "id": 173,
+      "name": "Hogan",
+      "slug": "hogan"
+     }
+    ]
+   },
+   {
+    "id": 2,
+    "name": "Color",
+    "taxonomy": "pa_color",
+    "has_variations": false,
+    "terms": [
+     {
+      "id": 22,
+      "name": "Beige",
+      "slug": "beige"
+     }
+    ]
+   },
+   {
+    "id": 4,
+    "name": "Shoe Size",
+    "taxonomy": "pa_shoe-size",
+    "has_variations": true,
+    "terms": [
+     {
+      "id": 241,
+      "name": "36",
+      "slug": "36"
+     },
+     {
+      "id": 242,
+      "name": "37",
+      "slug": "37"
+     },
+     {
+      "id": 291,
+      "name": "37.5",
+      "slug": "37-5"
+     },
+     {
+      "id": 243,
+      "name": "38",
+      "slug": "38"
+     },
+     {
+      "id": 292,
+      "name": "38.5",
+      "slug": "38-5"
+     },
+     {
+      "id": 244,
+      "name": "39",
+      "slug": "39"
+     },
+     {
+      "id": 294,
+      "name": "39.5",
+      "slug": "39-5"
+     },
+     {
+      "id": 245,
+      "name": "40",
+      "slug": "40"
+     },
+     {
+      "id": 246,
+      "name": "41",
+      "slug": "41"
+     }
+    ]
+   }
+  ],
+  "variations": [
+   {
+    "id": 84466,
+    "attributes": [
+     {
+      "name": "Shoe Size",
+      "value": "36"
+     }
+    ]
+   },
+   {
+    "id": 84467,
+    "attributes": [
+     {
+      "name": "Shoe Size",
+      "value": "37"
+     }
+    ]
+   },
+   {
+    "id": 84468,
+    "attributes": [
+     {
+      "name": "Shoe Size",
+      "value": "37-5"
+     }
+    ]
+   },
+   {
+    "id": 84469,
+    "attributes": [
+     {
+      "name": "Shoe Size",
+      "value": "38"
+     }
+    ]
+   },
+   {
+    "id": 84470,
+    "attributes": [
+     {
+      "name": "Shoe Size",
+      "value": "38-5"
+     }
+    ]
+   },
+   {
+    "id": 84471,
+    "attributes": [
+     {
+      "name": "Shoe Size",
+      "value": "39"
+     }
+    ]
+   },
+   {
+    "id": 84472,
+    "attributes": [
+     {
+      "name": "Shoe Size",
+      "value": "39-5"
+     }
+    ]
+   },
+   {
+    "id": 84473,
+    "attributes": [
+     {
+      "name": "Shoe Size",
+      "value": "40"
+     }
+    ]
+   },
+   {
+    "id": 84474,
+    "attributes": [
+     {
+      "name": "Shoe Size",
+      "value": "41"
+     }
+    ]
+   }
+  ],
+  "grouped_products": [],
+  "has_options": true,
+  "is_purchasable": true,
+  "is_in_stock": true,
+  "is_on_backorder": false,
+  "low_stock_remaining": null,
+  "stock_availability": {
+   "text": "",
+   "class": "in-stock"
+  },
+  "sold_individually": false,
+  "weight": "",
+  "dimensions": {
+   "length": "",
+   "width": "",
+   "height": ""
+  },
+  "formatted_weight": "N/A",
+  "formatted_dimensions": "N/A",
+  "is_password_protected": false
+ },
+ {
+  "id": 84454,
+  "name": "HOGAN Cool",
+  "slug": "hogan-cool-17",
+  "parent": 0,
+  "type": "variable",
+  "variation": "",
+  "permalink": "https://pavon.ge/product/hogan-cool-17/",
+  "sku": "HXW6470FB6BVI50R2F 0196",
+  "on_sale": true,
+  "prices": {
+   "price": "92000",
+   "regular_price": "115000",
+   "sale_price": "92000",
+   "price_range": null,
+   "currency_code": "GEL",
+   "currency_symbol": "₾",
+   "currency_minor_unit": 2,
+   "currency_decimal_separator": ".",
+   "currency_thousand_separator": ",",
+   "currency_prefix": "",
+   "currency_suffix": " ₾"
+  },
+  "price_html": "<del><span class=\"woocommerce-Price-amount amount\">920.00&nbsp;<span class=\"woocommerce-Price-currencySymbol\" dir=\"auto\">&#x20be;</span></span></del><br><ins><span class=\"woocommerce-Price-amount amount\">874.00&nbsp;<span class=\"woocommerce-Price-currencySymbol\" dir=\"auto\">&#x20be;</span></span></ins>",
+  "categories": [
+   {
+    "id": 68,
+    "name": "Brands",
+    "slug": "brands",
+    "link": "https://pavon.ge/product-category/brands/"
+   },
+   {
+    "id": 430,
+    "name": "Hogan",
+    "slug": "hogan",
+    "link": "https://pavon.ge/product-category/women/hogan/"
+   },
+   {
+    "id": 110,
+    "name": "SALE",
+    "slug": "women-sale",
+    "link": "https://pavon.ge/product-category/women/women-sale/"
+   },
+   {
+    "id": 99,
+    "name": "Shoes",
+    "slug": "women-shoes",
+    "link": "https://pavon.ge/product-category/women/women-shoes/"
+   },
+   {
+    "id": 397,
+    "name": "Sneakers",
+    "slug": "sneakers",
+    "link": "https://pavon.ge/product-category/women/women-shoes/sneakers/"
+   },
+   {
+    "id": 70,
+    "name": "Women",
+    "slug": "women-new",
+    "link": "https://pavon.ge/product-category/new/women-new/"
+   }
+  ],
+  "tags": [],
+  "brands": [],
+  "attributes": [
+   {
+    "id": 1,
+    "name": "Brand",
+    "taxonomy": "pa_brand",
+    "has_variations": false,
+    "terms": [
+     {
+      "id": 173,
+      "name": "Hogan",
+      "slug": "hogan"
+     }
+    ]
+   },
+   {
+    "id": 2,
+    "name": "Color",
+    "taxonomy": "pa_color",
+    "has_variations": false,
+    "terms": [
+     {
+      "id": 25,
+      "name": "Brown",
+      "slug": "brown"
+     }
+    ]
+   },
+   {
+    "id": 4,
+    "name": "Shoe Size",
+    "taxonomy": "pa_shoe-size",
+    "has_variations": true,
+    "terms": [
+     {
+      "id": 241,
+      "name": "36",
+      "slug": "36"
+     },
+     {
+      "id": 242,
+      "name": "37",
+      "slug": "37"
+     },
+     {
+      "id": 291,
+      "name": "37.5",
+      "slug": "37-5"
+     },
+     {
+      "id": 243,
+      "name": "38",
+      "slug": "38"
+     },
+     {
+      "id": 292,
+      "name": "38.5",
+      "slug": "38-5"
+     },
+     {
+      "id": 244,
+      "name": "39",
+      "slug": "39"
+     },
+     {
+      "id": 294,
+      "name": "39.5",
+      "slug": "39-5"
+     },
+     {
+      "id": 245,
+      "name": "40",
+      "slug": "40"
+     },
+     {
+      "id": 246,
+      "name": "41",
+      "slug": "41"
+     }
+    ]
+   }
+  ],
+  "variations": [
+   {
+    "id": 84456,
+    "attributes": [
+     {
+      "name": "Shoe Size",
+      "value": "36"
+     }
+    ]
+   },
+   {
+    "id": 84457,
+    "attributes": [
+     {
+      "name": "Shoe Size",
+      "value": "37"
+     }
+    ]
+   },
+   {
+    "id": 84458,
+    "attributes": [
+     {
+      "name": "Shoe Size",
+      "value": "37-5"
+     }
+    ]
+   },
+   {
+    "id": 84459,
+    "attributes": [
+     {
+      "name": "Shoe Size",
+      "value": "38"
+     }
+    ]
+   },
+   {
+    "id": 84460,
+    "attributes": [
+     {
+      "name": "Shoe Size",
+      "value": "38-5"
+     }
+    ]
+   },
+   {
+    "id": 84461,
+    "attributes": [
+     {
+      "name": "Shoe Size",
+      "value": "39"
+     }
+    ]
+   },
+   {
+    "id": 84462,
+    "attributes": [
+     {
+      "name": "Shoe Size",
+      "value": "39-5"
+     }
+    ]
+   },
+   {
+    "id": 84464,
+    "attributes": [
+     {
+      "name": "Shoe Size",
+      "value": "41"
+     }
+    ]
+   }
+  ],
+  "grouped_products": [],
+  "has_options": true,
+  "is_purchasable": true,
+  "is_in_stock": true,
+  "is_on_backorder": false,
+  "low_stock_remaining": null,
+  "stock_availability": {
+   "text": "",
+   "class": "in-stock"
+  },
+  "sold_individually": false,
+  "weight": "",
+  "dimensions": {
+   "length": "",
+   "width": "",
+   "height": ""
+  },
+  "formatted_weight": "N/A",
+  "formatted_dimensions": "N/A",
+  "is_password_protected": false
+ },
+ {
+  "id": 84443,
+  "name": "HOGAN Cool",
+  "slug": "hogan-cool-16",
+  "parent": 0,
+  "type": "variable",
+  "variation": "",
+  "permalink": "https://pavon.ge/product/hogan-cool-16/",
+  "sku": "HXW6470FB6CVHP0R1Z 0197",
+  "on_sale": true,
+  "prices": {
+   "price": "112000",
+   "regular_price": "140000",
+   "sale_price": "112000",
+   "price_range": null,
+   "currency_code": "GEL",
+   "currency_symbol": "₾",
+   "currency_minor_unit": 2,
+   "currency_decimal_separator": ".",
+   "currency_thousand_separator": ",",
+   "currency_prefix": "",
+   "currency_suffix": " ₾"
+  },
+  "price_html": "<del><span class=\"woocommerce-Price-amount amount\">1,120.00&nbsp;<span class=\"woocommerce-Price-currencySymbol\" dir=\"auto\">&#x20be;</span></span></del><br><ins><span class=\"woocommerce-Price-amount amount\">1,064.00&nbsp;<span class=\"woocommerce-Price-currencySymbol\" dir=\"auto\">&#x20be;</span></span></ins>",
+  "categories": [
+   {
+    "id": 430,
+    "name": "Hogan",
+    "slug": "hogan",
+    "link": "https://pavon.ge/product-category/women/hogan/"
+   },
+   {
+    "id": 70,
+    "name": "Women",
+    "slug": "women-new",
+    "link": "https://pavon.ge/product-category/new/women-new/"
+   },
+   {
+    "id": 68,
+    "name": "Brands",
+    "slug": "brands",
+    "link": "https://pavon.ge/product-category/brands/"
+   },
+   {
+    "id": 99,
+    "name": "Shoes",
+    "slug": "women-shoes",
+    "link": "https://pavon.ge/product-category/women/women-shoes/"
+   },
+   {
+    "id": 397,
+    "name": "Sneakers",
+    "slug": "sneakers",
+    "link": "https://pavon.ge/product-category/women/women-shoes/sneakers/"
+   },
+   {
+    "id": 110,
+    "name": "SALE",
+    "slug": "women-sale",
+    "link": "https://pavon.ge/product-category/women/women-sale/"
+   }
+  ],
+  "tags": [],
+  "brands": [],
+  "attributes": [
+   {
+    "id": 1,
+    "name": "Brand",
+    "taxonomy": "pa_brand",
+    "has_variations": false,
+    "terms": [
+     {
+      "id": 173,
+      "name": "Hogan",
+      "slug": "hogan"
+     }
+    ]
+   },
+   {
+    "id": 2,
+    "name": "Color",
+    "taxonomy": "pa_color",
+    "has_variations": false,
+    "terms": [
+     {
+      "id": 25,
+      "name": "Brown",
+      "slug": "brown"
+     }
+    ]
+   },
+   {
+    "id": 4,
+    "name": "Shoe Size",
+    "taxonomy": "pa_shoe-size",
+    "has_variations": true,
+    "terms": [
+     {
+      "id": 241,
+      "name": "36",
+      "slug": "36"
+     },
+     {
+      "id": 242,
+      "name": "37",
+      "slug": "37"
+     },
+     {
+      "id": 291,
+      "name": "37.5",
+      "slug": "37-5"
+     },
+     {
+      "id": 243,
+      "name": "38",
+      "slug": "38"
+     },
+     {
+      "id": 292,
+      "name": "38.5",
+      "slug": "38-5"
+     },
+     {
+      "id": 244,
+      "name": "39",
+      "slug": "39"
+     },
+     {
+      "id": 294,
+      "name": "39.5",
+      "slug": "39-5"
+     },
+     {
+      "id": 245,
+      "name": "40",
+      "slug": "40"
+     },
+     {
+      "id": 246,
+      "name": "41",
+      "slug": "41"
+     }
+    ]
+   }
+  ],
+  "variations": [
+   {
+    "id": 84444,
+    "attributes": [
+     {
+      "name": "Shoe Size",
+      "value": "36"
+     }
+    ]
+   },
+   {
+    "id": 84445,
+    "attributes": [
+     {
+      "name": "Shoe Size",
+      "value": "37"
+     }
+    ]
+   },
+   {
+    "id": 84446,
+    "attributes": [
+     {
+      "name": "Shoe Size",
+      "value": "37-5"
+     }
+    ]
+   },
+   {
+    "id": 84447,
+    "attributes": [
+     {
+      "name": "Shoe Size",
+      "value": "38"
+     }
+    ]
+   },
+   {
+    "id": 84448,
+    "attributes": [
+     {
+      "name": "Shoe Size",
+      "value": "38-5"
+     }
+    ]
+   },
+   {
+    "id": 84449,
+    "attributes": [
+     {
+      "name": "Shoe Size",
+      "value": "39"
+     }
+    ]
+   },
+   {
+    "id": 84450,
+    "attributes": [
+     {
+      "name": "Shoe Size",
+      "value": "39-5"
+     }
+    ]
+   },
+   {
+    "id": 84451,
+    "attributes": [
+     {
+      "name": "Shoe Size",
+      "value": "40"
+     }
+    ]
+   },
+   {
+    "id": 84452,
+    "attributes": [
+     {
+      "name": "Shoe Size",
+      "value": "41"
+     }
+    ]
+   }
+  ],
+  "grouped_products": [],
+  "has_options": true,
+  "is_purchasable": true,
+  "is_in_stock": true,
+  "is_on_backorder": false,
+  "low_stock_remaining": null,
+  "stock_availability": {
+   "text": "",
+   "class": "in-stock"
+  },
+  "sold_individually": false,
+  "weight": "",
+  "dimensions": {
+   "length": "",
+   "width": "",
+   "height": ""
+  },
+  "formatted_weight": "N/A",
+  "formatted_dimensions": "N/A",
+  "is_password_protected": false
+ },
+ {
+  "id": 84372,
+  "name": "HOGAN Cool",
+  "slug": "hogan-cool-15",
+  "parent": 0,
+  "type": "variable",
+  "variation": "",
+  "permalink": "https://pavon.ge/product/hogan-cool-15/",
+  "sku": "HXW6470FB60VGZ0CPL 0194",
+  "on_sale": true,
+  "prices": {
+   "price": "92000",
+   "regular_price": "115000",
+   "sale_price": "92000",
+   "price_range": null,
+   "currency_code": "GEL",
+   "currency_symbol": "₾",
+   "currency_minor_unit": 2,
+   "currency_decimal_separator": ".",
+   "currency_thousand_separator": ",",
+   "currency_prefix": "",
+   "currency_suffix": " ₾"
+  },
+  "price_html": "<del><span class=\"woocommerce-Price-amount amount\">920.00&nbsp;<span class=\"woocommerce-Price-currencySymbol\" dir=\"auto\">&#x20be;</span></span></del><br><ins><span class=\"woocommerce-Price-amount amount\">874.00&nbsp;<span class=\"woocommerce-Price-currencySymbol\" dir=\"auto\">&#x20be;</span></span></ins>",
+  "categories": [
+   {
+    "id": 68,
+    "name": "Brands",
+    "slug": "brands",
+    "link": "https://pavon.ge/product-category/brands/"
+   },
+   {
+    "id": 430,
+    "name": "Hogan",
+    "slug": "hogan",
+    "link": "https://pavon.ge/product-category/women/hogan/"
+   },
+   {
+    "id": 110,
+    "name": "SALE",
+    "slug": "women-sale",
+    "link": "https://pavon.ge/product-category/women/women-sale/"
+   },
+   {
+    "id": 99,
+    "name": "Shoes",
+    "slug": "women-shoes",
+    "link": "https://pavon.ge/product-category/women/women-shoes/"
+   },
+   {
+    "id": 397,
+    "name": "Sneakers",
+    "slug": "sneakers",
+    "link": "https://pavon.ge/product-category/women/women-shoes/sneakers/"
+   },
+   {
+    "id": 70,
+    "name": "Women",
+    "slug": "women-new",
+    "link": "https://pavon.ge/product-category/new/women-new/"
+   }
+  ],
+  "tags": [],
+  "brands": [],
+  "attributes": [
+   {
+    "id": 1,
+    "name": "Brand",
+    "taxonomy": "pa_brand",
+    "has_variations": false,
+    "terms": [
+     {
+      "id": 173,
+      "name": "Hogan",
+      "slug": "hogan"
+     }
+    ]
+   },
+   {
+    "id": 2,
+    "name": "Color",
+    "taxonomy": "pa_color",
+    "has_variations": false,
+    "terms": [
+     {
+      "id": 361,
+      "name": "BURGUNDY",
+      "slug": "burgundy"
+     }
+    ]
+   },
+   {
+    "id": 4,
+    "name": "Shoe Size",
+    "taxonomy": "pa_shoe-size",
+    "has_variations": true,
+    "terms": [
+     {
+      "id": 241,
+      "name": "36",
+      "slug": "36"
+     },
+     {
+      "id": 242,
+      "name": "37",
+      "slug": "37"
+     },
+     {
+      "id": 291,
+      "name": "37.5",
+      "slug": "37-5"
+     },
+     {
+      "id": 243,
+      "name": "38",
+      "slug": "38"
+     },
+     {
+      "id": 292,
+      "name": "38.5",
+      "slug": "38-5"
+     },
+     {
+      "id": 244,
+      "name": "39",
+      "slug": "39"
+     },
+     {
+      "id": 294,
+      "name": "39.5",
+      "slug": "39-5"
+     },
+     {
+      "id": 245,
+      "name": "40",
+      "slug": "40"
+     },
+     {
+      "id": 246,
+      "name": "41",
+      "slug": "41"
+     }
+    ]
+   }
+  ],
+  "variations": [
+   {
+    "id": 84434,
+    "attributes": [
+     {
+      "name": "Shoe Size",
+      "value": "36"
+     }
+    ]
+   },
+   {
+    "id": 84435,
+    "attributes": [
+     {
+      "name": "Shoe Size",
+      "value": "37"
+     }
+    ]
+   },
+   {
+    "id": 84436,
+    "attributes": [
+     {
+      "name": "Shoe Size",
+      "value": "37-5"
+     }
+    ]
+   },
+   {
+    "id": 84437,
+    "attributes": [
+     {
+      "name": "Shoe Size",
+      "value": "38"
+     }
+    ]
+   },
+   {
+    "id": 84438,
+    "attributes": [
+     {
+      "name": "Shoe Size",
+      "value": "38-5"
+     }
+    ]
+   },
+   {
+    "id": 84439,
+    "attributes": [
+     {
+      "name": "Shoe Size",
+      "value": "39"
+     }
+    ]
+   },
+   {
+    "id": 84440,
+    "attributes": [
+     {
+      "name": "Shoe Size",
+      "value": "39-5"
+     }
+    ]
+   },
+   {
+    "id": 84441,
+    "attributes": [
+     {
+      "name": "Shoe Size",
+      "value": "40"
+     }
+    ]
+   },
+   {
+    "id": 84442,
+    "attributes": [
+     {
+      "name": "Shoe Size",
+      "value": "41"
+     }
+    ]
+   }
+  ],
+  "grouped_products": [],
+  "has_options": true,
+  "is_purchasable": true,
+  "is_in_stock": true,
+  "is_on_backorder": false,
+  "low_stock_remaining": null,
+  "stock_availability": {
+   "text": "",
+   "class": "in-stock"
+  },
+  "sold_individually": false,
+  "weight": "",
+  "dimensions": {
+   "length": "",
+   "width": "",
+   "height": ""
+  },
+  "formatted_weight": "N/A",
+  "formatted_dimensions": "N/A",
+  "is_password_protected": false
+ }
+]

@@ -1,6 +1,7 @@
 using GeDeals.Core.Data;
 using GeDeals.Core.Entities;
 using GeDeals.Core.Model;
+using GeDeals.Core.Shops;
 using GeDeals.TestSupport;
 using Microsoft.EntityFrameworkCore;
 
@@ -29,7 +30,8 @@ public class DatabaseTests(TestDatabase database) : IClassFixture<TestDatabase>
         }
 
         await using var check = database.NewContext();
-        Assert.Equal(10, await check.Sources.CountAsync());
+        Assert.Equal(23 + ShopSites.All.Count, await check.Sources.CountAsync());
+        Assert.Equal(276, await check.Shops.CountAsync()); // two of the rows were known before as shops without a site
         Assert.Equal(3, await check.FocusTargets.CountAsync());
         Assert.All(await check.CostProfiles.ToListAsync(), p => Assert.False(p.CostsSet));
         Assert.Empty(await check.Listings.ToListAsync());

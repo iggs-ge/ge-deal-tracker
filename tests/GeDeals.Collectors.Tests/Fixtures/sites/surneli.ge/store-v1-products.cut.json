@@ -1,0 +1,377 @@
+[
+ {
+  "id": 13397,
+  "name": "Bad Boy Cobalt Electrique",
+  "slug": "bad-boy-cobalt-electrique",
+  "parent": 0,
+  "type": "variable",
+  "variation": "",
+  "permalink": "https://surneli.ge/sunamo/bad-boy-cobalt-electrique/",
+  "sku": "",
+  "on_sale": false,
+  "prices": {
+   "price": "1850",
+   "regular_price": "1850",
+   "sale_price": "1850",
+   "price_range": {
+    "min_amount": "1850",
+    "max_amount": "5990"
+   },
+   "currency_code": "GEL",
+   "currency_symbol": "₾",
+   "currency_minor_unit": 2,
+   "currency_decimal_separator": ",",
+   "currency_thousand_separator": " ",
+   "currency_prefix": "",
+   "currency_suffix": " ₾"
+  },
+  "categories": [
+   {
+    "id": 156,
+    "name": "Carolina Herrera",
+    "slug": "carolina-herrera",
+    "link": "https://surneli.ge/product-category/carolina-herrera/"
+   }
+  ],
+  "tags": [],
+  "brands": [],
+  "attributes": [
+   {
+    "id": 0,
+    "name": "აირჩიე შესაძენი მოცულობა",
+    "taxonomy": null,
+    "has_variations": true,
+    "terms": [
+     {
+      "id": 0,
+      "name": "2 მლ (40 შესხურება)",
+      "slug": "2 მლ (40 შესხურება)"
+     },
+     {
+      "id": 0,
+      "name": "3 მლ (60 შესხურება)",
+      "slug": "3 მლ (60 შესხურება)"
+     },
+     {
+      "id": 0,
+      "name": "5 მლ (100 შესხურება)",
+      "slug": "5 მლ (100 შესხურება)"
+     },
+     {
+      "id": 0,
+      "name": "10 მლ (200 შესხურება)",
+      "slug": "10 მლ (200 შესხურება)"
+     }
+    ]
+   }
+  ],
+  "variations": [
+   {
+    "id": 13399,
+    "attributes": [
+     {
+      "name": "აირჩიე შესაძენი მოცულობა",
+      "value": "2 მლ (40 შესხურება)"
+     }
+    ]
+   },
+   {
+    "id": 13400,
+    "attributes": [
+     {
+      "name": "აირჩიე შესაძენი მოცულობა",
+      "value": "3 მლ (60 შესხურება)"
+     }
+    ]
+   },
+   {
+    "id": 13401,
+    "attributes": [
+     {
+      "name": "აირჩიე შესაძენი მოცულობა",
+      "value": "5 მლ (100 შესხურება)"
+     }
+    ]
+   },
+   {
+    "id": 13402,
+    "attributes": [
+     {
+      "name": "აირჩიე შესაძენი მოცულობა",
+      "value": "10 მლ (200 შესხურება)"
+     }
+    ]
+   }
+  ],
+  "grouped_products": [],
+  "has_options": true,
+  "is_purchasable": true,
+  "is_in_stock": true,
+  "is_on_backorder": false,
+  "low_stock_remaining": null,
+  "stock_availability": {
+   "text": "",
+   "class": "in-stock"
+  },
+  "sold_individually": false,
+  "weight": "",
+  "dimensions": {
+   "length": "",
+   "width": "",
+   "height": ""
+  },
+  "formatted_weight": "არ არის",
+  "formatted_dimensions": "არ არის",
+  "is_password_protected": false
+ },
+ {
+  "id": 10235,
+  "name": "Terre d’Hermes EDT",
+  "slug": "hermes-terre-dhermes-eau-de-toilette",
+  "parent": 0,
+  "type": "variable",
+  "variation": "",
+  "permalink": "https://surneli.ge/sunamo/hermes-terre-dhermes-eau-de-toilette/",
+  "sku": "",
+  "on_sale": false,
+  "prices": {
+   "price": "1350",
+   "regular_price": "1350",
+   "sale_price": "1350",
+   "price_range": {
+    "min_amount": "1350",
+    "max_amount": "4250"
+   },
+   "currency_code": "GEL",
+   "currency_symbol": "₾",
+   "currency_minor_unit": 2,
+   "currency_decimal_separator": ",",
+   "currency_thousand_separator": " ",
+   "currency_prefix": "",
+   "currency_suffix": " ₾"
+  },
+  "categories": [
+   {
+    "id": 218,
+    "name": "Hermes",
+    "slug": "hermes",
+    "link": "https://surneli.ge/product-category/hermes/"
+   }
+  ],
+  "tags": [],
+  "brands": [],
+  "attributes": [
+   {
+    "id": 0,
+    "name": "აირჩიე შესაძენი მოცულობა",
+    "taxonomy": null,
+    "has_variations": true,
+    "terms": [
+     {
+      "id": 0,
+      "name": "2 მლ (40 შესხურება)",
+      "slug": "2 მლ (40 შესხურება)"
+     },
+     {
+      "id": 0,
+      "name": "3 მლ (60 შესხურება)",
+      "slug": "3 მლ (60 შესხურება)"
+     },
+     {
+      "id": 0,
+      "name": "5 მლ (100 შესხურება)",
+      "slug": "5 მლ (100 შესხურება)"
+     },
+     {
+      "id": 0,
+      "name": "10 მლ (200 შესხურება)",
+      "slug": "10 მლ (200 შესხურება)"
+     }
+    ]
+   }
+  ],
+  "variations": [
+   {
+    "id": 13408,
+    "attributes": [
+     {
+      "name": "აირჩიე შესაძენი მოცულობა",
+      "value": "2 მლ (40 შესხურება)"
+     }
+    ]
+   },
+   {
+    "id": 13409,
+    "attributes": [
+     {
+      "name": "აირჩიე შესაძენი მოცულობა",
+      "value": "3 მლ (60 შესხურება)"
+     }
+    ]
+   },
+   {
+    "id": 13410,
+    "attributes": [
+     {
+      "name": "აირჩიე შესაძენი მოცულობა",
+      "value": "5 მლ (100 შესხურება)"
+     }
+    ]
+   },
+   {
+    "id": 13411,
+    "attributes": [
+     {
+      "name": "აირჩიე შესაძენი მოცულობა",
+      "value": "10 მლ (200 შესხურება)"
+     }
+    ]
+   }
+  ],
+  "grouped_products": [],
+  "has_options": true,
+  "is_purchasable": true,
+  "is_in_stock": true,
+  "is_on_backorder": false,
+  "low_stock_remaining": null,
+  "stock_availability": {
+   "text": "",
+   "class": "in-stock"
+  },
+  "sold_individually": false,
+  "weight": "",
+  "dimensions": {
+   "length": "",
+   "width": "",
+   "height": ""
+  },
+  "formatted_weight": "არ არის",
+  "formatted_dimensions": "არ არის",
+  "is_password_protected": false
+ },
+ {
+  "id": 9038,
+  "name": "Light Blue Eau Intense",
+  "slug": "light-blue-eau-intense-pour-homme",
+  "parent": 0,
+  "type": "variable",
+  "variation": "",
+  "permalink": "https://surneli.ge/sunamo/light-blue-eau-intense-pour-homme/",
+  "sku": "",
+  "on_sale": false,
+  "prices": {
+   "price": "1300",
+   "regular_price": "1300",
+   "sale_price": "1300",
+   "price_range": {
+    "min_amount": "1300",
+    "max_amount": "3990"
+   },
+   "currency_code": "GEL",
+   "currency_symbol": "₾",
+   "currency_minor_unit": 2,
+   "currency_decimal_separator": ",",
+   "currency_thousand_separator": " ",
+   "currency_prefix": "",
+   "currency_suffix": " ₾"
+  },
+  "categories": [
+   {
+    "id": 147,
+    "name": "Dolce Gabbana",
+    "slug": "dolce-gabbana",
+    "link": "https://surneli.ge/product-category/dolce-gabbana/"
+   }
+  ],
+  "tags": [],
+  "brands": [],
+  "attributes": [
+   {
+    "id": 0,
+    "name": "აირჩიე შესაძენი მოცულობა",
+    "taxonomy": null,
+    "has_variations": true,
+    "terms": [
+     {
+      "id": 0,
+      "name": "2 მლ (40 შესხურება)",
+      "slug": "2 მლ (40 შესხურება)"
+     },
+     {
+      "id": 0,
+      "name": "3 მლ (60 შესხურება)",
+      "slug": "3 მლ (60 შესხურება)"
+     },
+     {
+      "id": 0,
+      "name": "5 მლ (100 შესხურება)",
+      "slug": "5 მლ (100 შესხურება)"
+     },
+     {
+      "id": 0,
+      "name": "10 მლ (200 შესხურება)",
+      "slug": "10 მლ (200 შესხურება)"
+     }
+    ]
+   }
+  ],
+  "variations": [
+   {
+    "id": 13412,
+    "attributes": [
+     {
+      "name": "აირჩიე შესაძენი მოცულობა",
+      "value": "2 მლ (40 შესხურება)"
+     }
+    ]
+   },
+   {
+    "id": 13413,
+    "attributes": [
+     {
+      "name": "აირჩიე შესაძენი მოცულობა",
+      "value": "3 მლ (60 შესხურება)"
+     }
+    ]
+   },
+   {
+    "id": 13414,
+    "attributes": [
+     {
+      "name": "აირჩიე შესაძენი მოცულობა",
+      "value": "5 მლ (100 შესხურება)"
+     }
+    ]
+   },
+   {
+    "id": 13415,
+    "attributes": [
+     {
+      "name": "აირჩიე შესაძენი მოცულობა",
+      "value": "10 მლ (200 შესხურება)"
+     }
+    ]
+   }
+  ],
+  "grouped_products": [],
+  "has_options": true,
+  "is_purchasable": true,
+  "is_in_stock": true,
+  "is_on_backorder": false,
+  "low_stock_remaining": null,
+  "stock_availability": {
+   "text": "",
+   "class": "in-stock"
+  },
+  "sold_individually": false,
+  "weight": "",
+  "dimensions": {
+   "length": "",
+   "width": "",
+   "height": ""
+  },
+  "formatted_weight": "არ არის",
+  "formatted_dimensions": "არ არის",
+  "is_password_protected": false
+ }
+]

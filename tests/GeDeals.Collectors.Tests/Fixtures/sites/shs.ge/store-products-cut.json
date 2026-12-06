@@ -1,0 +1,327 @@
+[
+ {
+  "id": 2659,
+  "name": "Lenovo A6F",
+  "type": "simple",
+  "permalink": "https://shs.ge/product/lenovo-a6f/",
+  "sku": "",
+  "on_sale": false,
+  "prices": {
+   "price": "134000",
+   "regular_price": "134000",
+   "sale_price": "134000",
+   "price_range": null,
+   "currency_code": "GEL",
+   "currency_symbol": "₾",
+   "currency_minor_unit": 2,
+   "currency_decimal_separator": ",",
+   "currency_thousand_separator": "",
+   "currency_prefix": "",
+   "currency_suffix": " ₾"
+  },
+  "categories": [
+   {
+    "id": 30,
+    "name": "Замки",
+    "slug": "zamki",
+    "link": "https://shs.ge/product-category/zamki/"
+   }
+  ],
+  "brands": [
+   {
+    "id": 48,
+    "name": "lenovo",
+    "slug": "lenovo",
+    "link": "https://shs.ge/бренд/lenovo/"
+   }
+  ],
+  "attributes": [],
+  "variations": [],
+  "is_in_stock": true,
+  "low_stock_remaining": null,
+  "stock_availability": {
+   "text": "",
+   "class": "in-stock"
+  }
+ },
+ {
+  "id": 2543,
+  "name": "NVR5464-EI2 is a 64-channel WizSense 4 slot",
+  "type": "simple",
+  "permalink": "https://shs.ge/product/nvr5464-ei2-qseluri-chamtseri-wizsense-seria-64-arkhi-4-sloti/",
+  "sku": "",
+  "on_sale": false,
+  "prices": {
+   "price": "218500",
+   "regular_price": "218500",
+   "sale_price": "218500",
+   "price_range": null,
+   "currency_code": "GEL",
+   "currency_symbol": "₾",
+   "currency_minor_unit": 2,
+   "currency_decimal_separator": ",",
+   "currency_thousand_separator": "",
+   "currency_prefix": "",
+   "currency_suffix": " ₾"
+  },
+  "categories": [
+   {
+    "id": 28,
+    "name": "Камеры",
+    "slug": "kamery",
+    "link": "https://shs.ge/product-category/kamery/"
+   }
+  ],
+  "brands": [
+   {
+    "id": 45,
+    "name": "Dahua",
+    "slug": "dahua",
+    "link": "https://shs.ge/бренд/dahua/"
+   }
+  ],
+  "attributes": [],
+  "variations": [],
+  "is_in_stock": true,
+  "low_stock_remaining": null,
+  "stock_availability": {
+   "text": "",
+   "class": "in-stock"
+  }
+ },
+ {
+  "id": 2500,
+  "name": "IP Video Domofon",
+  "type": "simple",
+  "permalink": "https://shs.ge/product/ip-video-domofon/",
+  "sku": "",
+  "on_sale": false,
+  "prices": {
+   "price": "70000",
+   "regular_price": "70000",
+   "sale_price": "70000",
+   "price_range": null,
+   "currency_code": "GEL",
+   "currency_symbol": "₾",
+   "currency_minor_unit": 2,
+   "currency_decimal_separator": ",",
+   "currency_thousand_separator": "",
+   "currency_prefix": "",
+   "currency_suffix": " ₾"
+  },
+  "categories": [
+   {
+    "id": 29,
+    "name": "Аксессуары",
+    "slug": "aksessuary",
+    "link": "https://shs.ge/product-category/aksessuary/"
+   }
+  ],
+  "brands": [
+   {
+    "id": 42,
+    "name": "Hikvision",
+    "slug": "hikvision",
+    "link": "https://shs.ge/бренд/hikvision/"
+   }
+  ],
+  "attributes": [],
+  "variations": [],
+  "is_in_stock": true,
+  "low_stock_remaining": null,
+  "stock_availability": {
+   "text": "",
+   "class": "in-stock"
+  }
+ },
+ {
+  "id": 2276,
+  "name": "SHS  <br>A923",
+  "type": "simple",
+  "permalink": "https://shs.ge/product/smart-lock-923/",
+  "sku": "",
+  "on_sale": false,
+  "prices": {
+   "price": "49900",
+   "regular_price": "49900",
+   "sale_price": "49900",
+   "price_range": null,
+   "currency_code": "GEL",
+   "currency_symbol": "₾",
+   "currency_minor_unit": 2,
+   "currency_decimal_separator": ",",
+   "currency_thousand_separator": "",
+   "currency_prefix": "",
+   "currency_suffix": " ₾"
+  },
+  "categories": [
+   {
+    "id": 30,
+    "name": "Замки",
+    "slug": "zamki",
+    "link": "https://shs.ge/product-category/zamki/"
+   }
+  ],
+  "brands": [],
+  "attributes": [],
+  "variations": [],
+  "is_in_stock": true,
+  "low_stock_remaining": null,
+  "stock_availability": {
+   "text": "",
+   "class": "in-stock"
+  }
+ },
+ {
+  "id": 1958,
+  "name": "Aqara Presence Sensor",
+  "type": "simple",
+  "permalink": "https://shs.ge/product/aqara-presence-sensor/",
+  "sku": "",
+  "on_sale": false,
+  "prices": {
+   "price": "0",
+   "regular_price": "0",
+   "sale_price": "0",
+   "price_range": null,
+   "currency_code": "GEL",
+   "currency_symbol": "₾",
+   "currency_minor_unit": 2,
+   "currency_decimal_separator": ",",
+   "currency_thousand_separator": "",
+   "currency_prefix": "",
+   "currency_suffix": " ₾"
+  },
+  "categories": [
+   {
+    "id": 27,
+    "name": "Датчики",
+    "slug": "datchiki",
+    "link": "https://shs.ge/product-category/datchiki/"
+   }
+  ],
+  "brands": [],
+  "attributes": [],
+  "variations": [],
+  "is_in_stock": true,
+  "low_stock_remaining": null,
+  "stock_availability": {
+   "text": "",
+   "class": "in-stock"
+  }
+ },
+ {
+  "id": 1680,
+  "name": "USB Центр управления умным домом Aqara Hub E1",
+  "type": "simple",
+  "permalink": "https://shs.ge/product/aqara-hub-e1/",
+  "sku": "",
+  "on_sale": false,
+  "prices": {
+   "price": "0",
+   "regular_price": "0",
+   "sale_price": "0",
+   "price_range": null,
+   "currency_code": "GEL",
+   "currency_symbol": "₾",
+   "currency_minor_unit": 2,
+   "currency_decimal_separator": ",",
+   "currency_thousand_separator": "",
+   "currency_prefix": "",
+   "currency_suffix": " ₾"
+  },
+  "categories": [
+   {
+    "id": 24,
+    "name": "Хаб",
+    "slug": "hab",
+    "link": "https://shs.ge/product-category/hab/"
+   }
+  ],
+  "brands": [],
+  "attributes": [],
+  "variations": [],
+  "is_in_stock": true,
+  "low_stock_remaining": null,
+  "stock_availability": {
+   "text": "",
+   "class": "in-stock"
+  }
+ },
+ {
+  "id": 1656,
+  "name": "Датчик разбития стекла (вибрации) Aqara Vibration Sensor",
+  "type": "simple",
+  "permalink": "https://shs.ge/product/datchik-razbitiya-stekla-vibracii-aqara-vibration-sensor/",
+  "sku": "",
+  "on_sale": false,
+  "prices": {
+   "price": "0",
+   "regular_price": "0",
+   "sale_price": "0",
+   "price_range": null,
+   "currency_code": "GEL",
+   "currency_symbol": "₾",
+   "currency_minor_unit": 2,
+   "currency_decimal_separator": ",",
+   "currency_thousand_separator": "",
+   "currency_prefix": "",
+   "currency_suffix": " ₾"
+  },
+  "categories": [
+   {
+    "id": 27,
+    "name": "Датчики",
+    "slug": "datchiki",
+    "link": "https://shs.ge/product-category/datchiki/"
+   }
+  ],
+  "brands": [],
+  "attributes": [],
+  "variations": [],
+  "is_in_stock": true,
+  "low_stock_remaining": null,
+  "stock_availability": {
+   "text": "",
+   "class": "in-stock"
+  }
+ },
+ {
+  "id": 1634,
+  "name": "Умная встраиваемая Zigbee розетка | Aqara Wall Outlet H2 EU",
+  "type": "simple",
+  "permalink": "https://shs.ge/product/umnaya-vstraivaemaya-zigbee-rozetka-aqara-wall-outlet-h2-eu/",
+  "sku": "",
+  "on_sale": false,
+  "prices": {
+   "price": "0",
+   "regular_price": "0",
+   "sale_price": "0",
+   "price_range": null,
+   "currency_code": "GEL",
+   "currency_symbol": "₾",
+   "currency_minor_unit": 2,
+   "currency_decimal_separator": ",",
+   "currency_thousand_separator": "",
+   "currency_prefix": "",
+   "currency_suffix": " ₾"
+  },
+  "categories": [
+   {
+    "id": 22,
+    "name": "Контроллеры",
+    "slug": "kontrollery",
+    "link": "https://shs.ge/product-category/kontrollery/"
+   }
+  ],
+  "brands": [],
+  "attributes": [],
+  "variations": [],
+  "is_in_stock": true,
+  "low_stock_remaining": null,
+  "stock_availability": {
+   "text": "",
+   "class": "in-stock"
+  }
+ }
+]

@@ -1,0 +1,590 @@
+[
+ {
+  "id": 2408,
+  "name": "ELIXIR 11502 Acoustic Guitar Strings 80/20 Bronze Nanoweb 12-53",
+  "slug": "elixir-11502-acoustic-guitar-strings-80-20-bronze-nanoweb-12-53",
+  "parent": 0,
+  "type": "simple",
+  "variation": "",
+  "permalink": "https://jinomusic.ge/product/elixir-11502-acoustic-guitar-strings-80-20-bronze-nanoweb-12-53/",
+  "sku": "",
+  "on_sale": true,
+  "prices": {
+   "price": "2500",
+   "regular_price": "4500",
+   "sale_price": "2500",
+   "price_range": null,
+   "currency_code": "GEL",
+   "currency_symbol": "₾",
+   "currency_minor_unit": 2,
+   "currency_decimal_separator": ".",
+   "currency_thousand_separator": ",",
+   "currency_prefix": "",
+   "currency_suffix": "₾"
+  },
+  "price_html": "<del aria-hidden=\"true\"><span class=\"woocommerce-Price-amount amount\">45.00<span class=\"woocommerce-Price-currencySymbol\" dir=\"auto\">&#x20be;</span></span></del> <span class=\"screen-reader-text\">Original price was: 45.00&#x20be;.</span><ins aria-hidden=\"true\"><span class=\"woocommerce-Price-amount amount\">25.00<span class=\"woocommerce-Price-currencySymbol\" dir=\"auto\">&#x20be;</span></span></ins><span class=\"screen-reader-text\">Current price is: 25.00&#x20be;.</span>",
+  "categories": [
+   {
+    "id": 17,
+    "name": "გიტარა",
+    "slug": "guitar",
+    "link": "https://jinomusic.ge/product-category/guitar/"
+   }
+  ],
+  "tags": [],
+  "brands": [],
+  "attributes": [
+   {
+    "id": 1,
+    "name": "გიტარა",
+    "taxonomy": "pa_guitar",
+    "has_variations": false,
+    "terms": [
+     {
+      "id": 34,
+      "name": "სიმები",
+      "slug": "%e1%83%a1%e1%83%98%e1%83%9b%e1%83%94%e1%83%91%e1%83%98"
+     }
+    ]
+   }
+  ],
+  "variations": [],
+  "grouped_products": [],
+  "has_options": false,
+  "is_purchasable": true,
+  "is_in_stock": false,
+  "is_on_backorder": false,
+  "low_stock_remaining": null,
+  "stock_availability": {
+   "text": "არ არის მარაგში",
+   "class": "out-of-stock"
+  },
+  "sold_individually": false,
+  "weight": "",
+  "dimensions": {
+   "length": "",
+   "width": "",
+   "height": ""
+  },
+  "formatted_weight": "არ არის",
+  "formatted_dimensions": "არ არის",
+  "is_password_protected": false,
+  "_links": {
+   "self": [
+    {
+     "href": "https://jinomusic.ge/wp-json/wc/store/v1/products/2408",
+     "targetHints": {
+      "allow": [
+       "GET"
+      ]
+     }
+    }
+   ],
+   "collection": [
+    {
+     "href": "https://jinomusic.ge/wp-json/wc/store/v1/products"
+    }
+   ],
+   "upsells": [
+    {
+     "embeddable": true,
+     "href": "https://jinomusic.ge/wp-json/wc/store/v1/products?include=1055,2390,2406,1069"
+    }
+   ],
+   "related": [
+    {
+     "embeddable": true,
+     "href": "https://jinomusic.ge/wp-json/wc/store/v1/products?related=2408&per_page=10"
+    }
+   ]
+  }
+ },
+ {
+  "id": 2406,
+  "name": "ELIXIR 16102 Nanoweb Phosphor Bronze Medium Acoustic Strings 13-56",
+  "slug": "elixir-16102-nanoweb-phosphor-bronze-medium-acoustic-strings-13-56",
+  "parent": 0,
+  "type": "simple",
+  "variation": "",
+  "permalink": "https://jinomusic.ge/product/elixir-16102-nanoweb-phosphor-bronze-medium-acoustic-strings-13-56/",
+  "sku": "",
+  "on_sale": true,
+  "prices": {
+   "price": "2500",
+   "regular_price": "4500",
+   "sale_price": "2500",
+   "price_range": null,
+   "currency_code": "GEL",
+   "currency_symbol": "₾",
+   "currency_minor_unit": 2,
+   "currency_decimal_separator": ".",
+   "currency_thousand_separator": ",",
+   "currency_prefix": "",
+   "currency_suffix": "₾"
+  },
+  "price_html": "<del aria-hidden=\"true\"><span class=\"woocommerce-Price-amount amount\">45.00<span class=\"woocommerce-Price-currencySymbol\" dir=\"auto\">&#x20be;</span></span></del> <span class=\"screen-reader-text\">Original price was: 45.00&#x20be;.</span><ins aria-hidden=\"true\"><span class=\"woocommerce-Price-amount amount\">25.00<span class=\"woocommerce-Price-currencySymbol\" dir=\"auto\">&#x20be;</span></span></ins><span class=\"screen-reader-text\">Current price is: 25.00&#x20be;.</span>",
+  "categories": [
+   {
+    "id": 17,
+    "name": "გიტარა",
+    "slug": "guitar",
+    "link": "https://jinomusic.ge/product-category/guitar/"
+   }
+  ],
+  "tags": [],
+  "brands": [],
+  "attributes": [
+   {
+    "id": 1,
+    "name": "გიტარა",
+    "taxonomy": "pa_guitar",
+    "has_variations": false,
+    "terms": [
+     {
+      "id": 34,
+      "name": "სიმები",
+      "slug": "%e1%83%a1%e1%83%98%e1%83%9b%e1%83%94%e1%83%91%e1%83%98"
+     }
+    ]
+   }
+  ],
+  "variations": [],
+  "grouped_products": [],
+  "has_options": false,
+  "is_purchasable": true,
+  "is_in_stock": false,
+  "is_on_backorder": false,
+  "low_stock_remaining": null,
+  "stock_availability": {
+   "text": "არ არის მარაგში",
+   "class": "out-of-stock"
+  },
+  "sold_individually": false,
+  "weight": "",
+  "dimensions": {
+   "length": "",
+   "width": "",
+   "height": ""
+  },
+  "formatted_weight": "არ არის",
+  "formatted_dimensions": "არ არის",
+  "is_password_protected": false,
+  "_links": {
+   "self": [
+    {
+     "href": "https://jinomusic.ge/wp-json/wc/store/v1/products/2406",
+     "targetHints": {
+      "allow": [
+       "GET"
+      ]
+     }
+    }
+   ],
+   "collection": [
+    {
+     "href": "https://jinomusic.ge/wp-json/wc/store/v1/products"
+    }
+   ],
+   "upsells": [
+    {
+     "embeddable": true,
+     "href": "https://jinomusic.ge/wp-json/wc/store/v1/products?include=1064,2350,2390,2408"
+    }
+   ],
+   "related": [
+    {
+     "embeddable": true,
+     "href": "https://jinomusic.ge/wp-json/wc/store/v1/products?related=2406&per_page=10"
+    }
+   ]
+  }
+ },
+ {
+  "id": 2579,
+  "name": "ელექტრო გიტარა YAMAHA BL (copy)",
+  "slug": "%e1%83%94%e1%83%9a%e1%83%94%e1%83%a5%e1%83%a2%e1%83%a0%e1%83%9d-%e1%83%92%e1%83%98%e1%83%a2%e1%83%90%e1%83%a0%e1%83%90-yamaha-bl-copy",
+  "parent": 0,
+  "type": "simple",
+  "variation": "",
+  "permalink": "https://jinomusic.ge/product/%e1%83%94%e1%83%9a%e1%83%94%e1%83%a5%e1%83%a2%e1%83%a0%e1%83%9d-%e1%83%92%e1%83%98%e1%83%a2%e1%83%90%e1%83%a0%e1%83%90-yamaha-bl-copy/",
+  "sku": "650",
+  "on_sale": false,
+  "prices": {
+   "price": "44000",
+   "regular_price": "44000",
+   "sale_price": "44000",
+   "price_range": null,
+   "currency_code": "GEL",
+   "currency_symbol": "₾",
+   "currency_minor_unit": 2,
+   "currency_decimal_separator": ".",
+   "currency_thousand_separator": ",",
+   "currency_prefix": "",
+   "currency_suffix": "₾"
+  },
+  "price_html": "<span class=\"woocommerce-Price-amount amount\">440.00<span class=\"woocommerce-Price-currencySymbol\" dir=\"auto\">&#x20be;</span></span>",
+  "categories": [
+   {
+    "id": 17,
+    "name": "გიტარა",
+    "slug": "guitar",
+    "link": "https://jinomusic.ge/product-category/guitar/"
+   }
+  ],
+  "tags": [],
+  "brands": [],
+  "attributes": [
+   {
+    "id": 1,
+    "name": "გიტარა",
+    "taxonomy": "pa_guitar",
+    "has_variations": false,
+    "terms": [
+     {
+      "id": 30,
+      "name": "ელექტრო",
+      "slug": "%e1%83%94%e1%83%9a%e1%83%94%e1%83%a5%e1%83%a2%e1%83%a0%e1%83%9d"
+     }
+    ]
+   }
+  ],
+  "variations": [],
+  "grouped_products": [],
+  "has_options": false,
+  "is_purchasable": true,
+  "is_in_stock": false,
+  "is_on_backorder": false,
+  "low_stock_remaining": null,
+  "stock_availability": {
+   "text": "არ არის მარაგში",
+   "class": "out-of-stock"
+  },
+  "sold_individually": false,
+  "weight": "",
+  "dimensions": {
+   "length": "",
+   "width": "",
+   "height": ""
+  },
+  "formatted_weight": "არ არის",
+  "formatted_dimensions": "არ არის",
+  "is_password_protected": false,
+  "_links": {
+   "self": [
+    {
+     "href": "https://jinomusic.ge/wp-json/wc/store/v1/products/2579",
+     "targetHints": {
+      "allow": [
+       "GET"
+      ]
+     }
+    }
+   ],
+   "collection": [
+    {
+     "href": "https://jinomusic.ge/wp-json/wc/store/v1/products"
+    }
+   ],
+   "related": [
+    {
+     "embeddable": true,
+     "href": "https://jinomusic.ge/wp-json/wc/store/v1/products?related=2579&per_page=10"
+    }
+   ]
+  }
+ },
+ {
+  "id": 2509,
+  "name": "გიტარის ხმის გამაძლიერებელი KOZMOS BLAZE-30",
+  "slug": "%e1%83%92%e1%83%98%e1%83%a2%e1%83%90%e1%83%a0%e1%83%98%e1%83%a1-%e1%83%ae%e1%83%9b%e1%83%98%e1%83%a1-%e1%83%92%e1%83%90%e1%83%9b%e1%83%90%e1%83%ab%e1%83%9a%e1%83%98%e1%83%94%e1%83%a0%e1%83%94%e1%83%91",
+  "parent": 0,
+  "type": "simple",
+  "variation": "",
+  "permalink": "https://jinomusic.ge/product/%e1%83%92%e1%83%98%e1%83%a2%e1%83%90%e1%83%a0%e1%83%98%e1%83%a1-%e1%83%ae%e1%83%9b%e1%83%98%e1%83%a1-%e1%83%92%e1%83%90%e1%83%9b%e1%83%90%e1%83%ab%e1%83%9a%e1%83%98%e1%83%94%e1%83%a0%e1%83%94%e1%83%91/",
+  "sku": "",
+  "on_sale": false,
+  "prices": {
+   "price": "79000",
+   "regular_price": "79000",
+   "sale_price": "79000",
+   "price_range": null,
+   "currency_code": "GEL",
+   "currency_symbol": "₾",
+   "currency_minor_unit": 2,
+   "currency_decimal_separator": ".",
+   "currency_thousand_separator": ",",
+   "currency_prefix": "",
+   "currency_suffix": "₾"
+  },
+  "price_html": "<span class=\"woocommerce-Price-amount amount\">790.00<span class=\"woocommerce-Price-currencySymbol\" dir=\"auto\">&#x20be;</span></span>",
+  "categories": [
+   {
+    "id": 17,
+    "name": "გიტარა",
+    "slug": "guitar",
+    "link": "https://jinomusic.ge/product-category/guitar/"
+   }
+  ],
+  "tags": [],
+  "brands": [],
+  "attributes": [
+   {
+    "id": 1,
+    "name": "გიტარა",
+    "taxonomy": "pa_guitar",
+    "has_variations": false,
+    "terms": [
+     {
+      "id": 33,
+      "name": "გამაძლიერებელი",
+      "slug": "%e1%83%92%e1%83%90%e1%83%9b%e1%83%90%e1%83%ab%e1%83%9a%e1%83%98%e1%83%94%e1%83%a0%e1%83%94%e1%83%91%e1%83%94%e1%83%9a%e1%83%98"
+     }
+    ]
+   }
+  ],
+  "variations": [],
+  "grouped_products": [],
+  "has_options": false,
+  "is_purchasable": true,
+  "is_in_stock": false,
+  "is_on_backorder": false,
+  "low_stock_remaining": null,
+  "stock_availability": {
+   "text": "არ არის მარაგში",
+   "class": "out-of-stock"
+  },
+  "sold_individually": false,
+  "weight": "",
+  "dimensions": {
+   "length": "",
+   "width": "",
+   "height": ""
+  },
+  "formatted_weight": "არ არის",
+  "formatted_dimensions": "არ არის",
+  "is_password_protected": false,
+  "_links": {
+   "self": [
+    {
+     "href": "https://jinomusic.ge/wp-json/wc/store/v1/products/2509",
+     "targetHints": {
+      "allow": [
+       "GET"
+      ]
+     }
+    }
+   ],
+   "collection": [
+    {
+     "href": "https://jinomusic.ge/wp-json/wc/store/v1/products"
+    }
+   ],
+   "related": [
+    {
+     "embeddable": true,
+     "href": "https://jinomusic.ge/wp-json/wc/store/v1/products?related=2509&per_page=10"
+    }
+   ]
+  }
+ },
+ {
+  "id": 2507,
+  "name": "ელექტრო გიტარის ეფექტი DOLAMO D-11 Vintage dist",
+  "slug": "%e1%83%94%e1%83%9a%e1%83%94%e1%83%a5%e1%83%a2%e1%83%a0%e1%83%9d-%e1%83%92%e1%83%98%e1%83%a2%e1%83%90%e1%83%a0%e1%83%98%e1%83%a1-%e1%83%94%e1%83%a4%e1%83%94%e1%83%a5%e1%83%a2%e1%83%98-dolamo-d-11-vinta",
+  "parent": 0,
+  "type": "simple",
+  "variation": "",
+  "permalink": "https://jinomusic.ge/product/%e1%83%94%e1%83%9a%e1%83%94%e1%83%a5%e1%83%a2%e1%83%a0%e1%83%9d-%e1%83%92%e1%83%98%e1%83%a2%e1%83%90%e1%83%a0%e1%83%98%e1%83%a1-%e1%83%94%e1%83%a4%e1%83%94%e1%83%a5%e1%83%a2%e1%83%98-dolamo-d-11-vinta/",
+  "sku": "",
+  "on_sale": false,
+  "prices": {
+   "price": "15000",
+   "regular_price": "15000",
+   "sale_price": "15000",
+   "price_range": null,
+   "currency_code": "GEL",
+   "currency_symbol": "₾",
+   "currency_minor_unit": 2,
+   "currency_decimal_separator": ".",
+   "currency_thousand_separator": ",",
+   "currency_prefix": "",
+   "currency_suffix": "₾"
+  },
+  "price_html": "<span class=\"woocommerce-Price-amount amount\">150.00<span class=\"woocommerce-Price-currencySymbol\" dir=\"auto\">&#x20be;</span></span>",
+  "categories": [
+   {
+    "id": 17,
+    "name": "გიტარა",
+    "slug": "guitar",
+    "link": "https://jinomusic.ge/product-category/guitar/"
+   }
+  ],
+  "tags": [],
+  "brands": [],
+  "attributes": [
+   {
+    "id": 1,
+    "name": "გიტარა",
+    "taxonomy": "pa_guitar",
+    "has_variations": false,
+    "terms": [
+     {
+      "id": 36,
+      "name": "აქსესუარები",
+      "slug": "%e1%83%90%e1%83%a5%e1%83%a1%e1%83%94%e1%83%a1%e1%83%a3%e1%83%90%e1%83%a0%e1%83%94%e1%83%91%e1%83%98"
+     }
+    ]
+   }
+  ],
+  "variations": [],
+  "grouped_products": [],
+  "has_options": false,
+  "is_purchasable": true,
+  "is_in_stock": false,
+  "is_on_backorder": false,
+  "low_stock_remaining": null,
+  "stock_availability": {
+   "text": "არ არის მარაგში",
+   "class": "out-of-stock"
+  },
+  "sold_individually": false,
+  "weight": "",
+  "dimensions": {
+   "length": "",
+   "width": "",
+   "height": ""
+  },
+  "formatted_weight": "არ არის",
+  "formatted_dimensions": "არ არის",
+  "is_password_protected": false,
+  "_links": {
+   "self": [
+    {
+     "href": "https://jinomusic.ge/wp-json/wc/store/v1/products/2507",
+     "targetHints": {
+      "allow": [
+       "GET"
+      ]
+     }
+    }
+   ],
+   "collection": [
+    {
+     "href": "https://jinomusic.ge/wp-json/wc/store/v1/products"
+    }
+   ],
+   "upsells": [
+    {
+     "embeddable": true,
+     "href": "https://jinomusic.ge/wp-json/wc/store/v1/products?include=2505,2503"
+    }
+   ],
+   "related": [
+    {
+     "embeddable": true,
+     "href": "https://jinomusic.ge/wp-json/wc/store/v1/products?related=2507&per_page=10"
+    }
+   ]
+  }
+ },
+ {
+  "id": 2505,
+  "name": "ელექტრო გიტარის ეფექტი DOLAMO D-9 Distortion",
+  "slug": "%e1%83%94%e1%83%9a%e1%83%94%e1%83%a5%e1%83%a2%e1%83%a0%e1%83%9d-%e1%83%92%e1%83%98%e1%83%a2%e1%83%90%e1%83%a0%e1%83%98%e1%83%a1-%e1%83%94%e1%83%a4%e1%83%94%e1%83%a5%e1%83%a2%e1%83%98-dolamo-d-9-distor",
+  "parent": 0,
+  "type": "simple",
+  "variation": "",
+  "permalink": "https://jinomusic.ge/product/%e1%83%94%e1%83%9a%e1%83%94%e1%83%a5%e1%83%a2%e1%83%a0%e1%83%9d-%e1%83%92%e1%83%98%e1%83%a2%e1%83%90%e1%83%a0%e1%83%98%e1%83%a1-%e1%83%94%e1%83%a4%e1%83%94%e1%83%a5%e1%83%a2%e1%83%98-dolamo-d-9-distor/",
+  "sku": "",
+  "on_sale": false,
+  "prices": {
+   "price": "14000",
+   "regular_price": "14000",
+   "sale_price": "14000",
+   "price_range": null,
+   "currency_code": "GEL",
+   "currency_symbol": "₾",
+   "currency_minor_unit": 2,
+   "currency_decimal_separator": ".",
+   "currency_thousand_separator": ",",
+   "currency_prefix": "",
+   "currency_suffix": "₾"
+  },
+  "price_html": "<span class=\"woocommerce-Price-amount amount\">140.00<span class=\"woocommerce-Price-currencySymbol\" dir=\"auto\">&#x20be;</span></span>",
+  "categories": [
+   {
+    "id": 17,
+    "name": "გიტარა",
+    "slug": "guitar",
+    "link": "https://jinomusic.ge/product-category/guitar/"
+   }
+  ],
+  "tags": [],
+  "brands": [],
+  "attributes": [
+   {
+    "id": 1,
+    "name": "გიტარა",
+    "taxonomy": "pa_guitar",
+    "has_variations": false,
+    "terms": [
+     {
+      "id": 36,
+      "name": "აქსესუარები",
+      "slug": "%e1%83%90%e1%83%a5%e1%83%a1%e1%83%94%e1%83%a1%e1%83%a3%e1%83%90%e1%83%a0%e1%83%94%e1%83%91%e1%83%98"
+     }
+    ]
+   }
+  ],
+  "variations": [],
+  "grouped_products": [],
+  "has_options": false,
+  "is_purchasable": true,
+  "is_in_stock": false,
+  "is_on_backorder": false,
+  "low_stock_remaining": null,
+  "stock_availability": {
+   "text": "არ არის მარაგში",
+   "class": "out-of-stock"
+  },
+  "sold_individually": false,
+  "weight": "",
+  "dimensions": {
+   "length": "",
+   "width": "",
+   "height": ""
+  },
+  "formatted_weight": "არ არის",
+  "formatted_dimensions": "არ არის",
+  "is_password_protected": false,
+  "_links": {
+   "self": [
+    {
+     "href": "https://jinomusic.ge/wp-json/wc/store/v1/products/2505",
+     "targetHints": {
+      "allow": [
+       "GET"
+      ]
+     }
+    }
+   ],
+   "collection": [
+    {
+     "href": "https://jinomusic.ge/wp-json/wc/store/v1/products"
+    }
+   ],
+   "upsells": [
+    {
+     "embeddable": true,
+     "href": "https://jinomusic.ge/wp-json/wc/store/v1/products?include=2507,2503"
+    }
+   ],
+   "related": [
+    {
+     "embeddable": true,
+     "href": "https://jinomusic.ge/wp-json/wc/store/v1/products?related=2505&per_page=10"
+    }
+   ]
+  }
+ }
+]

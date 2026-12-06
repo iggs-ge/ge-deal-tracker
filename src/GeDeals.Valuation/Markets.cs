@@ -68,7 +68,7 @@ internal static class Markets
         var row = Row(family, group, stats, today);
         row.TrendPct = trendPct;
         return new MarketGroupDto(
-            group.Id, group.Name, group.Category, group.City, group.KeyAttributes, count,
+            group.Id, group.Name, group.Category, group.City, group.KeyAttributes, count, stats.Used.Count,
             stats.Median is null ? DataState.NotEnoughData : DataState.Ok, stats.Reason, stats.Median is null ? null : row.ToDto(),
             family.ResaleTime(group.Ordinal), FamilyMarket.Trend(trendPct, family.HistoryDays, settings));
     }

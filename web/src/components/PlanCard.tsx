@@ -21,6 +21,7 @@ export function PlanCard(props: Parameters<typeof Plan>[0]) {
 function Plan({
   plan,
   attributes,
+  asked,
   ownCosts = null,
   ownPrices = 0,
   onCosts,
@@ -28,6 +29,8 @@ function Plan({
 }: {
   plan: BuyPlanDto
   attributes: ListingAttributes
+  /** The price as the seller asks it. Dollars are shown next to the lari, because the customer bargains in them. */
+  asked: { price: number | null; currency: string | null }
   /** The plan uses costs that the customer entered for this item only: stored with it, or until the page is left. */
   ownCosts?: 'saved' | 'page' | null
   /** How many of the similar ones the customer entered. */
@@ -42,6 +45,8 @@ function Plan({
   const adviceFor = useAdvice()
   const v = plan.valuation
   const position = domain.position(v)
+  const inDollars = (gel: number) =>
+    asked.currency === 'USD' && asked.price !== null && plan.askingGel ? f.money(Math.round((gel * asked.price) / plan.askingGel), 'USD') : undefined
 
   if (!v || !position) {
     const why =
@@ -50,7 +55,7 @@ function Plan({
         : v === null && plan.verdict !== 'notValued'
           ? t('plan.notYet')
           : plan.verdict === 'notEnoughData' || v?.notEnoughReason
-            ? domain.whyNot(v?.notEnoughReason ?? null, v?.comparables ?? 0)
+            ? domain.whyNot(v?.notEnoughReason ?? null, v?.comparables ?? 0, attributes)
             : t('plan.notValued')
     return (
       <Card className="space-y-4 p-5 sm:p-7">
@@ -59,8 +64,8 @@ function Plan({
           <p className="text-xl leading-snug font-semibold">{why}</p>
           {plan.verdict === 'notEnoughData' && <p className="text-muted">{t('plan.ownPricesHelp')}</p>}
         </div>
-        {plan.askingGel !== null && <PriceFacts items={[{ label: t('plan.asking'), value: f.gel(plan.askingGel), mark: 'asking' }]} />}
-        {v && <Warnings warnings={v.warnings} propertyType={attributes.propertyType} />}
+        {plan.askingGel !== null && <PriceFacts items={[{ label: t('plan.asking'), value: f.gel(plan.askingGel), mark: 'asking', note: inDollars(plan.askingGel) }]} />}
+        {v && <Warnings warnings={v.warnings} attributes={attributes} />}
         {children}
       </Card>
     )
@@ -83,17 +88,17 @@ function Plan({
         <p className="text-sm text-muted">
           {sureness(v.confidence, v.comparables)} {ownPrices > 0 && t('normal.own', { n: ownPrices })} {plan.fromNeighbours > 0 && t('normal.neighbours', { n: plan.fromNeighbours })}
         </p>
-        <Warnings warnings={v.warnings} propertyType={attributes.propertyType} />
+        <Warnings warnings={v.warnings} attributes={attributes} />
       </div>
 
       <div className="space-y-4">
         <PriceScale large values={{ low: v.marketLowGel, high: v.marketHighGel, asking: plan.askingGel, max: v.maxBuyGel }} />
         <PriceFacts
           items={[
-            ...(plan.askingGel === null ? [] : [{ label: t('plan.asking'), value: f.gel(plan.askingGel), mark: 'asking' as const }]),
+            ...(plan.askingGel === null ? [] : [{ label: t('plan.asking'), value: f.gel(plan.askingGel), mark: 'asking' as const, note: inDollars(plan.askingGel) }]),
             ...(range ? [{ label: t('plan.similarAsk'), value: range, mark: 'band' as const }] : []),
-            ...(v.maxBuyGel === null ? [] : [{ label: t('plan.max'), value: f.gel(v.maxBuyGel), mark: 'max' as const }]),
-            ...(v.firstOfferGel === null ? [] : [{ label: t('plan.offer'), value: f.gel(v.firstOfferGel) }]),
+            ...(v.maxBuyGel === null ? [] : [{ label: t('plan.max'), value: f.gel(v.maxBuyGel), mark: 'max' as const, note: inDollars(v.maxBuyGel) }]),
+            ...(v.firstOfferGel === null ? [] : [{ label: t('plan.offer'), value: f.gel(v.firstOfferGel), note: inDollars(v.firstOfferGel) }]),
           ]}
         />
       </div>

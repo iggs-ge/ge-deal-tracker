@@ -17,7 +17,7 @@
 
   <ItemGroup>
     <Compile Include="../Shared/*.cs" LinkBase="Shared" />
-    <Content Include="Fixtures/*" CopyToOutputDirectory="PreserveNewest" />
+    <Content Include="Fixtures/**" CopyToOutputDirectory="PreserveNewest" />
     <Using Include="Xunit" />
   </ItemGroup>
 

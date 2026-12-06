@@ -1,0 +1,1834 @@
+[
+ {
+  "id": 8768,
+  "name": "ჩასაშენებელი გამწოვი KHG 619 W",
+  "slug": "chasashenebeli-gamtsovi-khg-619-w",
+  "parent": 0,
+  "type": "simple",
+  "variation": "",
+  "permalink": "https://kuppersberg.ge/chasashenebeli-gamtsovi-khg-619-w/",
+  "sku": "IBOX 60 B-1-3",
+  "on_sale": false,
+  "prices": {
+   "price": "0",
+   "regular_price": "0",
+   "sale_price": "0",
+   "price_range": null,
+   "currency_code": "GEL",
+   "currency_symbol": "₾",
+   "currency_minor_unit": 2,
+   "currency_decimal_separator": ",",
+   "currency_thousand_separator": "",
+   "currency_prefix": "",
+   "currency_suffix": " ₾"
+  },
+  "average_rating": "0",
+  "review_count": 0,
+  "categories": [
+   {
+    "id": 26823,
+    "name": "KROGH",
+    "slug": "krogh",
+    "link": "https://kuppersberg.ge/krogh/"
+   },
+   {
+    "id": 26824,
+    "name": "გამწოვი",
+    "slug": "gamtsovi-krogh",
+    "link": "https://kuppersberg.ge/krogh/gamtsovi-krogh/"
+   },
+   {
+    "id": 27,
+    "name": "სამზარეულოს გამწოვი",
+    "slug": "gamtsovi",
+    "link": "https://kuppersberg.ge/gamtsovi/"
+   },
+   {
+    "id": 52,
+    "name": "ჩასაშენებელი გამწოვი",
+    "slug": "chasashenebeli",
+    "link": "https://kuppersberg.ge/gamtsovi/chasashenebeli/"
+   },
+   {
+    "id": 26826,
+    "name": "ჩასაშენებელი გამწოვი",
+    "slug": "chasashenebeli-gamtsovi-krogh",
+    "link": "https://kuppersberg.ge/krogh/gamtsovi-krogh/chasashenebeli-gamtsovi-krogh/"
+   }
+  ],
+  "tags": [],
+  "brands": [],
+  "attributes": [
+   {
+    "id": 0,
+    "name": "ბრენდი",
+    "taxonomy": null,
+    "has_variations": false,
+    "terms": [
+     {
+      "id": 0,
+      "name": "KROGH",
+      "slug": "KROGH"
+     }
+    ]
+   },
+   {
+    "id": 0,
+    "name": "მწარმოებელი ქვეყანა",
+    "taxonomy": null,
+    "has_variations": false,
+    "terms": [
+     {
+      "id": 0,
+      "name": "პოლონეთი",
+      "slug": "პოლონეთი"
+     }
+    ]
+   },
+   {
+    "id": 0,
+    "name": "სიგანე",
+    "taxonomy": null,
+    "has_variations": false,
+    "terms": [
+     {
+      "id": 0,
+      "name": "60 სმ",
+      "slug": "60 სმ"
+     }
+    ]
+   },
+   {
+    "id": 0,
+    "name": "ფერი",
+    "taxonomy": null,
+    "has_variations": false,
+    "terms": [
+     {
+      "id": 0,
+      "name": "თეთრი",
+      "slug": "თეთრი"
+     }
+    ]
+   },
+   {
+    "id": 0,
+    "name": "წარმადობა",
+    "taxonomy": null,
+    "has_variations": false,
+    "terms": [
+     {
+      "id": 0,
+      "name": "1000 მ3/სთ",
+      "slug": "1000 მ3/სთ"
+     }
+    ]
+   },
+   {
+    "id": 0,
+    "name": "ენერგომოხმარება",
+    "taxonomy": null,
+    "has_variations": false,
+    "terms": [
+     {
+      "id": 0,
+      "name": "254 ვტ",
+      "slug": "254 ვტ"
+     }
+    ]
+   },
+   {
+    "id": 0,
+    "name": "ხმაურის დონე",
+    "taxonomy": null,
+    "has_variations": false,
+    "terms": [
+     {
+      "id": 0,
+      "name": "55 – 69 დბ(მინ/მაქს)",
+      "slug": "55 – 69 დბ(მინ/მაქს)"
+     }
+    ]
+   },
+   {
+    "id": 0,
+    "name": "სიჩქარეების რაოდენობა",
+    "taxonomy": null,
+    "has_variations": false,
+    "terms": [
+     {
+      "id": 0,
+      "name": "4",
+      "slug": "4"
+     }
+    ]
+   },
+   {
+    "id": 0,
+    "name": "განათება",
+    "taxonomy": null,
+    "has_variations": false,
+    "terms": [
+     {
+      "id": 0,
+      "name": "LED 2×3 ვტ",
+      "slug": "LED 2×3 ვტ"
+     }
+    ]
+   },
+   {
+    "id": 0,
+    "name": "მართვა",
+    "taxonomy": null,
+    "has_variations": false,
+    "terms": [
+     {
+      "id": 0,
+      "name": "SOFT TOUCH",
+      "slug": "SOFT TOUCH"
+     }
+    ]
+   },
+   {
+    "id": 0,
+    "name": "ფილტრი",
+    "taxonomy": null,
+    "has_variations": false,
+    "terms": [
+     {
+      "id": 0,
+      "name": "ალუმინის",
+      "slug": "ალუმინის"
+     }
+    ]
+   },
+   {
+    "id": 0,
+    "name": "ტაიმერი / ბუსტი",
+    "taxonomy": null,
+    "has_variations": false,
+    "terms": [
+     {
+      "id": 0,
+      "name": "კი/კი",
+      "slug": "კი/კი"
+     }
+    ]
+   },
+   {
+    "id": 0,
+    "name": "ნახშირის ფილტრის ტიპი",
+    "taxonomy": null,
+    "has_variations": false,
+    "terms": [
+     {
+      "id": 0,
+      "name": "D 180 (იყიდება ცალკე)",
+      "slug": "D 180 (იყიდება ცალკე)"
+     }
+    ]
+   },
+   {
+    "id": 0,
+    "name": "მინიმალური მანძილი ელექტრო ზედაპირიდან",
+    "taxonomy": null,
+    "has_variations": false,
+    "terms": [
+     {
+      "id": 0,
+      "name": "65 სმ",
+      "slug": "65 სმ"
+     }
+    ]
+   },
+   {
+    "id": 0,
+    "name": "მინიმალური მანძილი გაზქურიდან",
+    "taxonomy": null,
+    "has_variations": false,
+    "terms": [
+     {
+      "id": 0,
+      "name": "70 სმ",
+      "slug": "70 სმ"
+     }
+    ]
+   }
+  ],
+  "variations": [],
+  "grouped_products": [],
+  "has_options": false,
+  "is_purchasable": false,
+  "is_in_stock": true,
+  "is_on_backorder": false,
+  "low_stock_remaining": null,
+  "stock_availability": {
+   "text": "",
+   "class": "in-stock"
+  },
+  "sold_individually": false,
+  "weight": "",
+  "dimensions": {
+   "length": "",
+   "width": "",
+   "height": ""
+  },
+  "formatted_weight": "არ არის",
+  "formatted_dimensions": "არ არის",
+  "is_password_protected": false
+ },
+ {
+  "id": 8713,
+  "name": "მიკროტალღური ღუმელი 627 BEG",
+  "slug": "mikrotalghuri-ghumeli-627-beg",
+  "parent": 0,
+  "type": "simple",
+  "variation": "",
+  "permalink": "https://kuppersberg.ge/mikrotalghuri-ghumeli-627-beg/",
+  "sku": "HMW 634 B-4",
+  "on_sale": false,
+  "prices": {
+   "price": "0",
+   "regular_price": "0",
+   "sale_price": "0",
+   "price_range": null,
+   "currency_code": "GEL",
+   "currency_symbol": "₾",
+   "currency_minor_unit": 2,
+   "currency_decimal_separator": ",",
+   "currency_thousand_separator": "",
+   "currency_prefix": "",
+   "currency_suffix": " ₾"
+  },
+  "average_rating": "0",
+  "review_count": 0,
+  "categories": [
+   {
+    "id": 26766,
+    "name": "მიკროტალღური ღუმელი",
+    "slug": "mikrotalghuri-ghumeli",
+    "link": "https://kuppersberg.ge/mikrotalghuri-ghumeli/"
+   }
+  ],
+  "tags": [],
+  "brands": [],
+  "attributes": [
+   {
+    "id": 0,
+    "name": "კამერის მოცულობა",
+    "taxonomy": null,
+    "has_variations": false,
+    "terms": [
+     {
+      "id": 0,
+      "name": "25 ლ",
+      "slug": "25 ლ"
+     }
+    ]
+   },
+   {
+    "id": 0,
+    "name": "სამუშაო კამერის ზომები (სიმაღლე × სიგანე × სიღრმე)",
+    "taxonomy": null,
+    "has_variations": false,
+    "terms": [
+     {
+      "id": 0,
+      "name": "213 × 348 × 334 მმ",
+      "slug": "213 × 348 × 334 მმ"
+     }
+    ]
+   },
+   {
+    "id": 0,
+    "name": "მიკროტალღების სიმძლავრე",
+    "taxonomy": null,
+    "has_variations": false,
+    "terms": [
+     {
+      "id": 0,
+      "name": "900 ვტ",
+      "slug": "900 ვტ"
+     }
+    ]
+   },
+   {
+    "id": 0,
+    "name": "გრილის სიმძლავრე",
+    "taxonomy": null,
+    "has_variations": false,
+    "terms": [
+     {
+      "id": 0,
+      "name": "1200 ვტ",
+      "slug": "1200 ვტ"
+     }
+    ]
+   },
+   {
+    "id": 0,
+    "name": "ავტომატური პროგრამები",
+    "taxonomy": null,
+    "has_variations": false,
+    "terms": [
+     {
+      "id": 0,
+      "name": "8",
+      "slug": "8"
+     }
+    ]
+   },
+   {
+    "id": 0,
+    "name": "სიმძლავრის დონეები",
+    "taxonomy": null,
+    "has_variations": false,
+    "terms": [
+     {
+      "id": 0,
+      "name": "5",
+      "slug": "5"
+     }
+    ]
+   },
+   {
+    "id": 0,
+    "name": "გრილის ტიპი",
+    "taxonomy": null,
+    "has_variations": false,
+    "terms": [
+     {
+      "id": 0,
+      "name": "კვარცის",
+      "slug": "კვარცის"
+     }
+    ]
+   },
+   {
+    "id": 0,
+    "name": "მართვის პანელი",
+    "taxonomy": null,
+    "has_variations": false,
+    "terms": [
+     {
+      "id": 0,
+      "name": "მინა",
+      "slug": "მინა"
+     }
+    ]
+   },
+   {
+    "id": 0,
+    "name": "ფერი",
+    "taxonomy": null,
+    "has_variations": false,
+    "terms": [
+     {
+      "id": 0,
+      "name": "ბეჟი",
+      "slug": "ბეჟი"
+     }
+    ]
+   },
+   {
+    "id": 0,
+    "name": "მართვის ტიპი",
+    "taxonomy": null,
+    "has_variations": false,
+    "terms": [
+     {
+      "id": 0,
+      "name": "სრულად ელექტრონული, სენსორული",
+      "slug": "სრულად ელექტრონული, სენსორული"
+     }
+    ]
+   },
+   {
+    "id": 0,
+    "name": "ეკრანის ფერი",
+    "taxonomy": null,
+    "has_variations": false,
+    "terms": [
+     {
+      "id": 0,
+      "name": "თეთრი",
+      "slug": "თეთრი"
+     }
+    ]
+   },
+   {
+    "id": 0,
+    "name": "საათი",
+    "taxonomy": null,
+    "has_variations": false,
+    "terms": [
+     {
+      "id": 0,
+      "name": "კი",
+      "slug": "კი"
+     }
+    ]
+   },
+   {
+    "id": 0,
+    "name": "ბავშვებისგან დაბლოკვის ფუნქცია",
+    "taxonomy": null,
+    "has_variations": false,
+    "terms": [
+     {
+      "id": 0,
+      "name": "კი",
+      "slug": "კი"
+     }
+    ]
+   },
+   {
+    "id": 0,
+    "name": "აქსესუარები",
+    "taxonomy": null,
+    "has_variations": false,
+    "terms": [
+     {
+      "id": 0,
+      "name": "გრილის ცხაურა",
+      "slug": "გრილის ცხაურა"
+     }
+    ]
+   },
+   {
+    "id": 0,
+    "name": "ბრენდი",
+    "taxonomy": null,
+    "has_variations": false,
+    "terms": [
+     {
+      "id": 0,
+      "name": "KUPPERSBERG",
+      "slug": "KUPPERSBERG"
+     }
+    ]
+   },
+   {
+    "id": 0,
+    "name": "კოლექცია",
+    "taxonomy": null,
+    "has_variations": false,
+    "terms": [
+     {
+      "id": 0,
+      "name": "High-Tech",
+      "slug": "High-Tech"
+     }
+    ]
+   },
+   {
+    "id": 0,
+    "name": "მიკროტალღური ღუმლის ტიპი",
+    "taxonomy": null,
+    "has_variations": false,
+    "terms": [
+     {
+      "id": 0,
+      "name": "ჩასაშენებელი, კოლონაში",
+      "slug": "ჩასაშენებელი, კოლონაში"
+     }
+    ]
+   },
+   {
+    "id": 0,
+    "name": "წარმოების ქვეყანა",
+    "taxonomy": null,
+    "has_variations": false,
+    "terms": [
+     {
+      "id": 0,
+      "name": "ჩინეთი",
+      "slug": "ჩინეთი"
+     }
+    ]
+   },
+   {
+    "id": 0,
+    "name": "სიგანე",
+    "taxonomy": null,
+    "has_variations": false,
+    "terms": [
+     {
+      "id": 0,
+      "name": "59.5 სმ",
+      "slug": "59.5 სმ"
+     }
+    ]
+   },
+   {
+    "id": 0,
+    "name": "სიმაღლე",
+    "taxonomy": null,
+    "has_variations": false,
+    "terms": [
+     {
+      "id": 0,
+      "name": "39 სმ",
+      "slug": "39 სმ"
+     }
+    ]
+   },
+   {
+    "id": 0,
+    "name": "სიღრმე",
+    "taxonomy": null,
+    "has_variations": false,
+    "terms": [
+     {
+      "id": 0,
+      "name": "36.8 სმ",
+      "slug": "36.8 სმ"
+     }
+    ]
+   },
+   {
+    "id": 0,
+    "name": "ელექტროსადენის სიგრძე",
+    "taxonomy": null,
+    "has_variations": false,
+    "terms": [
+     {
+      "id": 0,
+      "name": "90 სმ",
+      "slug": "90 სმ"
+     }
+    ]
+   },
+   {
+    "id": 0,
+    "name": "გრილი",
+    "taxonomy": null,
+    "has_variations": false,
+    "terms": [
+     {
+      "id": 0,
+      "name": "კი",
+      "slug": "კი"
+     }
+    ]
+   },
+   {
+    "id": 0,
+    "name": "გრილი + მიკროტალღები",
+    "taxonomy": null,
+    "has_variations": false,
+    "terms": [
+     {
+      "id": 0,
+      "name": "კი",
+      "slug": "კი"
+     }
+    ]
+   },
+   {
+    "id": 0,
+    "name": "სწრაფი გაშვება",
+    "taxonomy": null,
+    "has_variations": false,
+    "terms": [
+     {
+      "id": 0,
+      "name": "კი",
+      "slug": "კი"
+     }
+    ]
+   },
+   {
+    "id": 0,
+    "name": "ტაიმერი",
+    "taxonomy": null,
+    "has_variations": false,
+    "terms": [
+     {
+      "id": 0,
+      "name": "კი",
+      "slug": "კი"
+     }
+    ]
+   },
+   {
+    "id": 0,
+    "name": "გალღობა",
+    "taxonomy": null,
+    "has_variations": false,
+    "terms": [
+     {
+      "id": 0,
+      "name": "კი",
+      "slug": "კი"
+     }
+    ]
+   },
+   {
+    "id": 0,
+    "name": "კარი",
+    "taxonomy": null,
+    "has_variations": false,
+    "terms": [
+     {
+      "id": 0,
+      "name": "მინა",
+      "slug": "მინა"
+     }
+    ]
+   },
+   {
+    "id": 0,
+    "name": "ჩარჩო",
+    "taxonomy": null,
+    "has_variations": false,
+    "terms": [
+     {
+      "id": 0,
+      "name": "მინა",
+      "slug": "მინა"
+     }
+    ]
+   },
+   {
+    "id": 0,
+    "name": "კამერის შიდა ზედაპირი",
+    "taxonomy": null,
+    "has_variations": false,
+    "terms": [
+     {
+      "id": 0,
+      "name": "უჟანგავი ფოლადი",
+      "slug": "უჟანგავი ფოლადი"
+     }
+    ]
+   },
+   {
+    "id": 0,
+    "name": "მბრუნავი თეფში",
+    "taxonomy": null,
+    "has_variations": false,
+    "terms": [
+     {
+      "id": 0,
+      "name": "არა",
+      "slug": "არა"
+     }
+    ]
+   },
+   {
+    "id": 0,
+    "name": "თვითწმენდის ფუნქცია",
+    "taxonomy": null,
+    "has_variations": false,
+    "terms": [
+     {
+      "id": 0,
+      "name": "კი",
+      "slug": "კი"
+     }
+    ]
+   },
+   {
+    "id": 0,
+    "name": "ტექნოლოგია",
+    "taxonomy": null,
+    "has_variations": false,
+    "terms": [
+     {
+      "id": 0,
+      "name": "Flat Table (მბრუნავი თეფშის გარეშე)",
+      "slug": "Flat Table (მბრუნავი თეფშის გარეშე)"
+     }
+    ]
+   },
+   {
+    "id": 0,
+    "name": "მიერთების სიმძლავრე",
+    "taxonomy": null,
+    "has_variations": false,
+    "terms": [
+     {
+      "id": 0,
+      "name": "1400 ვტ",
+      "slug": "1400 ვტ"
+     }
+    ]
+   }
+  ],
+  "variations": [],
+  "grouped_products": [],
+  "has_options": false,
+  "is_purchasable": false,
+  "is_in_stock": true,
+  "is_on_backorder": false,
+  "low_stock_remaining": null,
+  "stock_availability": {
+   "text": "",
+   "class": "in-stock"
+  },
+  "sold_individually": false,
+  "weight": "",
+  "dimensions": {
+   "length": "",
+   "width": "",
+   "height": ""
+  },
+  "formatted_weight": "არ არის",
+  "formatted_dimensions": "არ არის",
+  "is_password_protected": false
+ },
+ {
+  "id": 8699,
+  "name": "ელექტრო ღუმელი HO 677 BEG",
+  "slug": "eleqtro-ghumeli-ho-677-beg",
+  "parent": 0,
+  "type": "simple",
+  "variation": "",
+  "permalink": "https://kuppersberg.ge/eleqtro-ghumeli-ho-677-beg/",
+  "sku": "HO 652 B-6",
+  "on_sale": false,
+  "prices": {
+   "price": "0",
+   "regular_price": "0",
+   "sale_price": "0",
+   "price_range": null,
+   "currency_code": "GEL",
+   "currency_symbol": "₾",
+   "currency_minor_unit": 2,
+   "currency_decimal_separator": ",",
+   "currency_thousand_separator": "",
+   "currency_prefix": "",
+   "currency_suffix": " ₾"
+  },
+  "average_rating": "0",
+  "review_count": 0,
+  "categories": [
+   {
+    "id": 26787,
+    "name": "ელექტრო ღუმელი",
+    "slug": "eleqtro-ghumeli",
+    "link": "https://kuppersberg.ge/ghumeli/eleqtro-ghumeli/"
+   },
+   {
+    "id": 26779,
+    "name": "ჩასაშენებელი ღუმელი",
+    "slug": "ghumeli",
+    "link": "https://kuppersberg.ge/ghumeli/"
+   }
+  ],
+  "tags": [],
+  "brands": [],
+  "attributes": [
+   {
+    "id": 0,
+    "name": "სიგანე, სმ",
+    "taxonomy": null,
+    "has_variations": false,
+    "terms": [
+     {
+      "id": 0,
+      "name": "59.5",
+      "slug": "59.5"
+     }
+    ]
+   },
+   {
+    "id": 0,
+    "name": "სიმაღლე, სმ",
+    "taxonomy": null,
+    "has_variations": false,
+    "terms": [
+     {
+      "id": 0,
+      "name": "59.5",
+      "slug": "59.5"
+     }
+    ]
+   },
+   {
+    "id": 0,
+    "name": "სიღრმე, სმ",
+    "taxonomy": null,
+    "has_variations": false,
+    "terms": [
+     {
+      "id": 0,
+      "name": "56.5 სმ",
+      "slug": "56.5 სმ"
+     }
+    ]
+   },
+   {
+    "id": 0,
+    "name": "წარმოების ქვეყანა",
+    "taxonomy": null,
+    "has_variations": false,
+    "terms": [
+     {
+      "id": 0,
+      "name": "ჩინეთი",
+      "slug": "ჩინეთი"
+     }
+    ]
+   },
+   {
+    "id": 0,
+    "name": "კოლექცია",
+    "taxonomy": null,
+    "has_variations": false,
+    "terms": [
+     {
+      "id": 0,
+      "name": "High-Tech",
+      "slug": "High-Tech"
+     }
+    ]
+   },
+   {
+    "id": 0,
+    "name": "ტაიმერი",
+    "taxonomy": null,
+    "has_variations": false,
+    "terms": [
+     {
+      "id": 0,
+      "name": "კი",
+      "slug": "კი"
+     }
+    ]
+   },
+   {
+    "id": 0,
+    "name": "ღუმელის კარის მოხსნის შესაძლებლობა",
+    "taxonomy": null,
+    "has_variations": false,
+    "terms": [
+     {
+      "id": 0,
+      "name": "კი",
+      "slug": "კი"
+     }
+    ]
+   },
+   {
+    "id": 0,
+    "name": "შიდა მინის მოხსნის შესაძლებლობა",
+    "taxonomy": null,
+    "has_variations": false,
+    "terms": [
+     {
+      "id": 0,
+      "name": "კი",
+      "slug": "კი"
+     }
+    ]
+   },
+   {
+    "id": 0,
+    "name": "ენერგომოხმარების კლასი",
+    "taxonomy": null,
+    "has_variations": false,
+    "terms": [
+     {
+      "id": 0,
+      "name": "A",
+      "slug": "A"
+     }
+    ]
+   },
+   {
+    "id": 0,
+    "name": "საცხობის დამჭერები",
+    "taxonomy": null,
+    "has_variations": false,
+    "terms": [
+     {
+      "id": 0,
+      "name": "ქრომირებული, მოხსნადი",
+      "slug": "ქრომირებული, მოხსნადი"
+     }
+    ]
+   },
+   {
+    "id": 0,
+    "name": "გრილის ბადე",
+    "taxonomy": null,
+    "has_variations": false,
+    "terms": [
+     {
+      "id": 0,
+      "name": "კი",
+      "slug": "კი"
+     }
+    ]
+   },
+   {
+    "id": 0,
+    "name": "სტანდარტული საცხობი ტაფა",
+    "taxonomy": null,
+    "has_variations": false,
+    "terms": [
+     {
+      "id": 0,
+      "name": "კი",
+      "slug": "კი"
+     }
+    ]
+   },
+   {
+    "id": 0,
+    "name": "დენის კაბელის სიგრძე",
+    "taxonomy": null,
+    "has_variations": false,
+    "terms": [
+     {
+      "id": 0,
+      "name": "120 სმ",
+      "slug": "120 სმ"
+     }
+    ]
+   },
+   {
+    "id": 0,
+    "name": "ფერი",
+    "taxonomy": null,
+    "has_variations": false,
+    "terms": [
+     {
+      "id": 0,
+      "name": "ბეჟი",
+      "slug": "ბეჟი"
+     }
+    ]
+   },
+   {
+    "id": 0,
+    "name": "ფურნიტურის ფერი",
+    "taxonomy": null,
+    "has_variations": false,
+    "terms": [
+     {
+      "id": 0,
+      "name": "ვერცხლისფერი",
+      "slug": "ვერცხლისფერი"
+     }
+    ]
+   },
+   {
+    "id": 0,
+    "name": "მაქსიმალური ტემპერატურა",
+    "taxonomy": null,
+    "has_variations": false,
+    "terms": [
+     {
+      "id": 0,
+      "name": "250°C",
+      "slug": "250°C"
+     }
+    ]
+   },
+   {
+    "id": 0,
+    "name": "ღუმელის მოცულობა",
+    "taxonomy": null,
+    "has_variations": false,
+    "terms": [
+     {
+      "id": 0,
+      "name": "70 ლ",
+      "slug": "70 ლ"
+     }
+    ]
+   },
+   {
+    "id": 0,
+    "name": "ტურბო რეჟიმი",
+    "taxonomy": null,
+    "has_variations": false,
+    "terms": [
+     {
+      "id": 0,
+      "name": "კი",
+      "slug": "კი"
+     }
+    ]
+   },
+   {
+    "id": 0,
+    "name": "ქვედა წვა",
+    "taxonomy": null,
+    "has_variations": false,
+    "terms": [
+     {
+      "id": 0,
+      "name": "კი",
+      "slug": "კი"
+     }
+    ]
+   },
+   {
+    "id": 0,
+    "name": "ტრადიციული წვა",
+    "taxonomy": null,
+    "has_variations": false,
+    "terms": [
+     {
+      "id": 0,
+      "name": "კი",
+      "slug": "კი"
+     }
+    ]
+   },
+   {
+    "id": 0,
+    "name": "მაქსი-გრილი",
+    "taxonomy": null,
+    "has_variations": false,
+    "terms": [
+     {
+      "id": 0,
+      "name": "კი",
+      "slug": "კი"
+     }
+    ]
+   },
+   {
+    "id": 0,
+    "name": "მაქსი-გრილი კონვექციით",
+    "taxonomy": null,
+    "has_variations": false,
+    "terms": [
+     {
+      "id": 0,
+      "name": "კი",
+      "slug": "კი"
+     }
+    ]
+   },
+   {
+    "id": 0,
+    "name": "გალღობა",
+    "taxonomy": null,
+    "has_variations": false,
+    "terms": [
+     {
+      "id": 0,
+      "name": "კი",
+      "slug": "კი"
+     }
+    ]
+   },
+   {
+    "id": 0,
+    "name": "ტრადიციული წვა ტურბო რეჟიმით",
+    "taxonomy": null,
+    "has_variations": false,
+    "terms": [
+     {
+      "id": 0,
+      "name": "კი",
+      "slug": "კი"
+     }
+    ]
+   },
+   {
+    "id": 0,
+    "name": "ჩასაშენებელი ნიშის ზომა",
+    "taxonomy": null,
+    "has_variations": false,
+    "terms": [
+     {
+      "id": 0,
+      "name": "595 × 560 × 550 მმ",
+      "slug": "595 × 560 × 550 მმ"
+     }
+    ]
+   },
+   {
+    "id": 0,
+    "name": "შეერთების სიმძლავრე",
+    "taxonomy": null,
+    "has_variations": false,
+    "terms": [
+     {
+      "id": 0,
+      "name": "2.8 კვტ",
+      "slug": "2.8 კვტ"
+     }
+    ]
+   },
+   {
+    "id": 0,
+    "name": "მართვის ტიპი",
+    "taxonomy": null,
+    "has_variations": false,
+    "terms": [
+     {
+      "id": 0,
+      "name": "ჩამალული სახელურები/სენსორული დისპლეი",
+      "slug": "ჩამალული სახელურები/სენსორული დისპლეი"
+     }
+    ]
+   },
+   {
+    "id": 0,
+    "name": "ტელესკოპური დამჭერები",
+    "taxonomy": null,
+    "has_variations": false,
+    "terms": [
+     {
+      "id": 0,
+      "name": "1 დონიანი",
+      "slug": "1 დონიანი"
+     }
+    ]
+   },
+   {
+    "id": 0,
+    "name": "კარის მინების რაოდენობა",
+    "taxonomy": null,
+    "has_variations": false,
+    "terms": [
+     {
+      "id": 0,
+      "name": "2",
+      "slug": "2"
+     }
+    ]
+   },
+   {
+    "id": 0,
+    "name": "ღუმელის წმენდა",
+    "taxonomy": null,
+    "has_variations": false,
+    "terms": [
+     {
+      "id": 0,
+      "name": "ჰიდროლიზური",
+      "slug": "ჰიდროლიზური"
+     }
+    ]
+   },
+   {
+    "id": 0,
+    "name": "განათება",
+    "taxonomy": null,
+    "has_variations": false,
+    "terms": [
+     {
+      "id": 0,
+      "name": "კი",
+      "slug": "კი"
+     }
+    ]
+   }
+  ],
+  "variations": [],
+  "grouped_products": [],
+  "has_options": false,
+  "is_purchasable": false,
+  "is_in_stock": true,
+  "is_on_backorder": false,
+  "low_stock_remaining": null,
+  "stock_availability": {
+   "text": "",
+   "class": "in-stock"
+  },
+  "sold_individually": false,
+  "weight": "",
+  "dimensions": {
+   "length": "",
+   "width": "",
+   "height": ""
+  },
+  "formatted_weight": "არ არის",
+  "formatted_dimensions": "არ არის",
+  "is_password_protected": false
+ },
+ {
+  "id": 1021,
+  "name": "ელექტრო ღუმელი HT 613 Black",
+  "slug": "ht-613-black",
+  "parent": 0,
+  "type": "simple",
+  "variation": "",
+  "permalink": "https://kuppersberg.ge/ht-613-black/",
+  "sku": "HT 613 Black",
+  "on_sale": true,
+  "prices": {
+   "price": "259500",
+   "regular_price": "287700",
+   "sale_price": "259500",
+   "price_range": null,
+   "currency_code": "GEL",
+   "currency_symbol": "₾",
+   "currency_minor_unit": 2,
+   "currency_decimal_separator": ",",
+   "currency_thousand_separator": "",
+   "currency_prefix": "",
+   "currency_suffix": " ₾"
+  },
+  "average_rating": "0",
+  "review_count": 0,
+  "categories": [
+   {
+    "id": 26787,
+    "name": "ელექტრო ღუმელი",
+    "slug": "eleqtro-ghumeli",
+    "link": "https://kuppersberg.ge/ghumeli/eleqtro-ghumeli/"
+   },
+   {
+    "id": 26779,
+    "name": "ჩასაშენებელი ღუმელი",
+    "slug": "ghumeli",
+    "link": "https://kuppersberg.ge/ghumeli/"
+   }
+  ],
+  "tags": [],
+  "brands": [],
+  "attributes": [
+   {
+    "id": 420,
+    "name": "კოლექცია",
+    "taxonomy": "pa_koleqtsia",
+    "has_variations": false,
+    "terms": [
+     {
+      "id": 2842,
+      "name": "High-Tech",
+      "slug": "high-tech"
+     }
+    ]
+   },
+   {
+    "id": 421,
+    "name": "ღუმელის ტიპი",
+    "taxonomy": "pa_ghumelis-tipi",
+    "has_variations": false,
+    "terms": [
+     {
+      "id": 2843,
+      "name": "ელექტრო",
+      "slug": "eleqtro"
+     }
+    ]
+   },
+   {
+    "id": 411,
+    "name": "მწარმოებელი ქვეყანა",
+    "taxonomy": "pa_mtsarmoebeli-qveqhana",
+    "has_variations": false,
+    "terms": [
+     {
+      "id": 2837,
+      "name": "ჩინეთი",
+      "slug": "chinethi"
+     }
+    ]
+   },
+   {
+    "id": 414,
+    "name": "სიმაღლე, სმ",
+    "taxonomy": "pa_simaghle-sm",
+    "has_variations": false,
+    "terms": [
+     {
+      "id": 2844,
+      "name": "59.5",
+      "slug": "59-5"
+     }
+    ]
+   },
+   {
+    "id": 415,
+    "name": "სიგანე, სმ",
+    "taxonomy": "pa_sigane-sm",
+    "has_variations": false,
+    "terms": [
+     {
+      "id": 2845,
+      "name": "59.5",
+      "slug": "59-5"
+     }
+    ]
+   },
+   {
+    "id": 416,
+    "name": "სიღრმე, სმ",
+    "taxonomy": "pa_sighrme-sm",
+    "has_variations": false,
+    "terms": [
+     {
+      "id": 2846,
+      "name": "56.6",
+      "slug": "56-6"
+     }
+    ]
+   },
+   {
+    "id": 422,
+    "name": "Soft close",
+    "taxonomy": "pa_soft-close",
+    "has_variations": false,
+    "terms": [
+     {
+      "id": 2847,
+      "name": "კი",
+      "slug": "ki"
+     }
+    ]
+   },
+   {
+    "id": 423,
+    "name": "ღუმელის მოცულობა, ლ",
+    "taxonomy": "pa_ghumelis-motsuloba-l",
+    "has_variations": false,
+    "terms": [
+     {
+      "id": 2848,
+      "name": "72",
+      "slug": "72"
+     }
+    ]
+   },
+   {
+    "id": 424,
+    "name": "ტემპერატურის დიაპაზონი, °C",
+    "taxonomy": "pa_temperaturis-diapazoni-c",
+    "has_variations": false,
+    "terms": [
+     {
+      "id": 2849,
+      "name": "250",
+      "slug": "250"
+     }
+    ]
+   },
+   {
+    "id": 412,
+    "name": "ფერი",
+    "taxonomy": "pa_pheri",
+    "has_variations": false,
+    "terms": [
+     {
+      "id": 2786,
+      "name": "შავი",
+      "slug": "shavi"
+     }
+    ]
+   },
+   {
+    "id": 425,
+    "name": "ფასადის მასალა",
+    "taxonomy": "pa_phasadis-masala",
+    "has_variations": false,
+    "terms": [
+     {
+      "id": 2850,
+      "name": "მინა",
+      "slug": "mina"
+     }
+    ]
+   },
+   {
+    "id": 426,
+    "name": "ფურნიტურის ფერი",
+    "taxonomy": "pa_phurnituris-pheri",
+    "has_variations": false,
+    "terms": [
+     {
+      "id": 2851,
+      "name": "შავი",
+      "slug": "shavi"
+     }
+    ]
+   },
+   {
+    "id": 427,
+    "name": "თაიმერი",
+    "taxonomy": "pa_thaimeri",
+    "has_variations": false,
+    "terms": [
+     {
+      "id": 2852,
+      "name": "სენსორული, მულტიფუნქციური",
+      "slug": "sensoruli-multiphunqtsiuri"
+     }
+    ]
+   },
+   {
+    "id": 428,
+    "name": "რეჟიმი პიცა",
+    "taxonomy": "pa_rezhimi-pitsa",
+    "has_variations": false,
+    "terms": [
+     {
+      "id": 2853,
+      "name": "კი",
+      "slug": "ki"
+     }
+    ]
+   },
+   {
+    "id": 429,
+    "name": "ქვედა წვა",
+    "taxonomy": "pa_qveda-tsva",
+    "has_variations": false,
+    "terms": [
+     {
+      "id": 2854,
+      "name": "კი",
+      "slug": "ki"
+     }
+    ]
+   },
+   {
+    "id": 430,
+    "name": "ტრადიციული წვა",
+    "taxonomy": "pa_traditsiuli-tsva",
+    "has_variations": false,
+    "terms": [
+     {
+      "id": 2855,
+      "name": "კი",
+      "slug": "ki"
+     }
+    ]
+   },
+   {
+    "id": 431,
+    "name": "გრილი",
+    "taxonomy": "pa_grili",
+    "has_variations": false,
+    "terms": [
+     {
+      "id": 2856,
+      "name": "კი",
+      "slug": "ki"
+     }
+    ]
+   },
+   {
+    "id": 432,
+    "name": "მაქსი-გრილი",
+    "taxonomy": "pa_maqsi-grili",
+    "has_variations": false,
+    "terms": [
+     {
+      "id": 2857,
+      "name": "კი",
+      "slug": "ki"
+     }
+    ]
+   },
+   {
+    "id": 433,
+    "name": "მაქსი-გრილი კონვექციით",
+    "taxonomy": "pa_maqsi-grili-konveqtsiith",
+    "has_variations": false,
+    "terms": [
+     {
+      "id": 2858,
+      "name": "კი",
+      "slug": "ki"
+     }
+    ]
+   },
+   {
+    "id": 434,
+    "name": "გალღვობა",
+    "taxonomy": "pa_galghvoba",
+    "has_variations": false,
+    "terms": [
+     {
+      "id": 2859,
+      "name": "კი",
+      "slug": "ki"
+     }
+    ]
+   },
+   {
+    "id": 435,
+    "name": "ტრადიციული წვა კონვექციით",
+    "taxonomy": "pa_traditsiuli-tsva-konveqtsiith",
+    "has_variations": false,
+    "terms": [
+     {
+      "id": 2860,
+      "name": "კი",
+      "slug": "ki"
+     }
+    ]
+   },
+   {
+    "id": 437,
+    "name": "რეჟიმი ECO",
+    "taxonomy": "pa_rezhimi-eco",
+    "has_variations": false,
+    "terms": [
+     {
+      "id": 2861,
+      "name": "კი",
+      "slug": "ki"
+     }
+    ]
+   },
+   {
+    "id": 438,
+    "name": "კონვექცია",
+    "taxonomy": "pa_konveqtsia",
+    "has_variations": false,
+    "terms": [
+     {
+      "id": 2862,
+      "name": "კი",
+      "slug": "ki"
+     }
+    ]
+   },
+   {
+    "id": 439,
+    "name": "ცომის აფუება",
+    "taxonomy": "pa_tsomis-aphueba",
+    "has_variations": false,
+    "terms": [
+     {
+      "id": 2863,
+      "name": "კი",
+      "slug": "ki"
+     }
+    ]
+   },
+   {
+    "id": 440,
+    "name": "მარტივად წმენდადი ემალი",
+    "taxonomy": "pa_martivad-tsmendadi-emali",
+    "has_variations": false,
+    "terms": [
+     {
+      "id": 2864,
+      "name": "კი",
+      "slug": "ki"
+     }
+    ]
+   },
+   {
+    "id": 441,
+    "name": "ღუმელის მოხსნადი კარი",
+    "taxonomy": "pa_ghumelis-mokhsnadi-kari",
+    "has_variations": false,
+    "terms": [
+     {
+      "id": 2865,
+      "name": "კი",
+      "slug": "ki"
+     }
+    ]
+   },
+   {
+    "id": 442,
+    "name": "მოხსნადი შიდა მინა",
+    "taxonomy": "pa_mokhsnadi-shida-mina",
+    "has_variations": false,
+    "terms": [
+     {
+      "id": 2866,
+      "name": "კი",
+      "slug": "ki"
+     }
+    ]
+   },
+   {
+    "id": 443,
+    "name": "შეერთების სიმძლავრე",
+    "taxonomy": "pa_sheerthebis-simdzlavre",
+    "has_variations": false,
+    "terms": [
+     {
+      "id": 2867,
+      "name": "2,9 კვტ",
+      "slug": "2-9-kvt"
+     }
+    ]
+   },
+   {
+    "id": 444,
+    "name": "ენერგომოხმარების კლასი",
+    "taxonomy": "pa_energomokhmarebis-klasi",
+    "has_variations": false,
+    "terms": [
+     {
+      "id": 2868,
+      "name": "A+",
+      "slug": "a"
+     }
+    ]
+   },
+   {
+    "id": 445,
+    "name": "სწრაფი გაცხელება",
+    "taxonomy": "pa_stsraphi-gatskheleba",
+    "has_variations": false,
+    "terms": [
+     {
+      "id": 2869,
+      "name": "კი",
+      "slug": "ki"
+     }
+    ]
+   },
+   {
+    "id": 446,
+    "name": "ტელესკოპური მიმმართველები",
+    "taxonomy": "pa_teleskopuri-mimmarthvelebi",
+    "has_variations": false,
+    "terms": [
+     {
+      "id": 2870,
+      "name": "კი",
+      "slug": "ki"
+     }
+    ]
+   },
+   {
+    "id": 447,
+    "name": "კარის მიმმართველი",
+    "taxonomy": "pa_karis-mimmarthveli",
+    "has_variations": false,
+    "terms": [
+     {
+      "id": 2871,
+      "name": "კი",
+      "slug": "ki"
+     }
+    ]
+   },
+   {
+    "id": 449,
+    "name": "კარის მინის რაოდენობა",
+    "taxonomy": "pa_karis-minis-raodenoba",
+    "has_variations": false,
+    "terms": [
+     {
+      "id": 2872,
+      "name": "3",
+      "slug": "3"
+     }
+    ]
+   },
+   {
+    "id": 450,
+    "name": "დაცვა ბავშვებისგან",
+    "taxonomy": "pa_datsva-bavshvebisgan",
+    "has_variations": false,
+    "terms": [
+     {
+      "id": 2873,
+      "name": "კი",
+      "slug": "ki"
+     }
+    ]
+   },
+   {
+    "id": 451,
+    "name": "განათება",
+    "taxonomy": "pa_ganatheba",
+    "has_variations": false,
+    "terms": [
+     {
+      "id": 2874,
+      "name": "კი",
+      "slug": "ki"
+     }
+    ]
+   },
+   {
+    "id": 452,
+    "name": "ქსელის კაბელის სიგრძე",
+    "taxonomy": "pa_qselis-kabelis-sigrdze",
+    "has_variations": false,
+    "terms": [
+     {
+      "id": 2875,
+      "name": "100 სმ",
+      "slug": "100-sm"
+     }
+    ]
+   },
+   {
+    "id": 453,
+    "name": "მიმმართველები ლანგარისთვის",
+    "taxonomy": "pa_mimmarthvelebi-langaristhvis",
+    "has_variations": false,
+    "terms": [
+     {
+      "id": 2876,
+      "name": "ქრომირებული, მოხსნადი",
+      "slug": "qromirebuli-mokhsnadi"
+     }
+    ]
+   },
+   {
+    "id": 454,
+    "name": "გრილის ცხაურა",
+    "taxonomy": "pa_grilis-tskhaura",
+    "has_variations": false,
+    "terms": [
+     {
+      "id": 2877,
+      "name": "კი",
+      "slug": "ki"
+     }
+    ]
+   },
+   {
+    "id": 455,
+    "name": "სტანდარტული ლანგარი",
+    "taxonomy": "pa_standartuli-langari",
+    "has_variations": false,
+    "terms": [
+     {
+      "id": 2878,
+      "name": "კი",
+      "slug": "ki"
+     }
+    ]
+   },
+   {
+    "id": 456,
+    "name": "თერმოსაცეცი",
+    "taxonomy": "pa_thermosatsetsi",
+    "has_variations": false,
+    "terms": [
+     {
+      "id": 2879,
+      "name": "კი",
+      "slug": "ki"
+     }
+    ]
+   }
+  ],
+  "variations": [],
+  "grouped_products": [],
+  "has_options": false,
+  "is_purchasable": true,
+  "is_in_stock": true,
+  "is_on_backorder": false,
+  "low_stock_remaining": null,
+  "stock_availability": {
+   "text": "",
+   "class": "in-stock"
+  },
+  "sold_individually": false,
+  "weight": "",
+  "dimensions": {
+   "length": "",
+   "width": "",
+   "height": ""
+  },
+  "formatted_weight": "არ არის",
+  "formatted_dimensions": "არ არის",
+  "is_password_protected": false
+ }
+]

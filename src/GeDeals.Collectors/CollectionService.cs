@@ -503,7 +503,7 @@ internal sealed class CollectionService(
             await raw.SaveAsync(connector.SourceCode, run.Id, $"id{externalId}", now, new SitePage([item], null, null), ct);
             if (TryNormalize(connector, item) is { } draft)
             {
-                var sighting = (await _ingestor.ApplyAsync(connector.SourceCode, [draft], rates, settings.HeartbeatHours, now, ct)).Single();
+                var sighting = (await _ingestor.ApplyAsync(connector.SourceCode, [draft], rates, settings.HeartbeatHours, now, SeenBy.App, ct)).Single();
                 run.ChangedCount += sighting.Changed ? 1 : 0;
             }
             else

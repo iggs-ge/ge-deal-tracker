@@ -3,8 +3,8 @@ import { api } from '../api/client'
 import { useAction, useCostProfiles } from '../api/hooks'
 import type { CostItem, CostProfileDto, CostProfileInputDto, CostType } from '../api/types'
 import { useI18n, type Key } from '../i18n'
-import { translate } from '../i18n/dictionary'
-import { NumberField, RemoveButton, SelectField, TextField } from './forms'
+import { CostNameField } from './FlipDialog'
+import { NumberField, RemoveButton, SelectField } from './forms'
 import { Icon } from './icons'
 import { useToast } from './toast'
 import { ActionError, Button, Dialog, Loaded } from './ui'
@@ -119,8 +119,7 @@ function CostsForm({
   const [scope, setScope] = useState<'this' | 'all'>('this')
   const [costs, setCosts] = useState<CostDraft[]>(() => {
     const known = current ?? profile?.costs ?? []
-    // Saved in one language, it is still the same cost in the other.
-    const isKnown = (name: Key) => known.some((k) => (['en', 'ka'] as const).some((lang) => translate(lang, name).toLowerCase() === k.name.toLowerCase()))
+    const isKnown = (name: Key) => known.some((k) => t(name).toLowerCase() === k.name.toLowerCase())
     const usual = (USUAL[category] ?? USUAL_GOODS).filter((x) => !(land && x.type === 'perM2') && !isKnown(x.name))
     return [...known, ...usual.map((x): CostDraft => ({ name: t(x.name), type: x.type, value: null, sellSourceCode: null }))]
   })
@@ -156,7 +155,7 @@ function CostsForm({
           // Rows have no identity of their own and are only edited in place.
           // eslint-disable-next-line react/no-array-index-key
           <div key={i} className="grid grid-cols-[minmax(0,1fr)_2.5rem] gap-2 rounded-xl bg-well p-2 sm:grid-cols-[minmax(0,1fr)_7rem_11rem_2.5rem]">
-            <TextField hideLabel label={t('costs.name')} placeholder={t('costs.name')} value={cost.name} onChange={(name) => change(i, { name })} required={cost.value !== null} />
+            <CostNameField hideLabel value={cost.name} onChange={(name) => change(i, { name })} required={cost.value !== null} />
             <div className="col-start-1 sm:col-start-2">
               <NumberField
                 hideLabel

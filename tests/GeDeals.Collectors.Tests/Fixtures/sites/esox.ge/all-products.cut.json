@@ -1,0 +1,225 @@
+{
+ "totalCount": 1168,
+ "list": [
+  {
+   "id": "784cfa67-d082-417d-9d5b-c0d443be967f",
+   "options": [],
+   "minPriceVariant": {
+    "id": "9aad8d6a-ea95-4629-b16a-b63b476281f6"
+   },
+   "customTextFields": [],
+   "productType": "physical",
+   "ribbon": "",
+   "additionalRibbons": [],
+   "price": 5,
+   "comparePrice": 0,
+   "pricePerUnit": null,
+   "sku": "031",
+   "isInStock": true,
+   "urlPart": "ბრელოკი-ფარანი",
+   "formattedComparePrice": "",
+   "formattedPrice": "GEL5.00",
+   "formattedPricePerUnit": null,
+   "pricePerUnitData": null,
+   "itemDiscount": null,
+   "digitalProductFileItems": [],
+   "name": "031 ბრელოკი ფარანი",
+   "currency": "GEL",
+   "media": [],
+   "isManageProductItems": false,
+   "productItemsPreOrderAvailability": "no_variants",
+   "isTrackingInventory": false,
+   "inventory": {
+    "status": "in_stock",
+    "quantity": 0,
+    "availableForPreOrder": false,
+    "preOrderInfoView": {
+     "limit": null
+    }
+   },
+   "subscriptionPlans": {
+    "list": []
+   },
+   "discount": {
+    "value": 0
+   },
+   "groupInfo": null
+  },
+  {
+   "id": "89cb0f08-6782-408d-a8bc-f7c6e841e484",
+   "options": [],
+   "minPriceVariant": {
+    "id": "df7aa357-d8cc-4cd4-a74c-243466370c33"
+   },
+   "customTextFields": [],
+   "productType": "physical",
+   "ribbon": "KAIDA",
+   "additionalRibbons": [],
+   "price": 7,
+   "comparePrice": 0,
+   "pricePerUnit": null,
+   "sku": "01-20",
+   "isInStock": true,
+   "urlPart": "3d-სათევზაო-ძუა-100-მეტრი-018-kaida-monster-fishing-line-3d",
+   "formattedComparePrice": "",
+   "formattedPrice": "GEL7.00",
+   "formattedPricePerUnit": null,
+   "pricePerUnitData": null,
+   "itemDiscount": null,
+   "digitalProductFileItems": [],
+   "name": "3D სათევზაო ძუა /100 მეტრი/ 0.18 /  KAIDA MONSTER FISHING LINE 3D",
+   "currency": "GEL",
+   "media": [],
+   "isManageProductItems": false,
+   "productItemsPreOrderAvailability": "no_variants",
+   "isTrackingInventory": false,
+   "inventory": {
+    "status": "in_stock",
+    "quantity": 0,
+    "availableForPreOrder": false,
+    "preOrderInfoView": {
+     "limit": null
+    }
+   },
+   "subscriptionPlans": {
+    "list": []
+   },
+   "discount": {
+    "value": 0
+   },
+   "groupInfo": null
+  },
+  {
+   "id": "9439fd43-5a8e-4731-943b-04d0b28da539",
+   "options": [],
+   "minPriceVariant": {
+    "id": "5029ea28-aa46-4bc4-ad25-6e321264f0ac"
+   },
+   "customTextFields": [],
+   "productType": "physical",
+   "ribbon": "KAIDA",
+   "additionalRibbons": [],
+   "price": 7,
+   "comparePrice": 0,
+   "pricePerUnit": null,
+   "sku": "01-20",
+   "isInStock": true,
+   "urlPart": "3d-სათევზაო-ძუა-100-მეტრი-020-kaida-monster-fishing-line-3d",
+   "formattedComparePrice": "",
+   "formattedPrice": "GEL7.00",
+   "formattedPricePerUnit": null,
+   "pricePerUnitData": null,
+   "itemDiscount": null,
+   "digitalProductFileItems": [],
+   "name": "3D სათევზაო ძუა /100 მეტრი/ 0.20 /  KAIDA MONSTER FISHING LINE 3D",
+   "currency": "GEL",
+   "media": [],
+   "isManageProductItems": false,
+   "productItemsPreOrderAvailability": "no_variants",
+   "isTrackingInventory": false,
+   "inventory": {
+    "status": "in_stock",
+    "quantity": 0,
+    "availableForPreOrder": false,
+    "preOrderInfoView": {
+     "limit": null
+    }
+   },
+   "subscriptionPlans": {
+    "list": []
+   },
+   "discount": {
+    "value": 0
+   },
+   "groupInfo": null
+  },
+  {
+   "id": "dd4e016d-748d-48f6-a285-ff9f2d8383bf",
+   "options": [],
+   "minPriceVariant": {
+    "id": "6fb9963b-fb0e-48ab-9e31-16bd8697e101"
+   },
+   "customTextFields": [],
+   "productType": "physical",
+   "ribbon": "KAIDA",
+   "additionalRibbons": [],
+   "price": 7,
+   "comparePrice": 0,
+   "pricePerUnit": null,
+   "sku": "01-20",
+   "isInStock": true,
+   "urlPart": "3d-სათევზაო-ძუა-100-მეტრი-026-kaida-monster-fishing-line-3d",
+   "formattedComparePrice": "",
+   "formattedPrice": "GEL7.00",
+   "formattedPricePerUnit": null,
+   "pricePerUnitData": null,
+   "itemDiscount": null,
+   "digitalProductFileItems": [],
+   "name": "3D სათევზაო ძუა /100 მეტრი/ 0.26/  KAIDA MONSTER FISHING LINE 3D",
+   "currency": "GEL",
+   "media": [],
+   "isManageProductItems": false,
+   "productItemsPreOrderAvailability": "no_variants",
+   "isTrackingInventory": false,
+   "inventory": {
+    "status": "in_stock",
+    "quantity": 0,
+    "availableForPreOrder": false,
+    "preOrderInfoView": {
+     "limit": null
+    }
+   },
+   "subscriptionPlans": {
+    "list": []
+   },
+   "discount": {
+    "value": 0
+   },
+   "groupInfo": null
+  },
+  {
+   "id": "a15a2b9f-211f-4c8c-a42a-f399ef59f8c1",
+   "options": [],
+   "minPriceVariant": {
+    "id": "dc6b87ef-0d1d-4a9e-adf2-74f3c5c9f94a"
+   },
+   "customTextFields": [],
+   "productType": "physical",
+   "ribbon": "KAIDA",
+   "additionalRibbons": [],
+   "price": 7,
+   "comparePrice": 0,
+   "pricePerUnit": null,
+   "sku": "01-20",
+   "isInStock": true,
+   "urlPart": "3d-სათევზაო-ძუა-100-მეტრი-030-kaida-monster-fishing-line-3d",
+   "formattedComparePrice": "",
+   "formattedPrice": "GEL7.00",
+   "formattedPricePerUnit": null,
+   "pricePerUnitData": null,
+   "itemDiscount": null,
+   "digitalProductFileItems": [],
+   "name": "3D სათევზაო ძუა /100 მეტრი/ 0.30/  KAIDA MONSTER FISHING LINE 3D",
+   "currency": "GEL",
+   "media": [],
+   "isManageProductItems": false,
+   "productItemsPreOrderAvailability": "no_variants",
+   "isTrackingInventory": false,
+   "inventory": {
+    "status": "in_stock",
+    "quantity": 0,
+    "availableForPreOrder": false,
+    "preOrderInfoView": {
+     "limit": null
+    }
+   },
+   "subscriptionPlans": {
+    "list": []
+   },
+   "discount": {
+    "value": 0
+   },
+   "groupInfo": null
+  }
+ ]
+}

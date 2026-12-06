@@ -1,7 +1,9 @@
 using GeDeals.Api.Worker;
+using GeDeals.Core.Config;
 using GeDeals.Core.Contracts;
 using GeDeals.Core.Entities;
 using GeDeals.Core.Model;
+using GeDeals.Core.Shops;
 using GeDeals.TestSupport;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.DependencyInjection;
@@ -28,7 +30,8 @@ public class WorkerTests : IAsyncLifetime
         _services = new ServiceCollection().AddScoped(_ => _app.Db())
             .AddSingleton<ICollectionService>(_recorder).AddSingleton<IRateService>(_recorder).AddSingleton<IValuationService>(_recorder)
             .AddSingleton<IRuleService>(_recorder).AddSingleton<IAlertService>(_recorder)
-            .AddSingleton<ILiveCheckService>(_recorder).AddSingleton<IEvidenceCollector>(_recorder).BuildServiceProvider();
+            .AddSingleton<ILiveCheckService>(_recorder).AddSingleton<IEvidenceCollector>(_recorder)
+            .AddSingleton<IShopPriceService>(_recorder).AddSingleton<IShopTargetService>(_recorder).AddSingleton<INicheService>(_recorder).AddSingleton<IFlipService>(_recorder).AddSingleton<IChanceService>(_recorder).BuildServiceProvider();
         _runner = NewRunner();
     }
 
@@ -39,7 +42,7 @@ public class WorkerTests : IAsyncLifetime
     }
 
     private JobRunner NewRunner(Backup? backup = null) => new(
-        _services.GetRequiredService<IServiceScopeFactory>(), Queue, backup ?? _app.Services.GetRequiredService<Backup>(), Clock, NullLogger<JobRunner>.Instance);
+        _services.GetRequiredService<IServiceScopeFactory>(), Queue, new ShopBoard(), backup ?? _app.Services.GetRequiredService<Backup>(), Clock, NullLogger<JobRunner>.Instance);
 
     /// <summary>Runs everything that is due and returns the calls.</summary>
     private async Task<string> RunAllAsync()
@@ -155,6 +158,17 @@ public class WorkerTests : IAsyncLifetime
         Assert.StartsWith("rates health focus:1", await RunAllAsync());
     }
 
+    [Theory]
+    [InlineData(SourceCodes.Nhtsa, true)]
+    [InlineData(SourceCodes.Geostat, true)]
+    [InlineData(null, false)]
+    public async Task Official_facts_are_read_while_one_of_their_sources_can_be_asked(string? left, bool read)
+    {
+        await using (var db = _app.Db())
+            await db.Sources.Where(s => (s.Code == SourceCodes.Nhtsa || s.Code == SourceCodes.Geostat) && s.Code != left).ExecuteUpdateAsync(s => s.SetProperty(x => x.Enabled, false));
+        Assert.Equal(read, (await RunAllAsync()).Split(' ').Contains("evidence"));
+    }
+
     /// <summary>start.ps1 -NoCollect.</summary>
     [Fact]
     public async Task Without_reading_sites_everything_else_is_still_done()
@@ -165,7 +179,7 @@ public class WorkerTests : IAsyncLifetime
         Queue.ReadsSites = false;
         await _runner.MarkInterruptedRunsAsync(default);
         await using (var db = _app.Db()) // nobody waits for what cannot happen
-            Assert.All(await db.LiveChecks.ToListAsync(), c => Assert.Equal((LiveCheckStatus.Failed, "failed", Start, Start.AddDays(1)), (c.Status, c.Problem, c.FinishedAt!.Value, c.ExpiresAt!.Value)));
+            Assert.All(await db.LiveChecks.ToListAsync(), c => Assert.Equal((LiveCheckStatus.Failed, "readingOff", Start, Start.AddDays(1)), (c.Status, c.Problem, c.FinishedAt!.Value, c.ExpiresAt!.Value)));
         Assert.Equal("value:all rules:1 rules:2 rules:3 rules:4 expired", await RunAllAsync());
         Queue.Add(new Job(JobKind.Catalog)); // what continuing mymarket.ge adds
         Queue.Add(new Job(JobKind.Valuation, Category: Categories.Cars)); // what PUT /cost-profiles/cars adds
@@ -365,7 +379,7 @@ public class WorkerTests : IAsyncLifetime
         await using var db = _app.Db();
         var checks = await db.LiveChecks.ToDictionaryAsync(c => c.Id);
         Assert.Equal((LiveCheckStatus.Queued, null), (checks[recent].Status, checks[recent].FinishedAt));
-        Assert.Equal((LiveCheckStatus.Failed, Start), (checks[old].Status, checks[old].FinishedAt!.Value));
+        Assert.Equal((LiveCheckStatus.Failed, "appClosed", Start), (checks[old].Status, checks[old].Problem, checks[old].FinishedAt!.Value));
     }
 
     // ---- failures ----
@@ -394,8 +408,92 @@ public class WorkerTests : IAsyncLifetime
         Assert.NotNull((await _app.GetAsync<Core.Dtos.StatusDto>("/status")).LastBackupAt);
     }
 
+    [Fact]
+    public async Task A_daily_job_that_failed_is_tried_again_after_an_hour_and_three_times_a_day()
+    {
+        Queue.ReadsSites = false;
+        await using (var db = _app.Db())
+            await ShopData.ReadAsync(db, SourceCodes.Nabiji, new(2026, 12, 2), ShopData.Milk("2nabiji", 3));
+        _recorder.FailOn = "value:all";
+        async Task<int> TriesAsync()
+        {
+            _recorder.Calls.Clear();
+            for (var i = 0; i < 20; i++)
+                await _runner.RunNextAsync(default); // a failure is a pause of the worker and no end
+            return _recorder.Calls.Count(c => c == "value:all");
+        }
+        Assert.Equal(1, await TriesAsync());
+        Assert.Contains("shops:day", _recorder.Calls); // the others go on
+        Clock.Advance(TimeSpan.FromMinutes(59));
+        Assert.Equal(0, await TriesAsync());
+        Clock.Advance(TimeSpan.FromMinutes(1));
+        Assert.Equal(1, await TriesAsync());
+        Clock.Advance(TimeSpan.FromHours(14)); // the next day
+        for (var i = 0; i < 5; i++, Clock.Advance(TimeSpan.FromHours(1)))
+            Assert.Equal((i, i < 3 ? 1 : 0), (i, await TriesAsync()));
+        Clock.Advance(TimeSpan.FromHours(10));
+        _recorder.FailOn = null;
+        Assert.Equal(1, await TriesAsync());
+        Clock.Advance(TimeSpan.FromMinutes(61));
+        Assert.Equal(0, await TriesAsync()); // done for today
+    }
+
+    [Fact]
+    public async Task Prices_of_shops_are_judged_once_a_day_also_without_reading_any_site()
+    {
+        Queue.ReadsSites = false;
+        Assert.DoesNotContain("shops", await RunAllAsync()); // there is nothing to judge
+        await using (var db = _app.Db())
+            await ShopData.ReadAsync(db, SourceCodes.Nabiji, new(2026, 12, 2), ShopData.Milk("2nabiji", 3));
+        Assert.Equal("shops:all myList tell chances shops:day myList tell chances", await RunAllAsync()); // first the facts, because another version of the data files is there
+        Assert.Equal("", await RunAllAsync());
+        await using (var db = _app.Db())
+            Assert.Equal(ShopFacts.Version, (await db.Settings.SingleAsync()).FactsVersion);
+        _recorder.FindsAreOld = true;
+        Assert.Equal("shops:all myList tell chances", await RunAllAsync());
+        _recorder.FindsAreOld = false;
+        Clock.Advance(TimeSpan.FromHours(3)); // after midnight in Tbilisi
+        Assert.Contains("shops:day myList tell chances", await RunAllAsync());
+        Queue.Add(new Job(JobKind.ShopVerdicts)); // another limit for a good price
+        Assert.Equal("shops:all myList tell chances", await RunAllAsync());
+    }
+
+    [Fact]
+    public async Task Niches_come_soon_after_the_first_readings_and_then_every_four_hours()
+    {
+        Queue.ReadsSites = false;
+        await RunAllAsync();
+        // Goods that were read just now.
+        async Task SeeAsync(int price)
+        {
+            await using var db = _app.Db();
+            if (!await db.Finds.AnyAsync())
+            {
+                await ShopData.ReadAsync(db, SourceCodes.Nabiji, TbilisiTime.Today(Clock), ShopData.Milk("2nabiji", price));
+                db.Add(new Find { ProductId = (await db.ShopProducts.FirstAsync()).Id, KindCode = "milk", SeenOn = TbilisiTime.Today(Clock), Words = NpgsqlTypes.NpgsqlTsVector.Empty });
+                await db.SaveChangesAsync();
+            }
+            var now = Clock.GetUtcNow();
+            await db.ShopItems.ExecuteUpdateAsync(x => x.SetProperty(i => i.SeenAt, now));
+        }
+        await SeeAsync(3);
+        Assert.Contains("niches tell", await RunAllAsync()); // the messages of his purchases, also on a day without judging
+        // Nothing was found. New goods 15 minutes later are worked out at once, not in four hours.
+        Clock.Advance(TimeSpan.FromMinutes(15));
+        await SeeAsync(4);
+        _recorder.Niches = 2;
+        Assert.Contains("niches", await RunAllAsync());
+        Clock.Advance(TimeSpan.FromMinutes(15));
+        await SeeAsync(5);
+        Assert.DoesNotContain("niches", await RunAllAsync());
+        Clock.Advance(TimeSpan.FromHours(4));
+        await SeeAsync(6);
+        Assert.Contains("niches", await RunAllAsync());
+    }
+
     /// <summary>Writes down the calls and leaves the same marks in the database as the real services.</summary>
-    private sealed class Recorder : ICollectionService, IRateService, IValuationService, IRuleService, IAlertService, ILiveCheckService, IEvidenceCollector
+    private sealed class Recorder : ICollectionService, IRateService, IValuationService, IRuleService, IAlertService, ILiveCheckService, IEvidenceCollector, IShopPriceService, IShopTargetService,
+        INicheService, IFlipService, IChanceService
     {
         public Func<Core.Data.AppDbContext> Db = null!;
         public TimeProvider Clock = null!;
@@ -481,6 +579,60 @@ public class WorkerTests : IAsyncLifetime
             Call("evidence");
             return Task.FromResult(new CollectionResult([], 0, 0, 0));
         }
+
+        Task IShopPriceService.RecalculateAsync(IReadOnlyCollection<long>? productIds, CancellationToken ct)
+        {
+            Call(productIds is null ? "shops:all" : "shops");
+            return Task.CompletedTask;
+        }
+
+        /// <summary>Written by another version.</summary>
+        public bool FindsAreOld { get; set; }
+        Task<bool> IShopPriceService.FindsAreOldAsync(CancellationToken ct) => Task.FromResult(FindsAreOld);
+        Task IShopPriceService.WriteListingsAsync(bool everything, CancellationToken ct) => Task.CompletedTask;
+
+        Task IShopPriceService.RecalculateDueAsync(CancellationToken ct)
+        {
+            Call("shops:day");
+            return Task.CompletedTask;
+        }
+
+        /// <summary>What the next calculation of niches finds.</summary>
+        public int Niches { get; set; }
+
+        Task<int> INicheService.CalculateAsync(CancellationToken ct)
+        {
+            Call("niches");
+            return Task.FromResult(Niches);
+        }
+
+        Task<Core.Dtos.NichesDto> INicheService.GetAsync(NicheChoices? choices, bool hidden, CancellationToken ct) => throw new NotSupportedException();
+        Task<Core.Dtos.NicheDto?> INicheService.GetOneAsync(string key, CancellationToken ct) => throw new NotSupportedException();
+        Task<NicheChoices> INicheService.SaveChoicesAsync(NicheChoices choices, CancellationToken ct) => throw new NotSupportedException();
+        Task<bool> INicheService.MarkAsync(string key, NicheAction action, CancellationToken ct) => throw new NotSupportedException();
+
+        Task IShopTargetService.EvaluateAsync(CancellationToken ct)
+        {
+            Call("myList");
+            return Task.CompletedTask;
+        }
+
+        Task IFlipService.TellAsync(CancellationToken ct)
+        {
+            Call("tell");
+            return Task.CompletedTask;
+        }
+
+        Task IChanceService.TellAsync(CancellationToken ct)
+        {
+            Call("chances");
+            return Task.CompletedTask;
+        }
+
+        Task<Core.Dtos.FlipsDto> IFlipService.ListAsync(CancellationToken ct) => throw new NotSupportedException();
+        Task<Core.Dtos.FlipDto?> IFlipService.OneAsync(int id, CancellationToken ct) => throw new NotSupportedException();
+
+        public Task StartAsync(ShopTarget target, CancellationToken ct) => throw new NotSupportedException();
 
         public Task<Core.Dtos.LiveCheckEstimateDto> EstimateAsync(ProductQuery query, CancellationToken ct) => throw new NotSupportedException();
         public Task<int?> KeepAsync(int liveCheckId, int refreshMinutes, bool alerts, CancellationToken ct) => throw new NotSupportedException();

@@ -1,0 +1,115 @@
+{
+ "url": "https://www.myhome.ge/udzravi-qoneba/?deal_types=1",
+ "store": false,
+ "pricePage": null,
+ "items": [
+  {
+   "id": "940001",
+   "shown": [
+    {
+     "amount": 100,
+     "currency": "GEL",
+     "per": "time"
+    }
+   ],
+   "data": {
+    "id": 940001,
+    "deal_type_id": 7,
+    "real_estate_type_id": 1,
+    "status_id": 2,
+    "dynamic_title": "ქირავდება დღიურად 1 ოთახიანი ახალი აშენებული ბინა ",
+    "area": 57,
+    "area_type_id": 1,
+    "room": "1",
+    "bedroom": "1",
+    "floor": 7,
+    "total_floors": 11,
+    "city_id": 1,
+    "city_name": "თბილისი",
+    "district_id": 4,
+    "district_name": "ვაკე-საბურთალო",
+    "urban_id": 47,
+    "urban_name": "საბურთალო",
+    "price": {
+     "1": {
+      "price_total": 100
+     },
+     "2": {
+      "price_total": 39
+     },
+     "3": {
+      "price_total": 36
+     }
+    },
+    "price_negotiable": false,
+    "currency_id": 1,
+    "statement_currency_id": 1,
+    "last_updated": "2026-12-02 20:27:21",
+    "is_vip": false,
+    "is_vip_plus": false,
+    "is_super_vip": true,
+    "is_promoted": false,
+    "has_color": true,
+    "user_type": {
+     "type": "agent"
+    },
+    "dynamic_slug": "qiravdeba-dghiurad-1-otaxiani-axali-ashenebuli-bina"
+   },
+   "facts": null
+  },
+  {
+   "id": "940002",
+   "shown": [
+    {
+     "amount": 133000,
+     "currency": "USD",
+     "per": null
+    }
+   ],
+   "data": {
+    "id": 940002,
+    "deal_type_id": 1,
+    "real_estate_type_id": 1,
+    "status_id": 2,
+    "dynamic_title": "იყიდება 4 ოთახიანი ახალი აშენებული ბინა ",
+    "area": 74,
+    "area_type_id": 1,
+    "room": "4",
+    "bedroom": "2",
+    "floor": 4,
+    "total_floors": 8,
+    "city_id": 1,
+    "city_name": "თბილისი",
+    "district_id": 1,
+    "district_name": "გლდანი-ნაძალადევი",
+    "urban_id": 11,
+    "urban_name": "სან. ზონა",
+    "price": {
+     "1": {
+      "price_total": 344537
+     },
+     "2": {
+      "price_total": 133000
+     },
+     "3": {
+      "price_total": 122480
+     }
+    },
+    "price_negotiable": false,
+    "currency_id": 2,
+    "statement_currency_id": 2,
+    "last_updated": "2026-12-02 20:20:32",
+    "is_vip": false,
+    "is_vip_plus": false,
+    "is_super_vip": true,
+    "is_promoted": false,
+    "has_color": false,
+    "user_type": {
+     "type": "physical"
+    },
+    "dynamic_slug": "iyideba-4-otaxiani-axali-ashenebuli-bina"
+   },
+   "facts": null
+  }
+ ]
+}

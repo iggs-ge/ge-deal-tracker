@@ -9,7 +9,7 @@ using Microsoft.EntityFrameworkCore;
 namespace GeDeals.Valuation;
 
 /// <summary>A normal price where prices of the customer count, and which of them.</summary>
-internal sealed record OwnAnswer(string GroupName, MarketStats Stats, IReadOnlyList<OwnPrice> Prices, PriceBasis Basis, decimal? UnitResale);
+internal sealed record OwnAnswer(string GroupKey, string GroupName, MarketStats Stats, IReadOnlyList<OwnPrice> Prices, PriceBasis Basis, decimal? UnitResale);
 
 /// <summary>
 /// Prices the customer saw or paid (docs/TECHNICAL.md, section 7.8). They help out where too few were collected, and are never stored
@@ -43,7 +43,7 @@ internal sealed class OwnPrices
         {
             SourceCode = Source, ExternalId = p.Id.ToString(), Url = "", Title = p.Title, Category = category, CategoryCode = p.CategoryCode, City = p.City, AreaM2 = p.AreaM2,
             Attributes = p.Attributes, DealType = DealType.Sale, Status = ListingStatus.Active, Price = p.Price, Currency = p.Currency, PriceGel = p.PriceGel, PriceUsd = p.PriceUsd,
-            FirstSeen = now, LastSeen = now,
+            FirstSeen = now, LastSeen = now, MarketSeenAt = now,
         });
         return new OwnPrices(prices.Where(p => FocusFilters.Matches(p.Key, filters)).ToDictionary(), kinds, now, settings, profile.NegotiationPct);
     }
@@ -138,7 +138,7 @@ internal sealed class OwnPrices
             return null;
         // A price that was really paid needs no discount.
         var resale = stats.Used.Select(u => _prices.GetValueOrDefault(u.Listing)?.Sold == true ? u.UnitPrice : u.UnitPrice * _negotiation).Order().ToList();
-        return new OwnAnswer(group.Name, stats with { Confidence = stats.Median is null ? Confidence.None : Confidence.Low }, prices,
+        return new OwnAnswer(group.Key, group.Name, stats with { Confidence = stats.Median is null ? Confidence.None : Confidence.Low }, prices,
             prices.Count == stats.Used.Count ? PriceBasis.Own : PriceBasis.Both, stats.Median is null ? null : MarketMath.Percentile(resale, 0.25m));
     }
 }

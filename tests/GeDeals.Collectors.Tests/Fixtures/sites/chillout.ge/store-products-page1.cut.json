@@ -1,0 +1,327 @@
+[
+ {
+  "id": 7703,
+  "name": "KIWI CLASSIC — მრგვალი ქოლგა",
+  "type": "variable",
+  "permalink": "https://chillout.ge/product/qolga-kiwi-classic/",
+  "sku": "C26-Q-KIWI_CLASSIC",
+  "on_sale": true,
+  "prices": {
+   "price": "153000",
+   "regular_price": "180000",
+   "sale_price": "153000",
+   "price_range": {
+    "min_amount": "153000",
+    "max_amount": "187000"
+   },
+   "currency_code": "GEL",
+   "currency_symbol": "₾",
+   "currency_minor_unit": 2,
+   "currency_decimal_separator": ".",
+   "currency_thousand_separator": ",",
+   "currency_prefix": "",
+   "currency_suffix": "₾"
+  },
+  "categories": [
+   {
+    "id": 78,
+    "name": "ქოლგა"
+   },
+   {
+    "id": 236,
+    "name": "ქოლგები — ახალი კოლექცია 2026"
+   }
+  ],
+  "brands": [],
+  "attributes": [
+   {
+    "id": 0,
+    "name": "ზომა",
+    "taxonomy": null,
+    "has_variations": true,
+    "terms": [
+     {
+      "id": 0,
+      "name": "Ø200",
+      "slug": "Ø200"
+     },
+     {
+      "id": 0,
+      "name": "Ø225",
+      "slug": "Ø225"
+     },
+     {
+      "id": 0,
+      "name": "Ø250",
+      "slug": "Ø250"
+     },
+     {
+      "id": 0,
+      "name": "200×200 კვადრატი",
+      "slug": "200×200 კვადრატი"
+     }
+    ]
+   },
+   {
+    "id": 0,
+    "name": "ქსოვილი",
+    "taxonomy": null,
+    "has_variations": true,
+    "terms": [
+     {
+      "id": 0,
+      "name": "რეგულარული ქსოვილი",
+      "slug": "რეგულარული ქსოვილი"
+     },
+     {
+      "id": 0,
+      "name": "პრემიუმ ქსოვილი",
+      "slug": "პრემიუმ ქსოვილი"
+     }
+    ]
+   }
+  ],
+  "is_in_stock": true,
+  "low_stock_remaining": null
+ },
+ {
+  "id": 7695,
+  "name": "KIWI CLIPS — მრგვალი ქოლგა",
+  "type": "variable",
+  "permalink": "https://chillout.ge/product/qolga-kiwi-clips/",
+  "sku": "C26-Q-KIWI_CLIPS",
+  "on_sale": true,
+  "prices": {
+   "price": "167000",
+   "regular_price": "196000",
+   "sale_price": "167000",
+   "price_range": {
+    "min_amount": "167000",
+    "max_amount": "202000"
+   },
+   "currency_code": "GEL",
+   "currency_symbol": "₾",
+   "currency_minor_unit": 2,
+   "currency_decimal_separator": ".",
+   "currency_thousand_separator": ",",
+   "currency_prefix": "",
+   "currency_suffix": "₾"
+  },
+  "categories": [
+   {
+    "id": 78,
+    "name": "ქოლგა"
+   },
+   {
+    "id": 236,
+    "name": "ქოლგები — ახალი კოლექცია 2026"
+   }
+  ],
+  "brands": [],
+  "attributes": [
+   {
+    "id": 0,
+    "name": "ზომა",
+    "taxonomy": null,
+    "has_variations": true,
+    "terms": [
+     {
+      "id": 0,
+      "name": "Ø200",
+      "slug": "Ø200"
+     },
+     {
+      "id": 0,
+      "name": "Ø225",
+      "slug": "Ø225"
+     },
+     {
+      "id": 0,
+      "name": "Ø250",
+      "slug": "Ø250"
+     },
+     {
+      "id": 0,
+      "name": "200×200 კვადრატი",
+      "slug": "200×200 კვადრატი"
+     }
+    ]
+   },
+   {
+    "id": 0,
+    "name": "ქსოვილი",
+    "taxonomy": null,
+    "has_variations": true,
+    "terms": [
+     {
+      "id": 0,
+      "name": "რეგულარული ქსოვილი",
+      "slug": "რეგულარული ქსოვილი"
+     },
+     {
+      "id": 0,
+      "name": "პრემიუმ ქსოვილი",
+      "slug": "პრემიუმ ქსოვილი"
+     }
+    ]
+   }
+  ],
+  "is_in_stock": true,
+  "low_stock_remaining": null
+ },
+ {
+  "id": 7690,
+  "name": "AVOCADO BUTTERFLY — ქოლგა",
+  "type": "variable",
+  "permalink": "https://chillout.ge/product/qolga-avocado-butterfly/",
+  "sku": "C26-Q-AVOCADO_BUTTERFLY",
+  "on_sale": true,
+  "prices": {
+   "price": "188000",
+   "regular_price": "221000",
+   "sale_price": "188000",
+   "price_range": {
+    "min_amount": "188000",
+    "max_amount": "271000"
+   },
+   "currency_code": "GEL",
+   "currency_symbol": "₾",
+   "currency_minor_unit": 2,
+   "currency_decimal_separator": ".",
+   "currency_thousand_separator": ",",
+   "currency_prefix": "",
+   "currency_suffix": "₾"
+  },
+  "categories": [
+   {
+    "id": 78,
+    "name": "ქოლგა"
+   },
+   {
+    "id": 236,
+    "name": "ქოლგები — ახალი კოლექცია 2026"
+   }
+  ],
+  "brands": [],
+  "attributes": [
+   {
+    "id": 0,
+    "name": "ზომა",
+    "taxonomy": null,
+    "has_variations": true,
+    "terms": [
+     {
+      "id": 0,
+      "name": "200×200",
+      "slug": "200×200"
+     },
+     {
+      "id": 0,
+      "name": "300×300",
+      "slug": "300×300"
+     }
+    ]
+   },
+   {
+    "id": 0,
+    "name": "ქსოვილი",
+    "taxonomy": null,
+    "has_variations": true,
+    "terms": [
+     {
+      "id": 0,
+      "name": "რეგულარული ქსოვილი",
+      "slug": "რეგულარული ქსოვილი"
+     },
+     {
+      "id": 0,
+      "name": "პრემიუმ ქსოვილი",
+      "slug": "პრემიუმ ქსოვილი"
+     }
+    ]
+   }
+  ],
+  "is_in_stock": true,
+  "low_stock_remaining": null
+ },
+ {
+  "id": 7683,
+  "name": "AVOCADO LUX CLIPS — მრგვალი ქოლგა",
+  "type": "variable",
+  "permalink": "https://chillout.ge/product/qolga-avocado-lux-clips/",
+  "sku": "C26-Q-AVOCADO_LUX_CLIPS",
+  "on_sale": true,
+  "prices": {
+   "price": "233000",
+   "regular_price": "274000",
+   "sale_price": "233000",
+   "price_range": {
+    "min_amount": "233000",
+    "max_amount": "348000"
+   },
+   "currency_code": "GEL",
+   "currency_symbol": "₾",
+   "currency_minor_unit": 2,
+   "currency_decimal_separator": ".",
+   "currency_thousand_separator": ",",
+   "currency_prefix": "",
+   "currency_suffix": "₾"
+  },
+  "categories": [
+   {
+    "id": 78,
+    "name": "ქოლგა"
+   },
+   {
+    "id": 236,
+    "name": "ქოლგები — ახალი კოლექცია 2026"
+   }
+  ],
+  "brands": [],
+  "attributes": [
+   {
+    "id": 0,
+    "name": "ზომა",
+    "taxonomy": null,
+    "has_variations": true,
+    "terms": [
+     {
+      "id": 0,
+      "name": "Ø250",
+      "slug": "Ø250"
+     },
+     {
+      "id": 0,
+      "name": "Ø300",
+      "slug": "Ø300"
+     },
+     {
+      "id": 0,
+      "name": "Ø350",
+      "slug": "Ø350"
+     }
+    ]
+   },
+   {
+    "id": 0,
+    "name": "ქსოვილი",
+    "taxonomy": null,
+    "has_variations": true,
+    "terms": [
+     {
+      "id": 0,
+      "name": "რეგულარული ქსოვილი",
+      "slug": "რეგულარული ქსოვილი"
+     },
+     {
+      "id": 0,
+      "name": "პრემიუმ ქსოვილი",
+      "slug": "პრემიუმ ქსოვილი"
+     }
+    ]
+   }
+  ],
+  "is_in_stock": true,
+  "low_stock_remaining": null
+ }
+]

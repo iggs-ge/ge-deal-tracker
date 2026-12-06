@@ -1,0 +1,413 @@
+{
+ "products": [
+  {
+   "id": 10149605638465,
+   "title": "ჭკვიანი წიწილა",
+   "handle": "კომპაქტური-მანეჟი-copy",
+   "published_at": "2026-10-09T21:41:03+04:00",
+   "updated_at": "2026-12-04T21:42:30+04:00",
+   "vendor": "The Toy Shop - სათამაშოების მაღაზია",
+   "product_type": "",
+   "tags": [
+    "0-3 წლამდე",
+    "3-6 წლამდე"
+   ],
+   "options": [
+    {
+     "name": "ფერები",
+     "position": 1,
+     "values": [
+      "ბუ ფერი1",
+      "ბუ ფერი2",
+      "წიწილა-ვარდისფერი",
+      "წიწილა-ყვითელი"
+     ]
+    }
+   ],
+   "variants": [
+    {
+     "id": 51334519587137,
+     "title": "ბუ ფერი1",
+     "option1": "ბუ ფერი1",
+     "option2": null,
+     "option3": null,
+     "sku": "OF154-2",
+     "requires_shipping": true,
+     "taxable": true,
+     "available": false,
+     "price": "28.00",
+     "grams": 2000,
+     "compare_at_price": null,
+     "position": 1,
+     "product_id": 10149605638465,
+     "created_at": "2026-01-28T13:06:33+04:00",
+     "updated_at": "2026-12-04T21:42:30+04:00"
+    },
+    {
+     "id": 51334519619905,
+     "title": "ბუ ფერი2",
+     "option1": "ბუ ფერი2",
+     "option2": null,
+     "option3": null,
+     "sku": "OF154-1",
+     "requires_shipping": true,
+     "taxable": true,
+     "available": false,
+     "price": "28.00",
+     "grams": 2000,
+     "compare_at_price": null,
+     "position": 2,
+     "product_id": 10149605638465,
+     "created_at": "2026-01-28T13:06:33+04:00",
+     "updated_at": "2026-12-04T21:42:30+04:00"
+    },
+    {
+     "id": 51334554124609,
+     "title": "წიწილა-ვარდისფერი",
+     "option1": "წიწილა-ვარდისფერი",
+     "option2": null,
+     "option3": null,
+     "sku": "OF154-3",
+     "requires_shipping": true,
+     "taxable": true,
+     "available": false,
+     "price": "28.00",
+     "grams": 2000,
+     "compare_at_price": null,
+     "position": 3,
+     "product_id": 10149605638465,
+     "created_at": "2026-01-28T13:08:19+04:00",
+     "updated_at": "2026-12-04T21:42:30+04:00"
+    },
+    {
+     "id": 51334582436161,
+     "title": "წიწილა-ყვითელი",
+     "option1": "წიწილა-ყვითელი",
+     "option2": null,
+     "option3": null,
+     "sku": "OF154-4",
+     "requires_shipping": true,
+     "taxable": true,
+     "available": false,
+     "price": "28.00",
+     "grams": 2000,
+     "compare_at_price": null,
+     "position": 4,
+     "product_id": 10149605638465,
+     "created_at": "2026-01-28T13:09:39+04:00",
+     "updated_at": "2026-12-04T21:42:30+04:00"
+    }
+   ]
+  },
+  {
+   "id": 15410002854209,
+   "title": "მანათობელი სტიჩი ქართული იავნანით",
+   "handle": "სტიჩი",
+   "published_at": "2026-10-09T21:05:13+04:00",
+   "updated_at": "2026-12-04T21:42:30+04:00",
+   "vendor": "The Toy Shop - სათამაშოების მაღაზია",
+   "product_type": "",
+   "tags": [
+    "0-3 წლამდე",
+    "3-6 წლამდე"
+   ],
+   "options": [
+    {
+     "name": "ფერი",
+     "position": 1,
+     "values": [
+      "ვარდისფერი",
+      "ლურჯი"
+     ]
+    }
+   ],
+   "variants": [
+    {
+     "id": 67843684532545,
+     "title": "ვარდისფერი",
+     "option1": "ვარდისფერი",
+     "option2": null,
+     "option3": null,
+     "sku": "TS00354-1",
+     "requires_shipping": true,
+     "taxable": true,
+     "available": false,
+     "price": "36.00",
+     "grams": 0,
+     "compare_at_price": null,
+     "position": 1,
+     "product_id": 15410002854209,
+     "created_at": "2026-10-09T21:05:11+04:00",
+     "updated_at": "2026-12-04T21:42:30+04:00"
+    },
+    {
+     "id": 67843684565313,
+     "title": "ლურჯი",
+     "option1": "ლურჯი",
+     "option2": null,
+     "option3": null,
+     "sku": "TS00354-2",
+     "requires_shipping": true,
+     "taxable": true,
+     "available": true,
+     "price": "36.00",
+     "grams": 0,
+     "compare_at_price": null,
+     "position": 2,
+     "product_id": 15410002854209,
+     "created_at": "2026-10-09T21:05:11+04:00",
+     "updated_at": "2026-12-04T21:42:30+04:00"
+    }
+   ]
+  },
+  {
+   "id": 15409992794433,
+   "title": "კონსტრუქტორი — 68 დეტალი",
+   "handle": "კონსტრუქტორი-68-დეტალი",
+   "published_at": "2026-10-09T20:26:51+04:00",
+   "updated_at": "2026-12-04T21:42:30+04:00",
+   "vendor": "The Toy Shop - სათამაშოების მაღაზია",
+   "product_type": "",
+   "tags": [
+    "3-6 წლამდე",
+    "6 წლიდან"
+   ],
+   "options": [
+    {
+     "name": "Title",
+     "position": 1,
+     "values": [
+      "Default Title"
+     ]
+    }
+   ],
+   "variants": [
+    {
+     "id": 67843652944193,
+     "title": "Default Title",
+     "option1": "Default Title",
+     "option2": null,
+     "option3": null,
+     "sku": "TS00353",
+     "requires_shipping": true,
+     "taxable": true,
+     "available": true,
+     "price": "49.00",
+     "grams": 0,
+     "compare_at_price": null,
+     "position": 1,
+     "product_id": 15409992794433,
+     "created_at": "2026-10-09T20:26:50+04:00",
+     "updated_at": "2026-12-04T21:42:30+04:00"
+    }
+   ]
+  },
+  {
+   "id": 10377291104577,
+   "title": "ქართული წიგნი",
+   "handle": "ქართული-წიგნი",
+   "published_at": "2026-09-18T22:25:54+04:00",
+   "updated_at": "2026-12-04T21:42:30+04:00",
+   "vendor": "The Toy Shop - სათამაშოების მაღაზია",
+   "product_type": "",
+   "tags": [],
+   "options": [
+    {
+     "name": "Title",
+     "position": 1,
+     "values": [
+      "Default Title"
+     ]
+    }
+   ],
+   "variants": [
+    {
+     "id": 52235968446785,
+     "title": "Default Title",
+     "option1": "Default Title",
+     "option2": null,
+     "option3": null,
+     "sku": "TS00352",
+     "requires_shipping": true,
+     "taxable": true,
+     "available": true,
+     "price": "24.00",
+     "grams": 1000,
+     "compare_at_price": null,
+     "position": 1,
+     "product_id": 10377291104577,
+     "created_at": "2026-09-18T22:25:53+04:00",
+     "updated_at": "2026-12-04T21:42:30+04:00"
+    }
+   ]
+  },
+  {
+   "id": 10054663995713,
+   "title": "პულტიანი მანათობელი მანქანა ლურჯი",
+   "handle": "პულტიანი-მანქანა-1",
+   "published_at": "2026-09-02T14:05:19+04:00",
+   "updated_at": "2026-12-04T21:42:30+04:00",
+   "vendor": "The Toy Shop - სათამაშოების მაღაზია",
+   "product_type": "",
+   "tags": [
+    "3-6 წლამდე",
+    "6 წლიდან"
+   ],
+   "options": [
+    {
+     "name": "Color",
+     "position": 1,
+     "values": [
+      "ლურჯი"
+     ]
+    }
+   ],
+   "variants": [
+    {
+     "id": 50980034576705,
+     "title": "ლურჯი",
+     "option1": "ლურჯი",
+     "option2": null,
+     "option3": null,
+     "sku": "TS00281-3",
+     "requires_shipping": true,
+     "taxable": true,
+     "available": true,
+     "price": "35.00",
+     "grams": 2000,
+     "compare_at_price": null,
+     "position": 1,
+     "product_id": 10054663995713,
+     "created_at": "2025-11-11T12:47:00+04:00",
+     "updated_at": "2026-12-04T21:42:30+04:00"
+    }
+   ]
+  },
+  {
+   "id": 10054735200577,
+   "title": "პულტიანი მანათობელი მანქანა წითელი",
+   "handle": "პულტიანი-მანათობელი-მანქანა-წითელი",
+   "published_at": "2026-09-02T14:03:45+04:00",
+   "updated_at": "2026-12-04T21:42:30+04:00",
+   "vendor": "The Toy Shop - სათამაშოების მაღაზია",
+   "product_type": "",
+   "tags": [
+    "3-6 წლამდე",
+    "6 წლიდან"
+   ],
+   "options": [
+    {
+     "name": "Title",
+     "position": 1,
+     "values": [
+      "Default Title"
+     ]
+    }
+   ],
+   "variants": [
+    {
+     "id": 50980339745089,
+     "title": "Default Title",
+     "option1": "Default Title",
+     "option2": null,
+     "option3": null,
+     "sku": "TS00281-5",
+     "requires_shipping": true,
+     "taxable": true,
+     "available": true,
+     "price": "35.00",
+     "grams": 2000,
+     "compare_at_price": null,
+     "position": 1,
+     "product_id": 10054735200577,
+     "created_at": "2025-11-11T15:24:58+04:00",
+     "updated_at": "2026-12-04T21:42:30+04:00"
+    }
+   ]
+  },
+  {
+   "id": 10054735495489,
+   "title": "პულტიანი მანათობელი მანქანა ყვითელი",
+   "handle": "პულტიანი-მანათობელი-მანქანა-წითელი-copy",
+   "published_at": "2026-09-02T14:03:19+04:00",
+   "updated_at": "2026-12-04T21:42:30+04:00",
+   "vendor": "The Toy Shop - სათამაშოების მაღაზია",
+   "product_type": "",
+   "tags": [
+    "3-6 წლამდე",
+    "6 წლიდან"
+   ],
+   "options": [
+    {
+     "name": "Title",
+     "position": 1,
+     "values": [
+      "Default Title"
+     ]
+    }
+   ],
+   "variants": [
+    {
+     "id": 50980340498753,
+     "title": "Default Title",
+     "option1": "Default Title",
+     "option2": null,
+     "option3": null,
+     "sku": "TS00281-6",
+     "requires_shipping": true,
+     "taxable": true,
+     "available": true,
+     "price": "35.00",
+     "grams": 2000,
+     "compare_at_price": null,
+     "position": 1,
+     "product_id": 10054735495489,
+     "created_at": "2025-11-11T15:26:57+04:00",
+     "updated_at": "2026-12-04T21:42:30+04:00"
+    }
+   ]
+  },
+  {
+   "id": 10070590161217,
+   "title": "მანათობელი ფუნჯი",
+   "handle": "ფოსფორიანი-ფუნჯი",
+   "published_at": "2026-09-02T13:50:52+04:00",
+   "updated_at": "2026-12-04T21:42:30+04:00",
+   "vendor": "The Toy Shop - სათამაშოების მაღაზია",
+   "product_type": "",
+   "tags": [
+    "3-6 წლამდე",
+    "6 წლიდან"
+   ],
+   "options": [
+    {
+     "name": "Title",
+     "position": 1,
+     "values": [
+      "Default Title"
+     ]
+    }
+   ],
+   "variants": [
+    {
+     "id": 51055740387649,
+     "title": "Default Title",
+     "option1": "Default Title",
+     "option2": null,
+     "option3": null,
+     "sku": "TS00321",
+     "requires_shipping": true,
+     "taxable": true,
+     "available": true,
+     "price": "26.00",
+     "grams": 2000,
+     "compare_at_price": null,
+     "position": 1,
+     "product_id": 10070590161217,
+     "created_at": "2025-12-01T13:43:52+04:00",
+     "updated_at": "2026-12-04T21:42:30+04:00"
+    }
+   ]
+  }
+ ]
+}

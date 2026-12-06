@@ -3,21 +3,29 @@ using GeDeals.Core.Contracts;
 using GeDeals.Core.Data;
 using GeDeals.Core.Entities;
 using GeDeals.Core.Model;
+using GeDeals.Core.Shops;
 using Microsoft.EntityFrameworkCore;
 
 namespace GeDeals.Api.Worker;
 
 /// <summary>Decides what is due and runs it, one job at a time (docs/TECHNICAL.md, section 5).</summary>
-internal sealed class JobRunner(IServiceScopeFactory scopes, JobQueue queue, Backup backup, TimeProvider clock, ILogger<JobRunner> logger)
+internal sealed class JobRunner(IServiceScopeFactory scopes, JobQueue queue, ShopBoard shops, Backup backup, TimeProvider clock, ILogger<JobRunner> logger)
 {
     private static readonly TimeSpan RatesEvery = TimeSpan.FromHours(6), RatesRetry = TimeSpan.FromMinutes(15),
         RotationEvery = TimeSpan.FromMinutes(15), RotationRecomputeEvery = TimeSpan.FromHours(1), ExpiredEvery = TimeSpan.FromHours(1),
+        // Niches are worked out again after so long, when something was read since, or on a new day. While none was found, sooner: the first readings bring them.
+        NichesEvery = TimeSpan.FromHours(4), NichesWhileNone = TimeSpan.FromMinutes(15),
         BackupRetry = TimeSpan.FromHours(1), LiveCheckWaitsAtMost = TimeSpan.FromHours(1);
-    private const int CatalogEveryDays = 7;
+    private const int CatalogEveryDays = 7, TriesADay = 3;
+    private static readonly TimeSpan DailyRetry = TimeSpan.FromHours(1);
 
     // Doing these again after a restart is harmless: the limits for requests are counted in the database.
-    private DateOnly? _catalogDay, _checkDay, _valuationDay, _evidenceDay;
-    private DateTimeOffset? _rotationAt, _rotationRecomputedAt, _expiredAt, _backupTriedAt;
+    private DateOnly? _catalogDay;
+    /// <summary>The last day on which a daily job was finished. One that failed is tried again, see <see cref="DueToday"/>.</summary>
+    private readonly Dictionary<JobKind, DateOnly> _doneOn = [];
+    private readonly Dictionary<JobKind, (DateOnly Day, int Times, DateTimeOffset At)> _failed = [];
+    private DateTimeOffset? _rotationAt, _rotationRecomputedAt, _expiredAt, _backupTriedAt, _nichesAt;
+    private bool _noNiches;
     /// <summary>Kinds of product the slow reading has changed since their last calculation.</summary>
     private readonly SortedSet<string> _rotated = [];
 
@@ -38,7 +46,7 @@ internal sealed class JobRunner(IServiceScopeFactory scopes, JobQueue queue, Bac
         // Without reading sites nobody would ever do the waiting ones.
         await db.LiveChecks.Where(c => c.Status == LiveCheckStatus.Running || (!reads && c.Status == LiveCheckStatus.Queued))
             .ExecuteUpdateAsync(s => s.SetProperty(c => c.Status, LiveCheckStatus.Failed).SetProperty(c => c.CurrentSource, (string?)null)
-                .SetProperty(c => c.Problem, "failed").SetProperty(c => c.FinishedAt, now)
+                .SetProperty(c => c.Problem, reads ? "appClosed" : "readingOff").SetProperty(c => c.FinishedAt, now)
                 .SetProperty(c => c.ExpiresAt, c => c.Keep == KeepMode.Once ? c.ExpiresAt ?? expires : null), ct);
     }
 
@@ -47,9 +55,10 @@ internal sealed class JobRunner(IServiceScopeFactory scopes, JobQueue queue, Bac
     {
         await using var scope = scopes.CreateAsyncScope();
         var db = scope.ServiceProvider.GetRequiredService<AppDbContext>();
-        var job = await NextAsync(db, ct);
+        var job = await NextAsync(db, scope.ServiceProvider, ct);
         if (job is null)
             return false;
+        var day = TbilisiTime.Today(clock);
         using var stop = CancellationTokenSource.CreateLinkedTokenSource(ct);
         queue.Running = job;
         queue.StopWith(stop);
@@ -62,6 +71,8 @@ internal sealed class JobRunner(IServiceScopeFactory scopes, JobQueue queue, Bac
             logger.LogInformation("Job {Job} started", job.Name);
             await RunAsync(job, scope.ServiceProvider, db, stop.Token);
             logger.LogInformation("Job {Job} finished", job.Name);
+            if (job.Category is null)
+                _doneOn[job.Kind] = day;
             return true;
         }
         catch (OperationCanceledException) when (stop.IsCancellationRequested && !ct.IsCancellationRequested)
@@ -75,6 +86,7 @@ internal sealed class JobRunner(IServiceScopeFactory scopes, JobQueue queue, Bac
         catch (Exception e) when (!ct.IsCancellationRequested)
         {
             logger.LogError(e, "Job {Job} failed", job.Name);
+            _failed[job.Kind] = (day, _failed.TryGetValue(job.Kind, out var before) && before.Day == day ? before.Times + 1 : 1, clock.GetUtcNow());
             return false;
         }
         finally
@@ -83,10 +95,15 @@ internal sealed class JobRunner(IServiceScopeFactory scopes, JobQueue queue, Bac
         }
     }
 
+    /// <summary>Once a day. After a failure it waits an hour, and after the third one until tomorrow.</summary>
+    private bool DueToday(JobKind kind, DateOnly today, DateTimeOffset now) =>
+        !(_doneOn.TryGetValue(kind, out var done) && done == today)
+        && !(_failed.TryGetValue(kind, out var failed) && failed.Day == today && (failed.Times >= TriesADay || now < failed.At + DailyRetry));
+
     private static Task<int?> NextLiveCheckAsync(AppDbContext db, CancellationToken ct) =>
         db.LiveChecks.Where(c => c.Status == LiveCheckStatus.Queued).OrderBy(c => c.Id).Select(c => (int?)c.Id).FirstOrDefaultAsync(ct);
 
-    private async Task<Job?> NextAsync(AppDbContext db, CancellationToken ct)
+    private async Task<Job?> NextAsync(AppDbContext db, IServiceProvider services, CancellationToken ct)
     {
         var now = clock.GetUtcNow();
         var today = TbilisiTime.DayOf(now);
@@ -102,11 +119,8 @@ internal sealed class JobRunner(IServiceScopeFactory scopes, JobQueue queue, Bac
             return new Job(JobKind.Rates);
         if (reads && await NextLiveCheckAsync(db, ct) is { } check)
             return new Job(JobKind.LiveCheck, check);
-        if (reads && await CatalogDueAsync(db, now, today, ct))
-        {
-            _catalogDay = today;
+        if (reads && DueToday(JobKind.Catalog, today, now) && await CatalogDueAsync(db, now, today, ct))
             return new Job(JobKind.Catalog);
-        }
         while (queue.Take() is { } wanted)
         {
             if (reads || !wanted.ReadsSites)
@@ -124,22 +138,30 @@ internal sealed class JobRunner(IServiceScopeFactory scopes, JobQueue queue, Bac
                 return new Job(JobKind.Focus, focus.Id);
             if (targets.Where(plan.SweepDue).OrderBy(t => t.LastSweepAt is not null).ThenBy(t => t.LastSweepAt).FirstOrDefault() is { } sweep)
                 return new Job(JobKind.Sweep, sweep.Id);
-            if (_checkDay != today && plan.ChecksDue)
-            {
-                _checkDay = today;
+            if (DueToday(JobKind.Check, today, now) && plan.ChecksDue)
                 return new Job(JobKind.Check);
-            }
         }
-        if (_valuationDay != today)
-        {
-            _valuationDay = today;
+        if (DueToday(JobKind.Valuation, today, now))
             return new Job(JobKind.Valuation);
-        }
-        if (reads && _evidenceDay != today && plan.Usable(SourceCodes.Nhtsa))
+        if (DueToday(JobKind.Facts, today, now) && await new ShopSorter(db).IsDueAsync(ct))
+            return new Job(JobKind.Facts);
+        if (DueToday(JobKind.ShopVerdicts, today, now) && await services.GetRequiredService<IShopPriceService>().FindsAreOldAsync(ct))
+            return new Job(JobKind.ShopVerdicts);
+        // Offers end and prices get old, also when nothing is read.
+        if (DueToday(JobKind.ShopDay, today, now) && await db.ShopItems.AnyAsync(ct))
+            return new Job(JobKind.ShopDay);
+        if (!(now < _nichesAt + (_noNiches ? NichesWhileNone : NichesEvery)) && (_nichesAt is not { } last || TbilisiTime.DayOf(last) != today || await db.ShopItems.AnyAsync(i => i.SeenAt > last, ct))
+            && await db.Finds.AnyAsync(f => f.ProductId != null, ct))
         {
-            _evidenceDay = today;
-            return new Job(JobKind.Evidence);
+            _nichesAt = now;
+            return new Job(JobKind.Niches);
         }
+        // The money brief: the first run from 08:00 in Tbilisi, after the niches of the day. Without goods and purchases it would be empty.
+        if (DueToday(JobKind.Brief, today, now) && now.ToOffset(TbilisiTime.Offset).Hour >= IBriefService.MorningHour
+            && (await db.ShopItems.AnyAsync(ct) || await db.Flips.AnyAsync(ct)))
+            return new Job(JobKind.Brief);
+        if (reads && DueToday(JobKind.Evidence, today, now) && (plan.Usable(SourceCodes.Nhtsa) || plan.Usable(SourceCodes.Geostat)))
+            return new Job(JobKind.Evidence);
         if (_rotated.Count > 0 && !(now < _rotationRecomputedAt + RotationRecomputeEvery))
         {
             var category = _rotated.Min!;
@@ -179,6 +201,8 @@ internal sealed class JobRunner(IServiceScopeFactory scopes, JobQueue queue, Bac
     /// <summary>At a start when the last one is older than a day, then every week.</summary>
     private async Task<bool> CatalogDueAsync(AppDbContext db, DateTimeOffset now, DateOnly today, CancellationToken ct)
     {
+        if (_doneOn.TryGetValue(JobKind.Catalog, out var done))
+            _catalogDay = done;
         if (_catalogDay is null)
         {
             var last = await db.CollectionRuns.Where(r => r.Kind == RunKind.Catalog && r.Status == RunStatus.Ok).MaxAsync(r => (DateTimeOffset?)r.StartedAt, ct);
@@ -194,7 +218,7 @@ internal sealed class JobRunner(IServiceScopeFactory scopes, JobQueue queue, Bac
         switch (job.Kind)
         {
             case JobKind.Backup:
-                await BackupAsync(db, ct);
+                await shops.WhileClosedAsync(() => BackupAsync(db, ct), ct);
                 break;
             case JobKind.Rates:
                 await services.GetRequiredService<IRateService>().RefreshAsync(ct);
@@ -232,9 +256,48 @@ internal sealed class JobRunner(IServiceScopeFactory scopes, JobQueue queue, Bac
             case JobKind.Recompute:
                 await ValueAsync(job.Category, everything: false, services, db, ct);
                 break;
+            case JobKind.Facts:
+                logger.LogInformation("Goods of shops sorted by new rules: {Moved} products got another kind", await new ShopSorter(db).SortAllAsync(ct));
+                await JudgeShopsAsync(everything: true, services, ct);
+                break;
+            case JobKind.ShopVerdicts or JobKind.ShopDay:
+                await JudgeShopsAsync(everything: job.Kind == JobKind.ShopVerdicts, services, ct);
+                break;
+            case JobKind.Niches:
+                _noNiches = await services.GetRequiredService<INicheService>().CalculateAsync(ct) == 0;
+                await shops.Judging.WaitAsync(ct); // not side by side with the lanes: a message is sent once
+                try
+                {
+                    await services.GetRequiredService<IFlipService>().TellAsync(ct); // also on a day without reading: the day he gave
+                }
+                finally
+                {
+                    shops.Judging.Release();
+                }
+                break;
             case JobKind.Evaluate:
                 await services.GetRequiredService<IRuleService>().EvaluateAsync(job.TargetId!.Value, ct);
                 break;
+            case JobKind.Brief:
+                await services.GetRequiredService<IBriefService>().SendAsync(ct);
+                break;
+        }
+    }
+
+    private async Task JudgeShopsAsync(bool everything, IServiceProvider services, CancellationToken ct)
+    {
+        await shops.Judging.WaitAsync(ct);
+        try
+        {
+            var prices = services.GetRequiredService<IShopPriceService>();
+            await (everything ? prices.RecalculateAsync(null, ct) : prices.RecalculateDueAsync(ct));
+            await services.GetRequiredService<IShopTargetService>().EvaluateAsync(ct);
+            await services.GetRequiredService<IFlipService>().TellAsync(ct);
+            await services.GetRequiredService<IChanceService>().TellAsync(ct); // new chances, at most once an hour
+        }
+        finally
+        {
+            shops.Judging.Release();
         }
     }
 
@@ -275,6 +338,7 @@ internal sealed class JobRunner(IServiceScopeFactory scopes, JobQueue queue, Bac
     private async Task<IReadOnlyList<int>> ValueAsync(string? category, bool everything, IServiceProvider services, AppDbContext db, CancellationToken ct)
     {
         await services.GetRequiredService<IValuationService>().RecomputeAsync(category, everything, ct);
+        await services.GetRequiredService<IShopPriceService>().WriteListingsAsync(everything, ct);
         // One that a check was started for is evaluated after the check. Before it, everything the check finds would count as new.
         var targets = await db.FocusTargets.Where(t => t.Active && (category == null || t.Category == category)
                 && !db.LiveChecks.Any(c => c.FocusTargetId == t.Id && (c.Status == LiveCheckStatus.Queued || c.Status == LiveCheckStatus.Running)))
@@ -317,7 +381,7 @@ internal sealed class JobRunner(IServiceScopeFactory scopes, JobQueue queue, Bac
                 db.Add(new Alert
                 {
                     Kind = AlertKind.Health, Code = "failed", Channel = AlertChannel.App, Status = AlertStatus.Sent, CreatedAt = now, SentAt = now,
-                    Text = "The daily backup of the database failed. See the log.",
+                    Text = "The daily copy of the database could not be saved. See the log.",
                 });
                 await db.SaveChangesAsync(ct);
             }

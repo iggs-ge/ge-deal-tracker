@@ -32,8 +32,10 @@ builder.Services.AddSingleton(services =>
     return new Backup(Backup.FolderOf(database), Backup.PgDump, database);
 });
 builder.Services.AddSingleton<JobQueue>();
+builder.Services.AddSingleton<ShopBoard>();
 builder.Services.AddSingleton<JobRunner>();
 builder.Services.AddHostedService<CollectionWorker>();
+builder.Services.AddHostedService<ShopLanes>();
 
 var app = builder.Build();
 
@@ -68,8 +70,12 @@ api.MapListings();
 api.MapAdvisor();
 api.MapMarket();
 api.MapCollecting();
+api.MapPageImports();
 api.MapRules();
 api.MapFlips();
+api.MapResell();
+api.MapShops();
+api.MapFinds();
 api.Map("/{**path}", () => Results.NotFound());
 
 app.Run();

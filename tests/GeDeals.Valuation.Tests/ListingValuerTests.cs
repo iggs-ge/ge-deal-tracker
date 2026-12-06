@@ -4,7 +4,7 @@ using static GeDeals.Valuation.Tests.Samples;
 
 namespace GeDeals.Valuation.Tests;
 
-/// <summary>Rule version 3 (docs/TECHNICAL.md, section 7.3). All amounts are calculated by hand.</summary>
+/// <summary>Rule version 4 (docs/TECHNICAL.md, section 7.3). All amounts are calculated by hand.</summary>
 public class ListingValuerTests
 {
     private static readonly MarketView Market20k = new(20000, 18500, 22500, 38, Confidence.Medium, 24, -1);
@@ -47,6 +47,18 @@ public class ListingValuerTests
         Assert.Equal((0.6330m, 0.9342m, 0.8m, 47.31m), (v.RoiFactor!.Value, v.SpeedFactor!.Value, v.ConfidenceFactor!.Value, v.Score!.Value));
         Assert.Equal((Verdict.Buy, Confidence.Medium, 38, true), (v.Verdict, v.Confidence, v.Comparables, v.CostsSet));
         Assert.Empty(v.Warnings);
+    }
+
+    [Fact]
+    public void A_car_whose_side_of_the_wheel_is_not_said_is_never_a_good_deal()
+    {
+        for (var price = 8000; price <= 25000; price += 250)
+            Assert.NotEqual(Verdict.Buy, Value(price, change: x => x.Attributes = x.Attributes with { RightHandDrive = null }).Verdict);
+        var v = Value(14800, change: x => x.Attributes = x.Attributes with { RightHandDrive = null });
+        Assert.Equal((Verdict.CheckFirst, null), (v.Verdict, v.NetProfitGel));
+        Assert.Equal([WarningCode.WheelNotSaid], v.Warnings);
+        Assert.Equal([WarningCode.DetailNotSaid, WarningCode.WheelNotSaid], Value(14800, Market20k with { AlikeByTitle = true }, change: x => x.Attributes = x.Attributes with { RightHandDrive = null }).Warnings);
+        Assert.DoesNotContain(WarningCode.WheelNotSaid, Value(14800, change: x => { x.SourceCode = SourceCodes.AutoPapa; x.Attributes = x.Attributes with { RightHandDrive = null }; }).Warnings); // as before
     }
 
     [Fact]

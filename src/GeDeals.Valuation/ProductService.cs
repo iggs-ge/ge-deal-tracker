@@ -13,7 +13,10 @@ namespace GeDeals.Valuation;
 /// <summary>Choosing a product and seeing what is worth buying (docs/TECHNICAL.md, sections 7.5 to 7.7).</summary>
 internal sealed partial class ProductService(AppDbContext db, IEvidenceService evidence, TimeProvider clock) : IProductService
 {
-    private const int ProductsFound = 10, ListingsFound = 10, ListShown = 20, BestShown = 5, ProductsShown = 50, BestOfProduct = 3, ManyDeals = 5, StemFrom = 5, ShortestStem = 4;
+    private const int ProductsFound = 10, ListingsFound = 10, ListShown = 20, BestShown = 5, ProductsShown = 50, BestOfProduct = 3, ManyDeals = 5;
+
+    /// <summary>What the customer wishes, not what the thing is. Without them there can be listings, also when the sites are stopped.</summary>
+    private static readonly string[] Wishes = ["title", "price", "city", "sellerType"];
 
     private static readonly string[] Marketplaces = [.. CategoryCatalog.All.SelectMany(c => c.SourceCodes).Distinct()];
 
@@ -26,12 +29,13 @@ internal sealed partial class ProductService(AppDbContext db, IEvidenceService e
         var tree = await CategoryTree.LoadAsync(db, ct);
         var now = clock.GetUtcNow();
         var link = await ListingLinks.FindAsync(db, text, ct) is { } id ? (await SummariesAsync([id], ct)).SingleOrDefault() : null;
-        var words = SearchText.Words(text);
-        if (words.Length == 0)
+        var (product, price) = SearchChoices.HighestPrice(text);
+        var words = SearchText.Words(product);
+        if (words.Length == 0 && price is null)
             return new SearchDto([], [], [], [], null);
 
         var options = await db.CatalogOptions.AsNoTracking().ToListAsync(ct);
-        var places = SearchChoices.Categories(text, tree).Select(n => n.Code).ToList();
+        var places = SearchChoices.Categories(product, tree).Select(n => n.Code).ToList();
         var nodes = places.Count == 0 ? [] : (await CategoryCoverage.LoadAsync(db, tree, now, ct)).Where(n => places.Contains(n.Code)).OrderBy(n => places.IndexOf(n.Code)).ToList();
 
         // A product has no year and no number of rooms: those lead to the choices.
@@ -43,6 +47,8 @@ internal sealed partial class ProductService(AppDbContext db, IEvidenceService e
             products = products.Where(p => forms.Any(f => p.SearchText.Contains(f)));
         }
         var listings = db.Listings.Where(x => x.Status == ListingStatus.Active && x.DealType == DealType.Sale);
+        if (price is not null)
+            listings = listings.Where(x => (price.Currency == "USD" ? x.PriceUsd : x.PriceGel) <= price.Max);
         foreach (var word in words)
         {
             var forms = Forms(word);
@@ -54,12 +60,10 @@ internal sealed partial class ProductService(AppDbContext db, IEvidenceService e
             await SummariesAsync(await listings.OrderByDescending(x => x.FirstSeen).ThenByDescending(x => x.Id).Take(ListingsFound).Select(x => x.Id).ToListAsync(ct), ct), link);
     }
 
-    /// <summary>A long word also without its ending ("tires", and "ვაკეში", which is "vakeshi"), and a well-known name in every spelling.</summary>
+    /// <summary>A long word also without its ending, and a well-known name in every spelling.</summary>
     private static string[] Forms(string word)
     {
-        string[] forms = word.Length < StemFrom ? [word]
-            : word.Length > StemFrom && word.EndsWith("shi", StringComparison.Ordinal) ? [word, word[..^3]]
-            : [word, word[..^1], word[..Math.Max(ShortestStem, word.Length - 2)]]; // "cha" of "chair" is in too many words
+        var forms = SearchText.Forms(word);
         return [.. forms.Concat(forms.SelectMany(f => Spellings[f]).SelectMany(s => s)).Distinct()];
     }
 
@@ -91,9 +95,13 @@ internal sealed partial class ProductService(AppDbContext db, IEvidenceService e
 
         var sites = (await CategoryCoverage.LoadAsync(db, tree, now, ct)).Single(n => n.Code == node.Code).Sites;
         var key = FocusFilters.Key(query.Filters);
+        async Task<int> CountWithoutAsync(params string[] fields) =>
+            offers.Count > 0 || !fields.Any(query.Filters.ContainsKey) ? 0
+            : (await OffersAsync(OnSale(db.SearchListings(node.Category, codes, query.Filters.Where(f => !fields.Contains(f.Key)).ToDictionary())), ct)).Select(o => o.Item).Distinct().Count();
+        var withoutWords = await CountWithoutAsync("title");
         return new ProductViewDto(
             query, (await ProductAsync(node, query, tree, kinds, ct))?.ToDto(), ranked.Items.Count, ranked.Items.Count(o => o.PriceGel > 0), ranked.Items.Count(o => o.MarketPriceGel is not null),
-            offers.Count > 0 ? null : WhyEmpty(sites), prices.Reason, sites, offers.Max(o => (DateTimeOffset?)o.FirstSeen),
+            offers.Count > 0 ? null : withoutWords > 0 || await CountWithoutAsync(Wishes) > 0 ? EmptyReason.NothingFound : WhyEmpty(sites), withoutWords, prices.Reason, sites, offers.Max(o => (DateTimeOffset?)o.FirstSeen),
             prices.NormalPrice, prices.MostToPayGel, prices.Groups,
             await ranked.LoadAsync(db, ranked.Good.Take(ListShown), ct), ranked.Good.Count,
             await ranked.LoadAsync(db, ranked.CheckFirst.Take(ListShown), ct), ranked.CheckFirst.Count,
@@ -169,17 +177,26 @@ internal sealed partial class ProductService(AppDbContext db, IEvidenceService e
             onSale = onSale.Where(x => x.City!.ToLower() == city);
 
         var margin = 1 + settings.MarginPct / 100;
-        var rows = await onSale.Where(x => x.PriceGel > 0 && (x.Valuation!.Verdict == Verdict.Buy || x.Valuation.Verdict == Verdict.CheckFirst))
-            .Where(x => query.BudgetGel == null || (x.Valuation!.TotalCostGel ?? x.PriceGel * margin) <= query.BudgetGel)
+        var profiles = await db.CostProfiles.AsNoTracking().ToDictionaryAsync(p => p.Category, ct);
+        // A check first listing has no resale price, so only the costs of buying are known. Without costs the margin stands for them.
+        decimal Needed(string category, string source, string? propertyType, decimal? area, decimal price) =>
+            profiles.GetValueOrDefault(category) is not { CostsSet: true } profile ? price * margin
+            : Costs.Saved(profile, propertyType).On(source) is var costs ? price * (1 + costs.Percent(CostType.PercentOfBuy)) + costs.Fixed(area ?? 0) : price;
+        var rows = (await onSale.Where(x => x.PriceGel > 0 && (x.Valuation!.Verdict == Verdict.Buy || x.Valuation.Verdict == Verdict.CheckFirst))
             .Select(x => new
             {
                 x.Id, x.DuplicateKey, x.GroupId, x.PriceGel, x.FirstSeen, x.LastSeen, x.Group!.ProductId, x.Valuation!.Verdict, x.Valuation.Confidence, x.Valuation.BelowMarketPct,
-                x.Valuation.MarketPriceGel, x.Valuation.Score, x.Valuation.Warnings, x.Valuation.RoiPct, x.Valuation.RoomGel, Total = x.Valuation.TotalCostGel ?? x.PriceGel * margin,
-            }).ToListAsync(ct);
-        var facts = rows.ToDictionary(x => x.Id);
-        var ranked = new RankedOffers(rows.Select(x => new Offer(
+                x.Valuation.MarketPriceGel, x.Valuation.Score, x.Valuation.Warnings, x.Valuation.CostsSet, x.Valuation.RoiPct, x.Valuation.RoomGel, x.Valuation.TotalCostGel,
+                x.Category, x.SourceCode, x.AreaM2, x.Attributes,
+            }).ToListAsync(ct))
+            .Select(x => (Row: x, Total: x.TotalCostGel ?? Needed(x.Category, x.SourceCode, x.Attributes.PropertyType, x.AreaM2, x.PriceGel!.Value))).ToList();
+        var facts = rows.ToDictionary(x => x.Row.Id, x => x.Row);
+        var needed = rows.ToDictionary(x => x.Row.Id, x => x.Total);
+        var offers = facts.Values.Select(x => new Offer(
             x.Id, x.DuplicateKey ?? $"id:{x.Id}", x.GroupId, x.PriceGel, x.FirstSeen, x.LastSeen, x.Verdict, x.Confidence, x.BelowMarketPct, x.MarketPriceGel, x.Score,
-            x.Warnings.Contains(WarningCode.SuspiciousPrice))), now, settings);
+            x.Warnings.Contains(WarningCode.SuspiciousPrice))).ToLookup(o => query.BudgetGel is null || needed[o.Id] <= query.BudgetGel);
+        var ranked = new RankedOffers(offers[true], now, settings);
+        var above = new RankedOffers(offers[false], now, settings);
 
         var checks = ranked.CheckFirst.ToLookup(o => facts[o.Id].ProductId);
         var products = ranked.Good.ToLookup(o => facts[o.Id].ProductId) is var good
@@ -196,7 +213,7 @@ internal sealed partial class ProductService(AppDbContext db, IEvidenceService e
         var health = await db.SourceHealthAsync(now, ct);
         return new DiscoverDto(
             await ranked.LoadAsync(db, ranked.Good.Take(BestShown), ct), ranked.Good.Count, await ranked.LoadAsync(db, ranked.CheckFirst.Take(BestShown), ct), ranked.CheckFirst.Count,
-            [.. shown.Where(p => stored.ContainsKey(p.Id)).Select(Product)], products.Count,
+            [.. shown.Where(p => stored.ContainsKey(p.Id)).Select(Product)], products.Count, above.Good.Count + above.CheckFirst.Count,
             await onSale.Where(x => x.PriceGel > 0).MinAsync(x => x.PriceGel, ct), await onSale.MaxAsync(x => (DateTimeOffset?)x.FirstSeen, ct),
             Marketplaces.Any(s => health.TryGetValue(s, out var h) && CanRead(h.Health)));
 
@@ -211,8 +228,8 @@ internal sealed partial class ProductService(AppDbContext db, IEvidenceService e
             var market = markets.GetValueOrDefault(first.GroupId!.Value);
             var returns = p.Good.Select(o => facts[o.Id]).Select(x => x.RoiPct ?? 100 * x.RoomGel / x.PriceGel).OfType<decimal>().Order().ToList();
             return new DiscoverProductDto(
-                product.ToDto(), tree.Nodes[product.CategoryCode].Size, p.Good.Count, p.Check.Count, returns.Count == 0 ? null : MarketMath.Round(MarketMath.Median(returns)),
-                (p.Good.Count > 0 ? p.Good : p.Check).Min(o => facts[o.Id].Total) is { } total ? MarketMath.Round(total) : null,
+                product.ToDto(), tree.Nodes[product.CategoryCode].Size, p.Good.Count, p.Check.Count, facts[first.Id].CostsSet, returns.Count == 0 ? null : MarketMath.Round(MarketMath.Median(returns)),
+                MarketMath.Round((p.Good.Count > 0 ? p.Good : p.Check).Min(o => needed[o.Id])),
                 FamilyMarket.ResaleTime(market?.DaysOnMarket, market?.RemovedCount ?? 0, market?.DaysOnMarket is null ? 0 : settings.MinHistoryDays, settings),
                 first.Confidence, MarketMath.Round(p.Score), best[first.Id]);
         }

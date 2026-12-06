@@ -1,0 +1,128 @@
+{
+ "totalCount": 1709,
+ "products": [
+  {
+   "id": "3f0a8f89-b45b-dc37-a5eb-a0fa2fe7b8d8",
+   "options": [],
+   "minPriceVariant": null,
+   "customTextFields": [],
+   "productType": "physical",
+   "ribbon": "",
+   "additionalRibbons": [],
+   "price": 1540,
+   "comparePrice": 0,
+   "pricePerUnit": null,
+   "sku": "1873",
+   "isInStock": true,
+   "urlPart": "საბავშვო-ველოსიპედი-2",
+   "formattedComparePrice": "",
+   "formattedPrice": "1 540,00GEL",
+   "formattedPricePerUnit": null,
+   "pricePerUnitData": null,
+   "itemDiscount": null,
+   "digitalProductFileItems": [],
+   "name": "საბავშვო ველოსიპედი",
+   "currency": "GEL",
+   "isManageProductItems": false,
+   "productItemsPreOrderAvailability": "no_variants",
+   "isTrackingInventory": false,
+   "inventory": {
+    "status": "in_stock",
+    "quantity": 0,
+    "availableForPreOrder": false,
+    "preOrderInfoView": {
+     "limit": null
+    }
+   },
+   "subscriptionPlans": {
+    "list": []
+   },
+   "discount": {
+    "value": 0
+   },
+   "groupInfo": null
+  },
+  {
+   "id": "87c997bb-0593-9d97-62fc-1904515f65db",
+   "options": [],
+   "minPriceVariant": null,
+   "customTextFields": [],
+   "productType": "physical",
+   "ribbon": "",
+   "additionalRibbons": [],
+   "price": 1540,
+   "comparePrice": 0,
+   "pricePerUnit": null,
+   "sku": "1872",
+   "isInStock": true,
+   "urlPart": "საბავშვო-ველოსიპედი-1",
+   "formattedComparePrice": "",
+   "formattedPrice": "1 540,00GEL",
+   "formattedPricePerUnit": null,
+   "pricePerUnitData": null,
+   "itemDiscount": null,
+   "digitalProductFileItems": [],
+   "name": "საბავშვო ველოსიპედი",
+   "currency": "GEL",
+   "isManageProductItems": false,
+   "productItemsPreOrderAvailability": "no_variants",
+   "isTrackingInventory": false,
+   "inventory": {
+    "status": "in_stock",
+    "quantity": 0,
+    "availableForPreOrder": false,
+    "preOrderInfoView": {
+     "limit": null
+    }
+   },
+   "subscriptionPlans": {
+    "list": []
+   },
+   "discount": {
+    "value": 0
+   },
+   "groupInfo": null
+  },
+  {
+   "id": "b2be4302-e0d8-52c9-6c5d-ed32d33bd9c4",
+   "options": [],
+   "minPriceVariant": null,
+   "customTextFields": [],
+   "productType": "physical",
+   "ribbon": "",
+   "additionalRibbons": [],
+   "price": 789,
+   "comparePrice": 0,
+   "pricePerUnit": null,
+   "sku": "1871",
+   "isInStock": true,
+   "urlPart": "საბავშვო-ველოსიპედი",
+   "formattedComparePrice": "",
+   "formattedPrice": "789,00GEL",
+   "formattedPricePerUnit": null,
+   "pricePerUnitData": null,
+   "itemDiscount": null,
+   "digitalProductFileItems": [],
+   "name": "საბავშვო ველოსიპედი",
+   "currency": "GEL",
+   "isManageProductItems": false,
+   "productItemsPreOrderAvailability": "no_variants",
+   "isTrackingInventory": false,
+   "inventory": {
+    "status": "in_stock",
+    "quantity": 0,
+    "availableForPreOrder": false,
+    "preOrderInfoView": {
+     "limit": null
+    }
+   },
+   "subscriptionPlans": {
+    "list": []
+   },
+   "discount": {
+    "value": 0
+   },
+   "groupInfo": null
+  }
+ ]
+}

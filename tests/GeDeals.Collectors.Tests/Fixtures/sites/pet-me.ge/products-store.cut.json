@@ -1,0 +1,292 @@
+[
+ {
+  "id": 1177275,
+  "slug": null,
+  "name": "Acana Indoor Entrée 4,5кг",
+  "visible": true,
+  "available": true,
+  "usePriceOld": false,
+  "displayImage": "product",
+  "deletedAt": null,
+  "sortIndex": 640,
+  "settings": {
+   "use_custom_uri": false,
+   "uri": null,
+   "template_id": null
+  },
+  "categories": [
+   {
+    "id": 381610,
+    "name": "Acana для кошек"
+   }
+  ],
+  "options": [],
+  "variants": [
+   {
+    "id": 3590409,
+    "product_id": 1177275,
+    "name": [],
+    "option_values": [],
+    "vendor_code": "",
+    "quantity": -1,
+    "price": 189,
+    "price_old": 219,
+    "default_image_id": null,
+    "visible": true,
+    "is_default": true,
+    "deleted_at": null,
+    "optionsInfo": []
+   }
+  ],
+  "slots": []
+ },
+ {
+  "id": 1144970,
+  "slug": null,
+  "name": "Система приучения к унитазу",
+  "visible": true,
+  "available": true,
+  "usePriceOld": true,
+  "displayImage": "product",
+  "deletedAt": null,
+  "sortIndex": 120,
+  "settings": {
+   "use_custom_uri": false,
+   "uri": null,
+   "template_id": null
+  },
+  "categories": [
+   {
+    "id": 372026,
+    "name": "Туалет"
+   }
+  ],
+  "options": [],
+  "variants": [
+   {
+    "id": 3504562,
+    "product_id": 1144970,
+    "name": [],
+    "option_values": [],
+    "vendor_code": "",
+    "quantity": 2,
+    "price": 15,
+    "price_old": 25,
+    "default_image_id": null,
+    "visible": true,
+    "is_default": true,
+    "deleted_at": null,
+    "optionsInfo": []
+   }
+  ],
+  "slots": []
+ },
+ {
+  "id": 2977279,
+  "slug": null,
+  "name": "Бравекто для кошек 1 шт.",
+  "visible": true,
+  "available": true,
+  "usePriceOld": false,
+  "displayImage": "product",
+  "deletedAt": null,
+  "sortIndex": 4785560,
+  "settings": {
+   "use_custom_uri": false,
+   "uri": null,
+   "template_id": null
+  },
+  "categories": [
+   {
+    "id": 682709,
+    "name": "Бравекто"
+   }
+  ],
+  "options": [
+   {
+    "id": 2720923,
+    "name": "Вес кошки:",
+    "sort_index": 0,
+    "values": [
+     {
+      "id": 8360143,
+      "name": "2,8 - 6,25 кг",
+      "data": {
+       "color": "#2e94e8",
+       "contrast": "light",
+       "contrastFixed": "light"
+      },
+      "sort_index": 0
+     },
+     {
+      "id": 8360145,
+      "name": "6,25 - 12,5 кг",
+      "data": {
+       "color": "#e82375",
+       "contrast": "light",
+       "contrastFixed": "light"
+      },
+      "sort_index": 10
+     }
+    ],
+    "data": {
+     "type": "color",
+     "widget_type": "vertical_block"
+    }
+   }
+  ],
+  "variants": [
+   {
+    "id": 9046043,
+    "product_id": 2977279,
+    "name": [
+     "2,8 - 6,25 кг"
+    ],
+    "option_values": [
+     {
+      "option_id": 2720923,
+      "value_id": 8360143
+     }
+    ],
+    "vendor_code": "",
+    "quantity": -1,
+    "price": 145,
+    "price_old": null,
+    "default_image_id": null,
+    "visible": true,
+    "is_default": true,
+    "deleted_at": null,
+    "optionsInfo": [
+     {
+      "optionId": 2720923,
+      "valueId": 8360143,
+      "title": "Вес кошки:",
+      "name": "2,8 - 6,25 кг",
+      "data": {
+       "color": "#2e94e8",
+       "contrast": "light",
+       "contrastFixed": "light"
+      }
+     }
+    ]
+   },
+   {
+    "id": 9046045,
+    "product_id": 2977279,
+    "name": [
+     "6,25 - 12,5 кг"
+    ],
+    "option_values": [
+     {
+      "option_id": 2720923,
+      "value_id": 8360145
+     }
+    ],
+    "vendor_code": "",
+    "quantity": -1,
+    "price": 185,
+    "price_old": null,
+    "default_image_id": null,
+    "visible": true,
+    "is_default": false,
+    "deleted_at": null,
+    "optionsInfo": [
+     {
+      "optionId": 2720923,
+      "valueId": 8360145,
+      "title": "Вес кошки:",
+      "name": "6,25 - 12,5 кг",
+      "data": {
+       "color": "#e82375",
+       "contrast": "light",
+       "contrastFixed": "light"
+      }
+     }
+    ]
+   }
+  ],
+  "slots": []
+ },
+ {
+  "id": 3101303,
+  "slug": null,
+  "name": "Royal Canin Dental Small Dogs 3кг",
+  "visible": true,
+  "available": true,
+  "usePriceOld": true,
+  "displayImage": "product",
+  "deletedAt": null,
+  "sortIndex": 4786020,
+  "settings": {
+   "use_custom_uri": false,
+   "uri": null,
+   "template_id": null
+  },
+  "categories": [
+   {
+    "id": 910435,
+    "name": "Royal Canin для собак"
+   }
+  ],
+  "options": [],
+  "variants": [
+   {
+    "id": 9412479,
+    "product_id": 3101303,
+    "name": [],
+    "option_values": [],
+    "vendor_code": "",
+    "quantity": -1,
+    "price": 139,
+    "price_old": null,
+    "default_image_id": null,
+    "visible": true,
+    "is_default": true,
+    "deleted_at": null,
+    "optionsInfo": []
+   }
+  ],
+  "slots": []
+ },
+ {
+  "id": 1158302,
+  "slug": null,
+  "name": "Grandorf Skin&Coat Care White Fish 2кг",
+  "visible": true,
+  "available": false,
+  "usePriceOld": false,
+  "displayImage": "product",
+  "deletedAt": null,
+  "sortIndex": 380,
+  "settings": {
+   "use_custom_uri": false,
+   "uri": null,
+   "template_id": null
+  },
+  "categories": [
+   {
+    "id": 376535,
+    "name": "Grandorf для кошек"
+   }
+  ],
+  "options": [],
+  "variants": [
+   {
+    "id": 3539220,
+    "product_id": 1158302,
+    "name": [],
+    "option_values": [],
+    "vendor_code": "",
+    "quantity": 0,
+    "price": 125,
+    "price_old": null,
+    "default_image_id": null,
+    "visible": true,
+    "is_default": true,
+    "deleted_at": null,
+    "optionsInfo": []
+   }
+  ],
+  "slots": []
+ }
+]

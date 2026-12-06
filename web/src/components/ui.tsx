@@ -14,7 +14,7 @@ const buttonBase =
   'inline-flex min-h-9 items-center justify-center gap-1.5 rounded-full py-1.5 text-sm font-medium transition-colors disabled:cursor-not-allowed disabled:opacity-50'
 const buttonKinds: Record<ButtonKind, string> = {
   primary: 'bg-accent px-4 text-white hover:bg-accent-press',
-  secondary: 'bg-ink/8 px-4 text-ink hover:bg-ink/14',
+  secondary: 'bg-press px-4 text-ink hover:bg-press-more',
   plain: 'px-2 text-link hover:underline',
   danger: 'px-2 text-bad hover:underline',
 }
@@ -195,22 +195,17 @@ export function Skeleton({ rows = 3 }: { rows?: number }) {
   )
 }
 
-const FIELDS = ['name', 'title', 'price', 'url', 'vin', 'city', 'costs', 'filters', 'categoryCode', 'refreshMinutes', 'dailyPageLimit', 'seenOn'] as const
+const CONFLICTS = ['readingOff', 'noSite', 'checkRunning', 'resultsGone', 'targetRunning', 'olderPrice'] as const
 
-/** The server answers in English. In Georgian the fields are named and the rest is said in our own words. */
 export function useErrorText() {
-  const { t, lang } = useI18n()
+  const { t } = useI18n()
   return (error: unknown) => {
     if (error instanceof TypeError || (error instanceof ApiError && error.status === 502)) return t('error.offline')
     if (error instanceof ApiError && error.status === 404) return t('error.notFound')
     if (error instanceof ApiError) {
+      const conflict = CONFLICTS.find((x) => x === error.problem?.code)
+      if (conflict) return t(`error.conflict.${conflict}`)
       const errors = Object.entries(error.problem?.errors ?? {})
-      if (lang === 'ka') {
-        const names = FIELDS.filter((x) => errors.some(([key]) => key.toLowerCase().includes(x.toLowerCase())))
-        if (errors.length > 0) return names.length > 0 ? t('error.fields', { fields: names.map((x) => t(`error.field.${x}`)).join(', ') }) : t('error.invalid')
-        if (error.status < 500) return t(error.status === 409 ? 'error.conflict' : 'error.invalid')
-        return t('error.server', { status: error.status })
-      }
       if (errors.length > 0) return errors.flatMap(([, texts]) => texts).join(' ')
       return error.problem?.detail ?? t('error.server', { status: error.status })
     }
@@ -274,11 +269,15 @@ export function Loaded<T>({ query, rows, children }: { query: UseQueryResult<T>;
 export function Dialog({ title, onClose, children }: { title: string; onClose: () => void; children: ReactNode }) {
   const { t } = useI18n()
   const ref = useRef<HTMLDialogElement>(null)
+  const body = useRef<HTMLDivElement>(null)
   const id = useId()
 
   useEffect(() => {
     const dialog = ref.current
-    if (dialog && !dialog.open) dialog.showModal()
+    if (!dialog || dialog.open) return
+    dialog.showModal()
+    // The browser begins at the close button. With a form the customer wants to type.
+    body.current?.querySelector<HTMLElement>('input:not([type=radio], [type=checkbox]), select, textarea')?.focus()
   }, [])
 
   return (
@@ -286,7 +285,7 @@ export function Dialog({ title, onClose, children }: { title: string; onClose: (
       ref={ref}
       aria-labelledby={id}
       onClose={onClose}
-      className="m-auto max-h-[calc(100dvh-2rem)] w-[min(40rem,calc(100vw-2rem))] overflow-y-auto rounded-2xl bg-surface p-5 text-ink shadow-2xl sm:p-7"
+      className="m-auto max-h-[calc(100dvh-2rem)] w-[min(40rem,calc(100vw-2rem))] overflow-y-auto rounded-2xl bg-surface p-5 text-left text-base font-normal whitespace-normal text-ink shadow-2xl ring-1 ring-press sm:p-7"
     >
       <div className="mb-5 flex items-start justify-between gap-4">
         <h2 id={id} className="text-xl font-semibold">
@@ -301,7 +300,7 @@ export function Dialog({ title, onClose, children }: { title: string; onClose: (
           <Icon name="close" className="size-4" />
         </button>
       </div>
-      {children}
+      <div ref={body}>{children}</div>
     </dialog>
   )
 }

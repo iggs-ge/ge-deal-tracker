@@ -1,0 +1,346 @@
+[
+ {
+  "id": 14960,
+  "name": "Preston ignition Feeder chair Combo",
+  "type": "simple",
+  "permalink": "https://carp.ge/product/preston-ignition-feeder-chair-combo-2/",
+  "sku": "",
+  "on_sale": false,
+  "prices": {
+   "price": "63500",
+   "regular_price": "63500",
+   "sale_price": "63500",
+   "price_range": null,
+   "currency_code": "GEL",
+   "currency_symbol": "₾",
+   "currency_minor_unit": 2,
+   "currency_decimal_separator": ".",
+   "currency_thousand_separator": ",",
+   "currency_prefix": "",
+   "currency_suffix": "₾"
+  },
+  "categories": [
+   {
+    "id": 75,
+    "name": "სკამები/არმები/ქოლგა",
+    "slug": "skamebi-armebi-qolga",
+    "link": "https://carp.ge/product-category/phideri/skamebi-armebi-qolga/"
+   },
+   {
+    "id": 55,
+    "name": "ფიდერი",
+    "slug": "phideri",
+    "link": "https://carp.ge/product-category/phideri/"
+   }
+  ],
+  "brands": [],
+  "attributes": [],
+  "variations": [],
+  "has_options": false,
+  "is_in_stock": true,
+  "is_purchasable": true,
+  "low_stock_remaining": null,
+  "stock_availability": {
+   "text": "",
+   "class": "in-stock"
+  }
+ },
+ {
+  "id": 14956,
+  "name": "Zebco Ambition Distance Feeder 6000",
+  "type": "variable",
+  "permalink": "https://carp.ge/product/zebco-ambition-distance-feeder-6000-2/",
+  "sku": "",
+  "on_sale": false,
+  "prices": {
+   "price": "5000",
+   "regular_price": "5000",
+   "sale_price": "5000",
+   "price_range": {
+    "min_amount": "5000",
+    "max_amount": "15000"
+   },
+   "currency_code": "GEL",
+   "currency_symbol": "₾",
+   "currency_minor_unit": 2,
+   "currency_decimal_separator": ".",
+   "currency_thousand_separator": ",",
+   "currency_prefix": "",
+   "currency_suffix": "₾"
+  },
+  "categories": [
+   {
+    "id": 55,
+    "name": "ფიდერი",
+    "slug": "phideri",
+    "link": "https://carp.ge/product-category/phideri/"
+   },
+   {
+    "id": 94,
+    "name": "ფიდერის კოჭები",
+    "slug": "phideris-kotchebi",
+    "link": "https://carp.ge/product-category/phideri/phideris-kotchebi/"
+   }
+  ],
+  "brands": [],
+  "attributes": [
+   {
+    "id": 0,
+    "name": "zebco",
+    "taxonomy": null,
+    "has_variations": true,
+    "terms": [
+     {
+      "id": 0,
+      "name": "AMBITION DISTANCE FEEDER 6000 REEL",
+      "slug": "AMBITION DISTANCE FEEDER 6000 REEL"
+     },
+     {
+      "id": 0,
+      "name": "SPARE SPOOL",
+      "slug": "SPARE SPOOL"
+     }
+    ]
+   }
+  ],
+  "variations": [
+   {
+    "id": 14957,
+    "attributes": [
+     {
+      "name": "zebco",
+      "value": "AMBITION DISTANCE FEEDER 6000 REEL"
+     }
+    ]
+   },
+   {
+    "id": 14958,
+    "attributes": [
+     {
+      "name": "zebco",
+      "value": "SPARE SPOOL"
+     }
+    ]
+   }
+  ],
+  "has_options": true,
+  "is_in_stock": true,
+  "is_purchasable": true,
+  "low_stock_remaining": null,
+  "stock_availability": {
+   "text": "",
+   "class": "in-stock"
+  }
+ },
+ {
+  "id": 14615,
+  "name": "Spomb S Rod 13 FT",
+  "type": "simple",
+  "permalink": "https://carp.ge/product/spomb-s-rod-13-ft/",
+  "sku": "",
+  "on_sale": false,
+  "prices": {
+   "price": "58000",
+   "regular_price": "58000",
+   "sale_price": "58000",
+   "price_range": null,
+   "currency_code": "GEL",
+   "currency_symbol": "₾",
+   "currency_minor_unit": 2,
+   "currency_decimal_separator": ".",
+   "currency_thousand_separator": ",",
+   "currency_prefix": "",
+   "currency_suffix": "₾"
+  },
+  "categories": [
+   {
+    "id": 57,
+    "name": "კარპფიშინგი",
+    "slug": "karpphishingi",
+    "link": "https://carp.ge/product-category/karpphishingi/"
+   },
+   {
+    "id": 87,
+    "name": "კარპის ჯოხები",
+    "slug": "karpis-jokhebi",
+    "link": "https://carp.ge/product-category/karpphishingi/karpis-jokhebi/"
+   }
+  ],
+  "brands": [],
+  "attributes": [],
+  "variations": [],
+  "has_options": false,
+  "is_in_stock": true,
+  "is_purchasable": true,
+  "low_stock_remaining": null,
+  "stock_availability": {
+   "text": "",
+   "class": "in-stock"
+  }
+ },
+ {
+  "id": 14824,
+  "name": "Preston Innovations Inspire Feeder Rod 360cm 60g",
+  "type": "simple",
+  "permalink": "https://carp.ge/product/preston-innovations-inspire-feeder-rod-360cm-60g/",
+  "sku": "",
+  "on_sale": false,
+  "prices": {
+   "price": "40000",
+   "regular_price": "40000",
+   "sale_price": "40000",
+   "price_range": null,
+   "currency_code": "GEL",
+   "currency_symbol": "₾",
+   "currency_minor_unit": 2,
+   "currency_decimal_separator": ".",
+   "currency_thousand_separator": ",",
+   "currency_prefix": "",
+   "currency_suffix": "₾"
+  },
+  "categories": [
+   {
+    "id": 55,
+    "name": "ფიდერი",
+    "slug": "phideri",
+    "link": "https://carp.ge/product-category/phideri/"
+   },
+   {
+    "id": 82,
+    "name": "ფიდერის ჯოხები",
+    "slug": "phideris-jokhebi",
+    "link": "https://carp.ge/product-category/phideri/phideris-jokhebi/"
+   }
+  ],
+  "brands": [],
+  "attributes": [],
+  "variations": [],
+  "has_options": false,
+  "is_in_stock": true,
+  "is_purchasable": true,
+  "low_stock_remaining": null,
+  "stock_availability": {
+   "text": "",
+   "class": "in-stock"
+  }
+ },
+ {
+  "id": 14773,
+  "name": "Korum Thermalite Sherpa EVA Welly Boots",
+  "type": "variable",
+  "permalink": "https://carp.ge/product/korum-thermalite-sherpa-eva-welly-boots/",
+  "sku": "",
+  "on_sale": false,
+  "prices": {
+   "price": "18500",
+   "regular_price": "18500",
+   "sale_price": "18500",
+   "price_range": null,
+   "currency_code": "GEL",
+   "currency_symbol": "₾",
+   "currency_minor_unit": 2,
+   "currency_decimal_separator": ".",
+   "currency_thousand_separator": ",",
+   "currency_prefix": "",
+   "currency_suffix": "₾"
+  },
+  "categories": [
+   {
+    "id": 57,
+    "name": "კარპფიშინგი",
+    "slug": "karpphishingi",
+    "link": "https://carp.ge/product-category/karpphishingi/"
+   },
+   {
+    "id": 58,
+    "name": "კარპის აქსესუარები",
+    "slug": "karpis-aqsesuarebi",
+    "link": "https://carp.ge/product-category/karpphishingi/karpis-aqsesuarebi/"
+   },
+   {
+    "id": 90,
+    "name": "ტანსაცმელი",
+    "slug": "tansatsmeli",
+    "link": "https://carp.ge/product-category/tansatsmeli/"
+   }
+  ],
+  "brands": [],
+  "attributes": [
+   {
+    "id": 0,
+    "name": "Sherpa EVA Welly Boots",
+    "taxonomy": null,
+    "has_variations": true,
+    "terms": [
+     {
+      "id": 0,
+      "name": "41",
+      "slug": "41"
+     },
+     {
+      "id": 0,
+      "name": "42",
+      "slug": "42"
+     },
+     {
+      "id": 0,
+      "name": "43",
+      "slug": "43"
+     },
+     {
+      "id": 0,
+      "name": "44",
+      "slug": "44"
+     },
+     {
+      "id": 0,
+      "name": "45",
+      "slug": "45"
+     },
+     {
+      "id": 0,
+      "name": "46",
+      "slug": "46"
+     }
+    ]
+   }
+  ],
+  "variations": [
+   {
+    "id": 14782,
+    "attributes": [
+     {
+      "name": "Sherpa EVA Welly Boots",
+      "value": "41"
+     }
+    ]
+   },
+   {
+    "id": 14783,
+    "attributes": [
+     {
+      "name": "Sherpa EVA Welly Boots",
+      "value": "42"
+     }
+    ]
+   },
+   {
+    "id": 14784,
+    "attributes": [
+     {
+      "name": "Sherpa EVA Welly Boots",
+      "value": "43"
+     }
+    ]
+   }
+  ],
+  "has_options": true,
+  "is_in_stock": true,
+  "is_purchasable": true,
+  "low_stock_remaining": null,
+  "stock_availability": {
+   "text": "",
+   "class": "in-stock"
+  }
+ }
+]

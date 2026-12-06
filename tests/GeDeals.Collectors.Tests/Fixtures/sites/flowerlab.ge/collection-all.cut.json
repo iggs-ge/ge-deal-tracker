@@ -1,0 +1,546 @@
+{
+ "status": "ok",
+ "count": 209,
+ "products": [
+  {
+   "id": 169748415,
+   "url": "/collection/all/product/qviteli-vardi",
+   "title": "\"მისტი ბაბლს\"",
+   "available": true,
+   "unit": "pce",
+   "permalink": "qviteli-vardi",
+   "category_id": 7963527,
+   "canonical_url_collection_id": 27726465,
+   "price_kinds": [],
+   "price_min": "160.0",
+   "price_max": "1000.0",
+   "bundle": null,
+   "is_adult": false,
+   "gift_card": false,
+   "updated_at": "2026-09-16T00:07:13.000+04:00",
+   "reviews_average_rating_cached": null,
+   "reviews_count_cached": null,
+   "option_names": [
+    {
+     "id": 1655728,
+     "position": 15,
+     "navigational": false,
+     "permalink": null,
+     "title": "ვარდების რაოდენობა",
+     "api_permalink": null
+    }
+   ],
+   "properties": [],
+   "characteristics": [],
+   "variants": [
+    {
+     "ozon_link": null,
+     "wildberries_link": null,
+     "id": 1690581505,
+     "title": "15",
+     "product_id": 169748415,
+     "sku": null,
+     "barcode": null,
+     "dimensions": null,
+     "available": true,
+     "image_ids": [
+      2391372681
+     ],
+     "image_id": 2391372681,
+     "weight": null,
+     "created_at": "2025-07-10T17:26:47.000+04:00",
+     "updated_at": "2026-09-16T00:06:39.000+04:00",
+     "quantity": null,
+     "quantity_at_warehouse0": null,
+     "price": "160.0",
+     "base_price": "160.0",
+     "old_price": null,
+     "prices": [],
+     "variant_field_values": [],
+     "option_values": [
+      {
+       "id": 13181804,
+       "option_name_id": 1655728,
+       "position": 9,
+       "title": "15",
+       "permalink": null
+      }
+     ]
+    },
+    {
+     "ozon_link": null,
+     "wildberries_link": null,
+     "id": 495875902,
+     "title": "19",
+     "product_id": 169748415,
+     "sku": null,
+     "barcode": null,
+     "dimensions": null,
+     "available": true,
+     "image_ids": [],
+     "image_id": null,
+     "weight": null,
+     "created_at": "2022-02-11T18:02:34.000+04:00",
+     "updated_at": "2026-09-16T00:06:41.000+04:00",
+     "quantity": null,
+     "quantity_at_warehouse0": null,
+     "price": "200.0",
+     "base_price": "200.0",
+     "old_price": null,
+     "prices": [],
+     "variant_field_values": [],
+     "option_values": [
+      {
+       "id": 24596112,
+       "option_name_id": 1655728,
+       "position": 12,
+       "title": "19",
+       "permalink": null
+      }
+     ]
+    },
+    {
+     "ozon_link": null,
+     "wildberries_link": null,
+     "id": 1690581249,
+     "title": "21",
+     "product_id": 169748415,
+     "sku": null,
+     "barcode": null,
+     "dimensions": null,
+     "available": true,
+     "image_ids": [],
+     "image_id": null,
+     "weight": null,
+     "created_at": "2025-07-10T17:26:47.000+04:00",
+     "updated_at": "2026-09-16T00:06:46.000+04:00",
+     "quantity": null,
+     "quantity_at_warehouse0": null,
+     "price": "220.0",
+     "base_price": "220.0",
+     "old_price": null,
+     "prices": [],
+     "variant_field_values": [],
+     "option_values": [
+      {
+       "id": 41094229,
+       "option_name_id": 1655728,
+       "position": 14,
+       "title": "21",
+       "permalink": null
+      }
+     ]
+    }
+   ],
+   "accessories": [],
+   "list_card_mode": "more_details",
+   "list_card_mode_with_variants": "show_variants"
+  },
+  {
+   "id": 127816763,
+   "url": "/collection/all/product/shar-serdtse-krasnyy",
+   "title": "ბუშტი \"გული\"",
+   "available": true,
+   "unit": "pce",
+   "permalink": "shar-serdtse-krasnyy",
+   "category_id": 7963527,
+   "canonical_url_collection_id": 11702195,
+   "price_kinds": [],
+   "price_min": "8.0",
+   "price_max": "8.0",
+   "bundle": null,
+   "is_adult": false,
+   "gift_card": false,
+   "updated_at": "2026-10-02T10:54:36.000+04:00",
+   "reviews_average_rating_cached": null,
+   "reviews_count_cached": null,
+   "option_names": [
+    {
+     "id": 1620003,
+     "position": 8,
+     "navigational": true,
+     "permalink": null,
+     "title": "ფერი",
+     "api_permalink": null
+    }
+   ],
+   "properties": [],
+   "characteristics": [],
+   "variants": [
+    {
+     "ozon_link": null,
+     "wildberries_link": null,
+     "id": 738200150,
+     "title": "თეთრი",
+     "product_id": 127816763,
+     "sku": null,
+     "barcode": null,
+     "dimensions": null,
+     "available": false,
+     "image_ids": [
+      921239043
+     ],
+     "image_id": 921239043,
+     "weight": null,
+     "created_at": "2024-07-05T13:21:57.000+04:00",
+     "updated_at": "2026-09-19T11:12:10.000+04:00",
+     "quantity": 0,
+     "quantity_at_warehouse0": "0.0",
+     "price": "8.0",
+     "base_price": "8.0",
+     "old_price": null,
+     "prices": [],
+     "variant_field_values": [],
+     "option_values": [
+      {
+       "id": 12861227,
+       "option_name_id": 1620003,
+       "position": 1,
+       "title": "თეთრი",
+       "permalink": null
+      }
+     ]
+    },
+    {
+     "ozon_link": null,
+     "wildberries_link": null,
+     "id": 261695098,
+     "title": "წითელი",
+     "product_id": 127816763,
+     "sku": null,
+     "barcode": null,
+     "dimensions": null,
+     "available": true,
+     "image_ids": [
+      3337300753
+     ],
+     "image_id": 3337300753,
+     "weight": null,
+     "created_at": "2019-08-29T23:18:43.000+04:00",
+     "updated_at": "2026-09-19T11:12:10.000+04:00",
+     "quantity": null,
+     "quantity_at_warehouse0": null,
+     "price": "8.0",
+     "base_price": "8.0",
+     "old_price": null,
+     "prices": [],
+     "variant_field_values": [],
+     "option_values": [
+      {
+       "id": 12861236,
+       "option_name_id": 1620003,
+       "position": 2,
+       "title": "წითელი",
+       "permalink": null
+      }
+     ]
+    },
+    {
+     "ozon_link": null,
+     "wildberries_link": null,
+     "id": 745757089,
+     "title": "იისფერი",
+     "product_id": 127816763,
+     "sku": null,
+     "barcode": null,
+     "dimensions": null,
+     "available": true,
+     "image_ids": [],
+     "image_id": null,
+     "weight": null,
+     "created_at": "2024-08-12T13:54:48.000+04:00",
+     "updated_at": "2026-09-19T11:12:10.000+04:00",
+     "quantity": null,
+     "quantity_at_warehouse0": null,
+     "price": "8.0",
+     "base_price": "8.0",
+     "old_price": null,
+     "prices": [],
+     "variant_field_values": [],
+     "option_values": [
+      {
+       "id": 14512799,
+       "option_name_id": 1620003,
+       "position": 4,
+       "title": "იისფერი",
+       "permalink": null
+      }
+     ]
+    }
+   ],
+   "accessories": [],
+   "list_card_mode": "more_details",
+   "list_card_mode_with_variants": "show_variants"
+  },
+  {
+   "id": 101454894,
+   "url": "/collection/all/product/roses-red",
+   "title": "\"სიყვარულის ზღვა\"",
+   "available": true,
+   "unit": "pce",
+   "permalink": "roses-red",
+   "category_id": 7963527,
+   "canonical_url_collection_id": 27726465,
+   "price_kinds": [],
+   "price_min": "110.0",
+   "price_max": "600.0",
+   "bundle": null,
+   "is_adult": false,
+   "gift_card": false,
+   "updated_at": "2026-10-15T10:15:28.000+04:00",
+   "reviews_average_rating_cached": "5.0",
+   "reviews_count_cached": 1,
+   "option_names": [
+    {
+     "id": 1180582,
+     "position": 3,
+     "navigational": true,
+     "permalink": null,
+     "title": "რაოდენობა",
+     "api_permalink": null
+    }
+   ],
+   "properties": [],
+   "characteristics": [],
+   "variants": [
+    {
+     "ozon_link": null,
+     "wildberries_link": null,
+     "id": 1488918785,
+     "title": "10",
+     "product_id": 101454894,
+     "sku": null,
+     "barcode": null,
+     "dimensions": null,
+     "available": true,
+     "image_ids": [
+      1623641857
+     ],
+     "image_id": 1623641857,
+     "weight": null,
+     "created_at": "2025-07-05T15:05:02.000+04:00",
+     "updated_at": "2026-09-15T23:27:58.000+04:00",
+     "quantity": null,
+     "quantity_at_warehouse0": null,
+     "price": "110.0",
+     "base_price": "110.0",
+     "old_price": null,
+     "prices": [],
+     "variant_field_values": [],
+     "option_values": [
+      {
+       "id": 9946251,
+       "option_name_id": 1180582,
+       "position": 10,
+       "title": "10",
+       "permalink": null
+      }
+     ]
+    },
+    {
+     "ozon_link": null,
+     "wildberries_link": null,
+     "id": 1488918657,
+     "title": "11",
+     "product_id": 101454894,
+     "sku": null,
+     "barcode": null,
+     "dimensions": null,
+     "available": true,
+     "image_ids": [
+      1623641857
+     ],
+     "image_id": 1623641857,
+     "weight": null,
+     "created_at": "2025-07-05T15:05:02.000+04:00",
+     "updated_at": "2026-09-15T23:28:00.000+04:00",
+     "quantity": null,
+     "quantity_at_warehouse0": null,
+     "price": "120.0",
+     "base_price": "120.0",
+     "old_price": null,
+     "prices": [],
+     "variant_field_values": [],
+     "option_values": [
+      {
+       "id": 17645014,
+       "option_name_id": 1180582,
+       "position": 11,
+       "title": "11",
+       "permalink": null
+      }
+     ]
+    },
+    {
+     "ozon_link": null,
+     "wildberries_link": null,
+     "id": 1488918529,
+     "title": "12",
+     "product_id": 101454894,
+     "sku": null,
+     "barcode": null,
+     "dimensions": null,
+     "available": true,
+     "image_ids": [
+      1623641857
+     ],
+     "image_id": 1623641857,
+     "weight": null,
+     "created_at": "2025-07-05T15:05:02.000+04:00",
+     "updated_at": "2026-09-15T23:28:03.000+04:00",
+     "quantity": null,
+     "quantity_at_warehouse0": null,
+     "price": "130.0",
+     "base_price": "130.0",
+     "old_price": null,
+     "prices": [],
+     "variant_field_values": [],
+     "option_values": [
+      {
+       "id": 14319005,
+       "option_name_id": 1180582,
+       "position": 12,
+       "title": "12",
+       "permalink": null
+      }
+     ]
+    }
+   ],
+   "accessories": [],
+   "list_card_mode": "more_details",
+   "list_card_mode_with_variants": "show_variants"
+  },
+  {
+   "id": 151351974,
+   "url": "/collection/all/product/buket-iz-pionovidnyh-roz-2",
+   "title": "\"ბაბლ როუზ\"",
+   "available": true,
+   "unit": "pce",
+   "permalink": "buket-iz-pionovidnyh-roz-2",
+   "category_id": 7963527,
+   "canonical_url_collection_id": 27726465,
+   "price_kinds": [],
+   "price_min": "165.0",
+   "price_max": "495.0",
+   "bundle": null,
+   "is_adult": false,
+   "gift_card": false,
+   "updated_at": "2026-09-22T16:28:39.000+04:00",
+   "reviews_average_rating_cached": null,
+   "reviews_count_cached": null,
+   "option_names": [
+    {
+     "id": 1671086,
+     "position": 17,
+     "navigational": true,
+     "permalink": null,
+     "title": "ყვავილის რაოდენობა",
+     "api_permalink": null
+    }
+   ],
+   "properties": [],
+   "characteristics": [],
+   "variants": [
+    {
+     "ozon_link": null,
+     "wildberries_link": null,
+     "id": 399531703,
+     "title": "17",
+     "product_id": 151351974,
+     "sku": null,
+     "barcode": null,
+     "dimensions": null,
+     "available": true,
+     "image_ids": [],
+     "image_id": null,
+     "weight": null,
+     "created_at": "2021-03-06T11:00:15.000+04:00",
+     "updated_at": "2026-09-22T16:28:14.000+04:00",
+     "quantity": null,
+     "quantity_at_warehouse0": null,
+     "price": "165.0",
+     "base_price": "165.0",
+     "old_price": null,
+     "prices": [],
+     "variant_field_values": [],
+     "option_values": [
+      {
+       "id": 31111944,
+       "option_name_id": 1671086,
+       "position": 15,
+       "title": "17",
+       "permalink": null
+      }
+     ]
+    },
+    {
+     "ozon_link": null,
+     "wildberries_link": null,
+     "id": 827761844,
+     "title": "20",
+     "product_id": 151351974,
+     "sku": null,
+     "barcode": null,
+     "dimensions": null,
+     "available": true,
+     "image_ids": [],
+     "image_id": null,
+     "weight": null,
+     "created_at": "2025-05-14T21:32:53.000+04:00",
+     "updated_at": "2026-09-22T16:28:23.000+04:00",
+     "quantity": null,
+     "quantity_at_warehouse0": null,
+     "price": "190.0",
+     "base_price": "190.0",
+     "old_price": null,
+     "prices": [],
+     "variant_field_values": [],
+     "option_values": [
+      {
+       "id": 15358106,
+       "option_name_id": 1671086,
+       "position": 17,
+       "title": "20",
+       "permalink": null
+      }
+     ]
+    },
+    {
+     "ozon_link": null,
+     "wildberries_link": null,
+     "id": 261741630,
+     "title": "25",
+     "product_id": 151351974,
+     "sku": null,
+     "barcode": null,
+     "dimensions": null,
+     "available": true,
+     "image_ids": [],
+     "image_id": null,
+     "weight": null,
+     "created_at": "2019-08-30T09:43:34.000+04:00",
+     "updated_at": "2026-09-22T16:28:28.000+04:00",
+     "quantity": null,
+     "quantity_at_warehouse0": null,
+     "price": "245.0",
+     "base_price": "245.0",
+     "old_price": null,
+     "prices": [],
+     "variant_field_values": [],
+     "option_values": [
+      {
+       "id": 15315305,
+       "option_name_id": 1671086,
+       "position": 20,
+       "title": "25",
+       "permalink": null
+      }
+     ]
+    }
+   ],
+   "accessories": [],
+   "list_card_mode": "more_details",
+   "list_card_mode_with_variants": "show_variants"
+  }
+ ]
+}

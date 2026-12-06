@@ -19,7 +19,7 @@ const positive = (text: string) => {
 
 /** Everything that was read, for those who want to look themselves. */
 export function ListingsPage() {
-  const { t, f, label } = useI18n()
+  const { t, f } = useI18n()
   const params = useFilterParams()
   const { get, set } = params
   const [filtersOpen, setFiltersOpen] = useState(false)
@@ -54,7 +54,7 @@ export function ListingsPage() {
 
   return (
     <>
-      <BackLink to="/">{t('nav.deals')}</BackLink>
+      <BackLink to="/second-hand">{t('nav.secondHand')}</BackLink>
       <Page title={t('listings.title')} lead={t('listings.lead')}>
         <div className="space-y-4">
           <div className="flex flex-wrap items-end gap-3">
@@ -83,7 +83,7 @@ export function ListingsPage() {
                 const next = domain.node(value)
                 set({ categoryCode: value, source: next && !next.sites.some((s) => s.sourceCode === get('source')) ? '' : get('source') })
               }}
-              options={[any, ...domain.nodes.map((x) => ({ value: x.code, label: `${x.parentCode ? ' ' : ''}${label(x)}` }))]}
+              options={[any, ...domain.nodes.map((x) => ({ value: x.code, label: `${x.parentCode ? ' ' : ''}${x.label}` }))]}
             />
             <SelectField
               label={t('listings.site')}
@@ -135,7 +135,7 @@ export function ListingsPage() {
               )}
               {groupId && (
                 <Chip
-                  text={t('listings.kind', { name: inGroup?.groupName ? domain.groupName(inGroup.groupName, inGroup.category) : `#${groupId}` })}
+                  text={t('listings.kind', { name: inGroup?.groupName ? domain.groupName(inGroup.groupName) : `#${groupId}` })}
                   onRemove={() => set({ groupId: '' })}
                 />
               )}
@@ -148,7 +148,7 @@ export function ListingsPage() {
             data.items.length === 0 ? (
               <EmptyState
                 title={t('listings.emptyTitle')}
-                action={filtered ? <Button onClick={clear}>{t('common.clearFilters')}</Button> : <ButtonLink to="/">{t('nav.deals')}</ButtonLink>}
+                action={filtered ? <Button onClick={clear}>{t('common.clearFilters')}</Button> : <ButtonLink to="/second-hand">{t('nav.deals')}</ButtonLink>}
               >
                 {t(filtered ? 'listings.emptyFiltered' : 'listings.emptyText')}
               </EmptyState>

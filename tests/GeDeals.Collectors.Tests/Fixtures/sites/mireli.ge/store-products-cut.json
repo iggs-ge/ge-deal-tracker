@@ -1,0 +1,226 @@
+[
+ {
+  "id": 5766,
+  "name": "AKG K92 Closed-back Monitor Headphones &#8211; ყურსასმენი",
+  "slug": "1-akg-k92-headphones-qhursasmeni",
+  "parent": 0,
+  "type": "simple",
+  "variation": "",
+  "permalink": "https://mireli.ge/პროდუქტი/1-akg-k92-headphones-qhursasmeni/",
+  "sku": "555e9f1328e9",
+  "on_sale": false,
+  "prices": {
+   "price": "21900",
+   "regular_price": "21900",
+   "sale_price": "21900",
+   "price_range": null,
+   "currency_code": "GEL",
+   "currency_symbol": "₾",
+   "currency_minor_unit": 2,
+   "currency_decimal_separator": ",",
+   "currency_thousand_separator": " ",
+   "currency_prefix": "",
+   "currency_suffix": " ₾"
+  },
+  "categories": [
+   {
+    "id": 209,
+    "name": "აპარატურა",
+    "slug": "aparatura",
+    "link": "https://mireli.ge/product-category/aparatura/"
+   },
+   {
+    "id": 192,
+    "name": "ყველა",
+    "slug": "qhvela",
+    "link": "https://mireli.ge/product-category/qhvela/"
+   },
+   {
+    "id": 214,
+    "name": "ყურსასმენები",
+    "slug": "kursasmenebi",
+    "link": "https://mireli.ge/product-category/aparatura/kursasmenebi/"
+   }
+  ],
+  "tags": [],
+  "brands": [],
+  "attributes": [],
+  "variations": [],
+  "grouped_products": [],
+  "has_options": false,
+  "is_purchasable": true,
+  "is_in_stock": true,
+  "is_on_backorder": false,
+  "low_stock_remaining": null,
+  "stock_availability": {
+   "text": "მარაგშია",
+   "class": "in-stock"
+  },
+  "sold_individually": false,
+  "weight": "",
+  "dimensions": {
+   "length": "",
+   "width": "",
+   "height": ""
+  },
+  "formatted_weight": "არ არის",
+  "formatted_dimensions": "არ არის",
+  "is_password_protected": false
+ },
+ {
+  "id": 4565,
+  "name": "KORG C1AIR-BR Digital Piano &#8211; ციფრული ფორტეპიანო",
+  "slug": "korg-c1-air-br",
+  "parent": 0,
+  "type": "simple",
+  "variation": "",
+  "permalink": "https://mireli.ge/პროდუქტი/korg-c1-air-br/",
+  "sku": "f42d4ca2b91c",
+  "on_sale": false,
+  "prices": {
+   "price": "0",
+   "regular_price": "0",
+   "sale_price": "0",
+   "price_range": null,
+   "currency_code": "GEL",
+   "currency_symbol": "₾",
+   "currency_minor_unit": 2,
+   "currency_decimal_separator": ",",
+   "currency_thousand_separator": " ",
+   "currency_prefix": "",
+   "currency_suffix": " ₾"
+  },
+  "categories": [
+   {
+    "id": 195,
+    "name": "კლავიშებიანი",
+    "slug": "klavishebiani",
+    "link": "https://mireli.ge/product-category/klavishebiani/"
+   },
+   {
+    "id": 192,
+    "name": "ყველა",
+    "slug": "qhvela",
+    "link": "https://mireli.ge/product-category/qhvela/"
+   },
+   {
+    "id": 196,
+    "name": "ციფრული ფორტეპიანო",
+    "slug": "cifruli-fortepiano",
+    "link": "https://mireli.ge/product-category/klavishebiani/cifruli-fortepiano/"
+   }
+  ],
+  "tags": [],
+  "brands": [
+   {
+    "id": 228,
+    "name": "KORG",
+    "slug": "korg",
+    "link": "https://mireli.ge/brand/korg/"
+   }
+  ],
+  "attributes": [],
+  "variations": [],
+  "grouped_products": [],
+  "has_options": false,
+  "is_purchasable": false,
+  "is_in_stock": false,
+  "is_on_backorder": false,
+  "low_stock_remaining": null,
+  "stock_availability": {
+   "text": "მარაგში არ არის\n",
+   "class": "out-of-stock"
+  },
+  "sold_individually": false,
+  "weight": "",
+  "dimensions": {
+   "length": "",
+   "width": "",
+   "height": ""
+  },
+  "formatted_weight": "არ არის",
+  "formatted_dimensions": "არ არის",
+  "is_password_protected": false
+ },
+ {
+  "id": 4301,
+  "name": "KORG G1BAIR-WH Digital Piano &#8211; ელექტრო ფორტეპიანო",
+  "slug": "korg-g1bair-wh-digital-piano",
+  "parent": 0,
+  "type": "simple",
+  "variation": "",
+  "permalink": "https://mireli.ge/პროდუქტი/korg-g1bair-wh-digital-piano/",
+  "sku": "2dd5aa347846",
+  "on_sale": false,
+  "prices": {
+   "price": "549900",
+   "regular_price": "549900",
+   "sale_price": "549900",
+   "price_range": null,
+   "currency_code": "GEL",
+   "currency_symbol": "₾",
+   "currency_minor_unit": 2,
+   "currency_decimal_separator": ",",
+   "currency_thousand_separator": " ",
+   "currency_prefix": "",
+   "currency_suffix": " ₾"
+  },
+  "categories": [
+   {
+    "id": 199,
+    "name": "SALE",
+    "slug": "sale",
+    "link": "https://mireli.ge/product-category/sale/"
+   },
+   {
+    "id": 195,
+    "name": "კლავიშებიანი",
+    "slug": "klavishebiani",
+    "link": "https://mireli.ge/product-category/klavishebiani/"
+   },
+   {
+    "id": 192,
+    "name": "ყველა",
+    "slug": "qhvela",
+    "link": "https://mireli.ge/product-category/qhvela/"
+   },
+   {
+    "id": 196,
+    "name": "ციფრული ფორტეპიანო",
+    "slug": "cifruli-fortepiano",
+    "link": "https://mireli.ge/product-category/klavishebiani/cifruli-fortepiano/"
+   }
+  ],
+  "tags": [],
+  "brands": [
+   {
+    "id": 228,
+    "name": "KORG",
+    "slug": "korg",
+    "link": "https://mireli.ge/brand/korg/"
+   }
+  ],
+  "attributes": [],
+  "variations": [],
+  "grouped_products": [],
+  "has_options": false,
+  "is_purchasable": true,
+  "is_in_stock": true,
+  "is_on_backorder": false,
+  "low_stock_remaining": null,
+  "stock_availability": {
+   "text": "მარაგშია",
+   "class": "in-stock"
+  },
+  "sold_individually": false,
+  "weight": "",
+  "dimensions": {
+   "length": "",
+   "width": "",
+   "height": ""
+  },
+  "formatted_weight": "არ არის",
+  "formatted_dimensions": "არ არის",
+  "is_password_protected": false
+ }
+]

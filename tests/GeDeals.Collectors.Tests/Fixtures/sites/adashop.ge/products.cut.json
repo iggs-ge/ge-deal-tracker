@@ -1,0 +1,124 @@
+[
+ {
+  "_id": "6b087f8340b71bcdd31ff2c0",
+  "name": {
+   "ka": "GMAX PSU-48V1A კვების ბლოკი 48V 1A",
+   "en": "GMAX PSU-48V1A Power Supply 48V 1A"
+  },
+  "code": "597",
+  "model": "PSU-48V1A",
+  "quantity": 5,
+  "section": "615156662e35ab368a4fae43",
+  "category": "68a02f0f7afa0b81726d4551",
+  "sub_category": "6a422b96665a3344cc097c6d",
+  "additional_sections": "",
+  "additional_categories": "",
+  "additional_sub_categories": "",
+  "brand": "6b0955bd7f3909f1742118e8",
+  "gift": [],
+  "free_shipping": false,
+  "dimensions": {
+   "height": 3.5,
+   "length": 5,
+   "width": 14,
+   "weight": 0.28
+  },
+  "price_with_price_tag": 35,
+  "disabled": false,
+  "status": "COMPLETED",
+  "product_code": "5970146",
+  "pricing": {
+   "final_price": 35,
+   "base_price": null,
+   "price_source": "base",
+   "valid_until": null,
+   "final_price_with_no_gift": null,
+   "promocode": null
+  },
+  "own_stock": false,
+  "indexable": true,
+  "express_delivery_eligible": false
+ },
+ {
+  "_id": "6b05fcaab9ebb3c5899b3187",
+  "name": {
+   "ka": "პორტატული მონიტორი Blackview Table 9 16\" FHD - შავი | FHD Low Blue Light Certified Portable Monitor w/ Built-in Speaker & Full Functional USB Type C+Mini HDMI Input",
+   "en": "Blackview Table 9 16\" FHD Portable Monitor - Black | FHD Low Blue Light Certified Portable Monitor w/ Built-in Speaker & Full Functional USB Type C+Mini HDMI Input"
+  },
+  "code": "179864",
+  "model": "6931548326021",
+  "quantity": 4,
+  "section": "636a8f619c38197cb14bcbcf",
+  "category": "61026bc7294ddda554f4cafd",
+  "sub_category": "6102776cee2a1b00155f8b7e",
+  "additional_sections": "",
+  "additional_categories": "",
+  "additional_sub_categories": "",
+  "brand": "6746d287fdf12750f07d984f",
+  "gift": [],
+  "discount": null,
+  "cashback": null,
+  "free_shipping": false,
+  "dimensions": {
+   "height": 27,
+   "length": 5.5,
+   "width": 40,
+   "weight": 2.22
+  },
+  "price_with_price_tag": 300,
+  "disabled": false,
+  "status": "COMPLETED",
+  "product_code": "7004206",
+  "pricing": {
+   "final_price": 300,
+   "base_price": null,
+   "price_source": "base",
+   "valid_until": null,
+   "final_price_with_no_gift": null,
+   "promocode": null
+  },
+  "own_stock": false,
+  "indexable": true,
+  "express_delivery_eligible": true
+ },
+ {
+  "_id": "6b11d92c858c9e9112f6e4d2",
+  "name": {
+   "ka": "ARCTIC Liquid Freezer III Pro 420 A-RGB პროცესორის თხევადი გაგრილების სისტემა ACFRE00185A",
+   "en": "ARCTIC Liquid Freezer III Pro 420 A-RGB All-in-One CPU Liquid Cooler ACFRE00185A"
+  },
+  "code": "173187",
+  "model": "ACFRE00185A",
+  "quantity": 2,
+  "section": "636a8f619c38197cb14bcbcf",
+  "category": "61026bc7294ddda554f4cafe",
+  "sub_category": "6102776cee2a1b00155f8b78",
+  "additional_sections": "",
+  "additional_categories": "",
+  "additional_sub_categories": "",
+  "brand": "61910d1be103f47eea219827",
+  "gift": [],
+  "free_shipping": false,
+  "dimensions": {
+   "height": 15.8,
+   "length": 32.800000000000004,
+   "width": 44.7,
+   "weight": 2.982
+  },
+  "price_with_price_tag": 322,
+  "disabled": false,
+  "status": "COMPLETED",
+  "product_code": "4263270",
+  "pricing": {
+   "final_price": 322,
+   "base_price": null,
+   "price_source": "base",
+   "valid_until": null,
+   "final_price_with_no_gift": null,
+   "promocode": null
+  },
+  "own_stock": false,
+  "indexable": true,
+  "express_delivery_eligible": true
+ }
+]

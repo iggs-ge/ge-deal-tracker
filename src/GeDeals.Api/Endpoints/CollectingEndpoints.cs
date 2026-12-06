@@ -78,10 +78,10 @@ internal static class CollectingEndpoints
         if (same is not null)
             return Results.Ok(same.ToDto());
         if (!queue.ReadsSites)
-            return Results.Problem("The app was started without reading any site.", statusCode: StatusCodes.Status409Conflict);
+            return Validation.Conflict("readingOff", "The app was started without reading any site.");
         var estimate = await checks.EstimateAsync(query, ct);
         if (estimate.Pages == 0)
-            return Results.Problem("No site can be read for this now.", statusCode: StatusCodes.Status409Conflict);
+            return Validation.Conflict("noSite", "No site can be read for this now.");
 
         var now = clock.GetUtcNow();
         var added = new LiveCheck
@@ -121,9 +121,9 @@ internal static class CollectingEndpoints
         if (await db.LiveChecks.AsNoTracking().SingleOrDefaultAsync(c => c.Id == id, ct) is not { } check)
             return Results.NotFound();
         if (check.Status is LiveCheckStatus.Queued or LiveCheckStatus.Running)
-            return Results.Problem("The check is still running. Try again when it is done.", statusCode: StatusCodes.Status409Conflict);
+            return Validation.Conflict("checkRunning", "The check is still running. Try again when it is done.");
         if (await checks.KeepAsync(id, input.RefreshMinutes, input.Alerts, ct) is null)
-            return Results.Problem("The results are no longer there. Check again.", statusCode: StatusCodes.Status409Conflict);
+            return Validation.Conflict("resultsGone", "The results are no longer there. Check again.");
         // Its listings are in the history now and need advice. The target is evaluated with them.
         queue.Add(new Job(JobKind.Recompute, Category: (await CategoryTree.LoadAsync(db, ct)).Nodes[check.CategoryCode].Category));
         db.ChangeTracker.Clear();
@@ -132,12 +132,14 @@ internal static class CollectingEndpoints
 
     // ---- export ----
 
-    private static async Task<IResult> ExportAsync(string name, DateOnly? from, DateOnly? to, string? category, AppDbContext db, TimeProvider clock, CancellationToken ct)
+    private static async Task<IResult> ExportAsync(string name, DateOnly? from, DateOnly? to, string? category, bool? tracked, AppDbContext db, TimeProvider clock, CancellationToken ct)
     {
         if (!AnalyticsViews.DayColumns.TryGetValue(name, out var day))
             return Results.NotFound();
         var check = new Validation();
         check.Category(category = string.IsNullOrEmpty(category) ? null : category);
+        check.Check(category is null || !AnalyticsViews.ShopViews.Contains(name), "category", "Shops have other kinds. Save all of them.");
+        check.Check(tracked != true || AnalyticsViews.ShopViews.Contains(name), "tracked", "Only goods of shops are followed.");
         var last = to ?? TbilisiTime.Today(clock);
         var first = from ?? last.AddDays(1 - ExportDays);
         check.Check(first <= last, "from", "The first day is after the last day.");
@@ -150,7 +152,8 @@ internal static class CollectingEndpoints
             .ToListAsync(ct);
         var cells = columns.Select(c => c.IsText ? $"{Safe(c.Name)} as {c.Name}" : c.Name);
         var sql = $"copy (select {string.Join(", ", cells)} from {AnalyticsViews.Schema}.{name} where {day} between '{first:yyyy-MM-dd}' and '{last:yyyy-MM-dd}'"
-            + (category is null ? "" : $" and category = '{category}'") + $" order by {day}, 1) to stdout (format csv, header)";
+            + (category is null ? "" : $" and category = '{category}'")
+            + (tracked == true ? " and product_id in (select product_id from shop_targets)" : "") + $" order by {day}, 1) to stdout (format csv, header)";
 
         var connection = (NpgsqlConnection)db.Database.GetDbConnection();
         return Results.Stream(async stream =>

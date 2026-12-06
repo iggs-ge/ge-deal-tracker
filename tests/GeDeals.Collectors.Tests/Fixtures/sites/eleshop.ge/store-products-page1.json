@@ -1,0 +1,357 @@
+[
+ {
+  "id": 4415,
+  "name": "მაგიდის ეპოქსიდი ღრმა დასხმა 2+1",
+  "slug": "%e1%83%9b%e1%83%90%e1%83%92%e1%83%98%e1%83%93%e1%83%98%e1%83%a1-%e1%83%94%e1%83%9e%e1%83%9d%e1%83%a5%e1%83%a1%e1%83%98%e1%83%93%e1%83%98-%e1%83%a6%e1%83%a0%e1%83%9b%e1%83%90-%e1%83%93%e1%83%90",
+  "parent": 0,
+  "type": "simple",
+  "variation": "",
+  "permalink": "https://eleshop.ge/product/%e1%83%9b%e1%83%90%e1%83%92%e1%83%98%e1%83%93%e1%83%98%e1%83%a1-%e1%83%94%e1%83%9e%e1%83%9d%e1%83%a5%e1%83%a1%e1%83%98%e1%83%93%e1%83%98-%e1%83%a6%e1%83%a0%e1%83%9b%e1%83%90-%e1%83%93%e1%83%90/",
+  "sku": "",
+  "on_sale": true,
+  "prices": {
+   "price": "3400",
+   "regular_price": "4000",
+   "sale_price": "3400",
+   "price_range": null,
+   "currency_code": "GEL",
+   "currency_symbol": "₾",
+   "currency_minor_unit": 2,
+   "currency_decimal_separator": ",",
+   "currency_thousand_separator": " ",
+   "currency_prefix": "",
+   "currency_suffix": " ₾"
+  },
+  "categories": [
+   {
+    "id": 300,
+    "name": "მაგიდის და დეკორატიული ეპოქსიდი",
+    "slug": "epoxies",
+    "link": "https://eleshop.ge/product-category/epoxies/"
+   }
+  ],
+  "tags": [],
+  "brands": [],
+  "attributes": [],
+  "variations": [],
+  "grouped_products": [],
+  "has_options": false,
+  "is_purchasable": true,
+  "is_in_stock": true,
+  "is_on_backorder": false,
+  "low_stock_remaining": null,
+  "stock_availability": {
+   "text": "",
+   "class": "in-stock"
+  },
+  "sold_individually": false
+ },
+ {
+  "id": 4411,
+  "name": "ნაკეთობის ეპოქსიდი 3+1",
+  "slug": "4411",
+  "parent": 0,
+  "type": "simple",
+  "variation": "",
+  "permalink": "https://eleshop.ge/product/4411/",
+  "sku": "",
+  "on_sale": false,
+  "prices": {
+   "price": "3500",
+   "regular_price": "3500",
+   "sale_price": "3500",
+   "price_range": null,
+   "currency_code": "GEL",
+   "currency_symbol": "₾",
+   "currency_minor_unit": 2,
+   "currency_decimal_separator": ",",
+   "currency_thousand_separator": " ",
+   "currency_prefix": "",
+   "currency_suffix": " ₾"
+  },
+  "categories": [
+   {
+    "id": 300,
+    "name": "მაგიდის და დეკორატიული ეპოქსიდი",
+    "slug": "epoxies",
+    "link": "https://eleshop.ge/product-category/epoxies/"
+   }
+  ],
+  "tags": [],
+  "brands": [],
+  "attributes": [],
+  "variations": [],
+  "grouped_products": [],
+  "has_options": false,
+  "is_purchasable": true,
+  "is_in_stock": true,
+  "is_on_backorder": false,
+  "low_stock_remaining": null,
+  "stock_availability": {
+   "text": "",
+   "class": "in-stock"
+  },
+  "sold_individually": false
+ },
+ {
+  "id": 4409,
+  "name": "ეპოქსიდი ღრმა დასხმისთვის 3+1",
+  "slug": "%e1%83%94%e1%83%9e%e1%83%9d%e1%83%a5%e1%83%a1%e1%83%98%e1%83%93%e1%83%98-%e1%83%a6%e1%83%a0%e1%83%9b%e1%83%90-%e1%83%93%e1%83%90%e1%83%a1%e1%83%ae%e1%83%9b%e1%83%98%e1%83%a1%e1%83%97%e1%83%95%e1%83%98",
+  "parent": 0,
+  "type": "simple",
+  "variation": "",
+  "permalink": "https://eleshop.ge/product/%e1%83%94%e1%83%9e%e1%83%9d%e1%83%a5%e1%83%a1%e1%83%98%e1%83%93%e1%83%98-%e1%83%a6%e1%83%a0%e1%83%9b%e1%83%90-%e1%83%93%e1%83%90%e1%83%a1%e1%83%ae%e1%83%9b%e1%83%98%e1%83%a1%e1%83%97%e1%83%95%e1%83%98/",
+  "sku": "",
+  "on_sale": false,
+  "prices": {
+   "price": "3700",
+   "regular_price": "3700",
+   "sale_price": "3700",
+   "price_range": null,
+   "currency_code": "GEL",
+   "currency_symbol": "₾",
+   "currency_minor_unit": 2,
+   "currency_decimal_separator": ",",
+   "currency_thousand_separator": " ",
+   "currency_prefix": "",
+   "currency_suffix": " ₾"
+  },
+  "categories": [
+   {
+    "id": 300,
+    "name": "მაგიდის და დეკორატიული ეპოქსიდი",
+    "slug": "epoxies",
+    "link": "https://eleshop.ge/product-category/epoxies/"
+   }
+  ],
+  "tags": [],
+  "brands": [],
+  "attributes": [],
+  "variations": [],
+  "grouped_products": [],
+  "has_options": false,
+  "is_purchasable": true,
+  "is_in_stock": true,
+  "is_on_backorder": false,
+  "low_stock_remaining": null,
+  "stock_availability": {
+   "text": "",
+   "class": "in-stock"
+  },
+  "sold_individually": false
+ },
+ {
+  "id": 4394,
+  "name": "ჭკვიანი საკეტი წინამხრიდან წყალგაუმტარი Z23",
+  "slug": "%e1%83%ad%e1%83%99%e1%83%95%e1%83%98%e1%83%90%e1%83%9c%e1%83%98-%e1%83%a1%e1%83%90%e1%83%99%e1%83%94%e1%83%a2%e1%83%98-%e1%83%ac%e1%83%98%e1%83%9c%e1%83%90%e1%83%9b%e1%83%ae%e1%83%a0%e1%83%98%e1%83%93",
+  "parent": 0,
+  "type": "simple",
+  "variation": "",
+  "permalink": "https://eleshop.ge/product/%e1%83%ad%e1%83%99%e1%83%95%e1%83%98%e1%83%90%e1%83%9c%e1%83%98-%e1%83%a1%e1%83%90%e1%83%99%e1%83%94%e1%83%a2%e1%83%98-%e1%83%ac%e1%83%98%e1%83%9c%e1%83%90%e1%83%9b%e1%83%ae%e1%83%a0%e1%83%98%e1%83%93/",
+  "sku": "",
+  "on_sale": false,
+  "prices": {
+   "price": "30000",
+   "regular_price": "30000",
+   "sale_price": "30000",
+   "price_range": null,
+   "currency_code": "GEL",
+   "currency_symbol": "₾",
+   "currency_minor_unit": 2,
+   "currency_decimal_separator": ",",
+   "currency_thousand_separator": " ",
+   "currency_prefix": "",
+   "currency_suffix": " ₾"
+  },
+  "categories": [
+   {
+    "id": 311,
+    "name": "ჭკვიანი საკეტები",
+    "slug": "smartlock",
+    "link": "https://eleshop.ge/product-category/smartlock/"
+   }
+  ],
+  "tags": [],
+  "brands": [],
+  "attributes": [],
+  "variations": [],
+  "grouped_products": [],
+  "has_options": false,
+  "is_purchasable": true,
+  "is_in_stock": true,
+  "is_on_backorder": false,
+  "low_stock_remaining": null,
+  "stock_availability": {
+   "text": "",
+   "class": "in-stock"
+  },
+  "sold_individually": false
+ },
+ {
+  "id": 4392,
+  "name": "ჭკვიანი საკეტი წყალგაუმტარი A112",
+  "slug": "%e1%83%ad%e1%83%99%e1%83%95%e1%83%98%e1%83%90%e1%83%9c%e1%83%98-%e1%83%a1%e1%83%90%e1%83%99%e1%83%94%e1%83%a2%e1%83%98-%e1%83%ac%e1%83%a7%e1%83%90%e1%83%9a%e1%83%92%e1%83%90%e1%83%a3%e1%83%9b%e1%83%a2",
+  "parent": 0,
+  "type": "simple",
+  "variation": "",
+  "permalink": "https://eleshop.ge/product/%e1%83%ad%e1%83%99%e1%83%95%e1%83%98%e1%83%90%e1%83%9c%e1%83%98-%e1%83%a1%e1%83%90%e1%83%99%e1%83%94%e1%83%a2%e1%83%98-%e1%83%ac%e1%83%a7%e1%83%90%e1%83%9a%e1%83%92%e1%83%90%e1%83%a3%e1%83%9b%e1%83%a2/",
+  "sku": "",
+  "on_sale": false,
+  "prices": {
+   "price": "55000",
+   "regular_price": "55000",
+   "sale_price": "55000",
+   "price_range": null,
+   "currency_code": "GEL",
+   "currency_symbol": "₾",
+   "currency_minor_unit": 2,
+   "currency_decimal_separator": ",",
+   "currency_thousand_separator": " ",
+   "currency_prefix": "",
+   "currency_suffix": " ₾"
+  },
+  "categories": [
+   {
+    "id": 311,
+    "name": "ჭკვიანი საკეტები",
+    "slug": "smartlock",
+    "link": "https://eleshop.ge/product-category/smartlock/"
+   }
+  ],
+  "tags": [],
+  "brands": [],
+  "attributes": [],
+  "variations": [],
+  "grouped_products": [],
+  "has_options": false,
+  "is_purchasable": true,
+  "is_in_stock": true,
+  "is_on_backorder": false,
+  "low_stock_remaining": null,
+  "stock_availability": {
+   "text": "",
+   "class": "in-stock"
+  },
+  "sold_individually": false
+ },
+ {
+  "id": 4359,
+  "name": "თვითსწორებადის გასატანი შპატელი ღეროთი",
+  "slug": "%e1%83%97%e1%83%95%e1%83%98%e1%83%97%e1%83%a1%e1%83%ac%e1%83%9d%e1%83%a0%e1%83%94%e1%83%91%e1%83%90%e1%83%93%e1%83%98%e1%83%a1-%e1%83%92%e1%83%90%e1%83%a1%e1%83%90%e1%83%a2%e1%83%90%e1%83%9c-2",
+  "parent": 0,
+  "type": "simple",
+  "variation": "",
+  "permalink": "https://eleshop.ge/product/%e1%83%97%e1%83%95%e1%83%98%e1%83%97%e1%83%a1%e1%83%ac%e1%83%9d%e1%83%a0%e1%83%94%e1%83%91%e1%83%90%e1%83%93%e1%83%98%e1%83%a1-%e1%83%92%e1%83%90%e1%83%a1%e1%83%90%e1%83%a2%e1%83%90%e1%83%9c-2/",
+  "sku": "",
+  "on_sale": false,
+  "prices": {
+   "price": "0",
+   "regular_price": "0",
+   "sale_price": "0",
+   "price_range": null,
+   "currency_code": "GEL",
+   "currency_symbol": "₾",
+   "currency_minor_unit": 2,
+   "currency_decimal_separator": ",",
+   "currency_thousand_separator": " ",
+   "currency_prefix": "",
+   "currency_suffix": " ₾"
+  },
+  "categories": [],
+  "tags": [],
+  "brands": [],
+  "attributes": [],
+  "variations": [],
+  "grouped_products": [],
+  "has_options": false,
+  "is_purchasable": false,
+  "is_in_stock": true,
+  "is_on_backorder": false,
+  "low_stock_remaining": null,
+  "stock_availability": {
+   "text": "",
+   "class": "in-stock"
+  },
+  "sold_individually": false
+ },
+ {
+  "id": 4357,
+  "name": "თვითსწორებადის გასატანი შპატელი",
+  "slug": "%e1%83%97%e1%83%95%e1%83%98%e1%83%97%e1%83%a1%e1%83%ac%e1%83%9d%e1%83%a0%e1%83%94%e1%83%91%e1%83%90%e1%83%93%e1%83%98%e1%83%a1-%e1%83%92%e1%83%90%e1%83%a1%e1%83%90%e1%83%a2%e1%83%90%e1%83%9c%e1%83%98",
+  "parent": 0,
+  "type": "simple",
+  "variation": "",
+  "permalink": "https://eleshop.ge/product/%e1%83%97%e1%83%95%e1%83%98%e1%83%97%e1%83%a1%e1%83%ac%e1%83%9d%e1%83%a0%e1%83%94%e1%83%91%e1%83%90%e1%83%93%e1%83%98%e1%83%a1-%e1%83%92%e1%83%90%e1%83%a1%e1%83%90%e1%83%a2%e1%83%90%e1%83%9c%e1%83%98/",
+  "sku": "",
+  "on_sale": false,
+  "prices": {
+   "price": "0",
+   "regular_price": "0",
+   "sale_price": "0",
+   "price_range": null,
+   "currency_code": "GEL",
+   "currency_symbol": "₾",
+   "currency_minor_unit": 2,
+   "currency_decimal_separator": ",",
+   "currency_thousand_separator": " ",
+   "currency_prefix": "",
+   "currency_suffix": " ₾"
+  },
+  "categories": [],
+  "tags": [],
+  "brands": [],
+  "attributes": [],
+  "variations": [],
+  "grouped_products": [],
+  "has_options": false,
+  "is_purchasable": false,
+  "is_in_stock": true,
+  "is_on_backorder": false,
+  "low_stock_remaining": null,
+  "stock_availability": {
+   "text": "",
+   "class": "in-stock"
+  },
+  "sold_individually": false
+ },
+ {
+  "id": 4355,
+  "name": "როლიკი2106",
+  "slug": "%e1%83%a0%e1%83%9d%e1%83%9a%e1%83%98%e1%83%99%e1%83%982106",
+  "parent": 0,
+  "type": "simple",
+  "variation": "",
+  "permalink": "https://eleshop.ge/product/%e1%83%a0%e1%83%9d%e1%83%9a%e1%83%98%e1%83%99%e1%83%982106/",
+  "sku": "",
+  "on_sale": false,
+  "prices": {
+   "price": "0",
+   "regular_price": "0",
+   "sale_price": "0",
+   "price_range": null,
+   "currency_code": "GEL",
+   "currency_symbol": "₾",
+   "currency_minor_unit": 2,
+   "currency_decimal_separator": ",",
+   "currency_thousand_separator": " ",
+   "currency_prefix": "",
+   "currency_suffix": " ₾"
+  },
+  "categories": [],
+  "tags": [],
+  "brands": [],
+  "attributes": [],
+  "variations": [],
+  "grouped_products": [],
+  "has_options": false,
+  "is_purchasable": false,
+  "is_in_stock": true,
+  "is_on_backorder": false,
+  "low_stock_remaining": null,
+  "stock_availability": {
+   "text": "",
+   "class": "in-stock"
+  },
+  "sold_individually": false
+ }
+]

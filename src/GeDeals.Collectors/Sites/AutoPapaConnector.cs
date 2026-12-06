@@ -61,6 +61,10 @@ internal sealed partial class AutoPapaConnector : ISiteConnector
         return new SitePage(items, pages, int.TryParse(Total().Match(body).Groups[1].Value, CultureInfo.InvariantCulture, out var total) ? total : null);
     }
 
+    /// <summary>The only site whose link comes from the page itself.</summary>
+    public JsonObject? ReadPageItem(JsonObject source) => Link().IsMatch(source["url"].Text() ?? "") && source["url"].Text()!.EndsWith($"/{source["id"].Text()}", StringComparison.Ordinal)
+        ? Scrubber.Keep(source, Fields) : throw new FormatException("The link is not one of the site.");
+
     public ListingDraft? Normalize(JsonObject item, SiteCatalog catalog)
     {
         var make = MyPartsConnector.MakeName(item.At("brand", "name").Text());
@@ -101,6 +105,9 @@ internal sealed partial class AutoPapaConnector : ISiteConnector
             Options = options,
         };
     }
+
+    [GeneratedRegex(@"^https://autopapa\.ge/[\w%.-]+(/[\w%.-]+)*\z")]
+    private static partial Regex Link();
 
     [GeneratedRegex("""<script type="application/ld\+json">(.*?)</script>""", RegexOptions.Singleline)]
     private static partial Regex JsonLd();

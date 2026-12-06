@@ -170,7 +170,7 @@ internal static partial class Grouping
         return new GroupKey(
             Family(a.Make, a.Model, a.Fuel, Number(engine), a.Gearbox, a.CustomsCleared?.ToString(), a.RightHandDrive is true ? "right" : "left"),
             a.Year,
-            Name($"{a.Make!.Trim()} {a.Model!.Trim()} {a.Year}", engine is null ? null : Number(engine) + " l", a.Fuel, a.Gearbox,
+            Name($"{a.Make!.Trim()} {a.Model!.Trim()} {a.Year}", engine is null ? null : Number(engine) + " l", Label("fuel", a.Fuel), Label("gearbox", a.Gearbox),
                 a.CustomsCleared switch { true => "customs cleared", false => "customs not cleared", null => null }, a.RightHandDrive is true ? "right-hand drive" : null),
             null,
             new ListingAttributes
@@ -347,6 +347,11 @@ internal static partial class Grouping
 
     private static string Name(params string?[] parts) =>
         string.Join(", ", parts.Where(p => !string.IsNullOrWhiteSpace(p)).Select(p => p!.Trim().Replace('_', ' ')));
+
+    /// <summary>The word that the details of a car show: "CVT" for "variator".</summary>
+    private static string? Label(string field, string? value) =>
+        CategoryCatalog.Get(Categories.Cars).Fields.Single(f => f.Key == field).Options!.FirstOrDefault(o => o.Value == value)?.Label is not { } label ? value
+        : label.All(char.IsUpper) ? label : label.ToLowerInvariant();
 
     private static string? Number(decimal? value) => value?.ToString("0.##", CultureInfo.InvariantCulture);
 

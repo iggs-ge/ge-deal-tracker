@@ -24,6 +24,17 @@ export function useFilterParams() {
   }
 }
 
+/** A value that follows after a short pause, so typing does not ask for each letter. */
+export function useLater<T>(value: T, wait = 400): T {
+  const text = JSON.stringify(value)
+  const [later, setLater] = useState(text)
+  useEffect(() => {
+    const timer = setTimeout(() => setLater(text), wait)
+    return () => clearTimeout(timer)
+  }, [text, wait])
+  return JSON.parse(later) as T
+}
+
 /** A text field bound to an address value: typing stays immediate, the address follows after a short pause. */
 export function useDraft<T extends string | number | null>(value: T, commit: (value: T) => void): [T, (value: T) => void] {
   const [draft, setDraft] = useState(value)

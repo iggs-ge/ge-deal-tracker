@@ -26,6 +26,7 @@ public static class FocusFilters
                 FieldType.Range => InRange(field.Key == "area" ? listing.AreaM2 : Number(attributes, field.Key), filter),
                 FieldType.Text => SearchText.Of(listing) is var text && SearchText.Words(filter.Contains).All(text.Contains),
                 FieldType.Bool => attributes.TryGetProperty(field.Key, out var flag) && flag.GetBoolean() == filter.Is,
+                _ when field.Key == "city" => listing.City is { } city && filter.In!.Select(SearchText.Normalize).Contains(SearchText.Normalize(city)),
                 _ => Text(listing, attributes, field.Key) is { } text
                      && filter.In!.Contains(text, StringComparer.OrdinalIgnoreCase),
             };
@@ -82,7 +83,6 @@ public static class FocusFilters
 
     private static string? Text(Listing listing, JsonElement attributes, string key) => key switch
     {
-        "city" => listing.City,
         "sellerType" => listing.SellerType.ToString(),
         _ => attributes.TryGetProperty(key, out var value) ? value.GetString() : null,
     };

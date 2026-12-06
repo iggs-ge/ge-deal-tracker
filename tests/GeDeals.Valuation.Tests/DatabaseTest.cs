@@ -23,7 +23,7 @@ public abstract class DatabaseTest(TestDatabase database) : IClassFixture<TestDa
         await db.Database.ExecuteSqlRawAsync(
             """
             TRUNCATE listings, product_groups, products, rules, focus_targets, alerts, collection_runs, cost_profiles, settings, exchange_rates, catalog_options,
-                live_checks, own_prices, deal_checks, external_facts, source_categories, sources, source_usage CASCADE
+                live_checks, own_prices, deal_checks, external_facts, source_categories, sources, source_usage, shop_products, niches, niche_marks CASCADE
             """);
         if (!await db.CategoryNodes.AnyAsync())
             db.AddRange(CategorySeed.Flatten().Select(n => n.Node));

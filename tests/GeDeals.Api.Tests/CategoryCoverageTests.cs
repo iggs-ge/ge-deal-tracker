@@ -59,7 +59,7 @@ public class CategoryCoverageTests(TestDatabase database) : IClassFixture<TestDa
     private Listing Item(string code, double daysAgo, ListingStatus status = ListingStatus.Active) => new()
     {
         SourceCode = SourceCodes.SsGe, ExternalId = $"{++_ids}", Url = "https://example.test/", Title = "x", Category = Categories.RealEstate,
-        CategoryCode = code, Status = status, DealType = DealType.Sale, FirstSeen = Now.AddDays(-daysAgo), LastSeen = Now.AddDays(-daysAgo),
+        CategoryCode = code, Status = status, DealType = DealType.Sale, FirstSeen = Now.AddDays(-daysAgo), LastSeen = Now.AddDays(-daysAgo), MarketSeenAt = Now.AddDays(-daysAgo),
     };
 
     private static CollectionRun Run(
@@ -130,7 +130,7 @@ public class CategoryCoverageTests(TestDatabase database) : IClassFixture<TestDa
 
         var chairs = nodes.Single(n => n.Code == "chairs");
         Assert.Equal((Categories.General, ItemSize.Medium, MarketSight.NotYet, 0, true), (chairs.Category, chairs.Size, chairs.Sight, chairs.ListingCount, chairs.RotationEnabled));
-        Assert.Equal(new CategorySiteDto(SourceCodes.MyMarket, SourceHealth.Blocked, false, 0, null, null, null, null, null, null, null), chairs.Sites.Single(s => s.SourceCode == SourceCodes.MyMarket));
+        Assert.Equal(new CategorySiteDto(SourceCodes.MyMarket, SourceHealth.Blocked, false, 0, null, null, null, null, null, null, null, null), chairs.Sites.Single(s => s.SourceCode == SourceCodes.MyMarket));
         Assert.Equal([SourceCodes.MyMarket, SourceCodes.Gancxadebebi], chairs.Sites.Select(s => s.SourceCode));
         Assert.True(nodes.Single(n => n.Code == "phones").Sites.Single(s => s.SourceCode == SourceCodes.MyMarket).CategoryKnown);
     }
@@ -208,10 +208,10 @@ public class CategoryCoverageTests(TestDatabase database) : IClassFixture<TestDa
         await ChangeAsync(SourceCodes.SsGe, "kerdzo-saxli",
             c => (c.TotalPages, c.TotalCount, c.PassStartedAt, c.LastFullPassAt) = (20, 320, Now.AddDays(-9), Now.AddDays(-1)));
         // 2 pages a day, one of them the newest page, and six categories take turns.
-        Assert.Equal(new CategorySiteDto(SourceCodes.SsGe, SourceHealth.NeverRun, true, 30, 100, 1600, 30, 600, null, null, null), await SsGeAsync("flats"));
-        Assert.Equal(new CategorySiteDto(SourceCodes.SsGe, SourceHealth.NeverRun, true, 20, 20, 320, 100, 120, null, Now.AddDays(-1), null), await SsGeAsync("houses"));
+        Assert.Equal(new CategorySiteDto(SourceCodes.SsGe, SourceHealth.NeverRun, true, 30, 100, 1600, 30, 600, null, null, null, null), await SsGeAsync("flats"));
+        Assert.Equal(new CategorySiteDto(SourceCodes.SsGe, SourceHealth.NeverRun, true, 20, 20, 320, 100, 120, null, null, Now.AddDays(-1), null), await SsGeAsync("houses"));
         // The others were never read, so nobody knows how long everything is.
-        Assert.Equal(new CategorySiteDto(SourceCodes.SsGe, SourceHealth.NeverRun, true, 50, null, null, null, null, null, null, null), await SsGeAsync("real-estate"));
+        Assert.Equal(new CategorySiteDto(SourceCodes.SsGe, SourceHealth.NeverRun, true, 50, null, null, null, null, null, null, null, null), await SsGeAsync("real-estate"));
 
         await ChangeAsync(SourceCodes.SsGe, "kerdzo-saxli", c => (c.PassStartedAt, c.NextPage) = (Now, 3)); // the next pass
         Assert.Equal((2, 10m), (await SsGeAsync("houses")) is var again ? (again.PagesCovered, again.Percent!.Value) : default);

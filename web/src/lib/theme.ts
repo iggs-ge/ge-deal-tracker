@@ -7,10 +7,11 @@ function savedTheme(): Theme {
   return saved === 'light' || saved === 'dark' ? saved : 'system'
 }
 
-/** Colors follow `color-scheme` (see index.css), so one attribute switches everything. */
-export function applyTheme(theme: Theme = savedTheme()) {
-  if (theme === 'system') delete document.documentElement.dataset.theme
-  else document.documentElement.dataset.theme = theme
+declare global {
+  interface Window {
+    /** public/theme.js. It runs before everything else and is not there in tests. */
+    applyTheme?: () => void
+  }
 }
 
 export function useTheme() {
@@ -19,7 +20,7 @@ export function useTheme() {
     theme,
     setTheme(next: Theme) {
       localStorage.setItem('theme', next)
-      applyTheme(next)
+      window.applyTheme?.()
       setTheme(next)
     },
   }

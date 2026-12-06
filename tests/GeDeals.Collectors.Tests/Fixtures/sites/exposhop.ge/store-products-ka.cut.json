@@ -1,0 +1,806 @@
+[
+ {
+  "id": 45072,
+  "name": "მატრასი Vefer Blum 03 180×200 სმ",
+  "slug": "mattress-vefer-blum-03-180x200",
+  "parent": 0,
+  "type": "simple",
+  "variation": "",
+  "permalink": "https://exposhop.ge/product/mattress-vefer-blum-03-180x200/",
+  "sku": "EXP-BLUM03-180200",
+  "on_sale": true,
+  "prices": {
+   "price": "662000",
+   "regular_price": "930000",
+   "sale_price": "662000",
+   "price_range": null,
+   "currency_code": "GEL",
+   "currency_symbol": "₾",
+   "currency_minor_unit": 2,
+   "currency_decimal_separator": ",",
+   "currency_thousand_separator": "",
+   "currency_prefix": "",
+   "currency_suffix": " ₾"
+  },
+  "average_rating": "0",
+  "review_count": 0,
+  "categories": [
+   {
+    "id": 7299,
+    "name": "ბელორუსული მატრასები",
+    "link": "https://exposhop.ge/product-category/sawoli-1/matrasebi/belorusuli-matrasebi/"
+   },
+   {
+    "id": 991,
+    "name": "მატრასები",
+    "link": "https://exposhop.ge/product-category/sawoli-1/matrasebi/"
+   },
+   {
+    "id": 993,
+    "name": "ორთოპედიული მატრასები",
+    "link": "https://exposhop.ge/product-category/sawoli-1/matrasebi/ortopediuli-matrasebi/"
+   },
+   {
+    "id": 7297,
+    "name": "ორთოპედიული მატრასი 180×200",
+    "link": "https://exposhop.ge/product-category/sawoli-1/matrasebi/ortopediuli-matrasebi/ortopediuli-matrasi-180x200/"
+   },
+   {
+    "id": 4563,
+    "name": "ორსაწოლიანი მატრასი",
+    "link": "https://exposhop.ge/product-category/sawoli-1/matrasebi/orsatsoliani-matrasi/"
+   },
+   {
+    "id": 6608,
+    "name": "უზამბარო მატრასი",
+    "link": "https://exposhop.ge/product-category/sawoli-1/matrasebi/uzambaro-matrasi/"
+   }
+  ],
+  "tags": [],
+  "brands": [],
+  "attributes": [
+   {
+    "id": 0,
+    "name": "Height",
+    "taxonomy": null,
+    "has_variations": false,
+    "terms": [
+     {
+      "id": 0,
+      "name": "22 см",
+      "slug": "22 см"
+     }
+    ]
+   },
+   {
+    "id": 0,
+    "name": "Type",
+    "taxonomy": null,
+    "has_variations": false,
+    "terms": [
+     {
+      "id": 0,
+      "name": "беспружинный",
+      "slug": "беспружинный"
+     }
+    ]
+   },
+   {
+    "id": 0,
+    "name": "Filler",
+    "taxonomy": null,
+    "has_variations": false,
+    "terms": [
+     {
+      "id": 0,
+      "name": "Memory Foam HD 60 кг/м³",
+      "slug": "Memory Foam HD 60 кг/м³"
+     }
+    ]
+   },
+   {
+    "id": 0,
+    "name": "Cover",
+    "taxonomy": null,
+    "has_variations": false,
+    "terms": [
+     {
+      "id": 0,
+      "name": "Clima — терморегулирующая ткань",
+      "slug": "Clima — терморегулирующая ткань"
+     }
+    ]
+   },
+   {
+    "id": 0,
+    "name": "Construction",
+    "taxonomy": null,
+    "has_variations": false,
+    "terms": [
+     {
+      "id": 0,
+      "name": "трёхслойная",
+      "slug": "трёхслойная"
+     }
+    ]
+   },
+   {
+    "id": 8,
+    "name": "საწოლის ზომა",
+    "taxonomy": "pa_sizes",
+    "has_variations": false,
+    "terms": [
+     {
+      "id": 5002,
+      "name": "180×200",
+      "slug": "180200"
+     }
+    ]
+   },
+   {
+    "id": 6,
+    "name": "მწარმოებელი",
+    "taxonomy": "pa_manufacturer",
+    "has_variations": false,
+    "terms": [
+     {
+      "id": 8099,
+      "name": "AMI Furniture",
+      "slug": "ami-furniture"
+     }
+    ]
+   },
+   {
+    "id": 48,
+    "name": "წარმოების ქვეყანა",
+    "taxonomy": "pa_country-of-origin",
+    "has_variations": false,
+    "terms": [
+     {
+      "id": 8043,
+      "name": "ბელარუსი",
+      "slug": "belarus"
+     }
+    ]
+   }
+  ],
+  "variations": [],
+  "grouped_products": [],
+  "has_options": false,
+  "is_purchasable": true,
+  "is_in_stock": true,
+  "is_on_backorder": false,
+  "low_stock_remaining": null,
+  "stock_availability": {
+   "text": "",
+   "class": "in-stock"
+  },
+  "sold_individually": false,
+  "weight": "",
+  "dimensions": {
+   "length": "",
+   "width": "",
+   "height": ""
+  },
+  "formatted_weight": "არ არის",
+  "formatted_dimensions": "არ არის",
+  "is_password_protected": false,
+  "extensions": {},
+  "_links": {
+   "self": [
+    {
+     "href": "https://exposhop.ge/wp-json/wc/store/v1/products/45072",
+     "targetHints": {
+      "allow": [
+       "GET"
+      ]
+     }
+    }
+   ],
+   "collection": [
+    {
+     "href": "https://exposhop.ge/wp-json/wc/store/v1/products"
+    }
+   ],
+   "related": [
+    {
+     "embeddable": true,
+     "href": "https://exposhop.ge/wp-json/wc/store/v1/products?related=45072&per_page=10"
+    }
+   ]
+  }
+ },
+ {
+  "id": 45069,
+  "name": "უამრესო მატრასი ბუნებრივი ლატექსით L1 — 90×200 სმ, საშუალო სიმტკიცე, მხარდაჭერის 3 ზონა",
+  "slug": "latex-mattress-l1-90x200",
+  "parent": 0,
+  "type": "simple",
+  "variation": "",
+  "permalink": "https://exposhop.ge/product/latex-mattress-l1-90x200/",
+  "sku": "EXP-MAT-L1-9020",
+  "on_sale": true,
+  "prices": {
+   "price": "165000",
+   "regular_price": "238000",
+   "sale_price": "165000",
+   "price_range": null,
+   "currency_code": "GEL",
+   "currency_symbol": "₾",
+   "currency_minor_unit": 2,
+   "currency_decimal_separator": ",",
+   "currency_thousand_separator": "",
+   "currency_prefix": "",
+   "currency_suffix": " ₾"
+  },
+  "average_rating": "0",
+  "review_count": 0,
+  "categories": [
+   {
+    "id": 4558,
+    "name": "ერთადგილიანი მატრასები",
+    "link": "https://exposhop.ge/product-category/sawoli-1/matrasebi/ertadgiliani-matrasebi/"
+   },
+   {
+    "id": 975,
+    "name": "ერთადგილიანი საწოლები",
+    "link": "https://exposhop.ge/product-category/ertadgiliani-sawolebi-2/"
+   },
+   {
+    "id": 991,
+    "name": "მატრასები",
+    "link": "https://exposhop.ge/product-category/sawoli-1/matrasebi/"
+   },
+   {
+    "id": 6608,
+    "name": "უზამბარო მატრასი",
+    "link": "https://exposhop.ge/product-category/sawoli-1/matrasebi/uzambaro-matrasi/"
+   }
+  ],
+  "tags": [],
+  "brands": [],
+  "attributes": [
+   {
+    "id": 0,
+    "name": "Height",
+    "taxonomy": null,
+    "has_variations": false,
+    "terms": [
+     {
+      "id": 0,
+      "name": "16 см",
+      "slug": "16 см"
+     }
+    ]
+   },
+   {
+    "id": 0,
+    "name": "Material",
+    "taxonomy": null,
+    "has_variations": false,
+    "terms": [
+     {
+      "id": 0,
+      "name": "Натуральный латекс",
+      "slug": "Натуральный латекс"
+     }
+    ]
+   },
+   {
+    "id": 0,
+    "name": "Cover material",
+    "taxonomy": null,
+    "has_variations": false,
+    "terms": [
+     {
+      "id": 0,
+      "name": "Хлопок и лён",
+      "slug": "Хлопок и лён"
+     }
+    ]
+   },
+   {
+    "id": 0,
+    "name": "Construction",
+    "taxonomy": null,
+    "has_variations": false,
+    "terms": [
+     {
+      "id": 0,
+      "name": "Беспружинный, двухсторонний симметричный",
+      "slug": "Беспружинный, двухсторонний симметричный"
+     }
+    ]
+   },
+   {
+    "id": 0,
+    "name": "Zones",
+    "taxonomy": null,
+    "has_variations": false,
+    "terms": [
+     {
+      "id": 0,
+      "name": "3 зоны поддержки",
+      "slug": "3 зоны поддержки"
+     }
+    ]
+   },
+   {
+    "id": 0,
+    "name": "Max load",
+    "taxonomy": null,
+    "has_variations": false,
+    "terms": [
+     {
+      "id": 0,
+      "name": "130 кг",
+      "slug": "130 кг"
+     }
+    ]
+   },
+   {
+    "id": 8,
+    "name": "საწოლის ზომა",
+    "taxonomy": "pa_sizes",
+    "has_variations": false,
+    "terms": [
+     {
+      "id": 5024,
+      "name": "90×200",
+      "slug": "90200"
+     }
+    ]
+   },
+   {
+    "id": 6,
+    "name": "მწარმოებელი",
+    "taxonomy": "pa_manufacturer",
+    "has_variations": false,
+    "terms": [
+     {
+      "id": 8099,
+      "name": "AMI Furniture",
+      "slug": "ami-furniture"
+     }
+    ]
+   },
+   {
+    "id": 48,
+    "name": "წარმოების ქვეყანა",
+    "taxonomy": "pa_country-of-origin",
+    "has_variations": false,
+    "terms": [
+     {
+      "id": 8043,
+      "name": "ბელარუსი",
+      "slug": "belarus"
+     }
+    ]
+   }
+  ],
+  "variations": [],
+  "grouped_products": [],
+  "has_options": false,
+  "is_purchasable": true,
+  "is_in_stock": true,
+  "is_on_backorder": false,
+  "low_stock_remaining": null,
+  "stock_availability": {
+   "text": "",
+   "class": "in-stock"
+  },
+  "sold_individually": false,
+  "weight": "",
+  "dimensions": {
+   "length": "",
+   "width": "",
+   "height": ""
+  },
+  "formatted_weight": "არ არის",
+  "formatted_dimensions": "არ არის",
+  "is_password_protected": false,
+  "extensions": {},
+  "_links": {
+   "self": [
+    {
+     "href": "https://exposhop.ge/wp-json/wc/store/v1/products/45069",
+     "targetHints": {
+      "allow": [
+       "GET"
+      ]
+     }
+    }
+   ],
+   "collection": [
+    {
+     "href": "https://exposhop.ge/wp-json/wc/store/v1/products"
+    }
+   ],
+   "related": [
+    {
+     "embeddable": true,
+     "href": "https://exposhop.ge/wp-json/wc/store/v1/products?related=45069&per_page=10"
+    }
+   ]
+  }
+ },
+ {
+  "id": 45072,
+  "name": "მატრასი Vefer Blum 03 180×200 სმ",
+  "slug": "mattress-vefer-blum-03-180x200",
+  "parent": 0,
+  "type": "simple",
+  "variation": "",
+  "permalink": "https://exposhop.ge/product/mattress-vefer-blum-03-180x200/",
+  "sku": "EXP-BLUM03-180200",
+  "on_sale": true,
+  "prices": {
+   "price": "662000",
+   "regular_price": "930000",
+   "sale_price": "662000",
+   "price_range": null,
+   "currency_code": "GEL",
+   "currency_symbol": "₾",
+   "currency_minor_unit": 2,
+   "currency_decimal_separator": ",",
+   "currency_thousand_separator": "",
+   "currency_prefix": "",
+   "currency_suffix": " ₾"
+  },
+  "average_rating": "0",
+  "review_count": 0,
+  "categories": [
+   {
+    "id": 7299,
+    "name": "ბელორუსული მატრასები",
+    "link": "https://exposhop.ge/product-category/sawoli-1/matrasebi/belorusuli-matrasebi/"
+   },
+   {
+    "id": 991,
+    "name": "მატრასები",
+    "link": "https://exposhop.ge/product-category/sawoli-1/matrasebi/"
+   },
+   {
+    "id": 993,
+    "name": "ორთოპედიული მატრასები",
+    "link": "https://exposhop.ge/product-category/sawoli-1/matrasebi/ortopediuli-matrasebi/"
+   },
+   {
+    "id": 7297,
+    "name": "ორთოპედიული მატრასი 180×200",
+    "link": "https://exposhop.ge/product-category/sawoli-1/matrasebi/ortopediuli-matrasebi/ortopediuli-matrasi-180x200/"
+   },
+   {
+    "id": 4563,
+    "name": "ორსაწოლიანი მატრასი",
+    "link": "https://exposhop.ge/product-category/sawoli-1/matrasebi/orsatsoliani-matrasi/"
+   },
+   {
+    "id": 6608,
+    "name": "უზამბარო მატრასი",
+    "link": "https://exposhop.ge/product-category/sawoli-1/matrasebi/uzambaro-matrasi/"
+   }
+  ],
+  "tags": [],
+  "brands": [],
+  "attributes": [
+   {
+    "id": 0,
+    "name": "Height",
+    "taxonomy": null,
+    "has_variations": false,
+    "terms": [
+     {
+      "id": 0,
+      "name": "22 см",
+      "slug": "22 см"
+     }
+    ]
+   },
+   {
+    "id": 0,
+    "name": "Type",
+    "taxonomy": null,
+    "has_variations": false,
+    "terms": [
+     {
+      "id": 0,
+      "name": "беспружинный",
+      "slug": "беспружинный"
+     }
+    ]
+   },
+   {
+    "id": 0,
+    "name": "Filler",
+    "taxonomy": null,
+    "has_variations": false,
+    "terms": [
+     {
+      "id": 0,
+      "name": "Memory Foam HD 60 кг/м³",
+      "slug": "Memory Foam HD 60 кг/м³"
+     }
+    ]
+   },
+   {
+    "id": 0,
+    "name": "Cover",
+    "taxonomy": null,
+    "has_variations": false,
+    "terms": [
+     {
+      "id": 0,
+      "name": "Clima — терморегулирующая ткань",
+      "slug": "Clima — терморегулирующая ткань"
+     }
+    ]
+   },
+   {
+    "id": 0,
+    "name": "Construction",
+    "taxonomy": null,
+    "has_variations": false,
+    "terms": [
+     {
+      "id": 0,
+      "name": "трёхслойная",
+      "slug": "трёхслойная"
+     }
+    ]
+   },
+   {
+    "id": 8,
+    "name": "საწოლის ზომა",
+    "taxonomy": "pa_sizes",
+    "has_variations": false,
+    "terms": [
+     {
+      "id": 5002,
+      "name": "180×200",
+      "slug": "180200"
+     }
+    ]
+   },
+   {
+    "id": 6,
+    "name": "მწარმოებელი",
+    "taxonomy": "pa_manufacturer",
+    "has_variations": false,
+    "terms": [
+     {
+      "id": 8099,
+      "name": "AMI Furniture",
+      "slug": "ami-furniture"
+     }
+    ]
+   },
+   {
+    "id": 48,
+    "name": "წარმოების ქვეყანა",
+    "taxonomy": "pa_country-of-origin",
+    "has_variations": false,
+    "terms": [
+     {
+      "id": 8043,
+      "name": "ბელარუსი",
+      "slug": "belarus"
+     }
+    ]
+   }
+  ],
+  "variations": [],
+  "grouped_products": [],
+  "has_options": false,
+  "is_purchasable": true,
+  "is_in_stock": true,
+  "is_on_backorder": false,
+  "low_stock_remaining": null,
+  "stock_availability": {
+   "text": "",
+   "class": "in-stock"
+  },
+  "sold_individually": false,
+  "weight": "",
+  "dimensions": {
+   "length": "",
+   "width": "",
+   "height": ""
+  },
+  "formatted_weight": "არ არის",
+  "formatted_dimensions": "არ არის",
+  "is_password_protected": false,
+  "extensions": {},
+  "_links": {
+   "self": [
+    {
+     "href": "https://exposhop.ge/wp-json/wc/store/v1/products/45072",
+     "targetHints": {
+      "allow": [
+       "GET"
+      ]
+     }
+    }
+   ],
+   "collection": [
+    {
+     "href": "https://exposhop.ge/wp-json/wc/store/v1/products"
+    }
+   ],
+   "related": [
+    {
+     "embeddable": true,
+     "href": "https://exposhop.ge/wp-json/wc/store/v1/products?related=45072&per_page=10"
+    }
+   ]
+  }
+ },
+ {
+  "id": 44734,
+  "name": "დივან-საწოლი ANRI",
+  "slug": "%e1%83%93%e1%83%98%e1%83%95%e1%83%90%e1%83%9c-%e1%83%a1%e1%83%90%e1%83%ac%e1%83%9d%e1%83%9a%e1%83%98-anri-%e1%83%99%e1%83%90%e1%83%9c%e1%83%98%e1%83%a1%e1%83%a4%e1%83%94%e1%83%a0%e1%83%98",
+  "parent": 0,
+  "type": "variable",
+  "variation": "",
+  "permalink": "https://exposhop.ge/product/%e1%83%93%e1%83%98%e1%83%95%e1%83%90%e1%83%9c-%e1%83%a1%e1%83%90%e1%83%ac%e1%83%9d%e1%83%9a%e1%83%98-anri-%e1%83%99%e1%83%90%e1%83%9c%e1%83%98%e1%83%a1%e1%83%a4%e1%83%94%e1%83%a0%e1%83%98/",
+  "sku": "",
+  "on_sale": false,
+  "prices": {
+   "price": "153000",
+   "regular_price": "153000",
+   "sale_price": "153000",
+   "price_range": null,
+   "currency_code": "GEL",
+   "currency_symbol": "₾",
+   "currency_minor_unit": 2,
+   "currency_decimal_separator": ",",
+   "currency_thousand_separator": "",
+   "currency_prefix": "",
+   "currency_suffix": " ₾"
+  },
+  "average_rating": "0",
+  "review_count": 0,
+  "categories": [
+   {
+    "id": 1001,
+    "name": "დივან-საწოლები",
+    "link": "https://exposhop.ge/product-category/divan-sawoli/"
+   },
+   {
+    "id": 999,
+    "name": "დივნები",
+    "link": "https://exposhop.ge/product-category/divnebi/"
+   }
+  ],
+  "tags": [],
+  "brands": [],
+  "attributes": [
+   {
+    "id": 6,
+    "name": "მწარმოებელი",
+    "taxonomy": "pa_manufacturer",
+    "has_variations": false,
+    "terms": [
+     {
+      "id": 8099,
+      "name": "AMI Furniture",
+      "slug": "ami-furniture"
+     }
+    ]
+   },
+   {
+    "id": 48,
+    "name": "წარმოების ქვეყანა",
+    "taxonomy": "pa_country-of-origin",
+    "has_variations": false,
+    "terms": [
+     {
+      "id": 8043,
+      "name": "ბელარუსი",
+      "slug": "belarus"
+     }
+    ]
+   },
+   {
+    "id": 17,
+    "name": "ფერი",
+    "taxonomy": "pa_peri",
+    "has_variations": true,
+    "terms": [
+     {
+      "id": 7024,
+      "name": "კრემისფერი",
+      "slug": "kremisferi"
+     },
+     {
+      "id": 7036,
+      "name": "ნაცრისფერი",
+      "slug": "nacrisferi"
+     }
+    ]
+   }
+  ],
+  "variations": [
+   {
+    "id": 46722,
+    "attributes": [
+     {
+      "name": "ფერი",
+      "value": "kremisferi"
+     }
+    ]
+   },
+   {
+    "id": 46725,
+    "attributes": [
+     {
+      "name": "ფერი",
+      "value": "blue"
+     }
+    ]
+   },
+   {
+    "id": 46728,
+    "attributes": [
+     {
+      "name": "ფერი",
+      "value": "nacrisferi"
+     }
+    ]
+   },
+   {
+    "id": 46731,
+    "attributes": [
+     {
+      "name": "ფერი",
+      "value": "teracote"
+     }
+    ]
+   }
+  ],
+  "grouped_products": [],
+  "has_options": true,
+  "is_purchasable": true,
+  "is_in_stock": true,
+  "is_on_backorder": false,
+  "low_stock_remaining": null,
+  "stock_availability": {
+   "text": "",
+   "class": "in-stock"
+  },
+  "sold_individually": false,
+  "weight": "",
+  "dimensions": {
+   "length": "",
+   "width": "",
+   "height": ""
+  },
+  "formatted_weight": "არ არის",
+  "formatted_dimensions": "არ არის",
+  "is_password_protected": false,
+  "extensions": {},
+  "_links": {
+   "self": [
+    {
+     "href": "https://exposhop.ge/wp-json/wc/store/v1/products/44734",
+     "targetHints": {
+      "allow": [
+       "GET"
+      ]
+     }
+    }
+   ],
+   "collection": [
+    {
+     "href": "https://exposhop.ge/wp-json/wc/store/v1/products"
+    }
+   ],
+   "related": [
+    {
+     "embeddable": true,
+     "href": "https://exposhop.ge/wp-json/wc/store/v1/products?related=44734&per_page=10"
+    }
+   ]
+  }
+ }
+]

@@ -1,0 +1,225 @@
+[
+ {
+  "id": 1345,
+  "name": "მასაჟის ქვები+გამაცხელებელი ჩემოდანი(16 ქვა)",
+  "parent": 0,
+  "type": "simple",
+  "variation": "",
+  "permalink": "https://nilu.ge/product/%e1%83%9b%e1%83%90%e1%83%a1%e1%83%90%e1%83%9f%e1%83%98%e1%83%a1-%e1%83%a5%e1%83%95%e1%83%94%e1%83%91%e1%83%98%e1%83%92%e1%83%90%e1%83%9b%e1%83%90%e1%83%aa%e1%83%ae%e1%83%94%e1%83%9a%e1%83%94%e1%83%91/",
+  "sku": "",
+  "on_sale": false,
+  "prices": {
+   "price": "18000",
+   "regular_price": "18000",
+   "sale_price": "18000",
+   "price_range": null,
+   "currency_code": "GEL",
+   "currency_symbol": "₾",
+   "currency_minor_unit": 2,
+   "currency_decimal_separator": ".",
+   "currency_thousand_separator": ",",
+   "currency_prefix": "",
+   "currency_suffix": " ₾"
+  },
+  "categories": [
+   {
+    "id": 94,
+    "name": "მასაჟი",
+    "slug": "%e1%83%9b%e1%83%90%e1%83%a1%e1%83%90%e1%83%9f%e1%83%98",
+    "link": "https://nilu.ge/product-category/%e1%83%9b%e1%83%90%e1%83%a1%e1%83%90%e1%83%9f%e1%83%98/"
+   },
+   {
+    "id": 97,
+    "name": "სპამასაჟის ქვები",
+    "slug": "%e1%83%a1%e1%83%9e%e1%83%90%e1%83%9b%e1%83%90%e1%83%a1%e1%83%90%e1%83%9f%e1%83%98%e1%83%a1-%e1%83%a5%e1%83%95%e1%83%94%e1%83%91%e1%83%98",
+    "link": "https://nilu.ge/product-category/%e1%83%9b%e1%83%90%e1%83%a1%e1%83%90%e1%83%9f%e1%83%98/%e1%83%a1%e1%83%9e%e1%83%90%e1%83%9b%e1%83%90%e1%83%a1%e1%83%90%e1%83%9f%e1%83%98%e1%83%a1-%e1%83%a5%e1%83%95%e1%83%94%e1%83%91%e1%83%98/"
+   }
+  ],
+  "tags": [],
+  "attributes": [],
+  "variations": [],
+  "has_options": false,
+  "is_purchasable": true,
+  "is_in_stock": true,
+  "is_on_backorder": false,
+  "low_stock_remaining": null,
+  "sold_individually": false,
+  "quantity_limit": 99
+ },
+ {
+  "id": 1301,
+  "name": "კოსმეტოლოგის ელექტრო სავარძელი",
+  "parent": 0,
+  "type": "simple",
+  "variation": "",
+  "permalink": "https://nilu.ge/product/%e1%83%99%e1%83%9d%e1%83%a1%e1%83%9b%e1%83%94%e1%83%a2%e1%83%9d%e1%83%9a%e1%83%9d%e1%83%92%e1%83%98%e1%83%a1-%e1%83%94%e1%83%9a%e1%83%94%e1%83%a5%e1%83%a2%e1%83%a0%e1%83%9d-%e1%83%a1%e1%83%90%e1%83%95/",
+  "sku": "",
+  "on_sale": true,
+  "prices": {
+   "price": "250000",
+   "regular_price": "320000",
+   "sale_price": "250000",
+   "price_range": null,
+   "currency_code": "GEL",
+   "currency_symbol": "₾",
+   "currency_minor_unit": 2,
+   "currency_decimal_separator": ".",
+   "currency_thousand_separator": ",",
+   "currency_prefix": "",
+   "currency_suffix": " ₾"
+  },
+  "categories": [
+   {
+    "id": 140,
+    "name": "კოსმეტოლოგიური აპარატურა, ინვენტარი და აქსესუარები",
+    "slug": "%e1%83%99%e1%83%9d%e1%83%a1%e1%83%9b%e1%83%94%e1%83%a2%e1%83%9d%e1%83%9a%e1%83%9d%e1%83%92%e1%83%98%e1%83%a3%e1%83%a0%e1%83%98-%e1%83%90%e1%83%9e%e1%83%90%e1%83%a0%e1%83%90%e1%83%a2%e1%83%a3%e1%83%a0",
+    "link": "https://nilu.ge/product-category/%e1%83%99%e1%83%9d%e1%83%a1%e1%83%9b%e1%83%94%e1%83%a2%e1%83%9d%e1%83%9a%e1%83%9d%e1%83%92%e1%83%98%e1%83%a3%e1%83%a0%e1%83%98-%e1%83%90%e1%83%9e%e1%83%90%e1%83%a0%e1%83%90%e1%83%a2%e1%83%a3%e1%83%a0/"
+   },
+   {
+    "id": 168,
+    "name": "სავარძელი",
+    "slug": "%e1%83%a1%e1%83%90%e1%83%95%e1%83%90%e1%83%a0%e1%83%ab%e1%83%94%e1%83%9a%e1%83%98",
+    "link": "https://nilu.ge/product-category/%e1%83%99%e1%83%9d%e1%83%a1%e1%83%9b%e1%83%94%e1%83%a2%e1%83%9d%e1%83%9a%e1%83%9d%e1%83%92%e1%83%98%e1%83%a3%e1%83%a0%e1%83%98-%e1%83%90%e1%83%9e%e1%83%90%e1%83%a0%e1%83%90%e1%83%a2%e1%83%a3%e1%83%a0/%e1%83%a1%e1%83%90%e1%83%95%e1%83%90%e1%83%a0%e1%83%ab%e1%83%94%e1%83%9a%e1%83%98/"
+   }
+  ],
+  "tags": [],
+  "attributes": [],
+  "variations": [],
+  "has_options": false,
+  "is_purchasable": true,
+  "is_in_stock": false,
+  "is_on_backorder": false,
+  "low_stock_remaining": null,
+  "sold_individually": false,
+  "quantity_limit": 99
+ },
+ {
+  "id": 1325,
+  "name": "კოსმეტოლოგიური კომბაინი (ჰიდროწმენდა)",
+  "parent": 0,
+  "type": "simple",
+  "variation": "",
+  "permalink": "https://nilu.ge/product/%e1%83%99%e1%83%9d%e1%83%a1%e1%83%9b%e1%83%94%e1%83%a2%e1%83%9d%e1%83%9a%e1%83%9d%e1%83%92%e1%83%98%e1%83%a3%e1%83%a0%e1%83%98-%e1%83%99%e1%83%9d%e1%83%9b%e1%83%91%e1%83%90%e1%83%98%e1%83%9c-3/",
+  "sku": "",
+  "on_sale": false,
+  "prices": {
+   "price": "160000",
+   "regular_price": "160000",
+   "sale_price": "160000",
+   "price_range": null,
+   "currency_code": "GEL",
+   "currency_symbol": "₾",
+   "currency_minor_unit": 2,
+   "currency_decimal_separator": ".",
+   "currency_thousand_separator": ",",
+   "currency_prefix": "",
+   "currency_suffix": " ₾"
+  },
+  "categories": [
+   {
+    "id": 140,
+    "name": "კოსმეტოლოგიური აპარატურა, ინვენტარი და აქსესუარები",
+    "slug": "%e1%83%99%e1%83%9d%e1%83%a1%e1%83%9b%e1%83%94%e1%83%a2%e1%83%9d%e1%83%9a%e1%83%9d%e1%83%92%e1%83%98%e1%83%a3%e1%83%a0%e1%83%98-%e1%83%90%e1%83%9e%e1%83%90%e1%83%a0%e1%83%90%e1%83%a2%e1%83%a3%e1%83%a0",
+    "link": "https://nilu.ge/product-category/%e1%83%99%e1%83%9d%e1%83%a1%e1%83%9b%e1%83%94%e1%83%a2%e1%83%9d%e1%83%9a%e1%83%9d%e1%83%92%e1%83%98%e1%83%a3%e1%83%a0%e1%83%98-%e1%83%90%e1%83%9e%e1%83%90%e1%83%a0%e1%83%90%e1%83%a2%e1%83%a3%e1%83%a0/"
+   },
+   {
+    "id": 165,
+    "name": "სახის წმენდის კომბაინი",
+    "slug": "%e1%83%a1%e1%83%90%e1%83%ae%e1%83%98%e1%83%a1-%e1%83%ac%e1%83%9b%e1%83%94%e1%83%9c%e1%83%93%e1%83%98%e1%83%a1-%e1%83%99%e1%83%9d%e1%83%9b%e1%83%91%e1%83%90%e1%83%98%e1%83%9c%e1%83%98",
+    "link": "https://nilu.ge/product-category/%e1%83%99%e1%83%9d%e1%83%a1%e1%83%9b%e1%83%94%e1%83%a2%e1%83%9d%e1%83%9a%e1%83%9d%e1%83%92%e1%83%98%e1%83%a3%e1%83%a0%e1%83%98-%e1%83%90%e1%83%9e%e1%83%90%e1%83%a0%e1%83%90%e1%83%a2%e1%83%a3%e1%83%a0/%e1%83%a1%e1%83%90%e1%83%ae%e1%83%98%e1%83%a1-%e1%83%ac%e1%83%9b%e1%83%94%e1%83%9c%e1%83%93%e1%83%98%e1%83%a1-%e1%83%99%e1%83%9d%e1%83%9b%e1%83%91%e1%83%90%e1%83%98%e1%83%9c%e1%83%98/"
+   }
+  ],
+  "tags": [],
+  "attributes": [],
+  "variations": [],
+  "has_options": false,
+  "is_purchasable": true,
+  "is_in_stock": true,
+  "is_on_backorder": false,
+  "low_stock_remaining": null,
+  "sold_individually": false,
+  "quantity_limit": 99
+ },
+ {
+  "id": 1310,
+  "name": "ნეო-პრო (500გრ)",
+  "parent": 0,
+  "type": "simple",
+  "variation": "",
+  "permalink": "https://nilu.ge/product/%e1%83%9c%e1%83%94%e1%83%9d-%e1%83%9e%e1%83%a0%e1%83%9d-500%e1%83%92%e1%83%a0-2/",
+  "sku": "",
+  "on_sale": false,
+  "prices": {
+   "price": "18500",
+   "regular_price": "18500",
+   "sale_price": "18500",
+   "price_range": null,
+   "currency_code": "GEL",
+   "currency_symbol": "₾",
+   "currency_minor_unit": 2,
+   "currency_decimal_separator": ".",
+   "currency_thousand_separator": ",",
+   "currency_prefix": "",
+   "currency_suffix": " ₾"
+  },
+  "categories": [
+   {
+    "id": 82,
+    "name": "ანესთეტიკი",
+    "slug": "%e1%83%90%e1%83%9c%e1%83%94%e1%83%a1%e1%83%97%e1%83%94%e1%83%a2%e1%83%98%e1%83%99%e1%83%98",
+    "link": "https://nilu.ge/product-category/%e1%83%a1%e1%83%90%e1%83%ae%e1%83%98%e1%83%a1-%e1%83%9e%e1%83%a0%e1%83%9d%e1%83%aa%e1%83%94%e1%83%93%e1%83%a3%e1%83%a0%e1%83%94%e1%83%91%e1%83%98%e1%83%a1-%e1%83%9b%e1%83%90%e1%83%a1%e1%83%90%e1%83%9a/%e1%83%90%e1%83%9c%e1%83%94%e1%83%a1%e1%83%97%e1%83%94%e1%83%a2%e1%83%98%e1%83%99%e1%83%98/"
+   }
+  ],
+  "tags": [],
+  "attributes": [],
+  "variations": [],
+  "has_options": false,
+  "is_purchasable": true,
+  "is_in_stock": false,
+  "is_on_backorder": false,
+  "low_stock_remaining": null,
+  "sold_individually": false,
+  "quantity_limit": 99
+ },
+ {
+  "id": 1308,
+  "name": "ნეო-პრო (500გრ)",
+  "parent": 0,
+  "type": "simple",
+  "variation": "",
+  "permalink": "https://nilu.ge/product/%e1%83%9c%e1%83%94%e1%83%9d-%e1%83%9e%e1%83%a0%e1%83%9d-500%e1%83%92%e1%83%a0/",
+  "sku": "",
+  "on_sale": false,
+  "prices": {
+   "price": "18000",
+   "regular_price": "18000",
+   "sale_price": "18000",
+   "price_range": null,
+   "currency_code": "GEL",
+   "currency_symbol": "₾",
+   "currency_minor_unit": 2,
+   "currency_decimal_separator": ".",
+   "currency_thousand_separator": ",",
+   "currency_prefix": "",
+   "currency_suffix": " ₾"
+  },
+  "categories": [
+   {
+    "id": 82,
+    "name": "ანესთეტიკი",
+    "slug": "%e1%83%90%e1%83%9c%e1%83%94%e1%83%a1%e1%83%97%e1%83%94%e1%83%a2%e1%83%98%e1%83%99%e1%83%98",
+    "link": "https://nilu.ge/product-category/%e1%83%a1%e1%83%90%e1%83%ae%e1%83%98%e1%83%a1-%e1%83%9e%e1%83%a0%e1%83%9d%e1%83%aa%e1%83%94%e1%83%93%e1%83%a3%e1%83%a0%e1%83%94%e1%83%91%e1%83%98%e1%83%a1-%e1%83%9b%e1%83%90%e1%83%a1%e1%83%90%e1%83%9a/%e1%83%90%e1%83%9c%e1%83%94%e1%83%a1%e1%83%97%e1%83%94%e1%83%a2%e1%83%98%e1%83%99%e1%83%98/"
+   }
+  ],
+  "tags": [],
+  "attributes": [],
+  "variations": [],
+  "has_options": false,
+  "is_purchasable": true,
+  "is_in_stock": true,
+  "is_on_backorder": false,
+  "low_stock_remaining": null,
+  "sold_individually": false,
+  "quantity_limit": 99
+ }
+]

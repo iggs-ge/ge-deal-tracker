@@ -1,0 +1,406 @@
+[
+ {
+  "id": 24267,
+  "name": "ხის თარო 2 დამჭერით 30სმ, S50",
+  "slug": "%e1%83%ae%e1%83%98%e1%83%a1-%e1%83%97%e1%83%90%e1%83%a0%e1%83%9d-%e1%83%93%e1%83%90%e1%83%9b%e1%83%ad%e1%83%94%e1%83%a0%e1%83%98%e1%83%97-30%e1%83%a1%e1%83%9b",
+  "parent": 0,
+  "type": "simple",
+  "variation": "",
+  "permalink": "https://retailer.ge/product/%e1%83%ae%e1%83%98%e1%83%a1-%e1%83%97%e1%83%90%e1%83%a0%e1%83%9d-%e1%83%93%e1%83%90%e1%83%9b%e1%83%ad%e1%83%94%e1%83%a0%e1%83%98%e1%83%97-30%e1%83%a1%e1%83%9b/",
+  "sku": "",
+  "on_sale": false,
+  "prices": {
+   "price": "4642",
+   "regular_price": "4642",
+   "sale_price": "4642",
+   "price_range": null,
+   "currency_code": "GEL",
+   "currency_symbol": "₾",
+   "currency_minor_unit": 2,
+   "currency_decimal_separator": ",",
+   "currency_thousand_separator": ".",
+   "currency_prefix": "₾",
+   "currency_suffix": ""
+  },
+  "categories": [
+   {
+    "id": 49,
+    "name": "1. სავაჭრო სტელაჟები",
+    "slug": "%e1%83%a1%e1%83%90%e1%83%95%e1%83%90%e1%83%ad%e1%83%a0%e1%83%9d-%e1%83%a1%e1%83%a2%e1%83%94%e1%83%9a%e1%83%90%e1%83%9f%e1%83%94%e1%83%91%e1%83%98",
+    "link": "https://retailer.ge/product-category/%e1%83%a1%e1%83%a2%e1%83%94%e1%83%9a%e1%83%90%e1%83%9f%e1%83%94%e1%83%91%e1%83%98/%e1%83%a1%e1%83%90%e1%83%95%e1%83%90%e1%83%ad%e1%83%a0%e1%83%9d-%e1%83%a1%e1%83%a2%e1%83%94%e1%83%9a%e1%83%90%e1%83%9f%e1%83%94%e1%83%91%e1%83%98/"
+   },
+   {
+    "id": 81,
+    "name": "9. აქსესუარები ტანსაცმლის მაღაზიისთვის",
+    "slug": "%e1%83%90%e1%83%a5%e1%83%a1%e1%83%94%e1%83%a1%e1%83%a3%e1%83%90%e1%83%a0%e1%83%94%e1%83%91%e1%83%98",
+    "link": "https://retailer.ge/product-category/%e1%83%a1%e1%83%a2%e1%83%94%e1%83%9a%e1%83%90%e1%83%9f%e1%83%94%e1%83%91%e1%83%98/%e1%83%90%e1%83%a5%e1%83%a1%e1%83%94%e1%83%a1%e1%83%a3%e1%83%90%e1%83%a0%e1%83%94%e1%83%91%e1%83%98/"
+   },
+   {
+    "id": 142,
+    "name": "სტელაჟები",
+    "slug": "%e1%83%a1%e1%83%a2%e1%83%94%e1%83%9a%e1%83%90%e1%83%9f%e1%83%94%e1%83%91%e1%83%98",
+    "link": "https://retailer.ge/product-category/%e1%83%a1%e1%83%a2%e1%83%94%e1%83%9a%e1%83%90%e1%83%9f%e1%83%94%e1%83%91%e1%83%98/"
+   },
+   {
+    "id": 104,
+    "name": "სტელაჟები ცალმხრივი",
+    "slug": "%e1%83%a1%e1%83%a2%e1%83%94%e1%83%9a%e1%83%90%e1%83%9f%e1%83%94%e1%83%91%e1%83%98-%e1%83%aa%e1%83%90%e1%83%9a%e1%83%9b%e1%83%ae%e1%83%a0%e1%83%98%e1%83%95%e1%83%98",
+    "link": "https://retailer.ge/product-category/%e1%83%a1%e1%83%a2%e1%83%94%e1%83%9a%e1%83%90%e1%83%9f%e1%83%94%e1%83%91%e1%83%98/%e1%83%a1%e1%83%90%e1%83%95%e1%83%90%e1%83%ad%e1%83%a0%e1%83%9d-%e1%83%a1%e1%83%a2%e1%83%94%e1%83%9a%e1%83%90%e1%83%9f%e1%83%94%e1%83%91%e1%83%98/%e1%83%a1%e1%83%a2%e1%83%94%e1%83%9a%e1%83%90%e1%83%9f%e1%83%94%e1%83%91%e1%83%98-%e1%83%aa%e1%83%90%e1%83%9a%e1%83%9b%e1%83%ae%e1%83%a0%e1%83%98%e1%83%95%e1%83%98/"
+   }
+  ],
+  "tags": [],
+  "brands": [],
+  "attributes": [
+   {
+    "id": 23,
+    "name": "სიგრძე",
+    "taxonomy": "pa_სიგრძე",
+    "has_variations": true,
+    "terms": [
+     {
+      "id": 1112,
+      "name": "30სმ.",
+      "slug": "30%e1%83%a1%e1%83%9b"
+     },
+     {
+      "id": 1113,
+      "name": "40სმ.",
+      "slug": "40%e1%83%a1%e1%83%9b"
+     }
+    ]
+   }
+  ],
+  "variations": [],
+  "grouped_products": [],
+  "has_options": false,
+  "is_purchasable": true,
+  "is_in_stock": true,
+  "is_on_backorder": false,
+  "low_stock_remaining": null,
+  "stock_availability": {
+   "text": "",
+   "class": "in-stock"
+  },
+  "sold_individually": false
+ },
+ {
+  "id": 23390,
+  "name": "სექციის გადაბმა 173/100/40/30*8, 7021",
+  "slug": "%e1%83%a1%e1%83%94%e1%83%a5%e1%83%aa%e1%83%98%e1%83%98%e1%83%a1-%e1%83%92%e1%83%90%e1%83%93%e1%83%90%e1%83%91%e1%83%9b%e1%83%90-173-100-40-30-8-7021",
+  "parent": 0,
+  "type": "simple",
+  "variation": "",
+  "permalink": "https://retailer.ge/product/%e1%83%a1%e1%83%94%e1%83%a5%e1%83%aa%e1%83%98%e1%83%98%e1%83%a1-%e1%83%92%e1%83%90%e1%83%93%e1%83%90%e1%83%91%e1%83%9b%e1%83%90-173-100-40-30-8-7021/",
+  "sku": "",
+  "on_sale": false,
+  "prices": {
+   "price": "50771",
+   "regular_price": "50771",
+   "sale_price": "50771",
+   "price_range": null,
+   "currency_code": "GEL",
+   "currency_symbol": "₾",
+   "currency_minor_unit": 2,
+   "currency_decimal_separator": ",",
+   "currency_thousand_separator": ".",
+   "currency_prefix": "₾",
+   "currency_suffix": ""
+  },
+  "categories": [],
+  "tags": [],
+  "brands": [],
+  "attributes": [],
+  "variations": [],
+  "grouped_products": [],
+  "has_options": false,
+  "is_purchasable": true,
+  "is_in_stock": true,
+  "is_on_backorder": false,
+  "low_stock_remaining": null,
+  "stock_availability": {
+   "text": "",
+   "class": "in-stock"
+  },
+  "sold_individually": false
+ },
+ {
+  "id": 23159,
+  "name": "სტელაჟი ცალმხრივი 223/100/40 პერფორაცია",
+  "slug": "%e1%83%a1%e1%83%a2%e1%83%94%e1%83%9a%e1%83%90%e1%83%9f%e1%83%98-223-100-40",
+  "parent": 0,
+  "type": "composite",
+  "variation": "",
+  "permalink": "https://retailer.ge/product/%e1%83%a1%e1%83%a2%e1%83%94%e1%83%9a%e1%83%90%e1%83%9f%e1%83%98-223-100-40/",
+  "sku": "",
+  "on_sale": false,
+  "prices": {
+   "price": "34574",
+   "regular_price": "34574",
+   "sale_price": "34574",
+   "price_range": null,
+   "currency_code": "GEL",
+   "currency_symbol": "₾",
+   "currency_minor_unit": 2,
+   "currency_decimal_separator": ",",
+   "currency_thousand_separator": ".",
+   "currency_prefix": "₾",
+   "currency_suffix": ""
+  },
+  "categories": [
+   {
+    "id": 49,
+    "name": "1. სავაჭრო სტელაჟები",
+    "slug": "%e1%83%a1%e1%83%90%e1%83%95%e1%83%90%e1%83%ad%e1%83%a0%e1%83%9d-%e1%83%a1%e1%83%a2%e1%83%94%e1%83%9a%e1%83%90%e1%83%9f%e1%83%94%e1%83%91%e1%83%98",
+    "link": "https://retailer.ge/product-category/%e1%83%a1%e1%83%a2%e1%83%94%e1%83%9a%e1%83%90%e1%83%9f%e1%83%94%e1%83%91%e1%83%98/%e1%83%a1%e1%83%90%e1%83%95%e1%83%90%e1%83%ad%e1%83%a0%e1%83%9d-%e1%83%a1%e1%83%a2%e1%83%94%e1%83%9a%e1%83%90%e1%83%9f%e1%83%94%e1%83%91%e1%83%98/"
+   },
+   {
+    "id": 1358,
+    "name": "6. საყოფაცხოვრებო ტექნიკა",
+    "slug": "sayofackhovrebo-teqnika",
+    "link": "https://retailer.ge/product-category/savachro-dargi/sayofackhovrebo-teqnika/"
+   },
+   {
+    "id": 107,
+    "name": "სტელაჟები პერფორაცია",
+    "slug": "%e1%83%a1%e1%83%a2%e1%83%94%e1%83%9a%e1%83%90%e1%83%9f%e1%83%94%e1%83%91%e1%83%98-%e1%83%9e%e1%83%94%e1%83%a0%e1%83%a4%e1%83%9d%e1%83%a0%e1%83%90%e1%83%aa%e1%83%98%e1%83%90",
+    "link": "https://retailer.ge/product-category/%e1%83%a1%e1%83%a2%e1%83%94%e1%83%9a%e1%83%90%e1%83%9f%e1%83%94%e1%83%91%e1%83%98/%e1%83%a1%e1%83%90%e1%83%95%e1%83%90%e1%83%ad%e1%83%a0%e1%83%9d-%e1%83%a1%e1%83%a2%e1%83%94%e1%83%9a%e1%83%90%e1%83%9f%e1%83%94%e1%83%91%e1%83%98/%e1%83%a1%e1%83%a2%e1%83%94%e1%83%9a%e1%83%90%e1%83%9f%e1%83%94%e1%83%91%e1%83%98-%e1%83%9e%e1%83%94%e1%83%a0%e1%83%a4%e1%83%9d%e1%83%a0%e1%83%90%e1%83%aa%e1%83%98%e1%83%90/"
+   }
+  ],
+  "tags": [],
+  "brands": [],
+  "attributes": [
+   {
+    "id": 6,
+    "name": "სიმაღლე",
+    "taxonomy": "pa_სიმაღლე",
+    "has_variations": false,
+    "terms": [
+     {
+      "id": 199,
+      "name": "223სმ",
+      "slug": "223%e1%83%a1%e1%83%9b"
+     }
+    ]
+   },
+   {
+    "id": 7,
+    "name": "სიგანე",
+    "taxonomy": "pa_სიგანე",
+    "has_variations": false,
+    "terms": [
+     {
+      "id": 207,
+      "name": "100სმ",
+      "slug": "100%e1%83%a1%e1%83%9b"
+     }
+    ]
+   },
+   {
+    "id": 8,
+    "name": "ქვედა თაროს სიღრმე",
+    "taxonomy": "pa_სიღრმე",
+    "has_variations": false,
+    "terms": [
+     {
+      "id": 210,
+      "name": "40სმ",
+      "slug": "40%e1%83%a1%e1%83%9b"
+     }
+    ]
+   },
+   {
+    "id": 26,
+    "name": "სტელაჟის განლაგების ტიპი",
+    "taxonomy": "pa_shelftype2",
+    "has_variations": false,
+    "terms": [
+     {
+      "id": 1076,
+      "name": "ცალკე მდგომი",
+      "slug": "%e1%83%aa%e1%83%90%e1%83%9a%e1%83%99%e1%83%94-%e1%83%9b%e1%83%93%e1%83%92%e1%83%9d%e1%83%9b%e1%83%98"
+     }
+    ]
+   }
+  ],
+  "variations": [],
+  "grouped_products": [],
+  "has_options": false,
+  "is_purchasable": true,
+  "is_in_stock": true,
+  "is_on_backorder": false,
+  "low_stock_remaining": null,
+  "stock_availability": {
+   "text": "",
+   "class": "in-stock"
+  },
+  "sold_individually": false
+ },
+ {
+  "id": 24347,
+  "name": "საყიდლების კალათა 38 ლიტრი &#8211; შავი",
+  "slug": "%e1%83%a1%e1%83%90%e1%83%a7%e1%83%98%e1%83%93%e1%83%9a%e1%83%94%e1%83%91%e1%83%98%e1%83%a1-%e1%83%99%e1%83%90%e1%83%9a%e1%83%90%e1%83%97%e1%83%90-38-%e1%83%9a%e1%83%98%e1%83%a2%e1%83%a0%e1%83%98-4",
+  "parent": 0,
+  "type": "variable",
+  "variation": "",
+  "permalink": "https://retailer.ge/product/%e1%83%a1%e1%83%90%e1%83%a7%e1%83%98%e1%83%93%e1%83%9a%e1%83%94%e1%83%91%e1%83%98%e1%83%a1-%e1%83%99%e1%83%90%e1%83%9a%e1%83%90%e1%83%97%e1%83%90-38-%e1%83%9a%e1%83%98%e1%83%a2%e1%83%a0%e1%83%98-4/",
+  "sku": "",
+  "on_sale": false,
+  "prices": {
+   "price": "6400",
+   "regular_price": "6400",
+   "sale_price": "6400",
+   "price_range": null,
+   "currency_code": "GEL",
+   "currency_symbol": "₾",
+   "currency_minor_unit": 2,
+   "currency_decimal_separator": ",",
+   "currency_thousand_separator": ".",
+   "currency_prefix": "₾",
+   "currency_suffix": ""
+  },
+  "categories": [
+   {
+    "id": 77,
+    "name": "5. ურიკები და კალათები",
+    "slug": "%e1%83%a3%e1%83%a0%e1%83%98%e1%83%99%e1%83%94%e1%83%91%e1%83%98-%e1%83%93%e1%83%90-%e1%83%99%e1%83%90%e1%83%9a%e1%83%90%e1%83%97%e1%83%94%e1%83%91%e1%83%98",
+    "link": "https://retailer.ge/product-category/%e1%83%a1%e1%83%a2%e1%83%94%e1%83%9a%e1%83%90%e1%83%9f%e1%83%94%e1%83%91%e1%83%98/%e1%83%a3%e1%83%a0%e1%83%98%e1%83%99%e1%83%94%e1%83%91%e1%83%98-%e1%83%93%e1%83%90-%e1%83%99%e1%83%90%e1%83%9a%e1%83%90%e1%83%97%e1%83%94%e1%83%91%e1%83%98/"
+   },
+   {
+    "id": 119,
+    "name": "საყიდლების კალათები",
+    "slug": "%e1%83%a1%e1%83%90%e1%83%a7%e1%83%98%e1%83%93%e1%83%9a%e1%83%94%e1%83%91%e1%83%98%e1%83%a1-%e1%83%99%e1%83%90%e1%83%9a%e1%83%90%e1%83%97%e1%83%94%e1%83%91%e1%83%98",
+    "link": "https://retailer.ge/product-category/%e1%83%a1%e1%83%a2%e1%83%94%e1%83%9a%e1%83%90%e1%83%9f%e1%83%94%e1%83%91%e1%83%98/%e1%83%a3%e1%83%a0%e1%83%98%e1%83%99%e1%83%94%e1%83%91%e1%83%98-%e1%83%93%e1%83%90-%e1%83%99%e1%83%90%e1%83%9a%e1%83%90%e1%83%97%e1%83%94%e1%83%91%e1%83%98/%e1%83%a1%e1%83%90%e1%83%a7%e1%83%98%e1%83%93%e1%83%9a%e1%83%94%e1%83%91%e1%83%98%e1%83%a1-%e1%83%99%e1%83%90%e1%83%9a%e1%83%90%e1%83%97%e1%83%94%e1%83%91%e1%83%98/"
+   },
+   {
+    "id": 142,
+    "name": "სტელაჟები",
+    "slug": "%e1%83%a1%e1%83%a2%e1%83%94%e1%83%9a%e1%83%90%e1%83%9f%e1%83%94%e1%83%91%e1%83%98",
+    "link": "https://retailer.ge/product-category/%e1%83%a1%e1%83%a2%e1%83%94%e1%83%9a%e1%83%90%e1%83%9f%e1%83%94%e1%83%91%e1%83%98/"
+   }
+  ],
+  "tags": [],
+  "brands": [],
+  "attributes": [
+   {
+    "id": 10,
+    "name": "მოცულობა",
+    "taxonomy": "pa_მოცულობა",
+    "has_variations": false,
+    "terms": [
+     {
+      "id": 1507,
+      "name": "38 litres",
+      "slug": "38-litres"
+     }
+    ]
+   },
+   {
+    "id": 3,
+    "name": "ფერი",
+    "taxonomy": "pa_color",
+    "has_variations": true,
+    "terms": [
+     {
+      "id": 144,
+      "name": "ლურჯი",
+      "slug": "%e1%83%9a%e1%83%a3%e1%83%a0%e1%83%af%e1%83%98",
+      "default": false
+     },
+     {
+      "id": 146,
+      "name": "მწვანე",
+      "slug": "%e1%83%9b%e1%83%ac%e1%83%95%e1%83%90%e1%83%9c%e1%83%94",
+      "default": false
+     },
+     {
+      "id": 1345,
+      "name": "შავი",
+      "slug": "%e1%83%a8%e1%83%90%e1%83%95%e1%83%98",
+      "default": true
+     },
+     {
+      "id": 145,
+      "name": "წითელი",
+      "slug": "%e1%83%ac%e1%83%98%e1%83%97%e1%83%94%e1%83%9a%e1%83%98",
+      "default": false
+     }
+    ]
+   },
+   {
+    "id": 6,
+    "name": "სიმაღლე",
+    "taxonomy": "pa_სიმაღლე",
+    "has_variations": false,
+    "terms": [
+     {
+      "id": 1508,
+      "name": "42 cm",
+      "slug": "42-cm"
+     }
+    ]
+   },
+   {
+    "id": 7,
+    "name": "სიგანე",
+    "taxonomy": "pa_სიგანე",
+    "has_variations": false,
+    "terms": [
+     {
+      "id": 1455,
+      "name": "48cm",
+      "slug": "48cm"
+     }
+    ]
+   }
+  ],
+  "variations": [
+   {
+    "id": 24348,
+    "attributes": [
+     {
+      "name": "ფერი",
+      "value": "%e1%83%a8%e1%83%90%e1%83%95%e1%83%98"
+     }
+    ]
+   },
+   {
+    "id": 24349,
+    "attributes": [
+     {
+      "name": "ფერი",
+      "value": "%e1%83%ac%e1%83%98%e1%83%97%e1%83%94%e1%83%9a%e1%83%98"
+     }
+    ]
+   },
+   {
+    "id": 24350,
+    "attributes": [
+     {
+      "name": "ფერი",
+      "value": "%e1%83%9a%e1%83%a3%e1%83%a0%e1%83%af%e1%83%98"
+     }
+    ]
+   },
+   {
+    "id": 24351,
+    "attributes": [
+     {
+      "name": "ფერი",
+      "value": "%e1%83%9b%e1%83%ac%e1%83%95%e1%83%90%e1%83%9c%e1%83%94"
+     }
+    ]
+   }
+  ],
+  "grouped_products": [],
+  "has_options": true,
+  "is_purchasable": true,
+  "is_in_stock": true,
+  "is_on_backorder": false,
+  "low_stock_remaining": null,
+  "stock_availability": {
+   "text": "",
+   "class": "in-stock"
+  },
+  "sold_individually": false
+ }
+]

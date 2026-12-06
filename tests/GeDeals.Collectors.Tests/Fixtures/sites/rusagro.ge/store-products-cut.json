@@ -1,0 +1,733 @@
+[
+ {
+  "id": 16886,
+  "name": "Nemafin",
+  "slug": "nemafin",
+  "parent": 0,
+  "type": "variable",
+  "variation": "",
+  "permalink": "https://rusagro.ge/product/nemafin/",
+  "sku": "",
+  "on_sale": false,
+  "prices": {
+   "price": "1000",
+   "regular_price": "1000",
+   "sale_price": "1000",
+   "price_range": {
+    "min_amount": "1000",
+    "max_amount": "29500"
+   },
+   "currency_code": "GEL",
+   "currency_symbol": "₾",
+   "currency_minor_unit": 2,
+   "currency_decimal_separator": ".",
+   "currency_thousand_separator": ",",
+   "currency_prefix": "",
+   "currency_suffix": " ₾"
+  },
+  "categories": [
+   {
+    "id": 1113,
+    "name": "Биопротекторы",
+    "slug": "bioprotektory",
+    "link": "https://rusagro.ge/shop/udobreniya/bioprotektory/"
+   }
+  ],
+  "tags": [],
+  "brands": [],
+  "attributes": [
+   {
+    "id": 4,
+    "name": "Производитель",
+    "taxonomy": "pa_proizvoditel",
+    "has_variations": false,
+    "terms": [
+     {
+      "id": 1103,
+      "name": "Biorizon",
+      "slug": "biorizon"
+     }
+    ]
+   },
+   {
+    "id": 1,
+    "name": "Действующее вещество",
+    "taxonomy": "pa_dejstvuyushhee-veshhestvo",
+    "has_variations": false,
+    "terms": [
+     {
+      "id": 254,
+      "name": "калий - K",
+      "slug": "kalium"
+     },
+     {
+      "id": 356,
+      "name": "органические вещества",
+      "slug": "organika"
+     },
+     {
+      "id": 1118,
+      "name": "углерод – C",
+      "slug": "uglerod-s"
+     }
+    ]
+   },
+   {
+    "id": 3,
+    "name": "Вес/объем",
+    "taxonomy": "pa_ves-obem",
+    "has_variations": true,
+    "terms": [
+     {
+      "id": 285,
+      "name": "1 л",
+      "slug": "1-l",
+      "default": false
+     },
+     {
+      "id": 343,
+      "name": "100 мл",
+      "slug": "100-ml",
+      "default": false
+     },
+     {
+      "id": 370,
+      "name": "5 л",
+      "slug": "5-l",
+      "default": true
+     }
+    ]
+   }
+  ],
+  "variations": [
+   {
+    "id": 17142,
+    "attributes": [
+     {
+      "name": "Вес/объем",
+      "value": "100-ml"
+     }
+    ]
+   },
+   {
+    "id": 16887,
+    "attributes": [
+     {
+      "name": "Вес/объем",
+      "value": "1-l"
+     }
+    ]
+   },
+   {
+    "id": 16888,
+    "attributes": [
+     {
+      "name": "Вес/объем",
+      "value": "5-l"
+     }
+    ]
+   }
+  ],
+  "grouped_products": [],
+  "has_options": true,
+  "is_purchasable": true,
+  "is_in_stock": true,
+  "is_on_backorder": false,
+  "low_stock_remaining": null,
+  "stock_availability": {
+   "text": "",
+   "class": "in-stock"
+  },
+  "sold_individually": false,
+  "weight": "",
+  "dimensions": {
+   "length": "",
+   "width": "",
+   "height": ""
+  },
+  "formatted_weight": "Н/Д",
+  "formatted_dimensions": "Н/Д",
+  "is_password_protected": false
+ },
+ {
+  "id": 16880,
+  "name": "EXCELAMIN",
+  "slug": "excelamin",
+  "parent": 0,
+  "type": "variable",
+  "variation": "",
+  "permalink": "https://rusagro.ge/product/excelamin/",
+  "sku": "",
+  "on_sale": false,
+  "prices": {
+   "price": "600",
+   "regular_price": "600",
+   "sale_price": "600",
+   "price_range": {
+    "min_amount": "600",
+    "max_amount": "3400"
+   },
+   "currency_code": "GEL",
+   "currency_symbol": "₾",
+   "currency_minor_unit": 2,
+   "currency_decimal_separator": ".",
+   "currency_thousand_separator": ",",
+   "currency_prefix": "",
+   "currency_suffix": " ₾"
+  },
+  "categories": [
+   {
+    "id": 1102,
+    "name": "Биостимуляторы",
+    "slug": "biostimulyatory",
+    "link": "https://rusagro.ge/shop/udobreniya/biostimulyatory/"
+   }
+  ],
+  "tags": [],
+  "brands": [],
+  "attributes": [
+   {
+    "id": 4,
+    "name": "Производитель",
+    "taxonomy": "pa_proizvoditel",
+    "has_variations": false,
+    "terms": [
+     {
+      "id": 1103,
+      "name": "Biorizon",
+      "slug": "biorizon"
+     }
+    ]
+   },
+   {
+    "id": 3,
+    "name": "Вес/объем",
+    "taxonomy": "pa_ves-obem",
+    "has_variations": true,
+    "terms": [
+     {
+      "id": 285,
+      "name": "1 л",
+      "slug": "1-l",
+      "default": true
+     },
+     {
+      "id": 343,
+      "name": "100 мл",
+      "slug": "100-ml",
+      "default": false
+     },
+     {
+      "id": 342,
+      "name": "200 мл",
+      "slug": "200-ml",
+      "default": false
+     }
+    ]
+   },
+   {
+    "id": 1,
+    "name": "Действующее вещество",
+    "taxonomy": "pa_dejstvuyushhee-veshhestvo",
+    "has_variations": false,
+    "terms": [
+     {
+      "id": 251,
+      "name": "азот - N",
+      "slug": "nitrogenium"
+     },
+     {
+      "id": 258,
+      "name": "марганец - Mn",
+      "slug": "manganum"
+     },
+     {
+      "id": 356,
+      "name": "органические вещества",
+      "slug": "organika"
+     },
+     {
+      "id": 1104,
+      "name": "свободные аминокислоты",
+      "slug": "svobodnye-aminokisloty"
+     },
+     {
+      "id": 1118,
+      "name": "углерод – C",
+      "slug": "uglerod-s"
+     },
+     {
+      "id": 263,
+      "name": "цинк - Zn",
+      "slug": "zincum"
+     }
+    ]
+   }
+  ],
+  "variations": [
+   {
+    "id": 16881,
+    "attributes": [
+     {
+      "name": "Вес/объем",
+      "value": "100-ml"
+     }
+    ]
+   },
+   {
+    "id": 16882,
+    "attributes": [
+     {
+      "name": "Вес/объем",
+      "value": "200-ml"
+     }
+    ]
+   },
+   {
+    "id": 16883,
+    "attributes": [
+     {
+      "name": "Вес/объем",
+      "value": "1-l"
+     }
+    ]
+   }
+  ],
+  "grouped_products": [],
+  "has_options": true,
+  "is_purchasable": true,
+  "is_in_stock": true,
+  "is_on_backorder": false,
+  "low_stock_remaining": null,
+  "stock_availability": {
+   "text": "",
+   "class": "in-stock"
+  },
+  "sold_individually": false,
+  "weight": "",
+  "dimensions": {
+   "length": "",
+   "width": "",
+   "height": ""
+  },
+  "formatted_weight": "Н/Д",
+  "formatted_dimensions": "Н/Д",
+  "is_password_protected": false
+ },
+ {
+  "id": 16870,
+  "name": "NPKS-8 (NPK 8:20:30 + S 3%)",
+  "slug": "npks-8-8-20-30",
+  "parent": 0,
+  "type": "variable",
+  "variation": "",
+  "permalink": "https://rusagro.ge/product/npks-8-8-20-30/",
+  "sku": "",
+  "on_sale": false,
+  "prices": {
+   "price": "400",
+   "regular_price": "400",
+   "sale_price": "400",
+   "price_range": {
+    "min_amount": "400",
+    "max_amount": "200000"
+   },
+   "currency_code": "GEL",
+   "currency_symbol": "₾",
+   "currency_minor_unit": 2,
+   "currency_decimal_separator": ".",
+   "currency_thousand_separator": ",",
+   "currency_prefix": "",
+   "currency_suffix": " ₾"
+  },
+  "categories": [
+   {
+    "id": 225,
+    "name": "Гранулированные удобрения",
+    "slug": "granulirovannye",
+    "link": "https://rusagro.ge/shop/udobreniya/granulirovannye/"
+   }
+  ],
+  "tags": [
+   {
+    "id": 1134,
+    "name": "NPK",
+    "slug": "npk",
+    "link": "https://rusagro.ge/product-tag/npk/"
+   },
+   {
+    "id": 1136,
+    "name": "NPKS",
+    "slug": "npks",
+    "link": "https://rusagro.ge/product-tag/npks/"
+   },
+   {
+    "id": 1137,
+    "name": "комплексное удобрение",
+    "slug": "kompleksnoe-udobrenie",
+    "link": "https://rusagro.ge/product-tag/kompleksnoe-udobrenie/"
+   },
+   {
+    "id": 1135,
+    "name": "НПК",
+    "slug": "npk-2",
+    "link": "https://rusagro.ge/product-tag/npk-2/"
+   },
+   {
+    "id": 1139,
+    "name": "удобрение для картофеля",
+    "slug": "udobrenie-dlya-kartofelya",
+    "link": "https://rusagro.ge/product-tag/udobrenie-dlya-kartofelya/"
+   },
+   {
+    "id": 1140,
+    "name": "удобрение для осеннего внесения",
+    "slug": "udobrenie-dlya-osennego-vneseniya",
+    "link": "https://rusagro.ge/product-tag/udobrenie-dlya-osennego-vneseniya/"
+   },
+   {
+    "id": 1141,
+    "name": "Уралхим",
+    "slug": "uralhim",
+    "link": "https://rusagro.ge/product-tag/uralhim/"
+   },
+   {
+    "id": 1138,
+    "name": "фосфорно-калийное удобрение",
+    "slug": "fosforno-kalijnoe-udobrenie",
+    "link": "https://rusagro.ge/product-tag/fosforno-kalijnoe-udobrenie/"
+   }
+  ],
+  "brands": [],
+  "attributes": [
+   {
+    "id": 4,
+    "name": "Производитель",
+    "taxonomy": "pa_proizvoditel",
+    "has_variations": false,
+    "terms": [
+     {
+      "id": 352,
+      "name": "Уралхим",
+      "slug": "uralhim"
+     }
+    ]
+   },
+   {
+    "id": 3,
+    "name": "Вес/объем",
+    "taxonomy": "pa_ves-obem",
+    "has_variations": true,
+    "terms": [
+     {
+      "id": 351,
+      "name": "1 кг",
+      "slug": "1-kg",
+      "default": false
+     },
+     {
+      "id": 1133,
+      "name": "1000 кг",
+      "slug": "1000-kg",
+      "default": false
+     },
+     {
+      "id": 365,
+      "name": "2 кг",
+      "slug": "2-kg",
+      "default": false
+     },
+     {
+      "id": 355,
+      "name": "50 кг",
+      "slug": "50-kg",
+      "default": true
+     }
+    ]
+   },
+   {
+    "id": 1,
+    "name": "Действующее вещество",
+    "taxonomy": "pa_dejstvuyushhee-veshhestvo",
+    "has_variations": false,
+    "terms": [
+     {
+      "id": 251,
+      "name": "азот - N",
+      "slug": "nitrogenium"
+     },
+     {
+      "id": 254,
+      "name": "калий - K",
+      "slug": "kalium"
+     },
+     {
+      "id": 261,
+      "name": "сера - S",
+      "slug": "sulfur"
+     },
+     {
+      "id": 262,
+      "name": "фосфор - P",
+      "slug": "phosphorus"
+     }
+    ]
+   }
+  ],
+  "variations": [
+   {
+    "id": 16871,
+    "attributes": [
+     {
+      "name": "Вес/объем",
+      "value": "1-kg"
+     }
+    ]
+   },
+   {
+    "id": 16872,
+    "attributes": [
+     {
+      "name": "Вес/объем",
+      "value": "2-kg"
+     }
+    ]
+   },
+   {
+    "id": 16873,
+    "attributes": [
+     {
+      "name": "Вес/объем",
+      "value": "50-kg"
+     }
+    ]
+   },
+   {
+    "id": 16874,
+    "attributes": [
+     {
+      "name": "Вес/объем",
+      "value": "1000-kg"
+     }
+    ]
+   }
+  ],
+  "grouped_products": [],
+  "has_options": true,
+  "is_purchasable": true,
+  "is_in_stock": true,
+  "is_on_backorder": false,
+  "low_stock_remaining": null,
+  "stock_availability": {
+   "text": "",
+   "class": "in-stock"
+  },
+  "sold_individually": false,
+  "weight": "",
+  "dimensions": {
+   "length": "",
+   "width": "",
+   "height": ""
+  },
+  "formatted_weight": "Н/Д",
+  "formatted_dimensions": "Н/Д",
+  "is_password_protected": false
+ },
+ {
+  "id": 16603,
+  "name": "Реагент AdBlue AUS 32",
+  "slug": "reagent-adblue-aus-32",
+  "parent": 0,
+  "type": "simple",
+  "variation": "",
+  "permalink": "https://rusagro.ge/product/reagent-adblue-aus-32/",
+  "sku": "НФ-00001102",
+  "on_sale": false,
+  "prices": {
+   "price": "6000",
+   "regular_price": "6000",
+   "sale_price": "6000",
+   "price_range": null,
+   "currency_code": "GEL",
+   "currency_symbol": "₾",
+   "currency_minor_unit": 2,
+   "currency_decimal_separator": ".",
+   "currency_thousand_separator": ",",
+   "currency_prefix": "",
+   "currency_suffix": " ₾"
+  },
+  "categories": [
+   {
+    "id": 1121,
+    "name": "Реагенты для техники",
+    "slug": "reagenty-dlya-tehniki",
+    "link": "https://rusagro.ge/shop/reagenty-dlya-tehniki/"
+   }
+  ],
+  "tags": [],
+  "brands": [],
+  "attributes": [
+   {
+    "id": 4,
+    "name": "Производитель",
+    "taxonomy": "pa_proizvoditel",
+    "has_variations": false,
+    "terms": [
+     {
+      "id": 352,
+      "name": "Уралхим",
+      "slug": "uralhim"
+     }
+    ]
+   },
+   {
+    "id": 3,
+    "name": "Вес/объем",
+    "taxonomy": "pa_ves-obem",
+    "has_variations": false,
+    "terms": [
+     {
+      "id": 744,
+      "name": "20 л",
+      "slug": "20-l"
+     }
+    ]
+   },
+   {
+    "id": 0,
+    "name": "Тип двигателя",
+    "taxonomy": null,
+    "has_variations": false,
+    "terms": [
+     {
+      "id": 0,
+      "name": "Дизель, Турбодизель",
+      "slug": "Дизель, Турбодизель"
+     }
+    ]
+   }
+  ],
+  "variations": [],
+  "grouped_products": [],
+  "has_options": false,
+  "is_purchasable": true,
+  "is_in_stock": true,
+  "is_on_backorder": false,
+  "low_stock_remaining": null,
+  "stock_availability": {
+   "text": "В наличии",
+   "class": "in-stock"
+  },
+  "sold_individually": false,
+  "weight": "",
+  "dimensions": {
+   "length": "",
+   "width": "",
+   "height": ""
+  },
+  "formatted_weight": "Н/Д",
+  "formatted_dimensions": "Н/Д",
+  "is_password_protected": false
+ },
+ {
+  "id": 11233,
+  "name": "Азотофосфат NP 33:3",
+  "slug": "azotofosfat-np-333",
+  "parent": 0,
+  "type": "simple",
+  "variation": "",
+  "permalink": "https://rusagro.ge/product/azotofosfat-np-333/",
+  "sku": "000313",
+  "on_sale": false,
+  "prices": {
+   "price": "6500",
+   "regular_price": "6500",
+   "sale_price": "6500",
+   "price_range": null,
+   "currency_code": "GEL",
+   "currency_symbol": "₾",
+   "currency_minor_unit": 2,
+   "currency_decimal_separator": ".",
+   "currency_thousand_separator": ",",
+   "currency_prefix": "",
+   "currency_suffix": " ₾"
+  },
+  "categories": [
+   {
+    "id": 225,
+    "name": "Гранулированные удобрения",
+    "slug": "granulirovannye",
+    "link": "https://rusagro.ge/shop/udobreniya/granulirovannye/"
+   }
+  ],
+  "tags": [],
+  "brands": [],
+  "attributes": [
+   {
+    "id": 4,
+    "name": "Производитель",
+    "taxonomy": "pa_proizvoditel",
+    "has_variations": false,
+    "terms": [
+     {
+      "id": 352,
+      "name": "Уралхим",
+      "slug": "uralhim"
+     }
+    ]
+   },
+   {
+    "id": 3,
+    "name": "Вес/объем",
+    "taxonomy": "pa_ves-obem",
+    "has_variations": false,
+    "terms": [
+     {
+      "id": 355,
+      "name": "50 кг",
+      "slug": "50-kg"
+     }
+    ]
+   },
+   {
+    "id": 1,
+    "name": "Действующее вещество",
+    "taxonomy": "pa_dejstvuyushhee-veshhestvo",
+    "has_variations": false,
+    "terms": [
+     {
+      "id": 251,
+      "name": "азот - N",
+      "slug": "nitrogenium"
+     },
+     {
+      "id": 262,
+      "name": "фосфор - P",
+      "slug": "phosphorus"
+     }
+    ]
+   }
+  ],
+  "variations": [],
+  "grouped_products": [],
+  "has_options": false,
+  "is_purchasable": true,
+  "is_in_stock": true,
+  "is_on_backorder": true,
+  "low_stock_remaining": null,
+  "stock_availability": {
+   "text": "Доступно для предзаказа. Ожидаемый срок поставки — 1-2 дня",
+   "class": "available-on-backorder"
+  },
+  "sold_individually": false,
+  "weight": "",
+  "dimensions": {
+   "length": "",
+   "width": "",
+   "height": ""
+  },
+  "formatted_weight": "Н/Д",
+  "formatted_dimensions": "Н/Д",
+  "is_password_protected": false
+ }
+]

@@ -1,0 +1,244 @@
+[
+ {
+  "id": 13047,
+  "name": "ტკბილი საწოვარა",
+  "type": "simple",
+  "permalink": "https://oinbuzz.ge/product/tkbili-satsovara/",
+  "sku": "",
+  "on_sale": false,
+  "prices": {
+   "price": "700",
+   "regular_price": "700",
+   "sale_price": "700",
+   "price_range": null,
+   "currency_code": "GEL",
+   "currency_symbol": "₾",
+   "currency_minor_unit": 2,
+   "currency_decimal_separator": ".",
+   "currency_thousand_separator": ".",
+   "currency_prefix": "",
+   "currency_suffix": " ₾"
+  },
+  "categories": [
+   {
+    "id": 76,
+    "name": "უზრდელობები",
+    "slug": "uzrdelobebi",
+    "link": "https://oinbuzz.ge/product-category/uzrdelobebi/"
+   }
+  ],
+  "brands": [],
+  "attributes": [],
+  "variations": [],
+  "has_options": false,
+  "is_in_stock": false,
+  "is_purchasable": true,
+  "low_stock_remaining": 0,
+  "stock_availability": {
+   "text": "<span>არ არის მარაგში</span>",
+   "class": "out-of-stock wd-style-with-bg"
+  }
+ },
+ {
+  "id": 12727,
+  "name": "ასაწყობი მოედანი – Juventus Allianz",
+  "type": "simple",
+  "permalink": "https://oinbuzz.ge/product/asatsqhobi-moedani-juventus-allianz/",
+  "sku": "",
+  "on_sale": true,
+  "prices": {
+   "price": "4500",
+   "regular_price": "6500",
+   "sale_price": "4500",
+   "price_range": null,
+   "currency_code": "GEL",
+   "currency_symbol": "₾",
+   "currency_minor_unit": 2,
+   "currency_decimal_separator": ".",
+   "currency_thousand_separator": ".",
+   "currency_prefix": "",
+   "currency_suffix": " ₾"
+  },
+  "categories": [
+   {
+    "id": 83,
+    "name": "3D მოედნები",
+    "slug": "asawyobi-moednebi",
+    "link": "https://oinbuzz.ge/product-category/asawyobi-moednebi/"
+   },
+   {
+    "id": 71,
+    "name": "კაცი",
+    "slug": "kaci",
+    "link": "https://oinbuzz.ge/product-category/kaci/"
+   },
+   {
+    "id": 109,
+    "name": "სიახლე",
+    "slug": "siakhle",
+    "link": "https://oinbuzz.ge/product-category/siakhle/"
+   }
+  ],
+  "brands": [],
+  "attributes": [],
+  "variations": [],
+  "has_options": false,
+  "is_in_stock": true,
+  "is_purchasable": true,
+  "low_stock_remaining": 1,
+  "stock_availability": {
+   "text": "<span>1 საწყობშია</span>",
+   "class": "in-stock wd-style-with-bg"
+  }
+ },
+ {
+  "id": 12687,
+  "name": "ცუგა სატენი",
+  "type": "simple",
+  "permalink": "https://oinbuzz.ge/product/cuga-sateni/",
+  "sku": "",
+  "on_sale": true,
+  "prices": {
+   "price": "3500",
+   "regular_price": "4500",
+   "sale_price": "3500",
+   "price_range": null,
+   "currency_code": "GEL",
+   "currency_symbol": "₾",
+   "currency_minor_unit": 2,
+   "currency_decimal_separator": ".",
+   "currency_thousand_separator": ".",
+   "currency_prefix": "",
+   "currency_suffix": " ₾"
+  },
+  "categories": [
+   {
+    "id": 127,
+    "name": "blackfriday",
+    "slug": "blackfriday",
+    "link": "https://oinbuzz.ge/product-category/blackfriday/"
+   },
+   {
+    "id": 85,
+    "name": "WTF",
+    "slug": "wtf",
+    "link": "https://oinbuzz.ge/product-category/wtf/"
+   },
+   {
+    "id": 126,
+    "name": "საოფისე საჩუქრები",
+    "slug": "saofise-sachuqrebi",
+    "link": "https://oinbuzz.ge/product-category/saofise-sachuqrebi/"
+   },
+   {
+    "id": 109,
+    "name": "სიახლე",
+    "slug": "siakhle",
+    "link": "https://oinbuzz.ge/product-category/siakhle/"
+   }
+  ],
+  "brands": [],
+  "attributes": [],
+  "variations": [],
+  "has_options": false,
+  "is_in_stock": true,
+  "is_purchasable": true,
+  "low_stock_remaining": null,
+  "stock_availability": {
+   "text": "<span>3 საწყობშია</span>",
+   "class": "in-stock wd-style-with-bg"
+  }
+ },
+ {
+  "id": 12675,
+  "name": "მზეზე დატენვადი ეზოს სანათი &#8211; ჩირაღდანი",
+  "type": "simple",
+  "permalink": "https://oinbuzz.ge/product/mzeze-datenvadi-ezos-sanathi-chiragdani/",
+  "sku": "",
+  "on_sale": false,
+  "prices": {
+   "price": "2300",
+   "regular_price": "2300",
+   "sale_price": "2300",
+   "price_range": null,
+   "currency_code": "GEL",
+   "currency_symbol": "₾",
+   "currency_minor_unit": 2,
+   "currency_decimal_separator": ".",
+   "currency_thousand_separator": ".",
+   "currency_prefix": "",
+   "currency_suffix": " ₾"
+  },
+  "categories": [
+   {
+    "id": 125,
+    "name": "საზაფხულო",
+    "slug": "sazaphkhulo",
+    "link": "https://oinbuzz.ge/product-category/sazaphkhulo/"
+   },
+   {
+    "id": 87,
+    "name": "სანათები",
+    "slug": "sanatebi",
+    "link": "https://oinbuzz.ge/product-category/sanatebi/"
+   }
+  ],
+  "brands": [],
+  "attributes": [],
+  "variations": [],
+  "has_options": false,
+  "is_in_stock": true,
+  "is_purchasable": true,
+  "low_stock_remaining": null,
+  "stock_availability": {
+   "text": "<span>10 საწყობშია</span>",
+   "class": "in-stock wd-style-with-bg"
+  }
+ },
+ {
+  "id": 12662,
+  "name": "მზეზე დატენვადი ეზოს სანათი &#8211; ლამპიონი",
+  "type": "simple",
+  "permalink": "https://oinbuzz.ge/product/mzeze-datenvadi-ezos-sanati-lampioni/",
+  "sku": "",
+  "on_sale": false,
+  "prices": {
+   "price": "2100",
+   "regular_price": "2100",
+   "sale_price": "2100",
+   "price_range": null,
+   "currency_code": "GEL",
+   "currency_symbol": "₾",
+   "currency_minor_unit": 2,
+   "currency_decimal_separator": ".",
+   "currency_thousand_separator": ".",
+   "currency_prefix": "",
+   "currency_suffix": " ₾"
+  },
+  "categories": [
+   {
+    "id": 125,
+    "name": "საზაფხულო",
+    "slug": "sazaphkhulo",
+    "link": "https://oinbuzz.ge/product-category/sazaphkhulo/"
+   },
+   {
+    "id": 87,
+    "name": "სანათები",
+    "slug": "sanatebi",
+    "link": "https://oinbuzz.ge/product-category/sanatebi/"
+   }
+  ],
+  "brands": [],
+  "attributes": [],
+  "variations": [],
+  "has_options": false,
+  "is_in_stock": true,
+  "is_purchasable": true,
+  "low_stock_remaining": null,
+  "stock_availability": {
+   "text": "<span>10 საწყობშია</span>",
+   "class": "in-stock wd-style-with-bg"
+  }
+ }
+]

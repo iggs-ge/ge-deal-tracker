@@ -1,0 +1,188 @@
+[
+ {
+  "id": 856,
+  "name": "ყვავილების კონსტრუქტორი &#8211; 756 pcs",
+  "type": "simple",
+  "permalink": "https://velvet.ge/product/flower-bouquet/",
+  "sku": "",
+  "prices": {
+   "price": "8330",
+   "regular_price": "11900",
+   "sale_price": "8330",
+   "price_range": null,
+   "currency_code": "GEL",
+   "currency_symbol": "₾",
+   "currency_minor_unit": 2,
+   "currency_decimal_separator": ",",
+   "currency_thousand_separator": "",
+   "currency_prefix": "",
+   "currency_suffix": " ₾"
+  },
+  "categories": [
+   {
+    "id": 27,
+    "name": "სათამაშოები და საჩუქრები",
+    "slug": "satamashoebi",
+    "link": "https://velvet.ge/product-category/satamashoebi/"
+   }
+  ],
+  "brands": [],
+  "is_in_stock": true,
+  "low_stock_remaining": null
+ },
+ {
+  "id": 861,
+  "name": "ასაწყობი ყვავილი, Orchid ორქიდეა &#8211; 608 pcs",
+  "type": "simple",
+  "permalink": "https://velvet.ge/product/orchid/",
+  "sku": "",
+  "prices": {
+   "price": "8330",
+   "regular_price": "11900",
+   "sale_price": "8330",
+   "price_range": null,
+   "currency_code": "GEL",
+   "currency_symbol": "₾",
+   "currency_minor_unit": 2,
+   "currency_decimal_separator": ",",
+   "currency_thousand_separator": "",
+   "currency_prefix": "",
+   "currency_suffix": " ₾"
+  },
+  "categories": [
+   {
+    "id": 27,
+    "name": "სათამაშოები და საჩუქრები",
+    "slug": "satamashoebi",
+    "link": "https://velvet.ge/product-category/satamashoebi/"
+   }
+  ],
+  "brands": [],
+  "is_in_stock": true,
+  "low_stock_remaining": null
+ },
+ {
+  "id": 865,
+  "name": "ასაწყობი ყვავილის კონსტრუქტორი, Flower Bouquet &#8211; 771 pcs",
+  "type": "simple",
+  "permalink": "https://velvet.ge/product/succulents/",
+  "sku": "",
+  "prices": {
+   "price": "12720",
+   "regular_price": "15900",
+   "sale_price": "12720",
+   "price_range": null,
+   "currency_code": "GEL",
+   "currency_symbol": "₾",
+   "currency_minor_unit": 2,
+   "currency_decimal_separator": ",",
+   "currency_thousand_separator": "",
+   "currency_prefix": "",
+   "currency_suffix": " ₾"
+  },
+  "categories": [
+   {
+    "id": 27,
+    "name": "სათამაშოები და საჩუქრები",
+    "slug": "satamashoebi",
+    "link": "https://velvet.ge/product-category/satamashoebi/"
+   }
+  ],
+  "brands": [],
+  "is_in_stock": false,
+  "low_stock_remaining": null
+ },
+ {
+  "id": 760,
+  "name": "Hobbywing X6 Plus Combo 2480 Propellers 30mm Tube + 4 propellers",
+  "type": "simple",
+  "permalink": "https://velvet.ge/product/hobbywing-x6-plus-combo-2480-propellers-30mm-tube-4-propellers/",
+  "sku": "",
+  "prices": {
+   "price": "75000",
+   "regular_price": "75000",
+   "sale_price": "75000",
+   "price_range": null,
+   "currency_code": "GEL",
+   "currency_symbol": "₾",
+   "currency_minor_unit": 2,
+   "currency_decimal_separator": ",",
+   "currency_thousand_separator": "",
+   "currency_prefix": "",
+   "currency_suffix": " ₾"
+  },
+  "categories": [
+   {
+    "id": 122,
+    "name": "ფეინთბოლი",
+    "slug": "paintball",
+    "link": "https://velvet.ge/product-category/satamashoebi/paintball/"
+   }
+  ],
+  "brands": [],
+  "is_in_stock": false,
+  "low_stock_remaining": null
+ },
+ {
+  "id": 763,
+  "name": "HEX Pixhawk 2.1 PX4",
+  "type": "simple",
+  "permalink": "https://velvet.ge/product/hex-pixhawk-2-1-px4/",
+  "sku": "",
+  "prices": {
+   "price": "195000",
+   "regular_price": "195000",
+   "sale_price": "195000",
+   "price_range": null,
+   "currency_code": "GEL",
+   "currency_symbol": "₾",
+   "currency_minor_unit": 2,
+   "currency_decimal_separator": ",",
+   "currency_thousand_separator": "",
+   "currency_prefix": "",
+   "currency_suffix": " ₾"
+  },
+  "categories": [
+   {
+    "id": 122,
+    "name": "ფეინთბოლი",
+    "slug": "paintball",
+    "link": "https://velvet.ge/product-category/satamashoebi/paintball/"
+   }
+  ],
+  "brands": [],
+  "is_in_stock": false,
+  "low_stock_remaining": null
+ },
+ {
+  "id": 767,
+  "name": "Mateksys Matek Systems FCHUB-12S",
+  "type": "simple",
+  "permalink": "https://velvet.ge/product/mateksys-matek-systems-fchub-12s/",
+  "sku": "",
+  "prices": {
+   "price": "8000",
+   "regular_price": "8000",
+   "sale_price": "8000",
+   "price_range": null,
+   "currency_code": "GEL",
+   "currency_symbol": "₾",
+   "currency_minor_unit": 2,
+   "currency_decimal_separator": ",",
+   "currency_thousand_separator": "",
+   "currency_prefix": "",
+   "currency_suffix": " ₾"
+  },
+  "categories": [
+   {
+    "id": 122,
+    "name": "ფეინთბოლი",
+    "slug": "paintball",
+    "link": "https://velvet.ge/product-category/satamashoebi/paintball/"
+   }
+  ],
+  "brands": [],
+  "is_in_stock": false,
+  "low_stock_remaining": null
+ }
+]

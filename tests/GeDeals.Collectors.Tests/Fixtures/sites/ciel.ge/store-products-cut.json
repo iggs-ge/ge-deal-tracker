@@ -1,0 +1,563 @@
+[
+ {
+  "id": 39027,
+  "name": "Filippo Sorcinelli Basilica Di Asisi for man &#038; woman eau de parfum 100ml",
+  "type": "simple",
+  "permalink": "https://ciel.ge/filippo-sorcinelli-basilica-di-asisi/",
+  "sku": "",
+  "on_sale": true,
+  "prices": {
+   "price": "1095",
+   "regular_price": "1200",
+   "sale_price": "1095",
+   "price_range": null,
+   "currency_code": "GEL",
+   "currency_symbol": "₾",
+   "currency_minor_unit": 0,
+   "currency_decimal_separator": ".",
+   "currency_thousand_separator": ",",
+   "currency_prefix": "",
+   "currency_suffix": "₾"
+  },
+  "categories": [
+   {
+    "id": 1683,
+    "name": "Filippo Sorcinelli",
+    "slug": "filippo-sorcinelli",
+    "link": "https://ciel.ge/filippo-sorcinelli/"
+   },
+   {
+    "id": 1029,
+    "name": "სუნამო",
+    "slug": "sunamo",
+    "link": "https://ciel.ge/sunamo/"
+   },
+   {
+    "id": 73,
+    "name": "უნისექსი სუნამო",
+    "slug": "uniseksi-aromatebi",
+    "link": "https://ciel.ge/uniseksi-aromatebi/"
+   }
+  ],
+  "brands": [],
+  "attributes": [],
+  "variations": [],
+  "is_in_stock": true,
+  "low_stock_remaining": null,
+  "stock_availability": {
+   "text": "",
+   "class": "in-stock"
+  }
+ },
+ {
+  "id": 38897,
+  "name": "სამოგზაურო ნაკრები Maison Crivelli Discovery set Extrait De Parfum 6X5ml",
+  "type": "simple",
+  "permalink": "https://ciel.ge/maison-crivelli-discovery-set/",
+  "sku": "",
+  "on_sale": true,
+  "prices": {
+   "price": "695",
+   "regular_price": "750",
+   "sale_price": "695",
+   "price_range": null,
+   "currency_code": "GEL",
+   "currency_symbol": "₾",
+   "currency_minor_unit": 0,
+   "currency_decimal_separator": ".",
+   "currency_thousand_separator": ",",
+   "currency_prefix": "",
+   "currency_suffix": "₾"
+  },
+  "categories": [
+   {
+    "id": 1449,
+    "name": "Maison Crivelli",
+    "slug": "maison-crivelli",
+    "link": "https://ciel.ge/maison-crivelli/"
+   },
+   {
+    "id": 1029,
+    "name": "სუნამო",
+    "slug": "sunamo",
+    "link": "https://ciel.ge/sunamo/"
+   }
+  ],
+  "brands": [],
+  "attributes": [],
+  "variations": [],
+  "is_in_stock": true,
+  "low_stock_remaining": null,
+  "stock_availability": {
+   "text": "",
+   "class": "in-stock"
+  }
+ },
+ {
+  "id": 38545,
+  "name": "სუნამო Giorgio Armani I Will Pour Homme eau de parfum natural spray 100ml",
+  "type": "simple",
+  "permalink": "https://ciel.ge/giorgio-armani-i-will/",
+  "sku": "",
+  "on_sale": true,
+  "prices": {
+   "price": "645",
+   "regular_price": "750",
+   "sale_price": "645",
+   "price_range": null,
+   "currency_code": "GEL",
+   "currency_symbol": "₾",
+   "currency_minor_unit": 0,
+   "currency_decimal_separator": ".",
+   "currency_thousand_separator": ",",
+   "currency_prefix": "",
+   "currency_suffix": "₾"
+  },
+  "categories": [
+   {
+    "id": 569,
+    "name": "Giorgio Armani",
+    "slug": "giorgio-armani",
+    "link": "https://ciel.ge/giorgio-armani/"
+   },
+   {
+    "id": 29,
+    "name": "მამაკაცის სუნამოები",
+    "slug": "mamakatsis-sunamoebi",
+    "link": "https://ciel.ge/mamakatsis-sunamoebi/"
+   },
+   {
+    "id": 1029,
+    "name": "სუნამო",
+    "slug": "sunamo",
+    "link": "https://ciel.ge/sunamo/"
+   }
+  ],
+  "brands": [],
+  "attributes": [],
+  "variations": [],
+  "is_in_stock": true,
+  "low_stock_remaining": null,
+  "stock_availability": {
+   "text": "",
+   "class": "in-stock"
+  }
+ },
+ {
+  "id": 38378,
+  "name": "მინი სუნამოს ნაკრები Le Labo Eau de Parfum Discovery Set 3x7ml",
+  "type": "simple",
+  "permalink": "https://ciel.ge/le-labo-mini-set/",
+  "sku": "",
+  "on_sale": true,
+  "prices": {
+   "price": "590",
+   "regular_price": "680",
+   "sale_price": "590",
+   "price_range": null,
+   "currency_code": "GEL",
+   "currency_symbol": "₾",
+   "currency_minor_unit": 0,
+   "currency_decimal_separator": ".",
+   "currency_thousand_separator": ",",
+   "currency_prefix": "",
+   "currency_suffix": "₾"
+  },
+  "categories": [
+   {
+    "id": 564,
+    "name": "Le Labo",
+    "slug": "le-labo",
+    "link": "https://ciel.ge/le-labo/"
+   },
+   {
+    "id": 1571,
+    "name": "მინი სუნამოების ნაკრები",
+    "slug": "mini-sunamoebis-nakrebi",
+    "link": "https://ciel.ge/mini-sunamoebis-nakrebi/"
+   },
+   {
+    "id": 1029,
+    "name": "სუნამო",
+    "slug": "sunamo",
+    "link": "https://ciel.ge/sunamo/"
+   }
+  ],
+  "brands": [],
+  "attributes": [],
+  "variations": [],
+  "is_in_stock": false,
+  "low_stock_remaining": null,
+  "stock_availability": {
+   "text": "არ არის მარაგში",
+   "class": "out-of-stock wd-style-default"
+  }
+ },
+ {
+  "id": 38181,
+  "name": "Giardini Di Toscana Bianco Latte Natural Spray 30ml • 50ml • 100m",
+  "type": "variable",
+  "permalink": "https://ciel.ge/giardini-di-toscana-bianco-latte/",
+  "sku": "",
+  "on_sale": true,
+  "prices": {
+   "price": "215",
+   "regular_price": "320",
+   "sale_price": "215",
+   "price_range": {
+    "min_amount": "215",
+    "max_amount": "495"
+   },
+   "currency_code": "GEL",
+   "currency_symbol": "₾",
+   "currency_minor_unit": 0,
+   "currency_decimal_separator": ".",
+   "currency_thousand_separator": ",",
+   "currency_prefix": "",
+   "currency_suffix": "₾"
+  },
+  "categories": [
+   {
+    "id": 1631,
+    "name": "Giardini Di Toscana",
+    "slug": "giardini-di-toscana",
+    "link": "https://ciel.ge/giardini-di-toscana/"
+   },
+   {
+    "id": 1481,
+    "name": "რეპლიკა სუნამოები",
+    "slug": "replika-sunamoebi",
+    "link": "https://ciel.ge/replika-sunamoebi/"
+   },
+   {
+    "id": 1029,
+    "name": "სუნამო",
+    "slug": "sunamo",
+    "link": "https://ciel.ge/sunamo/"
+   },
+   {
+    "id": 1542,
+    "name": "სუნამოების ტესტერები",
+    "slug": "sunamoebis-testerebi",
+    "link": "https://ciel.ge/sunamoebis-testerebi/"
+   },
+   {
+    "id": 28,
+    "name": "ქალის სუნამოები",
+    "slug": "kalis-sunamo",
+    "link": "https://ciel.ge/kalis-sunamo/"
+   }
+  ],
+  "brands": [],
+  "attributes": [
+   {
+    "id": 3,
+    "name": "აირჩიეთ სუნამოს სასურველი ზომა ml",
+    "taxonomy": "pa_sunamos-moculoba",
+    "has_variations": true,
+    "terms": [
+     {
+      "id": 53,
+      "name": "100ml",
+      "slug": "100-ml"
+     },
+     {
+      "id": 909,
+      "name": "inspired",
+      "slug": "100ml-tester"
+     }
+    ]
+   },
+   {
+    "id": 5,
+    "name": "აირჩიეთ აქედან სუნამოს სასურველი კონცენტრაციის ტიპი",
+    "taxonomy": "pa_koncentracis-tipi",
+    "has_variations": false,
+    "terms": [
+     {
+      "id": 131,
+      "name": "Eau De Parfum",
+      "slug": "eau-de-parfum"
+     }
+    ]
+   },
+   {
+    "id": 2,
+    "name": "ბრენდები",
+    "taxonomy": "pa_brendi",
+    "has_variations": false,
+    "terms": [
+     {
+      "id": 529,
+      "name": "Zadig &amp; Voltaire",
+      "slug": "zadig-voltaire"
+     }
+    ]
+   }
+  ],
+  "variations": [
+   {
+    "id": 38183,
+    "attributes": [
+     {
+      "name": "აირჩიეთ სუნამოს სასურველი ზომა ml",
+      "value": "100ml-tester"
+     }
+    ]
+   },
+   {
+    "id": 38184,
+    "attributes": [
+     {
+      "name": "აირჩიეთ სუნამოს სასურველი ზომა ml",
+      "value": "100-ml"
+     }
+    ]
+   }
+  ],
+  "is_in_stock": true,
+  "low_stock_remaining": 1,
+  "stock_availability": {
+   "text": "1 საწყობშია (შესაძლებელია წინასწარი შეკვეთა)",
+   "class": "in-stock wd-style-default"
+  }
+ },
+ {
+  "id": 38069,
+  "name": "Le Labo Jasmin 17 For Women’s &#038; Man eau de parfum 10ml • 50ml • 100ml",
+  "type": "simple",
+  "permalink": "https://ciel.ge/le-labo-jasmin-17/",
+  "sku": "",
+  "on_sale": true,
+  "prices": {
+   "price": "1195",
+   "regular_price": "1320",
+   "sale_price": "1195",
+   "price_range": null,
+   "currency_code": "GEL",
+   "currency_symbol": "₾",
+   "currency_minor_unit": 0,
+   "currency_decimal_separator": ".",
+   "currency_thousand_separator": ",",
+   "currency_prefix": "",
+   "currency_suffix": "₾"
+  },
+  "categories": [
+   {
+    "id": 564,
+    "name": "Le Labo",
+    "slug": "le-labo",
+    "link": "https://ciel.ge/le-labo/"
+   },
+   {
+    "id": 1029,
+    "name": "სუნამო",
+    "slug": "sunamo",
+    "link": "https://ciel.ge/sunamo/"
+   },
+   {
+    "id": 73,
+    "name": "უნისექსი სუნამო",
+    "slug": "uniseksi-aromatebi",
+    "link": "https://ciel.ge/uniseksi-aromatebi/"
+   }
+  ],
+  "brands": [],
+  "attributes": [],
+  "variations": [],
+  "is_in_stock": true,
+  "low_stock_remaining": null,
+  "stock_availability": {
+   "text": "",
+   "class": "in-stock"
+  }
+ },
+ {
+  "id": 37659,
+  "name": "სუნამო Aqva Pour Homme Bvlgari Natural Spray Eau de Toilette 100ml",
+  "type": "variable",
+  "permalink": "https://ciel.ge/bvlgari-aqva-pour-homme/",
+  "sku": "",
+  "on_sale": true,
+  "prices": {
+   "price": "395",
+   "regular_price": "400",
+   "sale_price": "395",
+   "price_range": {
+    "min_amount": "395",
+    "max_amount": "495"
+   },
+   "currency_code": "GEL",
+   "currency_symbol": "₾",
+   "currency_minor_unit": 0,
+   "currency_decimal_separator": ".",
+   "currency_thousand_separator": ",",
+   "currency_prefix": "",
+   "currency_suffix": "₾"
+  },
+  "categories": [
+   {
+    "id": 707,
+    "name": "Bvlgari",
+    "slug": "bvlgari",
+    "link": "https://ciel.ge/bvlgari/"
+   },
+   {
+    "id": 29,
+    "name": "მამაკაცის სუნამოები",
+    "slug": "mamakatsis-sunamoebi",
+    "link": "https://ciel.ge/mamakatsis-sunamoebi/"
+   },
+   {
+    "id": 1029,
+    "name": "სუნამო",
+    "slug": "sunamo",
+    "link": "https://ciel.ge/sunamo/"
+   },
+   {
+    "id": 1542,
+    "name": "სუნამოების ტესტერები",
+    "slug": "sunamoebis-testerebi",
+    "link": "https://ciel.ge/sunamoebis-testerebi/"
+   }
+  ],
+  "brands": [],
+  "attributes": [
+   {
+    "id": 3,
+    "name": "აირჩიეთ სუნამოს სასურველი ზომა ml",
+    "taxonomy": "pa_sunamos-moculoba",
+    "has_variations": true,
+    "terms": [
+     {
+      "id": 53,
+      "name": "100ml",
+      "slug": "100-ml"
+     },
+     {
+      "id": 1514,
+      "name": "Tester",
+      "slug": "tester"
+     }
+    ]
+   }
+  ],
+  "variations": [
+   {
+    "id": 37663,
+    "attributes": [
+     {
+      "name": "აირჩიეთ სუნამოს სასურველი ზომა ml",
+      "value": "100-ml"
+     }
+    ]
+   },
+   {
+    "id": 37664,
+    "attributes": [
+     {
+      "name": "აირჩიეთ სუნამოს სასურველი ზომა ml",
+      "value": "tester"
+     }
+    ]
+   }
+  ],
+  "is_in_stock": true,
+  "low_stock_remaining": null,
+  "stock_availability": {
+   "text": "",
+   "class": "in-stock"
+  }
+ },
+ {
+  "id": 37003,
+  "name": "Emporio Armani Power of You By Giorgio Armani pour femme eau de parfum 90ml",
+  "type": "variable",
+  "permalink": "https://ciel.ge/emporio-armani-power-of-you/",
+  "sku": "",
+  "on_sale": true,
+  "prices": {
+   "price": "415",
+   "regular_price": "450",
+   "sale_price": "415",
+   "price_range": {
+    "min_amount": "415",
+    "max_amount": "520"
+   },
+   "currency_code": "GEL",
+   "currency_symbol": "₾",
+   "currency_minor_unit": 0,
+   "currency_decimal_separator": ".",
+   "currency_thousand_separator": ",",
+   "currency_prefix": "",
+   "currency_suffix": "₾"
+  },
+  "categories": [
+   {
+    "id": 569,
+    "name": "Giorgio Armani",
+    "slug": "giorgio-armani",
+    "link": "https://ciel.ge/giorgio-armani/"
+   },
+   {
+    "id": 1029,
+    "name": "სუნამო",
+    "slug": "sunamo",
+    "link": "https://ciel.ge/sunamo/"
+   },
+   {
+    "id": 28,
+    "name": "ქალის სუნამოები",
+    "slug": "kalis-sunamo",
+    "link": "https://ciel.ge/kalis-sunamo/"
+   }
+  ],
+  "brands": [],
+  "attributes": [
+   {
+    "id": 3,
+    "name": "აირჩიეთ სუნამოს სასურველი ზომა ml",
+    "taxonomy": "pa_sunamos-moculoba",
+    "has_variations": true,
+    "terms": [
+     {
+      "id": 56,
+      "name": "50ml",
+      "slug": "50-ml"
+     },
+     {
+      "id": 55,
+      "name": "90ml",
+      "slug": "90-ml"
+     }
+    ]
+   }
+  ],
+  "variations": [
+   {
+    "id": 37007,
+    "attributes": [
+     {
+      "name": "აირჩიეთ სუნამოს სასურველი ზომა ml",
+      "value": "90-ml"
+     }
+    ]
+   },
+   {
+    "id": 37008,
+    "attributes": [
+     {
+      "name": "აირჩიეთ სუნამოს სასურველი ზომა ml",
+      "value": "50-ml"
+     }
+    ]
+   }
+  ],
+  "is_in_stock": true,
+  "low_stock_remaining": null,
+  "stock_availability": {
+   "text": "",
+   "class": "in-stock"
+  }
+ }
+]

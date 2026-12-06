@@ -28,7 +28,7 @@ public static class CategoryCoverage
             .Select(g => new
             {
                 g.Key.CategoryCode, g.Key.SourceCode, Active = g.Count(l => l.Status == ListingStatus.Active && l.DealType == DealType.Sale),
-                NewAt = g.Max(l => l.FirstSeen), SeenAt = g.Max(l => l.LastSeen),
+                NewAt = g.Max(l => l.FirstSeen), SeenAt = g.Max(l => l.LastSeen), SavedAt = g.Max(l => l.SavedAt),
             }).ToListAsync(ct)).ToLookup(l => l.CategoryCode!);
         // An item that is posted more than once counts once. Its copies can be at different places and on different sites.
         var onSale = db.Listings.Where(l => l.CategoryCode != null && l.DuplicateKey != null && l.Status == ListingStatus.Active && l.DealType == DealType.Sale);
@@ -65,7 +65,7 @@ public static class CategoryCoverage
             var visible = sites.Any(s => CanRead(s.Health)
                 && ((seen.Contains(s.SourceCode) && s.Percent >= NearlyWholePct) || s.LastFullPassAt >= now.AddDays(-PassDays)));
             return new CategoryNodeDto(
-                node.Code, node.ParentCode, node.Category, node.LabelKa, node.LabelEn, node.Size, tree.IsMixed(node.Code),
+                node.Code, node.ParentCode, node.Category, node.LabelEn, node.LabelKa, node.Size, tree.IsMixed(node.Code),
                 stored.Count == 0 ? MarketSight.NotYet : visible ? MarketSight.Visible : MarketSight.Partly,
                 stored.Sum(l => l.Active) - codes.SelectMany(c => copies[c]).GroupBy(key => key).Sum(g => g.Count() - 1), codes.SelectMany(c => advice[c]).Sum(a => a.Good), codes.SelectMany(c => advice[c]).Sum(a => a.Check),
                 stored.Max(l => (DateTimeOffset?)l.NewAt), node.RotationEnabled, sites);
@@ -86,6 +86,7 @@ public static class CategoryCoverage
                 goesOn && totalPages is not null
                     ? DailyPages.DaysForFullPass(source.Code, source.DailyPageLimit, read.Max(c => c.TotalPages)!.Value, inRotation[source.Code].Count()) : null,
                 codes.SelectMany(c => reads[c]).Where(r => r.SourceCode == source.Code).Max(r => r.At),
+                codes.SelectMany(c => listings[c]).Where(l => l.SourceCode == source.Code).Max(l => l.SavedAt),
                 known && read.All(c => c.LastFullPassAt is not null) ? read.Min(c => c.LastFullPassAt) : null,
                 known ? null : tree.Wider(code, source.Code, siteCategories));
         }
@@ -101,9 +102,9 @@ public static class CategoryCoverage
     public static async Task<IReadOnlyDictionary<string, (SourceHealth Health, int Errors)>> SourceHealthAsync(
         this AppDbContext db, DateTimeOffset now, CancellationToken ct)
     {
-        // A run that is still going, or was cut off when the app closed, says nothing about the site.
+        // A run that is still going, or was cut off when the app closed, says nothing about the site. Nor does a page that the user saved.
         var last = (await db.Sources.Select(s => db.CollectionRuns
-                .Where(r => r.SourceCode == s.Code && r.Status != RunStatus.Running && r.Status != RunStatus.Interrupted)
+                .Where(r => r.SourceCode == s.Code && r.Kind != RunKind.Import && r.Status != RunStatus.Running && r.Status != RunStatus.Interrupted)
                 .OrderByDescending(r => r.Id).Select(r => new { r.SourceCode, r.Status, r.ItemsSeen }).FirstOrDefault()).ToListAsync(ct))
             .Where(r => r is not null).ToDictionary(r => r!.SourceCode, r => r!);
         var yesterday = now.AddHours(-24);

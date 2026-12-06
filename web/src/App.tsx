@@ -2,11 +2,14 @@ import { useQueryClient } from '@tanstack/react-query'
 import { useEffect, useRef } from 'react'
 import { Link, Navigate, NavLink, Outlet, Route, Routes, useLocation, useParams } from 'react-router'
 import { useFocusTargets, useStatus } from './api/hooks'
-import { useDomain } from './components/domain'
+import { SaveLink, useDomain } from './components/domain'
 import { Icon, type IconName } from './components/icons'
 import { Preferences } from './components/Preferences'
+import { ShopSearch } from './components/SearchForm'
 import { ButtonLink, EmptyState, linkClass, Page, Tag, useErrorText } from './components/ui'
 import { useI18n, type Key } from './i18n'
+import { AddPricePage } from './pages/AddPricePage'
+import { AddShopPage } from './pages/AddShopPage'
 import { AlertsPage } from './pages/AlertsPage'
 import { CategoryPage } from './pages/CategoryPage'
 import { CheckPage } from './pages/CheckPage'
@@ -18,51 +21,89 @@ import { ListingPage } from './pages/ListingPage'
 import { ListingsPage } from './pages/ListingsPage'
 import { LiveCheckPage } from './pages/LiveCheckPage'
 import { MarketGroupPage, MarketPage } from './pages/MarketPage'
+import { MyListPage } from './pages/MyListPage'
 import { NewFindsPage } from './pages/NewFindsPage'
+import { NewYearPage } from './pages/NewYearPage'
+import { BriefPage } from './pages/BriefPage'
+import { BudgetPage } from './pages/BudgetPage'
+import { NichePage, NichesPage } from './pages/NichesPage'
 import { ProductPage } from './pages/ProductPage'
-import { SettingsPage } from './pages/SettingsPage'
+import { ResellPage } from './pages/ResellPage'
+import { SavePage } from './pages/SavePage'
+import { SecondHandPage } from './pages/SecondHandPage'
+import { MoneySettingsPage, SettingsPage } from './pages/SettingsPage'
+import { FindPage, ShopKindPage } from './pages/FindPage'
+import { OffersPage } from './pages/OffersPage'
+import { ShopProductPage } from './pages/ShopProductPage'
+import { ShopsPage } from './pages/ShopsPage'
 import { SitesPage } from './pages/SitesPage'
+import { UnsortedPage } from './pages/UnsortedPage'
+import { WantToSeePage } from './pages/WantToSeePage'
 import { WatchEditorPage } from './pages/WatchEditorPage'
 import { WatchPage } from './pages/WatchPage'
+import { WhenToBuyPage } from './pages/WhenToBuyPage'
 
 /** The customer's questions, in the order they come up. Everything technical is behind the last one. */
-const menu: { to: string; icon: IconName; label: Key; short?: Key }[] = [
-  { to: '/', icon: 'deals', label: 'nav.deals', short: 'nav.dealsShort' },
-  { to: '/check', icon: 'scale', label: 'nav.check', short: 'nav.checkShort' },
-  { to: '/market', icon: 'market', label: 'nav.market' },
-  { to: '/flips', icon: 'bag', label: 'nav.flips', short: 'nav.flipsShort' },
+const menu: { to: string; icon: IconName; label: Key }[] = [
+  { to: '/', icon: 'home', label: 'nav.home' },
+  { to: '/shops', icon: 'bag', label: 'nav.shops' },
+  { to: '/second-hand', icon: 'deals', label: 'nav.secondHand' },
+  { to: '/my-list', icon: 'list', label: 'nav.myList' },
   { to: '/settings', icon: 'settings', label: 'nav.settings' },
 ]
+
+/** Pages that begin with a search of their own. */
+const WITH_SEARCH = ['/', '/shops', '/second-hand']
 
 export function App() {
   return (
     <Routes>
       <Route element={<Shell />}>
         <Route index element={<HomePage />} />
+        <Route path="shops" element={<ShopsPage />} />
+        <Route path="shops/find" element={<FindPage />} />
+        <Route path="shops/kind/:code" element={<ShopKindPage />} />
+        <Route path="shops/offers" element={<OffersPage />} />
+        <Route path="shops/new-year/:part?" element={<NewYearPage />} />
+        <Route path="shops/products/:id" element={<ShopProductPage />} />
+        <Route path="shops/add" element={<AddPricePage />} />
+        <Route path="second-hand" element={<SecondHandPage />} />
+        <Route path="my-list" element={<MyListPage />} />
         <Route path="new" element={<NewFindsPage />} />
         <Route path="products" element={<ProductPage />} />
         <Route path="categories/:code?" element={<CategoryPage />} />
         <Route path="checks/:id" element={<LiveCheckPage />} />
         <Route path="listings" element={<ListingsPage />} />
         <Route path="listings/:id" element={<ListingPage />} />
+        <Route path="save-page" element={<SavePage />} />
         <Route path="check" element={<CheckPage />} />
         <Route path="check/:id" element={<DealCheckPage />} />
         <Route path="market" element={<MarketPage />} />
         <Route path="market/:groupId" element={<MarketGroupPage />} />
         <Route path="flips" element={<FlipsPage />} />
+        <Route path="resell" element={<ResellPage />} />
+        <Route path="resell/budget" element={<BudgetPage />} />
+        <Route path="brief" element={<BriefPage />} />
+        <Route path="resell/when" element={<WhenToBuyPage />} />
+        <Route path="resell/niches" element={<NichesPage />} />
+        <Route path="resell/niches/:key" element={<NichePage />} />
         <Route path="settings" element={<SettingsPage />} />
+        <Route path="settings/shops" element={<WantToSeePage />} />
         <Route path="settings/watch" element={<WatchPage />} />
         <Route path="settings/watch/:id" element={<WatchEditorPage />} />
         <Route path="settings/alerts" element={<AlertsPage />} />
         <Route path="settings/sites" element={<SitesPage />} />
+        <Route path="settings/sites/add" element={<AddShopPage />} />
+        <Route path="settings/sites/unsorted" element={<UnsortedPage />} />
+        <Route path="settings/money" element={<MoneySettingsPage />} />
         <Route path="settings/data" element={<DataPage />} />
 
         {/* Addresses of earlier versions. They are in bookmarks and in sent messages. */}
-        <Route path="ideas" element={<Moved to="/" />} />
+        <Route path="ideas" element={<Moved to="/second-hand" />} />
         <Route path="ideas/:id" element={<Moved to="/market" />} />
         <Route path="deals" element={<Moved to="/new" />} />
         <Route path="focus" element={<Moved to="/settings/watch" />} />
-        <Route path="focus/new" element={<Moved to="/" />} />
+        <Route path="focus/new" element={<Moved to="/second-hand" />} />
         <Route path="focus/:id" element={<Moved to="/settings/watch" />} />
         <Route path="explore" element={<Moved to="/listings" />} />
         <Route path="sources" element={<Moved to="/settings/sites" />} />
@@ -87,7 +128,7 @@ function UnknownPage() {
         title={t('error.noPageText')}
         action={
           <ButtonLink kind="primary" to="/">
-            {t('nav.deals')}
+            {t('nav.home')}
           </ButtonLink>
         }
       />
@@ -146,14 +187,23 @@ function Shell() {
 
       <div className="min-w-0">
         <header className="sticky top-0 z-30 border-b border-line bg-canvas/85 backdrop-blur-xl lg:static lg:border-0 lg:bg-transparent lg:backdrop-blur-none">
-          <div className="mx-auto flex max-w-6xl items-center justify-between gap-3 px-4 py-2 sm:px-8 lg:justify-end lg:px-12 lg:pt-5 lg:pb-0">
+          <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-3 px-4 py-2 sm:px-8 lg:justify-end lg:px-12 lg:pt-5 lg:pb-0">
             <Link to="/" className="font-semibold whitespace-nowrap lg:hidden">
               GE Deal Tracker
             </Link>
-            <div className="flex items-center gap-1">
-              <LanguageSwitch />
+            <span className="flex items-center gap-1 sm:gap-3">
+              {!WITH_SEARCH.includes(pathname) && (
+                <>
+                  <span className="hidden w-72 sm:block">
+                    <ShopSearch small results="/" />
+                  </span>
+                  <Link to="/" aria-label={t('suggest.anywhere')} className="grid size-11 place-items-center rounded-full text-muted hover:text-ink sm:hidden">
+                    <Icon name="search" />
+                  </Link>
+                </>
+              )}
               <NewFindsLink />
-            </div>
+            </span>
           </div>
         </header>
         <main id="main" ref={main} tabIndex={-1} className="mx-auto w-full max-w-6xl px-4 pt-5 pb-28 sm:px-8 sm:pt-7 lg:px-12 lg:pt-3 lg:pb-16">
@@ -174,7 +224,7 @@ function Shell() {
                 className={({ isActive }) => `flex w-full flex-col items-center gap-0.5 rounded-lg py-1.5 text-center text-[11px] leading-tight font-medium max-[400px]:text-[10px] ${isActive ? 'text-link' : 'text-muted'}`}
               >
                 <Icon name={item.icon} className="size-6" />
-                {t(item.short ?? item.label)}
+                {t(item.label)}
               </NavLink>
             </li>
           ))}
@@ -184,21 +234,11 @@ function Shell() {
   )
 }
 
-/** On a phone the settings are far away, and somebody who cannot read the page needs this first. */
-function LanguageSwitch() {
-  const { lang, setLang } = useI18n()
-  const other = lang === 'ka' ? 'en' : 'ka'
-  return (
-    <button type="button" lang={other} onClick={() => setLang(other)} className={`min-h-9 px-2 text-sm lg:hidden ${linkClass}`}>
-      {other === 'ka' ? 'ქართული' : 'English'}
-    </button>
-  )
-}
-
-/** What the watch list found since the customer looked last. On every page, so it cannot be missed. */
+/** What both lists found since the customer looked last. On every page, so it cannot be missed. */
 function NewFindsLink() {
   const { t, f } = useI18n()
-  const count = useStatus().data?.newDealCount
+  const status = useStatus().data
+  const count = status && status.newDealCount + status.newShopFindCount
   return (
     <NavLink
       to="/new"
@@ -231,13 +271,13 @@ function CollectingStatus() {
 
   if (status.isError) return <Tag tone="bad">{errorText(status.error)}</Tag>
   if (!status.data) return null
-  const { runningJob, listingCount, usdRate, blockedSources, lastNewListingAt } = status.data
-  const [kind, id] = (runningJob ?? '').split(':')
+  const { runningJob, listingCount, shopPriceCount, usdRate, blockedSources, lastNewListingAt } = status.data
+  const [kind, id] = (runningJob ?? '').replace('shopday', 'shopverdicts').split(':')
   const target = targets?.find((x) => String(x.id) === id)?.name
   const jobText =
     (kind === 'focus' || kind === 'sweep') && target
       ? t(`job.${kind}`, { name: target })
-      : kind === 'rates' || kind === 'check' || kind === 'rotation' || kind === 'livecheck' || kind === 'backup' || kind === 'evidence'
+      : kind === 'rates' || kind === 'check' || kind === 'rotation' || kind === 'livecheck' || kind === 'backup' || kind === 'evidence' || kind === 'shops' || kind === 'shopverdicts' || kind === 'facts'
         ? t(`job.${kind}`)
         : t('job.other')
 
@@ -256,13 +296,15 @@ function CollectingStatus() {
         </p>
       )}
       <p>{t('status.listings', { n: listingCount, count: f.num(listingCount) })}</p>
+      {shopPriceCount > 0 && <p>{t('status.shopPrices', { n: shopPriceCount, count: f.num(shopPriceCount) })}</p>}
       {lastNewListingAt && <p>{t('status.newest', { when: f.relative(lastNewListingAt) })}</p>}
       {blockedSources.length > 0 && (
         <p>
           {t('status.stopped', { sites: domain.siteNames(blockedSources) })}{' '}
           <Link to="/settings/sites" className={linkClass}>
             {t('status.why')}
-          </Link>
+          </Link>{' '}
+          <SaveLink sources={blockedSources} />
         </p>
       )}
       {usdRate !== null && <p>{t('status.rate', { rate: f.num(usdRate, 4) })}</p>}

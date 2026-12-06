@@ -129,6 +129,17 @@ public class ProductServiceTests(TestDatabase database) : DatabaseTest(database)
         Assert.Equal("myauto", Assert.Single(view.Sites).SourceCode);
     }
 
+    [Fact]
+    public async Task Listings_hidden_by_a_wish_are_no_fault_of_the_site()
+    {
+        await SaveAsync([Car(20000), Car(21000), Site("myauto", s => s.BlockedAt = Now)]);
+        async Task<(EmptyReason?, int)> Why(string key, FilterValue filter) => await ViewAsync(Prius((key, filter))) is var view ? (view.EmptyReason, view.WithoutWordsCount) : default;
+        Assert.Equal((EmptyReason.NothingFound, 2), await Why("title", new() { Contains = "under 300,000" }));
+        Assert.Equal((EmptyReason.NothingFound, 0), await Why("price", new() { Max = 5000, Currency = "GEL" }));
+        Assert.Equal((EmptyReason.SiteStopped, 0), await Why("year", new() { Min = 2020 })); // the site may have one
+        Assert.Equal((null, 0), await Why("title", new() { Contains = "prius" }));
+    }
+
     private static OwnPrice Own(decimal price, string node, ListingAttributes attributes, bool sold = false) => new()
     {
         CategoryCode = node, Title = "Own", Attributes = attributes, Price = price, Currency = "GEL", PriceGel = price, PriceUsd = price / Rate, Sold = sold, SeenOn = new(2027, 3, 1), CreatedAt = Now,
@@ -210,6 +221,11 @@ public class ProductServiceTests(TestDatabase database) : DatabaseTest(database)
         Assert.Equal("Apple iPhone 13", Assert.Single((await SearchAsync("აიფონი 13")).Products).Name);
         Assert.Empty((await SearchAsync("100%")).Listings); // no wildcard
 
+        await SaveAsync(Car(30000), Car(900, change: x => x.Attributes = x.Attributes with { Make = "BMW", Model = "X5" }));
+        Assert.Equal(1, Assert.Single((await SearchAsync("prius under 5,000")).Listings).PriceGel);
+        Assert.Equal(2, (await SearchAsync("prius under $100k")).Listings.Count);
+        Assert.Equal("Toyota Prius", Assert.Single((await SearchAsync("prius under 5,000")).Products).Name);
+
         var chair = Goods("chairs", "Office chairs", 50);
         await SaveAsync(chair, Goods("appliances", "ქვაბების ჩაბარება", 50)); // "chabareba"
         Assert.Equal(chair.Id, Assert.Single((await SearchAsync("chair")).Listings).Id);
@@ -251,6 +267,7 @@ public class ProductServiceTests(TestDatabase database) : DatabaseTest(database)
             (all.Products[0].Score, all.Products[0].TypicalReturnPct!.Value, all.Products[0].MoneyNeededGel!.Value, all.Products[0].Size, all.Products[0].GoodDealCount, all.Products[0].Confidence));
         Assert.Equal((0m, null, 165_000m, 1), (all.Products[2].Score, all.Products[2].TypicalReturnPct, all.Products[2].MoneyNeededGel!.Value, all.Products[2].CheckFirstCount));
         Assert.Equal((1100m, false), (all.LowestPriceGel!.Value, all.CanReadAnySite));
+        Assert.All(all.Products, p => Assert.False(p.CostsSet)); // so the return is only the room for them
 
         Assert.Equal([phone.Id], (await DiscoverAsync(budget: 16499)).GoodDeals.Select(x => x.Id)); // the car needs 16,500 with its costs
         Assert.Equal(2, (await DiscoverAsync(budget: 16500)).GoodDealsTotal);
@@ -270,6 +287,21 @@ public class ProductServiceTests(TestDatabase database) : DatabaseTest(database)
         Assert.Equal([a14.Id, a15.Id], (await DiscoverAsync(budget: 15500)).GoodDeals.Select(x => x.Id));
         Assert.Equal(a14.Id, Assert.Single((await DiscoverAsync(budget: 15499)).GoodDeals).Id);
         Assert.Empty((await DiscoverAsync(budget: 14999)).GoodDeals);
+    }
+
+    [Fact]
+    public async Task What_to_check_first_also_needs_the_costs_of_buying()
+    {
+        var flat = SsGeFlat(150_000);
+        await SaveAsync([.. Enumerable.Range(0, 16).Select(_ => SsGeFlat(250_000)), flat, new CostProfile
+        {
+            Category = Categories.RealEstate, CostsSet = true, NegotiationPct = 5,
+            Costs = [Fixed(3000), new() { Name = "Agent", Type = CostType.PercentOfBuy, Value = 1 }, new() { Name = "Sale", Type = CostType.PercentOfSell, Value = 2 }],
+        }]);
+        await RecomputeAsync();
+        var found = await DiscoverAsync(budget: 154_500);
+        Assert.Equal((flat.Id, 154_500m), (Assert.Single(found.CheckFirst).Id, Assert.Single(found.Products).MoneyNeededGel!.Value)); // 150,000 + 1% + 3,000
+        Assert.Equal((0, 0), (await DiscoverAsync(budget: 154_499)) is var none ? (none.CheckFirstTotal, none.ProductsTotal) : default);
     }
 
     [Fact]
@@ -353,7 +385,7 @@ public class ProductServiceTests(TestDatabase database) : DatabaseTest(database)
         var check = new LiveCheck { Name = "c", CategoryCode = "cars", Status = LiveCheckStatus.Running, CreatedAt = Now, Filters = new(Prius(("price", new() { Max = 16000, Currency = "GEL" })).Filters) };
         var known = Car(15500);
         // Ten stored and six read ones at 19,000 to 21,000.
-        await SaveAsync([.. Enumerable.Range(0, 10).Select(i => Car(i < 5 ? 19000 : 21000)), Car(5000, change: x => x.LastSeen = Now.AddDays(-31)), known, check]);
+        await SaveAsync([.. Enumerable.Range(0, 10).Select(i => Car(i < 5 ? 19000 : 21000)), Car(5000, change: x => x.MarketSeenAt = x.LastSeen = Now.AddDays(-31)), known, check]);
         var deal = Car(15000);
         await SaveAsync([.. Enumerable.Range(0, 6).Select(i => Read(check.Id, Car(i < 3 ? 19000 : 21000))), Read(check.Id, deal), Read(check.Id, Car(12000, change: x => x.DealType = DealType.Rent)),
             new LiveCheckListing { LiveCheckId = check.Id, SourceCode = known.SourceCode, ExternalId = known.ExternalId, ListingId = known.Id, SeenAt = Now }]);

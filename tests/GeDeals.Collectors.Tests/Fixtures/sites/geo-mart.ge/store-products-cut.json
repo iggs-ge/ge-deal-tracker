@@ -1,0 +1,110 @@
+[
+ {
+  "id": 60373,
+  "name": "სარბენი ბილიკი ქართული მენიუთი",
+  "type": "simple",
+  "permalink": "https://geo-mart.ge/shop-2-2/%e1%83%a1%e1%83%90%e1%83%a0%e1%83%91%e1%83%94%e1%83%9c%e1%83%98-%e1%83%91%e1%83%98%e1%83%9a%e1%83%98%e1%83%99%e1%83%98-%e1%83%a5%e1%83%90%e1%83%a0%e1%83%97%e1%83%a3%e1%83%9a%e1%83%98-%e1%83%9b/",
+  "sku": "",
+  "on_sale": false,
+  "prices": {
+   "price": "110000",
+   "regular_price": "110000",
+   "sale_price": "110000",
+   "price_range": null,
+   "currency_code": "GEL",
+   "currency_symbol": "₾",
+   "currency_minor_unit": 2,
+   "currency_decimal_separator": ",",
+   "currency_thousand_separator": "",
+   "currency_prefix": "",
+   "currency_suffix": " ₾"
+  },
+  "categories": [
+   {
+    "id": 24,
+    "name": "ფიტნესი",
+    "slug": "%e1%83%a4%e1%83%98%e1%83%a2%e1%83%9c%e1%83%94%e1%83%a1%e1%83%98",
+    "link": "https://geo-mart.ge/%e1%83%a4%e1%83%98%e1%83%a2%e1%83%9c%e1%83%94%e1%83%a1%e1%83%98/"
+   }
+  ],
+  "brands": [],
+  "attributes": [],
+  "variations": [],
+  "is_in_stock": true,
+  "low_stock_remaining": null
+ },
+ {
+  "id": 59065,
+  "name": "სასწორი 100 კგ პლასტმასის ღილაკებით",
+  "type": "simple",
+  "permalink": "https://geo-mart.ge/shop-2-2/%e1%83%a1%e1%83%90%e1%83%a1%e1%83%ac%e1%83%9d%e1%83%a0%e1%83%98-100-%e1%83%99%e1%83%92-%e1%83%9e%e1%83%9a%e1%83%90%e1%83%a1%e1%83%a2%e1%83%9b%e1%83%90%e1%83%a1%e1%83%98%e1%83%a1-%e1%83%a6%e1%83%98/",
+  "sku": "00192-2",
+  "on_sale": true,
+  "prices": {
+   "price": "9000",
+   "regular_price": "13000",
+   "sale_price": "9000",
+   "price_range": null,
+   "currency_code": "GEL",
+   "currency_symbol": "₾",
+   "currency_minor_unit": 2,
+   "currency_decimal_separator": ",",
+   "currency_thousand_separator": "",
+   "currency_prefix": "",
+   "currency_suffix": " ₾"
+  },
+  "categories": [
+   {
+    "id": 164,
+    "name": "ბიზნესისთვის",
+    "slug": "%e1%83%91%e1%83%98%e1%83%96%e1%83%9c%e1%83%94%e1%83%a1%e1%83%98%e1%83%a1%e1%83%97%e1%83%95%e1%83%98%e1%83%a1",
+    "link": "https://geo-mart.ge/%e1%83%91%e1%83%98%e1%83%96%e1%83%9c%e1%83%94%e1%83%a1%e1%83%98%e1%83%a1%e1%83%97%e1%83%95%e1%83%98%e1%83%a1/"
+   },
+   {
+    "id": 32,
+    "name": "სასწორი",
+    "slug": "%e1%83%a1%e1%83%90%e1%83%a1%e1%83%ac%e1%83%9d%e1%83%a0%e1%83%98",
+    "link": "https://geo-mart.ge/%e1%83%a1%e1%83%90%e1%83%a7%e1%83%9d%e1%83%a4%e1%83%90%e1%83%aa%e1%83%ae%e1%83%9d%e1%83%95%e1%83%a0%e1%83%94%e1%83%91%e1%83%9d/%e1%83%a1%e1%83%90%e1%83%a1%e1%83%ac%e1%83%9d%e1%83%a0%e1%83%98/"
+   }
+  ],
+  "brands": [],
+  "attributes": [],
+  "variations": [],
+  "is_in_stock": true,
+  "low_stock_remaining": null
+ },
+ {
+  "id": 60330,
+  "name": "საბავშვო აბაზანის კომპლექტი",
+  "type": "simple",
+  "permalink": "https://geo-mart.ge/shop-2-2/%e1%83%a1%e1%83%90%e1%83%91%e1%83%90%e1%83%95%e1%83%a8%e1%83%95%e1%83%9d-%e1%83%90%e1%83%91%e1%83%90%e1%83%96%e1%83%90%e1%83%9c%e1%83%98%e1%83%a1-%e1%83%99%e1%83%9d%e1%83%9b%e1%83%9e%e1%83%9a-5/",
+  "sku": "",
+  "on_sale": false,
+  "prices": {
+   "price": "20500",
+   "regular_price": "20500",
+   "sale_price": "20500",
+   "price_range": null,
+   "currency_code": "GEL",
+   "currency_symbol": "₾",
+   "currency_minor_unit": 2,
+   "currency_decimal_separator": ",",
+   "currency_thousand_separator": "",
+   "currency_prefix": "",
+   "currency_suffix": " ₾"
+  },
+  "categories": [
+   {
+    "id": 303,
+    "name": "საბავშვო ნივთები",
+    "slug": "%e1%83%a1%e1%83%90%e1%83%91%e1%83%90%e1%83%95%e1%83%a8%e1%83%95%e1%83%9d-%e1%83%9c%e1%83%98%e1%83%95%e1%83%97%e1%83%94%e1%83%91%e1%83%98",
+    "link": "https://geo-mart.ge/%e1%83%a1%e1%83%90%e1%83%91%e1%83%90%e1%83%95%e1%83%a8%e1%83%95%e1%83%9d-%e1%83%9c%e1%83%98%e1%83%95%e1%83%97%e1%83%94%e1%83%91%e1%83%98/"
+   }
+  ],
+  "brands": [],
+  "attributes": [],
+  "variations": [],
+  "is_in_stock": true,
+  "low_stock_remaining": null
+ }
+]

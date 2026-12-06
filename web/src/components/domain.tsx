@@ -6,6 +6,7 @@ import type {
   CategorySiteDto,
   Confidence,
   ItemSize,
+  ListingAttributes,
   ListingSummaryDto,
   MarketGroupDto,
   NotEnoughReason,
@@ -18,57 +19,55 @@ import type {
   WarningCode,
 } from '../api/types'
 import { useI18n } from '../i18n'
-import { groupName, listingName, shortFacts } from '../lib/listing'
+import { romanize } from '../lib/latin'
+import { listingName, shortFacts, siteTitle } from '../lib/listing'
 import { fullName, PROPERTY_TYPE, queryName } from '../lib/products'
 import { describeReason } from '../lib/rules'
 import { Icon } from './icons'
 import { PriceScale, ScaleLegend } from './price'
-import { ExternalLink, linkClass, RowList, Tag, type Tone } from './ui'
+import { ButtonLink, ExternalLink, linkClass, RowList, Tag, type Tone } from './ui'
 
 /** Names and sentences that need the catalog, the category tree or the sites. */
 export function useDomain() {
-  const { lang, t, f, label } = useI18n()
+  const { t, f } = useI18n()
   const catalog = useCatalog().data
   const sources = useSources().data
   const nodes = useCategories().data?.nodes
 
   const category = (code: string) => catalog?.categories.find((c) => c.code === code)
   const node = (code: string | null) => nodes?.find((n) => n.code === code)
+  const categoryLabel = (code: string) => category(code)?.label ?? code
+  const nodeLabel = (code: string) => node(code)?.label ?? code
   const sourceName = (code: string) => sources?.find((s) => s.code === code)?.name ?? code
-  const nameArgs = (query: ProductQuery, place: CategoryNodeDto) => [query, place, category(place.category), t, f, label] as const
+  const nameArgs = (query: ProductQuery, place: CategoryNodeDto) => [query, place, category(place.category), t, f, nodes ?? []] as const
 
   return {
     category,
     categories: catalog?.categories ?? [],
-    categoryLabel: (code: string) => {
-      const known = category(code)
-      return known ? label(known) : code
-    },
+    categoryLabel,
     nodes: nodes ?? [],
     node,
     children: (code: string | null) => (nodes ?? []).filter((n) => n.parentCode === code),
-    nodeLabel: (code: string) => {
-      const known = node(code)
-      return known ? label(known) : code
-    },
+    nodeLabel,
     queryName: (query: ProductQuery, place: CategoryNodeDto) => queryName(...nameArgs(query, place)),
-    /** The name of a kind of product in the current language. The server's name is the fallback. */
+    /** The name of a kind of product. The server's name is the fallback. */
     productName(query: ProductQuery, fallback: string) {
       const place = node(query.categoryCode)
       return place ? queryName(...nameArgs(query, place)).name : fallback
     },
     fullName: (query: ProductQuery, place: CategoryNodeDto) => fullName(...nameArgs(query, place)),
-    groupName: (name: string, categoryCode: string) => groupName(name, category(categoryCode), lang, t, f),
+    /** The server writes the names of groups in English, but places as the Georgian sites write them. */
+    groupName: romanize,
     sourceName,
     /** Why a site is not read for a place, although it answers. */
     unknownAt: (site: CategorySiteDto) => {
       const wider = node(site.widerCode)
-      return wider ? t('cover.wider', { site: sourceName(site.sourceCode), wider: label(wider) }) : t('cover.unknown', { site: sourceName(site.sourceCode) })
+      return wider ? t('cover.wider', { site: sourceName(site.sourceCode), wider: wider.label }) : t('cover.unknown', { site: sourceName(site.sourceCode) })
     },
     /** "ss.ge, myhome.ge" */
     siteNames: (codes: string[]) => codes.map(sourceName).join(', '),
-    listingName: (listing: ListingSummaryDto) => listingName(listing, category(listing.category), t, f, label),
-    facts: (listing: ListingSummaryDto) => shortFacts(listing, category(listing.category), t, f, label),
+    listingName: (listing: ListingSummaryDto) => listingName(listing, nodes ?? [], category(listing.category), t, f),
+    facts: (listing: ListingSummaryDto) => shortFacts(listing, category(listing.category), t, f),
     resale: (resale: ResaleTimeDto) => (resale.state === 'ok' && resale.days !== null ? t('resale.days', { n: Math.round(resale.days) }) : t('resale.unknown')),
     trend: (trend: TrendDto) => (trend.state === 'ok' && trend.pct !== null ? t('trend.pct', { pct: f.signedPct(trend.pct) }) : t('trend.unknown')),
     /** Where the price stands among similar ones. Null without a normal price. */
@@ -78,8 +77,36 @@ export function useDomain() {
       return t(below >= 1 ? 'position.below' : below <= -1 ? 'position.above' : 'position.same', { pct: f.pct(Math.abs(below)), n: v.comparables })
     },
     /** Why something has no normal price. */
-    whyNot: (reason: NotEnoughReason | null, n: number) => (reason === 'tooFew' || reason === null ? t('whyNot.tooFew', { n }) : t(`whyNot.${reason}`)),
+    whyNot: (reason: NotEnoughReason | null, n: number, attributes?: ListingAttributes) => {
+      if (reason !== 'tooFew' && reason !== null) return t(`whyNot.${reason}`)
+      const missing = attributes ? notSaid(attributes) : []
+      return missing.length > 0 ? t('whyNot.notSaid', { details: missing.map((x) => t(x)).join(', ') }) : t('whyNot.tooFew', { n })
+    },
   }
+}
+
+/** What decides the price of a car and is missing in its ad. Only cars have a fuel. A car without one is not compared at all. */
+function notSaid(a: ListingAttributes) {
+  if (!a.fuel) return []
+  return [
+    a.customsCleared === null && ('notSaid.customs' as const),
+    a.engine === null && a.fuel !== 'electric' && ('notSaid.engine' as const),
+    !a.gearbox && ('notSaid.gearbox' as const),
+  ].filter((x) => x !== false)
+}
+
+/** More ordinary pages would help: too few similar ones, and not because the ad leaves something out. */
+export const needsMorePages = ({ sourceCode, attributes, valuation: v }: ListingSummaryDto) =>
+  SAVE_SITES.includes(sourceCode) && v?.verdict === 'notEnoughData' && v.notEnoughReason !== 'tooDifferent' && notSaid(attributes).length === 0
+
+/** What the customer can do about it. */
+export function SaveMore() {
+  const { t } = useI18n()
+  return (
+    <p className="max-w-[70ch] text-sm text-muted">
+      {t('save.more')} <SaveLink sources={SAVE_SITES} />
+    </p>
+  )
 }
 
 // ---- judgements ----
@@ -119,18 +146,20 @@ export function VerdictTag({ verdict, valuation, askingGel }: { verdict: Verdict
 }
 
 /**
- * How much to pay, only with amounts the server sent. Where the condition is not known, the amount is true only for the same condition,
- * so both are one sentence. Null without an amount.
+ * How much to pay, only with amounts the server sent. Where the condition or the side of the wheel is not known, the amount is true only
+ * for the same one, so both are one sentence. Null without an amount.
  */
 export function useAdvice() {
   const { t, f } = useI18n()
   return (v: ValuationDto, propertyType: string | null) => {
     if (v.maxBuyGel === null) return null
     const max = f.gel(v.maxBuyGel)
-    if (v.verdict === 'skip') return t('plan.toResell', { max })
-    const advice = v.firstOfferGel === null ? t('plan.payAtMost', { max }) : t('plan.offerAndMax', { offer: f.gel(v.firstOfferGel), max })
-    if (!v.warnings.includes('mixedBuildings')) return advice
-    return t(propertyType === 'land' ? 'plan.ifUse' : 'plan.ifCondition', { advice: advice[0].toLowerCase() + advice.slice(1) })
+    const advice =
+      v.verdict === 'skip' ? t('plan.toResell', { max }) : v.firstOfferGel === null ? t('plan.payAtMost', { max }) : t('plan.offerAndMax', { offer: f.gel(v.firstOfferGel), max })
+    const after = { advice: advice[0].toLowerCase() + advice.slice(1) }
+    if (v.warnings.includes('wheelNotSaid')) return t('plan.ifWheel', after)
+    if (v.verdict === 'skip' || !v.warnings.includes('mixedBuildings')) return advice
+    return t(propertyType === 'land' ? 'plan.ifUse' : 'plan.ifCondition', after)
   }
 }
 
@@ -145,11 +174,15 @@ const mixedKey = (propertyType: string | null) =>
 
 export function useWarningText() {
   const { t } = useI18n()
-  return (code: WarningCode, propertyType: string | null) => t(code === 'mixedBuildings' ? mixedKey(propertyType) : `warning.${code}`)
+  return (code: WarningCode, attributes: ListingAttributes) => {
+    const missing = code === 'detailNotSaid' ? notSaid(attributes) : []
+    if (missing.length > 0) return t('warning.notSaid', { details: missing.map((x) => t(x)).join(', ') })
+    return t(code === 'mixedBuildings' ? mixedKey(attributes.propertyType) : `warning.${code}`)
+  }
 }
 
 /** Doubts and facts that a buyer must know. "Costs not set" is said next to the amount it changes. */
-export function Warnings({ warnings, propertyType }: { warnings: WarningCode[]; propertyType: string | null }) {
+export function Warnings({ warnings, attributes }: { warnings: WarningCode[]; attributes: ListingAttributes }) {
   const text = useWarningText()
   const shown = warnings.filter((w) => w !== 'costsNotSet')
   if (shown.length === 0) return null
@@ -158,7 +191,7 @@ export function Warnings({ warnings, propertyType }: { warnings: WarningCode[]; 
       {shown.map((w) => (
         <li key={w} className={`flex items-start gap-1.5 ${w === 'suspiciousPrice' ? 'font-medium text-bad' : 'text-warn'}`}>
           <Icon name="warning" className="mt-0.5 size-4" />
-          {text(w, propertyType)}
+          {text(w, attributes)}
         </li>
       ))}
     </ul>
@@ -189,11 +222,32 @@ export const canRead = (sites: CategorySiteDto[]) => sites.some((s) => !isStoppe
 /** Nothing new can come in, because a site refused. */
 export const isRefused = ({ sites }: CategoryNodeDto) => sites.some((s) => s.health === 'blocked') && !canRead(sites)
 
+/** Sites whose open page the user can save with the extension. The app reads gancxadebebi.ge by itself. */
+export const SAVE_SITES = ['ssge', 'myhome', 'myauto', 'autopapa', 'mymarket', 'myparts']
+
+/** What works when a site does not let the app read it. Nothing when none of these sites can be saved. */
+export function SaveLink({ sources, button = false }: { sources: string[]; button?: boolean }) {
+  const { t } = useI18n()
+  if (!sources.some((code) => SAVE_SITES.includes(code))) return null
+  return button ? (
+    <ButtonLink to="/save-page">{t('save.link')}</ButtonLink>
+  ) : (
+    <Link to="/save-page" className={linkClass}>
+      {t('save.link')}
+    </Link>
+  )
+}
+
 /** How much is there, or why nothing is. */
 export function useCount() {
   const { t, f } = useI18n()
-  return (node: CategoryNodeDto) =>
-    node.listingCount > 0 ? t('count.listings', { n: node.listingCount, count: f.num(node.listingCount) }) : t(isRefused(node) ? 'tiles.stopped' : 'tiles.nothingRead')
+  const domain = useDomain()
+  return (node: CategoryNodeDto) => {
+    if (node.listingCount > 0) return t('count.listings', { n: node.listingCount, count: f.num(node.listingCount) })
+    const wider = canRead(node.sites) ? undefined : domain.node(node.sites.find((s) => !isStopped(s) && s.widerCode)?.widerCode ?? null)
+    if (wider && wider.listingCount > 0) return t('tiles.wider', { wider: wider.label, n: wider.listingCount, count: f.num(wider.listingCount) })
+    return t(isRefused(node) ? 'tiles.stopped' : 'tiles.nothingRead')
+  }
 }
 
 /** One quiet line per list: which sites, when they were read last, and which have stopped us. */
@@ -207,9 +261,11 @@ export function Freshness({ sites }: { sites: CategorySiteDto[] }) {
         <span key={site.sourceCode}>
           {site.lastReadAt ? t('fresh.read', { site: sourceName(site.sourceCode), when: f.relative(site.lastReadAt) }) : t('fresh.never', { site: sourceName(site.sourceCode) })}
           {isStopped(site) && ` ${t(site.health === 'off' ? 'fresh.off' : 'fresh.stopped')}`}
+          {site.savedAt && ` ${t('fresh.saved', { when: f.relative(site.savedAt) })}`}
           {!isStopped(site) && !site.categoryKnown && ` ${site.widerCode ? t('fresh.wider', { wider: nodeLabel(site.widerCode) }) : t('fresh.unknown')}`}
         </span>
       ))}
+      <SaveLink sources={sites.filter(isStopped).map((s) => s.sourceCode)} />
     </p>
   )
 }
@@ -226,6 +282,13 @@ export function Meta({ items }: { items: (ReactNode | null | false)[] }) {
       ))}
     </p>
   )
+}
+
+/** Helps to find the ad on its site. */
+export function SiteTitle({ listing, name }: { listing: ListingSummaryDto; name: string }) {
+  const { t } = useI18n()
+  const title = siteTitle(listing, name)
+  return title && <p className="line-clamp-2 text-sm break-words text-muted">{t('listing.siteTitle', { title })}</p>
 }
 
 /** The price in GEL first, the seller's own currency below it. */
@@ -300,6 +363,7 @@ export function Offer({
             listing.sellerType !== 'unknown' && t(`seller.${listing.sellerType}`),
           ]}
         />
+        <SiteTitle listing={listing} name={name} />
       </div>
       <div className="text-right lg:order-1">
         <ListingPrice listing={listing} />
@@ -309,11 +373,11 @@ export function Offer({
         {v && position && <PriceScale values={{ low: v.marketLowGel, high: v.marketHighGel, asking: listing.priceGel, max: v.maxBuyGel }} />}
         {v && <Advice valuation={v} propertyType={attributes.propertyType} />}
         {v && (v.verdict === 'notEnoughData' || (v.verdict === 'notValued' && v.notEnoughReason !== null && v.notEnoughReason !== said)) && (
-          <p className="text-sm text-muted">{domain.whyNot(v.notEnoughReason, v.comparables)}</p>
+          <p className="text-sm text-muted">{domain.whyNot(v.notEnoughReason, v.comparables, attributes)}</p>
         )}
       </div>
       <div className="col-span-full space-y-1.5 lg:order-2">
-        {v && <Warnings warnings={v.warnings} propertyType={attributes.propertyType} />}
+        {v && <Warnings warnings={v.warnings} attributes={attributes} />}
         <Meta
           items={[
             listing.id !== 0 && (
@@ -326,9 +390,9 @@ export function Offer({
             </ExternalLink>,
             listing.copies > 1 && t('listing.copies', { n: listing.copies }),
             listing.sitePostedDate ? t('listing.onlineSince', { date: f.date(listing.sitePostedDate) }) : t('listing.firstSeen', { when: f.relative(listing.firstSeen) }),
-            oldSight && (
-              <span key="seen" className="text-warn">
-                {t('listing.lastSeen', { date: f.date(listing.lastSeen) })}
+            (listing.savedAt || oldSight) && (
+              <span key="seen" className={oldSight ? 'text-warn' : ''}>
+                {listing.savedAt ? t('listing.saved', { when: f.dateTime(listing.savedAt) }) : t('listing.lastSeen', { date: f.date(listing.lastSeen) })}
               </span>
             ),
             listing.promoted && t('listing.promoted'),
@@ -384,7 +448,7 @@ export function Kinds({ groups }: { groups: MarketGroupDto[] }) {
   return (
     <RowList>
       {groups.map((group) => {
-        const name = domain.groupName(group.name, group.category)
+        const name = domain.groupName(group.name)
         return (
           <li key={group.id || group.name} className="grid gap-x-6 gap-y-1 px-4 py-3 sm:grid-cols-[minmax(0,1fr)_16rem] sm:px-5">
             <div className="min-w-0">
@@ -410,7 +474,10 @@ export function Kinds({ groups }: { groups: MarketGroupDto[] }) {
                 )}
               </p>
             </div>
-            <p className={`text-sm sm:text-right ${price(group) ? 'font-semibold' : 'text-muted'}`}>{price(group) ?? domain.whyNot(group.notEnoughReason, group.listingCount)}</p>
+            <div className="text-sm sm:text-right">
+              <p className={price(group) ? 'font-semibold' : 'text-muted'}>{price(group) ?? domain.whyNot(group.notEnoughReason, group.comparables)}</p>
+              {price(group) && group.latest?.confidence === 'low' && <p className="text-muted">{t('sure.lowShort')}</p>}
+            </div>
           </li>
         )
       })}

@@ -43,6 +43,62 @@ public class MarketDataTests(TestDatabase database) : IClassFixture<TestDatabase
     [InlineData("ჭავჭავაძის ღირს ძველი წიგნი ჟანრი ხე ცა შუქი ჰაერი", "chavchavadzis ghirs dzveli tsigni zhanri khe tsa shuki haeri")]
     public void Georgian_and_Latin_letters_have_one_spelling(string text, string expected) => Assert.Equal(expected, SearchText.Normalize(text));
 
+    [Theory]
+    [InlineData("დიდი დიღომი", "Didi Dighomi")]
+    [InlineData("Toyota ფარი", "Toyota Pari")]
+    [InlineData("გერმანია", "Germany")] // countries of myauto.ge, and not "Germania"
+    [InlineData("გზაში საქ.-სკენ", "On the way to Georgia")]
+    [InlineData("ფოთის გეზ-ი", "Poti free zone")]
+    [InlineData("ვაკე, სხვა", "Vake, Other")]
+    [InlineData(null, "")]
+    public void Georgian_names_are_shown_in_Latin_letters(string? text, string expected) => Assert.Equal(expected, SearchText.Romanize(text));
+
+    [Theory]
+    [InlineData("cars", "cars", "ტოიოტა პრიუსი", "Toyota Prius 2016")]
+    [InlineData("electronics", "phones", "იყიდება აიფონი", "Mobile phones, Toyota Prius 2016")]
+    [InlineData("general", "chairs", "იყიდება სკამი", "Chairs, Toyota Prius 2016")]
+    [InlineData("general", null, "Продаю стул", "Other goods, Toyota Prius 2016")]
+    [InlineData("general", "chairs", "Wooden chair, 4 pcs", "Wooden chair, 4 pcs")]
+    public void A_listing_is_named_in_English(string category, string? place, string title, string expected) =>
+        Assert.Equal(expected, ListingName.Of(new Listing
+        {
+            SourceCode = "x", ExternalId = "1", Url = "x", Title = title, Category = category, CategoryCode = place,
+            Attributes = new() { Make = "Toyota", Model = "Prius", Year = 2016 },
+        }));
+
+    /// <summary>The same cases are in web/tests/logic.test.ts.</summary>
+    [Theory]
+    [InlineData("chairs", "იყიდება სკამი", "Chairs")]
+    [InlineData("furniture", "იყიდება სკამები", "Chairs")]
+    [InlineData("furniture", "საწოლი მატრასით", "Beds and mattresses")]
+    [InlineData("furniture", "სავარძელი", "Sofas and armchairs")] // the plural is "სავარძლები"
+    [InlineData("furniture", "ავეჯი დასამზადებლად", "Furniture")]
+    [InlineData("furniture", "სარკე", "Something in Furniture")]
+    // Several things, or a set, are not the first thing that is named.
+    [InlineData("furniture", "იუგოსლავიის რბილი ავეჯი სამეული-ოთხეული: დივანი, ორი (2) სავარძელი, ჟურნალის მაგიდა ყავის მაგიდა", "Furniture")]
+    [InlineData("furniture", "ორი (2) სავარძელი და ჟურნალის მაგიდა", "Something in Furniture")]
+    [InlineData("furniture", "საძინებელი გარნიტური კომპლექტი პუფი რბილი სკამი", "Something in Furniture")]
+    [InlineData("appliances", "მაცივარი Samsung", "Fridges and freezers")]
+    [InlineData("washing-machines", "ფილტრი", "Something in Washing machines and dryers")]
+    [InlineData("chairs", "Продаю стул", "Something in Chairs")]
+    [InlineData("other", "სარკე", "Other goods")]
+    [InlineData(null, "სარკე", "Other goods")]
+    public void Goods_without_a_brand_are_named_by_what_the_title_says(string? place, string title, string expected) =>
+        Assert.Equal(expected, ListingName.Of(new Listing { SourceCode = "x", ExternalId = "1", Url = "x", Title = title, Category = "general", CategoryCode = place }));
+
+    [Fact]
+    public void A_home_is_named_by_its_size_and_place()
+    {
+        Listing Home(string type, int? rooms, decimal? area, string? district) => new()
+        {
+            SourceCode = "x", ExternalId = "1", Url = "x", Title = "იყიდება", Category = Categories.RealEstate, CategoryCode = "land", City = "ბათუმი", AreaM2 = area,
+            Attributes = new() { PropertyType = type, Rooms = rooms, District = district },
+        };
+        Assert.Equal("2-room flat, 61.5 m², Vake", ListingName.Of(Home("flat", 2, 61.5m, "ვაკე")));
+        Assert.Equal("Land, 1,200 m², Batumi", ListingName.Of(Home("land", null, 1200, null)));
+        Assert.Equal("Land", ListingName.Of(Home("land", null, null, null)));
+    }
+
     [Fact]
     public void Tree_file_is_consistent()
     {
@@ -151,6 +207,8 @@ public class MarketDataTests(TestDatabase database) : IClassFixture<TestDatabase
     {
         { "propertyType", new() { In = ["flat", "House"] } },
         { "city", new() { In = ["თბილისი"] } },
+        { "city", new() { In = ["Tbilisi", "batumi"] } },
+        { "city", new() { In = ["Abgdevztiklmnopzhrstupkghqshchtsdztschkhjh"] } },
         { "district", new() { In = ["საბურთალო"] } },
         { "rooms", new() { Min = 2, Max = 2 } },
         { "area", new() { Max = 62.5m } },
@@ -175,6 +233,7 @@ public class MarketDataTests(TestDatabase database) : IClassFixture<TestDatabase
             Item("3", x => x.Attributes = x.Attributes with { PropertyType = "house", Rooms = null, Floor = null }),
             Item("4", x => (x.Attributes, x.Title) = (x.Attributes with { District = "საბურთალო", Rooms = 3 }, "House 100% new")),
             Item("5", x => (x.City, x.AreaM2, x.PriceGel, x.PriceUsd, x.SellerType) = (null, null, null, null, SellerType.Dealer)),
+            Item("7", x => x.City = "აბგდევზთიკლმნოპჟრსტუფქღყშჩცძწჭხჯჰ"),
         ];
         await using var db = database.NewContext();
         db.AddRange(items);
@@ -331,7 +390,6 @@ public class MarketDataTests(TestDatabase database) : IClassFixture<TestDatabase
     public async Task Upgrade_takes_services_and_rentals_out_of_the_offers()
     {
         await using var db = database.NewContext();
-        await db.GetService<IMigrator>().MigrateAsync("20261202210344_WholeMarket");
         await DatabaseSeeder.EnsureAsync(db, TimeProvider.System);
         string[] titles =
         [
@@ -347,6 +405,7 @@ public class MarketDataTests(TestDatabase database) : IClassFixture<TestDatabase
         };
         db.AddRange(titles.Select(t => Ad(SourceCodes.Gancxadebebi, t)).Append(Ad(SourceCodes.MyMarket, titles[0]))); // that site has a field for it
         await db.SaveChangesAsync();
+        await db.GetService<IMigrator>().MigrateAsync("20261202210344_WholeMarket");
         await db.Database.MigrateAsync();
         db.ChangeTracker.Clear();
 
@@ -355,6 +414,26 @@ public class MarketDataTests(TestDatabase database) : IClassFixture<TestDatabase
         Assert.All(after, l => Assert.Equal(l.DealType, l.Versions.MaxBy(v => v.Id)!.DealType));
         Assert.Equal([2, 2, 2, 2, 1, 1, 1, 1, 1, 1, 1], after.Select(l => l.Versions.Count));
         Assert.Equal(0, await db.ListingValuations.CountAsync()); // so the app calculates with the new rules before it opens
+    }
+
+    /// <summary>Until this version only the app read lists, so every listing was last seen in one that nobody had sorted by price.</summary>
+    [Fact]
+    public async Task Upgrade_for_saved_pages_changes_no_listing()
+    {
+        await using var db = database.NewContext();
+        await DatabaseSeeder.EnsureAsync(db, TimeProvider.System);
+        db.AddRange(Item("1", x => x.LastSeen = Now.AddDays(-40)), Item("2", x => { x.LastSeen = Now.AddDays(-1); x.Status = ListingStatus.Removed; }));
+        await db.SaveChangesAsync();
+        Task<List<string>> RowsAsync() => db.Database.SqlQueryRaw<string>("select (to_jsonb(l) - 'saved_at' - 'market_seen_at' - 'market_seen_before')::text as \"Value\" from listings l order by id").ToListAsync();
+        var before = await RowsAsync();
+        await db.GetService<IMigrator>().MigrateAsync("20261203043802_GoodsAndServices");
+        await db.Database.MigrateAsync();
+        db.ChangeTracker.Clear();
+
+        Assert.Equal(before, await RowsAsync());
+        var after = await db.Listings.OrderBy(l => l.Id).ToListAsync();
+        Assert.Equal([Now.AddDays(-40), Now.AddDays(-1)], after.Select(l => l.MarketSeenAt!.Value));
+        Assert.All(after, l => Assert.Equal((null, 0), (l.SavedAt, l.MarketSeenBefore.Length)));
     }
 
     private sealed record Life

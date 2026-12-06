@@ -1,0 +1,343 @@
+{
+ "products": [
+  {
+   "id": 8342578004037,
+   "title": "აბაზანის საშხაპის ჩასაშენებელი შემრევი მინიმაქს სქვეარი ქრომირებული გარე ნაწილი A43732EXP, შიდა ნაწილი A41949",
+   "handle": "36136-built-in-bath-shower-mixer-minimax-square-chrome-external-part-a41949-internal-a43732exp",
+   "published_at": "2026-12-04T03:00:41+04:00",
+   "created_at": "2026-10-19T11:01:01+04:00",
+   "updated_at": "2026-12-04T21:29:27+04:00",
+   "vendor": "VitrA",
+   "product_type": "ჩასაშენებელი შემრევი",
+   "tags": [
+    "Minimax",
+    "Minimax Square"
+   ],
+   "variants": [
+    {
+     "id": 46056673574981,
+     "title": "Default Title",
+     "option1": "Default Title",
+     "option2": null,
+     "option3": null,
+     "sku": "A43732EXP",
+     "requires_shipping": true,
+     "taxable": true,
+     "available": true,
+     "price": "423.00",
+     "grams": 0,
+     "compare_at_price": "542.00",
+     "position": 1,
+     "product_id": 8342578004037,
+     "created_at": "2026-10-19T11:01:02+04:00",
+     "updated_at": "2026-12-04T21:29:27+04:00"
+    }
+   ],
+   "options": [
+    {
+     "name": "Title",
+     "position": 1,
+     "values": [
+      "Default Title"
+     ]
+    }
+   ]
+  },
+  {
+   "id": 8342562504773,
+   "title": "ჩასაშენებელი შემრევი ხელსაბანის Origin სპილენძისფერი| A4258226",
+   "handle": "23499-built-in-basin-mixer-origin-copper-a4258226",
+   "published_at": "2026-12-03T13:00:43+04:00",
+   "created_at": "2026-10-19T11:00:24+04:00",
+   "updated_at": "2026-12-04T21:29:27+04:00",
+   "vendor": "VitrA",
+   "product_type": "ჩასაშენებელი შემრევი ონკანი",
+   "tags": [
+    "Origin"
+   ],
+   "variants": [
+    {
+     "id": 46056657780805,
+     "title": "Default Title",
+     "option1": "Default Title",
+     "option2": null,
+     "option3": null,
+     "sku": "A4258226",
+     "requires_shipping": true,
+     "taxable": true,
+     "available": true,
+     "price": "776.00",
+     "grams": 0,
+     "compare_at_price": "1195.00",
+     "position": 1,
+     "product_id": 8342562504773,
+     "created_at": "2026-10-19T11:00:24+04:00",
+     "updated_at": "2026-12-04T21:29:27+04:00"
+    }
+   ],
+   "options": [
+    {
+     "name": "Title",
+     "position": 1,
+     "values": [
+      "Default Title"
+     ]
+    }
+   ]
+  },
+  {
+   "id": 8342561488965,
+   "title": "ჩასაშენებელი შემრევი ხელსაბანის Origin ქრომირებული | A42582",
+   "handle": "23487-built-in-basin-mixer-origin-chrome-a42582",
+   "published_at": "2026-12-03T13:00:42+04:00",
+   "created_at": "2026-10-19T11:00:22+04:00",
+   "updated_at": "2026-12-04T21:29:27+04:00",
+   "vendor": "VitrA",
+   "product_type": "ჩასაშენებელი შემრევი ონკანი",
+   "tags": [
+    "Origin"
+   ],
+   "variants": [
+    {
+     "id": 46056656699461,
+     "title": "Default Title",
+     "option1": "Default Title",
+     "option2": null,
+     "option3": null,
+     "sku": "A42582",
+     "requires_shipping": true,
+     "taxable": true,
+     "available": true,
+     "price": "672.00",
+     "grams": 0,
+     "compare_at_price": "1058.00",
+     "position": 1,
+     "product_id": 8342561488965,
+     "created_at": "2026-10-19T11:00:23+04:00",
+     "updated_at": "2026-12-04T21:29:27+04:00"
+    }
+   ],
+   "options": [
+    {
+     "name": "Title",
+     "position": 1,
+     "values": [
+      "Default Title"
+     ]
+    }
+   ]
+  },
+  {
+   "id": 8342545268805,
+   "title": "ხელსაბანის ჩასაშენებელი შემრევი Origin შავი მატი A40835 შიდა ნაწილი გარე ნაწილი A4258236WTC",
+   "handle": "33283-built-in-basin-mixer-origin-black-matt-a40835-inner-part-outer-part-a4258236wtc",
+   "published_at": "2026-12-03T13:00:41+04:00",
+   "created_at": "2026-10-19T10:59:39+04:00",
+   "updated_at": "2026-12-04T21:29:27+04:00",
+   "vendor": "VitrA",
+   "product_type": "ჩასაშენებელი შემრევი ონკანი",
+   "tags": [
+    "Origin"
+   ],
+   "variants": [
+    {
+     "id": 46056639201349,
+     "title": "Default Title",
+     "option1": "Default Title",
+     "option2": null,
+     "option3": null,
+     "sku": "A4258236WTC",
+     "requires_shipping": true,
+     "taxable": true,
+     "available": true,
+     "price": "883.00",
+     "grams": 0,
+     "compare_at_price": "1408.00",
+     "position": 1,
+     "product_id": 8342545268805,
+     "created_at": "2026-10-19T10:59:39+04:00",
+     "updated_at": "2026-12-04T21:29:27+04:00"
+    }
+   ],
+   "options": [
+    {
+     "name": "Title",
+     "position": 1,
+     "values": [
+      "Default Title"
+     ]
+    }
+   ]
+  },
+  {
+   "id": 8342522134597,
+   "title": "ჩასაშენებელი შემრევი ხელსაბანის Root Round ოქროსფერი | A4272123",
+   "handle": "23837-built-in-basin-mixer-root-round-golden-a4272123exp",
+   "published_at": "2026-12-03T13:00:40+04:00",
+   "created_at": "2026-10-19T10:58:39+04:00",
+   "updated_at": "2026-12-04T21:29:27+04:00",
+   "vendor": "VitrA",
+   "product_type": "ჩასაშენებელი შემრევი ონკანი",
+   "tags": [
+    "Root Round"
+   ],
+   "variants": [
+    {
+     "id": 46056615346245,
+     "title": "Default Title",
+     "option1": "Default Title",
+     "option2": null,
+     "option3": null,
+     "sku": "A4272123",
+     "requires_shipping": true,
+     "taxable": true,
+     "available": true,
+     "price": "483.00",
+     "grams": 0,
+     "compare_at_price": "689.00",
+     "position": 1,
+     "product_id": 8342522134597,
+     "created_at": "2026-10-19T10:58:39+04:00",
+     "updated_at": "2026-12-04T21:29:27+04:00"
+    }
+   ],
+   "options": [
+    {
+     "name": "Title",
+     "position": 1,
+     "values": [
+      "Default Title"
+     ]
+    }
+   ]
+  },
+  {
+   "id": 8342567845957,
+   "title": "გადამრთველი Suit სოფტ სპილენძისფერი გარე ნაწილი A4283929, შიდა ნაწილი A42819",
+   "handle": "34172-switch-suit-soft-brass-fits-a42819-a4283929",
+   "published_at": "2026-12-03T11:40:42+04:00",
+   "created_at": "2026-10-19T11:00:34+04:00",
+   "updated_at": "2026-12-04T21:29:27+04:00",
+   "vendor": "VitrA",
+   "product_type": "შემრევი ონკანი",
+   "tags": [
+    "Suit"
+   ],
+   "variants": [
+    {
+     "id": 46056663023685,
+     "title": "Default Title",
+     "option1": "Default Title",
+     "option2": null,
+     "option3": null,
+     "sku": "A4283929",
+     "requires_shipping": true,
+     "taxable": true,
+     "available": true,
+     "price": "419.00",
+     "grams": 0,
+     "compare_at_price": null,
+     "position": 1,
+     "product_id": 8342567845957,
+     "created_at": "2026-10-19T11:00:34+04:00",
+     "updated_at": "2026-12-04T21:29:27+04:00"
+    }
+   ],
+   "options": [
+    {
+     "name": "Title",
+     "position": 1,
+     "values": [
+      "Default Title"
+     ]
+    }
+   ]
+  },
+  {
+   "id": 8342567125061,
+   "title": "ხელსაბანის ჩასაშენებელი შემრევი Minimax Round სპილენძისფერი A42230 შიდა ნაწილი A4354929EXP",
+   "handle": "40755-built-in-mixer-tap-minimax-round-copper-a42230-inner-part-a4354929exp",
+   "published_at": "2026-12-03T11:40:41+04:00",
+   "created_at": "2026-10-19T11:00:33+04:00",
+   "updated_at": "2026-12-04T21:29:27+04:00",
+   "vendor": "VitrA",
+   "product_type": "ჩასაშენებელი შემრევი ონკანი",
+   "tags": [
+    "Minimax",
+    "Minimax Round"
+   ],
+   "variants": [
+    {
+     "id": 46056662335557,
+     "title": "Default Title",
+     "option1": "Default Title",
+     "option2": null,
+     "option3": null,
+     "sku": "A4354929EXP",
+     "requires_shipping": true,
+     "taxable": true,
+     "available": true,
+     "price": "1132.00",
+     "grams": 0,
+     "compare_at_price": null,
+     "position": 1,
+     "product_id": 8342567125061,
+     "created_at": "2026-10-19T11:00:33+04:00",
+     "updated_at": "2026-12-04T21:29:27+04:00"
+    }
+   ],
+   "options": [
+    {
+     "name": "Title",
+     "position": 1,
+     "values": [
+      "Default Title"
+     ]
+    }
+   ]
+  },
+  {
+   "id": 8342565814341,
+   "title": "აბაზანის საშხაპის ჩასაშენებელი შემრევი Minimax Square სოფტ ოქროსფერი გარე ნაწილი A4373274EXP, შიდა ნაწილი A41949",
+   "handle": "built-in-bath-shower-mixer-minimax-square-copper-external-part-a41949-internal-part-a4373274exp",
+   "published_at": "2026-12-03T11:40:40+04:00",
+   "created_at": "2026-10-19T11:00:30+04:00",
+   "updated_at": "2026-12-04T21:29:27+04:00",
+   "vendor": "VitrA",
+   "product_type": "ჩასაშენებელი შემრევი",
+   "tags": [
+    "Minimax",
+    "Minimax Square"
+   ],
+   "variants": [
+    {
+     "id": 46056660959301,
+     "title": "Default Title",
+     "option1": "Default Title",
+     "option2": null,
+     "option3": null,
+     "sku": "A4373274EXP",
+     "requires_shipping": true,
+     "taxable": true,
+     "available": true,
+     "price": "591.00",
+     "grams": 0,
+     "compare_at_price": null,
+     "position": 1,
+     "product_id": 8342565814341,
+     "created_at": "2026-10-19T11:00:30+04:00",
+     "updated_at": "2026-12-04T21:29:27+04:00"
+    }
+   ],
+   "options": [
+    {
+     "name": "Title",
+     "position": 1,
+     "values": [
+      "Default Title"
+     ]
+    }
+   ]
+  }
+ ]
+}

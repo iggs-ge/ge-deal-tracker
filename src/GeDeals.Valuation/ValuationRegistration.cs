@@ -1,4 +1,6 @@
 using GeDeals.Core.Contracts;
+using GeDeals.Core.Shops;
+using GeDeals.Valuation.Shops;
 using Microsoft.Extensions.DependencyInjection;
 
 namespace GeDeals.Valuation;
@@ -15,6 +17,17 @@ public static class ValuationRegistration
         services.AddScoped<IRuleService, RuleService>();
         services.AddScoped<IAlertService, AlertService>();
         services.AddScoped<AlertDispatcher>();
+        services.AddScoped<IShopPriceService, ShopPriceService>();
+        services.AddScoped<IShopTargetService, ShopTargetService>();
+        services.AddScoped<IShopViewService, ShopViewService>();
+        services.AddScoped<IFindService, FindService>();
+        services.AddScoped<IResellService, ResellService>();
+        services.AddScoped<INicheService, NicheService>();
+        services.AddScoped<IBudgetService, BudgetService>();
+        services.AddScoped<IChanceService, ChanceService>();
+        services.AddScoped<IFlipService, FlipService>();
+        services.AddScoped<IBriefService, BriefService>();
+        services.AddSingleton<ShopWords>();
         // The bot token is part of the URL, so requests to Telegram must not be logged.
         services.AddHttpClient<ITelegramSender, TelegramSender>(http => http.Timeout = TimeSpan.FromSeconds(15)).RemoveAllLoggers();
         return services;

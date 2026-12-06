@@ -2,6 +2,12 @@
 
   <ItemGroup>
     <EmbeddedResource Include="Catalog\category-tree.json" LogicalName="GeDeals.Core.Catalog.category-tree.json" />
+    <EmbeddedResource Include="Shops\shop-kinds.json" LogicalName="GeDeals.Core.Shops.shop-kinds.json" />
+    <EmbeddedResource Include="Shops\shop-facts.json" LogicalName="GeDeals.Core.Shops.shop-facts.json" />
+    <EmbeddedResource Include="Shops\shop-sites.json" LogicalName="GeDeals.Core.Shops.shop-sites.json" />
+    <EmbeddedResource Include="Shops\shop-census.json" LogicalName="GeDeals.Core.Shops.shop-census.json" />
+    <EmbeddedResource Include="Shops\shop-brands.json" LogicalName="GeDeals.Core.Shops.shop-brands.json" />
+    <EmbeddedResource Include="..\..\extension\shop-rules.json" LogicalName="GeDeals.Core.Shops.shop-rules.json" />
   </ItemGroup>
 
   <ItemGroup>

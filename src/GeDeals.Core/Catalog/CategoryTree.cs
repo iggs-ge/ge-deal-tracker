@@ -110,6 +110,8 @@ public sealed class CategoryTree
 /// <summary>One node of Catalog/category-tree.json. Children take what they do not say themselves from their parent.</summary>
 /// <param name="Sites">Site code to the site's category ids or paths that belong here.</param>
 /// <param name="Names">Well-known makes and models of this category as the sites write them, with other spellings: "iphone": ["აიფონი"].</param>
+/// <param name="Ka">The Georgian name: the search finds it, and the categories of the sites are placed by it.</param>
+/// <param name="En">What the customer sees.</param>
 /// <param name="NamesKa">Other names a site may use for this category, to place new site categories.</param>
 public sealed record CategorySeed(
     string Code, string Ka, string En, string? Category = null, ItemSize? Size = null, string[]? Words = null,

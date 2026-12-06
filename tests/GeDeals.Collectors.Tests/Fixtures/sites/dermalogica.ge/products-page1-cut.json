@@ -1,0 +1,409 @@
+[
+ {
+  "id": 23343,
+  "name": "თვალის სასტარტო კომბო (სრული + სამგზავრო ზომა)",
+  "slug": "eye-starter-combo",
+  "parent": 0,
+  "type": "simple",
+  "variation": "",
+  "permalink": "https://dermalogica.ge/product/eye-starter-combo/",
+  "sku": "DG-COMBO-ST-EYE",
+  "on_sale": false,
+  "prices": {
+   "price": "16500",
+   "regular_price": "16500",
+   "sale_price": "16500",
+   "price_range": null,
+   "currency_code": "GEL",
+   "currency_symbol": "₾",
+   "currency_minor_unit": 2,
+   "currency_decimal_separator": ",",
+   "currency_thousand_separator": "",
+   "currency_prefix": "",
+   "currency_suffix": " ₾"
+  },
+  "price_html": "<span class=\"woocommerce-Price-amount amount\">165,00&nbsp;<span class=\"woocommerce-Price-currencySymbol\" dir=\"auto\">&#x20be;</span></span>",
+  "categories": [
+   {
+    "id": 193,
+    "name": "თვალის ირგვლივ კანის მოვლა",
+    "slug": "eye-treatments",
+    "link": "https://dermalogica.ge/product-category/eye-treatments/"
+   },
+   {
+    "id": 205,
+    "name": "ნაკრები",
+    "slug": "skin-kits",
+    "link": "https://dermalogica.ge/product-category/skin-kits/"
+   },
+   {
+    "id": 201,
+    "name": "ყველა პროდუქტის ნახვა",
+    "slug": "shop-all-products",
+    "link": "https://dermalogica.ge/product-category/shop-all-products/"
+   }
+  ],
+  "tags": [],
+  "brands": [],
+  "attributes": [],
+  "variations": [],
+  "grouped_products": [],
+  "has_options": false,
+  "is_purchasable": true,
+  "is_in_stock": true,
+  "is_on_backorder": false,
+  "low_stock_remaining": null,
+  "stock_availability": {
+   "text": "",
+   "class": "in-stock"
+  },
+  "sold_individually": false,
+  "weight": "",
+  "dimensions": {
+   "length": "",
+   "width": "",
+   "height": ""
+  },
+  "formatted_weight": "არ არის",
+  "formatted_dimensions": "არ არის",
+  "is_password_protected": false
+ },
+ {
+  "id": 23340,
+  "name": "ყოველდღიური სასტარტო კომბო (1 სრული + 3 სამგზავრო ზომა)",
+  "slug": "everyday-starter-combo",
+  "parent": 0,
+  "type": "simple",
+  "variation": "",
+  "permalink": "https://dermalogica.ge/product/everyday-starter-combo/",
+  "sku": "DG-COMBO-ST-DAILY",
+  "on_sale": false,
+  "prices": {
+   "price": "17000",
+   "regular_price": "17000",
+   "sale_price": "17000",
+   "price_range": null,
+   "currency_code": "GEL",
+   "currency_symbol": "₾",
+   "currency_minor_unit": 2,
+   "currency_decimal_separator": ",",
+   "currency_thousand_separator": "",
+   "currency_prefix": "",
+   "currency_suffix": " ₾"
+  },
+  "price_html": "<span class=\"woocommerce-Price-amount amount\">170,00&nbsp;<span class=\"woocommerce-Price-currencySymbol\" dir=\"auto\">&#x20be;</span></span>",
+  "categories": [
+   {
+    "id": 189,
+    "name": "daily skin health",
+    "slug": "daily-skin-health",
+    "link": "https://dermalogica.ge/product-category/daily-skin-health/"
+   },
+   {
+    "id": 205,
+    "name": "ნაკრები",
+    "slug": "skin-kits",
+    "link": "https://dermalogica.ge/product-category/skin-kits/"
+   },
+   {
+    "id": 201,
+    "name": "ყველა პროდუქტის ნახვა",
+    "slug": "shop-all-products",
+    "link": "https://dermalogica.ge/product-category/shop-all-products/"
+   }
+  ],
+  "tags": [],
+  "brands": [],
+  "attributes": [],
+  "variations": [],
+  "grouped_products": [],
+  "has_options": false,
+  "is_purchasable": true,
+  "is_in_stock": true,
+  "is_on_backorder": false,
+  "low_stock_remaining": null,
+  "stock_availability": {
+   "text": "",
+   "class": "in-stock"
+  },
+  "sold_individually": false,
+  "weight": "",
+  "dimensions": {
+   "length": "",
+   "width": "",
+   "height": ""
+  },
+  "formatted_weight": "არ არის",
+  "formatted_dimensions": "არ არის",
+  "is_password_protected": false
+ },
+ {
+  "id": 23337,
+  "name": "დაღლილი კანის სასტარტო კომბო (1 სრული + 2 სამგზავრო ზომა)",
+  "slug": "tired-skin-starter-combo",
+  "parent": 0,
+  "type": "simple",
+  "variation": "",
+  "permalink": "https://dermalogica.ge/product/tired-skin-starter-combo/",
+  "sku": "DG-COMBO-ST-TIRED",
+  "on_sale": false,
+  "prices": {
+   "price": "16000",
+   "regular_price": "16000",
+   "sale_price": "16000",
+   "price_range": null,
+   "currency_code": "GEL",
+   "currency_symbol": "₾",
+   "currency_minor_unit": 2,
+   "currency_decimal_separator": ",",
+   "currency_thousand_separator": "",
+   "currency_prefix": "",
+   "currency_suffix": " ₾"
+  },
+  "price_html": "<span class=\"woocommerce-Price-amount amount\">160,00&nbsp;<span class=\"woocommerce-Price-currencySymbol\" dir=\"auto\">&#x20be;</span></span>",
+  "categories": [
+   {
+    "id": 205,
+    "name": "ნაკრები",
+    "slug": "skin-kits",
+    "link": "https://dermalogica.ge/product-category/skin-kits/"
+   },
+   {
+    "id": 191,
+    "name": "უსიცოცხლო გამოფიტული კანი",
+    "slug": "dull-and-lackluster-skin",
+    "link": "https://dermalogica.ge/product-category/dull-and-lackluster-skin/"
+   },
+   {
+    "id": 201,
+    "name": "ყველა პროდუქტის ნახვა",
+    "slug": "shop-all-products",
+    "link": "https://dermalogica.ge/product-category/shop-all-products/"
+   }
+  ],
+  "tags": [],
+  "brands": [],
+  "attributes": [],
+  "variations": [],
+  "grouped_products": [],
+  "has_options": false,
+  "is_purchasable": true,
+  "is_in_stock": true,
+  "is_on_backorder": false,
+  "low_stock_remaining": null,
+  "stock_availability": {
+   "text": "",
+   "class": "in-stock"
+  },
+  "sold_individually": false,
+  "weight": "",
+  "dimensions": {
+   "length": "",
+   "width": "",
+   "height": ""
+  },
+  "formatted_weight": "არ არის",
+  "formatted_dimensions": "არ არის",
+  "is_password_protected": false
+ },
+ {
+  "id": 19178,
+  "name": "oil to foam total cleanser",
+  "slug": "oil-to-foam-total-cleanser",
+  "parent": 0,
+  "type": "variable",
+  "variation": "",
+  "permalink": "https://dermalogica.ge/product/oil-to-foam-total-cleanser/",
+  "sku": "",
+  "on_sale": false,
+  "prices": {
+   "price": "13000",
+   "regular_price": "13000",
+   "sale_price": "13000",
+   "price_range": null,
+   "currency_code": "GEL",
+   "currency_symbol": "₾",
+   "currency_minor_unit": 2,
+   "currency_decimal_separator": ",",
+   "currency_thousand_separator": "",
+   "currency_prefix": "",
+   "currency_suffix": " ₾"
+  },
+  "price_html": "<span class=\"woocommerce-Price-amount amount\">130,00&nbsp;<span class=\"woocommerce-Price-currencySymbol\" dir=\"auto\">&#x20be;</span></span>",
+  "categories": [
+   {
+    "id": 189,
+    "name": "daily skin health",
+    "slug": "daily-skin-health",
+    "link": "https://dermalogica.ge/product-category/daily-skin-health/"
+   },
+   {
+    "id": 187,
+    "name": "გამწმენდი",
+    "slug": "cleansers",
+    "link": "https://dermalogica.ge/product-category/cleansers/"
+   },
+   {
+    "id": 201,
+    "name": "ყველა პროდუქტის ნახვა",
+    "slug": "shop-all-products",
+    "link": "https://dermalogica.ge/product-category/shop-all-products/"
+   }
+  ],
+  "tags": [],
+  "brands": [],
+  "attributes": [
+   {
+    "id": 3,
+    "name": "ზომა",
+    "taxonomy": "pa_size",
+    "has_variations": true,
+    "terms": [
+     {
+      "id": 230,
+      "name": "250ml",
+      "slug": "250ml-ka-ge",
+      "default": true
+     }
+    ]
+   }
+  ],
+  "variations": [
+   {
+    "id": 19180,
+    "attributes": [
+     {
+      "name": "ზომა",
+      "value": "250ml-ka-ge"
+     }
+    ]
+   }
+  ],
+  "grouped_products": [],
+  "has_options": true,
+  "is_purchasable": true,
+  "is_in_stock": true,
+  "is_on_backorder": false,
+  "low_stock_remaining": null,
+  "stock_availability": {
+   "text": "<span>44 საწყობშია</span>",
+   "class": "in-stock wd-style-with-bg"
+  },
+  "sold_individually": false,
+  "weight": "",
+  "dimensions": {
+   "length": "",
+   "width": "",
+   "height": ""
+  },
+  "formatted_weight": "არ არის",
+  "formatted_dimensions": "არ არის",
+  "is_password_protected": false
+ },
+ {
+  "id": 19134,
+  "name": "biolumin-c heat aging protector spf50",
+  "slug": "biolumin-c-heat-aging-protector-spf50",
+  "parent": 0,
+  "type": "variable",
+  "variation": "",
+  "permalink": "https://dermalogica.ge/product/biolumin-c-heat-aging-protector-spf50/",
+  "sku": "",
+  "on_sale": false,
+  "prices": {
+   "price": "18000",
+   "regular_price": "18000",
+   "sale_price": "18000",
+   "price_range": null,
+   "currency_code": "GEL",
+   "currency_symbol": "₾",
+   "currency_minor_unit": 2,
+   "currency_decimal_separator": ",",
+   "currency_thousand_separator": "",
+   "currency_prefix": "",
+   "currency_suffix": " ₾"
+  },
+  "price_html": "<span class=\"woocommerce-Price-amount amount\">180,00&nbsp;<span class=\"woocommerce-Price-currencySymbol\" dir=\"auto\">&#x20be;</span></span>",
+  "categories": [
+   {
+    "id": 386,
+    "name": "biolumin-c",
+    "slug": "biolumin-c",
+    "link": "https://dermalogica.ge/product-category/biolumin-c/"
+   },
+   {
+    "id": 206,
+    "name": "კანის დაბერების ნიშნები",
+    "slug": "signs-of-skin-aging",
+    "link": "https://dermalogica.ge/product-category/signs-of-skin-aging/"
+   },
+   {
+    "id": 267,
+    "name": "მზისგან დამცავი",
+    "slug": "spf",
+    "link": "https://dermalogica.ge/product-category/spf/"
+   },
+   {
+    "id": 201,
+    "name": "ყველა პროდუქტის ნახვა",
+    "slug": "shop-all-products",
+    "link": "https://dermalogica.ge/product-category/shop-all-products/"
+   },
+   {
+    "id": 202,
+    "name": "ჰიპერპიგმენტაცია",
+    "slug": "uneven-skin-tone",
+    "link": "https://dermalogica.ge/product-category/uneven-skin-tone/"
+   }
+  ],
+  "tags": [],
+  "brands": [],
+  "attributes": [
+   {
+    "id": 3,
+    "name": "ზომა",
+    "taxonomy": "pa_size",
+    "has_variations": true,
+    "terms": [
+     {
+      "id": 214,
+      "name": "50ml",
+      "slug": "50ml",
+      "default": true
+     }
+    ]
+   }
+  ],
+  "variations": [
+   {
+    "id": 19136,
+    "attributes": [
+     {
+      "name": "ზომა",
+      "value": "50ml"
+     }
+    ]
+   }
+  ],
+  "grouped_products": [],
+  "has_options": true,
+  "is_purchasable": true,
+  "is_in_stock": true,
+  "is_on_backorder": false,
+  "low_stock_remaining": null,
+  "stock_availability": {
+   "text": "<span>44 საწყობშია</span>",
+   "class": "in-stock wd-style-with-bg"
+  },
+  "sold_individually": false,
+  "weight": "",
+  "dimensions": {
+   "length": "",
+   "width": "",
+   "height": ""
+  },
+  "formatted_weight": "არ არის",
+  "formatted_dimensions": "არ არის",
+  "is_password_protected": false
+ }
+]

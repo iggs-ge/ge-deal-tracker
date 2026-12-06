@@ -5,7 +5,7 @@ import { useAction, useLiveCheckEstimate } from '../api/hooks'
 import type { CategoryNodeDto, CategorySiteDto, KeepMode, LiveCheckDto, LiveCheckEstimateDto, LiveCheckInputDto, LiveCheckSiteDto, ProductQuery } from '../api/types'
 import { useI18n } from '../i18n'
 import { checkPath } from '../lib/products'
-import { useDomain } from './domain'
+import { SaveLink, useDomain } from './domain'
 import { Segmented } from './forms'
 import { ActionError, Button, ButtonLink, Dialog, Loaded, Notice } from './ui'
 import { reportsCheckFirst } from './WatchDialog'
@@ -69,6 +69,9 @@ function Estimate({ query, node, estimate, onClose }: { query: ProductQuery; nod
           <SiteLine key={site.sourceCode} site={site} place={node.sites.find((s) => s.sourceCode === site.sourceCode)} />
         ))}
       </ul>
+      <p className="text-sm empty:hidden">
+        <SaveLink sources={sites.filter((s) => s.reason === 'stopped' || s.reason === 'off').map((s) => s.sourceCode)} />
+      </p>
       {pages > 0 ? (
         <form
           className="space-y-5"

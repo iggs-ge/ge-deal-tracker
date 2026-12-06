@@ -70,7 +70,7 @@ internal static class RuleSignals
 
             case RuleSignal.MaxDaysOnMarket:
                 return facts.Market?.DaysOnMarket <= condition.Value
-                    ? Because(facts.Market.DaysOnMarket, $"Similar listings are taken down after about {Text(facts.Market.DaysOnMarket)} days")
+                    ? Because(facts.Market.DaysOnMarket, $"Similar listings are gone after about {Text(facts.Market.DaysOnMarket)} days")
                     : null;
 
             case RuleSignal.FirstSeenWithinHours:
@@ -89,7 +89,7 @@ internal static class RuleSignals
 
             case RuleSignal.MinNetProfitGel:
                 return v?.NetProfitGel >= condition.Value
-                    ? Because(v.NetProfitGel, $"About {Gel(v.NetProfitGel)} stay after costs")
+                    ? Because(v.NetProfitGel, $"About {Gel(v.NetProfitGel)} stays after your costs")
                     : null;
 
             default:

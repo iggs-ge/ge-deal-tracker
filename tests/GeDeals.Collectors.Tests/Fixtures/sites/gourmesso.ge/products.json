@@ -1,0 +1,229 @@
+{
+ "products": [
+  {
+   "id": 8793435504954,
+   "title": "Artuzzi Perugia - Decaf Espresso - 20 Aluminum Pods",
+   "handle": "artuzzi-perugia-decaf-espresso-20-aluminum-pods",
+   "published_at": "2023-10-30T17:30:51+04:00",
+   "created_at": "2023-10-30T17:30:51+04:00",
+   "updated_at": "2026-12-04T21:03:32+04:00",
+   "vendor": "Artuzzi",
+   "product_type": "Capsules for Nespresso Machines",
+   "tags": [
+    "coffee",
+    "Dark Roast",
+    "Decaf",
+    "Espresso",
+    "Mezzo (5-7)",
+    "ესპრესო",
+    "კოფეინის გარეშე",
+    "მეცო (5-7)",
+    "მუქი"
+   ],
+   "variants": [
+    {
+     "id": 47106080571706,
+     "title": "Dark / 7",
+     "option1": "Dark",
+     "option2": "7",
+     "option3": null,
+     "sku": "70006",
+     "requires_shipping": true,
+     "taxable": false,
+     "available": true,
+     "price": "32.99",
+     "grams": 0,
+     "compare_at_price": "32.99",
+     "position": 1,
+     "product_id": 8793435504954,
+     "created_at": "2023-10-30T17:30:51+04:00",
+     "updated_at": "2026-12-04T21:03:32+04:00"
+    }
+   ],
+   "options": [
+    {
+     "name": "ROAST LEVEL",
+     "position": 1,
+     "values": [
+      "Dark"
+     ]
+    },
+    {
+     "name": "INTENSITY",
+     "position": 2,
+     "values": [
+      "7"
+     ]
+    }
+   ]
+  },
+  {
+   "id": 8790935142714,
+   "title": "Artuzzi Roma - Espresso - 20 Aluminum Pods",
+   "handle": "artuzzi-roma-espresso-20-aluminum-pods",
+   "published_at": "2023-10-30T04:45:39+04:00",
+   "created_at": "2023-10-30T04:45:39+04:00",
+   "updated_at": "2026-12-04T21:03:32+04:00",
+   "vendor": "Artuzzi",
+   "product_type": "Capsules for Nespresso Machines",
+   "tags": [
+    "Artuzzi - Italian Roast",
+    "coffee",
+    "Dark Roast",
+    "Espresso",
+    "Forte (8+)",
+    "ესპრესო",
+    "მუქი",
+    "ფორტე (8+)"
+   ],
+   "variants": [
+    {
+     "id": 47101143384378,
+     "title": "Dark / 9",
+     "option1": "Dark",
+     "option2": "9",
+     "option3": null,
+     "sku": "70005",
+     "requires_shipping": true,
+     "taxable": false,
+     "available": true,
+     "price": "32.99",
+     "grams": 200,
+     "compare_at_price": "32.99",
+     "position": 1,
+     "product_id": 8790935142714,
+     "created_at": "2023-10-30T04:45:39+04:00",
+     "updated_at": "2026-12-04T21:03:32+04:00"
+    }
+   ],
+   "options": [
+    {
+     "name": "ROAST LEVEL",
+     "position": 1,
+     "values": [
+      "Dark"
+     ]
+    },
+    {
+     "name": "INTENSITY",
+     "position": 2,
+     "values": [
+      "9"
+     ]
+    }
+   ]
+  },
+  {
+   "id": 8790934126906,
+   "title": "Artuzzi Venezia - Lungo - 20 Aluminum Pods",
+   "handle": "artuzzi-venezia-lungo-20-aluminum-pods",
+   "published_at": "2023-10-30T04:42:46+04:00",
+   "created_at": "2023-10-30T04:42:46+04:00",
+   "updated_at": "2026-12-04T21:03:32+04:00",
+   "vendor": "Artuzzi",
+   "product_type": "Capsules for Nespresso Machines",
+   "tags": [
+    "Artuzzi - Italian Roast",
+    "coffee",
+    "Dark Roast",
+    "Forte (8+)",
+    "Lungo",
+    "ლუნგო (ამერიკანო)",
+    "მუქი",
+    "ფორტე (8+)"
+   ],
+   "variants": [
+    {
+     "id": 47101139157306,
+     "title": "Dark / 8",
+     "option1": "Dark",
+     "option2": "8",
+     "option3": null,
+     "sku": "70004",
+     "requires_shipping": true,
+     "taxable": false,
+     "available": true,
+     "price": "32.99",
+     "grams": 200,
+     "compare_at_price": "32.99",
+     "position": 1,
+     "product_id": 8790934126906,
+     "created_at": "2023-10-30T04:42:46+04:00",
+     "updated_at": "2026-12-04T21:03:32+04:00"
+    }
+   ],
+   "options": [
+    {
+     "name": "ROAST LEVEL",
+     "position": 1,
+     "values": [
+      "Dark"
+     ]
+    },
+    {
+     "name": "INTENSITY",
+     "position": 2,
+     "values": [
+      "8"
+     ]
+    }
+   ]
+  },
+  {
+   "id": 8790933438778,
+   "title": "Artuzzi Firenze - Ristretto - 20 Aluminum Pods",
+   "handle": "artuzzi-firenze-ristretto-20-aluminum-pods",
+   "published_at": "2023-10-30T04:39:39+04:00",
+   "created_at": "2023-10-30T04:39:39+04:00",
+   "updated_at": "2026-12-04T21:03:32+04:00",
+   "vendor": "Artuzzi",
+   "product_type": "Capsules for Nespresso Machines",
+   "tags": [
+    "Artuzzi - Italian Roast",
+    "coffee",
+    "Dark Roast",
+    "Espresso",
+    "Forte (8+)",
+    "ესპრესო",
+    "მუქი",
+    "ფორტე (8+)"
+   ],
+   "variants": [
+    {
+     "id": 47101137649978,
+     "title": "Dark / 10",
+     "option1": "Dark",
+     "option2": "10",
+     "option3": null,
+     "sku": "70003",
+     "requires_shipping": true,
+     "taxable": false,
+     "available": true,
+     "price": "32.99",
+     "grams": 200,
+     "compare_at_price": "32.99",
+     "position": 1,
+     "product_id": 8790933438778,
+     "created_at": "2023-10-30T04:39:39+04:00",
+     "updated_at": "2026-12-04T21:03:32+04:00"
+    }
+   ],
+   "options": [
+    {
+     "name": "ROAST LEVEL",
+     "position": 1,
+     "values": [
+      "Dark"
+     ]
+    },
+    {
+     "name": "INTENSITY",
+     "position": 2,
+     "values": [
+      "10"
+     ]
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,634 @@
+[
+ {
+  "id": 3190,
+  "name": "წითელი ბერეტი ბამბის სარჩულით",
+  "slug": "witelibereti-bavshvis",
+  "parent": 0,
+  "type": "variable",
+  "variation": "",
+  "permalink": "https://kidlykids.ge/product/witelibereti-bavshvis/",
+  "sku": "SKU0080",
+  "on_sale": false,
+  "prices": {
+   "price": "2500",
+   "regular_price": "2500",
+   "sale_price": "2500",
+   "price_range": null,
+   "currency_code": "GEL",
+   "currency_symbol": "₾",
+   "currency_minor_unit": 2,
+   "currency_decimal_separator": ".",
+   "currency_thousand_separator": ",",
+   "currency_prefix": "",
+   "currency_suffix": " ₾"
+  },
+  "categories": [
+   {
+    "id": 28,
+    "name": "აქსესუარები",
+    "slug": "aqsesuarebi",
+    "link": "https://kidlykids.ge/product-category/aqsesuarebi/"
+   },
+   {
+    "id": 26,
+    "name": "გოგო",
+    "slug": "gogo",
+    "link": "https://kidlykids.ge/product-category/gogo/"
+   },
+   {
+    "id": 750,
+    "name": "ზამთრის კოლექცია",
+    "slug": "zamtris-koleqcia",
+    "link": "https://kidlykids.ge/product-category/zamtris-koleqcia/"
+   },
+   {
+    "id": 529,
+    "name": "საშემოდგომო კოლექცია",
+    "slug": "sashemodgomo-koleqcia",
+    "link": "https://kidlykids.ge/product-category/sashemodgomo-koleqcia/"
+   },
+   {
+    "id": 567,
+    "name": "ქუდი",
+    "slug": "kudi",
+    "link": "https://kidlykids.ge/product-category/aqsesuarebi/qudi-kashne-xeltatmanebi/kudi/"
+   },
+   {
+    "id": 531,
+    "name": "ქუდი/კაშნე/ხელთათმანი",
+    "slug": "qudi-kashne-xeltatmanebi",
+    "link": "https://kidlykids.ge/product-category/aqsesuarebi/qudi-kashne-xeltatmanebi/"
+   }
+  ],
+  "tags": [
+   {
+    "id": 699,
+    "name": "ბავშვის ბერეტი",
+    "slug": "%e1%83%91%e1%83%90%e1%83%95%e1%83%a8%e1%83%95%e1%83%98%e1%83%a1-%e1%83%91%e1%83%94%e1%83%a0%e1%83%94%e1%83%a2%e1%83%98",
+    "link": "https://kidlykids.ge/product-tag/%e1%83%91%e1%83%90%e1%83%95%e1%83%a8%e1%83%95%e1%83%98%e1%83%a1-%e1%83%91%e1%83%94%e1%83%a0%e1%83%94%e1%83%a2%e1%83%98/"
+   },
+   {
+    "id": 698,
+    "name": "ბერეტი",
+    "slug": "%e1%83%91%e1%83%94%e1%83%a0%e1%83%94%e1%83%a2%e1%83%98",
+    "link": "https://kidlykids.ge/product-tag/%e1%83%91%e1%83%94%e1%83%a0%e1%83%94%e1%83%a2%e1%83%98/"
+   }
+  ],
+  "brands": [],
+  "attributes": [
+   {
+    "id": 3,
+    "name": "ზომა",
+    "taxonomy": "pa_ზომა",
+    "has_variations": true,
+    "terms": [
+     {
+      "id": 679,
+      "name": "6-36 თვე",
+      "slug": "6-36-%e1%83%97%e1%83%95%e1%83%94"
+     }
+    ]
+   },
+   {
+    "id": 6,
+    "name": "სეზონი",
+    "taxonomy": "pa_სეზონი",
+    "has_variations": false,
+    "terms": [
+     {
+      "id": 404,
+      "name": "გაზაფხული",
+      "slug": "%e1%83%92%e1%83%90%e1%83%96%e1%83%90%e1%83%a4%e1%83%ae%e1%83%a3%e1%83%9a%e1%83%98"
+     },
+     {
+      "id": 406,
+      "name": "შემოდგომა",
+      "slug": "%e1%83%a8%e1%83%94%e1%83%9b%e1%83%9d%e1%83%93%e1%83%92%e1%83%9d%e1%83%9b%e1%83%90"
+     }
+    ]
+   },
+   {
+    "id": 7,
+    "name": "სქესი",
+    "taxonomy": "pa_სქესი",
+    "has_variations": false,
+    "terms": [
+     {
+      "id": 408,
+      "name": "გოგო",
+      "slug": "%e1%83%92%e1%83%9d%e1%83%92%e1%83%9d"
+     }
+    ]
+   },
+   {
+    "id": 2,
+    "name": "წარმოება",
+    "taxonomy": "pa_წარმოება",
+    "has_variations": false,
+    "terms": [
+     {
+      "id": 402,
+      "name": "ჩინეთის",
+      "slug": "%e1%83%a9%e1%83%98%e1%83%9c%e1%83%94%e1%83%97%e1%83%98%e1%83%a1"
+     }
+    ]
+   },
+   {
+    "id": 1,
+    "name": "ფერი",
+    "taxonomy": "pa_ფერი",
+    "has_variations": false,
+    "terms": [
+     {
+      "id": 600,
+      "name": "წითელი",
+      "slug": "%e1%83%ac%e1%83%98%e1%83%97%e1%83%94%e1%83%9a%e1%83%98"
+     }
+    ]
+   }
+  ],
+  "variations": [
+   {
+    "id": 3192,
+    "attributes": [
+     {
+      "name": "ზომა",
+      "value": "6-36-%e1%83%97%e1%83%95%e1%83%94"
+     }
+    ]
+   }
+  ],
+  "grouped_products": [],
+  "has_options": true,
+  "is_purchasable": true,
+  "is_in_stock": true,
+  "is_on_backorder": false,
+  "low_stock_remaining": null,
+  "stock_availability": {
+   "text": "<span>დარჩა: 3 ცალი</span>",
+   "class": "in-stock wd-style-bordered"
+  },
+  "sold_individually": false,
+  "weight": "",
+  "dimensions": {
+   "length": "",
+   "width": "",
+   "height": ""
+  },
+  "formatted_weight": "არ არის",
+  "formatted_dimensions": "არ არის",
+  "is_password_protected": false
+ },
+ {
+  "id": 3062,
+  "name": "ახალშობილი გოგოს ბოდე აბადოკით",
+  "slug": "axalshobilis-bode-abadokit-2",
+  "parent": 0,
+  "type": "variable",
+  "variation": "",
+  "permalink": "https://kidlykids.ge/product/axalshobilis-bode-abadokit-2/",
+  "sku": "SKU00788",
+  "on_sale": false,
+  "prices": {
+   "price": "4000",
+   "regular_price": "4000",
+   "sale_price": "4000",
+   "price_range": null,
+   "currency_code": "GEL",
+   "currency_symbol": "₾",
+   "currency_minor_unit": 2,
+   "currency_decimal_separator": ".",
+   "currency_thousand_separator": ",",
+   "currency_prefix": "",
+   "currency_suffix": " ₾"
+  },
+  "categories": [
+   {
+    "id": 755,
+    "name": "აბადოკი",
+    "slug": "abadoki",
+    "link": "https://kidlykids.ge/product-category/abadoki/"
+   },
+   {
+    "id": 578,
+    "name": "ბოდე",
+    "slug": "bode",
+    "link": "https://kidlykids.ge/product-category/tansacmeli/bode/"
+   },
+   {
+    "id": 26,
+    "name": "გოგო",
+    "slug": "gogo",
+    "link": "https://kidlykids.ge/product-category/gogo/"
+   },
+   {
+    "id": 569,
+    "name": "გოგოს კლასიკური სამოსი",
+    "slug": "gogos-klasikuri-samosi",
+    "link": "https://kidlykids.ge/product-category/tansacmeli/gogos-klasikuri-samosi/"
+   },
+   {
+    "id": 749,
+    "name": "საზაფხულო კოლექცია",
+    "slug": "sazafxulo-koleqcia",
+    "link": "https://kidlykids.ge/product-category/sazafxulo-koleqcia/"
+   },
+   {
+    "id": 27,
+    "name": "ტანსაცმელი",
+    "slug": "tansacmeli",
+    "link": "https://kidlykids.ge/product-category/tansacmeli/"
+   }
+  ],
+  "tags": [
+   {
+    "id": 807,
+    "name": "ახალშობილი გოგოს ბოდე აბადოკით",
+    "slug": "%e1%83%90%e1%83%ae%e1%83%90%e1%83%9a%e1%83%a8%e1%83%9d%e1%83%91%e1%83%98%e1%83%9a%e1%83%98-%e1%83%92%e1%83%9d%e1%83%92%e1%83%9d%e1%83%a1-%e1%83%91%e1%83%9d%e1%83%93%e1%83%94-%e1%83%90%e1%83%91",
+    "link": "https://kidlykids.ge/product-tag/%e1%83%90%e1%83%ae%e1%83%90%e1%83%9a%e1%83%a8%e1%83%9d%e1%83%91%e1%83%98%e1%83%9a%e1%83%98-%e1%83%92%e1%83%9d%e1%83%92%e1%83%9d%e1%83%a1-%e1%83%91%e1%83%9d%e1%83%93%e1%83%94-%e1%83%90%e1%83%91/"
+   },
+   {
+    "id": 702,
+    "name": "გოგოს ორეული- ნაქსოვი ჟაკეტი",
+    "slug": "%e1%83%92%e1%83%9d%e1%83%92%e1%83%9d%e1%83%a1-%e1%83%9d%e1%83%a0%e1%83%94%e1%83%a3%e1%83%9a%e1%83%98-%e1%83%9c%e1%83%90%e1%83%a5%e1%83%a1%e1%83%9d%e1%83%95%e1%83%98-%e1%83%9f%e1%83%90%e1%83%99",
+    "link": "https://kidlykids.ge/product-tag/%e1%83%92%e1%83%9d%e1%83%92%e1%83%9d%e1%83%a1-%e1%83%9d%e1%83%a0%e1%83%94%e1%83%a3%e1%83%9a%e1%83%98-%e1%83%9c%e1%83%90%e1%83%a5%e1%83%a1%e1%83%9d%e1%83%95%e1%83%98-%e1%83%9f%e1%83%90%e1%83%99/"
+   },
+   {
+    "id": 703,
+    "name": "ვილვეტის შარვალი",
+    "slug": "%e1%83%95%e1%83%98%e1%83%9a%e1%83%95%e1%83%94%e1%83%a2%e1%83%98%e1%83%a1-%e1%83%a8%e1%83%90%e1%83%a0%e1%83%95%e1%83%90%e1%83%9a%e1%83%98",
+    "link": "https://kidlykids.ge/product-tag/%e1%83%95%e1%83%98%e1%83%9a%e1%83%95%e1%83%94%e1%83%a2%e1%83%98%e1%83%a1-%e1%83%a8%e1%83%90%e1%83%a0%e1%83%95%e1%83%90%e1%83%9a%e1%83%98/"
+   }
+  ],
+  "brands": [],
+  "attributes": [
+   {
+    "id": 3,
+    "name": "ზომა",
+    "taxonomy": "pa_ზომა",
+    "has_variations": true,
+    "terms": [
+     {
+      "id": 43,
+      "name": "0-3 თვე",
+      "slug": "0-3-%e1%83%97%e1%83%95%e1%83%94"
+     }
+    ]
+   },
+   {
+    "id": 6,
+    "name": "სეზონი",
+    "taxonomy": "pa_სეზონი",
+    "has_variations": false,
+    "terms": [
+     {
+      "id": 405,
+      "name": "ზაფხული",
+      "slug": "%e1%83%96%e1%83%90%e1%83%a4%e1%83%ae%e1%83%a3%e1%83%9a%e1%83%98"
+     }
+    ]
+   },
+   {
+    "id": 7,
+    "name": "სქესი",
+    "taxonomy": "pa_სქესი",
+    "has_variations": false,
+    "terms": [
+     {
+      "id": 408,
+      "name": "გოგო",
+      "slug": "%e1%83%92%e1%83%9d%e1%83%92%e1%83%9d"
+     }
+    ]
+   },
+   {
+    "id": 2,
+    "name": "წარმოება",
+    "taxonomy": "pa_წარმოება",
+    "has_variations": false,
+    "terms": [
+     {
+      "id": 402,
+      "name": "ჩინეთის",
+      "slug": "%e1%83%a9%e1%83%98%e1%83%9c%e1%83%94%e1%83%97%e1%83%98%e1%83%a1"
+     }
+    ]
+   }
+  ],
+  "variations": [
+   {
+    "id": 3063,
+    "attributes": [
+     {
+      "name": "ზომა",
+      "value": "0-3-%e1%83%97%e1%83%95%e1%83%94"
+     }
+    ]
+   }
+  ],
+  "grouped_products": [],
+  "has_options": true,
+  "is_purchasable": true,
+  "is_in_stock": true,
+  "is_on_backorder": false,
+  "low_stock_remaining": null,
+  "stock_availability": {
+   "text": "<span>დარჩა: 3 ცალი</span>",
+   "class": "in-stock wd-style-bordered"
+  },
+  "sold_individually": false,
+  "weight": "",
+  "dimensions": {
+   "length": "",
+   "width": "",
+   "height": ""
+  },
+  "formatted_weight": "არ არის",
+  "formatted_dimensions": "არ არის",
+  "is_password_protected": false
+ },
+ {
+  "id": 2775,
+  "name": "ახალშობილის ფრჩხილების მოვლის ნაკრები (მწვანე)",
+  "slug": "axalshobilis-prchxilis-movlis-nakrebi",
+  "parent": 0,
+  "type": "simple",
+  "variation": "",
+  "permalink": "https://kidlykids.ge/product/axalshobilis-prchxilis-movlis-nakrebi/",
+  "sku": "SKU0054",
+  "on_sale": false,
+  "prices": {
+   "price": "2500",
+   "regular_price": "2500",
+   "sale_price": "2500",
+   "price_range": null,
+   "currency_code": "GEL",
+   "currency_symbol": "₾",
+   "currency_minor_unit": 2,
+   "currency_decimal_separator": ".",
+   "currency_thousand_separator": ",",
+   "currency_prefix": "",
+   "currency_suffix": " ₾"
+  },
+  "categories": [
+   {
+    "id": 28,
+    "name": "აქსესუარები",
+    "slug": "aqsesuarebi",
+    "link": "https://kidlykids.ge/product-category/aqsesuarebi/"
+   },
+   {
+    "id": 841,
+    "name": "ბავშვის მოვლა და ჰიგიენა",
+    "slug": "baby-care",
+    "link": "https://kidlykids.ge/product-category/aqsesuarebi/baby-care/"
+   }
+  ],
+  "tags": [
+   {
+    "id": 821,
+    "name": "Kidly Kids",
+    "slug": "kidly-kids",
+    "link": "https://kidlykids.ge/product-tag/kidly-kids/"
+   },
+   {
+    "id": 839,
+    "name": "ბავშვის მაკრატელი",
+    "slug": "%e1%83%91%e1%83%90%e1%83%95%e1%83%a8%e1%83%95%e1%83%98%e1%83%a1-%e1%83%9b%e1%83%90%e1%83%99%e1%83%a0%e1%83%90%e1%83%a2%e1%83%94%e1%83%9a%e1%83%98",
+    "link": "https://kidlykids.ge/product-tag/%e1%83%91%e1%83%90%e1%83%95%e1%83%a8%e1%83%95%e1%83%98%e1%83%a1-%e1%83%9b%e1%83%90%e1%83%99%e1%83%a0%e1%83%90%e1%83%a2%e1%83%94%e1%83%9a%e1%83%98/"
+   },
+   {
+    "id": 838,
+    "name": "ფრჩხილების საკვნეტელა",
+    "slug": "%e1%83%a4%e1%83%a0%e1%83%a9%e1%83%ae%e1%83%98%e1%83%9a%e1%83%94%e1%83%91%e1%83%98%e1%83%a1-%e1%83%a1%e1%83%90%e1%83%99%e1%83%95%e1%83%9c%e1%83%94%e1%83%a2%e1%83%94%e1%83%9a%e1%83%90",
+    "link": "https://kidlykids.ge/product-tag/%e1%83%a4%e1%83%a0%e1%83%a9%e1%83%ae%e1%83%98%e1%83%9a%e1%83%94%e1%83%91%e1%83%98%e1%83%a1-%e1%83%a1%e1%83%90%e1%83%99%e1%83%95%e1%83%9c%e1%83%94%e1%83%a2%e1%83%94%e1%83%9a%e1%83%90/"
+   },
+   {
+    "id": 840,
+    "name": "ჩვილის აქსესუარები",
+    "slug": "%e1%83%a9%e1%83%95%e1%83%98%e1%83%9a%e1%83%98%e1%83%a1-%e1%83%90%e1%83%a5%e1%83%a1%e1%83%94%e1%83%a1%e1%83%a3%e1%83%90%e1%83%a0%e1%83%94%e1%83%91%e1%83%98",
+    "link": "https://kidlykids.ge/product-tag/%e1%83%a9%e1%83%95%e1%83%98%e1%83%9a%e1%83%98%e1%83%a1-%e1%83%90%e1%83%a5%e1%83%a1%e1%83%94%e1%83%a1%e1%83%a3%e1%83%90%e1%83%a0%e1%83%94%e1%83%91%e1%83%98/"
+   }
+  ],
+  "brands": [],
+  "attributes": [
+   {
+    "id": 7,
+    "name": "სქესი",
+    "taxonomy": "pa_სქესი",
+    "has_variations": false,
+    "terms": [
+     {
+      "id": 410,
+      "name": "უნისქესი",
+      "slug": "%e1%83%a3%e1%83%9c%e1%83%98%e1%83%a1%e1%83%a5%e1%83%94%e1%83%a1%e1%83%98"
+     }
+    ]
+   }
+  ],
+  "variations": [],
+  "grouped_products": [],
+  "has_options": false,
+  "is_purchasable": true,
+  "is_in_stock": true,
+  "is_on_backorder": false,
+  "low_stock_remaining": null,
+  "stock_availability": {
+   "text": "<span>დარჩა: 3 ცალი</span>",
+   "class": "in-stock wd-style-bordered"
+  },
+  "sold_individually": false,
+  "weight": "",
+  "dimensions": {
+   "length": "",
+   "width": "",
+   "height": ""
+  },
+  "formatted_weight": "არ არის",
+  "formatted_dimensions": "არ არის",
+  "is_password_protected": false
+ },
+ {
+  "id": 2469,
+  "name": "ჩვილი გოგოს ჩალმა ქუდი",
+  "slug": "chvili-gogos-chalma-qudi",
+  "parent": 0,
+  "type": "variable",
+  "variation": "",
+  "permalink": "https://kidlykids.ge/product/chvili-gogos-chalma-qudi/",
+  "sku": "SKU0021",
+  "on_sale": false,
+  "prices": {
+   "price": "1800",
+   "regular_price": "1800",
+   "sale_price": "1800",
+   "price_range": null,
+   "currency_code": "GEL",
+   "currency_symbol": "₾",
+   "currency_minor_unit": 2,
+   "currency_decimal_separator": ".",
+   "currency_thousand_separator": ",",
+   "currency_prefix": "",
+   "currency_suffix": " ₾"
+  },
+  "categories": [
+   {
+    "id": 28,
+    "name": "აქსესუარები",
+    "slug": "aqsesuarebi",
+    "link": "https://kidlykids.ge/product-category/aqsesuarebi/"
+   },
+   {
+    "id": 26,
+    "name": "გოგო",
+    "slug": "gogo",
+    "link": "https://kidlykids.ge/product-category/gogo/"
+   },
+   {
+    "id": 528,
+    "name": "საგაზაფხულო კოლექცია",
+    "slug": "sagazafxulo-koleqcia",
+    "link": "https://kidlykids.ge/product-category/sagazafxulo-koleqcia/"
+   },
+   {
+    "id": 529,
+    "name": "საშემოდგომო კოლექცია",
+    "slug": "sashemodgomo-koleqcia",
+    "link": "https://kidlykids.ge/product-category/sashemodgomo-koleqcia/"
+   },
+   {
+    "id": 567,
+    "name": "ქუდი",
+    "slug": "kudi",
+    "link": "https://kidlykids.ge/product-category/aqsesuarebi/qudi-kashne-xeltatmanebi/kudi/"
+   },
+   {
+    "id": 531,
+    "name": "ქუდი/კაშნე/ხელთათმანი",
+    "slug": "qudi-kashne-xeltatmanebi",
+    "link": "https://kidlykids.ge/product-category/aqsesuarebi/qudi-kashne-xeltatmanebi/"
+   }
+  ],
+  "tags": [
+   {
+    "id": 589,
+    "name": "ჩალმა",
+    "slug": "%e1%83%a9%e1%83%90%e1%83%9a%e1%83%9b%e1%83%90",
+    "link": "https://kidlykids.ge/product-tag/%e1%83%a9%e1%83%90%e1%83%9a%e1%83%9b%e1%83%90/"
+   }
+  ],
+  "brands": [],
+  "attributes": [
+   {
+    "id": 7,
+    "name": "სქესი",
+    "taxonomy": "pa_სქესი",
+    "has_variations": false,
+    "terms": [
+     {
+      "id": 408,
+      "name": "გოგო",
+      "slug": "%e1%83%92%e1%83%9d%e1%83%92%e1%83%9d"
+     }
+    ]
+   },
+   {
+    "id": 2,
+    "name": "წარმოება",
+    "taxonomy": "pa_წარმოება",
+    "has_variations": false,
+    "terms": [
+     {
+      "id": 402,
+      "name": "ჩინეთის",
+      "slug": "%e1%83%a9%e1%83%98%e1%83%9c%e1%83%94%e1%83%97%e1%83%98%e1%83%a1"
+     }
+    ]
+   },
+   {
+    "id": 3,
+    "name": "ზომა",
+    "taxonomy": "pa_ზომა",
+    "has_variations": true,
+    "terms": [
+     {
+      "id": 401,
+      "name": "0-6 თვე",
+      "slug": "0-6-%e1%83%97%e1%83%95%e1%83%94"
+     }
+    ]
+   },
+   {
+    "id": 6,
+    "name": "სეზონი",
+    "taxonomy": "pa_სეზონი",
+    "has_variations": false,
+    "terms": [
+     {
+      "id": 404,
+      "name": "გაზაფხული",
+      "slug": "%e1%83%92%e1%83%90%e1%83%96%e1%83%90%e1%83%a4%e1%83%ae%e1%83%a3%e1%83%9a%e1%83%98"
+     },
+     {
+      "id": 406,
+      "name": "შემოდგომა",
+      "slug": "%e1%83%a8%e1%83%94%e1%83%9b%e1%83%9d%e1%83%93%e1%83%92%e1%83%9d%e1%83%9b%e1%83%90"
+     }
+    ]
+   },
+   {
+    "id": 1,
+    "name": "ფერი",
+    "taxonomy": "pa_ფერი",
+    "has_variations": true,
+    "terms": [
+     {
+      "id": 35,
+      "name": "ვარდისფერი",
+      "slug": "%e1%83%95%e1%83%90%e1%83%a0%e1%83%93%e1%83%98%e1%83%a1%e1%83%a4%e1%83%94%e1%83%a0%e1%83%98"
+     },
+     {
+      "id": 33,
+      "name": "ყვითელი",
+      "slug": "%e1%83%a7%e1%83%95%e1%83%98%e1%83%97%e1%83%94%e1%83%9a%e1%83%98"
+     }
+    ]
+   }
+  ],
+  "variations": [
+   {
+    "id": 10337,
+    "attributes": [
+     {
+      "name": "ზომა",
+      "value": "0-6-%e1%83%97%e1%83%95%e1%83%94"
+     },
+     {
+      "name": "ფერი",
+      "value": "%e1%83%a7%e1%83%95%e1%83%98%e1%83%97%e1%83%94%e1%83%9a%e1%83%98"
+     }
+    ]
+   }
+  ],
+  "grouped_products": [],
+  "has_options": true,
+  "is_purchasable": true,
+  "is_in_stock": true,
+  "is_on_backorder": false,
+  "low_stock_remaining": null,
+  "stock_availability": {
+   "text": "<span>დარჩა: 6 ცალი</span>",
+   "class": "in-stock wd-style-bordered"
+  },
+  "sold_individually": false,
+  "weight": "",
+  "dimensions": {
+   "length": "",
+   "width": "",
+   "height": ""
+  },
+  "formatted_weight": "არ არის",
+  "formatted_dimensions": "არ არის",
+  "is_password_protected": false
+ }
+]

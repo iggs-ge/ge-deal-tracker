@@ -31,7 +31,7 @@ function useSentence() {
       case 'siteEstimate':
         return t(`evidence.siteEstimate.${effect}`, { min: show('min', f.gel), max: show('max', f.gel) })
       case 'tbilisiPriceIndex':
-        return t('evidence.tbilisiPriceIndex', { period: values.period ?? '?', year: show('changeYearPct', f.signedPct) })
+        return t('evidence.tbilisiPriceIndex', { period: t('evidence.quarter', { q: values.period?.slice(6) ?? '?', year: values.period?.slice(0, 4) ?? '?' }), year: show('changeYearPct', f.signedPct), quarter: show('changeQuarterPct', f.signedPct) })
       case 'vinDecoded':
         return t(`evidence.vinDecoded.${effect}`, { car })
       case 'recalls':
@@ -83,7 +83,7 @@ const RESULTS: { value: ChecklistResult; key: Key; icon: IconName; on: string }[
 
 /** What to look at before paying. One tick per point, without notes, names or numbers of documents. */
 export function Checklist({ items, path }: { items: ChecklistItemDto[]; path: string }) {
-  const { t, label } = useI18n()
+  const { t } = useI18n()
   const tick = useAction((input: { code: string; result: ChecklistResult | null }) => api.put(path, input))
   if (items.length === 0) return null
   const done = items.filter((x) => x.result === 'ok').length
@@ -94,14 +94,14 @@ export function Checklist({ items, path }: { items: ChecklistItemDto[]; path: st
         {items.map((item) => (
           <li key={item.code} className="flex flex-wrap items-center justify-between gap-x-5 gap-y-2 px-4 py-3 sm:px-5">
             <div className="min-w-0 flex-[1_1_16rem]">
-              <p>{label(item)}</p>
+              <p>{item.label}</p>
               {item.url && isWebUrl(item.url) && (
                 <p className="text-sm">
                   <ExternalLink href={item.url}>{t('checklist.open', { site: new URL(item.url).host.replace('www.', '') })}</ExternalLink>
                 </p>
               )}
             </div>
-            <div role="group" aria-label={label(item)} className="flex gap-1.5">
+            <div role="group" aria-label={item.label} className="flex gap-1.5">
               {RESULTS.map((r) => (
                 <button
                   key={r.value}

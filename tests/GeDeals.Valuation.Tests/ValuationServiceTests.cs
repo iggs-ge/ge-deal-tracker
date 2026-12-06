@@ -53,6 +53,32 @@ public class ValuationServiceTests(TestDatabase database) : DatabaseTest(databas
         Assert.Null((await Stored(rent)).GroupId);
     }
 
+    // ---- pages that the user saved (docs/TECHNICAL.md, section 4.15) ----
+
+    [Fact]
+    public async Task The_cheapest_of_a_page_by_price_are_judged_but_do_not_change_the_normal_price()
+    {
+        var ordinary = Cars(15, 20000);
+        var cheapest = Enumerable.Range(0, 20).Select(i => Car(14100 + 40 * i, change: x => x.MarketSeenAt = null)).ToList();
+        await SaveAsync([.. ordinary, .. cheapest]);
+        await RecomputeAsync();
+        Assert.Equal((15, 20000m), ((await MarketOf(ordinary[0]))!.Comparables, (await MarketOf(ordinary[0]))!.MedianGel!.Value));
+        foreach (var car in cheapest)
+            Assert.Equal((Verdict.Buy, 15, 20000m), ((await ValuationOf(car)).Verdict, (await ValuationOf(car)).Comparables, (await ValuationOf(car)).MarketPriceGel!.Value));
+    }
+
+    [Fact]
+    public async Task Cheap_ones_that_are_saved_again_and_again_do_not_become_normal()
+    {
+        var cars = Cars(15, 20000);
+        var cheapest = Cars(15, 14000);
+        await SaveAsync([.. cars, .. cheapest]);
+        await ReadAsync(db => db.Listings.ExecuteUpdateAsync(s => s.SetProperty(l => l.MarketSeenAt, Now.AddDays(-31)).SetProperty(l => l.LastSeen, l => l.Price == 14000 ? Now : Now.AddDays(-31))));
+        await RecomputeAsync();
+        Assert.Null(await MarketOf(cheapest[0]));
+        Assert.Equal((Verdict.NotEnoughData, null), ((await ValuationOf(cheapest[0])).Verdict, (await ValuationOf(cheapest[0])).MarketPriceGel));
+    }
+
     [Fact]
     public async Task Repeating_it_on_the_same_day_updates_and_the_next_day_adds()
     {
@@ -359,7 +385,7 @@ public class ValuationServiceTests(TestDatabase database) : DatabaseTest(databas
         await RecomputeAsync();
         await RecomputeAsync();
         var first = Assert.Single(await Advice());
-        Assert.Equal((3, Verdict.Buy, Confidence.Medium, 15, 15000m, 20000m, 25m, 15000m),
+        Assert.Equal((4, Verdict.Buy, Confidence.Medium, 15, 15000m, 20000m, 25m, 15000m),
             (first.RuleVersion, first.Verdict, first.Confidence, first.Comparables, first.PriceGel!.Value, first.MarketPriceGel!.Value, first.BelowMarketPct!.Value, first.MaxBuyGel!.Value));
 
         await PriceAsync(14900); // 0.7%
@@ -378,7 +404,7 @@ public class ValuationServiceTests(TestDatabase database) : DatabaseTest(databas
         await SaveAsync(car);
         await SaveAsync(new AdviceHistory { ListingId = car.Id, At = Now.AddDays(-1), RuleVersion = 1, Verdict = Verdict.NotEnoughData, PriceGel = 20000 });
         await RecomputeAsync();
-        Assert.Equal([1, 3], await ReadAsync(db => db.AdviceHistory.OrderBy(a => a.Id).Select(a => a.RuleVersion).ToListAsync()));
+        Assert.Equal([1, 4], await ReadAsync(db => db.AdviceHistory.OrderBy(a => a.Id).Select(a => a.RuleVersion).ToListAsync()));
     }
 
     [Fact]

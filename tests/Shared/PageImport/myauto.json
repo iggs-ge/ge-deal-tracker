@@ -1,0 +1,153 @@
+{
+ "url": "https://www.myauto.ge/ka/s/iyideba-manqanebi",
+ "store": false,
+ "pricePage": null,
+ "items": [
+  {
+   "id": "950001",
+   "shown": [
+    {
+     "amount": 31500,
+     "currency": "GEL",
+     "per": null
+    }
+   ],
+   "data": null,
+   "facts": {
+    "title": "Toyota Prius",
+    "year": 2016,
+    "mileage": 150000,
+    "engine": 1.8,
+    "fuel": "hybrid",
+    "gearbox": "automatic",
+    "customsCleared": true,
+    "rightHandDrive": false
+   }
+  },
+  {
+   "id": "950002",
+   "shown": [
+    {
+     "amount": 12000,
+     "currency": "USD",
+     "per": null
+    }
+   ],
+   "data": null,
+   "facts": {
+    "title": "Toyota Prius 2016",
+    "year": null,
+    "mileage": null,
+    "engine": null,
+    "fuel": null,
+    "gearbox": null,
+    "customsCleared": null,
+    "rightHandDrive": null
+   }
+  },
+  {
+   "id": "950003",
+   "shown": [
+    {
+     "amount": 31500,
+     "currency": "GEL",
+     "per": null
+    },
+    {
+     "amount": 12000,
+     "currency": "USD",
+     "per": null
+    }
+   ],
+   "data": null,
+   "facts": {
+    "title": "Toyota Prius 2016",
+    "year": null,
+    "mileage": null,
+    "engine": null,
+    "fuel": null,
+    "gearbox": null,
+    "customsCleared": null,
+    "rightHandDrive": null
+   }
+  },
+  {
+   "id": "950004",
+   "shown": [
+    {
+     "amount": 31500,
+     "currency": "GEL",
+     "per": null
+    }
+   ],
+   "data": null,
+   "facts": {
+    "title": "Toyota Prius Plus 2016",
+    "year": null,
+    "mileage": null,
+    "engine": null,
+    "fuel": null,
+    "gearbox": null,
+    "customsCleared": null,
+    "rightHandDrive": null
+   }
+  },
+  {
+   "id": "950005",
+   "shown": [],
+   "data": null,
+   "facts": {
+    "title": "Toyota Prius 2016",
+    "year": null,
+    "mileage": null,
+    "engine": null,
+    "fuel": null,
+    "gearbox": null,
+    "customsCleared": null,
+    "rightHandDrive": null
+   }
+  },
+  {
+   "id": "950006",
+   "shown": [
+    {
+     "amount": null,
+     "currency": "USD",
+     "per": null
+    }
+   ],
+   "data": null,
+   "facts": {
+    "title": "Toyota Prius 2016",
+    "year": null,
+    "mileage": null,
+    "engine": null,
+    "fuel": null,
+    "gearbox": null,
+    "customsCleared": null,
+    "rightHandDrive": null
+   }
+  },
+  {
+   "id": "950007",
+   "shown": [
+    {
+     "amount": 80,
+     "currency": "GEL",
+     "per": "time"
+    }
+   ],
+   "data": null,
+   "facts": {
+    "title": "Toyota Prius 2016",
+    "year": null,
+    "mileage": null,
+    "engine": null,
+    "fuel": null,
+    "gearbox": null,
+    "customsCleared": null,
+    "rightHandDrive": null
+   }
+  }
+ ]
+}

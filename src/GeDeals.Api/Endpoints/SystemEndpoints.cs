@@ -27,7 +27,7 @@ internal static class SystemEndpoints
     public static async Task<AppSettings> AppSettingsAsync(this AppDbContext db, CancellationToken ct) =>
         (await db.Settings.AsNoTracking().SingleAsync(ct)).Data;
 
-    private static async Task<StatusDto> StatusAsync(AppDbContext db, JobQueue queue, IAlertService alerts, Backup backup, TimeProvider clock, CancellationToken ct)
+    private static async Task<StatusDto> StatusAsync(AppDbContext db, JobQueue queue, ShopBoard shops, IAlertService alerts, Backup backup, TimeProvider clock, CancellationToken ct)
     {
         var settings = await db.AppSettingsAsync(ct);
         var since = await db.ListingSnapshots.MinAsync(s => (DateTimeOffset?)s.SeenAt, ct);
@@ -37,14 +37,15 @@ internal static class SystemEndpoints
         return new StatusDto(
             since, history, settings.MinHistoryDays, history < settings.MinHistoryDays ? DataState.Collecting : DataState.Ok,
             await db.Listings.CountAsync(ct), await db.Listings.CountAsync(l => l.Status == ListingStatus.Active, ct), await db.ListingSnapshots.CountAsync(ct),
-            queue.Running?.Name, queue.WaitingCount,
+            queue.Running?.Name ?? (shops.Busy.Count > 0 ? "shops" : null), queue.WaitingCount,
             rate?.GelPerUnit, rate?.ValidFrom,
             alerts.TelegramConnected,
-            await db.Sources.Where(s => s.Enabled && s.BlockedAt != null).OrderBy(s => s.Code).Select(s => s.Code).ToListAsync(ct),
+            await db.Sources.Where(s => s.Enabled && s.BlockedAt != null && s.Reader == null && s.Look == null && !SourceCodes.Shops.Contains(s.Code)).OrderBy(s => s.Code).Select(s => s.Code).ToListAsync(ct),
             await db.Listings.MaxAsync(l => (DateTimeOffset?)l.FirstSeen, ct),
             await db.CurrentDeals().Where(d => d.Status == DealStatus.New).Select(d => d.Listing!.DuplicateKey ?? d.ListingId.ToString()).Distinct().CountAsync(ct),
             await db.Database.SqlQueryRaw<long>("select pg_database_size(current_database()) as \"Value\"").SingleAsync(ct),
-            backup.LastAt);
+            backup.LastAt, Path.Combine(ProjectPaths.Root, "extension"), queue.ReadsSites,
+            await db.Alerts.CountAsync(a => a.Kind == AlertKind.ShopPrice && a.SeenAt == null, ct), await db.ShopItems.CountAsync(ct));
     }
 
     private static async Task<IResult> SaveSettingsAsync(AppSettings input, AppDbContext db, JobQueue queue, CancellationToken ct)
@@ -66,7 +67,6 @@ internal static class SystemEndpoints
         check.Range(input.OldAdDays, 1, 365, "oldAdDays");
         check.Range(input.LiveCheckMaxPages, 1, 30, "liveCheckMaxPages");
         check.Range(input.TelegramMaxPerRun, 1, 365, "telegramMaxPerRun");
-        check.Check(input.MessageLanguage is "ka" or "en", "messageLanguage", "Use ka or en.");
         if (check.Failed)
             return check.Problem();
 
@@ -82,14 +82,19 @@ internal static class SystemEndpoints
 
         // Fixed values have their own labels. The others come from the sites; two sites can offer the same value.
         List<OptionDto> Options(string category, FieldDef field) => field.Options is { } options
-            ? [.. options.Select(o => new OptionDto(o.Value, o.LabelKa, o.LabelEn, null))]
+            ? [.. options.Select(o => new OptionDto(o.Value, o.Label, null))]
             : [.. stored[(category, field.Key)].DistinctBy(o => (o.Value.ToUpperInvariant(), o.ParentValue.ToUpperInvariant()))
-                .OrderBy(o => o.Value, StringComparer.OrdinalIgnoreCase)
-                .Select(o => new OptionDto(o.Value, o.LabelKa ?? o.Value, o.LabelEn ?? o.Value, o.ParentValue.Length > 0 ? o.ParentValue : null))];
+                .Select(o => new OptionDto(o.Value, SearchText.Romanize(o.LabelEn ?? o.Value), o.ParentValue.Length > 0 ? o.ParentValue : null))
+                .OrderBy(o => o.Label, StringComparer.OrdinalIgnoreCase)];
 
-        return new CatalogDto([.. CategoryCatalog.All.Select(c => new CategoryDto(c.Code, c.LabelKa, c.LabelEn, c.Valued, c.SourceCodes,
-            [.. c.Fields.Select(f => new FieldDto(f.Key, f.Type, f.LabelKa, f.LabelEn, f.Segment, f.Unit, f.ParentKey, f.IncompleteOn ?? [],
-                f.Type == FieldType.Multi ? Options(c.Code, f) : []))]))],
-            await db.Listings.Where(l => l.City != null && l.Status == ListingStatus.Active && l.DealType == DealType.Sale).Select(l => l.City!).Distinct().Order().ToListAsync(ct));
+        // Sites that offer no list of cities still have listings in them.
+        var cities = await db.Listings.Where(l => l.City != null && l.Status == ListingStatus.Active && l.DealType == DealType.Sale).Select(l => l.City!).Distinct().ToListAsync(ct);
+        cities = [.. cities.OrderBy(SearchText.Romanize, StringComparer.OrdinalIgnoreCase)];
+        List<OptionDto> CityOptions(string category, FieldDef field) =>
+            Options(category, field) is { Count: > 0 } offered ? offered : [.. cities.Select(c => new OptionDto(c, SearchText.Romanize(c), null))];
+        return new CatalogDto([.. CategoryCatalog.All.Select(c => new CategoryDto(c.Code, c.Label, c.Valued, c.SourceCodes,
+            [.. c.Fields.Select(f => new FieldDto(f.Key, f.Type, f.Label, f.Segment, f.Unit, f.ParentKey, f.IncompleteOn ?? [],
+                f.Key == "city" ? CityOptions(c.Code, f) : f.Type == FieldType.Multi ? Options(c.Code, f) : []))]))],
+            cities);
     }
 }

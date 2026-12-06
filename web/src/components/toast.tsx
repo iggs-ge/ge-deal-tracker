@@ -2,7 +2,8 @@ import { createContext, useCallback, useContext, useEffect, useState, type React
 
 interface Toast {
   text: string
-  undo?: { label: string; run: () => void }
+  /** Undo first. */
+  actions?: { label: string; run: () => void }[]
 }
 
 const Context = createContext<(toast: Toast) => void>(() => {})
@@ -16,7 +17,7 @@ export function ToastProvider({ children }: { children: ReactNode }) {
 
   useEffect(() => {
     if (!toast) return
-    const timer = setTimeout(() => setToast(null), toast.undo ? 8000 : 4000)
+    const timer = setTimeout(() => setToast(null), toast.actions ? 8000 : 4000)
     return () => clearTimeout(timer)
   }, [toast])
 
@@ -25,20 +26,21 @@ export function ToastProvider({ children }: { children: ReactNode }) {
       {children}
       <div role="status" className="pointer-events-none fixed inset-x-4 bottom-24 z-50 flex justify-center lg:bottom-8">
         {toast && (
-          <div className="pointer-events-auto flex items-center gap-4 rounded-full bg-ink px-5 py-2.5 text-sm text-canvas shadow-xl">
+          <div className="pointer-events-auto flex flex-wrap items-center gap-x-4 gap-y-1 rounded-3xl bg-ink px-5 py-2.5 text-sm text-canvas shadow-xl">
             {toast.text}
-            {toast.undo && (
+            {toast.actions?.map((x) => (
               <button
+                key={x.label}
                 type="button"
                 className="font-semibold underline underline-offset-2"
                 onClick={() => {
-                  toast.undo!.run()
+                  x.run()
                   setToast(null)
                 }}
               >
-                {toast.undo.label}
+                {x.label}
               </button>
-            )}
+            ))}
           </div>
         )}
       </div>

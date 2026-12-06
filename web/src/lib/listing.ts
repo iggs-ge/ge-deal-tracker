@@ -1,9 +1,8 @@
-import type { CategoryDto, ListingAttributes, ListingSummaryDto, SnapshotDto } from '../api/types'
-import type { Lang, Translate } from '../i18n'
+import type { CategoryDto, CategoryNodeDto, ListingAttributes, ListingSummaryDto, SnapshotDto } from '../api/types'
+import type { Translate } from '../i18n'
 import { optionLabel } from './filters'
 import type { Format } from './format'
-
-type Label = (item: { labelKa: string; labelEn: string }) => string
+import { romanize } from './latin'
 
 export interface Fact {
   key: string
@@ -12,17 +11,18 @@ export interface Fact {
 }
 
 /** Known attributes as label and value, in the order of the category's fields. */
-export function attributeFacts(attributes: ListingAttributes, category: CategoryDto | undefined, t: Translate, f: Format, label: Label): Fact[] {
-  const facts = (category?.fields ?? []).flatMap((field) => {
+export function attributeFacts(attributes: ListingAttributes, category: CategoryDto | undefined, t: Translate, f: Format): Fact[] {
+  // The subcategory says the same as the place, in the words of the site.
+  const facts = (category?.fields ?? []).filter((x) => x.key !== 'subcategory').flatMap((field) => {
     const raw = attributes[field.key as keyof ListingAttributes]
     if (raw === null || raw === undefined) return []
     let value: string
     if (typeof raw === 'boolean') value = t(raw ? 'common.yes' : 'common.no')
-    else if (typeof raw === 'string') value = optionLabel(field, raw, label, f)
+    else if (typeof raw === 'string') value = optionLabel(field, raw)
     else if (field.key === 'year') value = String(raw)
     else if (field.key === 'floor' && attributes.totalFloors !== null) value = `${raw}/${attributes.totalFloors}`
-    else value = `${f.num(raw, 1)}${field.unit ? ` ${f.unit(field.unit)}` : ''}`
-    return [{ key: field.key, label: label(field), value }]
+    else value = `${f.num(raw, 1)}${field.unit ? ` ${field.unit}` : ''}`
+    return [{ key: field.key, label: field.label, value }]
   })
   if (attributes.quantity !== null) facts.push({ key: 'quantity', label: t('item.quantity'), value: f.num(attributes.quantity) })
   return facts
@@ -43,8 +43,8 @@ const SHORT_FACTS: Record<string, string[]> = {
 }
 
 /** The few facts that identify a listing in a list. */
-export function shortFacts(listing: ListingSummaryDto, category: CategoryDto | undefined, t: Translate, f: Format, label: Label): string[] {
-  const facts = attributeFacts(listing.attributes, category, t, f, label)
+export function shortFacts(listing: ListingSummaryDto, category: CategoryDto | undefined, t: Translate, f: Format): string[] {
+  const facts = attributeFacts(listing.attributes, category, t, f)
   return (SHORT_FACTS[listing.category] ?? []).flatMap((key) => {
     const fact = facts.find((x) => x.key === key)
     if (!fact) return []
@@ -55,39 +55,44 @@ export function shortFacts(listing: ListingSummaryDto, category: CategoryDto | u
 }
 
 /**
- * What a listing is called here. Titles of property ads are nearly all the same text, so a flat is named by what differs:
- * "2-room flat, 61 m², Vake". Everything else keeps the title of the site.
+ * "მაცივრები" is also "მაცივარი" in a title: without its ending, and with the vowel that the plural loses. A place can hold other things too
+ * (a case among the phones), so a title without any of these words is only "something in" it.
  */
-export function listingName(listing: ListingSummaryDto, category: CategoryDto | undefined, t: Translate, f: Format, label: Label): string {
-  const { propertyType, rooms, district } = listing.attributes
+const nouns = (georgian: string) =>
+  georgian
+    .split(/, | და /)
+    .map((part) => part.split(' ').at(-1)!.replace(/(ები|ი|ა)$/, ''))
+    .filter((noun) => noun.length >= 3)
+    .map((noun) => noun.replace(/([^აეიოუ])([ლმნრ])$/, '$1[აეო]?$2'))
+
+/**
+ * What a listing is called: "2-room flat, 61 m², Vake". Other things keep a title in Latin letters, the rest is named by its category, make,
+ * model and size. The same rules as src/GeDeals.Core/Catalog/ListingName.cs.
+ */
+export function listingName({ category: code, categoryCode, title, city, areaM2, attributes: a }: ListingSummaryDto, nodes: CategoryNodeDto[], category: CategoryDto | undefined, t: Translate, f: Format): string {
   const type = category?.fields.find((x) => x.key === 'propertyType')
-  if (listing.category !== 'real_estate' || !propertyType || !type || listing.areaM2 === null) return listing.title
-  const kind = optionLabel(type, propertyType, label, f)
-  const place = district ?? listing.city
-  return [rooms === null ? kind : t('group.rooms', { rooms: f.num(rooms), type: kind.toLowerCase() }), f.area(listing.areaM2), place && f.place(place)].filter(Boolean).join(', ')
+  if (code === 'real_estate' && a.propertyType && type && areaM2 !== null) {
+    const home = optionLabel(type, a.propertyType)
+    return [a.rooms === null ? home : t('group.rooms', { rooms: f.num(a.rooms), type: home.toLowerCase() }), f.area(areaM2), romanize(a.district ?? city ?? '')].filter(Boolean).join(', ')
+  }
+  if (!/[^\P{L}A-\u024F]/u.test(title)) return title
+  const product = romanize([a.make ?? a.brand, a.model, a.year].filter(Boolean).join(' '))
+  const place = nodes.find((x) => x.code === categoryCode)
+  const isNamed = (words: string[]) => words.some((word) => new RegExp(word).test(title))
+  let kind = category?.label ?? code
+  if (place && place.code !== 'other') {
+    const own = nouns(place.labelKa)
+    const named = product || !['electronics', 'general'].includes(code) ? [] : nodes.filter((x) => x.parentCode === place.code && isNamed(nouns(x.labelKa).filter((word) => !own.includes(word))))
+    // Several things in one ad are not one of them.
+    const inside = named.length === 1 && !/გარნიტურ|კომპლექტ|სამეულ/.test(title) ? named[0] : undefined
+    kind = inside || product || !['electronics', 'general'].includes(code) || isNamed(own) ? (inside ?? place).label : t('listing.something', { kind: place.label })
+  }
+  return [code === 'cars' && product ? '' : kind, product, a.size, a.storageGb && `${a.storageGb} GB`].filter(Boolean).join(', ')
 }
 
-/** The server writes the names of kinds in English. The fixed words become the labels of the catalog; the rest is as the site writes it. */
-export function groupName(name: string, category: CategoryDto | undefined, lang: Lang, t: Translate, f: Format): string {
-  const parts = name.split(', ')
-  if (lang === 'en') return category?.code === 'real_estate' ? parts.map(f.place).join(', ') : name
-  const labels = new Map((category?.fields ?? []).flatMap((x) => x.options).map((o) => [o.value.replaceAll('_', ' '), o.labelKa]))
-  const translated = (part: string) => {
-    if (part === 'customs cleared') return t('group.cleared')
-    if (part === 'customs not cleared') return t('group.notCleared')
-    if (part === 'first floor') return t('group.firstFloor')
-    if (part === 'low building') return t('group.lowBuilding')
-    if (part === 'right-hand drive') return t('group.rightHand')
-    if (part === 'number of pieces not said') return t('group.piecesNotSaid')
-    const [, pieces] = /^(\d+) pieces?$/.exec(part) ?? []
-    if (pieces) return t('group.pieces', { n: Number(pieces) })
-    const [, rooms, type] = /^(\d+)-room (.+)$/.exec(part) ?? []
-    if (rooms) return t('group.rooms', { rooms, type: labels.get(type) ?? type })
-    const [, engine] = /^([\d.]+) l$/.exec(part) ?? []
-    return engine ? t('group.engine', { engine }) : (labels.get(part) ?? part.replace('m²', f.unit('m²')))
-  }
-  return parts.map(translated).join(', ')
-}
+/** The title of the site, where the name above does not tell one ad from another. Homes are told apart by their area and place. */
+export const siteTitle = ({ category, title, areaM2, attributes }: ListingSummaryDto, name: string) =>
+  name === title || (category === 'real_estate' && attributes.propertyType && areaM2 !== null) ? null : title
 
 export interface PricePoint {
   time: number

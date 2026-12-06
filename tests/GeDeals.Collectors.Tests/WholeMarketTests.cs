@@ -211,7 +211,7 @@ public class WholeMarketTests(TestDatabase database) : IClassFixture<TestDatabas
         Assert.Equal((false, false), (places["1038"].Readable, places["1039"].Readable)); // for rent
 
         var hammocks = await db.CategoryNodes.SingleAsync(n => n.Code == "mymarket-53");
-        Assert.Equal(("furniture", Categories.General, "ჰამაკები", "ჰამაკები", ItemSize.Large),
+        Assert.Equal(("furniture", Categories.General, "ჰამაკები", "Hamakebi", ItemSize.Large),
             (hammocks.ParentCode, hammocks.Category, hammocks.LabelKa, hammocks.LabelEn, hammocks.Size));
         Assert.Equal("other", (await db.CategoryNodes.SingleAsync(n => n.Code == "mymarket-90")).ParentCode);
         Assert.Equal("mymarket-90", (await db.CategoryNodes.SingleAsync(n => n.Code == "mymarket-91")).ParentCode);

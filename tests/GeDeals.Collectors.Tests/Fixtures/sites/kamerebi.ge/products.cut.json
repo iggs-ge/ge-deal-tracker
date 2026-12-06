@@ -1,0 +1,742 @@
+[
+ {
+  "id": 5426,
+  "name": "კამერა Dahua IPC-HFW2449TL-S-PRO",
+  "slug": "kamera-dahua-ipc-hfw2449tl-s-pro",
+  "type": "simple",
+  "variation": "",
+  "permalink": "https://kamerebi.ge/product/kamera-dahua-ipc-hfw2449tl-s-pro/",
+  "sku": "2449",
+  "on_sale": true,
+  "prices": {
+   "price": "27500",
+   "regular_price": "35000",
+   "sale_price": "27500",
+   "price_range": null,
+   "currency_code": "GEL",
+   "currency_symbol": "₾",
+   "currency_minor_unit": 2,
+   "currency_decimal_separator": ".",
+   "currency_thousand_separator": ",",
+   "currency_prefix": "₾",
+   "currency_suffix": ""
+  },
+  "categories": [
+   {
+    "id": 385,
+    "name": "Dahua",
+    "slug": "dahua",
+    "link": "https://kamerebi.ge/product-category/dahua/"
+   },
+   {
+    "id": 388,
+    "name": "IP კამერები",
+    "slug": "ip-kamerebi",
+    "link": "https://kamerebi.ge/product-category/dahua/ip-kamerebi/"
+   }
+  ],
+  "tags": [
+   {
+    "id": 203,
+    "name": "4MP",
+    "slug": "4mp",
+    "link": "https://kamerebi.ge/product-tag/4mp/"
+   },
+   {
+    "id": 395,
+    "name": "Dahua",
+    "slug": "dahua",
+    "link": "https://kamerebi.ge/product-tag/dahua/"
+   },
+   {
+    "id": 143,
+    "name": "Fixed Lens",
+    "slug": "fixed-lens",
+    "link": "https://kamerebi.ge/product-tag/fixed-lens/"
+   },
+   {
+    "id": 208,
+    "name": "IP",
+    "slug": "ip",
+    "link": "https://kamerebi.ge/product-tag/ip/"
+   },
+   {
+    "id": 148,
+    "name": "kamera",
+    "slug": "kamera",
+    "link": "https://kamerebi.ge/product-tag/kamera/"
+   },
+   {
+    "id": 160,
+    "name": "კამერა",
+    "slug": "%e1%83%99%e1%83%90%e1%83%9b%e1%83%94%e1%83%a0%e1%83%90",
+    "link": "https://kamerebi.ge/product-tag/%e1%83%99%e1%83%90%e1%83%9b%e1%83%94%e1%83%a0%e1%83%90/"
+   },
+   {
+    "id": 149,
+    "name": "კამერები",
+    "slug": "camera",
+    "link": "https://kamerebi.ge/product-tag/camera/"
+   }
+  ],
+  "brands": [],
+  "attributes": [
+   {
+    "id": 23,
+    "name": "მეგაპიქსელი",
+    "taxonomy": "pa_megapixel",
+    "has_variations": false,
+    "terms": [
+     {
+      "id": 209,
+      "name": "4MP",
+      "slug": "4mp"
+     }
+    ]
+   },
+   {
+    "id": 3,
+    "name": "მწარმოებელი",
+    "taxonomy": "pa_brand",
+    "has_variations": false,
+    "terms": [
+     {
+      "id": 390,
+      "name": "Dahua",
+      "slug": "dahua"
+     }
+    ]
+   },
+   {
+    "id": 2,
+    "name": "გარანტია",
+    "taxonomy": "pa_lable",
+    "has_variations": false,
+    "terms": [
+     {
+      "id": 43,
+      "name": "12 თვე",
+      "slug": "a-2"
+     }
+    ]
+   }
+  ],
+  "is_in_stock": true,
+  "is_purchasable": true,
+  "stock_availability": {
+   "text": "",
+   "class": "in-stock"
+  },
+  "low_stock_remaining": null
+ },
+ {
+  "id": 4853,
+  "name": "კამერა Dahua DH-HAC-HFW1200RP-Z-IRE6-2712-S5",
+  "slug": "kamera-dahua-dh-hac-hfw1200rp-z-ire6-2712-s5",
+  "type": "simple",
+  "variation": "",
+  "permalink": "https://kamerebi.ge/product/kamera-dahua-dh-hac-hfw1200rp-z-ire6-2712-s5/",
+  "sku": "5 02471",
+  "on_sale": false,
+  "prices": {
+   "price": "19500",
+   "regular_price": "19500",
+   "sale_price": "19500",
+   "price_range": null,
+   "currency_code": "GEL",
+   "currency_symbol": "₾",
+   "currency_minor_unit": 2,
+   "currency_decimal_separator": ".",
+   "currency_thousand_separator": ",",
+   "currency_prefix": "₾",
+   "currency_suffix": ""
+  },
+  "categories": [
+   {
+    "id": 385,
+    "name": "Dahua",
+    "slug": "dahua",
+    "link": "https://kamerebi.ge/product-category/dahua/"
+   },
+   {
+    "id": 386,
+    "name": "HD-CVI კამერები",
+    "slug": "hd-cvi-kamerebi",
+    "link": "https://kamerebi.ge/product-category/dahua/hd-cvi-kamerebi/"
+   }
+  ],
+  "tags": [
+   {
+    "id": 136,
+    "name": "1080P",
+    "slug": "1080p",
+    "link": "https://kamerebi.ge/product-tag/1080p/"
+   },
+   {
+    "id": 135,
+    "name": "2 MP",
+    "slug": "2mp",
+    "link": "https://kamerebi.ge/product-tag/2mp/"
+   },
+   {
+    "id": 147,
+    "name": "analog",
+    "slug": "analog",
+    "link": "https://kamerebi.ge/product-tag/analog/"
+   },
+   {
+    "id": 395,
+    "name": "Dahua",
+    "slug": "dahua",
+    "link": "https://kamerebi.ge/product-tag/dahua/"
+   },
+   {
+    "id": 143,
+    "name": "Fixed Lens",
+    "slug": "fixed-lens",
+    "link": "https://kamerebi.ge/product-tag/fixed-lens/"
+   },
+   {
+    "id": 391,
+    "name": "HD-CVI",
+    "slug": "hd-cvi",
+    "link": "https://kamerebi.ge/product-tag/hd-cvi/"
+   },
+   {
+    "id": 148,
+    "name": "kamera",
+    "slug": "kamera",
+    "link": "https://kamerebi.ge/product-tag/kamera/"
+   },
+   {
+    "id": 392,
+    "name": "Motorized Lens",
+    "slug": "motorized-lens",
+    "link": "https://kamerebi.ge/product-tag/motorized-lens/"
+   },
+   {
+    "id": 144,
+    "name": "VF Lens",
+    "slug": "vf-lens",
+    "link": "https://kamerebi.ge/product-tag/vf-lens/"
+   },
+   {
+    "id": 160,
+    "name": "კამერა",
+    "slug": "%e1%83%99%e1%83%90%e1%83%9b%e1%83%94%e1%83%a0%e1%83%90",
+    "link": "https://kamerebi.ge/product-tag/%e1%83%99%e1%83%90%e1%83%9b%e1%83%94%e1%83%a0%e1%83%90/"
+   },
+   {
+    "id": 149,
+    "name": "კამერები",
+    "slug": "camera",
+    "link": "https://kamerebi.ge/product-tag/camera/"
+   }
+  ],
+  "brands": [],
+  "attributes": [
+   {
+    "id": 23,
+    "name": "მეგაპიქსელი",
+    "taxonomy": "pa_megapixel",
+    "has_variations": false,
+    "terms": [
+     {
+      "id": 137,
+      "name": "2MP (1080P)",
+      "slug": "2-mp-180p"
+     }
+    ]
+   },
+   {
+    "id": 2,
+    "name": "გარანტია",
+    "taxonomy": "pa_lable",
+    "has_variations": false,
+    "terms": [
+     {
+      "id": 43,
+      "name": "12 თვე",
+      "slug": "a-2"
+     }
+    ]
+   },
+   {
+    "id": 3,
+    "name": "მწარმოებელი",
+    "taxonomy": "pa_brand",
+    "has_variations": false,
+    "terms": [
+     {
+      "id": 390,
+      "name": "Dahua",
+      "slug": "dahua"
+     }
+    ]
+   }
+  ],
+  "is_in_stock": false,
+  "is_purchasable": true,
+  "stock_availability": {
+   "text": "არ არის მარაგში",
+   "class": "out-of-stock"
+  },
+  "low_stock_remaining": null
+ },
+ {
+  "id": 5508,
+  "name": "კამერა,IP,Hikvision,DS-2DE2C400MWG-E(2.8mm), 4 MP, IR&amp;White light Mini PT Network Camera",
+  "slug": "kamera-ip-hikvision-ds-2de2c400mwg-e-28mm-4mp-ir-white-light-mini-pt-network-camera",
+  "type": "simple",
+  "variation": "",
+  "permalink": "https://kamerebi.ge/product/kamera-ip-hikvision-ds-2de2c400mwg-e-28mm-4mp-ir-white-light-mini-pt-network-camera/",
+  "sku": "5 4670",
+  "on_sale": false,
+  "prices": {
+   "price": "29900",
+   "regular_price": "29900",
+   "sale_price": "29900",
+   "price_range": null,
+   "currency_code": "GEL",
+   "currency_symbol": "₾",
+   "currency_minor_unit": 2,
+   "currency_decimal_separator": ".",
+   "currency_thousand_separator": ",",
+   "currency_prefix": "₾",
+   "currency_suffix": ""
+  },
+  "categories": [
+   {
+    "id": 173,
+    "name": "HIKVISION",
+    "slug": "hikvision",
+    "link": "https://kamerebi.ge/product-category/hikvision/"
+   },
+   {
+    "id": 171,
+    "name": "IP კამერები",
+    "slug": "ip-kamerebi-hikvision",
+    "link": "https://kamerebi.ge/product-category/hikvision/ip-kamerebi-hikvision/"
+   }
+  ],
+  "tags": [
+   {
+    "id": 203,
+    "name": "4MP",
+    "slug": "4mp",
+    "link": "https://kamerebi.ge/product-tag/4mp/"
+   },
+   {
+    "id": 143,
+    "name": "Fixed Lens",
+    "slug": "fixed-lens",
+    "link": "https://kamerebi.ge/product-tag/fixed-lens/"
+   },
+   {
+    "id": 208,
+    "name": "IP",
+    "slug": "ip",
+    "link": "https://kamerebi.ge/product-tag/ip/"
+   },
+   {
+    "id": 148,
+    "name": "kamera",
+    "slug": "kamera",
+    "link": "https://kamerebi.ge/product-tag/kamera/"
+   },
+   {
+    "id": 427,
+    "name": "PT",
+    "slug": "pt",
+    "link": "https://kamerebi.ge/product-tag/pt/"
+   },
+   {
+    "id": 403,
+    "name": "SD card",
+    "slug": "sd-card",
+    "link": "https://kamerebi.ge/product-tag/sd-card/"
+   },
+   {
+    "id": 160,
+    "name": "კამერა",
+    "slug": "%e1%83%99%e1%83%90%e1%83%9b%e1%83%94%e1%83%a0%e1%83%90",
+    "link": "https://kamerebi.ge/product-tag/%e1%83%99%e1%83%90%e1%83%9b%e1%83%94%e1%83%a0%e1%83%90/"
+   },
+   {
+    "id": 149,
+    "name": "კამერები",
+    "slug": "camera",
+    "link": "https://kamerebi.ge/product-tag/camera/"
+   }
+  ],
+  "brands": [],
+  "attributes": [
+   {
+    "id": 23,
+    "name": "მეგაპიქსელი",
+    "taxonomy": "pa_megapixel",
+    "has_variations": false,
+    "terms": [
+     {
+      "id": 209,
+      "name": "4MP",
+      "slug": "4mp"
+     }
+    ]
+   },
+   {
+    "id": 3,
+    "name": "მწარმოებელი",
+    "taxonomy": "pa_brand",
+    "has_variations": false,
+    "terms": [
+     {
+      "id": 44,
+      "name": "HIKVISION",
+      "slug": "hikvision"
+     }
+    ]
+   },
+   {
+    "id": 2,
+    "name": "გარანტია",
+    "taxonomy": "pa_lable",
+    "has_variations": false,
+    "terms": [
+     {
+      "id": 43,
+      "name": "12 თვე",
+      "slug": "a-2"
+     }
+    ]
+   }
+  ],
+  "is_in_stock": true,
+  "is_purchasable": true,
+  "stock_availability": {
+   "text": "",
+   "class": "in-stock"
+  },
+  "low_stock_remaining": null
+ },
+ {
+  "id": 5501,
+  "name": "კამერა IP Hikvision,DS-2CFS04/4G(2.8mm) 4MP,8 W, Bullet, solar panel and 9000 mAh battery",
+  "slug": "kamera-ip-hikvision-ds-2cfs04-4g-28mm-4mp-8w-bullet-solar-panel-and-9000mah-battery",
+  "type": "simple",
+  "variation": "",
+  "permalink": "https://kamerebi.ge/product/kamera-ip-hikvision-ds-2cfs04-4g-28mm-4mp-8w-bullet-solar-panel-and-9000mah-battery/",
+  "sku": "5 4922",
+  "on_sale": false,
+  "prices": {
+   "price": "43900",
+   "regular_price": "43900",
+   "sale_price": "43900",
+   "price_range": null,
+   "currency_code": "GEL",
+   "currency_symbol": "₾",
+   "currency_minor_unit": 2,
+   "currency_decimal_separator": ".",
+   "currency_thousand_separator": ",",
+   "currency_prefix": "₾",
+   "currency_suffix": ""
+  },
+  "categories": [
+   {
+    "id": 173,
+    "name": "HIKVISION",
+    "slug": "hikvision",
+    "link": "https://kamerebi.ge/product-category/hikvision/"
+   },
+   {
+    "id": 171,
+    "name": "IP კამერები",
+    "slug": "ip-kamerebi-hikvision",
+    "link": "https://kamerebi.ge/product-category/hikvision/ip-kamerebi-hikvision/"
+   }
+  ],
+  "tags": [
+   {
+    "id": 416,
+    "name": "4G",
+    "slug": "4g",
+    "link": "https://kamerebi.ge/product-tag/4g/"
+   },
+   {
+    "id": 418,
+    "name": "4GLTE",
+    "slug": "4glte",
+    "link": "https://kamerebi.ge/product-tag/4glte/"
+   },
+   {
+    "id": 203,
+    "name": "4MP",
+    "slug": "4mp",
+    "link": "https://kamerebi.ge/product-tag/4mp/"
+   },
+   {
+    "id": 429,
+    "name": "battery",
+    "slug": "battery",
+    "link": "https://kamerebi.ge/product-tag/battery/"
+   },
+   {
+    "id": 143,
+    "name": "Fixed Lens",
+    "slug": "fixed-lens",
+    "link": "https://kamerebi.ge/product-tag/fixed-lens/"
+   },
+   {
+    "id": 163,
+    "name": "Hikvision",
+    "slug": "hikvision",
+    "link": "https://kamerebi.ge/product-tag/hikvision/"
+   },
+   {
+    "id": 208,
+    "name": "IP",
+    "slug": "ip",
+    "link": "https://kamerebi.ge/product-tag/ip/"
+   },
+   {
+    "id": 148,
+    "name": "kamera",
+    "slug": "kamera",
+    "link": "https://kamerebi.ge/product-tag/kamera/"
+   },
+   {
+    "id": 430,
+    "name": "Solar",
+    "slug": "solar",
+    "link": "https://kamerebi.ge/product-tag/solar/"
+   },
+   {
+    "id": 160,
+    "name": "კამერა",
+    "slug": "%e1%83%99%e1%83%90%e1%83%9b%e1%83%94%e1%83%a0%e1%83%90",
+    "link": "https://kamerebi.ge/product-tag/%e1%83%99%e1%83%90%e1%83%9b%e1%83%94%e1%83%a0%e1%83%90/"
+   },
+   {
+    "id": 149,
+    "name": "კამერები",
+    "slug": "camera",
+    "link": "https://kamerebi.ge/product-tag/camera/"
+   }
+  ],
+  "brands": [],
+  "attributes": [
+   {
+    "id": 23,
+    "name": "მეგაპიქსელი",
+    "taxonomy": "pa_megapixel",
+    "has_variations": false,
+    "terms": [
+     {
+      "id": 209,
+      "name": "4MP",
+      "slug": "4mp"
+     }
+    ]
+   },
+   {
+    "id": 3,
+    "name": "მწარმოებელი",
+    "taxonomy": "pa_brand",
+    "has_variations": false,
+    "terms": [
+     {
+      "id": 44,
+      "name": "HIKVISION",
+      "slug": "hikvision"
+     }
+    ]
+   },
+   {
+    "id": 2,
+    "name": "გარანტია",
+    "taxonomy": "pa_lable",
+    "has_variations": false,
+    "terms": [
+     {
+      "id": 43,
+      "name": "12 თვე",
+      "slug": "a-2"
+     }
+    ]
+   }
+  ],
+  "is_in_stock": true,
+  "is_purchasable": true,
+  "stock_availability": {
+   "text": "",
+   "class": "in-stock"
+  },
+  "low_stock_remaining": null
+ },
+ {
+  "id": 5479,
+  "name": "ჩამწერი HiWatch DS-N204P",
+  "slug": "chamtseri-hiwatch-ds-n204p",
+  "type": "simple",
+  "variation": "",
+  "permalink": "https://kamerebi.ge/product/chamtseri-hiwatch-ds-n204p/",
+  "sku": "15 02926",
+  "on_sale": false,
+  "prices": {
+   "price": "29100",
+   "regular_price": "29100",
+   "sale_price": "29100",
+   "price_range": null,
+   "currency_code": "GEL",
+   "currency_symbol": "₾",
+   "currency_minor_unit": 2,
+   "currency_decimal_separator": ".",
+   "currency_thousand_separator": ",",
+   "currency_prefix": "₾",
+   "currency_suffix": ""
+  },
+  "categories": [
+   {
+    "id": 175,
+    "name": "HiWatch",
+    "slug": "hiwatch",
+    "link": "https://kamerebi.ge/product-category/hiwatch/"
+   },
+   {
+    "id": 179,
+    "name": "ქსელური ვიდეოჩამწერები (NVR)",
+    "slug": "qseluri-videchamwerebei-hiwatch",
+    "link": "https://kamerebi.ge/product-category/hiwatch/qseluri-videchamwerebei-hiwatch/"
+   }
+  ],
+  "tags": [
+   {
+    "id": 428,
+    "name": "4ch.",
+    "slug": "4ch",
+    "link": "https://kamerebi.ge/product-tag/4ch/"
+   },
+   {
+    "id": 145,
+    "name": "hiwatch",
+    "slug": "hiwatch",
+    "link": "https://kamerebi.ge/product-tag/hiwatch/"
+   },
+   {
+    "id": 218,
+    "name": "NVR",
+    "slug": "nvr",
+    "link": "https://kamerebi.ge/product-tag/nvr/"
+   },
+   {
+    "id": 217,
+    "name": "PoE",
+    "slug": "poe",
+    "link": "https://kamerebi.ge/product-tag/poe/"
+   }
+  ],
+  "brands": [],
+  "attributes": [
+   {
+    "id": 26,
+    "name": "არხების რაოდენობა",
+    "taxonomy": "pa_channels",
+    "has_variations": false,
+    "terms": [
+     {
+      "id": 188,
+      "name": "4 channel",
+      "slug": "4-channel"
+     }
+    ]
+   },
+   {
+    "id": 25,
+    "name": "მეგაპიქსელის მხარდაჭერა",
+    "taxonomy": "pa_mp-mxardachera",
+    "has_variations": false,
+    "terms": [
+     {
+      "id": 184,
+      "name": "1MP (720P)",
+      "slug": "1mp-720p"
+     },
+     {
+      "id": 185,
+      "name": "2MP (1080P)",
+      "slug": "2mp-1080p"
+     },
+     {
+      "id": 194,
+      "name": "3MP",
+      "slug": "3-mp"
+     },
+     {
+      "id": 192,
+      "name": "4MP",
+      "slug": "4-mp"
+     }
+    ]
+   },
+   {
+    "id": 28,
+    "name": "მყარი დისკების მხარდაჭერა",
+    "taxonomy": "pa_hdd-mxardachera",
+    "has_variations": false,
+    "terms": [
+     {
+      "id": 223,
+      "name": "1 Sata",
+      "slug": "1-sata"
+     }
+    ]
+   },
+   {
+    "id": 27,
+    "name": "PoE მხარდაჭერა",
+    "taxonomy": "pa_poe-mxardachera",
+    "has_variations": false,
+    "terms": [
+     {
+      "id": 213,
+      "name": "PoE_მხარდაჭერით",
+      "slug": "with_poe"
+     }
+    ]
+   },
+   {
+    "id": 3,
+    "name": "მწარმოებელი",
+    "taxonomy": "pa_brand",
+    "has_variations": false,
+    "terms": [
+     {
+      "id": 48,
+      "name": "HiWatch",
+      "slug": "hiwatch"
+     }
+    ]
+   },
+   {
+    "id": 2,
+    "name": "გარანტია",
+    "taxonomy": "pa_lable",
+    "has_variations": false,
+    "terms": [
+     {
+      "id": 43,
+      "name": "12 თვე",
+      "slug": "a-2"
+     }
+    ]
+   }
+  ],
+  "is_in_stock": true,
+  "is_purchasable": true,
+  "stock_availability": {
+   "text": "",
+   "class": "in-stock"
+  },
+  "low_stock_remaining": null
+ }
+]

@@ -1,16 +1,20 @@
 # GE Deal Tracker
 
-Collects listings and price history from Georgian marketplaces and shows what is worth buying, where, and for how much.
+Collects prices with their history in Georgia and shows what is worth buying, where, and for how much: new goods in shops (food, clothes, electronics, everything for New Year) and second-hand listings.
 
-The app runs on this PC only, at http://127.0.0.1:5080. Other devices cannot open it.
+The app runs on this PC only, at http://127.0.0.1:5080. Other devices cannot open it. Everything is in English, with places in Latin letters. The search also understands Georgian words.
+
+**New here? Read [docs/OVERVIEW.md](docs/OVERVIEW.md) first (4 minutes).**
 
 ## Run
+
+**Version 0.8 runs since 2026-12-05.** Version 0.9 is built in this folder, but it is not running: the owner decides when, then the [upgrade to 0.9](docs/HANDOFF.md#upgrade-to-09) ([way back](docs/HANDOFF.md#way-back-to-08)). **`start.ps1` builds this folder, so it starts 0.9 and upgrades the database.** Until the upgrade, start 0.8 [like this](docs/HANDOFF.md#start-08-again-before-the-upgrade).
 
 In PowerShell, in this folder:
 
 ```powershell
 powershell -ExecutionPolicy Bypass -File scripts\start.ps1              # start, then open http://127.0.0.1:5080
-powershell -ExecutionPolicy Bypass -File scripts\start.ps1 -NoCollect   # start without calling any site (still calculates and saves the daily copy)
+powershell -ExecutionPolicy Bypass -File scripts\start.ps1 -NoCollect   # start without calling any site, so without new shop prices (still calculates and saves the daily copy)
 powershell -ExecutionPolicy Bypass -File scripts\stop.ps1               # stop the app and its database
 powershell -ExecutionPolicy Bypass -File scripts\stop.ps1 -KeepDatabase # stop only the app
 ```
@@ -19,7 +23,23 @@ powershell -ExecutionPolicy Bypass -File scripts\stop.ps1 -KeepDatabase # stop o
 
 **Collecting starts by itself** when the app opens, slowly: one request at a time per site, at least 3 seconds apart. It works only while the app is running.
 
-**Stopped sites:** myauto.ge, mymarket.ge, myparts.ge and myhome.ge refused test requests before the first start, so they begin as "Stopped by the site". autopapa.ge (cars) refused the first request of the app and ss.ge limited it, both on 2026-12-03, so they are stopped too. The app calls a stopped site only after you press "Continue reading this site" in Settings, Sites. If a site refuses again, it stops again. At the moment only gancxadebebi.ge is read: some goods, at most 30 pages a day.
+**Stopped sites:** myauto.ge, mymarket.ge, myparts.ge and myhome.ge refused test requests before the first start, so they begin as "Stopped by the site". autopapa.ge (cars) refused the first request of the app and ss.ge limited it, both on 2026-12-03, so they are stopped too. The app calls a stopped site only after you press "Continue reading" in Settings, Sites. If a site refuses again, it stops again. Of these sites only gancxadebebi.ge is read: some goods, at most 30 pages a day.
+
+**Shops (0.7):** ten sites are read every day, 2 to 40 pages each, with at least 5 seconds between two pages. A full round takes 1 to 6 days: ekalata.gov.ge (offers of supermarkets), 2nabiji.ge, europroduct.ge, online.zgapari.ge, dressup.ge, topsport.ge, domino.com.ge, gorgia.ge, biblusi.ge and pricechek.ge. The app reads `robots.txt` first and stops when a site forbids or refuses it. Other shops forbid programs. For them, and for markets and pharmacies, use "Add a price yourself". Which sites and why: [docs/research/shops.md](docs/research/shops.md).
+
+**Shops (0.8):** also breezy.ge, babyhouse.ge and Geostat, and 252 more shop sites from `src/GeDeals.Core/Shops/shop-sites.json`, 217 of them on, 8 read side by side. alta.ge refused and starts stopped. 23 sites stay off until you have read their rules, 11 Shopify shops and one for adults until you switch them on: [decisions](docs/HANDOFF.md#decide-before-the-upgrade). Which sites and why: [docs/research/market.md](docs/research/market.md).
+
+## Save a page
+
+For the stopped sites. You look at them in your own Chrome, and one click stores the listings of the page that is open. Nothing is asked of the site.
+
+1. Chrome, `chrome://extensions`: switch on "Developer mode", "Load unpacked", choose the folder `extension` of this project.
+2. Open a list of search results in Georgian, press F5, click "GE Deal Tracker".
+3. Compare the prices, answer the question, press "Save".
+
+**A shop:** open the page of one product, click "GE Deal Tracker", choose the kind and what the price is for, press "Save". Where a shop forbids it or refused the app, the window says so and reads nothing.
+
+After a new version of the app: restart the app first, then open `chrome://extensions` and reload GE Deal Tracker there. The page "Save a page" in the app (http://127.0.0.1:5080/save-page) explains it, with the rules of the sites. It was never tried on a real page: the first check is described in [docs/HANDOFF.md](docs/HANDOFF.md#try-save-this-page-on-one-real-page).
 
 ## Settings
 
@@ -28,6 +48,14 @@ powershell -ExecutionPolicy Bypass -File scripts\stop.ps1 -KeepDatabase # stop o
 | What to watch: product, filters, sites, how often | "Watch this" on a product page, or Settings, Watch list |
 | Sites on or off, seconds between requests, pages a day | Settings, Sites |
 | Reading the whole market slowly, daily copies, download of the data | Settings, Data |
+| What you want to see: kinds, shops, sizes, words to hide, what a good price is, order of the home page | Settings, What I want to see, or "Change this page" at the end of the home page |
+| "Tell me when": product or kind, size, shop, price | The button on a product or kind, and My list |
+| How often a shop is read | Settings, Sites |
+| Many shop sites at once, which groups are read first, their rules, a new shop, categories without a kind (0.8) | Settings, Sites, part "Shops"; "Add a shop"; "Not sorted" |
+| Niches: money, days, kinds, risk, new or used, large things (0.8) | Buy to resell, Niches |
+| Spend my budget: money, sell by, risk, kinds, large things, at most of one thing, of the money in one kind and in one shop, where you sell (0.9, shared with Niches) | Buy to resell, Budget |
+| New chances: on or off, at most a day, smallest left-over (0.9) | Buy to resell, Budget, at the end |
+| Money brief as a message: off, every morning, Monday morning (0.9) | Settings, Alerts and rules |
 | Costs, negotiation discount, minimum profit | My purchases, or "Enter costs" on any listing |
 | Messages and the rules for them | Settings, Alerts and rules |
 | Database connection, Telegram bot | `.secrets/appsettings.Local.json` (not in git, never share it). Restart the app after a change |
@@ -59,7 +87,7 @@ createdb -h 127.0.0.1 -p 5433 -U <user> ge_deals_restored
 pg_restore --no-owner -h 127.0.0.1 -p 5433 -U <user> -d ge_deals_restored <file>.dump
 ```
 
-To use it, change the database name in the secrets file to `ge_deals_restored` and start the app. Its daily copies then go to a subfolder with that name.
+To use it, change the database name in the secrets file to `ge_deals_restored` and start the app. Its daily copies then go to a subfolder with that name. The present program updates an older copy when it starts. To use version 0.8 again after the upgrade: [way back](docs/HANDOFF.md#way-back-to-08). Version 0.7: [way back](docs/HANDOFF.md#way-back-to-07). Version 0.6: [way back](docs/HANDOFF.md#way-back-to-06).
 
 ## Develop
 
@@ -69,6 +97,12 @@ dotnet test GeDeals.sln                      # needs PostgreSQL running, uses it
 cd web && npm test && npm run lint && npm run build
 ```
 
-- Product document: [docs/PRODUCT.md](docs/PRODUCT.md)
-- Technical design and API: [docs/TECHNICAL.md](docs/TECHNICAL.md)
+`npm run build` writes into `web/dist`, which the running app shows. While it runs, use `npx vite build --outDir <another folder>`.
+
+- Status, upgrade, what was checked: [docs/HANDOFF.md](docs/HANDOFF.md)
+- Second-hand: [product document](docs/PRODUCT.md) and [technical design with the API](docs/TECHNICAL.md)
+- Shops: [plan](docs/PRODUCT_SHOPS.md) and [technical design](docs/TECHNICAL_SHOPS.md)
+- Version 0.9, not in the running app yet: [plan](docs/PLAN_0.9.md). How it was built: [TECHNICAL_SHOPS.md](docs/TECHNICAL_SHOPS.md), section 27
+- Version 0.8: [plan](docs/PLAN_0.8.md), the whole market: [plan](docs/PLAN_MARKET.md) and [604 sites with their verdicts](docs/research/market.md). How it was built: [TECHNICAL_SHOPS.md](docs/TECHNICAL_SHOPS.md), sections 21 to 26
+- Find your way in the code: the code graph, see [CLAUDE.md](CLAUDE.md)
 - Site research: [docs/research/](docs/research/)

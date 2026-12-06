@@ -1,0 +1,232 @@
+[
+ {
+  "id": 16138,
+  "name": "Armsan Phenoma İnertia",
+  "type": "simple",
+  "permalink": "https://monadire.com.ge/product/armsan-phenoma-inertia/",
+  "sku": "",
+  "on_sale": false,
+  "prices": {
+   "price": "195000",
+   "regular_price": "195000",
+   "sale_price": "195000",
+   "price_range": null,
+   "currency_code": "GEL",
+   "currency_symbol": "₾",
+   "currency_minor_unit": 2,
+   "currency_decimal_separator": ".",
+   "currency_thousand_separator": "",
+   "currency_prefix": "",
+   "currency_suffix": "₾"
+  },
+  "categories": [
+   {
+    "id": 165,
+    "name": "Armsan",
+    "slug": "armsan",
+    "link": "https://monadire.com.ge/კატეგორიები/%e1%83%92%e1%83%9a%e1%83%a3%e1%83%95%e1%83%9a%e1%83%a3%e1%83%9a%e1%83%98%e1%83%90%e1%83%9c%e1%83%98-%e1%83%97%e1%83%9d%e1%83%a4%e1%83%94%e1%83%91%e1%83%98/armsan/"
+   },
+   {
+    "id": 86,
+    "name": "გლუვლულიანი თოფები",
+    "slug": "%e1%83%92%e1%83%9a%e1%83%a3%e1%83%95%e1%83%9a%e1%83%a3%e1%83%9a%e1%83%98%e1%83%90%e1%83%9c%e1%83%98-%e1%83%97%e1%83%9d%e1%83%a4%e1%83%94%e1%83%91%e1%83%98",
+    "link": "https://monadire.com.ge/კატეგორიები/%e1%83%92%e1%83%9a%e1%83%a3%e1%83%95%e1%83%9a%e1%83%a3%e1%83%9a%e1%83%98%e1%83%90%e1%83%9c%e1%83%98-%e1%83%97%e1%83%9d%e1%83%a4%e1%83%94%e1%83%91%e1%83%98/"
+   }
+  ],
+  "brands": [],
+  "attributes": [],
+  "variations": [],
+  "has_options": false,
+  "is_in_stock": true,
+  "is_purchasable": true,
+  "low_stock_remaining": null,
+  "stock_availability": {
+   "text": "",
+   "class": "in-stock"
+  }
+ },
+ {
+  "id": 16134,
+  "name": "Armsan A Challenge",
+  "type": "simple",
+  "permalink": "https://monadire.com.ge/product/armsan-a-challenge/",
+  "sku": "",
+  "on_sale": false,
+  "prices": {
+   "price": "200000",
+   "regular_price": "200000",
+   "sale_price": "200000",
+   "price_range": null,
+   "currency_code": "GEL",
+   "currency_symbol": "₾",
+   "currency_minor_unit": 2,
+   "currency_decimal_separator": ".",
+   "currency_thousand_separator": "",
+   "currency_prefix": "",
+   "currency_suffix": "₾"
+  },
+  "categories": [
+   {
+    "id": 165,
+    "name": "Armsan",
+    "slug": "armsan",
+    "link": "https://monadire.com.ge/კატეგორიები/%e1%83%92%e1%83%9a%e1%83%a3%e1%83%95%e1%83%9a%e1%83%a3%e1%83%9a%e1%83%98%e1%83%90%e1%83%9c%e1%83%98-%e1%83%97%e1%83%9d%e1%83%a4%e1%83%94%e1%83%91%e1%83%98/armsan/"
+   },
+   {
+    "id": 86,
+    "name": "გლუვლულიანი თოფები",
+    "slug": "%e1%83%92%e1%83%9a%e1%83%a3%e1%83%95%e1%83%9a%e1%83%a3%e1%83%9a%e1%83%98%e1%83%90%e1%83%9c%e1%83%98-%e1%83%97%e1%83%9d%e1%83%a4%e1%83%94%e1%83%91%e1%83%98",
+    "link": "https://monadire.com.ge/კატეგორიები/%e1%83%92%e1%83%9a%e1%83%a3%e1%83%95%e1%83%9a%e1%83%a3%e1%83%9a%e1%83%98%e1%83%90%e1%83%9c%e1%83%98-%e1%83%97%e1%83%9d%e1%83%a4%e1%83%94%e1%83%91%e1%83%98/"
+   }
+  ],
+  "brands": [],
+  "attributes": [],
+  "variations": [],
+  "has_options": false,
+  "is_in_stock": true,
+  "is_purchasable": true,
+  "low_stock_remaining": null,
+  "stock_availability": {
+   "text": "",
+   "class": "in-stock"
+  }
+ },
+ {
+  "id": 16127,
+  "name": "Armsan Phenoma Granite",
+  "type": "simple",
+  "permalink": "https://monadire.com.ge/product/armsan-phenoma-granite/",
+  "sku": "",
+  "on_sale": false,
+  "prices": {
+   "price": "200000",
+   "regular_price": "200000",
+   "sale_price": "200000",
+   "price_range": null,
+   "currency_code": "GEL",
+   "currency_symbol": "₾",
+   "currency_minor_unit": 2,
+   "currency_decimal_separator": ".",
+   "currency_thousand_separator": "",
+   "currency_prefix": "",
+   "currency_suffix": "₾"
+  },
+  "categories": [
+   {
+    "id": 165,
+    "name": "Armsan",
+    "slug": "armsan",
+    "link": "https://monadire.com.ge/კატეგორიები/%e1%83%92%e1%83%9a%e1%83%a3%e1%83%95%e1%83%9a%e1%83%a3%e1%83%9a%e1%83%98%e1%83%90%e1%83%9c%e1%83%98-%e1%83%97%e1%83%9d%e1%83%a4%e1%83%94%e1%83%91%e1%83%98/armsan/"
+   },
+   {
+    "id": 86,
+    "name": "გლუვლულიანი თოფები",
+    "slug": "%e1%83%92%e1%83%9a%e1%83%a3%e1%83%95%e1%83%9a%e1%83%a3%e1%83%9a%e1%83%98%e1%83%90%e1%83%9c%e1%83%98-%e1%83%97%e1%83%9d%e1%83%a4%e1%83%94%e1%83%91%e1%83%98",
+    "link": "https://monadire.com.ge/კატეგორიები/%e1%83%92%e1%83%9a%e1%83%a3%e1%83%95%e1%83%9a%e1%83%a3%e1%83%9a%e1%83%98%e1%83%90%e1%83%9c%e1%83%98-%e1%83%97%e1%83%9d%e1%83%a4%e1%83%94%e1%83%91%e1%83%98/"
+   }
+  ],
+  "brands": [],
+  "attributes": [],
+  "variations": [],
+  "has_options": false,
+  "is_in_stock": true,
+  "is_purchasable": true,
+  "low_stock_remaining": null,
+  "stock_availability": {
+   "text": "",
+   "class": "in-stock"
+  }
+ },
+ {
+  "id": 16100,
+  "name": "ATA SP ELEGANT GOLD 20GA",
+  "type": "simple",
+  "permalink": "https://monadire.com.ge/product/ata-sp-elegant-gold-20ga/",
+  "sku": "",
+  "on_sale": false,
+  "prices": {
+   "price": "325000",
+   "regular_price": "325000",
+   "sale_price": "325000",
+   "price_range": null,
+   "currency_code": "GEL",
+   "currency_symbol": "₾",
+   "currency_minor_unit": 2,
+   "currency_decimal_separator": ".",
+   "currency_thousand_separator": "",
+   "currency_prefix": "",
+   "currency_suffix": "₾"
+  },
+  "categories": [
+   {
+    "id": 157,
+    "name": "Ata Arms",
+    "slug": "ata-arms",
+    "link": "https://monadire.com.ge/კატეგორიები/%e1%83%92%e1%83%9a%e1%83%a3%e1%83%95%e1%83%9a%e1%83%a3%e1%83%9a%e1%83%98%e1%83%90%e1%83%9c%e1%83%98-%e1%83%97%e1%83%9d%e1%83%a4%e1%83%94%e1%83%91%e1%83%98/ata-arms/"
+   },
+   {
+    "id": 86,
+    "name": "გლუვლულიანი თოფები",
+    "slug": "%e1%83%92%e1%83%9a%e1%83%a3%e1%83%95%e1%83%9a%e1%83%a3%e1%83%9a%e1%83%98%e1%83%90%e1%83%9c%e1%83%98-%e1%83%97%e1%83%9d%e1%83%a4%e1%83%94%e1%83%91%e1%83%98",
+    "link": "https://monadire.com.ge/კატეგორიები/%e1%83%92%e1%83%9a%e1%83%a3%e1%83%95%e1%83%9a%e1%83%a3%e1%83%9a%e1%83%98%e1%83%90%e1%83%9c%e1%83%98-%e1%83%97%e1%83%9d%e1%83%a4%e1%83%94%e1%83%91%e1%83%98/"
+   }
+  ],
+  "brands": [],
+  "attributes": [],
+  "variations": [],
+  "has_options": false,
+  "is_in_stock": true,
+  "is_purchasable": true,
+  "low_stock_remaining": null,
+  "stock_availability": {
+   "text": "",
+   "class": "in-stock"
+  }
+ },
+ {
+  "id": 16093,
+  "name": "ATA SP AVANTGARDE BLACK 12/76 71cm",
+  "type": "simple",
+  "permalink": "https://monadire.com.ge/product/ata-sp-avantgarde-black-12-76-71cm/",
+  "sku": "",
+  "on_sale": false,
+  "prices": {
+   "price": "330000",
+   "regular_price": "330000",
+   "sale_price": "330000",
+   "price_range": null,
+   "currency_code": "GEL",
+   "currency_symbol": "₾",
+   "currency_minor_unit": 2,
+   "currency_decimal_separator": ".",
+   "currency_thousand_separator": "",
+   "currency_prefix": "",
+   "currency_suffix": "₾"
+  },
+  "categories": [
+   {
+    "id": 157,
+    "name": "Ata Arms",
+    "slug": "ata-arms",
+    "link": "https://monadire.com.ge/კატეგორიები/%e1%83%92%e1%83%9a%e1%83%a3%e1%83%95%e1%83%9a%e1%83%a3%e1%83%9a%e1%83%98%e1%83%90%e1%83%9c%e1%83%98-%e1%83%97%e1%83%9d%e1%83%a4%e1%83%94%e1%83%91%e1%83%98/ata-arms/"
+   },
+   {
+    "id": 86,
+    "name": "გლუვლულიანი თოფები",
+    "slug": "%e1%83%92%e1%83%9a%e1%83%a3%e1%83%95%e1%83%9a%e1%83%a3%e1%83%9a%e1%83%98%e1%83%90%e1%83%9c%e1%83%98-%e1%83%97%e1%83%9d%e1%83%a4%e1%83%94%e1%83%91%e1%83%98",
+    "link": "https://monadire.com.ge/კატეგორიები/%e1%83%92%e1%83%9a%e1%83%a3%e1%83%95%e1%83%9a%e1%83%a3%e1%83%9a%e1%83%98%e1%83%90%e1%83%9c%e1%83%98-%e1%83%97%e1%83%9d%e1%83%a4%e1%83%94%e1%83%91%e1%83%98/"
+   }
+  ],
+  "brands": [],
+  "attributes": [],
+  "variations": [],
+  "has_options": false,
+  "is_in_stock": true,
+  "is_purchasable": true,
+  "low_stock_remaining": null,
+  "stock_availability": {
+   "text": "",
+   "class": "in-stock"
+  }
+ }
+]

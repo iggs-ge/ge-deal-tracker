@@ -115,15 +115,22 @@ public class AdvisorServiceTests(TestDatabase database) : DatabaseTest(database)
     }
 
     [Fact]
-    public async Task Market_groups_are_found_in_both_languages()
+    public async Task Market_groups_are_found_with_English_and_Georgian_words()
     {
-        await SaveAsync([Flat(200_000), Car(20000), Phone(1000)]);
+        await SaveAsync([Flat(200_000), Car(20000), Phone(1000),
+            new CatalogOption { SourceCode = "ssge", Category = Categories.RealEstate, Field = "district", Value = "ვაკე", SourceValue = "47", ParentValue = "თბილისი" }]);
         await RecomputeAsync();
         async Task<string?> FindAsync(string text) => (await AdviseAsync(a => a.GetMarketGroupsAsync(null, text, 1, 50, default))).Items.SingleOrDefault()?.Category;
         Assert.Equal(Categories.RealEstate, await FindAsync("ბინა"));
         Assert.Equal(Categories.RealEstate, await FindAsync("Flat"));
         Assert.Equal(Categories.Cars, await FindAsync("ჰიბრიდი"));
         Assert.Equal(Categories.Electronics, await FindAsync("მეორადი"));
+        Assert.Equal(Categories.RealEstate, await FindAsync("ვაკე"));
+        Assert.Equal(Categories.RealEstate, await FindAsync("Vake")); // as the customer sees it
+        foreach (var text in new[] { "Tbilisi, Vake", "vake flat", "Tbilisi, Vake, 2-room flat", "ბინა ვაკე თბილისი" })
+            Assert.Equal(Categories.RealEstate, await FindAsync(text)); // word by word, in any order
+        Assert.Equal(Categories.Cars, await FindAsync("prius ჰიბრიდი 2016"));
+        Assert.Null(await FindAsync("vake prius"));
         Assert.Null(await FindAsync("ვერტმფრენი"));
     }
 
@@ -152,6 +159,7 @@ public class AdvisorServiceTests(TestDatabase database) : DatabaseTest(database)
         Assert.Equal([14, 13, 0], all.Items.Select(g => g.Latest?.Comparables ?? 0));
         Assert.Equal([DataState.Ok, DataState.Ok, DataState.NotEnoughData], all.Items.Select(g => g.State));
         Assert.Equal([(14, null), (13, null), (3, NotEnoughReason.TooFew)], all.Items.Select(g => (g.ListingCount, g.NotEnoughReason)));
+        Assert.Equal([14, 13, 3], all.Items.Select(g => g.Comparables)); // also when they are too few for a price
         Assert.Equal(1500, all.Items[0].Latest!.MedianGel);
         Assert.Equal(DataState.NotEnoughData, all.Items[0].ResaleTime.State); // 20 days of history, nothing was removed
 

@@ -1,0 +1,393 @@
+{
+ "items": [
+  {
+   "id": 996,
+   "slug": "bedi-192-qargviani-maisuri",
+   "category": "ქარგვა",
+   "categoryLabel": "ქარგვა",
+   "nameKa": "ბედი, ქარგვიანი მაისური — წვრილი მოწითალო ასოები",
+   "nameEn": "Fate Embroidered T-shirt — Fine muted-red letters",
+   "availableLocales": [
+    "ka",
+    "en"
+   ],
+   "basePriceTetri": 9500,
+   "effectivePriceTetri": 9500,
+   "priceCurrency": "GEL",
+   "priceBasis": "One item with the default product options. Selected options may change the final price.",
+   "availability": "InStock",
+   "inStock": true,
+   "hasAvailableOptions": true,
+   "url": "https://craftbox.ge/shop/bedi-192-qargviani-maisuri",
+   "urlEn": "https://craftbox.ge/en/shop/bedi-192-qargviani-maisuri",
+   "catalog": {
+    "brand": null,
+    "category": null,
+    "tags": [
+     {
+      "id": 14,
+      "slug": "sachuqari",
+      "name": "საჩუქარი",
+      "color": "gray"
+     },
+     {
+      "id": 17,
+      "slug": "maisuri",
+      "name": "მაისური",
+      "color": "gray"
+     },
+     {
+      "id": 554,
+      "slug": "kargva",
+      "name": "ქარგვა",
+      "color": "gray"
+     },
+     {
+      "id": 605,
+      "slug": "kartuli",
+      "name": "ქართული",
+      "color": "gray"
+     },
+     {
+      "id": 656,
+      "slug": "kaligrapia",
+      "name": "კალიგრაფია",
+      "color": "gray"
+     },
+     {
+      "id": 658,
+      "slug": "calligraphy",
+      "name": "calligraphy",
+      "color": "gray"
+     },
+     {
+      "id": 812,
+      "slug": "bedi",
+      "name": "ბედი",
+      "color": "gray"
+     },
+     {
+      "id": 813,
+      "slug": "fate",
+      "name": "fate",
+      "color": "gray"
+     }
+    ],
+    "attributes": []
+   }
+  },
+  {
+   "id": 995,
+   "slug": "ubralod-qargviani-hudi",
+   "category": "ქარგვა",
+   "categoryLabel": "ქარგვა",
+   "nameKa": "უბრალოდ, ქარგვიანი ჰუდი",
+   "nameEn": "Simply Embroidered Hoodie",
+   "availableLocales": [
+    "ka",
+    "en"
+   ],
+   "basePriceTetri": 14500,
+   "effectivePriceTetri": 14500,
+   "priceCurrency": "GEL",
+   "priceBasis": "One item with the default product options. Selected options may change the final price.",
+   "availability": "InStock",
+   "inStock": true,
+   "hasAvailableOptions": true,
+   "url": "https://craftbox.ge/shop/ubralod-qargviani-hudi",
+   "urlEn": "https://craftbox.ge/en/shop/ubralod-qargviani-hudi",
+   "catalog": {
+    "brand": null,
+    "category": null,
+    "tags": [
+     {
+      "id": 14,
+      "slug": "sachuqari",
+      "name": "საჩუქარი",
+      "color": "gray"
+     },
+     {
+      "id": 21,
+      "slug": "hudi",
+      "name": "ჰუდი",
+      "color": "gray"
+     },
+     {
+      "id": 554,
+      "slug": "kargva",
+      "name": "ქარგვა",
+      "color": "gray"
+     },
+     {
+      "id": 605,
+      "slug": "kartuli",
+      "name": "ქართული",
+      "color": "gray"
+     },
+     {
+      "id": 656,
+      "slug": "kaligrapia",
+      "name": "კალიგრაფია",
+      "color": "gray"
+     },
+     {
+      "id": 658,
+      "slug": "calligraphy",
+      "name": "calligraphy",
+      "color": "gray"
+     },
+     {
+      "id": 880,
+      "slug": "ubralod",
+      "name": "უბრალოდ",
+      "color": "gray"
+     },
+     {
+      "id": 881,
+      "slug": "simply",
+      "name": "simply",
+      "color": "gray"
+     }
+    ],
+    "attributes": []
+   }
+  },
+  {
+   "id": 994,
+   "slug": "ubralod-qargviani-maisuri",
+   "category": "ქარგვა",
+   "categoryLabel": "ქარგვა",
+   "nameKa": "უბრალოდ, ქარგვიანი მაისური",
+   "nameEn": "Simply Embroidered T-shirt",
+   "availableLocales": [
+    "ka",
+    "en"
+   ],
+   "basePriceTetri": 9500,
+   "effectivePriceTetri": 9500,
+   "priceCurrency": "GEL",
+   "priceBasis": "One item with the default product options. Selected options may change the final price.",
+   "availability": "InStock",
+   "inStock": true,
+   "hasAvailableOptions": true,
+   "url": "https://craftbox.ge/shop/ubralod-qargviani-maisuri",
+   "urlEn": "https://craftbox.ge/en/shop/ubralod-qargviani-maisuri",
+   "catalog": {
+    "brand": null,
+    "category": null,
+    "tags": [
+     {
+      "id": 14,
+      "slug": "sachuqari",
+      "name": "საჩუქარი",
+      "color": "gray"
+     },
+     {
+      "id": 17,
+      "slug": "maisuri",
+      "name": "მაისური",
+      "color": "gray"
+     },
+     {
+      "id": 554,
+      "slug": "kargva",
+      "name": "ქარგვა",
+      "color": "gray"
+     },
+     {
+      "id": 605,
+      "slug": "kartuli",
+      "name": "ქართული",
+      "color": "gray"
+     },
+     {
+      "id": 656,
+      "slug": "kaligrapia",
+      "name": "კალიგრაფია",
+      "color": "gray"
+     },
+     {
+      "id": 658,
+      "slug": "calligraphy",
+      "name": "calligraphy",
+      "color": "gray"
+     },
+     {
+      "id": 880,
+      "slug": "ubralod",
+      "name": "უბრალოდ",
+      "color": "gray"
+     },
+     {
+      "id": 881,
+      "slug": "simply",
+      "name": "simply",
+      "color": "gray"
+     }
+    ],
+    "attributes": []
+   }
+  },
+  {
+   "id": 993,
+   "slug": "siqvaruli-190-qargviani-hudi",
+   "category": "ქარგვა",
+   "categoryLabel": "ქარგვა",
+   "nameKa": "სიყვარული, ქარგვიანი ჰუდი — „სიყვარული“ მუქი წითელი წარწერით",
+   "nameEn": "Love Embroidered Hoodie — Dark-red Georgian love script",
+   "availableLocales": [
+    "ka",
+    "en"
+   ],
+   "basePriceTetri": 14500,
+   "effectivePriceTetri": 14500,
+   "priceCurrency": "GEL",
+   "priceBasis": "One item with the default product options. Selected options may change the final price.",
+   "availability": "InStock",
+   "inStock": true,
+   "hasAvailableOptions": true,
+   "url": "https://craftbox.ge/shop/siqvaruli-190-qargviani-hudi",
+   "urlEn": "https://craftbox.ge/en/shop/siqvaruli-190-qargviani-hudi",
+   "catalog": {
+    "brand": null,
+    "category": null,
+    "tags": [
+     {
+      "id": 14,
+      "slug": "sachuqari",
+      "name": "საჩუქარი",
+      "color": "gray"
+     },
+     {
+      "id": 21,
+      "slug": "hudi",
+      "name": "ჰუდი",
+      "color": "gray"
+     },
+     {
+      "id": 554,
+      "slug": "kargva",
+      "name": "ქარგვა",
+      "color": "gray"
+     },
+     {
+      "id": 581,
+      "slug": "siqvaruli",
+      "name": "სიყვარული",
+      "color": "gray"
+     },
+     {
+      "id": 582,
+      "slug": "love",
+      "name": "love",
+      "color": "gray"
+     },
+     {
+      "id": 605,
+      "slug": "kartuli",
+      "name": "ქართული",
+      "color": "gray"
+     },
+     {
+      "id": 656,
+      "slug": "kaligrapia",
+      "name": "კალიგრაფია",
+      "color": "gray"
+     },
+     {
+      "id": 658,
+      "slug": "calligraphy",
+      "name": "calligraphy",
+      "color": "gray"
+     }
+    ],
+    "attributes": []
+   }
+  }
+ ],
+ "total": 1027,
+ "page": 2,
+ "perPage": 100,
+ "nextPage": 3,
+ "filters": {
+  "categories": [
+   {
+    "id": 12,
+    "slug": "posteri-anime",
+    "name": "ანიმე",
+    "parentId": 2,
+    "displayOrder": 0
+   },
+   {
+    "id": 2,
+    "slug": "posteri-kolektsia",
+    "name": "პოსტერი",
+    "parentId": null,
+    "displayOrder": 0
+   },
+   {
+    "id": 3,
+    "slug": "maisuri-kolektsia",
+    "name": "მაისური",
+    "parentId": null,
+    "displayOrder": 1
+   },
+   {
+    "id": 4,
+    "slug": "hudi-kolektsia",
+    "name": "ჰუდი",
+    "parentId": null,
+    "displayOrder": 2
+   },
+   {
+    "id": 5,
+    "slug": "tilo-kolektsia",
+    "name": "ტილო",
+    "parentId": null,
+    "displayOrder": 3
+   },
+   {
+    "id": 6,
+    "slug": "fazli-kolektsia",
+    "name": "ფაზლი",
+    "parentId": null,
+    "displayOrder": 4
+   },
+   {
+    "id": 7,
+    "slug": "sanati-kolektsia",
+    "name": "სანათი",
+    "parentId": null,
+    "displayOrder": 5
+   },
+   {
+    "id": 8,
+    "slug": "komiqsi-kolektsia",
+    "name": "კომიქსი",
+    "parentId": null,
+    "displayOrder": 6
+   },
+   {
+    "id": 9,
+    "slug": "zghapari-kolektsia",
+    "name": "ზღაპარი",
+    "parentId": null,
+    "displayOrder": 7
+   },
+   {
+    "id": 10,
+    "slug": "qargva-kolektsia",
+    "name": "ქარგვა",
+    "parentId": null,
+    "displayOrder": 8
+   },
+   {
+    "id": 11,
+    "slug": "graveri-kolektsia",
+    "name": "გრავერი",
+    "parentId": null,
+    "displayOrder": 9
+   }
+  ]
+ }
+}

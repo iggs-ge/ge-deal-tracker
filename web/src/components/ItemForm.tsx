@@ -1,20 +1,26 @@
 import { useState, type ReactNode } from 'react'
+import { useSearch } from '../api/hooks'
 import type { CategoryDto, CategoryNodeDto, FieldDto } from '../api/types'
 import { useI18n } from '../i18n'
 import { asksQuantity, getValue, isNeeded, itemFields, needsQuantity, setValue, toQuery, type ItemDraft } from '../lib/item'
 import { optionsFor } from '../lib/filters'
+import { useDraft } from '../lib/useParams'
 import { useDomain } from './domain'
-import { useChoices } from './FilterField'
+import { choices } from './FilterField'
 import { MultiPicker, NumberField, Segmented, SelectField, TextField } from './forms'
 
-/** Which kind of thing it is. Only places with fields of their own can be chosen. */
+/** Which kind of thing it is. Only places with fields of their own can be chosen. The search knows more words: "prius", "ბინა". */
 export function PlacePicker({ value, onChange }: { value: string; onChange: (code: string) => void }) {
-  const { t, label } = useI18n()
+  const { t } = useI18n()
   const { nodes } = useDomain()
+  const [asked, setAsked] = useState('')
+  const [typed, setTyped] = useDraft(asked, setAsked)
+  const search = useSearch(asked.trim())
+  const meant = asked === typed && asked.trim().length > 1 && !search.isPlaceholderData && search.data ? [...search.data.choices.map((x) => x.categoryCode), ...search.data.categories.map((x) => x.code)] : []
   const usable = nodes.filter((x) => !x.mixed)
   const name = (node: CategoryNodeDto) => {
     const parent = nodes.find((x) => x.code === node.parentCode)
-    return parent ? `${label(node)} (${label(parent)})` : label(node)
+    return parent ? `${node.label} (${parent.label})` : node.label
   }
   return (
     <MultiPicker
@@ -24,9 +30,8 @@ export function PlacePicker({ value, onChange }: { value: string; onChange: (cod
       hint={t('item.placeHint')}
       values={value ? [value] : []}
       options={usable.map((x) => ({ value: x.code, label: name(x) }))}
-      onChange={([code]) => {
-        if (!code || usable.some((x) => x.code === code)) onChange(code ?? '')
-      }}
+      onlyKnown={{ note: t('item.placeUnknown'), alsoFits: meant, onType: setTyped }}
+      onChange={([code]) => onChange(code ?? '')}
     />
   )
 }
@@ -51,7 +56,7 @@ export function ItemFields({
   /** What to fill in, when it is not an item to check. */
   hint?: string
 }) {
-  const { t, f, label } = useI18n()
+  const { t } = useI18n()
   const { nodes } = useDomain()
   const query = toQuery(draft, category)
   const fields = itemFields(node, category)
@@ -70,10 +75,10 @@ export function ItemFields({
   }
 
   const input = (field: FieldDto, required: boolean): ReactNode => {
-    const name = label(field)
+    const name = field.label
     const value = getValue(draft, field.key)
     if (field.type === 'multi')
-      return <ItemPicker key={field.key} field={field} query={query.filters} value={typeof value === 'string' ? value : null} required={required} onChange={(next) => change(field, next)} />
+      return <ItemPicker key={field.key} field={field} query={query.filters} category={category.code} value={typeof value === 'string' ? value : null} required={required} onChange={(next) => change(field, next)} />
     if (field.type === 'bool')
       return (
         <div key={field.key}>
@@ -96,10 +101,11 @@ export function ItemFields({
         label={name}
         value={typeof value === 'number' ? value : null}
         onChange={(next) => change(field, next)}
-        min={field.key === 'floor' ? -2 : field.key === 'year' ? 1900 : 0}
-        max={field.key === 'year' ? new Date().getFullYear() + 1 : undefined}
+        min={field.key === 'floor' ? -2 : field.key === 'year' ? 1900 : field.key === 'rooms' ? 1 : 0}
+        max={field.key === 'year' ? new Date().getFullYear() + 1 : field.key === 'floor' ? (draft.attributes.totalFloors ?? undefined) : undefined}
+        tooHigh={field.key === 'floor' ? t('item.floorTooHigh') : undefined}
         integer={['year', 'rooms', 'floor', 'storageGb'].includes(field.key)}
-        unit={field.unit ? f.unit(field.unit) : undefined}
+        unit={field.unit ?? undefined}
         required={required}
       />
     )
@@ -161,19 +167,19 @@ export function ItemFields({
 function ItemPicker({
   field,
   query,
+  category,
   value,
   required,
   onChange,
 }: {
   field: FieldDto
-  query: Parameters<ReturnType<typeof useChoices>>[1]
+  query: Parameters<typeof choices>[1]
+  category: string
   value: string | null
   required: boolean
   onChange: (value: string | null) => void
 }) {
-  const { label } = useI18n()
-  const choices = useChoices()
-  return <MultiPicker single required={required} label={label(field)} values={value === null ? [] : [value]} options={choices(field, query)} onChange={([next]) => onChange(next ?? null)} />
+  return <MultiPicker single required={required} label={field.label} values={value === null ? [] : [value]} options={choices(field, query, category)} onChange={([next]) => onChange(next ?? null)} />
 }
 
 /** Four tires for 600 are not one tire for 600. Where both are usual, the customer says which it is. */

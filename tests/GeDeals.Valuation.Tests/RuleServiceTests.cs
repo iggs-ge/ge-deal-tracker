@@ -36,23 +36,22 @@ public class RuleServiceTests(TestDatabase database) : DatabaseTest(database)
         Assert.Empty(Telegram.Sent);
         Assert.Equal([RuleSignal.BelowMarketPct, RuleSignal.SellerType], alert.Reasons.Select(r => r.Signal));
         Assert.Equal($"""
-            კარგი შეთავაზება
+            Good deal
             {cheap.Title}
-            25%-ით იაფია, ვიდრე 16 მსგავსი. ისინი ითხოვენ 20,000 GEL
-            ყიდის კერძო პირი
-            ფასი: 15,000 GEL · თბილისი
-            მაქსიმუმ გადაიხადე 15,000 GEL, დაიწყე 14,250 GEL-ით
-            სია: Sample target
+            25% below 16 similar ones, which ask 20,000 GEL
+            Private seller
+            Price: 15,000 GEL · Tbilisi
+            Do not pay more than 15,000 GEL, first offer 14,250 GEL
+            Watch list: Sample target
             {cheap.Url}
             """.ReplaceLineEndings("\n"), alert.Text);
     }
 
     [Fact]
-    public async Task English_text_has_the_profit_only_with_costs()
+    public async Task The_text_has_the_profit_only_with_costs()
     {
         var cheap = Car(15000);
         var target = Target(Categories.Cars, AlertChannel.Telegram, new RuleCondition { Signal = RuleSignal.GoodDeal });
-        await SettingsAsync(Settings with { MessageLanguage = "en" });
         await SaveAsync([.. Enumerable.Range(0, 16).Select(i => Car(i < 8 ? 19000 : 21000)), cheap, target,
             new CostProfile { Category = Categories.Cars, CostsSet = true, NegotiationPct = 5, Costs = [Fixed(500)] }]);
         await RecomputeAsync();
@@ -61,19 +60,19 @@ public class RuleServiceTests(TestDatabase database) : DatabaseTest(database)
         Assert.Equal($"""
             Good deal
             {cheap.Title}
-            25% below 16 similar ones, they ask 19,000-21,000 GEL
-            Price: 15,000 GEL · თბილისი
+            25% below 16 similar ones, which ask 19,000-21,000 GEL
+            Price: 15,000 GEL · Tbilisi
             Do not pay more than 15,000 GEL, first offer 14,250 GEL
-            About 2,550 GEL stay for you after costs
+            About 2,550 GEL stays with you after your costs
             Watch list: Sample target
             {cheap.Url}
             """.ReplaceLineEndings("\n"), Assert.Single(await Alerts()).Text);
     }
 
     [Theory]
-    [InlineData("flat", "არ ვიცით, რა მდგომარეობაშია შენობა", "თუ იმავე მდგომარეობაშია, როგორშიც სხვები: მაქსიმუმ გადაიხადე 150,000 GEL, დაიწყე 142,500 GEL-ით. რემონტის ფასი გამოაკელი")]
-    [InlineData("land", "არ ვიცით, რისი აშენება შეიძლება იქ", "თუ იქ იმავეს აშენება შეიძლება: მაქსიმუმ გადაიხადე 150,000 GEL, დაიწყე 142,500 GEL-ით")]
-    [InlineData("commercial", "არ ვიცით, რა მდგომარეობაშია", "თუ იმავე მდგომარეობაშია, როგორშიც სხვები: მაქსიმუმ გადაიხადე 150,000 GEL, დაიწყე 142,500 GEL-ით. რემონტის ფასი გამოაკელი")]
+    [InlineData("flat", "we do not know the condition of the building", "If it is in the same condition as the others: do not pay more than 150,000 GEL, first offer 142,500 GEL. Take off what the repair costs")]
+    [InlineData("land", "we do not know what may be built there", "If the same may be built there: do not pay more than 150,000 GEL, first offer 142,500 GEL")]
+    [InlineData("commercial", "we do not know in what state it is", "If it is in the same condition as the others: do not pay more than 150,000 GEL, first offer 142,500 GEL. Take off what the repair costs")]
     public async Task A_cheap_home_with_an_unknown_building_is_reported_with_its_doubt(string type, string doubt, string most)
     {
         Listing Home(decimal price) => type == "flat" ? SsGeFlat(price) : Property(type, price, 50);
@@ -83,9 +82,9 @@ public class RuleServiceTests(TestDatabase database) : DatabaseTest(database)
         await RecomputeAsync();
         Assert.Equal(1, await EvaluateAsync(target));
         var text = Assert.Single(await Alerts()).Text;
-        Assert.StartsWith($"იაფია, ჯერ შეამოწმე: {doubt}\n", text);
+        Assert.StartsWith($"Cheap, check it first: {doubt}\n", text);
         Assert.Contains($"\n{most}\n", text);
-        Assert.DoesNotContain("კარგი შეთავაზება", text);
+        Assert.DoesNotContain("Good deal", text);
         Assert.Equal("Cheap, check it first", Assert.Single(await Deals()).Reasons[0].Text);
     }
 
@@ -93,7 +92,6 @@ public class RuleServiceTests(TestDatabase database) : DatabaseTest(database)
     public async Task For_a_normal_price_the_most_to_pay_is_for_selling_it_again()
     {
         var car = Car(20000);
-        await SettingsAsync(Settings with { MessageLanguage = "en" });
         var target = Target(Categories.Cars, AlertChannel.Telegram, Private);
         await SaveAsync([.. Enumerable.Range(0, 16).Select(_ => Car(20000, change: x => x.SellerType = SellerType.Dealer)), car, target]);
         await RecomputeAsync();
@@ -270,7 +268,7 @@ public class RuleServiceTests(TestDatabase database) : DatabaseTest(database)
     {
         Telegram.Configured = true;
         var target = Target(Categories.Cars, AlertChannel.Telegram, Private);
-        await SettingsAsync(Settings with { TelegramMaxPerRun = 2, MessageLanguage = "en" });
+        await SettingsAsync(Settings with { TelegramMaxPerRun = 2 });
         await SaveAsync([.. MarketAt20000(), Car(16000), Car(15000), Car(4000), target]);
         await RecomputeAsync();
         Assert.Equal(3, await EvaluateAsync(target));

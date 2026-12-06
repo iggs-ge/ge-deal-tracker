@@ -1,0 +1,226 @@
+[
+ {
+  "id": 96345,
+  "name": "მადლიერების სითბო",
+  "slug": "saidumlo-baghi-t7",
+  "parent": 0,
+  "type": "simple",
+  "variation": "",
+  "permalink": "https://lovelyroses.ge/uncategorized/saidumlo-baghi-t7/",
+  "sku": "sku_R_02T7",
+  "on_sale": false,
+  "prices": {
+   "price": "245",
+   "regular_price": "245",
+   "sale_price": "245",
+   "price_range": null,
+   "currency_code": "GEL",
+   "currency_symbol": "₾",
+   "currency_minor_unit": 0,
+   "currency_decimal_separator": ",",
+   "currency_thousand_separator": " ",
+   "currency_prefix": "",
+   "currency_suffix": " ₾"
+  },
+  "categories": [
+   {
+    "id": 478,
+    "name": "ყვავილები თბილისში",
+    "slug": "yvavilebi",
+    "link": "https://lovelyroses.ge/yvavilebi/"
+   }
+  ],
+  "tags": [],
+  "brands": [],
+  "attributes": [],
+  "variations": [],
+  "grouped_products": [],
+  "has_options": false,
+  "is_purchasable": true,
+  "is_in_stock": false,
+  "is_on_backorder": false,
+  "low_stock_remaining": null,
+  "stock_availability": {
+   "text": "არ არის მარაგში",
+   "class": "out-of-stock"
+  },
+  "sold_individually": true,
+  "weight": "",
+  "dimensions": {
+   "length": "",
+   "width": "",
+   "height": ""
+  },
+  "formatted_weight": "არ არის",
+  "formatted_dimensions": "არ არის",
+  "is_password_protected": false
+ },
+ {
+  "id": 26584,
+  "name": "საქორწინო თაიგული W13",
+  "slug": "sakhorcino-thaiguli-w13",
+  "parent": 0,
+  "type": "simple",
+  "variation": "",
+  "permalink": "https://lovelyroses.ge/uncategorized/sakorcino-taiguli-w13/",
+  "sku": "sku_00830",
+  "on_sale": false,
+  "prices": {
+   "price": "230",
+   "regular_price": "230",
+   "sale_price": "230",
+   "price_range": null,
+   "currency_code": "GEL",
+   "currency_symbol": "₾",
+   "currency_minor_unit": 0,
+   "currency_decimal_separator": ",",
+   "currency_thousand_separator": " ",
+   "currency_prefix": "",
+   "currency_suffix": " ₾"
+  },
+  "categories": [
+   {
+    "id": 814,
+    "name": "Uncategorized",
+    "slug": "uncategorized",
+    "link": "https://lovelyroses.ge/uncategorized/"
+   }
+  ],
+  "tags": [],
+  "brands": [],
+  "attributes": [],
+  "variations": [],
+  "grouped_products": [],
+  "has_options": false,
+  "is_purchasable": true,
+  "is_in_stock": false,
+  "is_on_backorder": false,
+  "low_stock_remaining": null,
+  "stock_availability": {
+   "text": "არ არის მარაგში",
+   "class": "out-of-stock"
+  },
+  "sold_individually": false,
+  "weight": "",
+  "dimensions": {
+   "length": "",
+   "width": "",
+   "height": ""
+  },
+  "formatted_weight": "არ არის",
+  "formatted_dimensions": "არ არის",
+  "is_password_protected": false
+ },
+ {
+  "id": 17559,
+  "name": "სამეფო საჩუქარი (გრძელ ყუთში)",
+  "slug": "samefo-sachuqari-grdzel-yutshi",
+  "parent": 0,
+  "type": "simple",
+  "variation": "",
+  "permalink": "https://lovelyroses.ge/yvavilebi/samefo-sachuqari-grdzel-yutshi/",
+  "sku": "sku_202670",
+  "on_sale": false,
+  "prices": {
+   "price": "165",
+   "regular_price": "165",
+   "sale_price": "165",
+   "price_range": null,
+   "currency_code": "GEL",
+   "currency_symbol": "₾",
+   "currency_minor_unit": 0,
+   "currency_decimal_separator": ",",
+   "currency_thousand_separator": " ",
+   "currency_prefix": "",
+   "currency_suffix": " ₾"
+  },
+  "categories": [
+   {
+    "id": 478,
+    "name": "ყვავილები თბილისში",
+    "slug": "yvavilebi",
+    "link": "https://lovelyroses.ge/yvavilebi/"
+   }
+  ],
+  "tags": [],
+  "brands": [],
+  "attributes": [],
+  "variations": [],
+  "grouped_products": [],
+  "has_options": false,
+  "is_purchasable": true,
+  "is_in_stock": true,
+  "is_on_backorder": false,
+  "low_stock_remaining": null,
+  "stock_availability": {
+   "text": "",
+   "class": "in-stock"
+  },
+  "sold_individually": false,
+  "weight": "",
+  "dimensions": {
+   "length": "",
+   "width": "",
+   "height": ""
+  },
+  "formatted_weight": "არ არის",
+  "formatted_dimensions": "არ არის",
+  "is_password_protected": false
+ },
+ {
+  "id": 17509,
+  "name": "გვირგვინი ეუსტომებით",
+  "slug": "samgloviaro-gvirgvini-eustomebit",
+  "parent": 0,
+  "type": "simple",
+  "variation": "",
+  "permalink": "https://lovelyroses.ge/venokebi/samgloviaro-gvirgvini-eustomebit/",
+  "sku": "sku_00629",
+  "on_sale": false,
+  "prices": {
+   "price": "590",
+   "regular_price": "590",
+   "sale_price": "590",
+   "price_range": null,
+   "currency_code": "GEL",
+   "currency_symbol": "₾",
+   "currency_minor_unit": 0,
+   "currency_decimal_separator": ",",
+   "currency_thousand_separator": " ",
+   "currency_prefix": "",
+   "currency_suffix": " ₾"
+  },
+  "categories": [
+   {
+    "id": 640,
+    "name": "სამგლოვიარო ყვავილები",
+    "slug": "venokebi",
+    "link": "https://lovelyroses.ge/venokebi/"
+   }
+  ],
+  "tags": [],
+  "brands": [],
+  "attributes": [],
+  "variations": [],
+  "grouped_products": [],
+  "has_options": false,
+  "is_purchasable": true,
+  "is_in_stock": false,
+  "is_on_backorder": false,
+  "low_stock_remaining": null,
+  "stock_availability": {
+   "text": "არ არის მარაგში",
+   "class": "out-of-stock"
+  },
+  "sold_individually": false,
+  "weight": "",
+  "dimensions": {
+   "length": "",
+   "width": "",
+   "height": ""
+  },
+  "formatted_weight": "არ არის",
+  "formatted_dimensions": "არ არის",
+  "is_password_protected": false
+ }
+]

@@ -1,0 +1,310 @@
+[
+ {
+  "id": 47511,
+  "name": "Yamaha MT15 155cc",
+  "parent": 0,
+  "type": "simple",
+  "variation": "",
+  "permalink": "https://scootscoot.ge/product/yamaha-mt15-standard/",
+  "sku": "",
+  "on_sale": true,
+  "prices": {
+   "price": "709000",
+   "regular_price": "749000",
+   "sale_price": "709000",
+   "price_range": null,
+   "currency_code": "GEL",
+   "currency_symbol": "₾",
+   "currency_minor_unit": 2,
+   "currency_decimal_separator": ".",
+   "currency_thousand_separator": ",",
+   "currency_prefix": "₾",
+   "currency_suffix": ""
+  },
+  "price_html": "<del aria-hidden=\"true\"><span class=\"woocommerce-Price-amount amount\"><span class=\"woocommerce-Price-currencySymbol\">&#x20be;</span>7,490.00</span></del> <ins><span class=\"woocommerce-Price-amount amount\"><span class=\"woocommerce-Price-currencySymbol\">&#x20be;</span>7,090.00</span></ins>",
+  "categories": [
+   {
+    "id": 42,
+    "name": "Motorcycles",
+    "slug": "motorcycles",
+    "link": "https://scootscoot.ge/product-category/motorcycles/"
+   }
+  ],
+  "tags": [
+   {
+    "id": 311,
+    "name": "სტილი: ნეიქიდი",
+    "slug": "style-naked",
+    "link": "https://scootscoot.ge/product-tag/style-naked/"
+   }
+  ],
+  "attributes": [],
+  "variations": [],
+  "has_options": false,
+  "is_purchasable": true,
+  "is_in_stock": true,
+  "is_on_backorder": false,
+  "low_stock_remaining": null,
+  "sold_individually": false
+ },
+ {
+  "id": 47508,
+  "name": "Vespa 125",
+  "parent": 0,
+  "type": "simple",
+  "variation": "",
+  "permalink": "https://scootscoot.ge/product/vespa-125/",
+  "sku": "",
+  "on_sale": true,
+  "prices": {
+   "price": "499000",
+   "regular_price": "639000",
+   "sale_price": "499000",
+   "price_range": null,
+   "currency_code": "GEL",
+   "currency_symbol": "₾",
+   "currency_minor_unit": 2,
+   "currency_decimal_separator": ".",
+   "currency_thousand_separator": ",",
+   "currency_prefix": "₾",
+   "currency_suffix": ""
+  },
+  "price_html": "<del aria-hidden=\"true\"><span class=\"woocommerce-Price-amount amount\"><span class=\"woocommerce-Price-currencySymbol\">&#x20be;</span>6,390.00</span></del> <ins><span class=\"woocommerce-Price-amount amount\"><span class=\"woocommerce-Price-currencySymbol\">&#x20be;</span>4,990.00</span></ins>",
+  "categories": [
+   {
+    "id": 10,
+    "name": "New Scooter",
+    "slug": "new-scooter",
+    "link": "https://scootscoot.ge/product-category/new-scooter/"
+   }
+  ],
+  "tags": [
+   {
+    "id": 314,
+    "name": "სტილი: კლასიკური",
+    "slug": "style-classic",
+    "link": "https://scootscoot.ge/product-tag/style-classic/"
+   }
+  ],
+  "attributes": [],
+  "variations": [],
+  "has_options": false,
+  "is_purchasable": true,
+  "is_in_stock": true,
+  "is_on_backorder": false,
+  "low_stock_remaining": null,
+  "sold_individually": false
+ },
+ {
+  "id": 47496,
+  "name": "Yamaha R15 V4 (with quickshifter)",
+  "parent": 0,
+  "type": "simple",
+  "variation": "",
+  "permalink": "https://scootscoot.ge/product/yamaha-r15-v4-with-quickshifter/",
+  "sku": "",
+  "on_sale": false,
+  "prices": {
+   "price": "829000",
+   "regular_price": "829000",
+   "sale_price": "829000",
+   "price_range": null,
+   "currency_code": "GEL",
+   "currency_symbol": "₾",
+   "currency_minor_unit": 2,
+   "currency_decimal_separator": ".",
+   "currency_thousand_separator": ",",
+   "currency_prefix": "₾",
+   "currency_suffix": ""
+  },
+  "price_html": "<span class=\"woocommerce-Price-amount amount\"><span class=\"woocommerce-Price-currencySymbol\">&#x20be;</span>8,290.00</span>",
+  "categories": [
+   {
+    "id": 42,
+    "name": "Motorcycles",
+    "slug": "motorcycles",
+    "link": "https://scootscoot.ge/product-category/motorcycles/"
+   }
+  ],
+  "tags": [
+   {
+    "id": 310,
+    "name": "სტილი: სპორტული",
+    "slug": "style-sport",
+    "link": "https://scootscoot.ge/product-tag/style-sport/"
+   }
+  ],
+  "attributes": [],
+  "variations": [],
+  "has_options": false,
+  "is_purchasable": true,
+  "is_in_stock": true,
+  "is_on_backorder": false,
+  "low_stock_remaining": null,
+  "sold_individually": false
+ },
+ {
+  "id": 47494,
+  "name": "APRILIA SR-GP REPLICA 175 hp-e",
+  "parent": 0,
+  "type": "simple",
+  "variation": "",
+  "permalink": "https://scootscoot.ge/product/aprilia-sr-gp-replica-175-hp-e/",
+  "sku": "",
+  "on_sale": false,
+  "prices": {
+   "price": "714000",
+   "regular_price": "714000",
+   "sale_price": "714000",
+   "price_range": null,
+   "currency_code": "GEL",
+   "currency_symbol": "₾",
+   "currency_minor_unit": 2,
+   "currency_decimal_separator": ".",
+   "currency_thousand_separator": ",",
+   "currency_prefix": "₾",
+   "currency_suffix": ""
+  },
+  "price_html": "<span class=\"woocommerce-Price-amount amount\"><span class=\"woocommerce-Price-currencySymbol\">&#x20be;</span>7,140.00</span>",
+  "categories": [
+   {
+    "id": 10,
+    "name": "New Scooter",
+    "slug": "new-scooter",
+    "link": "https://scootscoot.ge/product-category/new-scooter/"
+   }
+  ],
+  "tags": [
+   {
+    "id": 310,
+    "name": "სტილი: სპორტული",
+    "slug": "style-sport",
+    "link": "https://scootscoot.ge/product-tag/style-sport/"
+   }
+  ],
+  "attributes": [],
+  "variations": [],
+  "has_options": false,
+  "is_purchasable": true,
+  "is_in_stock": true,
+  "is_on_backorder": false,
+  "low_stock_remaining": null,
+  "sold_individually": false
+ },
+ {
+  "id": 46613,
+  "name": "HERO XOOM 160",
+  "parent": 0,
+  "type": "simple",
+  "variation": "",
+  "permalink": "https://scootscoot.ge/product/hero-xoom-160/",
+  "sku": "",
+  "on_sale": true,
+  "prices": {
+   "price": "599000",
+   "regular_price": "699000",
+   "sale_price": "599000",
+   "price_range": null,
+   "currency_code": "GEL",
+   "currency_symbol": "₾",
+   "currency_minor_unit": 2,
+   "currency_decimal_separator": ".",
+   "currency_thousand_separator": ",",
+   "currency_prefix": "₾",
+   "currency_suffix": ""
+  },
+  "price_html": "<del aria-hidden=\"true\"><span class=\"woocommerce-Price-amount amount\"><span class=\"woocommerce-Price-currencySymbol\">&#x20be;</span>6,990.00</span></del> <ins><span class=\"woocommerce-Price-amount amount\"><span class=\"woocommerce-Price-currencySymbol\">&#x20be;</span>5,990.00</span></ins>",
+  "categories": [
+   {
+    "id": 10,
+    "name": "New Scooter",
+    "slug": "new-scooter",
+    "link": "https://scootscoot.ge/product-category/new-scooter/"
+   }
+  ],
+  "tags": [
+   {
+    "id": 309,
+    "name": "სტილი: მაქსი სკუტერი",
+    "slug": "style-maxi",
+    "link": "https://scootscoot.ge/product-tag/style-maxi/"
+   }
+  ],
+  "attributes": [],
+  "variations": [],
+  "has_options": false,
+  "is_purchasable": true,
+  "is_in_stock": true,
+  "is_on_backorder": false,
+  "low_stock_remaining": null,
+  "sold_individually": false
+ },
+ {
+  "id": 19859,
+  "name": "Honda Dio BS6 Deluxe",
+  "parent": 0,
+  "type": "simple",
+  "variation": "",
+  "permalink": "https://scootscoot.ge/product/honda-dio-bs6-delux/",
+  "sku": "",
+  "on_sale": false,
+  "prices": {
+   "price": "454000",
+   "regular_price": "454000",
+   "sale_price": "454000",
+   "price_range": null,
+   "currency_code": "GEL",
+   "currency_symbol": "₾",
+   "currency_minor_unit": 2,
+   "currency_decimal_separator": ".",
+   "currency_thousand_separator": ",",
+   "currency_prefix": "₾",
+   "currency_suffix": ""
+  },
+  "price_html": "<span class=\"woocommerce-Price-amount amount\"><span class=\"woocommerce-Price-currencySymbol\">&#x20be;</span>4,540.00</span>",
+  "categories": [],
+  "tags": [],
+  "attributes": [],
+  "variations": [],
+  "has_options": false,
+  "is_purchasable": true,
+  "is_in_stock": true,
+  "is_on_backorder": false,
+  "low_stock_remaining": null,
+  "sold_individually": false
+ },
+ {
+  "id": 3891,
+  "name": "ზეთის შეცვლა",
+  "parent": 0,
+  "type": "simple",
+  "variation": "",
+  "permalink": "https://scootscoot.ge/product/%e1%83%96%e1%83%94%e1%83%97%e1%83%98%e1%83%a1-%e1%83%a8%e1%83%94%e1%83%aa%e1%83%95%e1%83%9a%e1%83%90/",
+  "sku": "",
+  "on_sale": false,
+  "prices": {
+   "price": "9500",
+   "regular_price": "9500",
+   "sale_price": "9500",
+   "price_range": null,
+   "currency_code": "GEL",
+   "currency_symbol": "₾",
+   "currency_minor_unit": 2,
+   "currency_decimal_separator": ".",
+   "currency_thousand_separator": ",",
+   "currency_prefix": "₾",
+   "currency_suffix": ""
+  },
+  "price_html": "<span class=\"woocommerce-Price-amount amount\"><span class=\"woocommerce-Price-currencySymbol\">&#x20be;</span>95.00</span>",
+  "categories": [],
+  "tags": [],
+  "attributes": [],
+  "variations": [],
+  "has_options": false,
+  "is_purchasable": true,
+  "is_in_stock": true,
+  "is_on_backorder": false,
+  "low_stock_remaining": null,
+  "sold_individually": false
+ }
+]

@@ -9,7 +9,7 @@ import { ActionError, BackLink, Button, ButtonLink, Card, EmptyState, Loaded, No
 import { useI18n } from '../i18n'
 import { checkPath, productPath } from '../lib/products'
 
-const PROBLEMS = ['refused', 'rateLimited', 'dailyLimit', 'failed'] as const
+const PROBLEMS = ['refused', 'rateLimited', 'dailyLimit', 'failed', 'appClosed', 'readingOff'] as const
 const isKnown = (problem: string): problem is (typeof PROBLEMS)[number] => PROBLEMS.some((x) => x === problem)
 
 /** A check of the sites right now. It goes on when the customer opens another page, and this page finds it again. */
@@ -33,21 +33,21 @@ function Result({ data }: { data: LiveCheckResultDto }) {
       <BackLink to={productPath(check.query)}>{name}</BackLink>
       <Page title={t('live.pageTitle', { name })} actions={<ButtonLink to={productPath(check.query)}>{t('live.toProduct')}</ButtonLink>}>
         <Progress check={check} matches={data.matchCount} />
-        {normalPrice && node && <NormalPrice category={node.category} price={normalPrice} mostToPayGel={data.mostToPayGel} />}
-        {!normalPrice && !empty && !running && data.groups.length < 2 && <Notice title={t('normal.none')}>{domain.whyNot(data.notEnoughReason, data.comparables)}</Notice>}
+        {normalPrice && <NormalPrice price={normalPrice} mostToPayGel={data.mostToPayGel} />}
+        {!normalPrice && !empty && !running && data.groups.length < 2 && <Notice title={t('normal.none')}>{domain.whyNot(data.notEnoughReason, data.groups[0]?.comparables ?? data.comparables)}</Notice>}
         {!normalPrice && <KindList choose groups={data.groups} />}
         <OfferLists goodDeals={data.goodDeals} checkFirst={data.checkFirst} others={data.others} />
         {normalPrice && <KindList choose={false} groups={data.groups} />}
         {empty && !running && (
           <EmptyState
-            title={t('live.nothingTitle')}
+            title={t(check.pagesRead > 0 ? 'live.nothingTitle' : 'live.notReadTitle')}
             action={
               <ButtonLink kind="primary" to={checkPath(check.query)}>
                 {t('nav.check')}
               </ButtonLink>
             }
           >
-            {t('live.nothing')}
+            {t(check.pagesRead > 0 ? 'live.nothing' : 'live.notRead')}
           </EmptyState>
         )}
       </Page>
@@ -89,7 +89,8 @@ function Progress({ check, matches }: { check: LiveCheckDto; matches: number }) 
       )}
       {check.problem && (
         <Notice tone="warn" title={t(isKnown(check.problem) ? `live.problem.${check.problem}` : 'live.problem.failed')}>
-          {t('live.problemText')}
+          {(check.problem === 'appClosed' || check.problem === 'readingOff') && <p>{t(`live.todo.${check.problem}`)}</p>}
+          {check.pagesRead > 0 && t('live.problemText')}
         </Notice>
       )}
       {!running && (

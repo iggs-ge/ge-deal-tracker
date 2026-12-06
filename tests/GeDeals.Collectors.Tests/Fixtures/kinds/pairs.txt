@@ -1,0 +1,71 @@
+# same or other | kind | one title | another title. A title can begin with "@shop ".
+same | phones | Apple iPhone 15 Pro 256GB Black | iPhone 15 Pro, 256 GB, შავი
+same | phones | Apple iPhone 15 128GB Blue | Смартфон Apple iPhone 15 128 ГБ синий
+same | phones | Samsung Galaxy S24+ 12/256GB Black | Samsung S24 Plus 12GB 256GB შავი
+same | phones | Samsung Galaxy S26 Ultra 12/512GB | Samsung S26 Ultra 12+512
+same | phones | Xiaomi Redmi Note 14 8/256GB Blue | Redmi Note 14 Xiaomi 8GB/256GB ლურჯი
+same | phones | Apple iPhone 16 Pro Max 1TB White | მობილური ტელეფონი Apple iPhone 16 Pro Max 1 ტბ თეთრი
+same | tablets | Samsung Galaxy Tab S9 FE 128GB Grey | პლანშეტი Samsung Tab S9 FE 128 GB რუხი
+same | smart-watches | Apple Watch Series 11 46mm Black | Apple Watch Series 11 46 მმ შავი
+same | tvs | Samsung UE55DU7172UXXH 55" 4K | ტელევიზორი Samsung 55 დიუმი UE55DU7172UXXH
+same | tvs | LG OLED65C46LA | TV LG OLED65C46LA 65" 4K OLED
+same | tvs | SONY K-43XR30M2 | ტელევიზორი Sony K-43XR30M2 4K
+same | washing-machines | Bosch WAN28K92BY Washing machine 8 kg | სარეცხი მანქანა Bosch WAN28K92BY 8კგ თეთრი
+same | fridges | Beko RCNA366E40ZXBRN fridge 324 l | მაცივარი Beko RCNA366E40ZXBRN
+same | air-conditioners | Midea EF1-09HRFN8 GO EASY | კონდიციონერი Midea EF1-09HRFN8 9000 BTU inverter
+same | vacuum-cleaners | Philips XC8043/01 cordless vacuum | მტვერსასრუტი Philips XC8043/01
+same | monitors | Asus 27″ TUF Gaming VG27AQE5A | მონიტორი Asus VG27AQE5A 27" 180Hz
+same | laptops | ASUS Vivobook M1502UA-BQ059W 15.6" 16GB 512GB | ლეპტოპი Asus M1502UA-BQ059W Ryzen 7 16GB/512GB
+same | power-supplies | Gigabyte GP-P850GM 850W 80 Plus Gold | კვების ბლოკი Gigabyte GP-P850GM 850 ვატი
+same | headphones | Sony WH-1000XM5 Black wireless | უსადენო ყურსასმენი Sony WH-1000XM5 შავი
+same | speakers | JBL PartyBox 110 JBLPARTYBOX110EU | დინამიკი JBL JBLPARTYBOX110EU 160W
+same | printers | HP LaserJet Pro M404dn | პრინტერი HP M404dn
+same | tires | Michelin Alpin 6 205/55 R16 91H winter | Michelin 205/55R16 91H Alpin 6 ზამთრის
+same | car-batteries | Varta Silver Dynamic E44 77Ah 12V 780A | Varta E44 12V 77Ah 780A Silver Dynamic
+same | engine-oil | Castrol Edge 5W-30 4L | Castrol Edge 5w30 4 ლ
+same | engine-oil | Mobil Super 3000 5W-40 1L | Mobil Super 3000 5W40 1 литр
+same | perfume | Dior Sauvage EDP 100ml | Dior Sauvage Eau de Parfum 100 მლ
+same | perfume | Versace Eros EDT 50 ml | Versace Eros Eau de Toilette 50ml
+same | drills | DeWalt DCD777S2T 18V 2x1.5Ah | დრელი DeWalt DCD777S2T 18 ვ 2 აკუმულატორი
+same | blenders-mixers | KitchenAid 5KSM125EER 4.8 l red | მიქსერი KitchenAid 5KSM125EER 4.8ლ
+same | microwaves | Samsung ME83KRW-1/BW 23 l | მიკროტალღური ღუმელი Samsung ME83KRW-1/BW
+other | phones | Apple iPhone 13 128GB Black | Apple iPhone 13 Pro 128GB Black
+other | phones | Apple iPhone 13 128GB Black | Apple iPhone 13 mini 128GB Black
+other | phones | Samsung Galaxy S26 12/256GB Black | Samsung Galaxy S26 Ultra 12/256GB Black
+other | phones | Apple iPhone 18 Pro 512GB Black E-sim Only | Apple iPhone 18 Pro 512GB Black
+other | phones | Apple iPhone 18 Pro 512GB Black E-sim Only | Apple iPhone 18 Pro Max E-sim Only 512GB Black
+other | phones | Samsung Galaxy A15 4G 4/128GB Blue | Samsung Galaxy A15 5G 4/128GB Blue
+other | phones | Xiaomi Redmi Note 14 8/256GB | Xiaomi Redmi Note 14 Pro 8/256GB
+other | phones | Xiaomi Redmi Note 14 6/128GB | Xiaomi Redmi Note 14 8/128GB
+other | phones | Apple iPhone 15 128GB Black | Apple iPhone 15 256GB Black
+other | phone-cases | Apple iPhone 16 Pro Silicone Case Fuchsia MYYX3ZM/A | Apple iPhone 16 Pro Silicone Case Black MYYT3ZM/A
+other | laptops | HP Omen 16 i9-14900HX RTX 4070 32GB 1TB | HP Omen 17 i9-14900HX RTX 4090 64GB 2TB
+other | laptops | Lenovo IdeaPad Slim 15IWC11 16GB 512GB | Lenovo IdeaPad Slim 15IWC11 16GB 1TB
+other | processors | Intel Core i5-12400F boxed | Intel Core i5-12400F tray
+other | mainboards | Asus Prime B760-PLUS DDR4 | MSI B760-PLUS DDR5
+other | blenders-mixers | KitchenAid mixer 5KSM 4.3 l | KitchenAid mixer 5KSM 4.8 l
+other | washing-machines | Washing machine Samsung 9 kg | სარეცხი მანქანა Samsung 9 კგ
+other | shelves | მისაღების TV კედელი – TV Stands | მისაღების TV კედელი – TV Stands
+other | perfume | @surneli.ge Dior Sauvage EDP 10 მლ | Dior Sauvage EDP 10ml
+other | perfume | Dior Sauvage EDP 100ml Tester | Dior Sauvage EDP 100ml
+other | perfume | Dior Sauvage EDP 100ml | Dior Sauvage EDT 100ml
+other | perfume | Dior Sauvage EDP 60ml | Dior Sauvage EDP 100ml
+other | tires | Michelin Alpin 6 205/55 R16 91H winter 4 pcs | Michelin Alpin 6 205/55 R16 91H winter
+other | tires | Michelin Alpin 6 205/55 R16 winter | Michelin Alpin 6 205/55 R17 winter
+other | construction-sets | LEGO Technic Bugatti Bolide | LEGO Technic ბუგატი ბოლიდი
+other | drills | Makita DHP484Z 18V solo | Makita DHP484Z 18V with battery
+other | car-batteries | Varta Blue Dynamic 60Ah 12V | Varta Blue Dynamic 74Ah 12V
+other | engine-oil | Castrol Edge 5W-30 4L | Castrol Edge 5W-30 1L
+other | tvs | Samsung UE55DU7172UXXH 55" | Samsung UE65DU7172UXXH 65"
+other | tvs | Samsung UE55DU7172UXXH + soundbar HW-B450 | Samsung UE55DU7172UXXH
+other | headphones | Sony WH-1000XM5 Black | Sony WH-1000XM5 Black refurbished
+other | headphones | Samsung Galaxy Buds3 Pro Silver | Samsung Galaxy Buds3 Silver
+other | headphones | Samsung Galaxy Buds2 Pro Graphite | Samsung Galaxy Buds2 Graphite
+other | headphones | Huawei FreeBuds5i Lite Black | Huawei FreeBuds5i Black
+other | headphones | Apple AirPods4 ANC | Apple AirPods4
+other | speakers | JBL Charge5 Wi-Fi Blue | JBL Charge5 Blue
+other | headphones | Apple AirPods4 with ANC | Apple AirPods4
+other | headphones | Samsung Galaxy Buds3 Silver Pro | Samsung Galaxy Buds3 Silver
+other | speakers | JBL Charge5 Blue Wi-Fi | JBL Charge5 Blue
+same | pianos | KORG C1AIR-BR Digital Piano – ციფრული პიანინო | KORG C1AIR-BR ციფრული პიანინო
+same | tvs | LG OLED55C4RLA OLED 4K 55" | LG OLED55C4RLA 55" 4K

@@ -1,0 +1,159 @@
+[
+ {
+  "id": 11451,
+  "name": "სანისლე ფარის სამაგრი mazda 6 Touring 2014-2016",
+  "slug": "sanisle-paris-samagri-mazda-6-touring-2014-2016",
+  "parent": 0,
+  "type": "simple",
+  "variation": "",
+  "permalink": "https://apgparts.ge/dzaris-avto-nawilebi/sanisle-paris-samagri-mazda-6-touring-2014-2016/",
+  "sku": "",
+  "on_sale": false,
+  "prices": {
+   "price": "1500",
+   "regular_price": "1500",
+   "sale_price": "1500",
+   "price_range": null,
+   "currency_code": "GEL",
+   "currency_symbol": "₾",
+   "currency_minor_unit": 2,
+   "currency_decimal_separator": ".",
+   "currency_thousand_separator": ",",
+   "currency_prefix": "",
+   "currency_suffix": "₾"
+  },
+  "categories": [],
+  "tags": [],
+  "brands": [],
+  "attributes": [
+   {
+    "id": 2,
+    "name": "Brand",
+    "taxonomy": "pa_brand",
+    "has_variations": false,
+    "terms": [
+     {
+      "id": 91,
+      "name": "MAZDA",
+      "slug": "mazda"
+     }
+    ]
+   },
+   {
+    "id": 3,
+    "name": "Model",
+    "taxonomy": "pa_model",
+    "has_variations": false,
+    "terms": [
+     {
+      "id": 98,
+      "name": "6 Touring 2014-2016",
+      "slug": "6-touring-2014-2016"
+     }
+    ]
+   }
+  ],
+  "variations": [],
+  "grouped_products": [],
+  "has_options": false,
+  "is_purchasable": true,
+  "is_in_stock": true,
+  "is_on_backorder": false,
+  "low_stock_remaining": null,
+  "stock_availability": {
+   "text": "",
+   "class": "in-stock"
+  },
+  "sold_individually": false,
+  "weight": "",
+  "dimensions": {
+   "length": "",
+   "width": "",
+   "height": ""
+  },
+  "formatted_weight": "არ არის",
+  "formatted_dimensions": "არ არის",
+  "is_password_protected": false
+ },
+ {
+  "id": 11448,
+  "name": "ჰაერის ფილტრის ყუთის გაგრძელება (ჰიბრიდი) TOYOTA Rav4 2019-2021",
+  "slug": "haeris-piltris-yutis-gagrzeleba-hibridi-rav4-2019-2022",
+  "parent": 0,
+  "type": "simple",
+  "variation": "",
+  "permalink": "https://apgparts.ge/dzaris-avto-nawilebi/haeris-piltris-yutis-gagrzeleba-hibridi-rav4-2019-2022/",
+  "sku": "",
+  "on_sale": false,
+  "prices": {
+   "price": "12000",
+   "regular_price": "12000",
+   "sale_price": "12000",
+   "price_range": null,
+   "currency_code": "GEL",
+   "currency_symbol": "₾",
+   "currency_minor_unit": 2,
+   "currency_decimal_separator": ".",
+   "currency_thousand_separator": ",",
+   "currency_prefix": "",
+   "currency_suffix": "₾"
+  },
+  "categories": [],
+  "tags": [],
+  "brands": [],
+  "attributes": [
+   {
+    "id": 2,
+    "name": "Brand",
+    "taxonomy": "pa_brand",
+    "has_variations": false,
+    "terms": [
+     {
+      "id": 22,
+      "name": "TOYOTA",
+      "slug": "toyota"
+     }
+    ]
+   },
+   {
+    "id": 3,
+    "name": "Model",
+    "taxonomy": "pa_model",
+    "has_variations": false,
+    "terms": [
+     {
+      "id": 86,
+      "name": "Rav4 2019-2021",
+      "slug": "rav4-2019-2021"
+     },
+     {
+      "id": 96,
+      "name": "Rav4 2022-",
+      "slug": "rav4-2022"
+     }
+    ]
+   }
+  ],
+  "variations": [],
+  "grouped_products": [],
+  "has_options": false,
+  "is_purchasable": true,
+  "is_in_stock": false,
+  "is_on_backorder": false,
+  "low_stock_remaining": null,
+  "stock_availability": {
+   "text": "არ არის მარაგში",
+   "class": "out-of-stock wd-style-default"
+  },
+  "sold_individually": false,
+  "weight": "",
+  "dimensions": {
+   "length": "",
+   "width": "",
+   "height": ""
+  },
+  "formatted_weight": "არ არის",
+  "formatted_dimensions": "არ არის",
+  "is_password_protected": false
+ }
+]

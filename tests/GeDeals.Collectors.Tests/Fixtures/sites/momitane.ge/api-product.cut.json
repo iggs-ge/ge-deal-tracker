@@ -1,0 +1,208 @@
+{
+ "url": "https://momitane.ge/api/product?page=1&pageSize=100&sortBy=id&sortOrder=DESC",
+ "total": 178,
+ "page": "1",
+ "pageSize": "100",
+ "items": [
+  {
+   "id": 1658,
+   "name": "ტელეფონის დამჭერი",
+   "price": 35,
+   "quantity": 15,
+   "tags": null,
+   "secondPrice": 15,
+   "thirdPrice": null,
+   "guaranteeYear": null,
+   "showGuaranteeYear": true,
+   "showFreeDelivery": false,
+   "avgRating": null,
+   "totalRating": null,
+   "disableProduct": false,
+   "limitForMerchant": false,
+   "hideForSale": false,
+   "catalog": [
+    {
+     "id": 409,
+     "name": "ტელეფონის დამჭერები",
+     "parentId": 397,
+     "checked": false,
+     "imageId": null,
+     "sortIndex": 0
+    },
+    {
+     "id": 413,
+     "name": "ყველა",
+     "parentId": 412,
+     "checked": false,
+     "imageId": null,
+     "sortIndex": 0
+    },
+    {
+     "id": 268,
+     "name": "ჭკვიანი გაჯეტები",
+     "parentId": 267,
+     "checked": false,
+     "imageId": null,
+     "sortIndex": 0
+    },
+    {
+     "id": 266,
+     "name": "ახალი პროდუქტები",
+     "parentId": 265,
+     "checked": false,
+     "imageId": null,
+     "sortIndex": 0
+    }
+   ],
+   "filterDetails": []
+  },
+  {
+   "id": 1655,
+   "name": "ტელეფონის დამჭერი ვაკუუმით",
+   "price": 22,
+   "quantity": 50,
+   "tags": null,
+   "secondPrice": null,
+   "thirdPrice": null,
+   "guaranteeYear": null,
+   "showGuaranteeYear": true,
+   "showFreeDelivery": true,
+   "avgRating": null,
+   "totalRating": null,
+   "disableProduct": false,
+   "limitForMerchant": false,
+   "hideForSale": false,
+   "catalog": [
+    {
+     "id": 409,
+     "name": "ტელეფონის დამჭერები",
+     "parentId": 397,
+     "checked": false,
+     "imageId": null,
+     "sortIndex": 0
+    },
+    {
+     "id": 413,
+     "name": "ყველა",
+     "parentId": 412,
+     "checked": false,
+     "imageId": null,
+     "sortIndex": 0
+    },
+    {
+     "id": 266,
+     "name": "ახალი პროდუქტები",
+     "parentId": 265,
+     "checked": false,
+     "imageId": null,
+     "sortIndex": 0
+    }
+   ],
+   "filterDetails": []
+  },
+  {
+   "id": 1653,
+   "name": "ფაუერ ბანკისა და გარე მყარი დისკის ნაკრები",
+   "price": 180,
+   "quantity": 10,
+   "tags": null,
+   "secondPrice": 99,
+   "thirdPrice": null,
+   "guaranteeYear": null,
+   "showGuaranteeYear": true,
+   "showFreeDelivery": false,
+   "avgRating": null,
+   "totalRating": null,
+   "disableProduct": false,
+   "limitForMerchant": false,
+   "hideForSale": false,
+   "catalog": [
+    {
+     "id": 420,
+     "name": "ფაუერ ბანკისა და გარე მყარი დისკის ნაკრები",
+     "parentId": 418,
+     "checked": false,
+     "imageId": null,
+     "sortIndex": 0
+    },
+    {
+     "id": 266,
+     "name": "ახალი პროდუქტები",
+     "parentId": 265,
+     "checked": false,
+     "imageId": null,
+     "sortIndex": 0
+    },
+    {
+     "id": 413,
+     "name": "ყველა",
+     "parentId": 412,
+     "checked": false,
+     "imageId": null,
+     "sortIndex": 0
+    },
+    {
+     "id": 268,
+     "name": "ჭკვიანი გაჯეტები",
+     "parentId": 267,
+     "checked": false,
+     "imageId": null,
+     "sortIndex": 0
+    },
+    {
+     "id": 402,
+     "name": "-50% ფასდაკლება შერჩეულ კოლექციაზე",
+     "parentId": 401,
+     "checked": false,
+     "imageId": null,
+     "sortIndex": 0
+    }
+   ],
+   "filterDetails": []
+  },
+  {
+   "id": 1652,
+   "name": "სამზარეულოს ნაკრები ",
+   "price": 35,
+   "quantity": 100,
+   "tags": null,
+   "secondPrice": 15,
+   "thirdPrice": null,
+   "guaranteeYear": null,
+   "showGuaranteeYear": true,
+   "showFreeDelivery": false,
+   "avgRating": null,
+   "totalRating": null,
+   "disableProduct": false,
+   "limitForMerchant": false,
+   "hideForSale": false,
+   "catalog": [
+    {
+     "id": 419,
+     "name": "სამზარეულოს ნაკრები",
+     "parentId": 418,
+     "checked": false,
+     "imageId": null,
+     "sortIndex": 0
+    },
+    {
+     "id": 402,
+     "name": "-50% ფასდაკლება შერჩეულ კოლექციაზე",
+     "parentId": 401,
+     "checked": false,
+     "imageId": null,
+     "sortIndex": 0
+    },
+    {
+     "id": 413,
+     "name": "ყველა",
+     "parentId": 412,
+     "checked": false,
+     "imageId": null,
+     "sortIndex": 0
+    }
+   ],
+   "filterDetails": []
+  }
+ ]
+}

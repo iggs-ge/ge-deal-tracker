@@ -73,6 +73,8 @@ internal sealed partial class SsGeConnector : ISiteConnector
             total is null ? null : (total + PageSize - 1) / PageSize, total, limited);
     }
 
+    public JsonObject? ReadPageItem(JsonObject source) => Scrub(source);
+
     public ListingDraft? Normalize(JsonObject item, SiteCatalog catalog)
     {
         var id = SiteValues.Required(item["applicationId"].Id(), "applicationId");

@@ -21,6 +21,8 @@ public class EndToEndTests : IAsyncLifetime
     {
         await _app.InitializeAsync();
         _app.Queue.ReadsSites = true;
+        await using var db = _app.Db(); // its answers are in EvidenceTests
+        await db.Sources.Where(s => s.Code == SourceCodes.Geostat).ExecuteUpdateAsync(s => s.SetProperty(x => x.Enabled, false));
     }
 
     public Task DisposeAsync() => ((IAsyncLifetime)_app).DisposeAsync();
@@ -101,11 +103,11 @@ public class EndToEndTests : IAsyncLifetime
         Assert.Equal((2, 2, DataState.Collecting), (view.WhereToBuy.Count, view.WhereToSell.Count, view.ResaleTime.State)); // Tbilisi and Kutaisi
         Assert.Equal(20 + 1, (await _app.GetAsync<MarketGroupDetailDto>($"/market/groups/{best.GroupId}")).Group.Latest!.Comparables);
 
-        // Deals: the starter rule "12% or more below market" fired once, and the alert says that Telegram is not connected.
+        // Deals: the starter rule "12% or more below the normal price" fired once, and the alert says that Telegram is not connected.
         var deal = Assert.Single(await _app.GetAsync<DealDto[]>("/deals"));
         Assert.Equal((best.Id, DealStatus.New), (deal.Listing.Id, deal.Status));
         Assert.Equal(2, deal.Hits.Count); // "Good deals" found it too
-        Assert.Equal(24.81m, deal.Hits.Single(h => h.RuleName == "12% or more below market").Reasons[0].Value);
+        Assert.Equal(24.81m, deal.Hits.Single(h => h.RuleName == "12% or more below the normal price").Reasons[0].Value);
         var alert = Assert.Single(await _app.GetAsync<AlertDto[]>("/alerts"));
         Assert.Equal((AlertKind.Deal, AlertStatus.NotSent, "telegram_not_connected", best.Id), (alert.Kind, alert.Status, alert.StatusDetail, alert.ListingId));
         Assert.Equal(21, (await _app.GetAsync<FocusTargetDto>("/focus-targets/1")).MatchCount);

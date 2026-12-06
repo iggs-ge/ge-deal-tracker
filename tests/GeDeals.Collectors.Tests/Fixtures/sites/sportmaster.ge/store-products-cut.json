@@ -1,0 +1,969 @@
+[
+ {
+  "id": 75945,
+  "name": "U-POWEX პარალონი (TPE) 185x90x0.8სმ  ქვეშსაგები ფიტნეს იოგას ხალიჩა/ფიტნესი   სავარჯიშო ფიტნეს  მატი ,",
+  "slug": "%e1%83%a4%e1%83%98%e1%83%a2%e1%83%9c%e1%83%94%e1%83%a1%e1%83%98%e1%83%a1-%e1%83%98%e1%83%9d%e1%83%92%e1%83%98%e1%83%a1-%e1%83%92%e1%83%90%e1%83%a1%e1%83%90",
+  "parent": 0,
+  "type": "variable",
+  "variation": "",
+  "permalink": "https://sportmaster.ge/product/%e1%83%a4%e1%83%98%e1%83%a2%e1%83%9c%e1%83%94%e1%83%a1%e1%83%98%e1%83%a1-%e1%83%98%e1%83%9d%e1%83%92%e1%83%98%e1%83%a1-%e1%83%92%e1%83%90%e1%83%a1%e1%83%90/",
+  "sku": "",
+  "on_sale": true,
+  "prices": {
+   "price": "7520",
+   "regular_price": "9400",
+   "sale_price": "7520",
+   "price_range": null,
+   "currency_code": "GEL",
+   "currency_symbol": "₾",
+   "currency_minor_unit": 2,
+   "currency_decimal_separator": ".",
+   "currency_thousand_separator": ",",
+   "currency_prefix": "",
+   "currency_suffix": "₾"
+  },
+  "price_html": "<del aria-hidden=\"true\"><span class=\"woocommerce-Price-amount amount\">94.00<span class=\"woocommerce-Price-currencySymbol\" dir=\"auto\">&#x20be;</span></span></del> <span class=\"screen-reader-text\">Первоначальная цена составляла 94.00&#x20be;.</span><ins aria-hidden=\"true\"><span class=\"woocommerce-Price-amount amount\">75.20<span class=\"woocommerce-Price-currencySymbol\" dir=\"auto\">&#x20be;</span></span></ins><span class=\"screen-reader-text\">Текущая цена: 75.20&#x20be;.</span>",
+  "categories": [
+   {
+    "id": 89,
+    "name": "იოგის პარალონი",
+    "slug": "%e1%83%98%e1%83%9d%e1%83%92%e1%83%98%e1%83%a1-%e1%83%9e%e1%83%90%e1%83%a0%e1%83%90%e1%83%9a%e1%83%9d%e1%83%9c%e1%83%98",
+    "link": "https://sportmaster.ge/product-category/%e1%83%a4%e1%83%98%e1%83%a2%e1%83%9c%e1%83%94%e1%83%a1%e1%83%98/%e1%83%98%e1%83%9d%e1%83%92%e1%83%98%e1%83%a1-%e1%83%9e%e1%83%90%e1%83%a0%e1%83%90%e1%83%9a%e1%83%9d%e1%83%9c%e1%83%98/"
+   },
+   {
+    "id": 139,
+    "name": "პარალონები",
+    "slug": "%e1%83%9e%e1%83%90%e1%83%a0%e1%83%90%e1%83%9a%e1%83%9d%e1%83%9c%e1%83%94%e1%83%91%e1%83%98-%e1%83%a4%e1%83%98%e1%83%a2%e1%83%9c%e1%83%94%e1%83%a1%e1%83%98",
+    "link": "https://sportmaster.ge/product-category/%e1%83%a4%e1%83%98%e1%83%a2%e1%83%9c%e1%83%94%e1%83%a1%e1%83%98/%e1%83%9e%e1%83%90%e1%83%a0%e1%83%90%e1%83%9a%e1%83%9d%e1%83%9c%e1%83%94%e1%83%91%e1%83%98-%e1%83%a4%e1%83%98%e1%83%a2%e1%83%9c%e1%83%94%e1%83%a1%e1%83%98/"
+   },
+   {
+    "id": 43,
+    "name": "ფიტნესი",
+    "slug": "%e1%83%a4%e1%83%98%e1%83%a2%e1%83%9c%e1%83%94%e1%83%a1%e1%83%98",
+    "link": "https://sportmaster.ge/product-category/%e1%83%a4%e1%83%98%e1%83%a2%e1%83%9c%e1%83%94%e1%83%a1%e1%83%98/"
+   }
+  ],
+  "tags": [
+   {
+    "id": 305,
+    "name": "პარალონი",
+    "slug": "%e1%83%9e%e1%83%90%e1%83%a0%e1%83%90%e1%83%9a%e1%83%9d%e1%83%9c%e1%83%98",
+    "link": "https://sportmaster.ge/product-tag/%e1%83%9e%e1%83%90%e1%83%a0%e1%83%90%e1%83%9a%e1%83%9d%e1%83%9c%e1%83%98/"
+   },
+   {
+    "id": 1624,
+    "name": "სავარჯიშო ხალიჩა",
+    "slug": "%e1%83%a1%e1%83%90%e1%83%95%e1%83%90%e1%83%a0%e1%83%af%e1%83%98%e1%83%a8%e1%83%9d-%e1%83%ae%e1%83%90%e1%83%9a%e1%83%98%e1%83%a9%e1%83%90",
+    "link": "https://sportmaster.ge/product-tag/%e1%83%a1%e1%83%90%e1%83%95%e1%83%90%e1%83%a0%e1%83%af%e1%83%98%e1%83%a8%e1%83%9d-%e1%83%ae%e1%83%90%e1%83%9a%e1%83%98%e1%83%a9%e1%83%90/"
+   }
+  ],
+  "brands": [],
+  "attributes": [
+   {
+    "id": 1,
+    "name": "ფერი",
+    "taxonomy": "pa_color",
+    "has_variations": true,
+    "terms": [
+     {
+      "id": 195,
+      "name": "ვარდისფერი",
+      "slug": "%e1%83%95%e1%83%90%e1%83%a0%e1%83%93%e1%83%98%e1%83%a1%e1%83%a4%e1%83%94%e1%83%a0%e1%83%98"
+     },
+     {
+      "id": 196,
+      "name": "იასამნისფერი",
+      "slug": "%e1%83%98%e1%83%90%e1%83%a1%e1%83%90%e1%83%9b%e1%83%9c%e1%83%98%e1%83%a1%e1%83%a4%e1%83%94%e1%83%a0%e1%83%98"
+     },
+     {
+      "id": 197,
+      "name": "მწვანე",
+      "slug": "%e1%83%9b%e1%83%ac%e1%83%95%e1%83%90%e1%83%9c%e1%83%94"
+     },
+     {
+      "id": 240,
+      "name": "ცისფერი",
+      "slug": "%e1%83%aa%e1%83%98%e1%83%a1%e1%83%a4%e1%83%94%e1%83%a0%e1%83%98"
+     }
+    ]
+   }
+  ],
+  "variations": [
+   {
+    "id": 76059,
+    "attributes": [
+     {
+      "name": "ფერი",
+      "value": "%e1%83%95%e1%83%90%e1%83%a0%e1%83%93%e1%83%98%e1%83%a1%e1%83%a4%e1%83%94%e1%83%a0%e1%83%98"
+     }
+    ]
+   },
+   {
+    "id": 76060,
+    "attributes": [
+     {
+      "name": "ფერი",
+      "value": "%e1%83%98%e1%83%90%e1%83%a1%e1%83%90%e1%83%9b%e1%83%9c%e1%83%98%e1%83%a1%e1%83%a4%e1%83%94%e1%83%a0%e1%83%98"
+     }
+    ]
+   },
+   {
+    "id": 76061,
+    "attributes": [
+     {
+      "name": "ფერი",
+      "value": "%e1%83%9b%e1%83%ac%e1%83%95%e1%83%90%e1%83%9c%e1%83%94"
+     }
+    ]
+   },
+   {
+    "id": 76062,
+    "attributes": [
+     {
+      "name": "ფერი",
+      "value": "%e1%83%aa%e1%83%98%e1%83%a1%e1%83%a4%e1%83%94%e1%83%a0%e1%83%98"
+     }
+    ]
+   }
+  ],
+  "grouped_products": [],
+  "has_options": true,
+  "is_purchasable": true,
+  "is_in_stock": true,
+  "is_on_backorder": false,
+  "low_stock_remaining": null,
+  "stock_availability": {
+   "text": "",
+   "class": "in-stock"
+  },
+  "sold_individually": false,
+  "weight": "",
+  "dimensions": {
+   "length": "",
+   "width": "",
+   "height": ""
+  },
+  "formatted_weight": "არ არის",
+  "formatted_dimensions": "არ არის",
+  "is_password_protected": false,
+  "_links": {
+   "self": [
+    {
+     "href": "https://sportmaster.ge/wp-json/wc/store/v1/products/75945",
+     "targetHints": {
+      "allow": [
+       "GET"
+      ]
+     }
+    }
+   ],
+   "collection": [
+    {
+     "href": "https://sportmaster.ge/wp-json/wc/store/v1/products"
+    }
+   ],
+   "related": [
+    {
+     "embeddable": true,
+     "href": "https://sportmaster.ge/wp-json/wc/store/v1/products?related=75945&per_page=10"
+    }
+   ]
+  }
+ },
+ {
+  "id": 102369,
+  "name": "ჰუდი Napapijri — მამაკაცის კომფორტული და სტილიანი ჰუდი ყოველდღიური გამოყენებისთვის. მაღალი ხარისხის მასალა, თანამედროვე დიზაინი და იდეალური არჩევანი ყოველდღიური ლუქისთვის.",
+  "slug": "%e1%83%b0%e1%83%a3%e1%83%93%e1%83%98-napapijri-%e1%83%9b%e1%83%90%e1%83%9b%e1%83%90%e1%83%99%e1%83%90%e1%83%aa%e1%83%98%e1%83%a1-%e1%83%b0%e1%83%a3%e1%83%93%e1%83%94%e1%83%91%e1%83%98-%e1%83%b0",
+  "parent": 0,
+  "type": "variable",
+  "variation": "",
+  "permalink": "https://sportmaster.ge/product/%e1%83%b0%e1%83%a3%e1%83%93%e1%83%98-napapijri-%e1%83%9b%e1%83%90%e1%83%9b%e1%83%90%e1%83%99%e1%83%90%e1%83%aa%e1%83%98%e1%83%a1-%e1%83%b0%e1%83%a3%e1%83%93%e1%83%94%e1%83%91%e1%83%98-%e1%83%b0/",
+  "sku": "",
+  "on_sale": true,
+  "prices": {
+   "price": "20950",
+   "regular_price": "41900",
+   "sale_price": "20950",
+   "price_range": null,
+   "currency_code": "GEL",
+   "currency_symbol": "₾",
+   "currency_minor_unit": 2,
+   "currency_decimal_separator": ".",
+   "currency_thousand_separator": ",",
+   "currency_prefix": "",
+   "currency_suffix": "₾"
+  },
+  "price_html": "<del aria-hidden=\"true\"><span class=\"woocommerce-Price-amount amount\">419.00<span class=\"woocommerce-Price-currencySymbol\" dir=\"auto\">&#x20be;</span></span></del> <span class=\"screen-reader-text\">Первоначальная цена составляла 419.00&#x20be;.</span><ins aria-hidden=\"true\"><span class=\"woocommerce-Price-amount amount\">209.50<span class=\"woocommerce-Price-currencySymbol\" dir=\"auto\">&#x20be;</span></span></ins><span class=\"screen-reader-text\">Текущая цена: 209.50&#x20be;.</span>",
+  "categories": [
+   {
+    "id": 150,
+    "name": "კაცი",
+    "slug": "%e1%83%99%e1%83%90%e1%83%aa%e1%83%98",
+    "link": "https://sportmaster.ge/product-category/%e1%83%a2%e1%83%90%e1%83%9c%e1%83%a1%e1%83%90%e1%83%aa%e1%83%9b%e1%83%94%e1%83%9a%e1%83%98/%e1%83%99%e1%83%90%e1%83%aa%e1%83%98/"
+   },
+   {
+    "id": 41,
+    "name": "ტანსაცმელი",
+    "slug": "%e1%83%a2%e1%83%90%e1%83%9c%e1%83%a1%e1%83%90%e1%83%aa%e1%83%9b%e1%83%94%e1%83%9a%e1%83%98",
+    "link": "https://sportmaster.ge/product-category/%e1%83%a2%e1%83%90%e1%83%9c%e1%83%a1%e1%83%90%e1%83%aa%e1%83%9b%e1%83%94%e1%83%9a%e1%83%98/"
+   },
+   {
+    "id": 159,
+    "name": "ქურთუკები",
+    "slug": "%e1%83%a5%e1%83%a3%e1%83%a0%e1%83%97%e1%83%a3%e1%83%99%e1%83%94%e1%83%91%e1%83%98-%e1%83%99%e1%83%90%e1%83%aa%e1%83%98",
+    "link": "https://sportmaster.ge/product-category/%e1%83%a2%e1%83%90%e1%83%9c%e1%83%a1%e1%83%90%e1%83%aa%e1%83%9b%e1%83%94%e1%83%9a%e1%83%98/%e1%83%99%e1%83%90%e1%83%aa%e1%83%98/%e1%83%a5%e1%83%a3%e1%83%a0%e1%83%97%e1%83%a3%e1%83%99%e1%83%94%e1%83%91%e1%83%98-%e1%83%99%e1%83%90%e1%83%aa%e1%83%98/"
+   }
+  ],
+  "tags": [
+   {
+    "id": 549,
+    "name": "ტანსაცმელი",
+    "slug": "%e1%83%a2%e1%83%90%e1%83%9c%e1%83%a1%e1%83%90%e1%83%aa%e1%83%9b%e1%83%94%e1%83%9a%e1%83%98",
+    "link": "https://sportmaster.ge/product-tag/%e1%83%a2%e1%83%90%e1%83%9c%e1%83%a1%e1%83%90%e1%83%aa%e1%83%9b%e1%83%94%e1%83%9a%e1%83%98/"
+   },
+   {
+    "id": 391,
+    "name": "ქურთუკი",
+    "slug": "%e1%83%a5%e1%83%a3%e1%83%a0%e1%83%97%e1%83%a3%e1%83%99%e1%83%98",
+    "link": "https://sportmaster.ge/product-tag/%e1%83%a5%e1%83%a3%e1%83%a0%e1%83%97%e1%83%a3%e1%83%99%e1%83%98/"
+   }
+  ],
+  "brands": [],
+  "attributes": [
+   {
+    "id": 2,
+    "name": "ზომა",
+    "taxonomy": "pa_size",
+    "has_variations": true,
+    "terms": [
+     {
+      "id": 144,
+      "name": "S",
+      "slug": "small"
+     },
+     {
+      "id": 208,
+      "name": "XL",
+      "slug": "extra-large"
+     }
+    ]
+   }
+  ],
+  "variations": [
+   {
+    "id": 102370,
+    "attributes": [
+     {
+      "name": "ზომა",
+      "value": "small"
+     }
+    ]
+   },
+   {
+    "id": 102371,
+    "attributes": [
+     {
+      "name": "ზომა",
+      "value": "extra-large"
+     }
+    ]
+   }
+  ],
+  "grouped_products": [],
+  "has_options": true,
+  "is_purchasable": true,
+  "is_in_stock": true,
+  "is_on_backorder": false,
+  "low_stock_remaining": null,
+  "stock_availability": {
+   "text": "",
+   "class": "in-stock"
+  },
+  "sold_individually": false,
+  "weight": "",
+  "dimensions": {
+   "length": "",
+   "width": "",
+   "height": ""
+  },
+  "formatted_weight": "არ არის",
+  "formatted_dimensions": "არ არის",
+  "is_password_protected": false,
+  "_links": {
+   "self": [
+    {
+     "href": "https://sportmaster.ge/wp-json/wc/store/v1/products/102369",
+     "targetHints": {
+      "allow": [
+       "GET"
+      ]
+     }
+    }
+   ],
+   "collection": [
+    {
+     "href": "https://sportmaster.ge/wp-json/wc/store/v1/products"
+    }
+   ],
+   "upsells": [
+    {
+     "embeddable": true,
+     "href": "https://sportmaster.ge/wp-json/wc/store/v1/products?include=88075,69586,69670,69547,901,15243,15256,89468,2617,72012,15299"
+    }
+   ],
+   "related": [
+    {
+     "embeddable": true,
+     "href": "https://sportmaster.ge/wp-json/wc/store/v1/products?related=102369&per_page=10"
+    }
+   ]
+  }
+ },
+ {
+  "id": 35432,
+  "name": "ხელჯოხი სკანდინავიური სიარულისათვის, ალუმინის სალაშქრო ხელჯოხი campleader",
+  "slug": "%e1%83%90%e1%83%9a%e1%83%a3%e1%83%9b%e1%83%98%e1%83%9c%e1%83%98%e1%83%a1-%e1%83%a1%e1%83%90%e1%83%9a%e1%83%90%e1%83%a8%e1%83%a5%e1%83%a0%e1%83%9d-%e1%83%ae%e1%83%94%e1%83%9a%e1%83%af%e1%83%9d%e1%83%ae",
+  "parent": 0,
+  "type": "variable",
+  "variation": "",
+  "permalink": "https://sportmaster.ge/product/%e1%83%90%e1%83%9a%e1%83%a3%e1%83%9b%e1%83%98%e1%83%9c%e1%83%98%e1%83%a1-%e1%83%a1%e1%83%90%e1%83%9a%e1%83%90%e1%83%a8%e1%83%a5%e1%83%a0%e1%83%9d-%e1%83%ae%e1%83%94%e1%83%9a%e1%83%af%e1%83%9d%e1%83%ae/",
+  "sku": "",
+  "on_sale": false,
+  "prices": {
+   "price": "8500",
+   "regular_price": "8500",
+   "sale_price": "8500",
+   "price_range": null,
+   "currency_code": "GEL",
+   "currency_symbol": "₾",
+   "currency_minor_unit": 2,
+   "currency_decimal_separator": ".",
+   "currency_thousand_separator": ",",
+   "currency_prefix": "",
+   "currency_suffix": "₾"
+  },
+  "price_html": "<span class=\"woocommerce-Price-amount amount\">85.00<span class=\"woocommerce-Price-currencySymbol\" dir=\"auto\">&#x20be;</span></span>",
+  "categories": [
+   {
+    "id": 38,
+    "name": "სალაშქრო",
+    "slug": "%e1%83%a1%e1%83%90%e1%83%9a%e1%83%90%e1%83%a8%e1%83%a5%e1%83%a0%e1%83%9d",
+    "link": "https://sportmaster.ge/product-category/%e1%83%a1%e1%83%90%e1%83%9a%e1%83%90%e1%83%a8%e1%83%a5%e1%83%a0%e1%83%9d/"
+   },
+   {
+    "id": 85,
+    "name": "სალაშქრო ხელჯოხები",
+    "slug": "%e1%83%a1%e1%83%90%e1%83%9a%e1%83%90%e1%83%a8%e1%83%a5%e1%83%a0%e1%83%9d-%e1%83%ae%e1%83%94%e1%83%9a%e1%83%af%e1%83%9d%e1%83%ae%e1%83%94%e1%83%91%e1%83%98",
+    "link": "https://sportmaster.ge/product-category/%e1%83%a1%e1%83%90%e1%83%9a%e1%83%90%e1%83%a8%e1%83%a5%e1%83%a0%e1%83%9d/%e1%83%a1%e1%83%90%e1%83%9a%e1%83%90%e1%83%a8%e1%83%a5%e1%83%a0%e1%83%9d-%e1%83%ae%e1%83%94%e1%83%9a%e1%83%af%e1%83%9d%e1%83%ae%e1%83%94%e1%83%91%e1%83%98/"
+   }
+  ],
+  "tags": [
+   {
+    "id": 1937,
+    "name": "Трекинговые палки",
+    "slug": "%d1%82%d1%80%d0%b5%d0%ba%d0%b8%d0%bd%d0%b3%d0%be%d0%b2%d1%8b%d0%b5-%d0%bf%d0%b0%d0%bb%d0%ba%d0%b8",
+    "link": "https://sportmaster.ge/product-tag/%d1%82%d1%80%d0%b5%d0%ba%d0%b8%d0%bd%d0%b3%d0%be%d0%b2%d1%8b%d0%b5-%d0%bf%d0%b0%d0%bb%d0%ba%d0%b8/"
+   },
+   {
+    "id": 1416,
+    "name": "სალაშქრო ჯოხი",
+    "slug": "%e1%83%a1%e1%83%90%e1%83%9a%e1%83%90%e1%83%a8%e1%83%a5%e1%83%a0%e1%83%9d-%e1%83%af%e1%83%9d%e1%83%ae%e1%83%98",
+    "link": "https://sportmaster.ge/product-tag/%e1%83%a1%e1%83%90%e1%83%9a%e1%83%90%e1%83%a8%e1%83%a5%e1%83%a0%e1%83%9d-%e1%83%af%e1%83%9d%e1%83%ae%e1%83%98/"
+   }
+  ],
+  "brands": [],
+  "attributes": [
+   {
+    "id": 1,
+    "name": "ფერი",
+    "taxonomy": "pa_color",
+    "has_variations": true,
+    "terms": [
+     {
+      "id": 143,
+      "name": "ლურჯი",
+      "slug": "%e1%83%9a%e1%83%a3%e1%83%a0%e1%83%af%e1%83%98"
+     },
+     {
+      "id": 197,
+      "name": "მწვანე",
+      "slug": "%e1%83%9b%e1%83%ac%e1%83%95%e1%83%90%e1%83%9c%e1%83%94"
+     },
+     {
+      "id": 220,
+      "name": "ყვითელი",
+      "slug": "%e1%83%a7%e1%83%95%e1%83%98%e1%83%97%e1%83%94%e1%83%9a%e1%83%98"
+     },
+     {
+      "id": 142,
+      "name": "წითელი",
+      "slug": "%e1%83%ac%e1%83%98%e1%83%97%e1%83%94%e1%83%9a%e1%83%98"
+     }
+    ]
+   }
+  ],
+  "variations": [
+   {
+    "id": 35433,
+    "attributes": [
+     {
+      "name": "ფერი",
+      "value": "%e1%83%ac%e1%83%98%e1%83%97%e1%83%94%e1%83%9a%e1%83%98"
+     }
+    ]
+   },
+   {
+    "id": 35434,
+    "attributes": [
+     {
+      "name": "ფერი",
+      "value": "%e1%83%a7%e1%83%95%e1%83%98%e1%83%97%e1%83%94%e1%83%9a%e1%83%98"
+     }
+    ]
+   },
+   {
+    "id": 35435,
+    "attributes": [
+     {
+      "name": "ფერი",
+      "value": "%e1%83%9b%e1%83%ac%e1%83%95%e1%83%90%e1%83%9c%e1%83%94"
+     }
+    ]
+   },
+   {
+    "id": 35436,
+    "attributes": [
+     {
+      "name": "ფერი",
+      "value": "%e1%83%9a%e1%83%a3%e1%83%a0%e1%83%af%e1%83%98"
+     }
+    ]
+   }
+  ],
+  "grouped_products": [],
+  "has_options": true,
+  "is_purchasable": true,
+  "is_in_stock": true,
+  "is_on_backorder": false,
+  "low_stock_remaining": null,
+  "stock_availability": {
+   "text": "",
+   "class": "in-stock"
+  },
+  "sold_individually": false,
+  "weight": "0.600",
+  "dimensions": {
+   "length": "",
+   "width": "",
+   "height": ""
+  },
+  "formatted_weight": "0.6 კგ",
+  "formatted_dimensions": "არ არის",
+  "is_password_protected": false,
+  "_links": {
+   "self": [
+    {
+     "href": "https://sportmaster.ge/wp-json/wc/store/v1/products/35432",
+     "targetHints": {
+      "allow": [
+       "GET"
+      ]
+     }
+    }
+   ],
+   "collection": [
+    {
+     "href": "https://sportmaster.ge/wp-json/wc/store/v1/products"
+    }
+   ],
+   "upsells": [
+    {
+     "embeddable": true,
+     "href": "https://sportmaster.ge/wp-json/wc/store/v1/products?include=2798,35432,22841,2117,4505,2131,4045,40500,1716"
+    }
+   ],
+   "related": [
+    {
+     "embeddable": true,
+     "href": "https://sportmaster.ge/wp-json/wc/store/v1/products?related=35432&per_page=10"
+    }
+   ]
+  }
+ },
+ {
+  "id": 109046,
+  "name": "ხალიჩა 10 მმ TPE, ორმხრივი ხალიჩა TPE 183 სმ x 61 სმ x 10 მმ, კერამატი სპორტისთვის, იოგასთვის პარალონი ფიტნესისთვის, ორფეროვანი /  სპორტისა და ვარჯიშისთვის",
+  "slug": "%e1%83%ae%e1%83%90%e1%83%9a%e1%83%98%e1%83%a9%e1%83%90-10%e1%83%9b%e1%83%9b-tpe-%e1%83%9d%e1%83%a0%e1%83%9b%e1%83%ae%e1%83%a0%e1%83%98%e1%83%95%e1%83%98-%e1%83%ae%e1%83%90%e1%83%9a%e1%83%98%e1%83%a9",
+  "parent": 0,
+  "type": "variable",
+  "variation": "",
+  "permalink": "https://sportmaster.ge/product/%e1%83%ae%e1%83%90%e1%83%9a%e1%83%98%e1%83%a9%e1%83%90-10%e1%83%9b%e1%83%9b-tpe-%e1%83%9d%e1%83%a0%e1%83%9b%e1%83%ae%e1%83%a0%e1%83%98%e1%83%95%e1%83%98-%e1%83%ae%e1%83%90%e1%83%9a%e1%83%98%e1%83%a9/",
+  "sku": "",
+  "on_sale": false,
+  "prices": {
+   "price": "6500",
+   "regular_price": "6500",
+   "sale_price": "6500",
+   "price_range": null,
+   "currency_code": "GEL",
+   "currency_symbol": "₾",
+   "currency_minor_unit": 2,
+   "currency_decimal_separator": ".",
+   "currency_thousand_separator": ",",
+   "currency_prefix": "",
+   "currency_suffix": "₾"
+  },
+  "price_html": "<del><span class=\"woocommerce-Price-amount amount\">65.00<span class=\"woocommerce-Price-currencySymbol\" dir=\"auto\">&#x20be;</span></span></del><br><ins><span class=\"woocommerce-Price-amount amount\">52.00<span class=\"woocommerce-Price-currencySymbol\" dir=\"auto\">&#x20be;</span></span></ins>",
+  "categories": [
+   {
+    "id": 89,
+    "name": "იოგის პარალონი",
+    "slug": "%e1%83%98%e1%83%9d%e1%83%92%e1%83%98%e1%83%a1-%e1%83%9e%e1%83%90%e1%83%a0%e1%83%90%e1%83%9a%e1%83%9d%e1%83%9c%e1%83%98",
+    "link": "https://sportmaster.ge/product-category/%e1%83%a4%e1%83%98%e1%83%a2%e1%83%9c%e1%83%94%e1%83%a1%e1%83%98/%e1%83%98%e1%83%9d%e1%83%92%e1%83%98%e1%83%a1-%e1%83%9e%e1%83%90%e1%83%a0%e1%83%90%e1%83%9a%e1%83%9d%e1%83%9c%e1%83%98/"
+   },
+   {
+    "id": 139,
+    "name": "პარალონები",
+    "slug": "%e1%83%9e%e1%83%90%e1%83%a0%e1%83%90%e1%83%9a%e1%83%9d%e1%83%9c%e1%83%94%e1%83%91%e1%83%98-%e1%83%a4%e1%83%98%e1%83%a2%e1%83%9c%e1%83%94%e1%83%a1%e1%83%98",
+    "link": "https://sportmaster.ge/product-category/%e1%83%a4%e1%83%98%e1%83%a2%e1%83%9c%e1%83%94%e1%83%a1%e1%83%98/%e1%83%9e%e1%83%90%e1%83%a0%e1%83%90%e1%83%9a%e1%83%9d%e1%83%9c%e1%83%94%e1%83%91%e1%83%98-%e1%83%a4%e1%83%98%e1%83%a2%e1%83%9c%e1%83%94%e1%83%a1%e1%83%98/"
+   },
+   {
+    "id": 40,
+    "name": "სპორტი",
+    "slug": "%e1%83%a1%e1%83%9e%e1%83%9d%e1%83%a0%e1%83%a2%e1%83%98",
+    "link": "https://sportmaster.ge/product-category/%e1%83%a1%e1%83%9e%e1%83%9d%e1%83%a0%e1%83%a2%e1%83%98/"
+   },
+   {
+    "id": 43,
+    "name": "ფიტნესი",
+    "slug": "%e1%83%a4%e1%83%98%e1%83%a2%e1%83%9c%e1%83%94%e1%83%a1%e1%83%98",
+    "link": "https://sportmaster.ge/product-category/%e1%83%a4%e1%83%98%e1%83%a2%e1%83%9c%e1%83%94%e1%83%a1%e1%83%98/"
+   }
+  ],
+  "tags": [
+   {
+    "id": 305,
+    "name": "პარალონი",
+    "slug": "%e1%83%9e%e1%83%90%e1%83%a0%e1%83%90%e1%83%9a%e1%83%9d%e1%83%9c%e1%83%98",
+    "link": "https://sportmaster.ge/product-tag/%e1%83%9e%e1%83%90%e1%83%a0%e1%83%90%e1%83%9a%e1%83%9d%e1%83%9c%e1%83%98/"
+   },
+   {
+    "id": 546,
+    "name": "სპორტი",
+    "slug": "%e1%83%a1%e1%83%9e%e1%83%9d%e1%83%a0%e1%83%a2%e1%83%98",
+    "link": "https://sportmaster.ge/product-tag/%e1%83%a1%e1%83%9e%e1%83%9d%e1%83%a0%e1%83%a2%e1%83%98/"
+   },
+   {
+    "id": 368,
+    "name": "ფიტნესი",
+    "slug": "%e1%83%a4%e1%83%98%e1%83%a2%e1%83%9c%e1%83%94%e1%83%a1%e1%83%98",
+    "link": "https://sportmaster.ge/product-tag/%e1%83%a4%e1%83%98%e1%83%a2%e1%83%9c%e1%83%94%e1%83%a1%e1%83%98/"
+   }
+  ],
+  "brands": [],
+  "attributes": [
+   {
+    "id": 7,
+    "name": "სპეციფიკაციები",
+    "taxonomy": "pa_specifications",
+    "has_variations": true,
+    "terms": [
+     {
+      "id": 1983,
+      "name": "1-",
+      "slug": "1-3"
+     },
+     {
+      "id": 1984,
+      "name": "2-",
+      "slug": "2-3"
+     },
+     {
+      "id": 1985,
+      "name": "3-",
+      "slug": "3-3"
+     },
+     {
+      "id": 1986,
+      "name": "4-",
+      "slug": "4-4"
+     },
+     {
+      "id": 1989,
+      "name": "5-",
+      "slug": "5-4"
+     },
+     {
+      "id": 1988,
+      "name": "7-",
+      "slug": "7-3"
+     },
+     {
+      "id": 2099,
+      "name": "8-",
+      "slug": "8-3"
+     },
+     {
+      "id": 2476,
+      "name": "ვარდისფერი/ღია ვარდისფერი",
+      "slug": "%e1%83%95%e1%83%90%e1%83%a0%e1%83%93%e1%83%98%e1%83%a1%e1%83%a4%e1%83%94%e1%83%a0%e1%83%98-%e1%83%a6%e1%83%98%e1%83%90-%e1%83%95%e1%83%90%e1%83%a0%e1%83%93%e1%83%98%e1%83%a1%e1%83%a4%e1%83%94%e1%83%a0"
+     },
+     {
+      "id": 2477,
+      "name": "იასამნისფერი/ღია იასამნისფერი",
+      "slug": "%e1%83%98%e1%83%90%e1%83%a1%e1%83%90%e1%83%9b%e1%83%9c%e1%83%98%e1%83%a1%e1%83%a4%e1%83%94%e1%83%a0%e1%83%98-%e1%83%a6%e1%83%98%e1%83%90-%e1%83%98%e1%83%90%e1%83%a1%e1%83%90%e1%83%9b%e1%83%9c%e1%83%98"
+     },
+     {
+      "id": 2474,
+      "name": "ლურჯი ცისფერში",
+      "slug": "%e1%83%9a%e1%83%a3%e1%83%a0%e1%83%af%e1%83%98-%e1%83%aa%e1%83%98%e1%83%a1%e1%83%a4%e1%83%94%e1%83%a0%e1%83%a8%e1%83%98"
+     },
+     {
+      "id": 2563,
+      "name": "მუქი იასამნისფერი",
+      "slug": "%e1%83%9b%e1%83%a3%e1%83%a5%e1%83%98-%e1%83%98%e1%83%90%e1%83%a1%e1%83%90%e1%83%9b%e1%83%9c%e1%83%98%e1%83%a1%e1%83%a4%e1%83%94%e1%83%a0%e1%83%98"
+     },
+     {
+      "id": 2367,
+      "name": "ნარინჯისფერი",
+      "slug": "%e1%83%9c%e1%83%90%e1%83%a0%e1%83%98%e1%83%9c%e1%83%af%e1%83%98%e1%83%a1%e1%83%a4%e1%83%94%e1%83%a0%e1%83%98"
+     },
+     {
+      "id": 2475,
+      "name": "შავი მწვანეში",
+      "slug": "%e1%83%a8%e1%83%90%e1%83%95%e1%83%98-%e1%83%9b%e1%83%ac%e1%83%95%e1%83%90%e1%83%9c%e1%83%94%e1%83%a8%e1%83%98"
+     },
+     {
+      "id": 2564,
+      "name": "შავი წითელში",
+      "slug": "%e1%83%a8%e1%83%90%e1%83%95%e1%83%98-%e1%83%ac%e1%83%98%e1%83%97%e1%83%94%e1%83%9a%e1%83%a8%e1%83%98"
+     }
+    ]
+   }
+  ],
+  "variations": [
+   {
+    "id": 109047,
+    "attributes": [
+     {
+      "name": "სპეციფიკაციები",
+      "value": "%e1%83%9b%e1%83%a3%e1%83%a5%e1%83%98-%e1%83%98%e1%83%90%e1%83%a1%e1%83%90%e1%83%9b%e1%83%9c%e1%83%98%e1%83%a1%e1%83%a4%e1%83%94%e1%83%a0%e1%83%98"
+     }
+    ]
+   },
+   {
+    "id": 109048,
+    "attributes": [
+     {
+      "name": "სპეციფიკაციები",
+      "value": "%e1%83%9c%e1%83%90%e1%83%a0%e1%83%98%e1%83%9c%e1%83%af%e1%83%98%e1%83%a1%e1%83%a4%e1%83%94%e1%83%a0%e1%83%98"
+     }
+    ]
+   },
+   {
+    "id": 109049,
+    "attributes": [
+     {
+      "name": "სპეციფიკაციები",
+      "value": "%e1%83%a8%e1%83%90%e1%83%95%e1%83%98-%e1%83%ac%e1%83%98%e1%83%97%e1%83%94%e1%83%9a%e1%83%a8%e1%83%98"
+     }
+    ]
+   },
+   {
+    "id": 109050,
+    "attributes": [
+     {
+      "name": "სპეციფიკაციები",
+      "value": "%e1%83%95%e1%83%90%e1%83%a0%e1%83%93%e1%83%98%e1%83%a1%e1%83%a4%e1%83%94%e1%83%a0%e1%83%98-%e1%83%a6%e1%83%98%e1%83%90-%e1%83%95%e1%83%90%e1%83%a0%e1%83%93%e1%83%98%e1%83%a1%e1%83%a4%e1%83%94%e1%83%a0"
+     }
+    ]
+   },
+   {
+    "id": 109051,
+    "attributes": [
+     {
+      "name": "სპეციფიკაციები",
+      "value": "%e1%83%98%e1%83%90%e1%83%a1%e1%83%90%e1%83%9b%e1%83%9c%e1%83%98%e1%83%a1%e1%83%a4%e1%83%94%e1%83%a0%e1%83%98-%e1%83%a6%e1%83%98%e1%83%90-%e1%83%98%e1%83%90%e1%83%a1%e1%83%90%e1%83%9b%e1%83%9c%e1%83%98"
+     }
+    ]
+   },
+   {
+    "id": 109052,
+    "attributes": [
+     {
+      "name": "სპეციფიკაციები",
+      "value": "%e1%83%9a%e1%83%a3%e1%83%a0%e1%83%af%e1%83%98-%e1%83%aa%e1%83%98%e1%83%a1%e1%83%a4%e1%83%94%e1%83%a0%e1%83%a8%e1%83%98"
+     }
+    ]
+   },
+   {
+    "id": 109053,
+    "attributes": [
+     {
+      "name": "სპეციფიკაციები",
+      "value": "%e1%83%a8%e1%83%90%e1%83%95%e1%83%98-%e1%83%9b%e1%83%ac%e1%83%95%e1%83%90%e1%83%9c%e1%83%94%e1%83%a8%e1%83%98"
+     }
+    ]
+   }
+  ],
+  "grouped_products": [],
+  "has_options": true,
+  "is_purchasable": true,
+  "is_in_stock": true,
+  "is_on_backorder": false,
+  "low_stock_remaining": null,
+  "stock_availability": {
+   "text": "",
+   "class": "in-stock"
+  },
+  "sold_individually": false,
+  "weight": "0.250",
+  "dimensions": {
+   "length": "",
+   "width": "",
+   "height": ""
+  },
+  "formatted_weight": "0.25 კგ",
+  "formatted_dimensions": "არ არის",
+  "is_password_protected": false,
+  "_links": {
+   "self": [
+    {
+     "href": "https://sportmaster.ge/wp-json/wc/store/v1/products/109046",
+     "targetHints": {
+      "allow": [
+       "GET"
+      ]
+     }
+    }
+   ],
+   "collection": [
+    {
+     "href": "https://sportmaster.ge/wp-json/wc/store/v1/products"
+    }
+   ],
+   "upsells": [
+    {
+     "embeddable": true,
+     "href": "https://sportmaster.ge/wp-json/wc/store/v1/products?include=33866,100780,6281,102212,28035,27420,27968,21252,17466,17862"
+    }
+   ],
+   "related": [
+    {
+     "embeddable": true,
+     "href": "https://sportmaster.ge/wp-json/wc/store/v1/products?related=109046&per_page=10"
+    }
+   ]
+  }
+ },
+ {
+  "id": 108892,
+  "name": "3 წინააღმდეგობის ჟგუტების ნაკრები ფიტნეს ჟგუტი რეზინა კუნთების ესპანდერი",
+  "slug": "3-%e1%83%ac%e1%83%98%e1%83%9c%e1%83%90%e1%83%90%e1%83%a6%e1%83%9b%e1%83%93%e1%83%94%e1%83%92%e1%83%9d%e1%83%91%e1%83%98%e1%83%a1-%e1%83%9f%e1%83%92%e1%83%a3%e1%83%a2%e1%83%94%e1%83%91%e1%83%98",
+  "parent": 0,
+  "type": "simple",
+  "variation": "",
+  "permalink": "https://sportmaster.ge/product/3-%e1%83%ac%e1%83%98%e1%83%9c%e1%83%90%e1%83%90%e1%83%a6%e1%83%9b%e1%83%93%e1%83%94%e1%83%92%e1%83%9d%e1%83%91%e1%83%98%e1%83%a1-%e1%83%9f%e1%83%92%e1%83%a3%e1%83%a2%e1%83%94%e1%83%91%e1%83%98/",
+  "sku": "sp2032/3PC",
+  "on_sale": false,
+  "prices": {
+   "price": "5900",
+   "regular_price": "5900",
+   "sale_price": "5900",
+   "price_range": null,
+   "currency_code": "GEL",
+   "currency_symbol": "₾",
+   "currency_minor_unit": 2,
+   "currency_decimal_separator": ".",
+   "currency_thousand_separator": ",",
+   "currency_prefix": "",
+   "currency_suffix": "₾"
+  },
+  "price_html": "<span class=\"woocommerce-Price-amount amount\">59.00<span class=\"woocommerce-Price-currencySymbol\" dir=\"auto\">&#x20be;</span></span>",
+  "categories": [
+   {
+    "id": 132,
+    "name": "მინი ტრენაჟორი",
+    "slug": "%e1%83%9b%e1%83%98%e1%83%9c%e1%83%98-%e1%83%a2%e1%83%a0%e1%83%94%e1%83%9c%e1%83%90%e1%83%9f%e1%83%9d%e1%83%a0%e1%83%98",
+    "link": "https://sportmaster.ge/product-category/%e1%83%a4%e1%83%98%e1%83%a2%e1%83%9c%e1%83%94%e1%83%a1%e1%83%98/%e1%83%9b%e1%83%98%e1%83%9c%e1%83%98-%e1%83%a2%e1%83%a0%e1%83%94%e1%83%9c%e1%83%90%e1%83%9f%e1%83%9d%e1%83%a0%e1%83%98/"
+   },
+   {
+    "id": 43,
+    "name": "ფიტნესი",
+    "slug": "%e1%83%a4%e1%83%98%e1%83%a2%e1%83%9c%e1%83%94%e1%83%a1%e1%83%98",
+    "link": "https://sportmaster.ge/product-category/%e1%83%a4%e1%83%98%e1%83%a2%e1%83%9c%e1%83%94%e1%83%a1%e1%83%98/"
+   }
+  ],
+  "tags": [
+   {
+    "id": 368,
+    "name": "ფიტნესი",
+    "slug": "%e1%83%a4%e1%83%98%e1%83%a2%e1%83%9c%e1%83%94%e1%83%a1%e1%83%98",
+    "link": "https://sportmaster.ge/product-tag/%e1%83%a4%e1%83%98%e1%83%a2%e1%83%9c%e1%83%94%e1%83%a1%e1%83%98/"
+   },
+   {
+    "id": 1444,
+    "name": "ფიტნესის ჟგუტი",
+    "slug": "%e1%83%a4%e1%83%98%e1%83%a2%e1%83%9c%e1%83%94%e1%83%a1%e1%83%98%e1%83%a1-%e1%83%9f%e1%83%92%e1%83%a3%e1%83%a2%e1%83%98",
+    "link": "https://sportmaster.ge/product-tag/%e1%83%a4%e1%83%98%e1%83%a2%e1%83%9c%e1%83%94%e1%83%a1%e1%83%98%e1%83%a1-%e1%83%9f%e1%83%92%e1%83%a3%e1%83%a2%e1%83%98/"
+   }
+  ],
+  "brands": [],
+  "attributes": [],
+  "variations": [],
+  "grouped_products": [],
+  "has_options": false,
+  "is_purchasable": true,
+  "is_in_stock": false,
+  "is_on_backorder": false,
+  "low_stock_remaining": 0,
+  "stock_availability": {
+   "text": "<span>არ არის მარაგში</span>",
+   "class": "out-of-stock wd-style-bordered"
+  },
+  "sold_individually": false,
+  "weight": "0.300",
+  "dimensions": {
+   "length": "",
+   "width": "",
+   "height": ""
+  },
+  "formatted_weight": "0.3 კგ",
+  "formatted_dimensions": "არ არის",
+  "is_password_protected": false,
+  "_links": {
+   "self": [
+    {
+     "href": "https://sportmaster.ge/wp-json/wc/store/v1/products/108892",
+     "targetHints": {
+      "allow": [
+       "GET"
+      ]
+     }
+    }
+   ],
+   "collection": [
+    {
+     "href": "https://sportmaster.ge/wp-json/wc/store/v1/products"
+    }
+   ],
+   "related": [
+    {
+     "embeddable": true,
+     "href": "https://sportmaster.ge/wp-json/wc/store/v1/products?related=108892&per_page=10"
+    }
+   ]
+  }
+ },
+ {
+  "id": 109096,
+  "name": "ზამთრის საძილე ტომარა , სალაშქტრო ტომრები ცივ ამინდში Army Green – EXTREME −30,7°C",
+  "slug": "%e1%83%96%e1%83%90%e1%83%9b%e1%83%97%e1%83%a0%e1%83%98%e1%83%a1-%e1%83%a1%e1%83%90%e1%83%ab%e1%83%98%e1%83%9a%e1%83%94-%e1%83%a2%e1%83%9d%e1%83%9b%e1%83%90%e1%83%a0%e1%83%90-%e1%83%a1%e1%83%90",
+  "parent": 0,
+  "type": "simple",
+  "variation": "",
+  "permalink": "https://sportmaster.ge/product/%e1%83%96%e1%83%90%e1%83%9b%e1%83%97%e1%83%a0%e1%83%98%e1%83%a1-%e1%83%a1%e1%83%90%e1%83%ab%e1%83%98%e1%83%9a%e1%83%94-%e1%83%a2%e1%83%9d%e1%83%9b%e1%83%90%e1%83%a0%e1%83%90-%e1%83%a1%e1%83%90/",
+  "sku": "sp3131",
+  "on_sale": false,
+  "prices": {
+   "price": "27800",
+   "regular_price": "27800",
+   "sale_price": "27800",
+   "price_range": null,
+   "currency_code": "GEL",
+   "currency_symbol": "₾",
+   "currency_minor_unit": 2,
+   "currency_decimal_separator": ".",
+   "currency_thousand_separator": ",",
+   "currency_prefix": "",
+   "currency_suffix": "₾"
+  },
+  "price_html": "<span class=\"woocommerce-Price-amount amount\">278.00<span class=\"woocommerce-Price-currencySymbol\" dir=\"auto\">&#x20be;</span></span>",
+  "categories": [
+   {
+    "id": 38,
+    "name": "სალაშქრო",
+    "slug": "%e1%83%a1%e1%83%90%e1%83%9a%e1%83%90%e1%83%a8%e1%83%a5%e1%83%a0%e1%83%9d",
+    "link": "https://sportmaster.ge/product-category/%e1%83%a1%e1%83%90%e1%83%9a%e1%83%90%e1%83%a8%e1%83%a5%e1%83%a0%e1%83%9d/"
+   },
+   {
+    "id": 81,
+    "name": "საძილე ტომრები",
+    "slug": "%e1%83%a1%e1%83%90%e1%83%ab%e1%83%98%e1%83%9a%e1%83%94-%e1%83%a2%e1%83%9d%e1%83%9b%e1%83%a0%e1%83%94%e1%83%91%e1%83%98",
+    "link": "https://sportmaster.ge/product-category/%e1%83%a1%e1%83%90%e1%83%9a%e1%83%90%e1%83%a8%e1%83%a5%e1%83%a0%e1%83%9d/%e1%83%a1%e1%83%90%e1%83%ab%e1%83%98%e1%83%9a%e1%83%94-%e1%83%a2%e1%83%9d%e1%83%9b%e1%83%a0%e1%83%94%e1%83%91%e1%83%98/"
+   }
+  ],
+  "tags": [
+   {
+    "id": 1953,
+    "name": "სალაშქრო",
+    "slug": "%e1%83%a1%e1%83%90%e1%83%9a%e1%83%90%e1%83%a8%e1%83%a5%e1%83%a0%e1%83%9d",
+    "link": "https://sportmaster.ge/product-tag/%e1%83%a1%e1%83%90%e1%83%9a%e1%83%90%e1%83%a8%e1%83%a5%e1%83%a0%e1%83%9d/"
+   },
+   {
+    "id": 2186,
+    "name": "სალაშქრო აქსესუარები",
+    "slug": "%e1%83%a1%e1%83%90%e1%83%9a%e1%83%90%e1%83%a8%e1%83%a5%e1%83%a0%e1%83%9d-%e1%83%90%e1%83%a5%e1%83%a1%e1%83%94%e1%83%a1%e1%83%a3%e1%83%90%e1%83%a0%e1%83%94%e1%83%91%e1%83%98",
+    "link": "https://sportmaster.ge/product-tag/%e1%83%a1%e1%83%90%e1%83%9a%e1%83%90%e1%83%a8%e1%83%a5%e1%83%a0%e1%83%9d-%e1%83%90%e1%83%a5%e1%83%a1%e1%83%94%e1%83%a1%e1%83%a3%e1%83%90%e1%83%a0%e1%83%94%e1%83%91%e1%83%98/"
+   },
+   {
+    "id": 2334,
+    "name": "სალაშქრო აქსესუარი",
+    "slug": "%e1%83%a1%e1%83%90%e1%83%9a%e1%83%90%e1%83%a8%e1%83%a5%e1%83%a0%e1%83%9d-%e1%83%90%e1%83%a5%e1%83%a1%e1%83%94%e1%83%a1%e1%83%a3%e1%83%90%e1%83%a0%e1%83%98",
+    "link": "https://sportmaster.ge/product-tag/%e1%83%a1%e1%83%90%e1%83%9a%e1%83%90%e1%83%a8%e1%83%a5%e1%83%a0%e1%83%9d-%e1%83%90%e1%83%a5%e1%83%a1%e1%83%94%e1%83%a1%e1%83%a3%e1%83%90%e1%83%a0%e1%83%98/"
+   },
+   {
+    "id": 434,
+    "name": "საძილე ტომარა",
+    "slug": "%e1%83%a1%e1%83%90%e1%83%ab%e1%83%98%e1%83%9a%e1%83%94-%e1%83%a2%e1%83%9d%e1%83%9b%e1%83%90%e1%83%a0%e1%83%90",
+    "link": "https://sportmaster.ge/product-tag/%e1%83%a1%e1%83%90%e1%83%ab%e1%83%98%e1%83%9a%e1%83%94-%e1%83%a2%e1%83%9d%e1%83%9b%e1%83%90%e1%83%a0%e1%83%90/"
+   }
+  ],
+  "brands": [],
+  "attributes": [],
+  "variations": [],
+  "grouped_products": [],
+  "has_options": false,
+  "is_purchasable": true,
+  "is_in_stock": true,
+  "is_on_backorder": false,
+  "low_stock_remaining": null,
+  "stock_availability": {
+   "text": "<span>376 საწყობშია</span>",
+   "class": "in-stock wd-style-bordered"
+  },
+  "sold_individually": false,
+  "weight": "3",
+  "dimensions": {
+   "length": "",
+   "width": "",
+   "height": ""
+  },
+  "formatted_weight": "3 კგ",
+  "formatted_dimensions": "არ არის",
+  "is_password_protected": false,
+  "_links": {
+   "self": [
+    {
+     "href": "https://sportmaster.ge/wp-json/wc/store/v1/products/109096",
+     "targetHints": {
+      "allow": [
+       "GET"
+      ]
+     }
+    }
+   ],
+   "collection": [
+    {
+     "href": "https://sportmaster.ge/wp-json/wc/store/v1/products"
+    }
+   ],
+   "related": [
+    {
+     "embeddable": true,
+     "href": "https://sportmaster.ge/wp-json/wc/store/v1/products?related=109096&per_page=10"
+    }
+   ]
+  }
+ }
+]

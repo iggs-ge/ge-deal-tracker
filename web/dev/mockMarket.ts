@@ -124,6 +124,7 @@ export function createMarket(context: MarketContext) {
     return {
       query, product: inside.length === 1 ? summary(inside[0].spec) : null, listingCount: items.length, pricedCount: items.filter((l) => l.priceGel !== null).length, judgedCount: items.filter((l) => l.valuation?.marketPriceGel != null).length,
       emptyReason: items.length > 0 ? null : place.listingCount > 0 ? 'nothingFound' : place.sites.every((s) => !usable(s)) ? 'siteStopped' : 'notReadYet',
+      withoutWordsCount: items.length > 0 || !query.filters.title ? 0 : matches({ ...query, filters: { ...query.filters, title: {} } }).length,
       notEnoughReason: items.length === 0 || price ? null : inside.length > 1 ? 'tooDifferent' : inside.length === 0 ? 'notAlike' : only!.notEnoughReason,
       sites: place.sites, lastNewListingAt: place.lastNewListingAt, normalPrice: price, mostToPayGel: price && !price.perM2 && priced ? Math.floor(price.lowGel * 0.086) * 10 : null,
       groups: inside.map(({ spec, n }) => ({ ...marketGroup(spec), listingCount: n })),
@@ -147,13 +148,14 @@ export function createMarket(context: MarketContext) {
       const here = best(items.filter((l) => l.groupId === spec.id))
       const bestListing = here.goodDeals[0] ?? here.checkFirst[0]
       return {
-        product: summary(spec), size: sizeOf(spec.code), goodDealCount: here.goodDeals.length, checkFirstCount: here.checkFirst.length, typicalReturnPct: bestListing.valuation!.roiPct, moneyNeededGel: bestListing.valuation!.totalCostGel ?? bestListing.priceGel,
+        product: summary(spec), size: sizeOf(spec.code), goodDealCount: here.goodDeals.length, checkFirstCount: here.checkFirst.length, costsSet: bestListing.valuation!.costsSet, typicalReturnPct: bestListing.valuation!.roiPct, moneyNeededGel: bestListing.valuation!.totalCostGel ?? bestListing.priceGel,
         resaleTime: marketGroup(spec).resaleTime, confidence: bestListing.valuation!.confidence, score: bestListing.valuation!.score?.value ?? 0, bestListing,
       }
     })
     const prices = inPlace.flatMap((l) => l.priceGel ?? [])
     return {
       goodDeals: goodDeals.slice(0, 5), goodDealsTotal: goodDeals.length, checkFirst: checkFirst.slice(0, 5), checkFirstTotal: checkFirst.length, products: products.toSorted((a, b) => b.score - a.score), productsTotal: products.length,
+      aboveBudget: best(inPlace.filter((l) => !items.includes(l))).goodDeals.length + best(inPlace.filter((l) => !items.includes(l))).checkFirst.length,
       lowestPriceGel: prices.length ? Math.min(...prices) : null, lastNewListingAt: listings.map((l) => l.firstSeen).toSorted().at(-1) ?? null, canReadAnySite: sources.some((s) => s.categories.length > 0 && s.health !== 'blocked' && s.health !== 'off'),
     }
   }
@@ -300,7 +302,7 @@ export function createMarket(context: MarketContext) {
       }
       case 'POST live-checks': {
         if (id === 'estimate') return ok(estimate(body as ProductQuery))
-        if (!id) return estimate((body as LiveCheckInputDto).query).pages === 0 ? problem(409, 'No site can be read now.') : { status: 201, body: startCheck(body as LiveCheckInputDto) }
+        if (!id) return estimate((body as LiveCheckInputDto).query).pages === 0 ? problem(409, 'No site can be read for this now.', undefined, 'noSite') : { status: 201, body: startCheck(body as LiveCheckInputDto) }
         const check = liveChecks.find((x) => x.id === Number(id))
         if (!check) return missing
         if (action === 'stop') return ok(finish(check, 'stopped'))

@@ -22,6 +22,22 @@ public static class SourceCodes
     // Official sources of evidence. They have no listings (docs/TECHNICAL.md, section 7.9).
     public const string Geostat = "geostat";
     public const string Nhtsa = "nhtsa";
+    // Shops with new goods (docs/TECHNICAL_SHOPS.md, section 9).
+    public const string Ekalata = "ekalata";
+    public const string Nabiji = "2nabiji";
+    public const string Dressup = "dressup";
+    public const string Europroduct = "europroduct";
+    public const string Zgapari = "zgapari";
+    public const string Domino = "domino";
+    public const string Gorgia = "gorgia";
+    public const string Pricechek = "pricechek";
+    public const string Topsport = "topsport";
+    public const string Biblusi = "biblusi";
+    public const string Alta = "alta";
+    public const string Babyhouse = "babyhouse";
+    public const string Breezy = "breezy";
+
+    public static readonly string[] Shops = [Ekalata, Nabiji, Dressup, Europroduct, Zgapari, Domino, Gorgia, Pricechek, Topsport, Biblusi, Alta, Babyhouse, Breezy];
 
     /// <summary>Sites that can be asked for one listing. On the others only a complete sweep finds out what is gone.</summary>
     public static readonly string[] WithDirectChecks = [MyAuto];
@@ -34,14 +50,26 @@ public enum DealType { Sale, Rent, Unknown }
 public enum SellerType { Private, Dealer, Unknown }
 public enum SnapshotReason { First, Change, Heartbeat }
 
-/// <summary>Catalog runs are recorded only when the site refused. Rotation reads the whole market, LiveCheck is "Check now".</summary>
-public enum RunKind { Focus, Sweep, Check, Rates, Catalog, Rotation, LiveCheck, Evidence }
+/// <summary>Catalog runs are recorded only when the site refused. Rotation reads the whole market, LiveCheck is "Check now".
+/// Import is "Save this page": the user's own save, which asks the site nothing. Shop reads new goods.</summary>
+public enum RunKind { Focus, Sweep, Check, Rates, Catalog, Rotation, LiveCheck, Evidence, Import, Shop, Robots }
 public enum RunStatus { Running, Ok, Partial, Failed, Blocked, Interrupted }
 /// <summary>DailyLimit: the source has no pages left today.</summary>
 public enum StopReason { EndOfResults, UnchangedRun, PageCap, Error, Blocked, Interrupted, DailyLimit }
 
-/// <summary>Why a source is stopped: it refused us, or it asked us to slow down. Both wait for the user.</summary>
-public enum StopKind { Refused, RateLimited }
+/// <summary>Why a source is stopped: it refused us, it asked us to slow down, or its robots.txt does not allow our reading. All wait for the user.</summary>
+public enum StopKind { Refused, RateLimited, Forbidden }
+
+/// <summary>
+/// Why a shop needs a look (docs/PLAN_MARKET.md, section 4.6). WrongPrices: half of its prices changed by the same 10 or 100. NoPrices: most of them are gone, or in
+/// another currency. OtherThings: its numbers mean other goods now. FewCards: fewer than half of the last round. SoldOut: hardly anything is in stock.
+/// PageChanged: no goods can be found on it. NoAnswer: it says nothing, and after <see cref="Entities.Source.ClosedAfterDays"/> days it is probably closed.
+/// These two are never stored: Stopped, it refused or its rules changed. ReadRules: it waits until the customer has read its rules.
+/// </summary>
+public enum SiteTrouble { WrongPrices, NoPrices, OtherThings, FewCards, SoldOut, PageChanged, NoAnswer, Stopped, ReadRules }
+
+/// <summary>What the customer said after reading the rules of a shop.</summary>
+public enum RulesAnswer { Read, Forbidden, NotSure }
 
 /// <summary>Why a number is or is not available.</summary>
 public enum DataState { Ok, NotEnoughData, Collecting }
@@ -90,6 +118,8 @@ public enum WarningCode
     AlikeByTitle,
     /// <summary>The ad does not say something that decides the price: the storage of a phone, the customs status of a car.</summary>
     DetailNotSaid,
+    /// <summary>Cars: the saved page does not say on which side the wheel is. Those with the wheel on the right cost less.</summary>
+    WheelNotSaid,
     FirstFloor, LastFloor,
     UnknownMileage,
 }
@@ -109,5 +139,5 @@ public enum RuleSignal
 }
 public enum AlertChannel { App, Telegram }
 public enum DealStatus { New, Seen, Dismissed }
-public enum AlertKind { Deal, Health }
+public enum AlertKind { Deal, Health, ShopPrice }
 public enum AlertStatus { Sent, NotSent, Failed }

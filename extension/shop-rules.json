@@ -1,0 +1,6 @@
+{
+  "forbidden": ["kiabi.ge", "petfood.ge", "psp.ge", "gpc.ge", "bigdeal.ge", "wissol.ge", "carrefour.ge", "veli.store", "extra.ge", "amboli.ge"],
+  "refused": ["superstore.ge", "shop.aversi.ge", "gulf.ge", "referenceprice.moh.gov.ge"],
+  "privateUse": ["jysk.ge", "lcwaikiki.ge", "voulez-vous.ge"],
+  "secondHand": ["myauto.ge", "mymarket.ge", "myparts.ge", "myhome.ge", "ss.ge", "autopapa.ge", "gancxadebebi.ge"]
+}

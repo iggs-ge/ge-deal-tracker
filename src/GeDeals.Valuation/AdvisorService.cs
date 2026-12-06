@@ -11,9 +11,6 @@ namespace GeDeals.Valuation;
 
 internal sealed class AdvisorService(AppDbContext db, TimeProvider clock) : IAdvisorService
 {
-    /// <summary>Fields whose fixed values are part of group names, in English.</summary>
-    private static readonly string[] NamedFields = ["propertyType", "fuel", "gearbox", "condition"];
-
     public Task<BuyPlanDto?> GetBuyPlanAsync(long listingId, CancellationToken ct) => BuyPlans.ForListingAsync(db, listingId, null, clock.GetUtcNow(), ct);
 
     public async Task<IReadOnlyList<ListingSummaryDto>> GetComparablesAsync(long listingId, int take, CancellationToken ct)
@@ -32,14 +29,11 @@ internal sealed class AdvisorService(AppDbContext db, TimeProvider clock) : IAdv
         var query = db.ProductGroups.AsNoTracking().Where(g => (category == null || g.Category == category) && db.Listings.Any(x => x.GroupId == g.Id));
         if (!string.IsNullOrWhiteSpace(search))
         {
-            var text = search.Trim().ToLowerInvariant();
-            List<string> texts =
-            [
-                text,
-                .. CategoryCatalog.All.SelectMany(c => c.Fields).Where(f => NamedFields.Contains(f.Key)).SelectMany(f => f.Options ?? [])
-                    .Where(o => o.LabelKa.Contains(text)).Select(o => o.Value.Replace('_', ' ')).Distinct(),
-            ];
-            query = query.Where(g => texts.Any(t => g.Name.ToLower().Contains(t)));
+            // Word by word and in plain letters: the stored names have the places as the Georgian sites write them, the customer sees them in Latin letters.
+            var words = Grouping.Words(search).Split(' ').Select(WordAndItsMeaning).ToList();
+            var names = await query.Select(g => new { g.Id, g.Name }).ToListAsync(ct);
+            var found = names.Where(g => Grouping.Words(g.Name) is var name && words.All(forms => forms.Any(f => f != "" && name.Contains(f)))).Select(g => g.Id).ToList();
+            query = query.Where(g => found.Contains(g.Id));
         }
         var settings = await db.GetSettingsAsync(ct);
         var total = await query.CountAsync(ct);
@@ -55,6 +49,11 @@ internal sealed class AdvisorService(AppDbContext db, TimeProvider clock) : IAdv
         var families = await db.FamiliesAsync(items.Select(x => x.Group), clock.GetUtcNow(), settings, ct);
         return new PagedDto<MarketGroupDto>([.. items.Select(x => GroupDto(x.Group, x.Latest, counts, families[x.Group.FamilyKey], settings))], total, page, pageSize);
     }
+
+    /// <summary>"ჰიბრიდი" is "hybrid" in a name. One or two letters mean nothing.</summary>
+    private static string[] WordAndItsMeaning(string word) =>
+        [word, .. CategoryCatalog.All.SelectMany(c => c.Fields).SelectMany(f => f.Options ?? []).Where(o => word.Length > 2 && Grouping.Words(o.Georgian).Contains(word))
+            .SelectMany(o => new[] { Grouping.Words(o.Label), Grouping.Words(o.Value) }).Distinct()];
 
     public async Task<MarketGroupDetailDto?> GetMarketGroupAsync(int groupId, int days, CancellationToken ct)
     {

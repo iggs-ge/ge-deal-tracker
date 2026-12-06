@@ -100,6 +100,21 @@ Read on 2026-12-03 unless another day is given. "Not found" means nobody saw ter
 | NBG | Not noted | Not found | The exchange rates are a public JSON address of the National Bank |
 | NHTSA vPIC | https://vpic.nhtsa.dot.gov/robots.txt answers 404 | https://vpic.nhtsa.dot.gov/api/ | The page documents the service for programs and says that their use is "controlled by an automated traffic rate control mechanism". The app asks at most 20 times a day |
 
+## Terms about saving listings for yourself (2026-12-03, for "Save this page")
+
+Method: web search in Georgian and English, and pages of third parties. **No page of the marketplaces was opened.** What is said below about their terms was seen only as short parts in the answers of the search, so it is incomplete and (unverified). "Not found" means that we did not see a rule, not that there is none.
+
+| Site | Found | About copying or saving for personal use | Decision |
+|---|---|---|---|
+| myauto.ge | Rules of use exist (search result `myauto.ge/en/rules`). Parts seen: visiting the site means agreeing to them, the company may end any ad, and may block an IP address after a violation | Not found | Build for personal use |
+| mymarket.ge, myparts.ge, myhome.ge | Common terms of TNET for its platforms, myauto.ge too (search result `auth.tnet.ge/en/rules`). A ban on "use or duplication without the prior written consent" was seen, but the search says that it stands in the part about **tkt.ge** and its materials | Not found for these sites | Build for personal use |
+| ss.ge | A help page that points to terms and to rules for ads (search result `ss.ge/ka/home/help`). Only rules for people who place ads were seen | Not found | Build for personal use |
+| autopapa.ge | Read on the same day, see "Permission" above. No terms for the website | No ban found | Build for personal use |
+
+No search result clearly forbids a person to save facts of listings for their own use. So all are built, and **the interface tells the user to read the terms first**. If the user finds a ban there, that site is taken out of the list of the extension and of the app.
+
+**Law, only as background and no legal advice.** The Georgian law on copyright and neighbouring rights protects the maker of a database ([WIPO Lex, Georgian text](https://www.wipo.int/wipolex/en/text/481332), read with a summarising tool, not by a lawyer). As we understand it: a lawful user of a public database may take out insubstantial parts (article 55), repeated or systematic taking of such parts is not allowed when it unreasonably harms the maker (article 54), and the exception for private copies does not cover electronic databases (articles 21 and 56). So the design stays with the facts of a few pages that a person looks at, and nothing is built that pages on, repeats or collects for others.
+
 ## How they were switched on
 
 Both met the rule for "on by default" (robots.txt allows the pages, the readable terms do not forbid it, plain requests worked), so they are sources of the app since 2026-12-03, with 30 pages a day and 3 s between requests. **autopapa.ge no longer meets it since it refused the app.**

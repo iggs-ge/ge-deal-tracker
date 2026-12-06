@@ -1,0 +1,456 @@
+[
+ {
+  "id": 7164,
+  "name": "Газовый генератор PRAMAC GGW70G, 70 кВА",
+  "slug": "gazovyi-generator-pramac-ggw70g-70-kva",
+  "parent": 0,
+  "type": "simple",
+  "variation": "",
+  "permalink": "https://bastion.ge/product/gazovyi-generator-pramac-ggw70g-70-kva/",
+  "sku": "GGW70G",
+  "on_sale": false,
+  "prices": {
+   "price": "12710700",
+   "regular_price": "12710700",
+   "sale_price": "12710700",
+   "price_range": null,
+   "currency_code": "GEL",
+   "currency_symbol": "₾",
+   "currency_minor_unit": 2,
+   "currency_decimal_separator": ".",
+   "currency_thousand_separator": ",",
+   "currency_prefix": "₾ ",
+   "currency_suffix": ""
+  },
+  "average_rating": "0",
+  "review_count": 0,
+  "categories": [
+   {
+    "id": 191,
+    "name": "Газовые электрогенераторы",
+    "slug": "gasgenerators",
+    "link": "https://bastion.ge/product-category/electrogenerators/gasgenerators/"
+   }
+  ],
+  "tags": [
+   {
+    "id": 2095,
+    "name": "GGW70G",
+    "slug": "ggw70g",
+    "link": "https://bastion.ge/product-tag/ggw70g/"
+   },
+   {
+    "id": 331,
+    "name": "газовый генератор",
+    "slug": "gazovyi-generator",
+    "link": "https://bastion.ge/product-tag/gazovyi-generator/"
+   },
+   {
+    "id": 2093,
+    "name": "генератор PRAMAC",
+    "slug": "generator-pramac",
+    "link": "https://bastion.ge/product-tag/generator-pramac/"
+   }
+  ],
+  "brands": [
+   {
+    "id": 1102,
+    "name": "PRAMAC",
+    "slug": "pramac",
+    "link": "https://bastion.ge/product_brand/pramac/"
+   }
+  ],
+  "attributes": [],
+  "variations": [],
+  "grouped_products": [],
+  "has_options": false,
+  "is_purchasable": true,
+  "is_in_stock": true,
+  "is_on_backorder": false,
+  "low_stock_remaining": null,
+  "stock_availability": {
+   "text": "",
+   "class": "in-stock"
+  },
+  "sold_individually": false,
+  "weight": "",
+  "dimensions": {
+   "length": "",
+   "width": "",
+   "height": ""
+  },
+  "formatted_weight": "Н/Д",
+  "formatted_dimensions": "Н/Д",
+  "is_password_protected": false
+ },
+ {
+  "id": 7180,
+  "name": "Газовый генератор PRAMAC GGW625G, 625 кВА",
+  "slug": "gazovyi-generator-pramac-ggw625g-625-kva",
+  "parent": 0,
+  "type": "simple",
+  "variation": "",
+  "permalink": "https://bastion.ge/product/gazovyi-generator-pramac-ggw625g-625-kva/",
+  "sku": "GGW625G",
+  "on_sale": false,
+  "prices": {
+   "price": "110159400",
+   "regular_price": "110159400",
+   "sale_price": "110159400",
+   "price_range": null,
+   "currency_code": "GEL",
+   "currency_symbol": "₾",
+   "currency_minor_unit": 2,
+   "currency_decimal_separator": ".",
+   "currency_thousand_separator": ",",
+   "currency_prefix": "₾ ",
+   "currency_suffix": ""
+  },
+  "average_rating": "0",
+  "review_count": 0,
+  "categories": [
+   {
+    "id": 191,
+    "name": "Газовые электрогенераторы",
+    "slug": "gasgenerators",
+    "link": "https://bastion.ge/product-category/electrogenerators/gasgenerators/"
+   }
+  ],
+  "tags": [
+   {
+    "id": 2123,
+    "name": "GGW625G",
+    "slug": "ggw625g",
+    "link": "https://bastion.ge/product-tag/ggw625g/"
+   },
+   {
+    "id": 331,
+    "name": "газовый генератор",
+    "slug": "gazovyi-generator",
+    "link": "https://bastion.ge/product-tag/gazovyi-generator/"
+   },
+   {
+    "id": 2093,
+    "name": "генератор PRAMAC",
+    "slug": "generator-pramac",
+    "link": "https://bastion.ge/product-tag/generator-pramac/"
+   }
+  ],
+  "brands": [
+   {
+    "id": 1102,
+    "name": "PRAMAC",
+    "slug": "pramac",
+    "link": "https://bastion.ge/product_brand/pramac/"
+   }
+  ],
+  "attributes": [],
+  "variations": [],
+  "grouped_products": [],
+  "has_options": false,
+  "is_purchasable": true,
+  "is_in_stock": true,
+  "is_on_backorder": false,
+  "low_stock_remaining": null,
+  "stock_availability": {
+   "text": "",
+   "class": "in-stock"
+  },
+  "sold_individually": false,
+  "weight": "",
+  "dimensions": {
+   "length": "",
+   "width": "",
+   "height": ""
+  },
+  "formatted_weight": "Н/Д",
+  "formatted_dimensions": "Н/Д",
+  "is_password_protected": false
+ },
+ {
+  "id": 7179,
+  "name": "Газовый генератор PRAMAC GGW500G, 500 кВА",
+  "slug": "gazovyi-generator-pramac-ggw500g-500-kva",
+  "parent": 0,
+  "type": "simple",
+  "variation": "",
+  "permalink": "https://bastion.ge/product/gazovyi-generator-pramac-ggw500g-500-kva/",
+  "sku": "GGW500G",
+  "on_sale": false,
+  "prices": {
+   "price": "83325700",
+   "regular_price": "83325700",
+   "sale_price": "83325700",
+   "price_range": null,
+   "currency_code": "GEL",
+   "currency_symbol": "₾",
+   "currency_minor_unit": 2,
+   "currency_decimal_separator": ".",
+   "currency_thousand_separator": ",",
+   "currency_prefix": "₾ ",
+   "currency_suffix": ""
+  },
+  "average_rating": "0",
+  "review_count": 0,
+  "categories": [
+   {
+    "id": 191,
+    "name": "Газовые электрогенераторы",
+    "slug": "gasgenerators",
+    "link": "https://bastion.ge/product-category/electrogenerators/gasgenerators/"
+   }
+  ],
+  "tags": [
+   {
+    "id": 2121,
+    "name": "GGW500G",
+    "slug": "ggw500g",
+    "link": "https://bastion.ge/product-tag/ggw500g/"
+   },
+   {
+    "id": 331,
+    "name": "газовый генератор",
+    "slug": "gazovyi-generator",
+    "link": "https://bastion.ge/product-tag/gazovyi-generator/"
+   },
+   {
+    "id": 2093,
+    "name": "генератор PRAMAC",
+    "slug": "generator-pramac",
+    "link": "https://bastion.ge/product-tag/generator-pramac/"
+   }
+  ],
+  "brands": [
+   {
+    "id": 1102,
+    "name": "PRAMAC",
+    "slug": "pramac",
+    "link": "https://bastion.ge/product_brand/pramac/"
+   }
+  ],
+  "attributes": [],
+  "variations": [],
+  "grouped_products": [],
+  "has_options": false,
+  "is_purchasable": true,
+  "is_in_stock": true,
+  "is_on_backorder": false,
+  "low_stock_remaining": null,
+  "stock_availability": {
+   "text": "",
+   "class": "in-stock"
+  },
+  "sold_individually": false,
+  "weight": "",
+  "dimensions": {
+   "length": "",
+   "width": "",
+   "height": ""
+  },
+  "formatted_weight": "Н/Д",
+  "formatted_dimensions": "Н/Д",
+  "is_password_protected": false
+ },
+ {
+  "id": 1332,
+  "name": "Газовый генератор GENERAC QT27",
+  "slug": "gazovyi-elektrogenerator-generac-qt27",
+  "parent": 0,
+  "type": "simple",
+  "variation": "",
+  "permalink": "https://bastion.ge/product/gazovyi-elektrogenerator-generac-qt27/",
+  "sku": "",
+  "on_sale": true,
+  "prices": {
+   "price": "6670000",
+   "regular_price": "6682500",
+   "sale_price": "6670000",
+   "price_range": null,
+   "currency_code": "GEL",
+   "currency_symbol": "₾",
+   "currency_minor_unit": 2,
+   "currency_decimal_separator": ".",
+   "currency_thousand_separator": ",",
+   "currency_prefix": "₾ ",
+   "currency_suffix": ""
+  },
+  "average_rating": "0",
+  "review_count": 0,
+  "categories": [
+   {
+    "id": 191,
+    "name": "Газовые электрогенераторы",
+    "slug": "gasgenerators",
+    "link": "https://bastion.ge/product-category/electrogenerators/gasgenerators/"
+   }
+  ],
+  "tags": [
+   {
+    "id": 331,
+    "name": "газовый генератор",
+    "slug": "gazovyi-generator",
+    "link": "https://bastion.ge/product-tag/gazovyi-generator/"
+   },
+   {
+    "id": 329,
+    "name": "генератор",
+    "slug": "generator",
+    "link": "https://bastion.ge/product-tag/generator/"
+   },
+   {
+    "id": 330,
+    "name": "электрогенератор",
+    "slug": "elektrogenerator",
+    "link": "https://bastion.ge/product-tag/elektrogenerator/"
+   }
+  ],
+  "brands": [
+   {
+    "id": 263,
+    "name": "GENERAC",
+    "slug": "generac",
+    "link": "https://bastion.ge/product_brand/generac/"
+   }
+  ],
+  "attributes": [
+   {
+    "id": 25,
+    "name": "Тип генератора",
+    "taxonomy": "pa_tipe_generator",
+    "has_variations": false,
+    "terms": [
+     {
+      "id": 192,
+      "name": "Газовые электрогенераторы",
+      "slug": "gasgenerators"
+     }
+    ]
+   },
+   {
+    "id": 30,
+    "name": "Тип запуска",
+    "taxonomy": "pa_tip_zapuska",
+    "has_variations": false,
+    "terms": [
+     {
+      "id": 247,
+      "name": "Автоматический запуск",
+      "slug": "ats"
+     }
+    ]
+   },
+   {
+    "id": 31,
+    "name": "Система охлаждения",
+    "taxonomy": "pa_coolsystem",
+    "has_variations": false,
+    "terms": [
+     {
+      "id": 251,
+      "name": "Водяная",
+      "slug": "water"
+     }
+    ]
+   },
+   {
+    "id": 29,
+    "name": "Выходное напряжение",
+    "taxonomy": "pa_vvix",
+    "has_variations": false,
+    "terms": [
+     {
+      "id": 246,
+      "name": "380 В",
+      "slug": "380-v"
+     }
+    ]
+   },
+   {
+    "id": 28,
+    "name": "Номинальная мощность",
+    "taxonomy": "pa_wnom",
+    "has_variations": false,
+    "terms": [
+     {
+      "id": 236,
+      "name": "21-25 кВА",
+      "slug": "21-25-kva"
+     }
+    ]
+   },
+   {
+    "id": 27,
+    "name": "Максимальная мощность",
+    "taxonomy": "pa_wmax",
+    "has_variations": false,
+    "terms": [
+     {
+      "id": 217,
+      "name": "26-30 кВА",
+      "slug": "26-30-kva"
+     }
+    ]
+   },
+   {
+    "id": 33,
+    "name": "Наличие кожуха",
+    "taxonomy": "pa_case",
+    "has_variations": false,
+    "terms": [
+     {
+      "id": 253,
+      "name": "Шумозащитный кожух",
+      "slug": "dbcase"
+     }
+    ]
+   },
+   {
+    "id": 34,
+    "name": "Страна производитель",
+    "taxonomy": "pa_madein",
+    "has_variations": false,
+    "terms": [
+     {
+      "id": 254,
+      "name": "США",
+      "slug": "usa"
+     }
+    ]
+   },
+   {
+    "id": 35,
+    "name": "Производитель",
+    "taxonomy": "pa_proizvoditel",
+    "has_variations": false,
+    "terms": [
+     {
+      "id": 324,
+      "name": "GENERAC",
+      "slug": "generac"
+     }
+    ]
+   }
+  ],
+  "variations": [],
+  "grouped_products": [],
+  "has_options": false,
+  "is_purchasable": true,
+  "is_in_stock": true,
+  "is_on_backorder": true,
+  "low_stock_remaining": 0,
+  "stock_availability": {
+   "text": "Доступно для предзаказа",
+   "class": "available-on-backorder"
+  },
+  "sold_individually": false,
+  "weight": "487",
+  "dimensions": {
+   "length": "1580",
+   "width": "736",
+   "height": "851"
+  },
+  "formatted_weight": "487 кг",
+  "formatted_dimensions": "1580 × 736 × 851 мм",
+  "is_password_protected": false
+ }
+]

@@ -1,0 +1,956 @@
+[
+ {
+  "id": 22781,
+  "name": "ნატურალური ლაკის შუზი 5475",
+  "slug": "naturaluri-lakis-shuzi-5475",
+  "type": "variable",
+  "permalink": "https://myshoes.ge/naturaluri-lakis-shuzi-5475/",
+  "sku": "",
+  "on_sale": true,
+  "prices": {
+   "price": "348",
+   "regular_price": "580",
+   "sale_price": "348",
+   "price_range": null,
+   "currency_code": "GEL",
+   "currency_symbol": "₾",
+   "currency_minor_unit": 0,
+   "currency_decimal_separator": ".",
+   "currency_thousand_separator": "",
+   "currency_prefix": "",
+   "currency_suffix": "₾"
+  },
+  "categories": [
+   {
+    "id": 263,
+    "name": "ბათინკი",
+    "slug": "batinki"
+   },
+   {
+    "id": 591,
+    "name": "ზამთრის ფეხსაცმელი",
+    "slug": "zamthris-phekhsatsmeli"
+   },
+   {
+    "id": 559,
+    "name": "ქალის ფეხსაცმელები",
+    "slug": "qalis-phekhsatsmelebi"
+   },
+   {
+    "id": 271,
+    "name": "შუზი",
+    "slug": "shuzi"
+   }
+  ],
+  "brands": [],
+  "attributes": [
+   {
+    "id": 7,
+    "name": "ფერი",
+    "taxonomy": "pa_color",
+    "has_variations": true,
+    "terms": [
+     {
+      "id": 404,
+      "name": "შავი",
+      "slug": "shavi"
+     }
+    ]
+   },
+   {
+    "id": 8,
+    "name": "აირჩიეთ ზომა",
+    "taxonomy": "pa_size",
+    "has_variations": true,
+    "terms": [
+     {
+      "id": 417,
+      "name": "36",
+      "slug": "36-2"
+     },
+     {
+      "id": 413,
+      "name": "37",
+      "slug": "37-2"
+     },
+     {
+      "id": 409,
+      "name": "38",
+      "slug": "38-2"
+     },
+     {
+      "id": 405,
+      "name": "39",
+      "slug": "39-2"
+     },
+     {
+      "id": 414,
+      "name": "40",
+      "slug": "40-2"
+     }
+    ]
+   }
+  ],
+  "variations": [
+   {
+    "id": 22789,
+    "attributes": [
+     {
+      "name": "ფერი",
+      "value": "shavi"
+     },
+     {
+      "name": "აირჩიეთ ზომა",
+      "value": "36-2"
+     }
+    ]
+   }
+  ],
+  "is_in_stock": true,
+  "stock_availability": {
+   "text": "",
+   "class": "in-stock"
+  }
+ },
+ {
+  "id": 22757,
+  "name": "ნატურალური ტყავის შუზი 5230",
+  "slug": "naturaluri-tqhavis-shuzi-3",
+  "type": "variable",
+  "permalink": "https://myshoes.ge/naturaluri-tqhavis-shuzi-3/",
+  "sku": "",
+  "on_sale": true,
+  "prices": {
+   "price": "354",
+   "regular_price": "590",
+   "sale_price": "354",
+   "price_range": null,
+   "currency_code": "GEL",
+   "currency_symbol": "₾",
+   "currency_minor_unit": 0,
+   "currency_decimal_separator": ".",
+   "currency_thousand_separator": "",
+   "currency_prefix": "",
+   "currency_suffix": "₾"
+  },
+  "categories": [
+   {
+    "id": 263,
+    "name": "ბათინკი",
+    "slug": "batinki"
+   },
+   {
+    "id": 591,
+    "name": "ზამთრის ფეხსაცმელი",
+    "slug": "zamthris-phekhsatsmeli"
+   },
+   {
+    "id": 267,
+    "name": "კლასიკური დაბლებზე",
+    "slug": "klasikuri-dablebze"
+   },
+   {
+    "id": 559,
+    "name": "ქალის ფეხსაცმელები",
+    "slug": "qalis-phekhsatsmelebi"
+   },
+   {
+    "id": 271,
+    "name": "შუზი",
+    "slug": "shuzi"
+   }
+  ],
+  "brands": [],
+  "attributes": [
+   {
+    "id": 7,
+    "name": "ფერი",
+    "taxonomy": "pa_color",
+    "has_variations": true,
+    "terms": [
+     {
+      "id": 404,
+      "name": "შავი",
+      "slug": "shavi"
+     }
+    ]
+   },
+   {
+    "id": 8,
+    "name": "აირჩიეთ ზომა",
+    "taxonomy": "pa_size",
+    "has_variations": true,
+    "terms": [
+     {
+      "id": 417,
+      "name": "36",
+      "slug": "36-2"
+     },
+     {
+      "id": 413,
+      "name": "37",
+      "slug": "37-2"
+     },
+     {
+      "id": 409,
+      "name": "38",
+      "slug": "38-2"
+     },
+     {
+      "id": 405,
+      "name": "39",
+      "slug": "39-2"
+     }
+    ]
+   }
+  ],
+  "variations": [
+   {
+    "id": 22774,
+    "attributes": [
+     {
+      "name": "ფერი",
+      "value": "shavi"
+     },
+     {
+      "name": "აირჩიეთ ზომა",
+      "value": "36-2"
+     }
+    ]
+   },
+   {
+    "id": 22775,
+    "attributes": [
+     {
+      "name": "ფერი",
+      "value": "shavi"
+     },
+     {
+      "name": "აირჩიეთ ზომა",
+      "value": "37-2"
+     }
+    ]
+   },
+   {
+    "id": 22776,
+    "attributes": [
+     {
+      "name": "ფერი",
+      "value": "shavi"
+     },
+     {
+      "name": "აირჩიეთ ზომა",
+      "value": "38-2"
+     }
+    ]
+   },
+   {
+    "id": 22777,
+    "attributes": [
+     {
+      "name": "ფერი",
+      "value": "shavi"
+     },
+     {
+      "name": "აირჩიეთ ზომა",
+      "value": "39-2"
+     }
+    ]
+   }
+  ],
+  "is_in_stock": true,
+  "stock_availability": {
+   "text": "",
+   "class": "in-stock"
+  }
+ },
+ {
+  "id": 22749,
+  "name": "ნატურალური ტყავის შუზი 8152",
+  "slug": "naturaluri-tqhavis-shuzi-2",
+  "type": "variable",
+  "permalink": "https://myshoes.ge/naturaluri-tqhavis-shuzi-2/",
+  "sku": "",
+  "on_sale": true,
+  "prices": {
+   "price": "354",
+   "regular_price": "590",
+   "sale_price": "354",
+   "price_range": null,
+   "currency_code": "GEL",
+   "currency_symbol": "₾",
+   "currency_minor_unit": 0,
+   "currency_decimal_separator": ".",
+   "currency_thousand_separator": "",
+   "currency_prefix": "",
+   "currency_suffix": "₾"
+  },
+  "categories": [
+   {
+    "id": 263,
+    "name": "ბათინკი",
+    "slug": "batinki"
+   },
+   {
+    "id": 591,
+    "name": "ზამთრის ფეხსაცმელი",
+    "slug": "zamthris-phekhsatsmeli"
+   },
+   {
+    "id": 267,
+    "name": "კლასიკური დაბლებზე",
+    "slug": "klasikuri-dablebze"
+   },
+   {
+    "id": 559,
+    "name": "ქალის ფეხსაცმელები",
+    "slug": "qalis-phekhsatsmelebi"
+   },
+   {
+    "id": 271,
+    "name": "შუზი",
+    "slug": "shuzi"
+   }
+  ],
+  "brands": [],
+  "attributes": [
+   {
+    "id": 7,
+    "name": "ფერი",
+    "taxonomy": "pa_color",
+    "has_variations": true,
+    "terms": [
+     {
+      "id": 404,
+      "name": "შავი",
+      "slug": "shavi",
+      "default": true
+     }
+    ]
+   },
+   {
+    "id": 8,
+    "name": "აირჩიეთ ზომა",
+    "taxonomy": "pa_size",
+    "has_variations": true,
+    "terms": [
+     {
+      "id": 417,
+      "name": "36",
+      "slug": "36-2"
+     },
+     {
+      "id": 413,
+      "name": "37",
+      "slug": "37-2"
+     },
+     {
+      "id": 409,
+      "name": "38",
+      "slug": "38-2"
+     },
+     {
+      "id": 405,
+      "name": "39",
+      "slug": "39-2"
+     },
+     {
+      "id": 414,
+      "name": "40",
+      "slug": "40-2"
+     }
+    ]
+   }
+  ],
+  "variations": [
+   {
+    "id": 22751,
+    "attributes": [
+     {
+      "name": "ფერი",
+      "value": "shavi"
+     },
+     {
+      "name": "აირჩიეთ ზომა",
+      "value": "36-2"
+     }
+    ]
+   }
+  ],
+  "is_in_stock": true,
+  "stock_availability": {
+   "text": "",
+   "class": "in-stock"
+  }
+ },
+ {
+  "id": 18964,
+  "name": "დუტის ფეხსაცმელი ნატურალური ბეწვით  24634 MAYA",
+  "slug": "maya-164",
+  "type": "variable",
+  "permalink": "https://myshoes.ge/maya-164/",
+  "sku": "",
+  "on_sale": true,
+  "prices": {
+   "price": "419",
+   "regular_price": "699",
+   "sale_price": "419",
+   "price_range": null,
+   "currency_code": "GEL",
+   "currency_symbol": "₾",
+   "currency_minor_unit": 0,
+   "currency_decimal_separator": ".",
+   "currency_thousand_separator": "",
+   "currency_prefix": "",
+   "currency_suffix": "₾"
+  },
+  "categories": [
+   {
+    "id": 565,
+    "name": "MAYA",
+    "slug": "maya"
+   },
+   {
+    "id": 263,
+    "name": "ბათინკი",
+    "slug": "batinki"
+   },
+   {
+    "id": 591,
+    "name": "ზამთრის ფეხსაცმელი",
+    "slug": "zamthris-phekhsatsmeli"
+   },
+   {
+    "id": 265,
+    "name": "თავისუფალი სტილი",
+    "slug": "tavisufali-stili"
+   },
+   {
+    "id": 559,
+    "name": "ქალის ფეხსაცმელები",
+    "slug": "qalis-phekhsatsmelebi"
+   }
+  ],
+  "brands": [],
+  "attributes": [
+   {
+    "id": 7,
+    "name": "ფერი",
+    "taxonomy": "pa_color",
+    "has_variations": true,
+    "terms": [
+     {
+      "id": 432,
+      "name": "თეთრი",
+      "slug": "thethri"
+     }
+    ]
+   },
+   {
+    "id": 8,
+    "name": "აირჩიეთ ზომა",
+    "taxonomy": "pa_size",
+    "has_variations": true,
+    "terms": [
+     {
+      "id": 417,
+      "name": "36",
+      "slug": "36-2"
+     },
+     {
+      "id": 413,
+      "name": "37",
+      "slug": "37-2"
+     },
+     {
+      "id": 409,
+      "name": "38",
+      "slug": "38-2"
+     },
+     {
+      "id": 405,
+      "name": "39",
+      "slug": "39-2"
+     },
+     {
+      "id": 414,
+      "name": "40",
+      "slug": "40-2"
+     }
+    ]
+   }
+  ],
+  "variations": [
+   {
+    "id": 18980,
+    "attributes": [
+     {
+      "name": "ფერი",
+      "value": null
+     },
+     {
+      "name": "აირჩიეთ ზომა",
+      "value": null
+     }
+    ]
+   }
+  ],
+  "is_in_stock": true,
+  "stock_availability": {
+   "text": "",
+   "class": "in-stock"
+  }
+ },
+ {
+  "id": 18946,
+  "name": "ნატურალური ტყავის უგები 24557 MAYA",
+  "slug": "maya-163",
+  "type": "variable",
+  "permalink": "https://myshoes.ge/maya-163/",
+  "sku": "",
+  "on_sale": true,
+  "prices": {
+   "price": "372",
+   "regular_price": "620",
+   "sale_price": "372",
+   "price_range": null,
+   "currency_code": "GEL",
+   "currency_symbol": "₾",
+   "currency_minor_unit": 0,
+   "currency_decimal_separator": ".",
+   "currency_thousand_separator": "",
+   "currency_prefix": "",
+   "currency_suffix": "₾"
+  },
+  "categories": [
+   {
+    "id": 565,
+    "name": "MAYA",
+    "slug": "maya"
+   },
+   {
+    "id": 591,
+    "name": "ზამთრის ფეხსაცმელი",
+    "slug": "zamthris-phekhsatsmeli"
+   },
+   {
+    "id": 559,
+    "name": "ქალის ფეხსაცმელები",
+    "slug": "qalis-phekhsatsmelebi"
+   }
+  ],
+  "brands": [],
+  "attributes": [
+   {
+    "id": 7,
+    "name": "ფერი",
+    "taxonomy": "pa_color",
+    "has_variations": true,
+    "terms": [
+     {
+      "id": 416,
+      "name": "ბეჟი",
+      "slug": "bezhi"
+     }
+    ]
+   },
+   {
+    "id": 8,
+    "name": "აირჩიეთ ზომა",
+    "taxonomy": "pa_size",
+    "has_variations": true,
+    "terms": [
+     {
+      "id": 417,
+      "name": "36",
+      "slug": "36-2"
+     },
+     {
+      "id": 413,
+      "name": "37",
+      "slug": "37-2"
+     },
+     {
+      "id": 409,
+      "name": "38",
+      "slug": "38-2"
+     },
+     {
+      "id": 405,
+      "name": "39",
+      "slug": "39-2"
+     },
+     {
+      "id": 414,
+      "name": "40",
+      "slug": "40-2"
+     }
+    ]
+   }
+  ],
+  "variations": [
+   {
+    "id": 18962,
+    "attributes": [
+     {
+      "name": "ფერი",
+      "value": null
+     },
+     {
+      "name": "აირჩიეთ ზომა",
+      "value": null
+     }
+    ]
+   }
+  ],
+  "is_in_stock": true,
+  "stock_availability": {
+   "text": "",
+   "class": "in-stock"
+  }
+ },
+ {
+  "id": 22364,
+  "name": "ნატურალური ტყავის ჩექმა 24183",
+  "slug": "naturaluri-tqhavis-cheqma-24183",
+  "type": "variable",
+  "permalink": "https://myshoes.ge/naturaluri-tqhavis-cheqma-24183/",
+  "sku": "",
+  "on_sale": true,
+  "prices": {
+   "price": "588",
+   "regular_price": "980",
+   "sale_price": "588",
+   "price_range": null,
+   "currency_code": "GEL",
+   "currency_symbol": "₾",
+   "currency_minor_unit": 0,
+   "currency_decimal_separator": ".",
+   "currency_thousand_separator": "",
+   "currency_prefix": "",
+   "currency_suffix": "₾"
+  },
+  "categories": [
+   {
+    "id": 565,
+    "name": "MAYA",
+    "slug": "maya"
+   },
+   {
+    "id": 591,
+    "name": "ზამთრის ფეხსაცმელი",
+    "slug": "zamthris-phekhsatsmeli"
+   },
+   {
+    "id": 267,
+    "name": "კლასიკური დაბლებზე",
+    "slug": "klasikuri-dablebze"
+   },
+   {
+    "id": 559,
+    "name": "ქალის ფეხსაცმელები",
+    "slug": "qalis-phekhsatsmelebi"
+   },
+   {
+    "id": 272,
+    "name": "ჩექმა",
+    "slug": "cheqma"
+   }
+  ],
+  "brands": [],
+  "attributes": [
+   {
+    "id": 7,
+    "name": "ფერი",
+    "taxonomy": "pa_color",
+    "has_variations": true,
+    "terms": [
+     {
+      "id": 404,
+      "name": "შავი",
+      "slug": "shavi"
+     }
+    ]
+   },
+   {
+    "id": 8,
+    "name": "აირჩიეთ ზომა",
+    "taxonomy": "pa_size",
+    "has_variations": true,
+    "terms": [
+     {
+      "id": 417,
+      "name": "36",
+      "slug": "36-2"
+     },
+     {
+      "id": 413,
+      "name": "37",
+      "slug": "37-2"
+     },
+     {
+      "id": 409,
+      "name": "38",
+      "slug": "38-2"
+     },
+     {
+      "id": 405,
+      "name": "39",
+      "slug": "39-2"
+     },
+     {
+      "id": 414,
+      "name": "40",
+      "slug": "40-2"
+     }
+    ]
+   }
+  ],
+  "variations": [
+   {
+    "id": 22370,
+    "attributes": [
+     {
+      "name": "ფერი",
+      "value": null
+     },
+     {
+      "name": "აირჩიეთ ზომა",
+      "value": null
+     }
+    ]
+   }
+  ],
+  "is_in_stock": true,
+  "stock_availability": {
+   "text": "",
+   "class": "in-stock"
+  }
+ },
+ {
+  "id": 20675,
+  "name": "ნატურალური ტყავის სტრეიჯი ჩექმა 216 MAYA",
+  "slug": "maya-217",
+  "type": "variable",
+  "permalink": "https://myshoes.ge/maya-217/",
+  "sku": "",
+  "on_sale": true,
+  "prices": {
+   "price": "390",
+   "regular_price": "650",
+   "sale_price": "390",
+   "price_range": null,
+   "currency_code": "GEL",
+   "currency_symbol": "₾",
+   "currency_minor_unit": 0,
+   "currency_decimal_separator": ".",
+   "currency_thousand_separator": "",
+   "currency_prefix": "",
+   "currency_suffix": "₾"
+  },
+  "categories": [
+   {
+    "id": 565,
+    "name": "MAYA",
+    "slug": "maya"
+   },
+   {
+    "id": 591,
+    "name": "ზამთრის ფეხსაცმელი",
+    "slug": "zamthris-phekhsatsmeli"
+   },
+   {
+    "id": 559,
+    "name": "ქალის ფეხსაცმელები",
+    "slug": "qalis-phekhsatsmelebi"
+   },
+   {
+    "id": 272,
+    "name": "ჩექმა",
+    "slug": "cheqma"
+   }
+  ],
+  "brands": [],
+  "attributes": [
+   {
+    "id": 7,
+    "name": "ფერი",
+    "taxonomy": "pa_color",
+    "has_variations": true,
+    "terms": [
+     {
+      "id": 404,
+      "name": "შავი",
+      "slug": "shavi"
+     }
+    ]
+   },
+   {
+    "id": 8,
+    "name": "აირჩიეთ ზომა",
+    "taxonomy": "pa_size",
+    "has_variations": true,
+    "terms": [
+     {
+      "id": 413,
+      "name": "37",
+      "slug": "37-2"
+     },
+     {
+      "id": 409,
+      "name": "38",
+      "slug": "38-2"
+     },
+     {
+      "id": 405,
+      "name": "39",
+      "slug": "39-2"
+     }
+    ]
+   }
+  ],
+  "variations": [
+   {
+    "id": 20676,
+    "attributes": [
+     {
+      "name": "ფერი",
+      "value": null
+     },
+     {
+      "name": "აირჩიეთ ზომა",
+      "value": null
+     }
+    ]
+   }
+  ],
+  "is_in_stock": true,
+  "stock_availability": {
+   "text": "",
+   "class": "in-stock"
+  }
+ },
+ {
+  "id": 22341,
+  "name": "ნატურალური ზამშის ჩექმა 218-25",
+  "slug": "naturaluri-zamshis-cheqma-218-25",
+  "type": "variable",
+  "permalink": "https://myshoes.ge/naturaluri-zamshis-cheqma-218-25/",
+  "sku": "",
+  "on_sale": true,
+  "prices": {
+   "price": "438",
+   "regular_price": "730",
+   "sale_price": "438",
+   "price_range": null,
+   "currency_code": "GEL",
+   "currency_symbol": "₾",
+   "currency_minor_unit": 0,
+   "currency_decimal_separator": ".",
+   "currency_thousand_separator": "",
+   "currency_prefix": "",
+   "currency_suffix": "₾"
+  },
+  "categories": [
+   {
+    "id": 565,
+    "name": "MAYA",
+    "slug": "maya"
+   },
+   {
+    "id": 591,
+    "name": "ზამთრის ფეხსაცმელი",
+    "slug": "zamthris-phekhsatsmeli"
+   },
+   {
+    "id": 559,
+    "name": "ქალის ფეხსაცმელები",
+    "slug": "qalis-phekhsatsmelebi"
+   },
+   {
+    "id": 272,
+    "name": "ჩექმა",
+    "slug": "cheqma"
+   }
+  ],
+  "brands": [],
+  "attributes": [
+   {
+    "id": 7,
+    "name": "ფერი",
+    "taxonomy": "pa_color",
+    "has_variations": true,
+    "terms": [
+     {
+      "id": 404,
+      "name": "შავი",
+      "slug": "shavi"
+     }
+    ]
+   },
+   {
+    "id": 8,
+    "name": "აირჩიეთ ზომა",
+    "taxonomy": "pa_size",
+    "has_variations": true,
+    "terms": [
+     {
+      "id": 443,
+      "name": "35",
+      "slug": "35-2"
+     },
+     {
+      "id": 417,
+      "name": "36",
+      "slug": "36-2"
+     },
+     {
+      "id": 413,
+      "name": "37",
+      "slug": "37-2"
+     },
+     {
+      "id": 409,
+      "name": "38",
+      "slug": "38-2"
+     },
+     {
+      "id": 405,
+      "name": "39",
+      "slug": "39-2"
+     },
+     {
+      "id": 414,
+      "name": "40",
+      "slug": "40-2"
+     },
+     {
+      "id": 437,
+      "name": "41",
+      "slug": "41-2"
+     }
+    ]
+   }
+  ],
+  "variations": [
+   {
+    "id": 22347,
+    "attributes": [
+     {
+      "name": "ფერი",
+      "value": null
+     },
+     {
+      "name": "აირჩიეთ ზომა",
+      "value": null
+     }
+    ]
+   }
+  ],
+  "is_in_stock": true,
+  "stock_availability": {
+   "text": "",
+   "class": "in-stock"
+  }
+ }
+]

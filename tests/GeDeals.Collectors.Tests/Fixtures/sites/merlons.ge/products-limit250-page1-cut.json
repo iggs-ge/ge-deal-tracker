@@ -1,0 +1,269 @@
+{
+ "products": [
+  {
+   "id": 9038358937737,
+   "title": "ნარჩენი პროდუქტების დისპოზერი Miago პნევმატური ჩამრთველით 1.6 ცხ.ძ",
+   "handle": "ნარჩენი-პროდუქტების-დისპოზერი-miago-პნევმატური-ჩამრთველით-1-6-ცხ-ძ",
+   "vendor": "Merlons",
+   "product_type": "",
+   "updated_at": "2026-12-04T21:09:27+04:00",
+   "tags": [],
+   "options": [
+    {
+     "name": "Title",
+     "position": 1,
+     "values": [
+      "Default Title"
+     ]
+    }
+   ],
+   "variants": [
+    {
+     "id": 49235743178889,
+     "title": "Default Title",
+     "sku": "FCD-1200TS",
+     "available": true,
+     "price": "1190.00",
+     "compare_at_price": null
+    }
+   ]
+  },
+  {
+   "id": 9038355464329,
+   "title": "ნარჩენი პროდუქტების დისპოზერი Miago პნევმატური ჩამრთველით 1 ცხ.ძ",
+   "handle": "ნარჩენი-პროდუქტების-დისპოზერი-miago-პნევმატური-ჩამრთველით-1-ცხ-ძ",
+   "vendor": "Merlons",
+   "product_type": "",
+   "updated_at": "2026-12-04T21:09:27+04:00",
+   "tags": [],
+   "options": [
+    {
+     "name": "Title",
+     "position": 1,
+     "values": [
+      "Default Title"
+     ]
+    }
+   ],
+   "variants": [
+    {
+     "id": 49235737313417,
+     "title": "Default Title",
+     "sku": "FCD-1004",
+     "available": true,
+     "price": "600.00",
+     "compare_at_price": null
+    }
+   ]
+  },
+  {
+   "id": 9038350876809,
+   "title": "ნარჩენი პროდუქტების დისპოზერი Miago პნევმატური ჩამრთველით 0.75ცხ.ძ",
+   "handle": "ნარჩენი-პროდუქტების-დისპოზერი-miago-პნევმატური-ჩამრთველით-0-75ცხ-ძ",
+   "vendor": "Merlons",
+   "product_type": "",
+   "updated_at": "2026-12-04T21:09:27+04:00",
+   "tags": [],
+   "options": [
+    {
+     "name": "Title",
+     "position": 1,
+     "values": [
+      "Default Title"
+     ]
+    }
+   ],
+   "variants": [
+    {
+     "id": 49235727810697,
+     "title": "Default Title",
+     "sku": "FCD-721",
+     "available": true,
+     "price": "530.00",
+     "compare_at_price": null
+    }
+   ]
+  },
+  {
+   "id": 8776738504841,
+   "title": "პატარა ფორმატის ფილა Dune ექვსკუთხა ლოტუსი",
+   "handle": "floor-and-wall-tile-dune-hexagonal-lotus-21-525-188073",
+   "vendor": "Dune",
+   "product_type": "",
+   "updated_at": "2026-12-04T21:09:27+04:00",
+   "tags": [
+    "discontinue-at-zero"
+   ],
+   "options": [
+    {
+     "name": "Title",
+     "position": 1,
+     "values": [
+      "Default Title"
+     ]
+    }
+   ],
+   "variants": [
+    {
+     "id": 47962493190281,
+     "title": "Default Title",
+     "sku": "188073",
+     "available": true,
+     "price": "62.00",
+     "compare_at_price": "124.00"
+    }
+   ]
+  },
+  {
+   "id": 8965712478345,
+   "title": "კომპლექტი Hinlim WOYER: შავი გასაშლელი სასადილო მაგიდა და 4 სკამი",
+   "handle": "hinlim-woyer-black-dining-set-4",
+   "vendor": "Hinlim",
+   "product_type": "",
+   "updated_at": "2026-12-04T21:09:27+04:00",
+   "tags": [
+    "hinlim-set",
+    "merlons:bundle-parent"
+   ],
+   "options": [
+    {
+     "name": "Title",
+     "position": 1,
+     "values": [
+      "Default Title"
+     ]
+    }
+   ],
+   "variants": [
+    {
+     "id": 48918041624713,
+     "title": "Default Title",
+     "sku": "146158֎241616",
+     "available": false,
+     "price": "2999.70",
+     "compare_at_price": "3354.90"
+    }
+   ]
+  },
+  {
+   "id": 8965667389577,
+   "title": "კომპლექტი Hinlim ARTHUR: გასაშლელი სასადილო მაგიდა და 4 სკამი",
+   "handle": "hinlim-arthur-dining-set",
+   "vendor": "Hinlim",
+   "product_type": "",
+   "updated_at": "2026-12-04T21:09:27+04:00",
+   "tags": [
+    "hinlim-set",
+    "merlons:bundle-parent"
+   ],
+   "options": [
+    {
+     "name": "Title",
+     "position": 1,
+     "values": [
+      "Default Title"
+     ]
+    }
+   ],
+   "variants": [
+    {
+     "id": 48917990768777,
+     "title": "Default Title",
+     "sku": "145149֎241507",
+     "available": false,
+     "price": "1827.60",
+     "compare_at_price": "2040.70"
+    }
+   ]
+  },
+  {
+   "id": 8776765505673,
+   "title": "დიდი ფორმატის ფილა ASCALE MOMA RUSTEEL მატი კვ.მ.",
+   "handle": "large-tiles-ascale-moma-rusteel-mat-6-mm320160-cm-sq-m-asc760m",
+   "vendor": "Ascale",
+   "product_type": "",
+   "updated_at": "2026-12-04T21:09:27+04:00",
+   "tags": [
+    "discontinue-at-zero"
+   ],
+   "options": [
+    {
+     "name": "Title",
+     "position": 1,
+     "values": [
+      "Default Title"
+     ]
+    }
+   ],
+   "variants": [
+    {
+     "id": 47962520125577,
+     "title": "Default Title",
+     "sku": "ASC760M",
+     "available": true,
+     "price": "350.00",
+     "compare_at_price": null
+    }
+   ]
+  },
+  {
+   "id": 8965714935945,
+   "title": "კომპლექტი Hinlim KARE: სასადილო მაგიდა და 6 სკამი",
+   "handle": "hinlim-kare-dining-set",
+   "vendor": "Hinlim",
+   "product_type": "",
+   "updated_at": "2026-12-04T21:09:27+04:00",
+   "tags": [
+    "hinlim-set",
+    "merlons:bundle-parent"
+   ],
+   "options": [
+    {
+     "name": "Title",
+     "position": 1,
+     "values": [
+      "Default Title"
+     ]
+    }
+   ],
+   "variants": [
+    {
+     "id": 48918044704905,
+     "title": "Default Title",
+     "sku": "146140֎241593",
+     "available": false,
+     "price": "4538.40",
+     "compare_at_price": null
+    }
+   ]
+  },
+  {
+   "id": 8946691506313,
+   "title": "ჭაღი Viokef  ASTOR 70 ვატი თეთრი",
+   "handle": "ჭაღი-viokef-astor-70-ვატი-თეთრი",
+   "vendor": "Viokef",
+   "product_type": "",
+   "updated_at": "2026-12-04T21:09:27+04:00",
+   "tags": [],
+   "options": [
+    {
+     "name": "Title",
+     "position": 1,
+     "values": [
+      "Default Title"
+     ]
+    }
+   ],
+   "variants": [
+    {
+     "id": 48811486445705,
+     "title": "Default Title",
+     "sku": "4253000",
+     "available": false,
+     "price": "0.00",
+     "compare_at_price": null
+    }
+   ]
+  }
+ ]
+}

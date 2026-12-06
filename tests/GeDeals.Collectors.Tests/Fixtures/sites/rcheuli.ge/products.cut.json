@@ -1,0 +1,260 @@
+{
+ "products": [
+  {
+   "id": 15536799285501,
+   "title": "50 პრინცესის ზღაპარი",
+   "handle": "50-printsesis-zghapari",
+   "published_at": "2026-11-26T21:53:42+04:00",
+   "created_at": "2026-11-26T21:53:23+04:00",
+   "updated_at": "2026-12-04T21:42:36+04:00",
+   "product_type": "ზღაპრები",
+   "tags": [
+    "ზღაპრები"
+   ],
+   "variants": [
+    {
+     "id": 72087519428861,
+     "title": "Default Title",
+     "option1": "Default Title",
+     "option2": null,
+     "option3": null,
+     "sku": "PL-1389",
+     "requires_shipping": true,
+     "taxable": false,
+     "available": true,
+     "price": "28.99",
+     "grams": 0,
+     "compare_at_price": null,
+     "position": 1,
+     "product_id": 15536799285501,
+     "created_at": "2026-11-26T21:53:23+04:00",
+     "updated_at": "2026-12-04T21:42:36+04:00"
+    }
+   ],
+   "options": [
+    {
+     "name": "Title",
+     "position": 1,
+     "values": [
+      "Default Title"
+     ]
+    }
+   ],
+   "vendor": "პალიტრა L"
+  },
+  {
+   "id": 15536793780477,
+   "title": "ქალები",
+   "handle": "qalebi-kristin-hana",
+   "published_at": "2026-11-26T21:53:40+04:00",
+   "created_at": "2026-11-26T21:50:15+04:00",
+   "updated_at": "2026-12-04T21:42:36+04:00",
+   "product_type": "ისტორია",
+   "tags": [
+    "ისტორია"
+   ],
+   "variants": [
+    {
+     "id": 72087510974717,
+     "title": "Default Title",
+     "option1": "Default Title",
+     "option2": null,
+     "option3": null,
+     "sku": "PL-6134",
+     "requires_shipping": true,
+     "taxable": false,
+     "available": true,
+     "price": "20.99",
+     "grams": 0,
+     "compare_at_price": null,
+     "position": 1,
+     "product_id": 15536793780477,
+     "created_at": "2026-11-26T21:50:15+04:00",
+     "updated_at": "2026-12-04T21:42:36+04:00"
+    }
+   ],
+   "options": [
+    {
+     "name": "Title",
+     "position": 1,
+     "values": [
+      "Default Title"
+     ]
+    }
+   ],
+   "vendor": "კრისტინ ჰანა"
+  },
+  {
+   "id": 15499887411453,
+   "title": "6-დონიანი კედლის თარო მუქი ხის ფაქტურით (559)",
+   "handle": "6-doniani-kedlis-taro-muki-khis-pakturit-559",
+   "published_at": "2026-11-15T21:37:14+04:00",
+   "created_at": "2026-11-15T21:35:32+04:00",
+   "updated_at": "2026-12-04T21:42:36+04:00",
+   "product_type": "წიგნის თარო",
+   "tags": [
+    "aveji",
+    "new"
+   ],
+   "variants": [
+    {
+     "id": 71934813700349,
+     "title": "Default Title",
+     "option1": "Default Title",
+     "option2": null,
+     "option3": null,
+     "sku": "559",
+     "requires_shipping": true,
+     "taxable": true,
+     "available": true,
+     "price": "173.00",
+     "grams": 0,
+     "compare_at_price": "226.00",
+     "position": 1,
+     "product_id": 15499887411453,
+     "created_at": "2026-11-15T21:35:32+04:00",
+     "updated_at": "2026-12-04T21:42:36+04:00"
+    }
+   ],
+   "options": [
+    {
+     "name": "Title",
+     "position": 1,
+     "values": [
+      "Default Title"
+     ]
+    }
+   ],
+   "vendor": "Rcheuli"
+  },
+  {
+   "id": 15499885052157,
+   "title": "კუთხის 4 დონიანი თეთრი თარო (FD1012)",
+   "handle": "kutkhis-4-doniani-tetri-taro-fd1012",
+   "published_at": "2026-11-15T21:37:10+04:00",
+   "created_at": "2026-11-15T21:32:57+04:00",
+   "updated_at": "2026-12-04T21:42:36+04:00",
+   "product_type": "წიგნის თარო",
+   "tags": [
+    "aveji",
+    "new"
+   ],
+   "variants": [
+    {
+     "id": 71934804754685,
+     "title": "Default Title",
+     "option1": "Default Title",
+     "option2": null,
+     "option3": null,
+     "sku": "1012",
+     "requires_shipping": true,
+     "taxable": true,
+     "available": true,
+     "price": "99.00",
+     "grams": 0,
+     "compare_at_price": "129.00",
+     "position": 1,
+     "product_id": 15499885052157,
+     "created_at": "2026-11-15T21:32:57+04:00",
+     "updated_at": "2026-12-04T21:42:36+04:00"
+    }
+   ],
+   "options": [
+    {
+     "name": "Title",
+     "position": 1,
+     "values": [
+      "Default Title"
+     ]
+    }
+   ],
+   "vendor": "Rcheuli"
+  },
+  {
+   "id": 15499883348221,
+   "title": "მაღვიძარა საათი MS-100 (734)",
+   "handle": "maghvidzara-saati-ms-100-734",
+   "published_at": "2026-11-15T21:37:06+04:00",
+   "created_at": "2026-11-15T21:29:30+04:00",
+   "updated_at": "2026-12-04T21:42:36+04:00",
+   "product_type": "საათი",
+   "tags": [
+    "aveji",
+    "new"
+   ],
+   "variants": [
+    {
+     "id": 71934796005629,
+     "title": "Default Title",
+     "option1": "Default Title",
+     "option2": null,
+     "option3": null,
+     "sku": "734",
+     "requires_shipping": true,
+     "taxable": true,
+     "available": true,
+     "price": "11.00",
+     "grams": 0,
+     "compare_at_price": "29.00",
+     "position": 1,
+     "product_id": 15499883348221,
+     "created_at": "2026-11-15T21:29:30+04:00",
+     "updated_at": "2026-12-04T21:42:36+04:00"
+    }
+   ],
+   "options": [
+    {
+     "name": "Title",
+     "position": 1,
+     "values": [
+      "Default Title"
+     ]
+    }
+   ],
+   "vendor": "Rcheuli"
+  },
+  {
+   "id": 15499882922237,
+   "title": "მაგიდის სანათი T9551",
+   "handle": "magidis-sanati-t9551",
+   "published_at": "2026-11-15T21:37:03+04:00",
+   "created_at": "2026-11-15T21:29:24+04:00",
+   "updated_at": "2026-12-04T21:42:36+04:00",
+   "product_type": "მაგიდის სანათი",
+   "tags": [
+    "aveji",
+    "new"
+   ],
+   "variants": [
+    {
+     "id": 71934795481341,
+     "title": "Default Title",
+     "option1": "Default Title",
+     "option2": null,
+     "option3": null,
+     "sku": "T9551",
+     "requires_shipping": true,
+     "taxable": true,
+     "available": true,
+     "price": "61.00",
+     "grams": 0,
+     "compare_at_price": "135.00",
+     "position": 1,
+     "product_id": 15499882922237,
+     "created_at": "2026-11-15T21:29:24+04:00",
+     "updated_at": "2026-12-04T21:42:36+04:00"
+    }
+   ],
+   "options": [
+    {
+     "name": "Title",
+     "position": 1,
+     "values": [
+      "Default Title"
+     ]
+    }
+   ],
+   "vendor": "Rcheuli"
+  }
+ ]
+}

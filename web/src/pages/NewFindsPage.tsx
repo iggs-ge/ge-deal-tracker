@@ -2,12 +2,13 @@ import { useQueryClient } from '@tanstack/react-query'
 import { useEffect, useRef, useState } from 'react'
 import { Link } from 'react-router'
 import { api } from '../api/client'
-import { useAction, useDeals, useFocusTargets, useStatus } from '../api/hooks'
+import { useAction, useAlerts, useDeals, useFocusTargets, useStatus } from '../api/hooks'
 import type { DealDto, DealsSeenDto, DealStatus } from '../api/types'
-import { Offer, Reasons, ScaleNote, useDomain } from '../components/domain'
+import { Offer, Reasons, SaveLink, ScaleNote, useDomain } from '../components/domain'
 import { Segmented, SelectField } from '../components/forms'
+import { ShopMessage } from '../components/shops'
 import { useToast } from '../components/toast'
-import { ActionError, Button, ButtonLink, EmptyState, linkClass, Loaded, Page, RowList, Tag } from '../components/ui'
+import { ActionError, Button, ButtonLink, EmptyState, linkClass, Loaded, Page, RowList, Section, Tag } from '../components/ui'
 import { useI18n } from '../i18n'
 import { isPast } from '../lib/format'
 import { useFilterParams } from '../lib/useParams'
@@ -44,6 +45,9 @@ export function NewFindsPage() {
 
   return (
     <Page title={t('new.title')} lead={t('new.lead')} actions={<ButtonLink to="/settings/watch">{t('nav.watch')}</ButtonLink>}>
+      {!target && !dismissed && <InShops />}
+      <Section title={t('nav.secondHand')}>
+        <div className="space-y-6">
       {(targets.length > 0 || dismissed) && (
         <div className="flex flex-wrap items-end gap-4">
           <div className="w-full sm:w-72">
@@ -83,7 +87,51 @@ export function NewFindsPage() {
           )
         }
       </Loaded>
+        </div>
+      </Section>
     </Page>
+  )
+}
+
+const DAYS = 7 * 86_400_000
+
+/** What "My list" found in shops. The messages carry no mark, so the newest ones are the new ones, as many as the header says. */
+function InShops() {
+  const { t, f } = useI18n()
+  const client = useQueryClient()
+  const count = useStatus().data?.newShopFindCount
+  const [since] = useState(() => Date.now() - DAYS)
+  const found = (useAlerts().data ?? []).filter((x) => x.kind === 'shopPrice' && Date.parse(x.createdAt) > since)
+  // Kept until the customer leaves, although the server already knows that they were seen.
+  const [fresh, setFresh] = useState(0)
+  if (count !== undefined && count > fresh) setFresh(count)
+  useEffect(() => {
+    if (!count) return
+    // When this fails the number in the header stays, which is then the truth.
+    void api.post('/shops/finds/seen', {}).then(
+      () => client.invalidateQueries({ queryKey: ['/status'] }),
+      () => undefined,
+    )
+  }, [count, client])
+  if (found.length === 0) return null
+  return (
+    <Section title={t('shopSearch.inShops')} actions={<ButtonLink to="/my-list">{t('nav.myList')}</ButtonLink>}>
+      <RowList>
+        {found.map((x, i) => (
+          <li key={x.id} className="space-y-1 px-4 py-3.5 sm:px-5">
+            <p className="flex flex-wrap gap-x-3 text-sm text-muted">
+              {i < fresh && (
+                <Tag tone="good" icon="bell">
+                  {t('new.mark')}
+                </Tag>
+              )}
+              {t('new.found', { when: f.relative(x.createdAt) })}
+            </p>
+            <ShopMessage alert={x} />
+          </li>
+        ))}
+      </RowList>
+    </Section>
   )
 }
 
@@ -119,7 +167,7 @@ function Find({ deal, fresh }: { deal: DealDto; fresh: boolean }) {
           onClick={() =>
             setStatus.mutate(dismissed ? 'seen' : 'dismissed', {
               onSuccess: () => {
-                if (!dismissed) toast({ text: t('new.dismissed'), undo: { label: t('common.undo'), run: () => setStatus.mutate('seen') } })
+                if (!dismissed) toast({ text: t('new.dismissed'), actions: [{ label: t('common.undo'), run: () => setStatus.mutate('seen') }] })
               },
             })
           }
@@ -137,7 +185,8 @@ function Empty({ dismissed }: { dismissed: boolean }) {
   const { t, f } = useI18n()
   const domain = useDomain()
   const targets = useFocusTargets().data
-  const blocked = useStatus().data?.blockedSources ?? []
+  const status = useStatus().data
+  const blocked = status?.blockedSources ?? []
   if (dismissed) return <EmptyState title={t('new.noneDismissed')} />
   if (!targets) return null
 
@@ -147,7 +196,7 @@ function Empty({ dismissed }: { dismissed: boolean }) {
       <EmptyState
         title={t('watch.emptyTitle')}
         action={
-          <ButtonLink kind="primary" to="/">
+          <ButtonLink kind="primary" to="/second-hand">
             {t('watch.choose')}
           </ButtonLink>
         }
@@ -166,19 +215,22 @@ function Empty({ dismissed }: { dismissed: boolean }) {
       title={t('new.none')}
       action={
         <>
-          <ButtonLink kind="primary" to="/">
+          <ButtonLink kind="primary" to="/second-hand">
             {t('nav.deals')}
           </ButtonLink>
+          <SaveLink button sources={stopped} />
           {stopped.length > 0 && <ButtonLink to="/settings/sites">{t('noDeal.sites')}</ButtonLink>}
         </>
       }
     >
       <p>
-        {next
-          ? isPast(next)
-            ? t('new.nextSoon')
-            : t('new.next', { when: f.dateTime(next) })
-          : t('new.noNext')}
+        {status?.readsSites === false
+          ? t('watch.reason.workerOff')
+          : next
+            ? isPast(next)
+              ? t('new.nextSoon')
+              : t('new.next', { when: f.dateTime(next) })
+            : t('new.noNext')}
       </p>
       {stopped.length > 0 && <p className="mt-2">{t('new.stopped', { sites: domain.siteNames(stopped) })}</p>}
     </EmptyState>

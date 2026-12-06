@@ -16,6 +16,9 @@ internal sealed class EvidenceService(AppDbContext db, TimeProvider clock) : IEv
     private const string Tbilisi = "თბილისი";
     private const decimal IndexMatters = 3;
     private const int VinPartLength = 11, RateDays = 30;
+
+    /// <summary>A newer quarter comes out some weeks after its end. When it is missing for longer, the old one says nothing about today.</summary>
+    private const int IndexDays = 180;
     private static readonly Dictionary<string, string> NoValues = [];
 
     /// <param name="Estimate">Of the site; null for what the customer entered.</param>
@@ -51,7 +54,7 @@ internal sealed class EvidenceService(AppDbContext db, TimeProvider clock) : IEv
             return [];
         var ticks = await db.ChecklistTicks.AsNoTracking().Where(t => t.ListingId == listingId && t.DealCheckId == dealCheckId).ToDictionaryAsync(t => t.Code, ct);
         return [.. Checklists.For(place.Category, place.CategoryCode).Select(c =>
-            new ChecklistItemDto(c.Code, c.LabelKa, c.LabelEn, c.Url, ticks.GetValueOrDefault(c.Code)?.Result, ticks.GetValueOrDefault(c.Code)?.CheckedAt))];
+            new ChecklistItemDto(c.Code, c.Label, c.Url, ticks.GetValueOrDefault(c.Code)?.Result, ticks.GetValueOrDefault(c.Code)?.CheckedAt))];
     }
 
     private async Task<IReadOnlyList<EvidenceDto>> ForItemAsync(Item x, IReadOnlyList<ChecklistItemDto> ticks, CancellationToken ct)
@@ -95,7 +98,8 @@ internal sealed class EvidenceService(AppDbContext db, TimeProvider clock) : IEv
             var fact = await FactAsync("rppi:tbilisi", ct);
             var year = Number(fact?.Values.GetValueOrDefault("changeYearPct"));
             result.Add(year is null ? await NotCheckedAsync("tbilisiPriceIndex", SourceCodes.Geostat, ct)
-                : await FoundAsync("tbilisiPriceIndex", fact!, year >= IndexMatters ? EvidenceEffect.For : year <= -IndexMatters ? EvidenceEffect.Against : EvidenceEffect.Info, [("period", fact!.Period)], ct));
+                : await FoundAsync("tbilisiPriceIndex", fact!, ExternalFact.EndOfQuarter(fact!.Period).AddDays(IndexDays) < TbilisiTime.Today(clock) ? EvidenceEffect.Info
+                    : year >= IndexMatters ? EvidenceEffect.For : year <= -IndexMatters ? EvidenceEffect.Against : EvidenceEffect.Info, [("period", fact.Period)], ct));
         }
         return result;
     }

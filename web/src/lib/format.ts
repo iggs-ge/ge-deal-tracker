@@ -1,12 +1,8 @@
-import type { Key, Lang, Params } from '../i18n/dictionary'
+import type { Key, Params } from '../i18n/dictionary'
 import { romanize } from './latin'
 
-const MONTHS: Record<Lang, string[]> = {
-  en: ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'],
-  ka: ['იან', 'თებ', 'მარ', 'აპრ', 'მაი', 'ივნ', 'ივლ', 'აგვ', 'სექ', 'ოქტ', 'ნოე', 'დეკ'],
-}
-
-const UNITS_KA: Record<string, string> = { 'm²': 'მ²', km: 'კმ', l: 'ლ' }
+const MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec']
+const LONG_MONTHS = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December']
 
 const tbilisiParts = new Intl.DateTimeFormat('en-GB', {
   timeZone: 'Asia/Tbilisi',
@@ -29,6 +25,9 @@ export function today(now = Date.now()) {
   return `${p.year}-${p.month}-${p.day}`
 }
 
+/** "140.000" is a hundred and forty thousand for some people and a hundred and forty for others. */
+export const isThousandsWithPoints = (text: string) => /^-?[1-9]\d{0,2}(\.\d{3})+$/.test(text.replace(/\s/g, ''))
+
 /** Reads what people type: "10 000", "10,000", "1.5" and "1,5". Null when empty, NaN when it is not a number. */
 export function parseNumber(text: string): number | null {
   let value = text.replace(/\s/g, '')
@@ -39,41 +38,43 @@ export function parseNumber(text: string): number | null {
 
 const signed = (value: number, text: string) => (value > 0 ? `+${text}` : text)
 
+function num(value: number, maxDigits = 0) {
+  const text = Math.abs(value).toLocaleString('en-US', { maximumFractionDigits: maxDigits })
+  return value < 0 && /[1-9]/.test(text) ? `−${text}` : text
+}
+
+function money(value: number, currency: string) {
+  // Small amounts keep their tetri and cents, large ones do not need them.
+  const text = num(value, Math.abs(value) < 100 ? 2 : 0)
+  if (currency === 'USD') return text.startsWith('−') ? `−$${text.slice(1)}` : `$${text}`
+  return `${text} ${currency === 'GEL' ? '₾' : currency}`
+}
+
+const gel = (value: number) => money(value, 'GEL')
+
+/** A price in a shop: 3.90, 1,399.95 and 40. It is compared with the shop, so no tetri is rounded away. */
+const price = (value: number) => `${value < 0 ? '−' : ''}${Math.abs(value).toLocaleString('en-US', Number.isInteger(value) ? {} : { minimumFractionDigits: 2, maximumFractionDigits: 2 })} ₾`
+
+function date(value: string | number) {
+  const p = inTbilisi(new Date(value))
+  return `${Number(p.day)} ${MONTHS[Number(p.month) - 1]} ${p.year}`
+}
+
 export type Format = ReturnType<typeof createFormat>
 
-// Own number and month formatting: browsers do not all ship Georgian locale data.
-export function createFormat(lang: Lang, t: (key: Key, params?: Params) => string) {
-  function num(value: number, maxDigits = 0) {
-    const text = Math.abs(value).toLocaleString('en-US', { maximumFractionDigits: maxDigits })
-    const local = lang === 'ka' ? text.replace(/[,.]/g, (mark) => (mark === ',' ? ' ' : ',')) : text
-    return value < 0 && /[1-9]/.test(text) ? `−${local}` : local
-  }
-
-  function money(value: number, currency: string) {
-    // Small amounts keep their tetri and cents, large ones do not need them.
-    const text = num(value, Math.abs(value) < 100 ? 2 : 0)
-    if (currency === 'USD') return text.startsWith('−') ? `−$${text.slice(1)}` : `$${text}`
-    return `${text} ${currency === 'GEL' ? '₾' : currency}`
-  }
-
-  const gel = (value: number) => money(value, 'GEL')
-
-  function date(value: string | number) {
-    const p = inTbilisi(new Date(value))
-    return `${Number(p.day)} ${MONTHS[lang][Number(p.month) - 1]} ${p.year}`
-  }
-
+export function createFormat(t: (key: Key, params?: Params) => string) {
   return {
-    /** A unit of the catalog in the current language. */
-    unit: (unit: string) => (lang === 'ka' ? (UNITS_KA[unit] ?? unit) : unit),
-    area: (m2: number) => `${num(m2, 1)} ${lang === 'ka' ? 'მ²' : 'm²'}`,
+    area: (m2: number) => `${num(m2, 1)} m²`,
     /** Cities and districts are stored as the Georgian sites write them. */
-    place: (name: string) => (lang === 'en' ? romanize(name) : name),
+    place: romanize,
     num,
     money,
     gel,
+    price,
     /** Two amounts with one currency sign. */
     gelRange: (low: number, high: number) => `${num(low, Math.abs(low) < 100 ? 2 : 0)}–${gel(high)}`,
+    /** A price in a shop, with its sign. */
+    signedPrice: (value: number) => signed(value, price(value)),
     signedGel: (value: number) => signed(value, gel(value)),
     pct: (value: number, maxDigits = 1) => `${num(value, maxDigits)}%`,
     signedPct: (value: number) => signed(value, `${num(value, 1)}%`),
@@ -83,11 +84,21 @@ export function createFormat(lang: Lang, t: (key: Key, params?: Params) => strin
     /** A YYYY-MM-DD day, without any time zone. */
     day(value: string) {
       const [year, month, day] = value.split('-').map(Number)
-      return `${day} ${MONTHS[lang][month - 1]} ${year}`
+      return `${day} ${MONTHS[month - 1]} ${year}`
     },
+    /** A YYYY-MM-DD day near today: "8 December". */
+    dayMonth(value: string) {
+      const [, month, day] = value.split('-').map(Number)
+      return `${day} ${LONG_MONTHS[month - 1]}`
+    },
+    /** 1 is January. */
+    month: (month: number) => LONG_MONTHS[month - 1],
+    shortMonth: (month: number) => MONTHS[month - 1],
+    /** "2026-11" */
+    monthOf: (value: string) => `${LONG_MONTHS[Number(value.slice(5, 7)) - 1]} ${value.slice(0, 4)}`,
     shortDay(time: number) {
       const p = inTbilisi(time)
-      return `${Number(p.day)} ${MONTHS[lang][Number(p.month) - 1]}`
+      return `${Number(p.day)} ${MONTHS[Number(p.month) - 1]}`
     },
     time: (time: number) => inTbilisi(time).time,
     /** "5 min ago", "in 20 min". Older than a week: the date. */
@@ -109,5 +120,8 @@ export function createFormat(lang: Lang, t: (key: Key, params?: Params) => strin
     },
   }
 }
+
+/** A text of the server, as messages are sent ("1,399 GEL"), with the sign of the pages: "1,399 ₾". */
+export const withLariSign = (text: string) => text.replace(/(\d) GEL\b/g, '$1 ₾')
 
 export const isPast = (time: string) => new Date(time).getTime() <= Date.now()

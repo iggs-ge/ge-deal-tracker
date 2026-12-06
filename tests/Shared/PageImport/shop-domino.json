@@ -1,0 +1,21 @@
+{
+  "url": "https://www.domino.com.ge/products/floor-coverings/laminate-flooring/laminate/kaindl-uptown/?utm_source=newsletter",
+  "store": false,
+  "items": [
+    {
+      "@type": "http://schema.org/Product",
+      "name": "ლამინატი Kaindl ET HG მუხა Uptown 1383x159x8 AC4/32",
+      "brand": { "name": "Kaindl" },
+      "offers": [{ "price": 40, "priceCurrency": "GEL", "availability": "InStock" }]
+    }
+  ],
+  "meta": {},
+  "shown": [
+    { "amount": 40, "monthly": false, "crossedOut": false, "letterSize": 28 },
+    { "amount": 68.9, "monthly": false, "crossedOut": true, "letterSize": 16 },
+    { "amount": 3.5, "monthly": true, "crossedOut": false, "letterSize": 16 }
+  ],
+  "kindCode": null,
+  "priceFor": null,
+  "rulesSeen": false
+}

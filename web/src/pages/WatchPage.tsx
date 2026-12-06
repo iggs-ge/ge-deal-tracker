@@ -3,7 +3,7 @@ import { Link } from 'react-router'
 import { api } from '../api/client'
 import { useAction, useFocusTargets, useRules, useSources, useStatus } from '../api/hooks'
 import type { CoverageDto, FocusTargetDto, FocusTargetInputDto, RunKind, RunQueuedDto } from '../api/types'
-import { isStopped, Meta, useDomain } from '../components/domain'
+import { isStopped, Meta, SaveLink, useDomain } from '../components/domain'
 import { Switch } from '../components/forms'
 import { useToast } from '../components/toast'
 import { ActionError, BackLink, Button, ButtonLink, Card, ConfirmDialog, EmptyState, linkClass, Loaded, Page } from '../components/ui'
@@ -28,35 +28,47 @@ const toInput = (x: FocusTargetDto): FocusTargetInputDto => ({
 
 export function WatchPage() {
   const { t } = useI18n()
-  const targets = useFocusTargets()
-  const add = (
-    <ButtonLink kind="primary" to="/">
-      {t('watch.choose')}
-    </ButtonLink>
-  )
   return (
     <>
       <BackLink to="/settings">{t('nav.settings')}</BackLink>
-      <Page title={t('nav.watch')} lead={t('watch.lead')} actions={add}>
-        <Loaded query={targets}>
-          {(items) =>
-            items.length === 0 ? (
-              <EmptyState title={t('watch.emptyTitle')} action={add}>
-                {t('watch.emptyText')}
-              </EmptyState>
-            ) : (
-              <ul className="space-y-5">
-                {items.map((target) => (
-                  <li key={target.id}>
-                    <TargetCard target={target} />
-                  </li>
-                ))}
-              </ul>
-            )
-          }
-        </Loaded>
+      <Page title={t('nav.watch')} lead={t('watch.lead')} actions={<Choose />}>
+        <WatchList />
       </Page>
     </>
+  )
+}
+
+function Choose() {
+  const { t } = useI18n()
+  return (
+    <ButtonLink kind="primary" to="/second-hand">
+      {t('watch.choose')}
+    </ButtonLink>
+  )
+}
+
+/** Everything of second-hand that is watched. Also on "My list". */
+export function WatchList() {
+  const { t } = useI18n()
+  const targets = useFocusTargets()
+  return (
+    <Loaded query={targets}>
+      {(items) =>
+        items.length === 0 ? (
+          <EmptyState title={t('watch.emptyTitle')} action={<Choose />}>
+            {t('watch.emptyText')}
+          </EmptyState>
+        ) : (
+          <ul className="space-y-5">
+            {items.map((target) => (
+              <li key={target.id}>
+                <TargetCard target={target} />
+              </li>
+            ))}
+          </ul>
+        )
+      }
+    </Loaded>
   )
 }
 
@@ -64,15 +76,16 @@ const REASONS = ['alreadyQueued', 'noSite', 'sweepDone', 'dailyLimit', 'workerOf
 const isKnown = (reason: string): reason is (typeof REASONS)[number] => REASONS.some((x) => x === reason)
 
 function TargetCard({ target }: { target: FocusTargetDto }) {
-  const { t, f, label } = useI18n()
+  const { t, f } = useI18n()
   const domain = useDomain()
   const toast = useToast()
   const rules = useRules().data
   const sources = useSources().data
-  const telegram = useStatus().data?.telegramConnected
+  const status = useStatus().data
+  const telegram = status?.telegramConnected
   const [confirming, setConfirming] = useState(false)
   const category = domain.category(target.category)
-  const filters = category ? describeFilters(target.filters, category, t, f, label) : []
+  const filters = category ? describeFilters(target.filters, category, t, f) : []
   const stopped = target.sourceCodes.filter((code) => sources?.some((s) => s.code === code && (s.health === 'blocked' || s.health === 'off')))
   const unknown = domain.node(target.categoryCode)?.sites.filter((s) => target.sourceCodes.includes(s.sourceCode) && !isStopped(s) && !s.categoryKnown) ?? []
 
@@ -130,10 +143,15 @@ function TargetCard({ target }: { target: FocusTargetDto }) {
           <p className="text-muted">
             {target.ruleIds.length === 0 ? t('watch.noRules') : t('watch.rules', { rules: target.ruleIds.map((id) => rules?.find((r) => r.id === id)).map((r) => (r?.isDefault ? t('rules.default') : (r?.name ?? '?'))).join('; ') })}
           </p>
-          {telegram === false ? <NoTelegram /> : <p className="text-muted">{t(target.alertsEnabled ? 'watch.alertsOn' : 'watch.alertsOff')}</p>}
+          {telegram === false && <NoTelegram />}
+          {telegram && <p className="text-muted">{t(target.alertsEnabled ? 'watch.alertsOn' : 'watch.alertsOff')}</p>}
         </div>
         <div className="space-y-1 text-muted">
-          {stopped.length > 0 && <p className="text-warn">{t('watch.siteStopped', { sites: domain.siteNames(stopped) })}</p>}
+          {stopped.length > 0 && (
+            <p className="text-warn">
+              {t('watch.siteStopped', { sites: domain.siteNames(stopped) })} <SaveLink sources={stopped} />
+            </p>
+          )}
           {unknown.map((s) => (
             <p key={s.sourceCode} className="text-warn">
               {domain.unknownAt(s)}
@@ -143,6 +161,8 @@ function TargetCard({ target }: { target: FocusTargetDto }) {
           <p>{target.lastFocusRunAt ? t('watch.lastRun', { when: f.relative(target.lastFocusRunAt) }) : t('watch.neverRun')}</p>
           {!target.active ? (
             <p>{t('watch.paused')}</p>
+          ) : status?.readsSites === false ? (
+            <p className="text-warn">{t('watch.reason.workerOff')}</p>
           ) : (
             target.nextFocusRunAt && <p>{isPast(target.nextFocusRunAt) ? t('new.nextSoon') : t('new.next', { when: f.dateTime(target.nextFocusRunAt) })}</p>
           )}

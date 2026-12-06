@@ -5,7 +5,8 @@ namespace GeDeals.Core.Catalog;
 
 public enum FieldType { Multi, Range, Bool, Price, Text }
 
-public sealed record OptionDef(string Value, string LabelKa, string LabelEn);
+/// <param name="Georgian">The Georgian word, so that the search for similar listings finds it. Only for values that are part of their names.</param>
+public sealed record OptionDef(string Value, string Label, string? Georgian = null);
 
 /// <param name="Key">Attribute name in ListingAttributes, or one of: price, city, area, sellerType, title.</param>
 /// <param name="Segment">Kept by the sweep. Other filters are dropped there, because a market price needs all comparables.</param>
@@ -13,12 +14,12 @@ public sealed record OptionDef(string Value, string LabelKa, string LabelEn);
 /// <param name="ParentKey">Values depend on this field (model depends on make).</param>
 /// <param name="IncompleteOn">Sites that do not give all values of this field. Their listings can be missing from a filter on it.</param>
 public sealed record FieldDef(
-    string Key, FieldType Type, string LabelKa, string LabelEn,
+    string Key, FieldType Type, string Label,
     bool Segment = false, string? Unit = null, OptionDef[]? Options = null, string? ParentKey = null, string[]? IncompleteOn = null);
 
 /// <param name="Valued">False: collected only, without grouping and advice.</param>
 public sealed record CategoryDef(
-    string Code, string LabelKa, string LabelEn, bool Valued, string[] SourceCodes, FieldDef[] Fields);
+    string Code, string Label, bool Valued, string[] SourceCodes, FieldDef[] Fields);
 
 /// <summary>
 /// The five kinds of product: their filter fields, sources and grouping. A new kind of goods (strollers, drills) needs nothing here:
@@ -26,107 +27,107 @@ public sealed record CategoryDef(
 /// </summary>
 public static class CategoryCatalog
 {
-    private static readonly FieldDef Price = new("price", FieldType.Price, "ფასი", "Price");
-    private static readonly FieldDef Title = new("title", FieldType.Text, "სათაური შეიცავს", "Title contains");
-    private static readonly FieldDef Seller = new("sellerType", FieldType.Multi, "გამყიდველი", "Seller", Options:
+    private static readonly FieldDef Price = new("price", FieldType.Price, "Price");
+    private static readonly FieldDef Title = new("title", FieldType.Text, "Words in the title");
+    private static readonly FieldDef Seller = new("sellerType", FieldType.Multi, "Seller", Options:
     [
-        new("private", "კერძო", "Private"),
-        new("dealer", "დილერი / მაღაზია", "Dealer / shop"),
+        new("private", "Private seller"),
+        new("dealer", "Dealer or shop"),
     ]);
-    private static readonly FieldDef City = new("city", FieldType.Multi, "ქალაქი", "City");
-    private static readonly FieldDef Condition = new("condition", FieldType.Multi, "მდგომარეობა", "Condition", Options:
+    private static readonly FieldDef City = new("city", FieldType.Multi, "City");
+    private static readonly FieldDef Condition = new("condition", FieldType.Multi, "Condition", Options:
     [
-        new("new", "ახალი", "New"),
-        new("used", "მეორადი", "Used"),
-        new("for_parts", "ნაწილებად", "For parts"),
+        new("new", "New", "ახალი"),
+        new("used", "Used", "მეორადი"),
+        new("for_parts", "For parts", "ნაწილებად"),
     ]);
-    private static readonly FieldDef Subcategory = new("subcategory", FieldType.Multi, "ქვეკატეგორია", "Subcategory", Segment: true);
+    private static readonly FieldDef Subcategory = new("subcategory", FieldType.Multi, "Subcategory", Segment: true);
 
     /// <summary>gancxadebebi.ge has a title, a price and often a region. Nothing else is known about its goods.</summary>
     private static FieldDef NotOnGancxadebebi(FieldDef field) => field with { IncompleteOn = [SourceCodes.Gancxadebebi] };
 
     public static readonly IReadOnlyList<CategoryDef> All =
     [
-        new(Cars, "ავტომობილები", "Cars", true, [SourceCodes.MyAuto, SourceCodes.AutoPapa],
+        new(Cars, "Cars", true, [SourceCodes.MyAuto, SourceCodes.AutoPapa],
         [
-            new("make", FieldType.Multi, "მწარმოებელი", "Make", Segment: true),
-            new("model", FieldType.Multi, "მოდელი", "Model", Segment: true, ParentKey: "make"),
-            new("year", FieldType.Range, "წელი", "Year"),
+            new("make", FieldType.Multi, "Make", Segment: true),
+            new("model", FieldType.Multi, "Model", Segment: true, ParentKey: "make"),
+            new("year", FieldType.Range, "Year"),
             Price,
-            new("fuel", FieldType.Multi, "საწვავი", "Fuel", Options:
+            new("fuel", FieldType.Multi, "Fuel", Options:
             [
-                new("petrol", "ბენზინი", "Petrol"),
-                new("diesel", "დიზელი", "Diesel"),
-                new("hybrid", "ჰიბრიდი", "Hybrid"),
-                new("plugin_hybrid", "დატენვადი ჰიბრიდი", "Plug-in hybrid"),
-                new("electric", "ელექტრო", "Electric"),
-                new("lpg", "თხევადი გაზი", "LPG"),
-                new("cng", "ბუნებრივი გაზი", "Natural gas"),
-                new("hydrogen", "წყალბადი", "Hydrogen"),
-                new("other", "სხვა", "Other"),
+                new("petrol", "Petrol", "ბენზინი"),
+                new("diesel", "Diesel", "დიზელი"),
+                new("hybrid", "Hybrid", "ჰიბრიდი"),
+                new("plugin_hybrid", "Plug-in hybrid", "დატენვადი ჰიბრიდი"),
+                new("electric", "Electric", "ელექტრო"),
+                new("lpg", "LPG", "თხევადი გაზი"),
+                new("cng", "Natural gas", "ბუნებრივი გაზი"),
+                new("hydrogen", "Hydrogen", "წყალბადი"),
+                new("other", "Other", "სხვა"),
             ]),
-            new("engine", FieldType.Range, "ძრავის მოცულობა", "Engine", Unit: "l"),
-            new("gearbox", FieldType.Multi, "გადაცემათა კოლოფი", "Gearbox", Options:
+            new("engine", FieldType.Range, "Engine", Unit: "l"),
+            new("gearbox", FieldType.Multi, "Gearbox", Options:
             [
-                new("manual", "მექანიკა", "Manual"),
-                new("automatic", "ავტომატიკა", "Automatic"),
-                new("tiptronic", "ტიპტრონიკი", "Tiptronic"),
-                new("variator", "ვარიატორი", "CVT"),
+                new("manual", "Manual", "მექანიკა"),
+                new("automatic", "Automatic", "ავტომატიკა"),
+                new("tiptronic", "Tiptronic", "ტიპტრონიკი"),
+                new("variator", "CVT", "ვარიატორი"),
             ], IncompleteOn: [SourceCodes.AutoPapa]), // manual and automatic only
-            new("mileage", FieldType.Range, "გარბენი", "Mileage", Unit: "km"),
-            new("customsCleared", FieldType.Bool, "განბაჟებული", "Customs cleared"),
-            new("rightHandDrive", FieldType.Bool, "მარჯვენა საჭე", "Right-hand drive"),
+            new("mileage", FieldType.Range, "Mileage", Unit: "km"),
+            new("customsCleared", FieldType.Bool, "Customs cleared"),
+            new("rightHandDrive", FieldType.Bool, "Right-hand drive"),
             City, Seller with { IncompleteOn = [SourceCodes.AutoPapa] }, Title,
         ]),
-        new(RealEstate, "უძრავი ქონება", "Real estate", true, [SourceCodes.MyHome, SourceCodes.SsGe],
+        new(RealEstate, "Real estate", true, [SourceCodes.MyHome, SourceCodes.SsGe],
         [
-            new("propertyType", FieldType.Multi, "ტიპი", "Property type", Segment: true, Options:
+            new("propertyType", FieldType.Multi, "Property type", Segment: true, Options:
             [
-                new("flat", "ბინა", "Flat"),
-                new("house", "კერძო სახლი", "House"),
-                new("cottage", "აგარაკი", "Cottage"),
-                new("land", "მიწის ნაკვეთი", "Land"),
-                new("commercial", "კომერციული ფართი", "Commercial"),
-                new("hotel", "სასტუმრო", "Hotel"),
+                new("flat", "Flat", "ბინა"),
+                new("house", "House", "კერძო სახლი"),
+                new("cottage", "Cottage", "აგარაკი"),
+                new("land", "Land", "მიწის ნაკვეთი"),
+                new("commercial", "Commercial", "კომერციული ფართი"),
+                new("hotel", "Hotel", "სასტუმრო"),
             ]),
             City with { Segment = true },
-            new("district", FieldType.Multi, "უბანი", "District", Segment: true, ParentKey: "city"),
+            new("district", FieldType.Multi, "District", Segment: true, ParentKey: "city"),
             Price,
-            new("rooms", FieldType.Range, "ოთახები", "Rooms"),
-            new("area", FieldType.Range, "ფართი", "Area", Unit: "m²"),
-            new("floor", FieldType.Range, "სართული", "Floor"),
-            new("buildingStatus", FieldType.Multi, "შენობის სტატუსი", "Building", Options:
+            new("rooms", FieldType.Range, "Rooms"),
+            new("area", FieldType.Range, "Area", Unit: "m²"),
+            new("floor", FieldType.Range, "Floor"),
+            new("buildingStatus", FieldType.Multi, "Building", Options:
             [
-                new("new", "ახალი აშენებული", "New"),
-                new("under_construction", "მშენებარე", "Under construction"),
-                new("old", "ძველი აშენებული", "Old"),
+                new("new", "New"),
+                new("under_construction", "Under construction"),
+                new("old", "Old"),
             ], IncompleteOn: [SourceCodes.SsGe]),
             Seller with { IncompleteOn = [SourceCodes.SsGe] }, // dealers only, the others are unknown
             Title,
         ]),
-        new(Electronics, "ტელეფონები და ელექტრონიკა", "Phones & electronics", true, [SourceCodes.MyMarket, SourceCodes.Gancxadebebi],
+        new(Electronics, "Phones and electronics", true, [SourceCodes.MyMarket, SourceCodes.Gancxadebebi],
         [
             NotOnGancxadebebi(Subcategory),
-            NotOnGancxadebebi(new("brand", FieldType.Multi, "ბრენდი", "Brand", Segment: true, ParentKey: "subcategory")),
-            NotOnGancxadebebi(new("model", FieldType.Multi, "მოდელი", "Model", Segment: true, ParentKey: "brand")),
+            NotOnGancxadebebi(new("brand", FieldType.Multi, "Brand", Segment: true, ParentKey: "subcategory")),
+            NotOnGancxadebebi(new("model", FieldType.Multi, "Model", Segment: true, ParentKey: "brand")),
             Price,
-            NotOnGancxadebebi(new("storageGb", FieldType.Range, "მეხსიერება", "Storage", Unit: "GB")),
+            NotOnGancxadebebi(new("storageGb", FieldType.Range, "Storage", Unit: "GB")),
             NotOnGancxadebebi(Condition), NotOnGancxadebebi(City), NotOnGancxadebebi(Seller), Title,
         ]),
-        new(Parts, "ავტონაწილები", "Auto parts", true, [SourceCodes.MyParts],
+        new(Parts, "Car parts", true, [SourceCodes.MyParts],
         [
-            new("partType", FieldType.Multi, "ნაწილის ტიპი", "Part type", Segment: true),
-            new("make", FieldType.Multi, "მანქანის მწარმოებელი", "Car make", Segment: true),
-            new("model", FieldType.Multi, "მანქანის მოდელი", "Car model", Segment: true, ParentKey: "make"),
+            new("partType", FieldType.Multi, "Part type", Segment: true),
+            new("make", FieldType.Multi, "Car make", Segment: true),
+            new("model", FieldType.Multi, "Car model", Segment: true, ParentKey: "make"),
             Price, Condition, City, Title, // no seller: myparts.ge does not say who sells
         ]),
-        new(General, "სხვა ნივთები", "General goods", true, [SourceCodes.MyMarket, SourceCodes.Gancxadebebi],
+        new(General, "Other goods", true, [SourceCodes.MyMarket, SourceCodes.Gancxadebebi],
         [
             NotOnGancxadebebi(Subcategory),
-            NotOnGancxadebebi(new("brand", FieldType.Multi, "ბრენდი", "Brand", Segment: true, ParentKey: "subcategory")),
-            NotOnGancxadebebi(new("model", FieldType.Multi, "მოდელი", "Model", Segment: true, ParentKey: "brand")),
+            NotOnGancxadebebi(new("brand", FieldType.Multi, "Brand", Segment: true, ParentKey: "subcategory")),
+            NotOnGancxadebebi(new("model", FieldType.Multi, "Model", Segment: true, ParentKey: "brand")),
             Price,
-            new("size", FieldType.Multi, "ზომა", "Size"),
+            new("size", FieldType.Multi, "Size"),
             NotOnGancxadebebi(Condition), NotOnGancxadebebi(City), NotOnGancxadebebi(Seller), Title,
         ]),
     ];

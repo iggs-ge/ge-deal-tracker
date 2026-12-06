@@ -1,0 +1,632 @@
+[
+ {
+  "id": 8308,
+  "name": "კერამიკის გასაშლელი მაგიდა POOL ღია ნაცრისფერი",
+  "slug": "keramikis-gasashleli-magida-pool-ghia-natsrisferi",
+  "parent": 0,
+  "type": "simple",
+  "variation": "",
+  "permalink": "https://axaliaveji.ge/product/keramikis-gasashleli-magida-pool-ghia-natsrisferi/",
+  "sku": "DTM0108-LG",
+  "on_sale": true,
+  "prices": {
+   "price": "1590",
+   "regular_price": "1990",
+   "sale_price": "1590",
+   "price_range": null,
+   "currency_code": "GEL",
+   "currency_symbol": "₾",
+   "currency_minor_unit": 0,
+   "currency_decimal_separator": ".",
+   "currency_thousand_separator": "",
+   "currency_prefix": "",
+   "currency_suffix": " ₾"
+  },
+  "price_html": "<ins aria-hidden=\"true\"><span class=\"woocommerce-Price-amount amount\">1590&nbsp;<span class=\"woocommerce-Price-currencySymbol\">₾</span></span></ins><span class=\"screen-reader-text\">მიმდინარე ფასია: 1590&nbsp;₾.</span> <del aria-hidden=\"true\"><span class=\"woocommerce-Price-amount amount\">1990&nbsp;<span class=\"woocommerce-Price-currencySymbol\">₾</span></span></del> <span class=\"screen-reader-text\">საწყისი ფასი იყო: 1990&nbsp;₾.</span>",
+  "categories": [
+   {
+    "id": 37,
+    "name": "ახალი",
+    "slug": "new",
+    "link": "https://axaliaveji.ge/product-category/new/"
+   },
+   {
+    "id": 28,
+    "name": "მაგიდა",
+    "slug": "tables",
+    "link": "https://axaliaveji.ge/product-category/tables/"
+   }
+  ],
+  "tags": [],
+  "brands": [],
+  "attributes": [],
+  "variations": [],
+  "grouped_products": [],
+  "has_options": false,
+  "is_purchasable": true,
+  "is_in_stock": true,
+  "is_on_backorder": false,
+  "low_stock_remaining": null,
+  "stock_availability": {
+   "text": "5 საწყობშია",
+   "class": "in-stock"
+  },
+  "sold_individually": false,
+  "weight": "",
+  "dimensions": {
+   "length": "",
+   "width": "",
+   "height": ""
+  },
+  "formatted_weight": "არ არის",
+  "formatted_dimensions": "არ არის",
+  "is_password_protected": false
+ },
+ {
+  "id": 8229,
+  "name": "კომპლექტი LUNA კრემისფერი",
+  "slug": "komplekti-luna-kremisferi",
+  "parent": 0,
+  "type": "simple",
+  "variation": "",
+  "permalink": "https://axaliaveji.ge/product/komplekti-luna-kremisferi/",
+  "sku": "TM2502-6",
+  "on_sale": true,
+  "prices": {
+   "price": "2770",
+   "regular_price": "3570",
+   "sale_price": "2770",
+   "price_range": null,
+   "currency_code": "GEL",
+   "currency_symbol": "₾",
+   "currency_minor_unit": 0,
+   "currency_decimal_separator": ".",
+   "currency_thousand_separator": "",
+   "currency_prefix": "",
+   "currency_suffix": " ₾"
+  },
+  "price_html": "<ins aria-hidden=\"true\"><span class=\"woocommerce-Price-amount amount\">2770&nbsp;<span class=\"woocommerce-Price-currencySymbol\">₾</span></span></ins><span class=\"screen-reader-text\">მიმდინარე ფასია: 2770&nbsp;₾.</span> <del aria-hidden=\"true\"><span class=\"woocommerce-Price-amount amount\">3570&nbsp;<span class=\"woocommerce-Price-currencySymbol\">₾</span></span></del> <span class=\"screen-reader-text\">საწყისი ფასი იყო: 3570&nbsp;₾.</span>",
+  "categories": [
+   {
+    "id": 22,
+    "name": "რბილი ავეჯის სამეული",
+    "slug": "sofa-set-icon",
+    "link": "https://axaliaveji.ge/product-category/sofa-set-icon/"
+   },
+   {
+    "id": 37,
+    "name": "ახალი",
+    "slug": "new",
+    "link": "https://axaliaveji.ge/product-category/new/"
+   }
+  ],
+  "tags": [],
+  "brands": [],
+  "attributes": [],
+  "variations": [],
+  "grouped_products": [],
+  "has_options": false,
+  "is_purchasable": true,
+  "is_in_stock": true,
+  "is_on_backorder": false,
+  "low_stock_remaining": 1,
+  "stock_availability": {
+   "text": "1 საწყობშია",
+   "class": "in-stock"
+  },
+  "sold_individually": false,
+  "weight": "",
+  "dimensions": {
+   "length": "",
+   "width": "",
+   "height": ""
+  },
+  "formatted_weight": "არ არის",
+  "formatted_dimensions": "არ არის",
+  "is_password_protected": false
+ },
+ {
+  "id": 8226,
+  "name": "კომპლექტი LUNA მუქი ნაცრისფერი",
+  "slug": "komplekti-luna-muqi-nacrisferi",
+  "parent": 0,
+  "type": "simple",
+  "variation": "",
+  "permalink": "https://axaliaveji.ge/product/komplekti-luna-muqi-nacrisferi/",
+  "sku": "TM2502-5",
+  "on_sale": true,
+  "prices": {
+   "price": "2770",
+   "regular_price": "3570",
+   "sale_price": "2770",
+   "price_range": null,
+   "currency_code": "GEL",
+   "currency_symbol": "₾",
+   "currency_minor_unit": 0,
+   "currency_decimal_separator": ".",
+   "currency_thousand_separator": "",
+   "currency_prefix": "",
+   "currency_suffix": " ₾"
+  },
+  "price_html": "<ins aria-hidden=\"true\"><span class=\"woocommerce-Price-amount amount\">2770&nbsp;<span class=\"woocommerce-Price-currencySymbol\">₾</span></span></ins><span class=\"screen-reader-text\">მიმდინარე ფასია: 2770&nbsp;₾.</span> <del aria-hidden=\"true\"><span class=\"woocommerce-Price-amount amount\">3570&nbsp;<span class=\"woocommerce-Price-currencySymbol\">₾</span></span></del> <span class=\"screen-reader-text\">საწყისი ფასი იყო: 3570&nbsp;₾.</span>",
+  "categories": [
+   {
+    "id": 22,
+    "name": "რბილი ავეჯის სამეული",
+    "slug": "sofa-set-icon",
+    "link": "https://axaliaveji.ge/product-category/sofa-set-icon/"
+   },
+   {
+    "id": 37,
+    "name": "ახალი",
+    "slug": "new",
+    "link": "https://axaliaveji.ge/product-category/new/"
+   }
+  ],
+  "tags": [],
+  "brands": [],
+  "attributes": [],
+  "variations": [],
+  "grouped_products": [],
+  "has_options": false,
+  "is_purchasable": true,
+  "is_in_stock": true,
+  "is_on_backorder": false,
+  "low_stock_remaining": null,
+  "stock_availability": {
+   "text": "15 საწყობშია",
+   "class": "in-stock"
+  },
+  "sold_individually": false,
+  "weight": "",
+  "dimensions": {
+   "length": "",
+   "width": "",
+   "height": ""
+  },
+  "formatted_weight": "არ არის",
+  "formatted_dimensions": "არ არის",
+  "is_password_protected": false
+ },
+ {
+  "id": 8221,
+  "name": "სავარძელი მექანიზმით LUNA კრემისფერი",
+  "slug": "savardzeli-mekanizmit-luna-kremisferi",
+  "parent": 0,
+  "type": "simple",
+  "variation": "",
+  "permalink": "https://axaliaveji.ge/product/savardzeli-mekanizmit-luna-kremisferi/",
+  "sku": "TM2502-4",
+  "on_sale": true,
+  "prices": {
+   "price": "640",
+   "regular_price": "840",
+   "sale_price": "640",
+   "price_range": null,
+   "currency_code": "GEL",
+   "currency_symbol": "₾",
+   "currency_minor_unit": 0,
+   "currency_decimal_separator": ".",
+   "currency_thousand_separator": "",
+   "currency_prefix": "",
+   "currency_suffix": " ₾"
+  },
+  "price_html": "<ins aria-hidden=\"true\"><span class=\"woocommerce-Price-amount amount\">640&nbsp;<span class=\"woocommerce-Price-currencySymbol\">₾</span></span></ins><span class=\"screen-reader-text\">მიმდინარე ფასია: 640&nbsp;₾.</span> <del aria-hidden=\"true\"><span class=\"woocommerce-Price-amount amount\">840&nbsp;<span class=\"woocommerce-Price-currencySymbol\">₾</span></span></del> <span class=\"screen-reader-text\">საწყისი ფასი იყო: 840&nbsp;₾.</span>",
+  "categories": [
+   {
+    "id": 20,
+    "name": "სავარძელი და რექლაინერი",
+    "slug": "corner-sofa-and-armchair",
+    "link": "https://axaliaveji.ge/product-category/corner-sofa-and-armchair/"
+   },
+   {
+    "id": 37,
+    "name": "ახალი",
+    "slug": "new",
+    "link": "https://axaliaveji.ge/product-category/new/"
+   }
+  ],
+  "tags": [],
+  "brands": [],
+  "attributes": [],
+  "variations": [],
+  "grouped_products": [],
+  "has_options": false,
+  "is_purchasable": true,
+  "is_in_stock": true,
+  "is_on_backorder": false,
+  "low_stock_remaining": null,
+  "stock_availability": {
+   "text": "30 საწყობშია",
+   "class": "in-stock"
+  },
+  "sold_individually": false,
+  "weight": "",
+  "dimensions": {
+   "length": "",
+   "width": "",
+   "height": ""
+  },
+  "formatted_weight": "არ არის",
+  "formatted_dimensions": "არ არის",
+  "is_password_protected": false
+ },
+ {
+  "id": 8213,
+  "name": "დივანი მექანიზმით LUNA კრემისფერი",
+  "slug": "divani-mekanizmit-luna-kremisferi",
+  "parent": 0,
+  "type": "simple",
+  "variation": "",
+  "permalink": "https://axaliaveji.ge/product/divani-mekanizmit-luna-kremisferi/",
+  "sku": "TM2502-3",
+  "on_sale": true,
+  "prices": {
+   "price": "1490",
+   "regular_price": "1890",
+   "sale_price": "1490",
+   "price_range": null,
+   "currency_code": "GEL",
+   "currency_symbol": "₾",
+   "currency_minor_unit": 0,
+   "currency_decimal_separator": ".",
+   "currency_thousand_separator": "",
+   "currency_prefix": "",
+   "currency_suffix": " ₾"
+  },
+  "price_html": "<ins aria-hidden=\"true\"><span class=\"woocommerce-Price-amount amount\">1490&nbsp;<span class=\"woocommerce-Price-currencySymbol\">₾</span></span></ins><span class=\"screen-reader-text\">მიმდინარე ფასია: 1490&nbsp;₾.</span> <del aria-hidden=\"true\"><span class=\"woocommerce-Price-amount amount\">1890&nbsp;<span class=\"woocommerce-Price-currencySymbol\">₾</span></span></del> <span class=\"screen-reader-text\">საწყისი ფასი იყო: 1890&nbsp;₾.</span>",
+  "categories": [
+   {
+    "id": 19,
+    "name": "გასაშლელი დივანი",
+    "slug": "sofa-bed",
+    "link": "https://axaliaveji.ge/product-category/sofa-bed/"
+   },
+   {
+    "id": 37,
+    "name": "ახალი",
+    "slug": "new",
+    "link": "https://axaliaveji.ge/product-category/new/"
+   }
+  ],
+  "tags": [],
+  "brands": [],
+  "attributes": [],
+  "variations": [],
+  "grouped_products": [],
+  "has_options": false,
+  "is_purchasable": true,
+  "is_in_stock": true,
+  "is_on_backorder": false,
+  "low_stock_remaining": null,
+  "stock_availability": {
+   "text": "19 საწყობშია",
+   "class": "in-stock"
+  },
+  "sold_individually": false,
+  "weight": "",
+  "dimensions": {
+   "length": "",
+   "width": "",
+   "height": ""
+  },
+  "formatted_weight": "არ არის",
+  "formatted_dimensions": "არ არის",
+  "is_password_protected": false
+ },
+ {
+  "id": 8208,
+  "name": "სავარძელი მექანიზმით LUNA მუქი ნაცრისფერი",
+  "slug": "savardzeli-mekanizmit-luna-muqi-nacrisferi",
+  "parent": 0,
+  "type": "simple",
+  "variation": "",
+  "permalink": "https://axaliaveji.ge/product/savardzeli-mekanizmit-luna-muqi-nacrisferi/",
+  "sku": "TM2502-2",
+  "on_sale": true,
+  "prices": {
+   "price": "640",
+   "regular_price": "840",
+   "sale_price": "640",
+   "price_range": null,
+   "currency_code": "GEL",
+   "currency_symbol": "₾",
+   "currency_minor_unit": 0,
+   "currency_decimal_separator": ".",
+   "currency_thousand_separator": "",
+   "currency_prefix": "",
+   "currency_suffix": " ₾"
+  },
+  "price_html": "<ins aria-hidden=\"true\"><span class=\"woocommerce-Price-amount amount\">640&nbsp;<span class=\"woocommerce-Price-currencySymbol\">₾</span></span></ins><span class=\"screen-reader-text\">მიმდინარე ფასია: 640&nbsp;₾.</span> <del aria-hidden=\"true\"><span class=\"woocommerce-Price-amount amount\">840&nbsp;<span class=\"woocommerce-Price-currencySymbol\">₾</span></span></del> <span class=\"screen-reader-text\">საწყისი ფასი იყო: 840&nbsp;₾.</span>",
+  "categories": [
+   {
+    "id": 20,
+    "name": "სავარძელი და რექლაინერი",
+    "slug": "corner-sofa-and-armchair",
+    "link": "https://axaliaveji.ge/product-category/corner-sofa-and-armchair/"
+   },
+   {
+    "id": 37,
+    "name": "ახალი",
+    "slug": "new",
+    "link": "https://axaliaveji.ge/product-category/new/"
+   }
+  ],
+  "tags": [],
+  "brands": [],
+  "attributes": [],
+  "variations": [],
+  "grouped_products": [],
+  "has_options": false,
+  "is_purchasable": true,
+  "is_in_stock": true,
+  "is_on_backorder": false,
+  "low_stock_remaining": null,
+  "stock_availability": {
+   "text": "22 საწყობშია",
+   "class": "in-stock"
+  },
+  "sold_individually": false,
+  "weight": "",
+  "dimensions": {
+   "length": "",
+   "width": "",
+   "height": ""
+  },
+  "formatted_weight": "არ არის",
+  "formatted_dimensions": "არ არის",
+  "is_password_protected": false
+ },
+ {
+  "id": 8200,
+  "name": "დივანი მექანიზმით LUNA მუქი ნაცრისფერი",
+  "slug": "divani-meqanizmit-luna-muqi-nacrisferi",
+  "parent": 0,
+  "type": "simple",
+  "variation": "",
+  "permalink": "https://axaliaveji.ge/product/divani-meqanizmit-luna-muqi-nacrisferi/",
+  "sku": "TM2502-1",
+  "on_sale": true,
+  "prices": {
+   "price": "1490",
+   "regular_price": "1890",
+   "sale_price": "1490",
+   "price_range": null,
+   "currency_code": "GEL",
+   "currency_symbol": "₾",
+   "currency_minor_unit": 0,
+   "currency_decimal_separator": ".",
+   "currency_thousand_separator": "",
+   "currency_prefix": "",
+   "currency_suffix": " ₾"
+  },
+  "price_html": "<ins aria-hidden=\"true\"><span class=\"woocommerce-Price-amount amount\">1490&nbsp;<span class=\"woocommerce-Price-currencySymbol\">₾</span></span></ins><span class=\"screen-reader-text\">მიმდინარე ფასია: 1490&nbsp;₾.</span> <del aria-hidden=\"true\"><span class=\"woocommerce-Price-amount amount\">1890&nbsp;<span class=\"woocommerce-Price-currencySymbol\">₾</span></span></del> <span class=\"screen-reader-text\">საწყისი ფასი იყო: 1890&nbsp;₾.</span>",
+  "categories": [
+   {
+    "id": 19,
+    "name": "გასაშლელი დივანი",
+    "slug": "sofa-bed",
+    "link": "https://axaliaveji.ge/product-category/sofa-bed/"
+   },
+   {
+    "id": 37,
+    "name": "ახალი",
+    "slug": "new",
+    "link": "https://axaliaveji.ge/product-category/new/"
+   }
+  ],
+  "tags": [],
+  "brands": [],
+  "attributes": [],
+  "variations": [],
+  "grouped_products": [],
+  "has_options": false,
+  "is_purchasable": true,
+  "is_in_stock": true,
+  "is_on_backorder": false,
+  "low_stock_remaining": null,
+  "stock_availability": {
+   "text": "17 საწყობშია",
+   "class": "in-stock"
+  },
+  "sold_individually": false,
+  "weight": "",
+  "dimensions": {
+   "length": "",
+   "width": "",
+   "height": ""
+  },
+  "formatted_weight": "არ არის",
+  "formatted_dimensions": "არ არის",
+  "is_password_protected": false
+ },
+ {
+  "id": 8181,
+  "name": "ტრანსფორმერი მაგიდა SPLIT მუქი ნაცრისფერი",
+  "slug": "transformeri-magida-split-muqi-nacrisferi",
+  "parent": 0,
+  "type": "simple",
+  "variation": "",
+  "permalink": "https://axaliaveji.ge/product/transformeri-magida-split-muqi-nacrisferi/",
+  "sku": "N28-2",
+  "on_sale": true,
+  "prices": {
+   "price": "990",
+   "regular_price": "1190",
+   "sale_price": "990",
+   "price_range": null,
+   "currency_code": "GEL",
+   "currency_symbol": "₾",
+   "currency_minor_unit": 0,
+   "currency_decimal_separator": ".",
+   "currency_thousand_separator": "",
+   "currency_prefix": "",
+   "currency_suffix": " ₾"
+  },
+  "price_html": "<ins aria-hidden=\"true\"><span class=\"woocommerce-Price-amount amount\">990&nbsp;<span class=\"woocommerce-Price-currencySymbol\">₾</span></span></ins><span class=\"screen-reader-text\">მიმდინარე ფასია: 990&nbsp;₾.</span> <del aria-hidden=\"true\"><span class=\"woocommerce-Price-amount amount\">1190&nbsp;<span class=\"woocommerce-Price-currencySymbol\">₾</span></span></del> <span class=\"screen-reader-text\">საწყისი ფასი იყო: 1190&nbsp;₾.</span>",
+  "categories": [
+   {
+    "id": 37,
+    "name": "ახალი",
+    "slug": "new",
+    "link": "https://axaliaveji.ge/product-category/new/"
+   },
+   {
+    "id": 28,
+    "name": "მაგიდა",
+    "slug": "tables",
+    "link": "https://axaliaveji.ge/product-category/tables/"
+   }
+  ],
+  "tags": [],
+  "brands": [],
+  "attributes": [],
+  "variations": [],
+  "grouped_products": [],
+  "has_options": false,
+  "is_purchasable": true,
+  "is_in_stock": true,
+  "is_on_backorder": false,
+  "low_stock_remaining": null,
+  "stock_availability": {
+   "text": "5 საწყობშია",
+   "class": "in-stock"
+  },
+  "sold_individually": false,
+  "weight": "",
+  "dimensions": {
+   "length": "",
+   "width": "",
+   "height": ""
+  },
+  "formatted_weight": "არ არის",
+  "formatted_dimensions": "არ არის",
+  "is_password_protected": false
+ },
+ {
+  "id": 8166,
+  "name": "ტრანსფორმერი მაგიდა SPLIT თეთრი",
+  "slug": "transformeri-magida-split-tetri",
+  "parent": 0,
+  "type": "simple",
+  "variation": "",
+  "permalink": "https://axaliaveji.ge/product/transformeri-magida-split-tetri/",
+  "sku": "N28-1",
+  "on_sale": true,
+  "prices": {
+   "price": "990",
+   "regular_price": "1190",
+   "sale_price": "990",
+   "price_range": null,
+   "currency_code": "GEL",
+   "currency_symbol": "₾",
+   "currency_minor_unit": 0,
+   "currency_decimal_separator": ".",
+   "currency_thousand_separator": "",
+   "currency_prefix": "",
+   "currency_suffix": " ₾"
+  },
+  "price_html": "<ins aria-hidden=\"true\"><span class=\"woocommerce-Price-amount amount\">990&nbsp;<span class=\"woocommerce-Price-currencySymbol\">₾</span></span></ins><span class=\"screen-reader-text\">მიმდინარე ფასია: 990&nbsp;₾.</span> <del aria-hidden=\"true\"><span class=\"woocommerce-Price-amount amount\">1190&nbsp;<span class=\"woocommerce-Price-currencySymbol\">₾</span></span></del> <span class=\"screen-reader-text\">საწყისი ფასი იყო: 1190&nbsp;₾.</span>",
+  "categories": [
+   {
+    "id": 37,
+    "name": "ახალი",
+    "slug": "new",
+    "link": "https://axaliaveji.ge/product-category/new/"
+   },
+   {
+    "id": 28,
+    "name": "მაგიდა",
+    "slug": "tables",
+    "link": "https://axaliaveji.ge/product-category/tables/"
+   }
+  ],
+  "tags": [],
+  "brands": [],
+  "attributes": [],
+  "variations": [],
+  "grouped_products": [],
+  "has_options": false,
+  "is_purchasable": true,
+  "is_in_stock": true,
+  "is_on_backorder": false,
+  "low_stock_remaining": null,
+  "stock_availability": {
+   "text": "5 საწყობშია",
+   "class": "in-stock"
+  },
+  "sold_individually": false,
+  "weight": "",
+  "dimensions": {
+   "length": "",
+   "width": "",
+   "height": ""
+  },
+  "formatted_weight": "არ არის",
+  "formatted_dimensions": "არ არის",
+  "is_password_protected": false
+ },
+ {
+  "id": 8153,
+  "name": "ტრანსფორმერი მაგიდა ULM ხისფერი",
+  "slug": "transformeri-magida-ulm-xisferi",
+  "parent": 0,
+  "type": "simple",
+  "variation": "",
+  "permalink": "https://axaliaveji.ge/product/transformeri-magida-ulm-xisferi/",
+  "sku": "N4-5",
+  "on_sale": true,
+  "prices": {
+   "price": "890",
+   "regular_price": "1090",
+   "sale_price": "890",
+   "price_range": null,
+   "currency_code": "GEL",
+   "currency_symbol": "₾",
+   "currency_minor_unit": 0,
+   "currency_decimal_separator": ".",
+   "currency_thousand_separator": "",
+   "currency_prefix": "",
+   "currency_suffix": " ₾"
+  },
+  "price_html": "<ins aria-hidden=\"true\"><span class=\"woocommerce-Price-amount amount\">890&nbsp;<span class=\"woocommerce-Price-currencySymbol\">₾</span></span></ins><span class=\"screen-reader-text\">მიმდინარე ფასია: 890&nbsp;₾.</span> <del aria-hidden=\"true\"><span class=\"woocommerce-Price-amount amount\">1090&nbsp;<span class=\"woocommerce-Price-currencySymbol\">₾</span></span></del> <span class=\"screen-reader-text\">საწყისი ფასი იყო: 1090&nbsp;₾.</span>",
+  "categories": [
+   {
+    "id": 37,
+    "name": "ახალი",
+    "slug": "new",
+    "link": "https://axaliaveji.ge/product-category/new/"
+   },
+   {
+    "id": 28,
+    "name": "მაგიდა",
+    "slug": "tables",
+    "link": "https://axaliaveji.ge/product-category/tables/"
+   }
+  ],
+  "tags": [],
+  "brands": [],
+  "attributes": [],
+  "variations": [],
+  "grouped_products": [],
+  "has_options": false,
+  "is_purchasable": true,
+  "is_in_stock": true,
+  "is_on_backorder": false,
+  "low_stock_remaining": null,
+  "stock_availability": {
+   "text": "5 საწყობშია",
+   "class": "in-stock"
+  },
+  "sold_individually": false,
+  "weight": "",
+  "dimensions": {
+   "length": "",
+   "width": "",
+   "height": ""
+  },
+  "formatted_weight": "არ არის",
+  "formatted_dimensions": "არ არის",
+  "is_password_protected": false
+ }
+]

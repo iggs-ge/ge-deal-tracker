@@ -16,7 +16,7 @@ export function CategoryPage() {
 }
 
 function Category({ code, nodes }: { code: string; nodes: CategoryNodeDto[] }) {
-  const { t, label } = useI18n()
+  const { t } = useI18n()
   const { path } = useChosen()
   const node = nodes.find((x) => x.code === code)
   const children = nodes.filter((x) => x.parentCode === code)
@@ -31,9 +31,9 @@ function Category({ code, nodes }: { code: string; nodes: CategoryNodeDto[] }) {
   }
   return (
     <>
-      <BackLink to={parent ? path(parent) : '/'}>{parent ? label(parent) : t('nav.deals')}</BackLink>
+      <BackLink to={parent ? path(parent) : '/second-hand'}>{parent ? parent.label : t('nav.secondHand')}</BackLink>
       <Page
-        title={label(node)}
+        title={node.label}
         actions={
           !node.mixed && (
             <ButtonLink kind="primary" to={path(node)}>
@@ -64,22 +64,22 @@ const sightTone: Record<MarketSight, Tone> = { visible: 'good', partly: 'warn', 
 
 /** What we can see of the whole market and what we cannot. */
 function Tree({ nodes }: { nodes: CategoryNodeDto[] }) {
-  const { t, label } = useI18n()
+  const { t } = useI18n()
   const count = useCount()
   const roots = nodes.filter((x) => x.parentCode === null)
   return (
     <>
-      <BackLink to="/">{t('nav.deals')}</BackLink>
+      <BackLink to="/second-hand">{t('nav.secondHand')}</BackLink>
       <Page title={t('tree.title')} lead={t('tree.lead')}>
         {roots.map((root) => {
           const children = nodes.filter((x) => x.parentCode === root.code)
           return (
-            <Section key={root.code} title={label(root)}>
+            <Section key={root.code} title={root.label}>
               <RowList>
                 {(children.length > 0 ? children : [root]).map((node) => (
                   <li key={node.code} className="flex flex-wrap items-center justify-between gap-x-6 gap-y-1 px-4 py-2.5 sm:px-5">
                     <Link to={nodePath(node)} className="font-medium hover:text-link">
-                      {label(node)}
+                      {node.label}
                     </Link>
                     <p className="flex flex-wrap gap-x-4 text-sm text-muted">
                       <span>{count(node)}</span>

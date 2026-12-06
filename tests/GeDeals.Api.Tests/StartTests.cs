@@ -92,8 +92,8 @@ public class StartTests : IAsyncLifetime
     private async Task SaveCarsAsync() => await _app.SaveAsync([.. Enumerable.Range(0, 13).Select(i => new Listing
     {
         SourceCode = SourceCodes.MyAuto, ExternalId = $"{i}", Url = "https://example.test/1", Title = "Toyota Prius", Category = Categories.Cars, CategoryCode = null,
-        City = "თბილისი", DealType = DealType.Sale, Attributes = new() { Make = "Toyota", Model = "Prius", Year = 2016, Engine = 1.8m, Fuel = "hybrid", Gearbox = "automatic", CustomsCleared = true, Mileage = 100_000 },
-        Price = 20_000 + i, Currency = "GEL", PriceGel = 20_000 + i, PriceUsd = 8_000, FirstSeen = Now.AddDays(-20), LastSeen = Now,
+        City = "თბილისი", DealType = DealType.Sale, Attributes = new() { Make = "Toyota", Model = "Prius", Year = 2016, Engine = 1.8m, Fuel = "hybrid", Gearbox = "automatic", CustomsCleared = true, RightHandDrive = false, Mileage = 100_000 },
+        Price = 20_000 + i, Currency = "GEL", PriceGel = 20_000 + i, PriceUsd = 8_000, FirstSeen = Now.AddDays(-20), LastSeen = Now, MarketSeenAt = Now,
     })]);
 
     [Fact]

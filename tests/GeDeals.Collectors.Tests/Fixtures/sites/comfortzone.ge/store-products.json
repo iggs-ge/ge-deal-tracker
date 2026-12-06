@@ -1,0 +1,537 @@
+[
+ {
+  "id": 12005,
+  "name": "Nike AIR MAX &#8211; Portal (White/Silver)",
+  "slug": "nike-air-max-portal-white-silver",
+  "parent": 0,
+  "type": "variable",
+  "variation": "",
+  "permalink": "https://comfortzone.ge/product/nike-air-max-portal-white-silver/",
+  "sku": "",
+  "on_sale": true,
+  "prices": {
+   "price": "14900",
+   "regular_price": "21000",
+   "sale_price": "14900",
+   "price_range": null,
+   "currency_code": "GEL",
+   "currency_symbol": "₾",
+   "currency_minor_unit": 2,
+   "currency_decimal_separator": ",",
+   "currency_thousand_separator": " ",
+   "currency_prefix": "",
+   "currency_suffix": " ₾"
+  },
+  "categories": [
+   {
+    "id": 95,
+    "name": "კაცი",
+    "slug": "kaci",
+    "link": "https://comfortzone.ge/product-category/kaci/"
+   },
+   {
+    "id": 97,
+    "name": "ფასდაკლება",
+    "slug": "fasdakleba",
+    "link": "https://comfortzone.ge/product-category/fasdakleba/"
+   },
+   {
+    "id": 94,
+    "name": "ქალი",
+    "slug": "kali",
+    "link": "https://comfortzone.ge/product-category/kali/"
+   }
+  ],
+  "tags": [],
+  "brands": [
+   {
+    "id": 99,
+    "name": "Nike",
+    "slug": "nike",
+    "link": "https://comfortzone.ge/brand/nike/"
+   }
+  ],
+  "attributes": [
+   {
+    "id": 7,
+    "name": "ზომა",
+    "taxonomy": "pa_zoma",
+    "has_variations": true,
+    "terms": [
+     {
+      "id": 111,
+      "name": "36",
+      "slug": "36"
+     },
+     {
+      "id": 112,
+      "name": "37",
+      "slug": "37"
+     },
+     {
+      "id": 113,
+      "name": "38",
+      "slug": "38"
+     },
+     {
+      "id": 114,
+      "name": "39",
+      "slug": "39"
+     },
+     {
+      "id": 115,
+      "name": "40",
+      "slug": "40"
+     },
+     {
+      "id": 116,
+      "name": "41",
+      "slug": "41"
+     }
+    ]
+   }
+  ],
+  "variations": [
+   {
+    "id": 12006,
+    "attributes": [
+     {
+      "name": "ზომა",
+      "value": "36"
+     }
+    ]
+   },
+   {
+    "id": 12007,
+    "attributes": [
+     {
+      "name": "ზომა",
+      "value": "37"
+     }
+    ]
+   },
+   {
+    "id": 12008,
+    "attributes": [
+     {
+      "name": "ზომა",
+      "value": "38"
+     }
+    ]
+   },
+   {
+    "id": 12011,
+    "attributes": [
+     {
+      "name": "ზომა",
+      "value": "39"
+     }
+    ]
+   },
+   {
+    "id": 12009,
+    "attributes": [
+     {
+      "name": "ზომა",
+      "value": "40"
+     }
+    ]
+   },
+   {
+    "id": 12010,
+    "attributes": [
+     {
+      "name": "ზომა",
+      "value": "41"
+     }
+    ]
+   }
+  ],
+  "grouped_products": [],
+  "has_options": true,
+  "is_purchasable": true,
+  "is_in_stock": true,
+  "is_on_backorder": false,
+  "low_stock_remaining": null,
+  "stock_availability": {
+   "text": "",
+   "class": "in-stock"
+  },
+  "sold_individually": false,
+  "weight": "",
+  "dimensions": {
+   "length": "",
+   "width": "",
+   "height": ""
+  },
+  "formatted_weight": "არ არის",
+  "formatted_dimensions": "არ არის",
+  "is_password_protected": false
+ },
+ {
+  "id": 11990,
+  "name": "Nike AIR MAX &#8211; Portal (Black/White)",
+  "slug": "nike-air-max-portal-black-white",
+  "parent": 0,
+  "type": "variable",
+  "variation": "",
+  "permalink": "https://comfortzone.ge/product/nike-air-max-portal-black-white/",
+  "sku": "",
+  "on_sale": true,
+  "prices": {
+   "price": "14900",
+   "regular_price": "21000",
+   "sale_price": "14900",
+   "price_range": null,
+   "currency_code": "GEL",
+   "currency_symbol": "₾",
+   "currency_minor_unit": 2,
+   "currency_decimal_separator": ",",
+   "currency_thousand_separator": " ",
+   "currency_prefix": "",
+   "currency_suffix": " ₾"
+  },
+  "categories": [
+   {
+    "id": 95,
+    "name": "კაცი",
+    "slug": "kaci",
+    "link": "https://comfortzone.ge/product-category/kaci/"
+   },
+   {
+    "id": 97,
+    "name": "ფასდაკლება",
+    "slug": "fasdakleba",
+    "link": "https://comfortzone.ge/product-category/fasdakleba/"
+   },
+   {
+    "id": 94,
+    "name": "ქალი",
+    "slug": "kali",
+    "link": "https://comfortzone.ge/product-category/kali/"
+   }
+  ],
+  "tags": [],
+  "brands": [
+   {
+    "id": 99,
+    "name": "Nike",
+    "slug": "nike",
+    "link": "https://comfortzone.ge/brand/nike/"
+   }
+  ],
+  "attributes": [
+   {
+    "id": 7,
+    "name": "ზომა",
+    "taxonomy": "pa_zoma",
+    "has_variations": true,
+    "terms": [
+     {
+      "id": 111,
+      "name": "36",
+      "slug": "36"
+     },
+     {
+      "id": 112,
+      "name": "37",
+      "slug": "37"
+     },
+     {
+      "id": 113,
+      "name": "38",
+      "slug": "38"
+     },
+     {
+      "id": 115,
+      "name": "40",
+      "slug": "40"
+     },
+     {
+      "id": 116,
+      "name": "41",
+      "slug": "41"
+     },
+     {
+      "id": 117,
+      "name": "42",
+      "slug": "42"
+     },
+     {
+      "id": 119,
+      "name": "44",
+      "slug": "44"
+     }
+    ]
+   }
+  ],
+  "variations": [
+   {
+    "id": 11991,
+    "attributes": [
+     {
+      "name": "ზომა",
+      "value": "36"
+     }
+    ]
+   },
+   {
+    "id": 11992,
+    "attributes": [
+     {
+      "name": "ზომა",
+      "value": "37"
+     }
+    ]
+   },
+   {
+    "id": 11993,
+    "attributes": [
+     {
+      "name": "ზომა",
+      "value": "38"
+     }
+    ]
+   },
+   {
+    "id": 11995,
+    "attributes": [
+     {
+      "name": "ზომა",
+      "value": "40"
+     }
+    ]
+   },
+   {
+    "id": 11997,
+    "attributes": [
+     {
+      "name": "ზომა",
+      "value": "41"
+     }
+    ]
+   },
+   {
+    "id": 11998,
+    "attributes": [
+     {
+      "name": "ზომა",
+      "value": "42"
+     }
+    ]
+   },
+   {
+    "id": 11999,
+    "attributes": [
+     {
+      "name": "ზომა",
+      "value": "44"
+     }
+    ]
+   }
+  ],
+  "grouped_products": [],
+  "has_options": true,
+  "is_purchasable": true,
+  "is_in_stock": true,
+  "is_on_backorder": false,
+  "low_stock_remaining": null,
+  "stock_availability": {
+   "text": "",
+   "class": "in-stock"
+  },
+  "sold_individually": false,
+  "weight": "",
+  "dimensions": {
+   "length": "",
+   "width": "",
+   "height": ""
+  },
+  "formatted_weight": "არ არის",
+  "formatted_dimensions": "არ არის",
+  "is_password_protected": false
+ },
+ {
+  "id": 11969,
+  "name": "Vans Knu Skool (Black, True White)",
+  "slug": "vans-knu-skool-black-true-white",
+  "parent": 0,
+  "type": "variable",
+  "variation": "",
+  "permalink": "https://comfortzone.ge/product/vans-knu-skool-black-true-white/",
+  "sku": "",
+  "on_sale": true,
+  "prices": {
+   "price": "14900",
+   "regular_price": "21000",
+   "sale_price": "14900",
+   "price_range": null,
+   "currency_code": "GEL",
+   "currency_symbol": "₾",
+   "currency_minor_unit": 2,
+   "currency_decimal_separator": ",",
+   "currency_thousand_separator": " ",
+   "currency_prefix": "",
+   "currency_suffix": " ₾"
+  },
+  "categories": [
+   {
+    "id": 95,
+    "name": "კაცი",
+    "slug": "kaci",
+    "link": "https://comfortzone.ge/product-category/kaci/"
+   },
+   {
+    "id": 97,
+    "name": "ფასდაკლება",
+    "slug": "fasdakleba",
+    "link": "https://comfortzone.ge/product-category/fasdakleba/"
+   },
+   {
+    "id": 94,
+    "name": "ქალი",
+    "slug": "kali",
+    "link": "https://comfortzone.ge/product-category/kali/"
+   }
+  ],
+  "tags": [],
+  "brands": [
+   {
+    "id": 109,
+    "name": "Vans",
+    "slug": "vans",
+    "link": "https://comfortzone.ge/brand/vans/"
+   }
+  ],
+  "attributes": [
+   {
+    "id": 7,
+    "name": "ზომა",
+    "taxonomy": "pa_zoma",
+    "has_variations": true,
+    "terms": [
+     {
+      "id": 111,
+      "name": "36",
+      "slug": "36"
+     },
+     {
+      "id": 112,
+      "name": "37",
+      "slug": "37"
+     },
+     {
+      "id": 113,
+      "name": "38",
+      "slug": "38"
+     },
+     {
+      "id": 114,
+      "name": "39",
+      "slug": "39"
+     },
+     {
+      "id": 115,
+      "name": "40",
+      "slug": "40"
+     },
+     {
+      "id": 116,
+      "name": "41",
+      "slug": "41"
+     },
+     {
+      "id": 117,
+      "name": "42",
+      "slug": "42"
+     }
+    ]
+   }
+  ],
+  "variations": [
+   {
+    "id": 11970,
+    "attributes": [
+     {
+      "name": "ზომა",
+      "value": "36"
+     }
+    ]
+   },
+   {
+    "id": 11971,
+    "attributes": [
+     {
+      "name": "ზომა",
+      "value": "37"
+     }
+    ]
+   },
+   {
+    "id": 11972,
+    "attributes": [
+     {
+      "name": "ზომა",
+      "value": "38"
+     }
+    ]
+   },
+   {
+    "id": 11973,
+    "attributes": [
+     {
+      "name": "ზომა",
+      "value": "39"
+     }
+    ]
+   },
+   {
+    "id": 11974,
+    "attributes": [
+     {
+      "name": "ზომა",
+      "value": "40"
+     }
+    ]
+   },
+   {
+    "id": 11978,
+    "attributes": [
+     {
+      "name": "ზომა",
+      "value": "41"
+     }
+    ]
+   },
+   {
+    "id": 11977,
+    "attributes": [
+     {
+      "name": "ზომა",
+      "value": "42"
+     }
+    ]
+   }
+  ],
+  "grouped_products": [],
+  "has_options": true,
+  "is_purchasable": true,
+  "is_in_stock": true,
+  "is_on_backorder": false,
+  "low_stock_remaining": null,
+  "stock_availability": {
+   "text": "",
+   "class": "in-stock"
+  },
+  "sold_individually": false,
+  "weight": "",
+  "dimensions": {
+   "length": "",
+   "width": "",
+   "height": ""
+  },
+  "formatted_weight": "არ არის",
+  "formatted_dimensions": "არ არის",
+  "is_password_protected": false
+ }
+]

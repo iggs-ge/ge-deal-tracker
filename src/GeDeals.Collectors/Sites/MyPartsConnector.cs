@@ -39,6 +39,8 @@ internal sealed class MyPartsConnector : ISiteConnector
             answer.At("pagination", "total_pages").Int(), answer.At("pagination", "total_count").Int());
     }
 
+    public JsonObject? ReadPageItem(JsonObject source) => Scrubber.Keep(source, Fields);
+
     public ListingDraft? Normalize(JsonObject item, SiteCatalog catalog)
     {
         if (item["pr_type_id"].Int() is not 1)

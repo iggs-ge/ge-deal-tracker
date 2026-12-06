@@ -1,0 +1,143 @@
+[
+ {
+  "id": 11934,
+  "name": "კალიბრა კატის პაუჩი ხბო 85გ",
+  "parent": 0,
+  "type": "simple",
+  "variation": "",
+  "permalink": "https://mailo.ge/shop/%e1%83%99%e1%83%90%e1%83%9a%e1%83%98%e1%83%91%e1%83%a0%e1%83%90-%e1%83%99%e1%83%90%e1%83%a2%e1%83%98%e1%83%a1-%e1%83%9e%e1%83%90%e1%83%a3%e1%83%a9%e1%83%98-%e1%83%ae%e1%83%91%e1%83%9d-85%e1%83%92/",
+  "sku": "11934",
+  "on_sale": true,
+  "prices": {
+   "currency_code": "GEL",
+   "currency_symbol": "₾",
+   "currency_minor_unit": 2,
+   "currency_decimal_separator": ".",
+   "currency_thousand_separator": ",",
+   "currency_prefix": "",
+   "currency_suffix": " ₾",
+   "price": "275",
+   "regular_price": "350",
+   "sale_price": "275",
+   "price_range": null
+  },
+  "categories": [
+   {
+    "id": 71,
+    "name": "კატა",
+    "slug": "%e1%83%99%e1%83%90%e1%83%a2%e1%83%90",
+    "link": "https://mailo.ge/product-category/%e1%83%99%e1%83%90%e1%83%a2%e1%83%90/"
+   },
+   {
+    "id": 81,
+    "name": "სველი საკვები",
+    "slug": "%e1%83%a1%e1%83%95%e1%83%94%e1%83%9a%e1%83%98-%e1%83%a1%e1%83%90%e1%83%99%e1%83%95%e1%83%94%e1%83%91%e1%83%98",
+    "link": "https://mailo.ge/product-category/%e1%83%99%e1%83%90%e1%83%a2%e1%83%90/%e1%83%a1%e1%83%95%e1%83%94%e1%83%9a%e1%83%98-%e1%83%a1%e1%83%90%e1%83%99%e1%83%95%e1%83%94%e1%83%91%e1%83%98/"
+   }
+  ],
+  "tags": [],
+  "attributes": [],
+  "variations": [],
+  "has_options": false,
+  "is_purchasable": true,
+  "is_in_stock": true,
+  "is_on_backorder": false,
+  "low_stock_remaining": null,
+  "sold_individually": false,
+  "quantity_limit": 99
+ },
+ {
+  "id": 11933,
+  "name": "კალიბრა სტერილური კატის პაუჩი ორაგულით 85გ",
+  "parent": 0,
+  "type": "simple",
+  "variation": "",
+  "permalink": "https://mailo.ge/shop/%e1%83%99%e1%83%90%e1%83%9a%e1%83%98%e1%83%91%e1%83%a0%e1%83%90-%e1%83%a1%e1%83%a2%e1%83%94%e1%83%a0%e1%83%98%e1%83%9a%e1%83%a3%e1%83%a0%e1%83%98-%e1%83%99%e1%83%90%e1%83%a2%e1%83%98%e1%83%a1-2/",
+  "sku": "11933",
+  "on_sale": true,
+  "prices": {
+   "currency_code": "GEL",
+   "currency_symbol": "₾",
+   "currency_minor_unit": 2,
+   "currency_decimal_separator": ".",
+   "currency_thousand_separator": ",",
+   "currency_prefix": "",
+   "currency_suffix": " ₾",
+   "price": "275",
+   "regular_price": "350",
+   "sale_price": "275",
+   "price_range": null
+  },
+  "categories": [
+   {
+    "id": 71,
+    "name": "კატა",
+    "slug": "%e1%83%99%e1%83%90%e1%83%a2%e1%83%90",
+    "link": "https://mailo.ge/product-category/%e1%83%99%e1%83%90%e1%83%a2%e1%83%90/"
+   },
+   {
+    "id": 81,
+    "name": "სველი საკვები",
+    "slug": "%e1%83%a1%e1%83%95%e1%83%94%e1%83%9a%e1%83%98-%e1%83%a1%e1%83%90%e1%83%99%e1%83%95%e1%83%94%e1%83%91%e1%83%98",
+    "link": "https://mailo.ge/product-category/%e1%83%99%e1%83%90%e1%83%a2%e1%83%90/%e1%83%a1%e1%83%95%e1%83%94%e1%83%9a%e1%83%98-%e1%83%a1%e1%83%90%e1%83%99%e1%83%95%e1%83%94%e1%83%91%e1%83%98/"
+   }
+  ],
+  "tags": [],
+  "attributes": [],
+  "variations": [],
+  "has_options": false,
+  "is_purchasable": true,
+  "is_in_stock": true,
+  "is_on_backorder": false,
+  "low_stock_remaining": null,
+  "sold_individually": false,
+  "quantity_limit": 99
+ },
+ {
+  "id": 11932,
+  "name": "კალიბრა სტერილური კატის პაუჩი იხვით 85გ",
+  "parent": 0,
+  "type": "simple",
+  "variation": "",
+  "permalink": "https://mailo.ge/shop/%e1%83%99%e1%83%90%e1%83%9a%e1%83%98%e1%83%91%e1%83%a0%e1%83%90-%e1%83%a1%e1%83%a2%e1%83%94%e1%83%a0%e1%83%98%e1%83%9a%e1%83%a3%e1%83%a0%e1%83%98-%e1%83%99%e1%83%90%e1%83%a2%e1%83%98%e1%83%a1/",
+  "sku": "11932",
+  "on_sale": true,
+  "prices": {
+   "currency_code": "GEL",
+   "currency_symbol": "₾",
+   "currency_minor_unit": 2,
+   "currency_decimal_separator": ".",
+   "currency_thousand_separator": ",",
+   "currency_prefix": "",
+   "currency_suffix": " ₾",
+   "price": "275",
+   "regular_price": "350",
+   "sale_price": "275",
+   "price_range": null
+  },
+  "categories": [
+   {
+    "id": 71,
+    "name": "კატა",
+    "slug": "%e1%83%99%e1%83%90%e1%83%a2%e1%83%90",
+    "link": "https://mailo.ge/product-category/%e1%83%99%e1%83%90%e1%83%a2%e1%83%90/"
+   },
+   {
+    "id": 81,
+    "name": "სველი საკვები",
+    "slug": "%e1%83%a1%e1%83%95%e1%83%94%e1%83%9a%e1%83%98-%e1%83%a1%e1%83%90%e1%83%99%e1%83%95%e1%83%94%e1%83%91%e1%83%98",
+    "link": "https://mailo.ge/product-category/%e1%83%99%e1%83%90%e1%83%a2%e1%83%90/%e1%83%a1%e1%83%95%e1%83%94%e1%83%9a%e1%83%98-%e1%83%a1%e1%83%90%e1%83%99%e1%83%95%e1%83%94%e1%83%91%e1%83%98/"
+   }
+  ],
+  "tags": [],
+  "attributes": [],
+  "variations": [],
+  "has_options": false,
+  "is_purchasable": true,
+  "is_in_stock": true,
+  "is_on_backorder": false,
+  "low_stock_remaining": null,
+  "sold_individually": false,
+  "quantity_limit": 99
+ }
+]

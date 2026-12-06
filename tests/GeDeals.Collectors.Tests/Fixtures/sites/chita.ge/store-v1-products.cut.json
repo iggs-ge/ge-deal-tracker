@@ -1,0 +1,362 @@
+[
+ {
+  "id": 140355,
+  "name": "ხის ანბანი 94-886",
+  "type": "simple",
+  "permalink": "https://chita.ge/product/%e1%83%ae%e1%83%98%e1%83%a1-%e1%83%90%e1%83%9c%e1%83%91%e1%83%90%e1%83%9c%e1%83%98-94-886/",
+  "sku": "43953",
+  "on_sale": false,
+  "prices": {
+   "price": "490",
+   "regular_price": "490",
+   "sale_price": "490",
+   "price_range": null,
+   "currency_code": "GEL",
+   "currency_symbol": "₾",
+   "currency_minor_unit": 2,
+   "currency_decimal_separator": ".",
+   "currency_thousand_separator": ",",
+   "currency_prefix": "",
+   "currency_suffix": " ₾"
+  },
+  "categories": [
+   {
+    "id": 815,
+    "name": "ხის სათამაშოები",
+    "slug": "13",
+    "link": "https://chita.ge/product-category/13/"
+   }
+  ],
+  "brands": [],
+  "attributes": [
+   {
+    "id": 1,
+    "name": "სქესი",
+    "taxonomy": "pa_sqesi",
+    "has_variations": false,
+    "terms": [
+     {
+      "id": 848,
+      "name": "ბიჭი",
+      "slug": "43"
+     },
+     {
+      "id": 844,
+      "name": "გოგო",
+      "slug": "42"
+     }
+    ]
+   },
+   {
+    "id": 2,
+    "name": "ასაკი",
+    "taxonomy": "pa_asaki",
+    "has_variations": false,
+    "terms": [
+     {
+      "id": 6067,
+      "name": "3+ ასაკი",
+      "slug": "3-%e1%83%90%e1%83%a1%e1%83%90%e1%83%99%e1%83%98"
+     }
+    ]
+   }
+  ],
+  "variations": [],
+  "has_options": false,
+  "is_in_stock": true,
+  "is_purchasable": true,
+  "low_stock_remaining": null,
+  "stock_availability": {
+   "text": "მარაგში",
+   "class": "in-stock"
+  }
+ },
+ {
+  "id": 140354,
+  "name": "ხის ანბანი 94-882",
+  "type": "simple",
+  "permalink": "https://chita.ge/product/%e1%83%ae%e1%83%98%e1%83%a1-%e1%83%90%e1%83%9c%e1%83%91%e1%83%90%e1%83%9c%e1%83%98-94-882/",
+  "sku": "43952",
+  "on_sale": false,
+  "prices": {
+   "price": "490",
+   "regular_price": "490",
+   "sale_price": "490",
+   "price_range": null,
+   "currency_code": "GEL",
+   "currency_symbol": "₾",
+   "currency_minor_unit": 2,
+   "currency_decimal_separator": ".",
+   "currency_thousand_separator": ",",
+   "currency_prefix": "",
+   "currency_suffix": " ₾"
+  },
+  "categories": [
+   {
+    "id": 815,
+    "name": "ხის სათამაშოები",
+    "slug": "13",
+    "link": "https://chita.ge/product-category/13/"
+   }
+  ],
+  "brands": [],
+  "attributes": [
+   {
+    "id": 1,
+    "name": "სქესი",
+    "taxonomy": "pa_sqesi",
+    "has_variations": false,
+    "terms": [
+     {
+      "id": 848,
+      "name": "ბიჭი",
+      "slug": "43"
+     },
+     {
+      "id": 844,
+      "name": "გოგო",
+      "slug": "42"
+     }
+    ]
+   },
+   {
+    "id": 2,
+    "name": "ასაკი",
+    "taxonomy": "pa_asaki",
+    "has_variations": false,
+    "terms": [
+     {
+      "id": 6067,
+      "name": "3+ ასაკი",
+      "slug": "3-%e1%83%90%e1%83%a1%e1%83%90%e1%83%99%e1%83%98"
+     }
+    ]
+   }
+  ],
+  "variations": [],
+  "has_options": false,
+  "is_in_stock": true,
+  "is_purchasable": true,
+  "low_stock_remaining": null,
+  "stock_availability": {
+   "text": "მარაგში",
+   "class": "in-stock"
+  }
+ },
+ {
+  "id": 140353,
+  "name": "ხის ანბანი და ციფრები 92-163",
+  "type": "simple",
+  "permalink": "https://chita.ge/product/%e1%83%ae%e1%83%98%e1%83%a1-%e1%83%90%e1%83%9c%e1%83%91%e1%83%90%e1%83%9c%e1%83%98-%e1%83%93%e1%83%90-%e1%83%aa%e1%83%98%e1%83%a4%e1%83%a0%e1%83%94%e1%83%91%e1%83%98-92-163/",
+  "sku": "43950",
+  "on_sale": false,
+  "prices": {
+   "price": "1290",
+   "regular_price": "1290",
+   "sale_price": "1290",
+   "price_range": null,
+   "currency_code": "GEL",
+   "currency_symbol": "₾",
+   "currency_minor_unit": 2,
+   "currency_decimal_separator": ".",
+   "currency_thousand_separator": ",",
+   "currency_prefix": "",
+   "currency_suffix": " ₾"
+  },
+  "categories": [
+   {
+    "id": 814,
+    "name": "საკანცელარიო",
+    "slug": "12",
+    "link": "https://chita.ge/product-category/12/"
+   }
+  ],
+  "brands": [],
+  "attributes": [
+   {
+    "id": 1,
+    "name": "სქესი",
+    "taxonomy": "pa_sqesi",
+    "has_variations": false,
+    "terms": [
+     {
+      "id": 848,
+      "name": "ბიჭი",
+      "slug": "43"
+     },
+     {
+      "id": 844,
+      "name": "გოგო",
+      "slug": "42"
+     }
+    ]
+   },
+   {
+    "id": 2,
+    "name": "ასაკი",
+    "taxonomy": "pa_asaki",
+    "has_variations": false,
+    "terms": [
+     {
+      "id": 6067,
+      "name": "3+ ასაკი",
+      "slug": "3-%e1%83%90%e1%83%a1%e1%83%90%e1%83%99%e1%83%98"
+     }
+    ]
+   }
+  ],
+  "variations": [],
+  "has_options": false,
+  "is_in_stock": true,
+  "is_purchasable": true,
+  "low_stock_remaining": null,
+  "stock_availability": {
+   "text": "მარაგში",
+   "class": "in-stock"
+  }
+ },
+ {
+  "id": 140352,
+  "name": "ხის დაფა რიცხვებით 92-1325",
+  "type": "simple",
+  "permalink": "https://chita.ge/product/%e1%83%ae%e1%83%98%e1%83%a1-%e1%83%93%e1%83%90%e1%83%a4%e1%83%90-%e1%83%a0%e1%83%98%e1%83%aa%e1%83%ae%e1%83%95%e1%83%94%e1%83%91%e1%83%98%e1%83%97-92-1325/",
+  "sku": "43949",
+  "on_sale": false,
+  "prices": {
+   "price": "1590",
+   "regular_price": "1590",
+   "sale_price": "1590",
+   "price_range": null,
+   "currency_code": "GEL",
+   "currency_symbol": "₾",
+   "currency_minor_unit": 2,
+   "currency_decimal_separator": ".",
+   "currency_thousand_separator": ",",
+   "currency_prefix": "",
+   "currency_suffix": " ₾"
+  },
+  "categories": [
+   {
+    "id": 814,
+    "name": "საკანცელარიო",
+    "slug": "12",
+    "link": "https://chita.ge/product-category/12/"
+   }
+  ],
+  "brands": [],
+  "attributes": [
+   {
+    "id": 1,
+    "name": "სქესი",
+    "taxonomy": "pa_sqesi",
+    "has_variations": false,
+    "terms": [
+     {
+      "id": 848,
+      "name": "ბიჭი",
+      "slug": "43"
+     },
+     {
+      "id": 844,
+      "name": "გოგო",
+      "slug": "42"
+     }
+    ]
+   },
+   {
+    "id": 2,
+    "name": "ასაკი",
+    "taxonomy": "pa_asaki",
+    "has_variations": false,
+    "terms": [
+     {
+      "id": 6067,
+      "name": "3+ ასაკი",
+      "slug": "3-%e1%83%90%e1%83%a1%e1%83%90%e1%83%99%e1%83%98"
+     }
+    ]
+   }
+  ],
+  "variations": [],
+  "has_options": false,
+  "is_in_stock": true,
+  "is_purchasable": true,
+  "low_stock_remaining": null,
+  "stock_availability": {
+   "text": "მარაგში",
+   "class": "in-stock"
+  }
+ },
+ {
+  "id": 140351,
+  "name": "ხის დაფა ანბანით 92-1324",
+  "type": "simple",
+  "permalink": "https://chita.ge/product/%e1%83%ae%e1%83%98%e1%83%a1-%e1%83%93%e1%83%90%e1%83%a4%e1%83%90-%e1%83%90%e1%83%9c%e1%83%91%e1%83%90%e1%83%9c%e1%83%98%e1%83%97-92-1324/",
+  "sku": "43948",
+  "on_sale": false,
+  "prices": {
+   "price": "1590",
+   "regular_price": "1590",
+   "sale_price": "1590",
+   "price_range": null,
+   "currency_code": "GEL",
+   "currency_symbol": "₾",
+   "currency_minor_unit": 2,
+   "currency_decimal_separator": ".",
+   "currency_thousand_separator": ",",
+   "currency_prefix": "",
+   "currency_suffix": " ₾"
+  },
+  "categories": [
+   {
+    "id": 814,
+    "name": "საკანცელარიო",
+    "slug": "12",
+    "link": "https://chita.ge/product-category/12/"
+   }
+  ],
+  "brands": [],
+  "attributes": [
+   {
+    "id": 1,
+    "name": "სქესი",
+    "taxonomy": "pa_sqesi",
+    "has_variations": false,
+    "terms": [
+     {
+      "id": 848,
+      "name": "ბიჭი",
+      "slug": "43"
+     },
+     {
+      "id": 844,
+      "name": "გოგო",
+      "slug": "42"
+     }
+    ]
+   },
+   {
+    "id": 2,
+    "name": "ასაკი",
+    "taxonomy": "pa_asaki",
+    "has_variations": false,
+    "terms": [
+     {
+      "id": 6067,
+      "name": "3+ ასაკი",
+      "slug": "3-%e1%83%90%e1%83%a1%e1%83%90%e1%83%99%e1%83%98"
+     }
+    ]
+   }
+  ],
+  "variations": [],
+  "has_options": false,
+  "is_in_stock": true,
+  "is_purchasable": true,
+  "low_stock_remaining": null,
+  "stock_availability": {
+   "text": "მარაგში",
+   "class": "in-stock"
+  }
+ }
+]

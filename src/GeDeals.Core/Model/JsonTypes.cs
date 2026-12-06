@@ -130,8 +130,6 @@ public sealed record AppSettings
     public int LiveCheckMaxPages { get; init; } = 10;
 
     public int TelegramMaxPerRun { get; init; } = 10;
-    /// <summary>Language of Telegram messages: ka or en.</summary>
-    public string MessageLanguage { get; init; } = "ka";
 }
 
 /// <summary>What the customer looks for: a category of the common tree and optional filters (keys of CategoryCatalog).</summary>

@@ -1,0 +1,926 @@
+[
+ {
+  "id": 21792,
+  "name": "Yu-Gi-Oh! TCG – Genesis Impact Booster Pack",
+  "slug": "yu-gi-oh-tcg-genesis-impact-booster-pack",
+  "type": "simple",
+  "permalink": "https://corners.ge/product/yu-gi-oh-tcg-genesis-impact-booster-pack/",
+  "sku": "4012927844151",
+  "on_sale": true,
+  "prices": {
+   "price": "1500",
+   "regular_price": "3000",
+   "sale_price": "1500",
+   "price_range": null,
+   "currency_code": "GEL",
+   "currency_symbol": "₾",
+   "currency_minor_unit": 2,
+   "currency_decimal_separator": ".",
+   "currency_thousand_separator": ",",
+   "currency_prefix": "",
+   "currency_suffix": " ₾"
+  },
+  "categories": [
+   {
+    "id": 4782,
+    "name": "Yu-Gi-Oh!",
+    "slug": "yu-gi-oh",
+    "link": "https://corners.ge/product-category/tcg/yu-gi-oh/"
+   }
+  ],
+  "brands": [],
+  "attributes": [
+   {
+    "id": 1,
+    "name": "რეკომენდირებული ასაკი",
+    "taxonomy": "pa_age",
+    "has_variations": false,
+    "terms": [
+     {
+      "id": 172,
+      "name": "6+",
+      "slug": "6"
+     }
+    ]
+   },
+   {
+    "id": 6,
+    "name": "თამაშის ხარისხი",
+    "taxonomy": "pa_game-quality",
+    "has_variations": false,
+    "terms": [
+     {
+      "id": 3653,
+      "name": "ორიგინალი",
+      "slug": "%e1%83%9d%e1%83%a0%e1%83%98%e1%83%92%e1%83%98%e1%83%9c%e1%83%90%e1%83%9a%e1%83%98"
+     }
+    ]
+   },
+   {
+    "id": 5,
+    "name": "თამაშის მოცულობა",
+    "taxonomy": "pa_product-dimensions",
+    "has_variations": false,
+    "terms": [
+     {
+      "id": 4825,
+      "name": "12 x 6 x 0.5 cm",
+      "slug": "12-x-6-x-0-5-cm"
+     }
+    ]
+   }
+  ],
+  "is_in_stock": true
+ },
+ {
+  "id": 21791,
+  "name": "Yu-Gi-Oh! TCG – Tactical Masters Booster Pack",
+  "slug": "yu-gi-oh-tcg-tactical-masters-booster-pack",
+  "type": "simple",
+  "permalink": "https://corners.ge/product/yu-gi-oh-tcg-tactical-masters-booster-pack/",
+  "sku": "4012927947043",
+  "on_sale": true,
+  "prices": {
+   "price": "2000",
+   "regular_price": "3000",
+   "sale_price": "2000",
+   "price_range": null,
+   "currency_code": "GEL",
+   "currency_symbol": "₾",
+   "currency_minor_unit": 2,
+   "currency_decimal_separator": ".",
+   "currency_thousand_separator": ",",
+   "currency_prefix": "",
+   "currency_suffix": " ₾"
+  },
+  "categories": [
+   {
+    "id": 4782,
+    "name": "Yu-Gi-Oh!",
+    "slug": "yu-gi-oh",
+    "link": "https://corners.ge/product-category/tcg/yu-gi-oh/"
+   }
+  ],
+  "brands": [],
+  "attributes": [
+   {
+    "id": 1,
+    "name": "რეკომენდირებული ასაკი",
+    "taxonomy": "pa_age",
+    "has_variations": false,
+    "terms": [
+     {
+      "id": 172,
+      "name": "6+",
+      "slug": "6"
+     }
+    ]
+   },
+   {
+    "id": 6,
+    "name": "თამაშის ხარისხი",
+    "taxonomy": "pa_game-quality",
+    "has_variations": false,
+    "terms": [
+     {
+      "id": 3653,
+      "name": "ორიგინალი",
+      "slug": "%e1%83%9d%e1%83%a0%e1%83%98%e1%83%92%e1%83%98%e1%83%9c%e1%83%90%e1%83%9a%e1%83%98"
+     }
+    ]
+   },
+   {
+    "id": 5,
+    "name": "თამაშის მოცულობა",
+    "taxonomy": "pa_product-dimensions",
+    "has_variations": false,
+    "terms": [
+     {
+      "id": 4825,
+      "name": "12 x 6 x 0.5 cm",
+      "slug": "12-x-6-x-0-5-cm"
+     }
+    ]
+   }
+  ],
+  "is_in_stock": true
+ },
+ {
+  "id": 21783,
+  "name": "Yu-Gi-Oh! TCG – Duelist Nexus Booster Pack",
+  "slug": "yu-gi-oh-tcg-duelist-nexus-booster-pack",
+  "type": "simple",
+  "permalink": "https://corners.ge/product/yu-gi-oh-tcg-duelist-nexus-booster-pack/",
+  "sku": "4012927160770",
+  "on_sale": true,
+  "prices": {
+   "price": "2000",
+   "regular_price": "3000",
+   "sale_price": "2000",
+   "price_range": null,
+   "currency_code": "GEL",
+   "currency_symbol": "₾",
+   "currency_minor_unit": 2,
+   "currency_decimal_separator": ".",
+   "currency_thousand_separator": ",",
+   "currency_prefix": "",
+   "currency_suffix": " ₾"
+  },
+  "categories": [
+   {
+    "id": 4782,
+    "name": "Yu-Gi-Oh!",
+    "slug": "yu-gi-oh",
+    "link": "https://corners.ge/product-category/tcg/yu-gi-oh/"
+   }
+  ],
+  "brands": [],
+  "attributes": [
+   {
+    "id": 1,
+    "name": "რეკომენდირებული ასაკი",
+    "taxonomy": "pa_age",
+    "has_variations": false,
+    "terms": [
+     {
+      "id": 172,
+      "name": "6+",
+      "slug": "6"
+     }
+    ]
+   },
+   {
+    "id": 6,
+    "name": "თამაშის ხარისხი",
+    "taxonomy": "pa_game-quality",
+    "has_variations": false,
+    "terms": [
+     {
+      "id": 3653,
+      "name": "ორიგინალი",
+      "slug": "%e1%83%9d%e1%83%a0%e1%83%98%e1%83%92%e1%83%98%e1%83%9c%e1%83%90%e1%83%9a%e1%83%98"
+     }
+    ]
+   },
+   {
+    "id": 5,
+    "name": "თამაშის მოცულობა",
+    "taxonomy": "pa_product-dimensions",
+    "has_variations": false,
+    "terms": [
+     {
+      "id": 4825,
+      "name": "12 x 6 x 0.5 cm",
+      "slug": "12-x-6-x-0-5-cm"
+     }
+    ]
+   }
+  ],
+  "is_in_stock": true
+ },
+ {
+  "id": 21774,
+  "name": "Magic: The Gathering (MTG) – Marvel&#8217;s Spider-Man Play Booster Pack",
+  "slug": "magic-the-gathering-mtg-marvels-spider-man-play-booster-pack",
+  "type": "simple",
+  "permalink": "https://corners.ge/product/magic-the-gathering-mtg-marvels-spider-man-play-booster-pack/",
+  "sku": "195166289762",
+  "on_sale": true,
+  "prices": {
+   "price": "4000",
+   "regular_price": "5000",
+   "sale_price": "4000",
+   "price_range": null,
+   "currency_code": "GEL",
+   "currency_symbol": "₾",
+   "currency_minor_unit": 2,
+   "currency_decimal_separator": ".",
+   "currency_thousand_separator": ",",
+   "currency_prefix": "",
+   "currency_suffix": " ₾"
+  },
+  "categories": [
+   {
+    "id": 4764,
+    "name": "Magic: The Gathering",
+    "slug": "magic-the-gathering",
+    "link": "https://corners.ge/product-category/tcg/magic-the-gathering/"
+   }
+  ],
+  "brands": [],
+  "attributes": [
+   {
+    "id": 1,
+    "name": "რეკომენდირებული ასაკი",
+    "taxonomy": "pa_age",
+    "has_variations": false,
+    "terms": [
+     {
+      "id": 110,
+      "name": "13+",
+      "slug": "13"
+     }
+    ]
+   },
+   {
+    "id": 6,
+    "name": "თამაშის ხარისხი",
+    "taxonomy": "pa_game-quality",
+    "has_variations": false,
+    "terms": [
+     {
+      "id": 3653,
+      "name": "ორიგინალი",
+      "slug": "%e1%83%9d%e1%83%a0%e1%83%98%e1%83%92%e1%83%98%e1%83%9c%e1%83%90%e1%83%9a%e1%83%98"
+     }
+    ]
+   },
+   {
+    "id": 5,
+    "name": "თამაშის მოცულობა",
+    "taxonomy": "pa_product-dimensions",
+    "has_variations": false,
+    "terms": [
+     {
+      "id": 4765,
+      "name": "12 x 7 x 0.5 cm",
+      "slug": "12-x-7-x-0-5-cm"
+     }
+    ]
+   }
+  ],
+  "is_in_stock": true
+ },
+ {
+  "id": 22255,
+  "name": "Poker Set (500 Chips) with Aluminum Case",
+  "slug": "poker-set-500-chips-with-aluminum-case",
+  "type": "simple",
+  "permalink": "https://corners.ge/product/poker-set-500-chips-with-aluminum-case/",
+  "sku": "6943019564283",
+  "on_sale": false,
+  "prices": {
+   "price": "25000",
+   "regular_price": "25000",
+   "sale_price": "25000",
+   "price_range": null,
+   "currency_code": "GEL",
+   "currency_symbol": "₾",
+   "currency_minor_unit": 2,
+   "currency_decimal_separator": ".",
+   "currency_thousand_separator": ",",
+   "currency_prefix": "",
+   "currency_suffix": " ₾"
+  },
+  "categories": [
+   {
+    "id": 3813,
+    "name": "ბანქო",
+    "slug": "playing-cards",
+    "link": "https://corners.ge/product-category/playing-cards/"
+   }
+  ],
+  "brands": [],
+  "attributes": [
+   {
+    "id": 1,
+    "name": "რეკომენდირებული ასაკი",
+    "taxonomy": "pa_age",
+    "has_variations": false,
+    "terms": [
+     {
+      "id": 83,
+      "name": "10+",
+      "slug": "10"
+     }
+    ]
+   },
+   {
+    "id": 3,
+    "name": "მოთამაშეების რაოდენობა",
+    "taxonomy": "pa_number-of-players",
+    "has_variations": false,
+    "terms": [
+     {
+      "id": 690,
+      "name": "2+ მოთამაშე",
+      "slug": "2-%e1%83%9b%e1%83%9d%e1%83%97%e1%83%90%e1%83%9b%e1%83%90%e1%83%a8%e1%83%94-ge"
+     }
+    ]
+   },
+   {
+    "id": 2,
+    "name": "თამაშის ხანგრძლივობა",
+    "taxonomy": "pa_playing-time",
+    "has_variations": false,
+    "terms": [
+     {
+      "id": 717,
+      "name": "30-120 წუთი",
+      "slug": "30-120-%e1%83%ac%e1%83%a3%e1%83%97%e1%83%98"
+     }
+    ]
+   },
+   {
+    "id": 4,
+    "name": "თამაშის სირთულე (1.00-5.00)",
+    "taxonomy": "pa_complexity",
+    "has_variations": false,
+    "terms": [
+     {
+      "id": 312,
+      "name": "2.50",
+      "slug": "2-50"
+     }
+    ]
+   },
+   {
+    "id": 5,
+    "name": "თამაშის მოცულობა",
+    "taxonomy": "pa_product-dimensions",
+    "has_variations": false,
+    "terms": [
+     {
+      "id": 4931,
+      "name": "58 x 24.5 x 8 cm",
+      "slug": "58-x-24-5-x-8-cm"
+     }
+    ]
+   }
+  ],
+  "is_in_stock": true
+ },
+ {
+  "id": 22253,
+  "name": "Poker Set (300 Chips) with Aluminum Case",
+  "slug": "poker-set-300-chips-with-aluminum-case",
+  "type": "simple",
+  "permalink": "https://corners.ge/product/poker-set-300-chips-with-aluminum-case/",
+  "sku": "6943019564016",
+  "on_sale": false,
+  "prices": {
+   "price": "15000",
+   "regular_price": "15000",
+   "sale_price": "15000",
+   "price_range": null,
+   "currency_code": "GEL",
+   "currency_symbol": "₾",
+   "currency_minor_unit": 2,
+   "currency_decimal_separator": ".",
+   "currency_thousand_separator": ",",
+   "currency_prefix": "",
+   "currency_suffix": " ₾"
+  },
+  "categories": [
+   {
+    "id": 3813,
+    "name": "ბანქო",
+    "slug": "playing-cards",
+    "link": "https://corners.ge/product-category/playing-cards/"
+   }
+  ],
+  "brands": [],
+  "attributes": [
+   {
+    "id": 1,
+    "name": "რეკომენდირებული ასაკი",
+    "taxonomy": "pa_age",
+    "has_variations": false,
+    "terms": [
+     {
+      "id": 83,
+      "name": "10+",
+      "slug": "10"
+     }
+    ]
+   },
+   {
+    "id": 3,
+    "name": "მოთამაშეების რაოდენობა",
+    "taxonomy": "pa_number-of-players",
+    "has_variations": false,
+    "terms": [
+     {
+      "id": 690,
+      "name": "2+ მოთამაშე",
+      "slug": "2-%e1%83%9b%e1%83%9d%e1%83%97%e1%83%90%e1%83%9b%e1%83%90%e1%83%a8%e1%83%94-ge"
+     }
+    ]
+   },
+   {
+    "id": 2,
+    "name": "თამაშის ხანგრძლივობა",
+    "taxonomy": "pa_playing-time",
+    "has_variations": false,
+    "terms": [
+     {
+      "id": 717,
+      "name": "30-120 წუთი",
+      "slug": "30-120-%e1%83%ac%e1%83%a3%e1%83%97%e1%83%98"
+     }
+    ]
+   },
+   {
+    "id": 4,
+    "name": "თამაშის სირთულე (1.00-5.00)",
+    "taxonomy": "pa_complexity",
+    "has_variations": false,
+    "terms": [
+     {
+      "id": 312,
+      "name": "2.50",
+      "slug": "2-50"
+     }
+    ]
+   },
+   {
+    "id": 5,
+    "name": "თამაშის მოცულობა",
+    "taxonomy": "pa_product-dimensions",
+    "has_variations": false,
+    "terms": [
+     {
+      "id": 4930,
+      "name": "40 x 23.5 x 7.5 cm",
+      "slug": "40-x-23-5-x-7-5-cm"
+     }
+    ]
+   }
+  ],
+  "is_in_stock": true
+ },
+ {
+  "id": 22251,
+  "name": "Poker Chips (200 Pcs)",
+  "slug": "poker-chips-200-pcs",
+  "type": "simple",
+  "permalink": "https://corners.ge/product/poker-chips-200-pcs/",
+  "sku": "7778385661710-1",
+  "on_sale": false,
+  "prices": {
+   "price": "5000",
+   "regular_price": "5000",
+   "sale_price": "5000",
+   "price_range": null,
+   "currency_code": "GEL",
+   "currency_symbol": "₾",
+   "currency_minor_unit": 2,
+   "currency_decimal_separator": ".",
+   "currency_thousand_separator": ",",
+   "currency_prefix": "",
+   "currency_suffix": " ₾"
+  },
+  "categories": [
+   {
+    "id": 3813,
+    "name": "ბანქო",
+    "slug": "playing-cards",
+    "link": "https://corners.ge/product-category/playing-cards/"
+   }
+  ],
+  "brands": [],
+  "attributes": [
+   {
+    "id": 1,
+    "name": "რეკომენდირებული ასაკი",
+    "taxonomy": "pa_age",
+    "has_variations": false,
+    "terms": [
+     {
+      "id": 83,
+      "name": "10+",
+      "slug": "10"
+     }
+    ]
+   },
+   {
+    "id": 3,
+    "name": "მოთამაშეების რაოდენობა",
+    "taxonomy": "pa_number-of-players",
+    "has_variations": false,
+    "terms": [
+     {
+      "id": 690,
+      "name": "2+ მოთამაშე",
+      "slug": "2-%e1%83%9b%e1%83%9d%e1%83%97%e1%83%90%e1%83%9b%e1%83%90%e1%83%a8%e1%83%94-ge"
+     }
+    ]
+   },
+   {
+    "id": 2,
+    "name": "თამაშის ხანგრძლივობა",
+    "taxonomy": "pa_playing-time",
+    "has_variations": false,
+    "terms": [
+     {
+      "id": 717,
+      "name": "30-120 წუთი",
+      "slug": "30-120-%e1%83%ac%e1%83%a3%e1%83%97%e1%83%98"
+     }
+    ]
+   },
+   {
+    "id": 4,
+    "name": "თამაშის სირთულე (1.00-5.00)",
+    "taxonomy": "pa_complexity",
+    "has_variations": false,
+    "terms": [
+     {
+      "id": 312,
+      "name": "2.50",
+      "slug": "2-50"
+     }
+    ]
+   },
+   {
+    "id": 5,
+    "name": "თამაშის მოცულობა",
+    "taxonomy": "pa_product-dimensions",
+    "has_variations": false,
+    "terms": [
+     {
+      "id": 4909,
+      "name": "24 x 11.5 x 11 cm",
+      "slug": "24-x-11-5-x-11-cm"
+     }
+    ]
+   }
+  ],
+  "is_in_stock": true
+ },
+ {
+  "id": 22242,
+  "name": "ლოტო",
+  "slug": "lotto",
+  "type": "simple",
+  "permalink": "https://corners.ge/product/lotto/",
+  "sku": "6943019564030",
+  "on_sale": false,
+  "prices": {
+   "price": "4000",
+   "regular_price": "4000",
+   "sale_price": "4000",
+   "price_range": null,
+   "currency_code": "GEL",
+   "currency_symbol": "₾",
+   "currency_minor_unit": 2,
+   "currency_decimal_separator": ".",
+   "currency_thousand_separator": ",",
+   "currency_prefix": "",
+   "currency_suffix": " ₾"
+  },
+  "categories": [
+   {
+    "id": 649,
+    "name": "საბავშვო თამაშები",
+    "slug": "games-for-kids",
+    "link": "https://corners.ge/product-category/board-games/games-for-kids/"
+   },
+   {
+    "id": 224,
+    "name": "სახალისო თამაშები",
+    "slug": "funny",
+    "link": "https://corners.ge/product-category/board-games/funny/"
+   }
+  ],
+  "brands": [],
+  "attributes": [
+   {
+    "id": 1,
+    "name": "რეკომენდირებული ასაკი",
+    "taxonomy": "pa_age",
+    "has_variations": false,
+    "terms": [
+     {
+      "id": 172,
+      "name": "6+",
+      "slug": "6"
+     }
+    ]
+   },
+   {
+    "id": 3,
+    "name": "მოთამაშეების რაოდენობა",
+    "taxonomy": "pa_number-of-players",
+    "has_variations": false,
+    "terms": [
+     {
+      "id": 696,
+      "name": "2-10 მოთამაშე",
+      "slug": "2-10-%e1%83%9b%e1%83%9d%e1%83%97%e1%83%90%e1%83%9b%e1%83%90%e1%83%a8%e1%83%94"
+     }
+    ]
+   },
+   {
+    "id": 2,
+    "name": "თამაშის ხანგრძლივობა",
+    "taxonomy": "pa_playing-time",
+    "has_variations": false,
+    "terms": [
+     {
+      "id": 710,
+      "name": "10-30 წუთი",
+      "slug": "10-30-%e1%83%ac%e1%83%a3%e1%83%97%e1%83%98"
+     }
+    ]
+   },
+   {
+    "id": 4,
+    "name": "თამაშის სირთულე (1.00-5.00)",
+    "taxonomy": "pa_complexity",
+    "has_variations": false,
+    "terms": [
+     {
+      "id": 2194,
+      "name": "1.30",
+      "slug": "1-30"
+     }
+    ]
+   },
+   {
+    "id": 5,
+    "name": "თამაშის მოცულობა",
+    "taxonomy": "pa_product-dimensions",
+    "has_variations": false,
+    "terms": [
+     {
+      "id": 4911,
+      "name": "23 x 13.5 x 7.5 cm",
+      "slug": "23-x-13-5-x-7-5-cm"
+     }
+    ]
+   }
+  ],
+  "is_in_stock": true
+ },
+ {
+  "id": 22100,
+  "name": "Hot Streak",
+  "slug": "hot-streak",
+  "type": "simple",
+  "permalink": "https://corners.ge/product/hot-streak/",
+  "sku": "850056808095",
+  "on_sale": false,
+  "prices": {
+   "price": "20000",
+   "regular_price": "20000",
+   "sale_price": "20000",
+   "price_range": null,
+   "currency_code": "GEL",
+   "currency_symbol": "₾",
+   "currency_minor_unit": 2,
+   "currency_decimal_separator": ".",
+   "currency_thousand_separator": ",",
+   "currency_prefix": "",
+   "currency_suffix": " ₾"
+  },
+  "categories": [
+   {
+    "id": 226,
+    "name": "წვეულების თამაშები",
+    "slug": "party-games",
+    "link": "https://corners.ge/product-category/board-games/party-games/"
+   },
+   {
+    "id": 224,
+    "name": "სახალისო თამაშები",
+    "slug": "funny",
+    "link": "https://corners.ge/product-category/board-games/funny/"
+   }
+  ],
+  "brands": [],
+  "attributes": [
+   {
+    "id": 1,
+    "name": "რეკომენდირებული ასაკი",
+    "taxonomy": "pa_age",
+    "has_variations": true,
+    "terms": [
+     {
+      "id": 172,
+      "name": "6+",
+      "slug": "6"
+     }
+    ]
+   },
+   {
+    "id": 3,
+    "name": "მოთამაშეების რაოდენობა",
+    "taxonomy": "pa_number-of-players",
+    "has_variations": true,
+    "terms": [
+     {
+      "id": 4896,
+      "name": "2-9+ მოთამაშე",
+      "slug": "2-9-%e1%83%9b%e1%83%9d%e1%83%97%e1%83%90%e1%83%9b%e1%83%90%e1%83%a8%e1%83%94-2"
+     }
+    ]
+   },
+   {
+    "id": 2,
+    "name": "თამაშის ხანგრძლივობა",
+    "taxonomy": "pa_playing-time",
+    "has_variations": true,
+    "terms": [
+     {
+      "id": 714,
+      "name": "20 წუთი",
+      "slug": "20-%e1%83%ac%e1%83%a3%e1%83%97%e1%83%98"
+     }
+    ]
+   },
+   {
+    "id": 4,
+    "name": "თამაშის სირთულე (1.00-5.00)",
+    "taxonomy": "pa_complexity",
+    "has_variations": true,
+    "terms": [
+     {
+      "id": 2194,
+      "name": "1.30",
+      "slug": "1-30"
+     }
+    ]
+   },
+   {
+    "id": 5,
+    "name": "თამაშის მოცულობა",
+    "taxonomy": "pa_product-dimensions",
+    "has_variations": true,
+    "terms": [
+     {
+      "id": 4897,
+      "name": "30 x 13.5 x 13.5 cm",
+      "slug": "30-x-13-5-x-13-5-cm"
+     }
+    ]
+   },
+   {
+    "id": 6,
+    "name": "თამაშის ხარისხი",
+    "taxonomy": "pa_game-quality",
+    "has_variations": false,
+    "terms": [
+     {
+      "id": 3653,
+      "name": "ორიგინალი",
+      "slug": "%e1%83%9d%e1%83%a0%e1%83%98%e1%83%92%e1%83%98%e1%83%9c%e1%83%90%e1%83%9a%e1%83%98"
+     }
+    ]
+   }
+  ],
+  "is_in_stock": false
+ },
+ {
+  "id": 22046,
+  "name": "Jackaroo",
+  "slug": "jackaroo",
+  "type": "simple",
+  "permalink": "https://corners.ge/product/jackaroo/",
+  "sku": "764460163704",
+  "on_sale": false,
+  "prices": {
+   "price": "25000",
+   "regular_price": "25000",
+   "sale_price": "25000",
+   "price_range": null,
+   "currency_code": "GEL",
+   "currency_symbol": "₾",
+   "currency_minor_unit": 2,
+   "currency_decimal_separator": ".",
+   "currency_thousand_separator": ",",
+   "currency_prefix": "",
+   "currency_suffix": " ₾"
+  },
+  "categories": [
+   {
+    "id": 229,
+    "name": "სტრატეგიული თამაშები",
+    "slug": "strategy",
+    "link": "https://corners.ge/product-category/board-games/strategy/"
+   }
+  ],
+  "brands": [],
+  "attributes": [
+   {
+    "id": 1,
+    "name": "რეკომენდირებული ასაკი",
+    "taxonomy": "pa_age",
+    "has_variations": true,
+    "terms": [
+     {
+      "id": 158,
+      "name": "14+",
+      "slug": "14"
+     }
+    ]
+   },
+   {
+    "id": 3,
+    "name": "მოთამაშეების რაოდენობა",
+    "taxonomy": "pa_number-of-players",
+    "has_variations": false,
+    "terms": [
+     {
+      "id": 693,
+      "name": "2-6 მოთამაშე",
+      "slug": "2-6-%e1%83%9b%e1%83%9d%e1%83%97%e1%83%90%e1%83%9b%e1%83%90%e1%83%a8%e1%83%94"
+     }
+    ]
+   },
+   {
+    "id": 2,
+    "name": "თამაშის ხანგრძლივობა",
+    "taxonomy": "pa_playing-time",
+    "has_variations": false,
+    "terms": [
+     {
+      "id": 726,
+      "name": "60-90 წუთი",
+      "slug": "60-90-%e1%83%ac%e1%83%a3%e1%83%97%e1%83%98"
+     }
+    ]
+   },
+   {
+    "id": 4,
+    "name": "თამაშის სირთულე (1.00-5.00)",
+    "taxonomy": "pa_complexity",
+    "has_variations": false,
+    "terms": [
+     {
+      "id": 2544,
+      "name": "1.90",
+      "slug": "1-90"
+     }
+    ]
+   },
+   {
+    "id": 5,
+    "name": "თამაშის მოცულობა",
+    "taxonomy": "pa_product-dimensions",
+    "has_variations": false,
+    "terms": [
+     {
+      "id": 4868,
+      "name": "42 x 31.5 x 5 cm",
+      "slug": "42-x-31-5-x-5-cm"
+     }
+    ]
+   },
+   {
+    "id": 6,
+    "name": "თამაშის ხარისხი",
+    "taxonomy": "pa_game-quality",
+    "has_variations": false,
+    "terms": [
+     {
+      "id": 3653,
+      "name": "ორიგინალი",
+      "slug": "%e1%83%9d%e1%83%a0%e1%83%98%e1%83%92%e1%83%98%e1%83%9c%e1%83%90%e1%83%9a%e1%83%98"
+     }
+    ]
+   }
+  ],
+  "is_in_stock": false
+ }
+]

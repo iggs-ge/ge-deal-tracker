@@ -1,0 +1,154 @@
+[
+ {
+  "id": 6292,
+  "name": "გულსაბნევი (2ც)",
+  "type": "simple",
+  "permalink": "https://uniqueshop.ge/product/%e1%83%92%e1%83%a3%e1%83%9a%e1%83%a1%e1%83%90%e1%83%91%e1%83%9c%e1%83%94%e1%83%95%e1%83%98-2%e1%83%aa/",
+  "sku": "1001420",
+  "on_sale": true,
+  "prices": {
+   "price": "220",
+   "regular_price": "350",
+   "sale_price": "220",
+   "price_range": null,
+   "currency_code": "GEL",
+   "currency_symbol": "₾",
+   "currency_minor_unit": 2,
+   "currency_decimal_separator": ",",
+   "currency_thousand_separator": "",
+   "currency_prefix": "",
+   "currency_suffix": " ₾"
+  },
+  "categories": [
+   {
+    "id": 42,
+    "name": "სამკაულები",
+    "slug": "%e1%83%a1%e1%83%90%e1%83%9b%e1%83%99%e1%83%90%e1%83%a3%e1%83%9a%e1%83%94%e1%83%91%e1%83%98",
+    "link": "https://uniqueshop.ge/product-category/%e1%83%a1%e1%83%90%e1%83%9b%e1%83%99%e1%83%90%e1%83%a3%e1%83%9a%e1%83%94%e1%83%91%e1%83%98/"
+   },
+   {
+    "id": 46,
+    "name": "სასაჩუქრე ნივთები",
+    "slug": "%e1%83%a1%e1%83%90%e1%83%a1%e1%83%90%e1%83%a9%e1%83%a3%e1%83%a5%e1%83%a0%e1%83%94-%e1%83%9c%e1%83%98%e1%83%95%e1%83%97%e1%83%94%e1%83%91%e1%83%98",
+    "link": "https://uniqueshop.ge/product-category/%e1%83%a1%e1%83%90%e1%83%a1%e1%83%90%e1%83%a9%e1%83%a3%e1%83%a5%e1%83%a0%e1%83%94-%e1%83%9c%e1%83%98%e1%83%95%e1%83%97%e1%83%94%e1%83%91%e1%83%98/"
+   },
+   {
+    "id": 41,
+    "name": "ტანსაცმლის აქსესუარები",
+    "slug": "%e1%83%a2%e1%83%90%e1%83%9c%e1%83%a1%e1%83%90%e1%83%aa%e1%83%9b%e1%83%9a%e1%83%98%e1%83%a1-%e1%83%90%e1%83%a5%e1%83%a1%e1%83%94%e1%83%a1%e1%83%a3%e1%83%90%e1%83%a0%e1%83%94%e1%83%91%e1%83%98",
+    "link": "https://uniqueshop.ge/product-category/%e1%83%a2%e1%83%90%e1%83%9c%e1%83%a1%e1%83%90%e1%83%aa%e1%83%9b%e1%83%9a%e1%83%98%e1%83%a1-%e1%83%90%e1%83%a5%e1%83%a1%e1%83%94%e1%83%a1%e1%83%a3%e1%83%90%e1%83%a0%e1%83%94%e1%83%91%e1%83%98/"
+   }
+  ],
+  "brands": [],
+  "attributes": [],
+  "variations": [],
+  "is_in_stock": true,
+  "low_stock_remaining": null
+ },
+ {
+  "id": 6303,
+  "name": "მცენარის დასაფესვიანებელი ბურთი",
+  "type": "simple",
+  "permalink": "https://uniqueshop.ge/product/%e1%83%93%e1%83%90%e1%83%a1%e1%83%90%e1%83%a4%e1%83%94%e1%83%a1%e1%83%95%e1%83%98%e1%83%90%e1%83%9c%e1%83%94%e1%83%91%e1%83%94%e1%83%9a%e1%83%98-%e1%83%91%e1%83%a3%e1%83%a0%e1%83%97%e1%83%98/",
+  "sku": "1001433",
+  "on_sale": true,
+  "prices": {
+   "price": "150",
+   "regular_price": "300",
+   "sale_price": "150",
+   "price_range": null,
+   "currency_code": "GEL",
+   "currency_symbol": "₾",
+   "currency_minor_unit": 2,
+   "currency_decimal_separator": ",",
+   "currency_thousand_separator": "",
+   "currency_prefix": "",
+   "currency_suffix": " ₾"
+  },
+  "categories": [
+   {
+    "id": 45,
+    "name": "ეზოს აქსესუარები",
+    "slug": "%e1%83%94%e1%83%96%e1%83%9d%e1%83%a1-%e1%83%90%e1%83%a5%e1%83%a1%e1%83%94%e1%83%a1%e1%83%a3%e1%83%90%e1%83%a0%e1%83%94%e1%83%91%e1%83%98",
+    "link": "https://uniqueshop.ge/product-category/%e1%83%94%e1%83%96%e1%83%9d%e1%83%a1-%e1%83%90%e1%83%a5%e1%83%a1%e1%83%94%e1%83%a1%e1%83%a3%e1%83%90%e1%83%a0%e1%83%94%e1%83%91%e1%83%98/"
+   }
+  ],
+  "brands": [],
+  "attributes": [],
+  "variations": [],
+  "is_in_stock": true,
+  "low_stock_remaining": null
+ },
+ {
+  "id": 6266,
+  "name": "კურკის გამოსაცლელი",
+  "type": "variable",
+  "permalink": "https://uniqueshop.ge/product/%e1%83%99%e1%83%a3%e1%83%a0%e1%83%99%e1%83%98%e1%83%a1-%e1%83%92%e1%83%90%e1%83%9b%e1%83%9d%e1%83%a1%e1%83%90%e1%83%aa%e1%83%9a%e1%83%94%e1%83%9a%e1%83%98/",
+  "sku": "",
+  "on_sale": true,
+  "prices": {
+   "price": "800",
+   "regular_price": "1300",
+   "sale_price": "800",
+   "price_range": null,
+   "currency_code": "GEL",
+   "currency_symbol": "₾",
+   "currency_minor_unit": 2,
+   "currency_decimal_separator": ",",
+   "currency_thousand_separator": "",
+   "currency_prefix": "",
+   "currency_suffix": " ₾"
+  },
+  "categories": [
+   {
+    "id": 36,
+    "name": "სამზარეულოს აქსესუარები",
+    "slug": "%e1%83%a1%e1%83%90%e1%83%9b%e1%83%96%e1%83%90%e1%83%a0%e1%83%94%e1%83%a3%e1%83%9a%e1%83%9d%e1%83%a1-%e1%83%90%e1%83%a5%e1%83%a1%e1%83%94%e1%83%a1%e1%83%a3%e1%83%90%e1%83%a0%e1%83%94%e1%83%91%e1%83%98",
+    "link": "https://uniqueshop.ge/product-category/%e1%83%a1%e1%83%90%e1%83%9b%e1%83%96%e1%83%90%e1%83%a0%e1%83%94%e1%83%a3%e1%83%9a%e1%83%9d%e1%83%a1-%e1%83%90%e1%83%a5%e1%83%a1%e1%83%94%e1%83%a1%e1%83%a3%e1%83%90%e1%83%a0%e1%83%94%e1%83%91%e1%83%98/"
+   }
+  ],
+  "brands": [],
+  "attributes": [
+   {
+    "id": 4,
+    "name": "ფერი",
+    "taxonomy": "pa_ფერი",
+    "has_variations": true,
+    "terms": [
+     {
+      "id": 58,
+      "name": "ლურჯი",
+      "slug": "%e1%83%9a%e1%83%a3%e1%83%a0%e1%83%af%e1%83%98"
+     },
+     {
+      "id": 65,
+      "name": "სტაფილოსფერი",
+      "slug": "%e1%83%a1%e1%83%a2%e1%83%90%e1%83%a4%e1%83%98%e1%83%9a%e1%83%9d%e1%83%a1%e1%83%a4%e1%83%94%e1%83%a0%e1%83%98"
+     }
+    ]
+   }
+  ],
+  "variations": [
+   {
+    "id": 6267,
+    "attributes": [
+     {
+      "name": "ფერი",
+      "value": "%e1%83%9a%e1%83%a3%e1%83%a0%e1%83%af%e1%83%98"
+     }
+    ]
+   },
+   {
+    "id": 6268,
+    "attributes": [
+     {
+      "name": "ფერი",
+      "value": "%e1%83%a1%e1%83%a2%e1%83%90%e1%83%a4%e1%83%98%e1%83%9a%e1%83%9d%e1%83%a1%e1%83%a4%e1%83%94%e1%83%a0%e1%83%98"
+     }
+    ]
+   }
+  ],
+  "is_in_stock": true,
+  "low_stock_remaining": null
+ }
+]

@@ -15,6 +15,12 @@ internal sealed class Validation
 
     public IResult Problem() => Results.ValidationProblem(_errors.ToDictionary(e => e.Key, e => e.Value.ToArray()));
 
+    /// <param name="code">The interface writes its own sentence for it.</param>
+    public static IResult Refused(string code, string text, int status) =>
+        Results.Problem(text, statusCode: status, extensions: new Dictionary<string, object?> { ["code"] = code });
+
+    public static IResult Conflict(string code, string text) => Refused(code, text, StatusCodes.Status409Conflict);
+
     public bool Check(bool ok, string field, string message)
     {
         if (ok)

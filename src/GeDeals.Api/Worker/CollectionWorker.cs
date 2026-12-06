@@ -2,7 +2,7 @@ namespace GeDeals.Api.Worker;
 
 /// <summary>Runs due jobs one after another for as long as the app is open.</summary>
 internal sealed class CollectionWorker(
-    JobRunner runner, JobQueue queue, IConfiguration configuration, IHostApplicationLifetime lifetime, ILogger<CollectionWorker> logger) : BackgroundService
+    JobRunner runner, JobQueue queue, ShopBoard shops, IConfiguration configuration, IHostApplicationLifetime lifetime, ILogger<CollectionWorker> logger) : BackgroundService
 {
     private static readonly TimeSpan Pause = TimeSpan.FromSeconds(30);
 
@@ -24,6 +24,7 @@ internal sealed class CollectionWorker(
                 if (!cleaned)
                     await runner.MarkInterruptedRunsAsync(ct);
                 cleaned = true;
+                shops.SetReady();
                 if (await runner.RunNextAsync(ct))
                     continue;
             }

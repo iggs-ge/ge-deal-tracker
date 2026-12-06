@@ -1,6 +1,7 @@
 # GE Deal Tracker — Product Document
 
-> Status: **v0.5** (2026-12-03). Built. This version changed the product flow, the advice and the size of the market we look at. Why: `PRODUCT_REVIEW.md`. How: `TECHNICAL.md`. What is built today: `HANDOFF.md`.
+> Status: **v0.6** (2026-12-03) = v0.5, which is built, and "Save this page" (3.7). v0.5 changed the product flow, the advice and the size of the market we look at. Why: [PRODUCT_REVIEW.md](PRODUCT_REVIEW.md). How: [TECHNICAL.md](TECHNICAL.md). What is built today: [HANDOFF.md](HANDOFF.md).
+> This is the second-hand market. **New goods in shops (0.7): [PRODUCT_SHOPS.md](PRODUCT_SHOPS.md).**
 > Scope: **Georgian market first.** Foreign sources are parked (section 14).
 > Anything marked **(unverified)** must be confirmed before we rely on it.
 
@@ -37,6 +38,7 @@ The **core asset is the price history**. No Georgian site keeps one. They overwr
 | Buys a home | "Is this price fair for this area?" | First line of every listing (3.5) |
 | Resells | "What is left after my costs? What is the most I can pay?" | Plan with own costs (3.5), My purchases |
 | Waits | "Tell me when a good one appears" | Watch this (3.6) |
+| Is on a marketplace already | "Which of these are cheap?" | Save this page (3.7) |
 
 ---
 
@@ -47,7 +49,7 @@ The **core asset is the price history**. No Georgian site keeps one. They overwr
 2. Below it, for every kind of product at once: **at most 5 good deals**. When there are none it says **"No deal we can stand behind today"**, why, and since when nothing new was read.
 3. **Kinds of product worth looking at**, for example "Michelin tires: 4 good deals, from 180 GEL, usual return 22%". Ranked by believable return, how many are offered, and how fast they go once there is history. Filters: budget, city, and how hard it is to move (small, medium, large; vehicles and homes apart).
 4. **Cheap, check them first**: clearly a second list, at most 5. Each says when it was last seen, so this list also helps while the sites are stopped.
-5. **What we can and cannot see** in one sentence, with a link to the category tree: "Today we see cars and flats in one part of Tbilisi. We do not see phones or car parts, because those sites have stopped us." It stands directly under the tiles, also on a phone.
+5. **What we can and cannot see** in one sentence, with a link to the category tree: "Today we read some goods. We do not read cars, car parts or new flats, because those sites have stopped us." It stands directly under the tiles, also on a phone.
 
 A budget that is too small for what we have says the lowest price we know, and never "try more money".
 
@@ -79,7 +81,7 @@ For something found anywhere: on a stopped site, on Facebook, in the street.
 - **Own prices.** The customer can add prices they saw or paid, for example five Prius prices from a site that stopped us. From 5 similar ones on the app calculates with them. For goods without a brand or model, such as a chair, the customer decides what is similar: 5 own prices of the same kind of thing in the same condition are enough. They are always marked "your own price", listed apart, and never mixed into the market prices, good deals or alerts. Confidence stays low.
 
 ### 3.5 One listing
-1. Where its price stands: "12% below 26 similar ones, they ask 355,000-470,000 GEL".
+1. Where its price stands: "12% below 26 similar ones. Similar ones ask 355,000-470,000 GEL".
 2. What to do: "Offer 14,050 first. Do not pay more than 14,800." Where the condition is not known, the condition is in the same sentence: "If it is in the same condition as the others: … Take off what the repair costs." A normal price also gets its most to pay, for who wants to sell it again.
 3. What stays for me: only after costs are entered. The button "Enter costs" opens a dialog with the names of typical costs and empty amounts, for this one (preselected) or for more. The second choice says what it changes: "For all property: flats, houses, land, shops". A saved repair per m² never counts for land. Until then: "Room for your costs and profit: 2,775 GEL".
 4. Why: similar listings as a short table, price history, how long it has been online, price drops.
@@ -91,7 +93,39 @@ One button on a product or a search. It creates the watched product with the rul
 - **What we tell**: good deals. For property from ss.ge, for all land, shops and hotels, and for goods that are only alike by their titles we can never prove a good deal, so there we also tell about **cheap ones to check**, and call them that. Suspicious prices and old ads give no message.
 - The first look records what is there and sends nothing, because the customer has just seen that page.
 - The number starts at 0. What the old rules of v0.4 found is kept, but no longer offered.
-- Later finds are counted at the top of every page and, when connected, sent by Telegram. A tap on the number opens **New on your watch list**: what was found, for which product, why. Opening the list makes them seen, and the number goes back to 0. "Not interested" hides one.
+- Later finds are counted at the top of every page and, when connected, sent by Telegram. A tap on the number opens **New finds**: what was found, for which product, why. Opening the list makes them seen, and the number goes back to 0. "Not interested" hides one.
+
+### 3.7 Save this page
+Most marketplaces do not let the app read them. The customer can still look at them as always. With one click the app remembers the listings on the page that the customer has open. **It is the main way to fill the app with cars, phones, parts and new flats while the sites are stopped.**
+
+1. Once: install the small extension in Chrome. The page "Save a page" in the app shows how.
+2. Open a marketplace, search, look at the results. Click the extension.
+3. **First look, nothing is stored.** The window says how many listings it recognised, shows their names in English and their prices with currency, which are new and which have another price than last time. It also says how many it could not read, and why: "3 show two prices", "28: press F5 and click again".
+4. One question: "Did you sort or filter this page by price or discount?" When the app sees it by itself, it says so instead of asking.
+5. "Save". The window says what was saved and links to the listings in the app. After some seconds they have advice, with the same rules as everything else. Saving the same page another day continues the price history.
+
+**What the customer is told**
+- Listings from a page sorted or filtered by price are judged, but **do not change the normal price**. Otherwise the cheapest twenty would be "normal". For a normal price save some ordinary pages, best "newest first": it needs at least 12 similar listings.
+- A wrong answer can be taken back in the same window, or later when a page with these listings is saved again. The listings stay, they only stop counting for the normal price.
+- A page that was opened more than half an hour ago is not read. F5 first, because its prices can be old.
+- When the ad does not say the side of the wheel, every amount begins with "Only if the wheel is on the left". When customs, engine or gearbox is missing, it is named as the reason why we cannot compare.
+- "You saved it on 3 December" instead of "last seen". The app does not look at it again by itself. After 3 days a listing is no good deal any more until it is saved again, and the app does not notice when it is sold.
+- A saved page does not make a site readable. It stays "stopped".
+- We could not read what the terms of these sites say about saving listings. Read them first (links in the app), and save only for yourself.
+
+**Limits**
+
+| It does | It never does |
+|---|---|
+| Reads the one page that is open, after the click | Opens pages, scrolls, goes to the next page, repeats itself, runs in the background |
+| Sends the listings to the app on this PC | Asks the site for anything, or sends anything elsewhere |
+| Keeps title, price, place, details, link | Keeps names, phones, messages, descriptions, photos. Uses logins or cookies |
+| Says when it does not understand a page or a price | Guesses a price |
+
+- Sites: myauto.ge, mymarket.ge, myparts.ge, myhome.ge, ss.ge (property), autopapa.ge. gancxadebebi.ge is read by the app itself.
+- How well it reads a site is known only after the first click of a person there **(unverified)**. For myauto only what stands on the cards counts: a car whose card does not say the engine, the gearbox, the customs state or the side of the wheel is at most "cheap, check it first", and without the fuel it cannot be compared.
+- Chrome on a computer (and browsers that accept its extensions). Not on a phone.
+- It is for a few pages of what the customer is really interested in, not for copying a site.
 
 ---
 
@@ -99,15 +133,16 @@ One button on a product or a search. It creates the watched product with the rul
 
 | Menu | Content |
 |---|---|
-| **Good deals** (home) | 3.1. Product pages, categories and live checks open from here. "New on your watch list" opens from the number at the top |
+| **Second-hand** (until 0.6 "Good deals", the home page; the menu and the home page of now: `PRODUCT_SHOPS.md`, 6.1 and 6.2) | 3.1. Product pages, categories and live checks open from here. "New finds" opens from the number at the top |
 | **Check a price** | 3.4, earlier checks, own prices |
 | **Prices** | Normal prices per group and how they change |
 | **My purchases** | What was bought, costs, sale, real profit, how good our estimates were |
-| **Settings** | Watch list · alerts and rules · sites (on or off, pause, daily limit, pages used today, stop and its reason) · whole market on or off per category with coverage · backup time, database size, CSV export · language |
+| **Save a page** (no menu entry) | 3.7: how to install, the sites with the last save, links to their terms. Opened from every place that says a site is stopped, and from Settings, Sites |
+| **Settings** | Watch list · alerts and rules · sites (on or off, pause, daily limit, pages used today, stop and its reason) · whole market on or off per category with coverage · backup time, database size, CSV export · light or dark |
 
 **Style**: clean, Apple-like. White space, neutral colours, one blue, large clear numbers, system fonts, light and dark, small soft animations. It must work on a phone from 375 px, and the answer comes before the explanation.
 
-**Words.** Plain Georgian and plain English, complete in both. Not "median", "comparables", "confidence", "score", "focus target", "rule fired", "group", but "normal price", "similar listings", "how sure we are", "good deals", "watch list".
+**Words.** Plain English everywhere: the app, the messages and the extension. Places are in Latin letters. A listing is named by its facts ("2-room flat, 61 m², Vake"). Its original title is shown only where it helps to find the ad, as "Title on the site". The search also understands Georgian words. Not "median", "comparables", "confidence", "score", "focus target", "rule fired", "group", but "normal price", "similar listings", "how sure we are", "good deals", "watch list".
 
 **Every list says how fresh it is.** A stopped site is one short line where it matters, not a red banner everywhere.
 
@@ -139,7 +174,7 @@ ss.ge never says whether a flat needs repair, and from no site do we know what m
 
 ## 6. Three ways to collect, one set of limits
 
-**Our database is the source for every screen.** Only background jobs call sites.
+**Our database is the source for every screen.** Only background jobs call sites. "Save this page" (3.7) is not one of these ways: it calls no site and uses no pages of the day.
 
 | Way | What it reads | Who starts it |
 |---|---|---|
@@ -151,7 +186,7 @@ ss.ge never says whether a flat needs repair, and from no site do we know what m
 - **Each way has its own part of the day**, so none of them uses up the pages of the others. On ss.ge: 4 pages for live checks, 3 for watched products (from 0:00, 8:00 and 16:00), 1 for reading all similar ones of watched products, 2 for the whole market. The other sites have the same parts of 30. What is left at 23:00 goes to the whole market. The next day continues where it stopped.
 - So watched products on ss.ge are looked at about 3 times a day, and all live checks of one day read about 64 ads there. The app says both before the customer starts.
 - A live check is never faster towards a site than the others.
-- **A refusal is a refusal.** After a 401, 403, 429, a challenge page or a "limited" answer the app stops the site. Only the user continues it. No way around it is built: no browser automation, disguise, proxies, logins or copied cookies.
+- **A refusal is a refusal.** After a 401, 403, 429, a challenge page or a "limited" answer the app stops the site. Only the user continues it. No way around it is built: no browser automation, disguise, proxies, logins or copied cookies. "Save this page" is none either: a person opens and sees every page, and the app asks the site nothing.
 - **Limit by collecting less, not by deleting.**
 
 ---
@@ -172,7 +207,7 @@ ss.ge never says whether a flat needs repair, and from no site do we know what m
 |---|---|---|
 | NBG | Exchange rate and its change | Automatic |
 | myauto's own estimate | Cars from that site | Automatic, when collected |
-| Geostat, price index of new dwellings in Tbilisi, per quarter | Are prices rising or falling | Not read yet: the app says "not checked" (`research/external-evidence.md`). When it is read, the text says "new dwellings in Tbilisi only" |
+| Geostat, price index of new dwellings in Tbilisi, per quarter | Are prices rising or falling | Automatic, once a quarter. The text names the quarter and says that it is about new flats and houses in Tbilisi only. When Geostat changes its page or files, nothing is guessed: the last known quarter stays with its name, or the app says "not checked" |
 | NHTSA (US government) | What a US car really is | Automatic. Only the first 11 characters of a VIN are sent, never the serial part. Recalls of the model are not built: the service refused the test request |
 | Public Registry, maps, land use plan | Owner, mortgage, seizure, shared ownership, borders, permitted use | Link and checklist only: the records hold names. The customer looks and ticks |
 | Police, inspection, customs | Fines, inspection, customs of a car | Link and checklist only |
@@ -208,7 +243,7 @@ Each site has a connector. It reads the site's own data API where one works with
 | **gancxadebebi.ge** | Goods in 66 categories | ~4,600 | Page HTML. Title, price, date. Many ads without a price | Read since 2026-12-03, 30 pages a day |
 | **NBG** | Exchange rates | | Open JSON | Works |
 
-**So cars are the only kind with a steady flow of new prices at the moment.** A new site is switched on only when its robots.txt allows the pages, its readable terms do not forbid it, and a plain request works (`research/new-sources.md` has what was looked at). For everything else the app stays useful with the flats that are stored (with their date), "Check a price", own prices, evidence and checklists. Wheels and most furniture have no permitted source with prices.
+**So the app itself gets a steady flow of new prices for some goods only. The six stopped sites can be used with "Save this page" (3.7).** A new site is switched on only when its robots.txt allows the pages, its readable terms do not forbid it, and a plain request works (`research/new-sources.md` has what was looked at). For everything else the app stays useful with the flats that are stored (with their date), "Check a price", own prices, evidence and checklists. Wheels and most furniture have no permitted source with prices.
 
 **Behaviours we handle**
 - "Bumping" resets the date on TNET sites, so we record first seen ourselves.
@@ -242,7 +277,7 @@ Ads older than 90 days give no deal, except after a price drop.
 
 - Respect robots.txt and crawl delays. One request at a time per site, at least 3 seconds apart, ss.ge at least 60.
 - No personal data, even when a site returns it. Phone numbers in titles are removed.
-- Personal use, no republishing. The terms of TNET and ss.ge were not readable in our check. **Review them before any commercial use (unverified).**
+- Personal use, no republishing. The terms of TNET and ss.ge were not readable in our check. A web search did not show what they say about copying (`research/new-sources.md`). **Review them before any commercial use (unverified).**
 - If a site suddenly returns nothing or errors, the app says so.
 - The app runs on this PC only.
 
@@ -267,6 +302,7 @@ Ads older than 90 days give no deal, except after a price drop.
 |---|---|---|
 | **1-3** (built) | Collect, web app, valuation, rules, alerts | Built. "Runs unattended for 7 days" is still open |
 | **3.5** (v0.5, built) | Choose a product, believable advice, whole market, live check, check a price, evidence, history for analytics | Every question in section 2 gets an answer or an honest reason. No absurd deal is on the home page |
+| **3.6** (v0.6) | Save this page | A person saved one page of each site, or the window said honestly that it cannot read it. Five prices per site were compared and are right |
 | **4** | Reference prices of new electronics (alta, ee, zoommer) | |
 | **Later** | Abroad: eBay, US car auctions, shipping and customs | |
 
@@ -297,10 +333,13 @@ Ads older than 90 days give no deal, except after a price drop.
 ## 15. Still to verify
 
 - [ ] How each site behaves at the new low limits for several days
-- [ ] Terms of TNET and ss.ge about automated access
+- [ ] Terms of TNET and ss.ge about automated access, and about saving listings for personal use: the user reads them
+- [ ] "Save this page" on one real page of each site (steps in `TECHNICAL.md`, 4.15)
 - [ ] Another permitted source for cars: autopapa.ge is built, but it refused the first request of the app (2026-12-03)
 - [ ] Whether TNET sites answer again at all. Goods, phones and parts have no other source of that size
-- [ ] The files of Geostat, and the links of the checklists in a browser
+- [ ] The links of the checklists in a browser
+- [ ] The next release of Geostat (January 2027): the reader was built from one release
+- [x] The files of Geostat were opened on 2026-12-03 and can be read
 - [ ] Our own numbers (10% margin, suspicious from 30% and with costs up to 45%, 12 similar ones) against real purchases
 - [x] mymarket, myparts, myauto JSON and the page data of ss.ge and myhome were seen without login on 2026-12-02, before they refused
 - [x] **Decided:** ss.ge is a real estate source only

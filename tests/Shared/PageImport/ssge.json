@@ -1,0 +1,115 @@
+{
+ "url": "https://home.ss.ge/ka/udzravi-qoneba/l/bina/iyideba?cityIdList=95&order=1",
+ "store": false,
+ "pricePage": null,
+ "items": [
+  {
+   "id": "930001",
+   "shown": [
+    {
+     "amount": 95000,
+     "currency": "USD",
+     "per": null
+    },
+    {
+     "amount": 1030,
+     "currency": "USD",
+     "per": "m2"
+    }
+   ],
+   "data": {
+    "applicationId": 930001,
+    "status": 0,
+    "title": "იყიდება 4 ოთახიანი ბინა ნავთლუღში",
+    "type": 5,
+    "dealType": 4,
+    "totalArea": 92,
+    "totalAmountOfFloor": 5,
+    "floorNumber": "1",
+    "numberOfBedrooms": 3,
+    "address": {
+     "cityId": 95,
+     "cityTitle": "თბილისი",
+     "districtId": 4,
+     "districtTitle": "ისანი-სამგორი",
+     "subdistrictId": 24,
+     "subdistrictTitle": "ნავთლუღი"
+    },
+    "price": {
+     "priceGeo": 246000,
+     "priceUsd": 95000,
+     "currencyType": 2
+    },
+    "orderDate": "2026-12-02T20:01:13.0246025+04:00",
+    "createDate": "2026-06-11T19:17:19.08952+04:00",
+    "vipStatus": 3,
+    "isMovedUp": true,
+    "isHighlighted": true,
+    "isUrgent": true,
+    "landType": null,
+    "commercialRealEstateType": 0,
+    "detailUrl": "iyideba-4-otaxiani-bina-navtlughshi-930001"
+   },
+   "facts": null
+  },
+  {
+   "id": "930002",
+   "shown": [
+    {
+     "amount": 1,
+     "currency": "USD",
+     "per": null
+    }
+   ],
+   "data": {
+    "applicationId": 930002,
+    "status": 0,
+    "title": "იყიდება 1 ოთახიანი ბინა ისანში",
+    "type": 5,
+    "dealType": 4,
+    "totalArea": 42.6,
+    "totalAmountOfFloor": 23,
+    "floorNumber": "-2-23",
+    "numberOfBedrooms": 0,
+    "address": {
+     "cityId": 95,
+     "cityTitle": "თბილისი",
+     "districtId": 4,
+     "districtTitle": "ისანი-სამგორი",
+     "subdistrictId": 10,
+     "subdistrictTitle": "ისანი"
+    },
+    "price": {
+     "priceGeo": 187000,
+     "priceUsd": 72200,
+     "currencyType": 2
+    },
+    "orderDate": "2026-11-18T16:09:26.661751+04:00",
+    "createDate": "2026-08-04T10:44:46.086526+04:00",
+    "vipStatus": 3,
+    "isMovedUp": false,
+    "isHighlighted": false,
+    "isUrgent": false,
+    "landType": null,
+    "commercialRealEstateType": 0,
+    "userInfo": {
+     "userType": 3
+    },
+    "detailUrl": "iyideba-1-otaxiani-bina-isanshi-930002"
+   },
+   "facts": null
+  },
+  {
+   "id": "930099",
+   "shown": [
+    {
+     "amount": 70000,
+     "currency": "USD",
+     "per": null
+    }
+   ],
+   "data": null,
+   "facts": null
+  }
+ ]
+}

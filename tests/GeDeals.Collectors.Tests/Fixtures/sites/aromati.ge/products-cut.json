@@ -1,0 +1,488 @@
+[
+ {
+  "id": 82330,
+  "name": "Arabians Rose Leather",
+  "slug": "arabians-rose-leather",
+  "parent": 0,
+  "type": "variable",
+  "variation": "",
+  "permalink": "https://aromati.ge/shop/arabians-rose-leather/",
+  "sku": "",
+  "on_sale": false,
+  "prices": {
+   "price": "1350",
+   "regular_price": "1350",
+   "sale_price": "1350",
+   "price_range": {
+    "min_amount": "1350",
+    "max_amount": "8300"
+   },
+   "currency_code": "GEL",
+   "currency_symbol": "₾",
+   "currency_minor_unit": 2,
+   "currency_decimal_separator": ".",
+   "currency_thousand_separator": ",",
+   "currency_prefix": "",
+   "currency_suffix": "₾"
+  },
+  "categories": [
+   {
+    "id": 299,
+    "name": "MONTALE",
+    "slug": "montale",
+    "link": "https://aromati.ge/c/perfumes/montale/"
+   }
+  ],
+  "tags": [],
+  "brands": [],
+  "attributes": [
+   {
+    "id": 5,
+    "name": "აირჩიეთ შესაძენი მოცულობა",
+    "taxonomy": "pa_volume",
+    "has_variations": true,
+    "terms": [
+     {
+      "id": 46,
+      "name": "10 მილილიტრი",
+      "slug": "10ml"
+     },
+     {
+      "id": 1526,
+      "name": "14 მილილიტრი",
+      "slug": "14ml"
+     },
+     {
+      "id": 179,
+      "name": "2 მილილიტრი",
+      "slug": "2ml"
+     },
+     {
+      "id": 44,
+      "name": "3 მილილიტრი",
+      "slug": "3ml"
+     },
+     {
+      "id": 45,
+      "name": "5 მილილიტრი",
+      "slug": "5ml"
+     }
+    ]
+   }
+  ],
+  "variations": [
+   {
+    "id": 82331,
+    "attributes": [
+     {
+      "name": "აირჩიეთ შესაძენი მოცულობა",
+      "value": "2ml"
+     }
+    ]
+   },
+   {
+    "id": 82332,
+    "attributes": [
+     {
+      "name": "აირჩიეთ შესაძენი მოცულობა",
+      "value": "3ml"
+     }
+    ]
+   },
+   {
+    "id": 82333,
+    "attributes": [
+     {
+      "name": "აირჩიეთ შესაძენი მოცულობა",
+      "value": "5ml"
+     }
+    ]
+   },
+   {
+    "id": 82334,
+    "attributes": [
+     {
+      "name": "აირჩიეთ შესაძენი მოცულობა",
+      "value": "10ml"
+     }
+    ]
+   },
+   {
+    "id": 82335,
+    "attributes": [
+     {
+      "name": "აირჩიეთ შესაძენი მოცულობა",
+      "value": "14ml"
+     }
+    ]
+   }
+  ],
+  "grouped_products": [],
+  "has_options": true,
+  "is_purchasable": true,
+  "is_in_stock": true,
+  "is_on_backorder": false,
+  "low_stock_remaining": null,
+  "stock_availability": {
+   "text": "",
+   "class": "in-stock"
+  },
+  "sold_individually": false,
+  "weight": "",
+  "dimensions": {
+   "length": "",
+   "width": "",
+   "height": ""
+  },
+  "formatted_weight": "არ არის",
+  "formatted_dimensions": "არ არის",
+  "is_password_protected": false,
+  "_links": {
+   "self": [
+    {
+     "href": "https://aromati.ge/wp-json/wc/store/v1/products/82330",
+     "targetHints": {
+      "allow": [
+       "GET"
+      ]
+     }
+    }
+   ],
+   "collection": [
+    {
+     "href": "https://aromati.ge/wp-json/wc/store/v1/products"
+    }
+   ],
+   "related": [
+    {
+     "embeddable": true,
+     "href": "https://aromati.ge/wp-json/wc/store/v1/products?related=82330&per_page=10"
+    }
+   ]
+  }
+ },
+ {
+  "id": 82318,
+  "name": "Casamorati Levar del Sole",
+  "slug": "casamorati-levar-del-sole",
+  "parent": 0,
+  "type": "variable",
+  "variation": "",
+  "permalink": "https://aromati.ge/shop/casamorati-levar-del-sole/",
+  "sku": "",
+  "on_sale": false,
+  "prices": {
+   "price": "2050",
+   "regular_price": "2050",
+   "sale_price": "2050",
+   "price_range": {
+    "min_amount": "2050",
+    "max_amount": "13200"
+   },
+   "currency_code": "GEL",
+   "currency_symbol": "₾",
+   "currency_minor_unit": 2,
+   "currency_decimal_separator": ".",
+   "currency_thousand_separator": ",",
+   "currency_prefix": "",
+   "currency_suffix": "₾"
+  },
+  "categories": [
+   {
+    "id": 304,
+    "name": "XERJOFF",
+    "slug": "xerjoff",
+    "link": "https://aromati.ge/c/perfumes/xerjoff/"
+   }
+  ],
+  "tags": [],
+  "brands": [],
+  "attributes": [
+   {
+    "id": 5,
+    "name": "აირჩიეთ შესაძენი მოცულობა",
+    "taxonomy": "pa_volume",
+    "has_variations": true,
+    "terms": [
+     {
+      "id": 46,
+      "name": "10 მილილიტრი",
+      "slug": "10ml"
+     },
+     {
+      "id": 1526,
+      "name": "14 მილილიტრი",
+      "slug": "14ml"
+     },
+     {
+      "id": 179,
+      "name": "2 მილილიტრი",
+      "slug": "2ml"
+     },
+     {
+      "id": 44,
+      "name": "3 მილილიტრი",
+      "slug": "3ml"
+     },
+     {
+      "id": 45,
+      "name": "5 მილილიტრი",
+      "slug": "5ml"
+     }
+    ]
+   }
+  ],
+  "variations": [
+   {
+    "id": 82319,
+    "attributes": [
+     {
+      "name": "აირჩიეთ შესაძენი მოცულობა",
+      "value": "2ml"
+     }
+    ]
+   },
+   {
+    "id": 82320,
+    "attributes": [
+     {
+      "name": "აირჩიეთ შესაძენი მოცულობა",
+      "value": "3ml"
+     }
+    ]
+   },
+   {
+    "id": 82321,
+    "attributes": [
+     {
+      "name": "აირჩიეთ შესაძენი მოცულობა",
+      "value": "5ml"
+     }
+    ]
+   },
+   {
+    "id": 82322,
+    "attributes": [
+     {
+      "name": "აირჩიეთ შესაძენი მოცულობა",
+      "value": "10ml"
+     }
+    ]
+   },
+   {
+    "id": 82323,
+    "attributes": [
+     {
+      "name": "აირჩიეთ შესაძენი მოცულობა",
+      "value": "14ml"
+     }
+    ]
+   }
+  ],
+  "grouped_products": [],
+  "has_options": true,
+  "is_purchasable": true,
+  "is_in_stock": true,
+  "is_on_backorder": false,
+  "low_stock_remaining": null,
+  "stock_availability": {
+   "text": "",
+   "class": "in-stock"
+  },
+  "sold_individually": false,
+  "weight": "",
+  "dimensions": {
+   "length": "",
+   "width": "",
+   "height": ""
+  },
+  "formatted_weight": "არ არის",
+  "formatted_dimensions": "არ არის",
+  "is_password_protected": false,
+  "_links": {
+   "self": [
+    {
+     "href": "https://aromati.ge/wp-json/wc/store/v1/products/82318",
+     "targetHints": {
+      "allow": [
+       "GET"
+      ]
+     }
+    }
+   ],
+   "collection": [
+    {
+     "href": "https://aromati.ge/wp-json/wc/store/v1/products"
+    }
+   ],
+   "related": [
+    {
+     "embeddable": true,
+     "href": "https://aromati.ge/wp-json/wc/store/v1/products?related=82318&per_page=10"
+    }
+   ]
+  }
+ },
+ {
+  "id": 82306,
+  "name": "Isola Snow Parfum",
+  "slug": "isola-snow-parfum",
+  "parent": 0,
+  "type": "variable",
+  "variation": "",
+  "permalink": "https://aromati.ge/shop/isola-snow-parfum/",
+  "sku": "",
+  "on_sale": false,
+  "prices": {
+   "price": "5350",
+   "regular_price": "5350",
+   "sale_price": "5350",
+   "price_range": {
+    "min_amount": "5350",
+    "max_amount": "36300"
+   },
+   "currency_code": "GEL",
+   "currency_symbol": "₾",
+   "currency_minor_unit": 2,
+   "currency_decimal_separator": ".",
+   "currency_thousand_separator": ",",
+   "currency_prefix": "",
+   "currency_suffix": "₾"
+  },
+  "categories": [
+   {
+    "id": 301,
+    "name": "ROJA DOVE",
+    "slug": "roja-dove",
+    "link": "https://aromati.ge/c/perfumes/roja-dove/"
+   }
+  ],
+  "tags": [],
+  "brands": [],
+  "attributes": [
+   {
+    "id": 5,
+    "name": "აირჩიეთ შესაძენი მოცულობა",
+    "taxonomy": "pa_volume",
+    "has_variations": true,
+    "terms": [
+     {
+      "id": 46,
+      "name": "10 მილილიტრი",
+      "slug": "10ml"
+     },
+     {
+      "id": 1526,
+      "name": "14 მილილიტრი",
+      "slug": "14ml"
+     },
+     {
+      "id": 179,
+      "name": "2 მილილიტრი",
+      "slug": "2ml"
+     },
+     {
+      "id": 44,
+      "name": "3 მილილიტრი",
+      "slug": "3ml"
+     },
+     {
+      "id": 45,
+      "name": "5 მილილიტრი",
+      "slug": "5ml"
+     }
+    ]
+   }
+  ],
+  "variations": [
+   {
+    "id": 82308,
+    "attributes": [
+     {
+      "name": "აირჩიეთ შესაძენი მოცულობა",
+      "value": "2ml"
+     }
+    ]
+   },
+   {
+    "id": 82309,
+    "attributes": [
+     {
+      "name": "აირჩიეთ შესაძენი მოცულობა",
+      "value": "3ml"
+     }
+    ]
+   },
+   {
+    "id": 82310,
+    "attributes": [
+     {
+      "name": "აირჩიეთ შესაძენი მოცულობა",
+      "value": "5ml"
+     }
+    ]
+   },
+   {
+    "id": 82311,
+    "attributes": [
+     {
+      "name": "აირჩიეთ შესაძენი მოცულობა",
+      "value": "10ml"
+     }
+    ]
+   },
+   {
+    "id": 82312,
+    "attributes": [
+     {
+      "name": "აირჩიეთ შესაძენი მოცულობა",
+      "value": "14ml"
+     }
+    ]
+   }
+  ],
+  "grouped_products": [],
+  "has_options": true,
+  "is_purchasable": true,
+  "is_in_stock": true,
+  "is_on_backorder": false,
+  "low_stock_remaining": null,
+  "stock_availability": {
+   "text": "",
+   "class": "in-stock"
+  },
+  "sold_individually": false,
+  "weight": "",
+  "dimensions": {
+   "length": "",
+   "width": "",
+   "height": ""
+  },
+  "formatted_weight": "არ არის",
+  "formatted_dimensions": "არ არის",
+  "is_password_protected": false,
+  "_links": {
+   "self": [
+    {
+     "href": "https://aromati.ge/wp-json/wc/store/v1/products/82306",
+     "targetHints": {
+      "allow": [
+       "GET"
+      ]
+     }
+    }
+   ],
+   "collection": [
+    {
+     "href": "https://aromati.ge/wp-json/wc/store/v1/products"
+    }
+   ],
+   "related": [
+    {
+     "embeddable": true,
+     "href": "https://aromati.ge/wp-json/wc/store/v1/products?related=82306&per_page=10"
+    }
+   ]
+  }
+ }
+]

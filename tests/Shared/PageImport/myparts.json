@@ -1,0 +1,91 @@
+{
+ "url": "https://myparts.ge/ka/search/nawilebi/manqana",
+ "store": false,
+ "pricePage": null,
+ "items": [
+  {
+   "id": "920001",
+   "shown": [
+    {
+     "amount": 150,
+     "currency": "GEL",
+     "per": null
+    }
+   ],
+   "data": {
+    "product_id": 920001,
+    "pr_type_id": 1,
+    "cond_type_id": 1,
+    "order_date": "2026-12-02 14:50",
+    "vip": 20,
+    "color": null,
+    "title": "TOYOTA Prius 2000-2026",
+    "subtitle": "წინა საქარე მინა",
+    "city": "თბილისი",
+    "price": {
+     "currency": {
+      "GEL": 150,
+      "USD": 57.91
+     }
+    },
+    "manufacturers": [
+     {
+      "id": 41,
+      "name": "TOYOTA",
+      "models": [
+       {
+        "id": 1124,
+        "name": "Prius",
+        "year": 2000,
+        "year_to": 2026
+       }
+      ]
+     }
+    ]
+   },
+   "facts": null
+  },
+  {
+   "id": "920002",
+   "shown": [
+    {
+     "amount": 1800,
+     "currency": "USD",
+     "per": null
+    }
+   ],
+   "data": {
+    "product_id": 920002,
+    "pr_type_id": 1,
+    "cond_type_id": 0,
+    "order_date": "2026-11-29 07:36",
+    "vip": 20,
+    "color": null,
+    "title": "BMW X[...]",
+    "subtitle": "წინა საქარე მინა",
+    "city": "თბილისი",
+    "price": {
+     "currency": {
+      "GEL": 4662.72,
+      "USD": 1800
+     }
+    },
+    "manufacturers": [
+     {
+      "id": 3,
+      "name": "BMW",
+      "models": [
+       {
+        "id": 1501,
+        "name": "X6",
+        "year": 2023,
+        "year_to": 2026
+       }
+      ]
+     }
+    ]
+   },
+   "facts": null
+  }
+ ]
+}

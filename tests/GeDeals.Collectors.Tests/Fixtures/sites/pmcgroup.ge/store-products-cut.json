@@ -1,0 +1,302 @@
+[
+ {
+  "id": 31652,
+  "name": "კვების ბლოკი Weho MDR-60-5 10A 50W 5V",
+  "slug": "%e1%83%99%e1%83%95%e1%83%94%e1%83%91%e1%83%98%e1%83%a1-%e1%83%91%e1%83%9a%e1%83%9d%e1%83%99%e1%83%98-weho-mdr-60-5-10a-50w-5v",
+  "parent": 0,
+  "type": "simple",
+  "variation": "",
+  "permalink": "https://pmcgroup.ge/shop/%e1%83%99%e1%83%95%e1%83%94%e1%83%91%e1%83%98%e1%83%a1-%e1%83%91%e1%83%9a%e1%83%9d%e1%83%99%e1%83%98-weho-mdr-60-5-10a-50w-5v/",
+  "sku": "6006",
+  "on_sale": false,
+  "prices": {
+   "price": "50",
+   "regular_price": "50",
+   "sale_price": "50",
+   "price_range": null,
+   "currency_code": "GEL",
+   "currency_symbol": "₾",
+   "currency_minor_unit": 0,
+   "currency_decimal_separator": ",",
+   "currency_thousand_separator": "",
+   "currency_prefix": "",
+   "currency_suffix": " ₾"
+  },
+  "categories": [
+   {
+    "id": 340,
+    "name": "კვების ბლოკები",
+    "slug": "kvebis-blokebi",
+    "link": "https://pmcgroup.ge/category/eleqtro-produqcia/kvebis-blokebi/"
+   }
+  ],
+  "tags": [],
+  "brands": [],
+  "attributes": [
+   {
+    "id": 20,
+    "name": "ვოლტი",
+    "taxonomy": "pa_volt",
+    "has_variations": false,
+    "terms": [
+     {
+      "id": 355,
+      "name": "5V",
+      "slug": "5v"
+     }
+    ]
+   },
+   {
+    "id": 21,
+    "name": "ამპერი",
+    "taxonomy": "pa_amperi",
+    "has_variations": false,
+    "terms": [
+     {
+      "id": 345,
+      "name": "10A",
+      "slug": "10a"
+     }
+    ]
+   }
+  ],
+  "variations": [],
+  "grouped_products": [],
+  "has_options": false,
+  "is_purchasable": true,
+  "is_in_stock": true,
+  "is_on_backorder": false,
+  "low_stock_remaining": null,
+  "stock_availability": {
+   "text": "",
+   "class": "in-stock"
+  },
+  "sold_individually": false,
+  "weight": "",
+  "dimensions": {
+   "length": "",
+   "width": "",
+   "height": ""
+  },
+  "formatted_weight": "არ არის",
+  "formatted_dimensions": "არ არის",
+  "is_password_protected": false
+ },
+ {
+  "id": 31526,
+  "name": "გასაგორებელი ჭიშკარი PYM-K2202",
+  "slug": "gasagorebeli-chishkari-pym-k2202",
+  "parent": 0,
+  "type": "simple",
+  "variation": "",
+  "permalink": "https://pmcgroup.ge/shop/gasagorebeli-chishkari-pym-k2202/",
+  "sku": "5187",
+  "on_sale": true,
+  "prices": {
+   "price": "900",
+   "regular_price": "1000",
+   "sale_price": "900",
+   "price_range": null,
+   "currency_code": "GEL",
+   "currency_symbol": "₾",
+   "currency_minor_unit": 0,
+   "currency_decimal_separator": ",",
+   "currency_thousand_separator": "",
+   "currency_prefix": "",
+   "currency_suffix": " ₾"
+  },
+  "categories": [
+   {
+    "id": 338,
+    "name": "გასაგორებელი ჭიშკარი",
+    "slug": "gasagorebeli-chishkari",
+    "link": "https://pmcgroup.ge/category/barierebi/gasagorebeli-chishkari/"
+   }
+  ],
+  "tags": [
+   {
+    "id": 147,
+    "name": "ფასდაკლება",
+    "slug": "sale",
+    "link": "https://pmcgroup.ge/product-tag/sale/"
+   }
+  ],
+  "brands": [],
+  "attributes": [],
+  "variations": [],
+  "grouped_products": [],
+  "has_options": false,
+  "is_purchasable": true,
+  "is_in_stock": true,
+  "is_on_backorder": false,
+  "low_stock_remaining": null,
+  "stock_availability": {
+   "text": "",
+   "class": "in-stock"
+  },
+  "sold_individually": false,
+  "weight": "",
+  "dimensions": {
+   "length": "",
+   "width": "",
+   "height": ""
+  },
+  "formatted_weight": "არ არის",
+  "formatted_dimensions": "არ არის",
+  "is_password_protected": false
+ },
+ {
+  "id": 30816,
+  "name": "პარკინგის ბარიერი პულტით და ულტრაბგერითი მონიტორით",
+  "slug": "barieri-pultit-da-ultrabgeriti-monitorit",
+  "parent": 0,
+  "type": "simple",
+  "variation": "",
+  "permalink": "https://pmcgroup.ge/shop/barieri-pultit-da-ultrabgeriti-monitorit/",
+  "sku": "5129",
+  "on_sale": false,
+  "prices": {
+   "price": "240",
+   "regular_price": "240",
+   "sale_price": "240",
+   "price_range": null,
+   "currency_code": "GEL",
+   "currency_symbol": "₾",
+   "currency_minor_unit": 0,
+   "currency_decimal_separator": ",",
+   "currency_thousand_separator": "",
+   "currency_prefix": "",
+   "currency_suffix": " ₾"
+  },
+  "categories": [
+   {
+    "id": 316,
+    "name": "პარკინგის ბარიერი",
+    "slug": "parkingis-barieri",
+    "link": "https://pmcgroup.ge/category/barierebi/parkingis-barieri/"
+   }
+  ],
+  "tags": [],
+  "brands": [],
+  "attributes": [
+   {
+    "id": 2,
+    "name": "ბრენდი",
+    "taxonomy": "pa_brand",
+    "has_variations": false,
+    "terms": [
+     {
+      "id": 315,
+      "name": "LPY",
+      "slug": "lpy"
+     }
+    ]
+   }
+  ],
+  "variations": [],
+  "grouped_products": [],
+  "has_options": false,
+  "is_purchasable": true,
+  "is_in_stock": false,
+  "is_on_backorder": false,
+  "low_stock_remaining": null,
+  "stock_availability": {
+   "text": "არ არის მარაგში",
+   "class": "out-of-stock wd-style-default"
+  },
+  "sold_individually": false,
+  "weight": "",
+  "dimensions": {
+   "length": "",
+   "width": "",
+   "height": ""
+  },
+  "formatted_weight": "არ არის",
+  "formatted_dimensions": "არ არის",
+  "is_password_protected": false
+ },
+ {
+  "id": 31012,
+  "name": "ჭკვიანი საკეტი Tediton R3P",
+  "slug": "tediton-r3p",
+  "parent": 0,
+  "type": "simple",
+  "variation": "",
+  "permalink": "https://pmcgroup.ge/shop/tediton-r3p/",
+  "sku": "5143",
+  "on_sale": false,
+  "prices": {
+   "price": "450",
+   "regular_price": "450",
+   "sale_price": "450",
+   "price_range": null,
+   "currency_code": "GEL",
+   "currency_symbol": "₾",
+   "currency_minor_unit": 0,
+   "currency_decimal_separator": ",",
+   "currency_thousand_separator": "",
+   "currency_prefix": "",
+   "currency_suffix": " ₾"
+  },
+  "categories": [
+   {
+    "id": 322,
+    "name": "ჭკვიანი საკეტები",
+    "slug": "chkviani-saketebi",
+    "link": "https://pmcgroup.ge/category/saketebi/chkviani-saketebi/"
+   }
+  ],
+  "tags": [
+   {
+    "id": 325,
+    "name": "tedition",
+    "slug": "tedition",
+    "link": "https://pmcgroup.ge/product-tag/tedition/"
+   }
+  ],
+  "brands": [
+   {
+    "id": 324,
+    "name": "Tediton",
+    "slug": "tediton",
+    "link": "https://pmcgroup.ge/brand/tediton/"
+   }
+  ],
+  "attributes": [
+   {
+    "id": 2,
+    "name": "ბრენდი",
+    "taxonomy": "pa_brand",
+    "has_variations": false,
+    "terms": [
+     {
+      "id": 323,
+      "name": "Tediton",
+      "slug": "tediton"
+     }
+    ]
+   }
+  ],
+  "variations": [],
+  "grouped_products": [],
+  "has_options": false,
+  "is_purchasable": true,
+  "is_in_stock": true,
+  "is_on_backorder": false,
+  "low_stock_remaining": null,
+  "stock_availability": {
+   "text": "",
+   "class": "in-stock"
+  },
+  "sold_individually": false,
+  "weight": "",
+  "dimensions": {
+   "length": "",
+   "width": "",
+   "height": ""
+  },
+  "formatted_weight": "არ არის",
+  "formatted_dimensions": "არ არის",
+  "is_password_protected": false
+ }
+]

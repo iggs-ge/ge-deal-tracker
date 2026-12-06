@@ -35,7 +35,7 @@ internal sealed record ChoicePrices(
         var priced = groups.FirstOrDefault(g => families[g.Group.FamilyKey].Stats(g.Group.Ordinal).Median is not null).Group;
         var ownAnswer = priced is not null ? null
             : groups.Where(g => families[g.Group.FamilyKey].Stats(g.Group.Ordinal).Reason == NotEnoughReason.TooFew)
-                .Select(g => own.Alike(g.Group, families[g.Group.FamilyKey].All)).Concat(own.Answers(tree).Where(a => groups.All(g => g.Group.Name != a.GroupName))).FirstOrDefault(a => a?.Stats.Median is not null);
+                .Select(g => own.Alike(g.Group, families[g.Group.FamilyKey].All)).Concat(own.Answers(tree).Where(a => groups.All(g => g.Group.Key != a.GroupKey))).FirstOrDefault(a => a?.Stats.Median is not null);
         var shown = priced ?? (groups.Count > 0 ? groups[0].Group : null);
         if (shown is null && ownAnswer is null)
             return nothing with { Reason = own.Count > 0 ? NotEnoughReason.TooFew : NotEnoughReason.NotAlike };

@@ -1,0 +1,182 @@
+[
+ {
+  "id": 21790,
+  "name": "AXXIS DRAKEN დახურული ჩაფხუტი SUNRAY C2 MATT",
+  "permalink": "https://dreamride.ge/product/axxis-draken-%e1%83%93%e1%83%90%e1%83%ae%e1%83%a3%e1%83%a0%e1%83%a3%e1%83%9a%e1%83%98-%e1%83%a9%e1%83%90%e1%83%a4%e1%83%ae%e1%83%a3%e1%83%a2%e1%83%98-sunray-c2-matt/",
+  "type": "simple",
+  "sku": "",
+  "prices": {
+   "price": "35000",
+   "regular_price": "35000",
+   "sale_price": "35000",
+   "price_range": null,
+   "currency_code": "GEL",
+   "currency_symbol": "₾",
+   "currency_minor_unit": 2,
+   "currency_decimal_separator": ",",
+   "currency_thousand_separator": "",
+   "currency_prefix": "",
+   "currency_suffix": " ₾"
+  },
+  "on_sale": false,
+  "is_in_stock": true,
+  "brands": [],
+  "categories": [
+   {
+    "id": 162,
+    "name": "ჩაფხუტები",
+    "slug": "helmets-2",
+    "link": "https://dreamride.ge/product-category/helmets-2/"
+   },
+   {
+    "id": 206,
+    "name": "დახურული ჩაფხუტი",
+    "slug": "daxuruli-chapxutebi",
+    "link": "https://dreamride.ge/product-category/helmets-2/daxuruli-chapxutebi/"
+   }
+  ],
+  "variations": []
+ },
+ {
+  "id": 21551,
+  "name": "SCOYCO ზამთრის მოტო ქურთუკი JK321-WP BLACK RED",
+  "permalink": "https://dreamride.ge/product/scoyco-%e1%83%96%e1%83%90%e1%83%9b%e1%83%97%e1%83%a0%e1%83%98%e1%83%a1-%e1%83%9b%e1%83%9d%e1%83%a2%e1%83%9d-%e1%83%a5%e1%83%a3%e1%83%a0%e1%83%97%e1%83%a3%e1%83%99%e1%83%98-jk321-wp-black-red/",
+  "type": "simple",
+  "sku": "",
+  "prices": {
+   "price": "37000",
+   "regular_price": "48000",
+   "sale_price": "37000",
+   "price_range": null,
+   "currency_code": "GEL",
+   "currency_symbol": "₾",
+   "currency_minor_unit": 2,
+   "currency_decimal_separator": ",",
+   "currency_thousand_separator": "",
+   "currency_prefix": "",
+   "currency_suffix": " ₾"
+  },
+  "on_sale": true,
+  "is_in_stock": true,
+  "brands": [],
+  "categories": [
+   {
+    "id": 223,
+    "name": "მოტო ეკიპირება",
+    "slug": "motos-aksesuarebi",
+    "link": "https://dreamride.ge/product-category/motos-aksesuarebi/"
+   },
+   {
+    "id": 227,
+    "name": "აქცია",
+    "slug": "%e1%83%90%e1%83%a5%e1%83%aa%e1%83%98%e1%83%90",
+    "link": "https://dreamride.ge/product-category/%e1%83%90%e1%83%a5%e1%83%aa%e1%83%98%e1%83%90/"
+   },
+   {
+    "id": 205,
+    "name": "ფასდაკლებები",
+    "slug": "%e1%83%a4%e1%83%90%e1%83%a1%e1%83%93%e1%83%90%e1%83%99%e1%83%9a%e1%83%94%e1%83%91%e1%83%94%e1%83%91%e1%83%98",
+    "link": "https://dreamride.ge/product-category/%e1%83%a4%e1%83%90%e1%83%a1%e1%83%93%e1%83%90%e1%83%99%e1%83%9a%e1%83%94%e1%83%91%e1%83%94%e1%83%91%e1%83%98/"
+   },
+   {
+    "id": 176,
+    "name": "ქურთუკები",
+    "slug": "motos-qurtukebi",
+    "link": "https://dreamride.ge/product-category/motos-aksesuarebi/motos-qurtukebi/"
+   }
+  ],
+  "variations": []
+ },
+ {
+  "id": 21476,
+  "name": "MOTOWOLF მეტალის სამაგრი WIRELESS დამტენით სარკის MDL2828B",
+  "permalink": "https://dreamride.ge/product/motowolf-%e1%83%9b%e1%83%94%e1%83%a2%e1%83%90%e1%83%9a%e1%83%98%e1%83%a1-%e1%83%a1%e1%83%90%e1%83%9b%e1%83%90%e1%83%92%e1%83%a0%e1%83%98-wireless-%e1%83%93%e1%83%90%e1%83%9b%e1%83%a2%e1%83%94%e1%83%9c/",
+  "type": "simple",
+  "sku": "",
+  "prices": {
+   "price": "13000",
+   "regular_price": "13000",
+   "sale_price": "13000",
+   "price_range": null,
+   "currency_code": "GEL",
+   "currency_symbol": "₾",
+   "currency_minor_unit": 2,
+   "currency_decimal_separator": ",",
+   "currency_thousand_separator": "",
+   "currency_prefix": "",
+   "currency_suffix": " ₾"
+  },
+  "on_sale": false,
+  "is_in_stock": false,
+  "brands": [],
+  "categories": [
+   {
+    "id": 182,
+    "name": "მობილურის დამჭერები",
+    "slug": "%e1%83%9b%e1%83%9d%e1%83%91%e1%83%98%e1%83%9a%e1%83%a3%e1%83%a0%e1%83%98%e1%83%a1-%e1%83%93%e1%83%90%e1%83%9b%e1%83%ad%e1%83%94%e1%83%a0%e1%83%94%e1%83%91%e1%83%98",
+    "link": "https://dreamride.ge/product-category/motos-aksesuarebi/%e1%83%9b%e1%83%9d%e1%83%91%e1%83%98%e1%83%9a%e1%83%a3%e1%83%a0%e1%83%98%e1%83%a1-%e1%83%93%e1%83%90%e1%83%9b%e1%83%ad%e1%83%94%e1%83%a0%e1%83%94%e1%83%91%e1%83%98/"
+   },
+   {
+    "id": 186,
+    "name": "USB CHARGER",
+    "slug": "usb-charger",
+    "link": "https://dreamride.ge/product-category/motos-aksesuarebi/%e1%83%9b%e1%83%9d%e1%83%91%e1%83%98%e1%83%9a%e1%83%a3%e1%83%a0%e1%83%98%e1%83%a1-%e1%83%93%e1%83%90%e1%83%9b%e1%83%ad%e1%83%94%e1%83%a0%e1%83%94%e1%83%91%e1%83%98/usb-charger/"
+   },
+   {
+    "id": 185,
+    "name": "დამჭერი დამტენით",
+    "slug": "%e1%83%93%e1%83%90%e1%83%9b%e1%83%ad%e1%83%94%e1%83%a0%e1%83%98-%e1%83%93%e1%83%90%e1%83%9b%e1%83%a2%e1%83%94%e1%83%9c%e1%83%98%e1%83%97",
+    "link": "https://dreamride.ge/product-category/motos-aksesuarebi/%e1%83%9b%e1%83%9d%e1%83%91%e1%83%98%e1%83%9a%e1%83%a3%e1%83%a0%e1%83%98%e1%83%a1-%e1%83%93%e1%83%90%e1%83%9b%e1%83%ad%e1%83%94%e1%83%a0%e1%83%94%e1%83%91%e1%83%98/%e1%83%93%e1%83%90%e1%83%9b%e1%83%ad%e1%83%94%e1%83%a0%e1%83%98-%e1%83%93%e1%83%90%e1%83%9b%e1%83%a2%e1%83%94%e1%83%9c%e1%83%98%e1%83%97/"
+   },
+   {
+    "id": 183,
+    "name": "ღია დამჭერი",
+    "slug": "%e1%83%a6%e1%83%98%e1%83%90-%e1%83%93%e1%83%90%e1%83%9b%e1%83%ad%e1%83%94%e1%83%a0%e1%83%98",
+    "link": "https://dreamride.ge/product-category/motos-aksesuarebi/%e1%83%9b%e1%83%9d%e1%83%91%e1%83%98%e1%83%9a%e1%83%a3%e1%83%a0%e1%83%98%e1%83%a1-%e1%83%93%e1%83%90%e1%83%9b%e1%83%ad%e1%83%94%e1%83%a0%e1%83%94%e1%83%91%e1%83%98/%e1%83%a6%e1%83%98%e1%83%90-%e1%83%93%e1%83%90%e1%83%9b%e1%83%ad%e1%83%94%e1%83%a0%e1%83%98/"
+   }
+  ],
+  "variations": []
+ },
+ {
+  "id": 16869,
+  "name": "სკუტერის/მოტოციკლის სიგნალიზაცია",
+  "permalink": "https://dreamride.ge/product/%e1%83%a1%e1%83%99%e1%83%a3%e1%83%a2%e1%83%94%e1%83%a0%e1%83%98%e1%83%a1-%e1%83%9b%e1%83%9d%e1%83%a2%e1%83%9d%e1%83%aa%e1%83%98%e1%83%99%e1%83%9a%e1%83%98%e1%83%a1-%e1%83%a1%e1%83%98%e1%83%92%e1%83%9c/",
+  "type": "simple",
+  "sku": "",
+  "prices": {
+   "price": "12000",
+   "regular_price": "12000",
+   "sale_price": "12000",
+   "price_range": null,
+   "currency_code": "GEL",
+   "currency_symbol": "₾",
+   "currency_minor_unit": 2,
+   "currency_decimal_separator": ",",
+   "currency_thousand_separator": "",
+   "currency_prefix": "",
+   "currency_suffix": " ₾"
+  },
+  "on_sale": false,
+  "is_in_stock": true,
+  "categories": [
+   {
+    "id": 168,
+    "name": "მოტონაწილები",
+    "slug": "motorcycle-parts-2",
+    "link": "https://dreamride.ge/product-category/motorcycle-parts-2/"
+   },
+   {
+    "id": 199,
+    "name": "მოტოს ნაწილები",
+    "slug": "%e1%83%a1%e1%83%ae%e1%83%95%e1%83%90-%e1%83%9c%e1%83%90%e1%83%ac%e1%83%98%e1%83%9a%e1%83%94%e1%83%91%e1%83%98",
+    "link": "https://dreamride.ge/product-category/%e1%83%a1%e1%83%ae%e1%83%95%e1%83%90-%e1%83%9c%e1%83%90%e1%83%ac%e1%83%98%e1%83%9a%e1%83%94%e1%83%91%e1%83%98/"
+   },
+   {
+    "id": 203,
+    "name": "სათადარიგო ნაწილები",
+    "slug": "%e1%83%a1%e1%83%90%e1%83%97%e1%83%90%e1%83%93%e1%83%90%e1%83%a0%e1%83%98%e1%83%92%e1%83%9d-%e1%83%9c%e1%83%90%e1%83%ac%e1%83%98%e1%83%9a%e1%83%94%e1%83%91%e1%83%98",
+    "link": "https://dreamride.ge/product-category/%e1%83%a1%e1%83%90%e1%83%97%e1%83%90%e1%83%93%e1%83%90%e1%83%a0%e1%83%98%e1%83%92%e1%83%9d-%e1%83%9c%e1%83%90%e1%83%ac%e1%83%98%e1%83%9a%e1%83%94%e1%83%91%e1%83%98/"
+   }
+  ]
+ }
+]

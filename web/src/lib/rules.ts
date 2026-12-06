@@ -46,7 +46,6 @@ export function describeCondition(c: RuleCondition, t: Translate, f: Format) {
 
 export function describeRule(rule: Pick<RuleDto, 'match' | 'conditions'>, t: Translate, f: Format) {
   const text = rule.conditions.map((c) => describeCondition(c, t, f)).join(t(rule.match === 'all' ? 'rules.and' : 'rules.or'))
-  // Latin letters only: Georgian has no capitals in normal text.
   return text.replace(/^[a-z]/, (letter) => letter.toUpperCase())
 }
 

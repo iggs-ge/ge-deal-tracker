@@ -1,7 +1,11 @@
 namespace GeDeals.Api.Worker;
 
-internal enum JobKind { Rates, LiveCheck, Catalog, Focus, Sweep, Check, Valuation, Recompute, Evaluate, Evidence, Rotation, Expired, Backup }
+internal enum JobKind { Rates, LiveCheck, Catalog, Focus, Sweep, Check, Valuation, Recompute, Evaluate, Evidence, Rotation, Expired, Backup, ShopVerdicts, ShopDay, Facts, Niches, Brief }
 
+/// <summary>
+/// ShopVerdicts judges all prices of shops and writes the table behind all lists again, after a change of the settings. ShopDay only those that change by time alone.
+/// Facts works out kinds and facts of all goods again, after an update of the data files. Niches works out the niches of "Buy to resell" again.
+/// </summary>
 /// <param name="TargetId">For Focus, Sweep and Evaluate the focus target, for LiveCheck the check.</param>
 /// <param name="Category">For Valuation (everything) and Recompute (what was read since). Null = all.</param>
 /// <param name="AtOnce">Focus: the customer pressed "Run now", so the pages of the day are not spread.</param>
@@ -24,6 +28,7 @@ internal sealed class JobQueue
     private readonly SemaphoreSlim _wake = new(0);
     private Job? _running;
     private CancellationTokenSource? _stop;
+    private TaskCompletionSource _changed = new(TaskCreationOptions.RunContinuationsAsynchronously);
 
     /// <summary>False when the app was started without reading any site (Worker:Enabled). Everything else is done as always.</summary>
     public bool ReadsSites { get; set; }
@@ -84,7 +89,14 @@ internal sealed class JobQueue
     }
 
     /// <summary>Makes the worker look for due work now, after a change in the database.</summary>
-    public void Wake() => _wake.Release();
+    public void Wake()
+    {
+        _wake.Release();
+        Interlocked.Exchange(ref _changed, new(TaskCreationOptions.RunContinuationsAsynchronously)).TrySetResult();
+    }
+
+    /// <summary>Done at the next <see cref="Wake"/>. For all who wait, and not only for one.</summary>
+    public Task Changed => Volatile.Read(ref _changed).Task;
 
     public async Task WaitAsync(TimeSpan time, CancellationToken ct)
     {

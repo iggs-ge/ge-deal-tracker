@@ -62,7 +62,7 @@ internal sealed class FamilyMarket
         _comparables = listings
             // The groups are from the last calculation, the listings can be newer: price or area can be gone meanwhile.
             .Where(x => x.SourceCode != DealCheckService.Source && x.DealType == DealType.Sale && x.PriceGel > 0 && (x.Category != Categories.RealEstate || x.AreaM2 > 0)
-                        && x.LastSeen >= Window(now, settings))
+                        && x.MarketSeenAt >= Window(now, settings)) // not those seen only on a page that the user sorted by price
             .GroupBy(x => _items[x])
             .Select(g => (Item: g.Key, Listing: g.MaxBy(x => (x.LastSeen, x.Id))!))
             .Select(x => new Comparable(x.Listing, x.Item, UnitPrice(x.Listing)))

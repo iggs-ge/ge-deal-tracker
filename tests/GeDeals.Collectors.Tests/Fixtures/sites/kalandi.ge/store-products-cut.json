@@ -1,0 +1,192 @@
+[
+ {
+  "id": 23686,
+  "name": "კედლის დეკორატიული პანელი 20/290",
+  "slug": "%e1%83%99%e1%83%94%e1%83%93%e1%83%9a%e1%83%98%e1%83%a1-%e1%83%93%e1%83%94%e1%83%99%e1%83%9d%e1%83%a0%e1%83%90%e1%83%a2%e1%83%98%e1%83%a3%e1%83%9a%e1%83%98-%e1%83%9e%e1%83%90%e1%83%9c%e1%83%94-3",
+  "parent": 0,
+  "type": "simple",
+  "variation": "",
+  "permalink": "https://kalandi.ge/homepage/%e1%83%93%e1%83%94%e1%83%99%e1%83%9d%e1%83%a0%e1%83%98/%e1%83%99%e1%83%94%e1%83%93%e1%83%94%e1%83%9a%e1%83%98/23686/%e1%83%99%e1%83%94%e1%83%93%e1%83%9a%e1%83%98%e1%83%a1-%e1%83%93%e1%83%94%e1%83%99%e1%83%9d%e1%83%a0%e1%83%90%e1%83%a2%e1%83%98%e1%83%a3%e1%83%9a%e1%83%98-%e1%83%9e%e1%83%90%e1%83%9c%e1%83%94-3/",
+  "sku": "",
+  "on_sale": false,
+  "prices": {
+   "price": "2700",
+   "regular_price": "2700",
+   "sale_price": "2700",
+   "price_range": null,
+   "currency_code": "GEL",
+   "currency_symbol": "₾",
+   "currency_minor_unit": 2,
+   "currency_decimal_separator": ".",
+   "currency_thousand_separator": ",",
+   "currency_prefix": "₾",
+   "currency_suffix": ""
+  },
+  "average_rating": "0",
+  "review_count": 0,
+  "categories": [
+   {
+    "id": 407,
+    "name": "დეკორი",
+    "slug": "%e1%83%93%e1%83%94%e1%83%99%e1%83%9d%e1%83%a0%e1%83%98",
+    "link": "https://kalandi.ge/product-category/%e1%83%93%e1%83%94%e1%83%99%e1%83%9d%e1%83%a0%e1%83%98/"
+   },
+   {
+    "id": 471,
+    "name": "კედელი",
+    "slug": "%e1%83%99%e1%83%94%e1%83%93%e1%83%94%e1%83%9a%e1%83%98",
+    "link": "https://kalandi.ge/product-category/%e1%83%93%e1%83%94%e1%83%99%e1%83%9d%e1%83%a0%e1%83%98/%e1%83%99%e1%83%94%e1%83%93%e1%83%94%e1%83%9a%e1%83%98/"
+   }
+  ],
+  "tags": [],
+  "attributes": [],
+  "variations": [],
+  "has_options": false,
+  "is_purchasable": true,
+  "is_in_stock": true,
+  "is_on_backorder": false,
+  "low_stock_remaining": null,
+  "sold_individually": false
+ },
+ {
+  "id": 23685,
+  "name": "კედლის დეკორატიული პანელი 16/290",
+  "slug": "%e1%83%99%e1%83%94%e1%83%93%e1%83%9a%e1%83%98%e1%83%a1-%e1%83%93%e1%83%94%e1%83%99%e1%83%9d%e1%83%a0%e1%83%90%e1%83%a2%e1%83%98%e1%83%a3%e1%83%9a%e1%83%98-%e1%83%9e%e1%83%90%e1%83%9c%e1%83%94-2",
+  "parent": 0,
+  "type": "simple",
+  "variation": "",
+  "permalink": "https://kalandi.ge/homepage/%e1%83%93%e1%83%94%e1%83%99%e1%83%9d%e1%83%a0%e1%83%98/%e1%83%99%e1%83%94%e1%83%93%e1%83%94%e1%83%9a%e1%83%98/23685/%e1%83%99%e1%83%94%e1%83%93%e1%83%9a%e1%83%98%e1%83%a1-%e1%83%93%e1%83%94%e1%83%99%e1%83%9d%e1%83%a0%e1%83%90%e1%83%a2%e1%83%98%e1%83%a3%e1%83%9a%e1%83%98-%e1%83%9e%e1%83%90%e1%83%9c%e1%83%94-2/",
+  "sku": "",
+  "on_sale": false,
+  "prices": {
+   "price": "2500",
+   "regular_price": "2500",
+   "sale_price": "2500",
+   "price_range": null,
+   "currency_code": "GEL",
+   "currency_symbol": "₾",
+   "currency_minor_unit": 2,
+   "currency_decimal_separator": ".",
+   "currency_thousand_separator": ",",
+   "currency_prefix": "₾",
+   "currency_suffix": ""
+  },
+  "average_rating": "0",
+  "review_count": 0,
+  "categories": [
+   {
+    "id": 407,
+    "name": "დეკორი",
+    "slug": "%e1%83%93%e1%83%94%e1%83%99%e1%83%9d%e1%83%a0%e1%83%98",
+    "link": "https://kalandi.ge/product-category/%e1%83%93%e1%83%94%e1%83%99%e1%83%9d%e1%83%a0%e1%83%98/"
+   },
+   {
+    "id": 471,
+    "name": "კედელი",
+    "slug": "%e1%83%99%e1%83%94%e1%83%93%e1%83%94%e1%83%9a%e1%83%98",
+    "link": "https://kalandi.ge/product-category/%e1%83%93%e1%83%94%e1%83%99%e1%83%9d%e1%83%a0%e1%83%98/%e1%83%99%e1%83%94%e1%83%93%e1%83%94%e1%83%9a%e1%83%98/"
+   }
+  ],
+  "tags": [],
+  "attributes": [],
+  "variations": [],
+  "has_options": false,
+  "is_purchasable": true,
+  "is_in_stock": true,
+  "is_on_backorder": false,
+  "low_stock_remaining": null,
+  "sold_individually": false
+ },
+ {
+  "id": 23683,
+  "name": "კედლის დეკორატიული პანელი 12/290",
+  "slug": "%e1%83%99%e1%83%94%e1%83%93%e1%83%9a%e1%83%98%e1%83%a1-%e1%83%93%e1%83%94%e1%83%99%e1%83%9d%e1%83%a0%e1%83%90%e1%83%a2%e1%83%98%e1%83%a3%e1%83%9a%e1%83%98-%e1%83%9e%e1%83%90%e1%83%9c%e1%83%94%e1%83%9a",
+  "parent": 0,
+  "type": "simple",
+  "variation": "",
+  "permalink": "https://kalandi.ge/homepage/%e1%83%93%e1%83%94%e1%83%99%e1%83%9d%e1%83%a0%e1%83%98/%e1%83%99%e1%83%94%e1%83%93%e1%83%94%e1%83%9a%e1%83%98/23683/%e1%83%99%e1%83%94%e1%83%93%e1%83%9a%e1%83%98%e1%83%a1-%e1%83%93%e1%83%94%e1%83%99%e1%83%9d%e1%83%a0%e1%83%90%e1%83%a2%e1%83%98%e1%83%a3%e1%83%9a%e1%83%98-%e1%83%9e%e1%83%90%e1%83%9c%e1%83%94%e1%83%9a/",
+  "sku": "",
+  "on_sale": false,
+  "prices": {
+   "price": "2000",
+   "regular_price": "2000",
+   "sale_price": "2000",
+   "price_range": null,
+   "currency_code": "GEL",
+   "currency_symbol": "₾",
+   "currency_minor_unit": 2,
+   "currency_decimal_separator": ".",
+   "currency_thousand_separator": ",",
+   "currency_prefix": "₾",
+   "currency_suffix": ""
+  },
+  "average_rating": "0",
+  "review_count": 0,
+  "categories": [
+   {
+    "id": 407,
+    "name": "დეკორი",
+    "slug": "%e1%83%93%e1%83%94%e1%83%99%e1%83%9d%e1%83%a0%e1%83%98",
+    "link": "https://kalandi.ge/product-category/%e1%83%93%e1%83%94%e1%83%99%e1%83%9d%e1%83%a0%e1%83%98/"
+   },
+   {
+    "id": 471,
+    "name": "კედელი",
+    "slug": "%e1%83%99%e1%83%94%e1%83%93%e1%83%94%e1%83%9a%e1%83%98",
+    "link": "https://kalandi.ge/product-category/%e1%83%93%e1%83%94%e1%83%99%e1%83%9d%e1%83%a0%e1%83%98/%e1%83%99%e1%83%94%e1%83%93%e1%83%94%e1%83%9a%e1%83%98/"
+   }
+  ],
+  "tags": [],
+  "attributes": [],
+  "variations": [],
+  "has_options": false,
+  "is_purchasable": true,
+  "is_in_stock": true,
+  "is_on_backorder": false,
+  "low_stock_remaining": null,
+  "sold_individually": false
+ },
+ {
+  "id": 17256,
+  "name": "1 KUTUPLU OTOMATIK SIGORTA 6 KA 25A",
+  "slug": "1-kutuplu-otomatik-sigorta-6-ka-25a",
+  "parent": 0,
+  "type": "simple",
+  "variation": "",
+  "permalink": "https://kalandi.ge/homepage/%e1%83%94%e1%83%9a%e1%83%94%e1%83%a5%e1%83%a2%e1%83%a0%e1%83%9d%e1%83%91%e1%83%90/%e1%83%90%e1%83%9b%e1%83%9d%e1%83%9b%e1%83%a0%e1%83%97%e1%83%95%e1%83%94%e1%83%9a%e1%83%98/17256/1-kutuplu-otomatik-sigorta-6-ka-25a/",
+  "sku": "1",
+  "on_sale": false,
+  "prices": {
+   "price": "600",
+   "regular_price": "600",
+   "sale_price": "600",
+   "price_range": null,
+   "currency_code": "GEL",
+   "currency_symbol": "₾",
+   "currency_minor_unit": 2,
+   "currency_decimal_separator": ".",
+   "currency_thousand_separator": ",",
+   "currency_prefix": "₾",
+   "currency_suffix": ""
+  },
+  "average_rating": "0",
+  "review_count": 0,
+  "categories": [
+   {
+    "id": 400,
+    "name": "ამომრთველი",
+    "slug": "%e1%83%90%e1%83%9b%e1%83%9d%e1%83%9b%e1%83%a0%e1%83%97%e1%83%95%e1%83%94%e1%83%9a%e1%83%98",
+    "link": "https://kalandi.ge/product-category/%e1%83%94%e1%83%9a%e1%83%94%e1%83%a5%e1%83%a2%e1%83%a0%e1%83%9d%e1%83%91%e1%83%90/%e1%83%90%e1%83%9b%e1%83%9d%e1%83%9b%e1%83%a0%e1%83%97%e1%83%95%e1%83%94%e1%83%9a%e1%83%98/"
+   }
+  ],
+  "tags": [],
+  "attributes": [],
+  "variations": [],
+  "has_options": false,
+  "is_purchasable": true,
+  "is_in_stock": true,
+  "is_on_backorder": false,
+  "low_stock_remaining": null,
+  "sold_individually": false
+ }
+]

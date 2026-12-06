@@ -1,0 +1,615 @@
+[
+ {
+  "id": 39446,
+  "name": "PPR ამერიკანკა გარე ხრახნით 20 1/2&#8243; &#8211; 50 1 1/2&#8243; &#8211; SPK",
+  "slug": "ppr-%e1%83%90%e1%83%9b%e1%83%94%e1%83%a0%e1%83%98%e1%83%99%e1%83%90%e1%83%9c%e1%83%99%e1%83%90-%e1%83%92%e1%83%90%e1%83%a0%e1%83%94-%e1%83%ae%e1%83%a0%e1%83%90%e1%83%ae%e1%83%9c%e1%83%98%e1%83%97-20-1",
+  "parent": 0,
+  "type": "variable",
+  "variation": "",
+  "permalink": "https://qebuli-climate.ge/product/ppr-%e1%83%90%e1%83%9b%e1%83%94%e1%83%a0%e1%83%98%e1%83%99%e1%83%90%e1%83%9c%e1%83%99%e1%83%90-%e1%83%92%e1%83%90%e1%83%a0%e1%83%94-%e1%83%ae%e1%83%a0%e1%83%90%e1%83%ae%e1%83%9c%e1%83%98%e1%83%97-20-1/",
+  "sku": "0008010-13",
+  "on_sale": false,
+  "prices": {
+   "price": "1379",
+   "regular_price": "1379",
+   "sale_price": "1379",
+   "price_range": {
+    "min_amount": "1379",
+    "max_amount": "4501"
+   },
+   "currency_code": "GEL",
+   "currency_symbol": "₾",
+   "currency_minor_unit": 2,
+   "currency_decimal_separator": ",",
+   "currency_thousand_separator": "",
+   "currency_prefix": "₾",
+   "currency_suffix": ""
+  },
+  "average_rating": "0",
+  "review_count": 0,
+  "categories": [
+   {
+    "id": 169,
+    "name": "წყალმომარაგება",
+    "slug": "wyalmomarageba",
+    "link": "https://qebuli-climate.ge/product-category/wyalmomarageba/"
+   },
+   {
+    "id": 271,
+    "name": "წყლის მილები და ფიტინგები",
+    "slug": "wylis-milebi-da-fitingebi",
+    "link": "https://qebuli-climate.ge/product-category/wyalmomarageba/wylis-milebi-da-fitingebi/"
+   }
+  ],
+  "tags": [],
+  "brands": [
+   {
+    "id": 867,
+    "name": "SPK",
+    "slug": "spk",
+    "link": "https://qebuli-climate.ge/brand/spk/"
+   }
+  ],
+  "attributes": [
+   {
+    "id": 38,
+    "name": "დიამეტრი",
+    "taxonomy": "pa_დიამეტრი",
+    "has_variations": true,
+    "terms": [
+     {
+      "id": 870,
+      "name": "20",
+      "slug": "20"
+     },
+     {
+      "id": 871,
+      "name": "25",
+      "slug": "25"
+     },
+     {
+      "id": 872,
+      "name": "32",
+      "slug": "32"
+     },
+     {
+      "id": 873,
+      "name": "40",
+      "slug": "40"
+     },
+     {
+      "id": 874,
+      "name": "50",
+      "slug": "50"
+     }
+    ]
+   },
+   {
+    "id": 58,
+    "name": "დაერთება",
+    "taxonomy": "pa_დაერთება",
+    "has_variations": true,
+    "terms": [
+     {
+      "id": 925,
+      "name": "1 1/2\"",
+      "slug": "1-1-2"
+     },
+     {
+      "id": 924,
+      "name": "1 1/4\"",
+      "slug": "1-1-4"
+     },
+     {
+      "id": 923,
+      "name": "1\"",
+      "slug": "1"
+     },
+     {
+      "id": 921,
+      "name": "1/2\"",
+      "slug": "1-2"
+     },
+     {
+      "id": 922,
+      "name": "3/4\"",
+      "slug": "3-4"
+     }
+    ]
+   }
+  ],
+  "variations": [
+   {
+    "id": 39491,
+    "attributes": [
+     {
+      "name": "დიამეტრი",
+      "value": "20"
+     },
+     {
+      "name": "დაერთება",
+      "value": "1-2"
+     }
+    ]
+   },
+   {
+    "id": 39492,
+    "attributes": [
+     {
+      "name": "დიამეტრი",
+      "value": "25"
+     },
+     {
+      "name": "დაერთება",
+      "value": "3-4"
+     }
+    ]
+   }
+  ],
+  "grouped_products": [],
+  "has_options": true,
+  "is_purchasable": true,
+  "is_in_stock": true,
+  "is_on_backorder": false,
+  "low_stock_remaining": null,
+  "stock_availability": {
+   "text": "",
+   "class": "in-stock"
+  },
+  "sold_individually": false,
+  "weight": "",
+  "dimensions": {
+   "length": "",
+   "width": "",
+   "height": ""
+  },
+  "formatted_weight": "არ არის",
+  "formatted_dimensions": "არ არის",
+  "is_password_protected": false
+ },
+ {
+  "id": 39445,
+  "name": "PPR ამერიკანკა შიდა ხრახნით 20 1/2&#8243; &#8211; 50 1 1/2&#8243; &#8211; SPK",
+  "slug": "ppr-%e1%83%90%e1%83%9b%e1%83%94%e1%83%a0%e1%83%98%e1%83%99%e1%83%90%e1%83%9c%e1%83%99%e1%83%90-%e1%83%a8%e1%83%98%e1%83%93%e1%83%90-%e1%83%ae%e1%83%a0%e1%83%90%e1%83%ae%e1%83%9c%e1%83%98%e1%83%97-20-1",
+  "parent": 0,
+  "type": "variable",
+  "variation": "",
+  "permalink": "https://qebuli-climate.ge/product/ppr-%e1%83%90%e1%83%9b%e1%83%94%e1%83%a0%e1%83%98%e1%83%99%e1%83%90%e1%83%9c%e1%83%99%e1%83%90-%e1%83%a8%e1%83%98%e1%83%93%e1%83%90-%e1%83%ae%e1%83%a0%e1%83%90%e1%83%ae%e1%83%9c%e1%83%98%e1%83%97-20-1/",
+  "sku": "0008009-09",
+  "on_sale": false,
+  "prices": {
+   "price": "1574",
+   "regular_price": "1574",
+   "sale_price": "1574",
+   "price_range": null,
+   "currency_code": "GEL",
+   "currency_symbol": "₾",
+   "currency_minor_unit": 2,
+   "currency_decimal_separator": ",",
+   "currency_thousand_separator": "",
+   "currency_prefix": "₾",
+   "currency_suffix": ""
+  },
+  "average_rating": "0",
+  "review_count": 0,
+  "categories": [
+   {
+    "id": 169,
+    "name": "წყალმომარაგება",
+    "slug": "wyalmomarageba",
+    "link": "https://qebuli-climate.ge/product-category/wyalmomarageba/"
+   },
+   {
+    "id": 271,
+    "name": "წყლის მილები და ფიტინგები",
+    "slug": "wylis-milebi-da-fitingebi",
+    "link": "https://qebuli-climate.ge/product-category/wyalmomarageba/wylis-milebi-da-fitingebi/"
+   }
+  ],
+  "tags": [],
+  "brands": [
+   {
+    "id": 867,
+    "name": "SPK",
+    "slug": "spk",
+    "link": "https://qebuli-climate.ge/brand/spk/"
+   }
+  ],
+  "attributes": [
+   {
+    "id": 38,
+    "name": "დიამეტრი",
+    "taxonomy": "pa_დიამეტრი",
+    "has_variations": true,
+    "terms": [
+     {
+      "id": 870,
+      "name": "20",
+      "slug": "20"
+     },
+     {
+      "id": 871,
+      "name": "25",
+      "slug": "25"
+     },
+     {
+      "id": 872,
+      "name": "32",
+      "slug": "32"
+     },
+     {
+      "id": 873,
+      "name": "40",
+      "slug": "40"
+     },
+     {
+      "id": 874,
+      "name": "50",
+      "slug": "50"
+     }
+    ]
+   },
+   {
+    "id": 58,
+    "name": "დაერთება",
+    "taxonomy": "pa_დაერთება",
+    "has_variations": true,
+    "terms": [
+     {
+      "id": 925,
+      "name": "1 1/2\"",
+      "slug": "1-1-2"
+     },
+     {
+      "id": 924,
+      "name": "1 1/4\"",
+      "slug": "1-1-4"
+     },
+     {
+      "id": 923,
+      "name": "1\"",
+      "slug": "1"
+     },
+     {
+      "id": 921,
+      "name": "1/2\"",
+      "slug": "1-2"
+     },
+     {
+      "id": 922,
+      "name": "3/4\"",
+      "slug": "3-4"
+     }
+    ]
+   }
+  ],
+  "variations": [
+   {
+    "id": 39485,
+    "attributes": [
+     {
+      "name": "დიამეტრი",
+      "value": "20"
+     },
+     {
+      "name": "დაერთება",
+      "value": "1-2"
+     }
+    ]
+   },
+   {
+    "id": 39486,
+    "attributes": [
+     {
+      "name": "დიამეტრი",
+      "value": "25"
+     },
+     {
+      "name": "დაერთება",
+      "value": "3-4"
+     }
+    ]
+   }
+  ],
+  "grouped_products": [],
+  "has_options": true,
+  "is_purchasable": true,
+  "is_in_stock": true,
+  "is_on_backorder": false,
+  "low_stock_remaining": null,
+  "stock_availability": {
+   "text": "",
+   "class": "in-stock"
+  },
+  "sold_individually": false,
+  "weight": "",
+  "dimensions": {
+   "length": "",
+   "width": "",
+   "height": ""
+  },
+  "formatted_weight": "არ არის",
+  "formatted_dimensions": "არ არის",
+  "is_password_protected": false
+ },
+ {
+  "id": 39444,
+  "name": "PPR მუხლი გარე ხრახნით 20 1/2&#8243; &#8211; 32 1&#8243; &#8211; SPK",
+  "slug": "ppr-%e1%83%9b%e1%83%a3%e1%83%ae%e1%83%9a%e1%83%98-%e1%83%92%e1%83%90%e1%83%a0%e1%83%94-%e1%83%ae%e1%83%a0%e1%83%90%e1%83%ae%e1%83%9c%e1%83%98%e1%83%97-20-1-2-32-1-spk",
+  "parent": 0,
+  "type": "variable",
+  "variation": "",
+  "permalink": "https://qebuli-climate.ge/product/ppr-%e1%83%9b%e1%83%a3%e1%83%ae%e1%83%9a%e1%83%98-%e1%83%92%e1%83%90%e1%83%a0%e1%83%94-%e1%83%ae%e1%83%a0%e1%83%90%e1%83%ae%e1%83%9c%e1%83%98%e1%83%97-20-1-2-32-1-spk/",
+  "sku": "0007974-75",
+  "on_sale": false,
+  "prices": {
+   "price": "401",
+   "regular_price": "401",
+   "sale_price": "401",
+   "price_range": {
+    "min_amount": "401",
+    "max_amount": "629"
+   },
+   "currency_code": "GEL",
+   "currency_symbol": "₾",
+   "currency_minor_unit": 2,
+   "currency_decimal_separator": ",",
+   "currency_thousand_separator": "",
+   "currency_prefix": "₾",
+   "currency_suffix": ""
+  },
+  "average_rating": "0",
+  "review_count": 0,
+  "categories": [
+   {
+    "id": 169,
+    "name": "წყალმომარაგება",
+    "slug": "wyalmomarageba",
+    "link": "https://qebuli-climate.ge/product-category/wyalmomarageba/"
+   },
+   {
+    "id": 271,
+    "name": "წყლის მილები და ფიტინგები",
+    "slug": "wylis-milebi-da-fitingebi",
+    "link": "https://qebuli-climate.ge/product-category/wyalmomarageba/wylis-milebi-da-fitingebi/"
+   }
+  ],
+  "tags": [],
+  "brands": [
+   {
+    "id": 867,
+    "name": "SPK",
+    "slug": "spk",
+    "link": "https://qebuli-climate.ge/brand/spk/"
+   }
+  ],
+  "attributes": [
+   {
+    "id": 38,
+    "name": "დიამეტრი",
+    "taxonomy": "pa_დიამეტრი",
+    "has_variations": true,
+    "terms": [
+     {
+      "id": 870,
+      "name": "20",
+      "slug": "20"
+     },
+     {
+      "id": 871,
+      "name": "25",
+      "slug": "25"
+     },
+     {
+      "id": 872,
+      "name": "32",
+      "slug": "32"
+     }
+    ]
+   },
+   {
+    "id": 58,
+    "name": "დაერთება",
+    "taxonomy": "pa_დაერთება",
+    "has_variations": true,
+    "terms": [
+     {
+      "id": 923,
+      "name": "1\"",
+      "slug": "1"
+     },
+     {
+      "id": 921,
+      "name": "1/2\"",
+      "slug": "1-2"
+     },
+     {
+      "id": 922,
+      "name": "3/4\"",
+      "slug": "3-4"
+     }
+    ]
+   }
+  ],
+  "variations": [
+   {
+    "id": 39479,
+    "attributes": [
+     {
+      "name": "დიამეტრი",
+      "value": "20"
+     },
+     {
+      "name": "დაერთება",
+      "value": "1-2"
+     }
+    ]
+   },
+   {
+    "id": 39480,
+    "attributes": [
+     {
+      "name": "დიამეტრი",
+      "value": "20"
+     },
+     {
+      "name": "დაერთება",
+      "value": "3-4"
+     }
+    ]
+   }
+  ],
+  "grouped_products": [],
+  "has_options": true,
+  "is_purchasable": true,
+  "is_in_stock": true,
+  "is_on_backorder": false,
+  "low_stock_remaining": null,
+  "stock_availability": {
+   "text": "",
+   "class": "in-stock"
+  },
+  "sold_individually": false,
+  "weight": "",
+  "dimensions": {
+   "length": "",
+   "width": "",
+   "height": ""
+  },
+  "formatted_weight": "არ არის",
+  "formatted_dimensions": "არ არის",
+  "is_password_protected": false
+ },
+ {
+  "id": 39171,
+  "name": "PPR მუხლი 45° 20-63 მმ &#8211; SPK",
+  "slug": "ppr-%e1%83%9b%e1%83%a3%e1%83%ae%e1%83%9a%e1%83%98-45-20-63-%e1%83%9b%e1%83%9b-spk",
+  "parent": 0,
+  "type": "variable",
+  "variation": "",
+  "permalink": "https://qebuli-climate.ge/product/ppr-%e1%83%9b%e1%83%a3%e1%83%ae%e1%83%9a%e1%83%98-45-20-63-%e1%83%9b%e1%83%9b-spk/",
+  "sku": "0007955-58",
+  "on_sale": false,
+  "prices": {
+   "price": "48",
+   "regular_price": "48",
+   "sale_price": "48",
+   "price_range": {
+    "min_amount": "48",
+    "max_amount": "252"
+   },
+   "currency_code": "GEL",
+   "currency_symbol": "₾",
+   "currency_minor_unit": 2,
+   "currency_decimal_separator": ",",
+   "currency_thousand_separator": "",
+   "currency_prefix": "₾",
+   "currency_suffix": ""
+  },
+  "average_rating": "0",
+  "review_count": 0,
+  "categories": [
+   {
+    "id": 169,
+    "name": "წყალმომარაგება",
+    "slug": "wyalmomarageba",
+    "link": "https://qebuli-climate.ge/product-category/wyalmomarageba/"
+   },
+   {
+    "id": 271,
+    "name": "წყლის მილები და ფიტინგები",
+    "slug": "wylis-milebi-da-fitingebi",
+    "link": "https://qebuli-climate.ge/product-category/wyalmomarageba/wylis-milebi-da-fitingebi/"
+   }
+  ],
+  "tags": [],
+  "brands": [
+   {
+    "id": 867,
+    "name": "SPK",
+    "slug": "spk",
+    "link": "https://qebuli-climate.ge/brand/spk/"
+   }
+  ],
+  "attributes": [
+   {
+    "id": 38,
+    "name": "დიამეტრი",
+    "taxonomy": "pa_დიამეტრი",
+    "has_variations": true,
+    "terms": [
+     {
+      "id": 870,
+      "name": "20",
+      "slug": "20"
+     },
+     {
+      "id": 871,
+      "name": "25",
+      "slug": "25"
+     },
+     {
+      "id": 872,
+      "name": "32",
+      "slug": "32"
+     },
+     {
+      "id": 873,
+      "name": "40",
+      "slug": "40"
+     },
+     {
+      "id": 874,
+      "name": "50",
+      "slug": "50"
+     },
+     {
+      "id": 875,
+      "name": "63",
+      "slug": "63"
+     }
+    ]
+   }
+  ],
+  "variations": [
+   {
+    "id": 39271,
+    "attributes": [
+     {
+      "name": "დიამეტრი",
+      "value": "20"
+     }
+    ]
+   },
+   {
+    "id": 39272,
+    "attributes": [
+     {
+      "name": "დიამეტრი",
+      "value": "25"
+     }
+    ]
+   }
+  ],
+  "grouped_products": [],
+  "has_options": true,
+  "is_purchasable": true,
+  "is_in_stock": true,
+  "is_on_backorder": false,
+  "low_stock_remaining": null,
+  "stock_availability": {
+   "text": "",
+   "class": "in-stock"
+  },
+  "sold_individually": false,
+  "weight": "",
+  "dimensions": {
+   "length": "",
+   "width": "",
+   "height": ""
+  },
+  "formatted_weight": "არ არის",
+  "formatted_dimensions": "არ არის",
+  "is_password_protected": false
+ }
+]

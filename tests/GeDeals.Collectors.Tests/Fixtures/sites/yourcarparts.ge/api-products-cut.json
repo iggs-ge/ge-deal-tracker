@@ -1,0 +1,169 @@
+{
+ "products": [
+  {
+   "id": "PART-000001",
+   "slug": "sterzhini-stabilizatori-wina-ford-edge-fusion-2013-2024-p000001",
+   "title": {
+    "en": "Suspension Stabilizer Bar Link - Front - Ford Edge, Fusion 2013-2024",
+    "ge": "სტერჟინი - სტაბილიზატორი, წინა - Ford Edge, Fusion 2013-2024",
+    "ru": "Стойка стабилизатора (тяга стабилизатора) передняя - Ford Edge, Fusion 2013-2024"
+   },
+   "price": 100,
+   "originalPrice": 125,
+   "category": "suspension",
+   "primaryCategory": "suspension",
+   "categories": [
+    "suspension"
+   ],
+   "partNumber": "PART-000001",
+   "oemNumbers": [
+    "DG9Z5K484A",
+    "MEF239"
+   ],
+   "compatibleVehicles": [
+    "Ford Edge 2015-2024",
+    "Ford Fusion 2013-2020",
+    "Lincoln Continental 2017-2020 4WD",
+    "Lincoln MKX 2016-2018",
+    "Lincoln MKZ 2013-2020",
+    "Lincoln Nautilus 2019-2023"
+   ],
+   "brand": "Ford",
+   "stock": 1,
+   "status": "active",
+   "backorderAllowed": false,
+   "inStock": true,
+   "createdAt": "2026-12-04T17:26:38.000Z",
+   "updatedAt": "2026-12-04T17:26:38.000Z",
+   "specs": {
+    "condition": {
+     "en": "Brand New / Premium Quality",
+     "ge": "ახალი / პრემიუმ ხარისხი",
+     "ru": "Новая / Премиум качество"
+    },
+    "origin": {
+     "en": "USA",
+     "ge": "აშშ",
+     "ru": "США"
+    }
+   }
+  },
+  {
+   "id": "PART-000002",
+   "slug": "sterzhini-stabilizatori-wina-ford-explorer-police-interceptor-utility-2011-2019-p000002",
+   "title": {
+    "en": "Suspension Stabilizer Bar Link - Front - Ford Explorer, Police Interceptor Utility 2011-2019",
+    "ge": "სტერჟინი - სტაბილიზატორი, წინა - Ford Explorer, Police Interceptor Utility 2011-2019",
+    "ru": "Стойка стабилизатора (тяга стабилизатора) передняя - Ford Explorer, Police Interceptor Utility 2011-2019"
+   },
+   "price": 150,
+   "category": "suspension",
+   "primaryCategory": "suspension",
+   "categories": [
+    "suspension"
+   ],
+   "partNumber": "PART-000002",
+   "oemNumbers": [
+    "GB5Z5K483A",
+    "MEF351",
+    "GB5Z5K484A",
+    "MEF350"
+   ],
+   "compatibleVehicles": [
+    "Ford Explorer 2011-2019",
+    "Ford Police Interceptor Utility 2013-2019"
+   ],
+   "brand": "Ford",
+   "stock": 1,
+   "status": "active",
+   "backorderAllowed": false,
+   "inStock": true,
+   "createdAt": "2026-12-04T17:26:38.000Z",
+   "updatedAt": "2026-12-04T17:26:38.000Z",
+   "specs": {
+    "condition": {
+     "en": "Brand New / Premium Quality",
+     "ge": "ახალი / პრემიუმ ხარისხი",
+     "ru": "Новая / Премиум качество"
+    },
+    "origin": {
+     "en": "USA",
+     "ge": "აშშ",
+     "ru": "США"
+    }
+   }
+  },
+  {
+   "id": "PART-000003",
+   "slug": "aalebis-santeli-svechi-ford-aerostar-contour-crown-victoria-e-150-econoline-p000003",
+   "title": {
+    "en": "Spark Plug - Ford Aerostar, Contour, Crown Victoria, E-150 Econoline & more 1992-2001",
+    "ge": "აალების სანთელი, სვეჩი - Ford Aerostar, Contour, Crown Victoria, E-150 Econoline და სხვ. 1992-2001",
+    "ru": "Свеча зажигания Motorcraft - Ford Aerostar, Contour, Crown Victoria, E-150 Econoline 1992-2001"
+   },
+   "price": 260,
+   "originalPrice": 300,
+   "category": "engine",
+   "primaryCategory": "engine",
+   "categories": [
+    "engine"
+   ],
+   "partNumber": "PART-000003",
+   "oemNumbers": [
+    "SP432X",
+    "AGSF32FMX"
+   ],
+   "compatibleVehicles": [
+    "Ford Aerostar 1996-1997 3.0 Gas",
+    "Ford Contour 1995-2000 2.5 Gas",
+    "Ford Crown Victoria 1992 4.6 Gas",
+    "Ford Crown Victoria 1995-1997 4.6 Gas",
+    "Ford E-150 Econoline 1997-2000 4.6 Gas",
+    "Ford E-150 Econoline Club Wagon 1997-2000 4.6 Gas",
+    "Ford Expedition 1997-2000 4.6 Gas",
+    "Ford Explorer 1996-2000 5.0 Gas",
+    "Ford Explorer Sport 2001 5.0 Gas",
+    "Ford F-150 1997-2000 4.6 Gas",
+    "Ford F-250 Super Duty 1997-1998 4.6 Gas",
+    "Ford Mustang 1996-1998 4.6 Gas",
+    "Ford Taurus 1993-2004 3.0 Flex 3.0 Gas 3.4 Gas",
+    "Ford Thunderbird 1996-1997 4.6 Gas",
+    "Ford Windstar 1995-2000 3.0 Gas",
+    "Lincoln Continental 1995-1997 4.6 Gas",
+    "Lincoln LS 2000-2002 3.0 Gas",
+    "Lincoln Mark VIII 1994-1996 4.6 Gas",
+    "Lincoln Town Car 1991-1992 4.6 Gas",
+    "Lincoln Town Car 1995-1997 4.6 Gas",
+    "Mercury Cougar 1996-1997 4.6 Gas",
+    "Mercury Cougar 1999-2002 2.5 Gas",
+    "Mercury Grand Marquis 1992 4.6 Gas",
+    "Mercury Grand Marquis 1995-1997 4.6 Gas",
+    "Mercury Mountaineer 1997-2001 5.0 Gas",
+    "Mercury Mystique 1995-2000 2.5 Gas",
+    "Mercury Sable 1996-2005 3.0 Flex 3.0 Gas"
+   ],
+   "brand": "Motorcraft",
+   "stock": 1,
+   "status": "active",
+   "backorderAllowed": false,
+   "inStock": true,
+   "createdAt": "2026-12-04T17:26:38.000Z",
+   "updatedAt": "2026-12-04T17:26:38.000Z",
+   "specs": {
+    "condition": {
+     "en": "Brand New / Premium Quality",
+     "ge": "ახალი / პრემიუმ ხარისხი",
+     "ru": "Новая / Премиум качество"
+    },
+    "origin": {
+     "en": "USA",
+     "ge": "აშშ",
+     "ru": "США"
+    }
+   }
+  }
+ ],
+ "total": 214,
+ "page": 1,
+ "totalPages": 3
+}

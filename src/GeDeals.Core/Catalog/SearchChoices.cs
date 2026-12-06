@@ -10,7 +10,7 @@ namespace GeDeals.Core.Catalog;
 /// </summary>
 public static partial class SearchChoices
 {
-    private const int MaxChoices = 5, MaxCategories = 8;
+    private const int MaxChoices = 5, MaxCategories = 8, MaxPrice = 1_000_000_000;
     // A name (iphone) says more than a noun (air), and a noun more than its beginning.
     private const int NameWeight = 3, NounWeight = 2, BeginningWeight = 1;
 
@@ -22,12 +22,27 @@ public static partial class SearchChoices
         CategorySeed.Flatten().SelectMany(n => n.Seed.Names ?? []).SelectMany(n => n.Value.Append(n.Key).Select(s => (Text: SearchText.Normalize(s), Name: n.Key)))
             .DistinctBy(s => s.Text).ToDictionary(s => s.Text, s => s.Name);
 
+    /// <summary>Makes and models of the catalog in all their spellings: "iphone", "aiponi", "ps5". The names of parts are nouns: "bumper".</summary>
+    internal static IEnumerable<string> NameSpellings =>
+        CategorySeed.Flatten().Where(n => n.Node.Category != Model.Categories.Parts).SelectMany(n => n.Seed.Names ?? []).SelectMany(n => n.Value.Append(n.Key)).Select(SearchText.Normalize);
+
     /// <summary>Names of two or more words, in their parts.</summary>
     private static readonly string[][] LongNames = [.. NamesOf.Values.SelectMany(n => n).Where(n => n.Contains(' ')).Distinct().Select(Split)];
 
     /// <summary>Words that say nothing about the product. As a filter on the title they would hide everything.</summary>
     private static readonly HashSet<string> Fillers =
         [.. SearchText.Words("i want to buy sell a the for in cheap good price იყიდება ვიყიდი ვყიდი ყიდვა მინდა იაფი იაფად კარგი ფასი")];
+
+    /// <summary>"flat under $300,000" is "flat" and a highest price. Without a sign the price is in GEL.</summary>
+    public static (string Text, FilterValue? Price) HighestPrice(string? text)
+    {
+        var match = PriceLimit().Match(text ?? "");
+        if (!match.Success || !decimal.TryParse(match.Groups["amount"].Value.Replace(",", "").Replace(" ", ""), out var amount) || amount <= 0 || amount > MaxPrice)
+            return (text ?? "", null);
+        var dollars = match.Groups["currency"].Captures.Any(c => SearchText.Normalize(c.Value) is "$" or "usd" or "dollar" or "dollars" or "dolar");
+        return ($"{text![..match.Index].TrimEnd()} {text[(match.Index + match.Length)..].TrimStart()}".Trim(),
+            new() { Max = match.Groups["thousand"].Success ? amount * 1000 : amount, Currency = dollars ? "USD" : "GEL" });
+    }
 
     /// <summary>Categories where at least one word fits: the one with exactly this name, then the most words first. Works for nodes without any listing.</summary>
     public static IReadOnlyList<CategoryNode> Categories(string? text, CategoryTree tree)
@@ -46,7 +61,8 @@ public static partial class SearchChoices
     /// <param name="options">catalog_options of the kinds cars, parts and real estate at least.</param>
     public static IReadOnlyList<ProductQuery> Of(string? text, CategoryTree tree, IReadOnlyCollection<CatalogOption> options, int thisYear)
     {
-        var words = Words(text);
+        var (product, price) = HighestPrice(text);
+        var words = Words(product);
         var found = new List<(int Count, int Weight, int Order, ProductQuery Query)>();
         foreach (var kind in CategoryCatalog.All)
         {
@@ -71,6 +87,8 @@ public static partial class SearchChoices
                 var all = new Dictionary<string, FilterValue>(filters);
                 if (rest.Count > 0)
                     all["title"] = new() { Contains = string.Join(' ', rest) };
+                if (price is not null)
+                    all["price"] = price;
                 var matched = hits.Keys.Union(used.Keys).ToList();
                 found.Add((matched.Count, matched.Sum(i => Math.Max(hits.GetValueOrDefault(i), used.GetValueOrDefault(i))), node.SortOrder, new(node.Code, all)));
             }
@@ -173,4 +191,15 @@ public static partial class SearchChoices
 
     [GeneratedRegex("^(otakh|room)")]
     private static partial Regex RoomWord();
+
+    private const string Amount = @"(?<amount>(?>\d{1,3}(?:[, ]\d{3})+(?!\d)|\d+))\s*(?<thousand>k\b|ათასი?)?", Currency = @"(?<currency>[$₾]|(?:usd|gel|dollars?|lari)\b)";
+
+    /// <summary>
+    /// "under 300,000", "up to 300k $", "300000 ლარამდე", "300 000-მდე". A number of something else is no price ("up to 3 rooms"), and
+    /// "max" belongs to the price only when the currency is there: "iphone 13 pro max 256".
+    /// </summary>
+    [GeneratedRegex(@"\b(?:under|below|up\s+to|less\s+than|cheaper\s+than|maximum|max\s+price|max(?=\s+[$₾]|\s+[\d, ]+k?\s*" + Currency + @"))\s+(?<currency>[$₾])?\s*" + Amount + @"\s*" + Currency
+        + @"?(?![-.]?\w|\s*(?:[""']|rooms?\b|ოთახ|[gt]b\b|[kcm]?m\b|[kcm]?m[2²]|sq|k?g\b|l\b|კმ|მ[2²]|კვ|years?\b|წ|pcs\b|ცალ))"
+        + @"|(?<currency>[$₾])?\s*(?<!\d)" + Amount + @"\s*(?:(?<currency>[$₾]|დოლარ|ლარ)\s*)?-?\s*ა?მდე(?!\w)", RegexOptions.IgnoreCase)]
+    private static partial Regex PriceLimit();
 }

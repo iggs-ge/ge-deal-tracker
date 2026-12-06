@@ -5,9 +5,9 @@ import { useListing } from '../api/hooks'
 import type { BuyPlanDto, CostItem, ListingDetailDto, PlanInputDto } from '../api/types'
 import { WhereToSellIt } from '../components/Channels'
 import { CostsDialog } from '../components/CostsDialog'
-import { Meta, Offers, Table, useDomain } from '../components/domain'
+import { Meta, needsMorePages, Offers, SaveMore, Table, useDomain } from '../components/domain'
 import { Checklist, Evidence } from '../components/Evidence'
-import { FlipDialog, flipFromListing, paidWhenBuying } from '../components/FlipDialog'
+import { FlipDialog, flipFromListing, useBuyingCosts } from '../components/FlipDialog'
 import { Segmented } from '../components/forms'
 import { LazyChart } from '../components/LazyChart'
 import { PlanCard } from '../components/PlanCard'
@@ -34,6 +34,7 @@ function ListingDetail({ data }: { data: ListingDetailDto }) {
   const { propertyType } = listing.attributes
   const node = domain.node(listing.categoryCode)
   const name = domain.listingName(listing)
+  const paid = useBuyingCosts(listing.category, own?.costs, { ...listing, propertyType })
 
   return (
     <>
@@ -69,7 +70,9 @@ function ListingDetail({ data }: { data: ListingDetailDto }) {
           <Notice title={t('listing.removed')}>{data.removedAt ? t('listing.removedSince', { date: f.date(data.removedAt) }) : t('listing.removedText')}</Notice>
         )}
 
-        <PlanCard plan={plan} attributes={listing.attributes} ownCosts={own ? 'page' : null} onCosts={() => setDialog('costs')} />
+        <PlanCard plan={plan} attributes={listing.attributes} asked={listing} ownCosts={own ? 'page' : null} onCosts={() => setDialog('costs')}>
+          {needsMorePages(listing) && <SaveMore />}
+        </PlanCard>
 
         {data.comparables.length > 0 && (
           <Section
@@ -103,7 +106,7 @@ function ListingDetail({ data }: { data: ListingDetailDto }) {
         )}
       </Page>
 
-      {dialog === 'buy' && <FlipDialog initial={{ ...flipFromListing(listing, domain.sourceName(listing.sourceCode)), actualCosts: paidWhenBuying(own?.costs, listing) }} onClose={() => setDialog(null)} />}
+      {dialog === 'buy' && paid && <FlipDialog initial={{ ...flipFromListing(listing, name, domain.sourceName(listing.sourceCode)), actualCosts: paid }} onClose={() => setDialog(null)} />}
       {dialog === 'costs' && (
         <CostsDialog
           category={listing.category}
@@ -210,13 +213,13 @@ function PriceHistory({ data }: { data: ListingDetailDto }) {
 }
 
 function Facts({ data }: { data: ListingDetailDto }) {
-  const { t, f, label } = useI18n()
+  const { t, f } = useI18n()
   const domain = useDomain()
   const { listing, siteEstimate, versions } = data
   const site = domain.sourceName(listing.sourceCode)
   const facts: [string, ReactNode][] = [[t('facts.originalTitle'), listing.title]]
   if (listing.categoryCode) facts.push([t('common.category'), domain.nodeLabel(listing.categoryCode)])
-  facts.push(...attributeFacts(listing.attributes, domain.category(listing.category), t, f, label).map((x): [string, ReactNode] => [x.label, x.value]))
+  facts.push(...attributeFacts(listing.attributes, domain.category(listing.category), t, f).map((x): [string, ReactNode] => [x.label, x.value]))
   if (listing.areaM2 !== null) facts.push([t('facts.area'), f.area(listing.areaM2)])
   if (listing.pricePerM2Gel !== null) facts.push([t('facts.perM2'), f.gel(listing.pricePerM2Gel)])
   if (data.vin) facts.push(['VIN', <span key="vin" className="break-all">{data.vin}</span>])
@@ -226,7 +229,7 @@ function Facts({ data }: { data: ListingDetailDto }) {
     facts.push([t('facts.siteEstimate', { site }), f.gel(siteEstimate.estimateGel)])
   }
   if (listing.sitePostedDate) facts.push([t('facts.posted'), f.date(listing.sitePostedDate)])
-  facts.push([t('facts.firstSeen'), f.dateTime(listing.firstSeen)], [t('facts.lastSeen'), f.dateTime(listing.lastSeen)])
+  facts.push([t('facts.firstSeen'), f.dateTime(listing.firstSeen)], [t(listing.savedAt ? 'facts.saved' : 'facts.lastSeen'), f.dateTime(listing.lastSeen)])
   if (data.siteOrderDate) facts.push([t('facts.bumped'), f.date(data.siteOrderDate)])
   if (listing.views !== null) facts.push([t('history.viewsLabel'), f.num(listing.views)])
 

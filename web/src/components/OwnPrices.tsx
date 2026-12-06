@@ -30,7 +30,7 @@ export function OwnPrices({
   /** The check that has too little to compare. Only prices with its details help it, so the form starts with its kind. */
   checkId: string
 }) {
-  const { t, label } = useI18n()
+  const { t } = useI18n()
   const prices = useOwnPrices(node.code)
   const asked = useDealCheck(checkId)
   const check = asked.data?.input.categoryCode === node.code ? asked.data : undefined
@@ -49,7 +49,7 @@ export function OwnPrices({
           />
         )}
       </Section>
-      <Section title={t('own.list', { name: label(node) })}>
+      <Section title={t('own.list', { name: node.label })}>
         <Loaded query={prices} rows={1}>
           {(items) => (items.length === 0 ? <EmptyState title={t('own.empty')}>{t('own.emptyText', { n: ENOUGH })}</EmptyState> : <OwnPriceList items={items} removable />)}
         </Loaded>
@@ -59,10 +59,11 @@ export function OwnPrices({
 }
 
 export function OwnPriceList({ items, removable = false }: { items: OwnPriceDto[]; removable?: boolean }) {
-  const { t, f, label } = useI18n()
+  const { t, f } = useI18n()
   const domain = useDomain()
   const toast = useToast()
   const remove = useAction((id: number) => api.delete(`/own-prices/${id}`))
+  const restore = useAction(({ id: _id, priceGel: _priceGel, ...input }: OwnPriceDto) => api.post<OwnPriceDto[]>('/own-prices', [input satisfies OwnPriceInputDto]))
   return (
     <>
       <RowList>
@@ -73,9 +74,9 @@ export function OwnPriceList({ items, removable = false }: { items: OwnPriceDto[
               <p className="text-sm text-muted">
                 {[t('own.mark'), t(x.sold ? 'own.paid' : 'own.asked'), f.day(x.seenOn), x.place, x.city && f.place(x.city)].filter(Boolean).join(', ')}
               </p>
-              <Meta items={[...detailFacts(x.attributes, domain.category(domain.node(x.categoryCode)?.category ?? ''), t, f, label), x.areaM2 !== null && f.area(x.areaM2)]} />
+              <Meta items={[...detailFacts(x.attributes, domain.category(domain.node(x.categoryCode)?.category ?? ''), t, f), x.areaM2 !== null && f.area(x.areaM2)]} />
               {removable && (
-                <Button kind="danger" className="-ml-2" busy={remove.isPending} onClick={() => remove.mutate(x.id, { onSuccess: () => toast({ text: t('own.removed') }) })}>
+                <Button kind="danger" className="-ml-2" busy={remove.isPending} onClick={() => remove.mutate(x.id, { onSuccess: () => toast({ text: t('own.removed'), actions: [{ label: t('common.undo'), run: () => restore.mutate(x) }] }) })}>
                   {t('common.delete')}
                   <span className="sr-only">: {x.title}</span>
                 </Button>
@@ -88,7 +89,7 @@ export function OwnPriceList({ items, removable = false }: { items: OwnPriceDto[
           </li>
         ))}
       </RowList>
-      <ActionError error={remove.error} />
+      <ActionError error={remove.error ?? restore.error} />
     </>
   )
 }

@@ -1,0 +1,652 @@
+[
+ {
+  "id": 7671,
+  "name": "რეკი: BestRack 19&#8243; 600X1000 mm Silver Line Standing Type Rack Cabinet 12U (ZEY.D12U610)",
+  "type": "simple",
+  "permalink": "https://klg.ge/product/bestrack-19-600x1000-mm-silver-line-standing-type-rack-cabinet-12u-zey-d12u610/",
+  "sku": "7671",
+  "on_sale": false,
+  "prices": {
+   "price": "0",
+   "regular_price": "0",
+   "sale_price": "0",
+   "price_range": null,
+   "currency_code": "GEL",
+   "currency_symbol": "₾",
+   "currency_minor_unit": 0,
+   "currency_decimal_separator": ".",
+   "currency_thousand_separator": ",",
+   "currency_prefix": "",
+   "currency_suffix": " ₾"
+  },
+  "categories": [
+   {
+    "id": 89,
+    "name": "სასერვერო და საკომუნიკაციო Rack-ები",
+    "slug": "server-comm-racks",
+    "link": "https://klg.ge/product-category/server-com-rack/server-comm-racks/"
+   }
+  ],
+  "brands": [],
+  "attributes": [
+   {
+    "id": 1,
+    "name": "მწარმოებელი",
+    "taxonomy": "pa_brand",
+    "has_variations": false,
+    "terms": [
+     {
+      "id": 877,
+      "name": "BestRack",
+      "slug": "bestrack"
+     }
+    ]
+   },
+   {
+    "id": 32,
+    "name": "იუნიტები",
+    "taxonomy": "pa_rack-unit",
+    "has_variations": false,
+    "terms": [
+     {
+      "id": 983,
+      "name": "12U",
+      "slug": "12u"
+     }
+    ]
+   },
+   {
+    "id": 33,
+    "name": "სიღრმე",
+    "taxonomy": "pa_rack-depth",
+    "has_variations": false,
+    "terms": [
+     {
+      "id": 993,
+      "name": "1000 მმ",
+      "slug": "1000"
+     }
+    ]
+   }
+  ],
+  "variations": [],
+  "is_in_stock": true,
+  "low_stock_remaining": null,
+  "stock_availability": {
+   "text": "",
+   "class": "in-stock"
+  }
+ },
+ {
+  "id": 7658,
+  "name": "რეკი: BestRack 19&#8243; 600X800 mm Silver Line Standing Type Rack Cabinet 44U (ZEY.D44U68)",
+  "type": "simple",
+  "permalink": "https://klg.ge/product/bestrack-19-600x800-mm-silver-line-standing-type-rack-cabinet-44u-zey-d44u68/",
+  "sku": "7658",
+  "on_sale": false,
+  "prices": {
+   "price": "0",
+   "regular_price": "0",
+   "sale_price": "0",
+   "price_range": null,
+   "currency_code": "GEL",
+   "currency_symbol": "₾",
+   "currency_minor_unit": 0,
+   "currency_decimal_separator": ".",
+   "currency_thousand_separator": ",",
+   "currency_prefix": "",
+   "currency_suffix": " ₾"
+  },
+  "categories": [
+   {
+    "id": 89,
+    "name": "სასერვერო და საკომუნიკაციო Rack-ები",
+    "slug": "server-comm-racks",
+    "link": "https://klg.ge/product-category/server-com-rack/server-comm-racks/"
+   }
+  ],
+  "brands": [],
+  "attributes": [
+   {
+    "id": 1,
+    "name": "მწარმოებელი",
+    "taxonomy": "pa_brand",
+    "has_variations": false,
+    "terms": [
+     {
+      "id": 877,
+      "name": "BestRack",
+      "slug": "bestrack"
+     }
+    ]
+   },
+   {
+    "id": 32,
+    "name": "იუნიტები",
+    "taxonomy": "pa_rack-unit",
+    "has_variations": false,
+    "terms": [
+     {
+      "id": 989,
+      "name": "44U",
+      "slug": "44u"
+     }
+    ]
+   },
+   {
+    "id": 33,
+    "name": "სიღრმე",
+    "taxonomy": "pa_rack-depth",
+    "has_variations": false,
+    "terms": [
+     {
+      "id": 982,
+      "name": "800 მმ",
+      "slug": "800"
+     }
+    ]
+   }
+  ],
+  "variations": [],
+  "is_in_stock": true,
+  "low_stock_remaining": null,
+  "stock_availability": {
+   "text": "",
+   "class": "in-stock"
+  }
+ },
+ {
+  "id": 7638,
+  "name": "რეკი: BestRack 19&#8243; 600X600 mm Silver Line Standing Type Rack Cabinet 16U (ZEY.D16U66)",
+  "type": "simple",
+  "permalink": "https://klg.ge/product/bestrack-19-600x600-mm-silver-line-standing-type-rack-cabinet-16u-zey-d16u66/",
+  "sku": "7638",
+  "on_sale": false,
+  "prices": {
+   "price": "0",
+   "regular_price": "0",
+   "sale_price": "0",
+   "price_range": null,
+   "currency_code": "GEL",
+   "currency_symbol": "₾",
+   "currency_minor_unit": 0,
+   "currency_decimal_separator": ".",
+   "currency_thousand_separator": ",",
+   "currency_prefix": "",
+   "currency_suffix": " ₾"
+  },
+  "categories": [
+   {
+    "id": 89,
+    "name": "სასერვერო და საკომუნიკაციო Rack-ები",
+    "slug": "server-comm-racks",
+    "link": "https://klg.ge/product-category/server-com-rack/server-comm-racks/"
+   }
+  ],
+  "brands": [],
+  "attributes": [
+   {
+    "id": 1,
+    "name": "მწარმოებელი",
+    "taxonomy": "pa_brand",
+    "has_variations": false,
+    "terms": [
+     {
+      "id": 877,
+      "name": "BestRack",
+      "slug": "bestrack"
+     }
+    ]
+   },
+   {
+    "id": 32,
+    "name": "იუნიტები",
+    "taxonomy": "pa_rack-unit",
+    "has_variations": false,
+    "terms": [
+     {
+      "id": 985,
+      "name": "16U",
+      "slug": "16u"
+     }
+    ]
+   },
+   {
+    "id": 33,
+    "name": "სიღრმე",
+    "taxonomy": "pa_rack-depth",
+    "has_variations": false,
+    "terms": [
+     {
+      "id": 984,
+      "name": "600 მმ",
+      "slug": "600"
+     }
+    ]
+   }
+  ],
+  "variations": [],
+  "is_in_stock": true,
+  "low_stock_remaining": null,
+  "stock_availability": {
+   "text": "",
+   "class": "in-stock"
+  }
+ },
+ {
+  "id": 7625,
+  "name": "რეკი: BestRack 19&#8243; 600X450 mm Silver Line Wall Mount Type Rack Cabinet 7U (ZEY.SLM07U6045)",
+  "type": "simple",
+  "permalink": "https://klg.ge/product/bestrack-19-600x450-mm-silver-line-wall-mount-type-rack-cabinet-7u-zey-slm07u6045/",
+  "sku": "7625",
+  "on_sale": false,
+  "prices": {
+   "price": "0",
+   "regular_price": "0",
+   "sale_price": "0",
+   "price_range": null,
+   "currency_code": "GEL",
+   "currency_symbol": "₾",
+   "currency_minor_unit": 0,
+   "currency_decimal_separator": ".",
+   "currency_thousand_separator": ",",
+   "currency_prefix": "",
+   "currency_suffix": " ₾"
+  },
+  "categories": [
+   {
+    "id": 89,
+    "name": "სასერვერო და საკომუნიკაციო Rack-ები",
+    "slug": "server-comm-racks",
+    "link": "https://klg.ge/product-category/server-com-rack/server-comm-racks/"
+   }
+  ],
+  "brands": [],
+  "attributes": [
+   {
+    "id": 1,
+    "name": "მწარმოებელი",
+    "taxonomy": "pa_brand",
+    "has_variations": false,
+    "terms": [
+     {
+      "id": 877,
+      "name": "BestRack",
+      "slug": "bestrack"
+     }
+    ]
+   },
+   {
+    "id": 32,
+    "name": "იუნიტები",
+    "taxonomy": "pa_rack-unit",
+    "has_variations": false,
+    "terms": [
+     {
+      "id": 996,
+      "name": "7U",
+      "slug": "7u"
+     }
+    ]
+   },
+   {
+    "id": 33,
+    "name": "სიღრმე",
+    "taxonomy": "pa_rack-depth",
+    "has_variations": false,
+    "terms": [
+     {
+      "id": 997,
+      "name": "450 მმ",
+      "slug": "450"
+     }
+    ]
+   }
+  ],
+  "variations": [],
+  "is_in_stock": true,
+  "low_stock_remaining": null,
+  "stock_availability": {
+   "text": "",
+   "class": "in-stock"
+  }
+ },
+ {
+  "id": 3657,
+  "name": "კარტრიჯი: HP 410A CF412A Yellow Original LaserJet Toner Cartridge",
+  "type": "simple",
+  "permalink": "https://klg.ge/product/hp-410a-cf412a-yellow-original-laserjet-toner-cartridge/",
+  "sku": "3657",
+  "on_sale": false,
+  "prices": {
+   "price": "615",
+   "regular_price": "615",
+   "sale_price": "615",
+   "price_range": null,
+   "currency_code": "GEL",
+   "currency_symbol": "₾",
+   "currency_minor_unit": 0,
+   "currency_decimal_separator": ".",
+   "currency_thousand_separator": ",",
+   "currency_prefix": "",
+   "currency_suffix": " ₾"
+  },
+  "categories": [
+   {
+    "id": 96,
+    "name": "კარტრიჯები",
+    "slug": "cartridges",
+    "link": "https://klg.ge/product-category/printers-scanners/cartridges/"
+   }
+  ],
+  "brands": [],
+  "attributes": [
+   {
+    "id": 1,
+    "name": "მწარმოებელი",
+    "taxonomy": "pa_brand",
+    "has_variations": false,
+    "terms": [
+     {
+      "id": 1240,
+      "name": "HP",
+      "slug": "hp"
+     }
+    ]
+   },
+   {
+    "id": 95,
+    "name": "ბეჭდვის ტექნოლოგია",
+    "taxonomy": "pa_print-s-technology",
+    "has_variations": false,
+    "terms": [
+     {
+      "id": 2439,
+      "name": "ლაზერული ",
+      "slug": "lazeruli"
+     }
+    ]
+   }
+  ],
+  "variations": [],
+  "is_in_stock": true,
+  "low_stock_remaining": null,
+  "stock_availability": {
+   "text": "მარაგი: 5+ ერთეული",
+   "class": "in-stock"
+  }
+ },
+ {
+  "id": 3642,
+  "name": "კარტრიჯი: HP 34A CF234A Original LaserJet Imaging Drum",
+  "type": "simple",
+  "permalink": "https://klg.ge/product/hp-34a-cf234a-original-laserjet-imaging-drum/",
+  "sku": "3642",
+  "on_sale": false,
+  "prices": {
+   "price": "255",
+   "regular_price": "255",
+   "sale_price": "255",
+   "price_range": null,
+   "currency_code": "GEL",
+   "currency_symbol": "₾",
+   "currency_minor_unit": 0,
+   "currency_decimal_separator": ".",
+   "currency_thousand_separator": ",",
+   "currency_prefix": "",
+   "currency_suffix": " ₾"
+  },
+  "categories": [
+   {
+    "id": 96,
+    "name": "კარტრიჯები",
+    "slug": "cartridges",
+    "link": "https://klg.ge/product-category/printers-scanners/cartridges/"
+   }
+  ],
+  "brands": [],
+  "attributes": [
+   {
+    "id": 1,
+    "name": "მწარმოებელი",
+    "taxonomy": "pa_brand",
+    "has_variations": false,
+    "terms": [
+     {
+      "id": 1240,
+      "name": "HP",
+      "slug": "hp"
+     }
+    ]
+   },
+   {
+    "id": 95,
+    "name": "ბეჭდვის ტექნოლოგია",
+    "taxonomy": "pa_print-s-technology",
+    "has_variations": false,
+    "terms": [
+     {
+      "id": 2439,
+      "name": "ლაზერული ",
+      "slug": "lazeruli"
+     }
+    ]
+   }
+  ],
+  "variations": [],
+  "is_in_stock": true,
+  "low_stock_remaining": null,
+  "stock_availability": {
+   "text": "მარაგი: 5+ ერთეული",
+   "class": "in-stock"
+  }
+ },
+ {
+  "id": 1900,
+  "name": "პროექტორის ეკრანი: Burio Electric screen 600cm x 320cm",
+  "type": "simple",
+  "permalink": "https://klg.ge/product/saproeqtsio-ekrani-3000x2700-el-dzravith/",
+  "sku": "1900",
+  "on_sale": false,
+  "prices": {
+   "price": "0",
+   "regular_price": "0",
+   "sale_price": "0",
+   "price_range": null,
+   "currency_code": "GEL",
+   "currency_symbol": "₾",
+   "currency_minor_unit": 0,
+   "currency_decimal_separator": ".",
+   "currency_thousand_separator": ",",
+   "currency_prefix": "",
+   "currency_suffix": " ₾"
+  },
+  "categories": [
+   {
+    "id": 28,
+    "name": "პროექტორის ეკრანები",
+    "slug": "saproeqtsio-ekranebi",
+    "link": "https://klg.ge/product-category/projectors-interactive/saproeqtsio-ekranebi/"
+   }
+  ],
+  "brands": [],
+  "attributes": [
+   {
+    "id": 1,
+    "name": "მწარმოებელი",
+    "taxonomy": "pa_brand",
+    "has_variations": false,
+    "terms": [
+     {
+      "id": 882,
+      "name": "Burio",
+      "slug": "burio"
+     }
+    ]
+   },
+   {
+    "id": 35,
+    "name": "მონტაჟის ტიპი",
+    "taxonomy": "pa_installation-type",
+    "has_variations": false,
+    "terms": [
+     {
+      "id": 1021,
+      "name": "კედლის / ჭერის",
+      "slug": "1021"
+     }
+    ]
+   },
+   {
+    "id": 36,
+    "name": "მართვის ტიპი",
+    "taxonomy": "pa_management-type",
+    "has_variations": false,
+    "terms": [
+     {
+      "id": 1022,
+      "name": "დისტანციური",
+      "slug": "1022"
+     }
+    ]
+   },
+   {
+    "id": 135,
+    "name": "ეკრანის ზომა (cm)",
+    "taxonomy": "pa_screensize-projector",
+    "has_variations": false,
+    "terms": [
+     {
+      "id": 3433,
+      "name": "600x320",
+      "slug": "600x320"
+     }
+    ]
+   },
+   {
+    "id": 136,
+    "name": "ეკრანის ფორმატი",
+    "taxonomy": "pa_screenformat",
+    "has_variations": false,
+    "terms": [
+     {
+      "id": 3427,
+      "name": "1.85:1",
+      "slug": "1-85-1"
+     }
+    ]
+   }
+  ],
+  "variations": [],
+  "is_in_stock": true,
+  "low_stock_remaining": null,
+  "stock_availability": {
+   "text": "",
+   "class": "in-stock"
+  }
+ },
+ {
+  "id": 383,
+  "name": "პროექტორის ეკრანი: Burio Manual Pull Down Screen 150 x 150",
+  "type": "simple",
+  "permalink": "https://klg.ge/product/burio-manual-pull-down-screen-1520-x-1520/",
+  "sku": "383",
+  "on_sale": false,
+  "prices": {
+   "price": "235",
+   "regular_price": "235",
+   "sale_price": "235",
+   "price_range": null,
+   "currency_code": "GEL",
+   "currency_symbol": "₾",
+   "currency_minor_unit": 0,
+   "currency_decimal_separator": ".",
+   "currency_thousand_separator": ",",
+   "currency_prefix": "",
+   "currency_suffix": " ₾"
+  },
+  "categories": [
+   {
+    "id": 28,
+    "name": "პროექტორის ეკრანები",
+    "slug": "saproeqtsio-ekranebi",
+    "link": "https://klg.ge/product-category/projectors-interactive/saproeqtsio-ekranebi/"
+   }
+  ],
+  "brands": [],
+  "attributes": [
+   {
+    "id": 1,
+    "name": "მწარმოებელი",
+    "taxonomy": "pa_brand",
+    "has_variations": false,
+    "terms": [
+     {
+      "id": 882,
+      "name": "Burio",
+      "slug": "burio"
+     }
+    ]
+   },
+   {
+    "id": 35,
+    "name": "მონტაჟის ტიპი",
+    "taxonomy": "pa_installation-type",
+    "has_variations": false,
+    "terms": [
+     {
+      "id": 1021,
+      "name": "კედლის / ჭერის",
+      "slug": "1021"
+     }
+    ]
+   },
+   {
+    "id": 36,
+    "name": "მართვის ტიპი",
+    "taxonomy": "pa_management-type",
+    "has_variations": false,
+    "terms": [
+     {
+      "id": 1018,
+      "name": "ხელით",
+      "slug": "1018"
+     }
+    ]
+   },
+   {
+    "id": 135,
+    "name": "ეკრანის ზომა (cm)",
+    "taxonomy": "pa_screensize-projector",
+    "has_variations": false,
+    "terms": [
+     {
+      "id": 3437,
+      "name": "150x150",
+      "slug": "150x150"
+     }
+    ]
+   },
+   {
+    "id": 136,
+    "name": "ეკრანის ფორმატი",
+    "taxonomy": "pa_screenformat",
+    "has_variations": false,
+    "terms": [
+     {
+      "id": 3424,
+      "name": "1:1",
+      "slug": "1-1"
+     }
+    ]
+   }
+  ],
+  "variations": [],
+  "is_in_stock": true,
+  "low_stock_remaining": null,
+  "stock_availability": {
+   "text": "მარაგი: 5+ ერთეული",
+   "class": "in-stock"
+  }
+ }
+]

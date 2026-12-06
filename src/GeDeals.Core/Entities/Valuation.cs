@@ -204,6 +204,21 @@ public class Flip
     public DateOnly? SoldAt { get; set; }
     public string? SoldWhere { get; set; }
     public string? Notes { get; set; }
+    /// <summary>What it is in the shops.</summary>
+    public long? ShopProductId { get; set; }
+    public ShopProduct? ShopProduct { get; set; }
+    /// <summary><see cref="BuyPriceGel"/> is for all of them.</summary>
+    public int Pieces { get; set; } = 1;
+    /// <summary>Not bought yet, so it is in no sum of money. <see cref="BoughtAt"/> is the planned day.</summary>
+    public bool Planned { get; set; }
+    /// <summary>For one piece. A number of the customer, never ours.</summary>
+    public decimal? HopedPriceGel { get; set; }
+    public DateOnly? SellBy { get; set; }
+    public decimal SellingFeePct { get; set; }
+    /// <summary>Empty with a selling price: everything was sold at once. When it is not empty, it decides, and the three fields of the sale are worked out from it.</summary>
+    public List<FlipSale> Sales { get; set; } = [];
+    /// <summary>Why it was bought, as it was at that time.</summary>
+    public ResellEvidence? Evidence { get; set; }
     // Copied from the valuation when the flip is created from a listing.
     public decimal? MarketPriceAtBuyGel { get; set; }
     public decimal? ExpectedResaleGel { get; set; }

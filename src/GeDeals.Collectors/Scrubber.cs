@@ -1,5 +1,6 @@
 using System.Text.Json.Nodes;
 using System.Text.RegularExpressions;
+using GeDeals.Core.Catalog;
 
 namespace GeDeals.Collectors;
 
@@ -20,11 +21,8 @@ public static partial class Scrubber
         return result;
     }
 
-    /// <summary>
-    /// 9 or more digits. Between two of them up to five characters that are not letters ("599 - 12 - 34 - 56").
-    /// This also hits some lists of other numbers, which is accepted.
-    /// </summary>
-    public static string RedactPhones(string text) => PhoneLike().Replace(text, "[...]");
+    /// <inheritdoc cref="PhoneNumbers.RedactAll"/>
+    public static string RedactPhones(string text) => PhoneNumbers.RedactAll(text);
 
     /// <summary>A VIN identifies the car. Anything else typed into that field is dropped.</summary>
     public static string? Vin(string? text) =>
@@ -32,7 +30,7 @@ public static partial class Scrubber
 
     /// <summary>The text part of a listing link ("iyideba-2-otaxiani-bina"); anything unusual is dropped.</summary>
     public static string? Slug(string? text) =>
-        text is not null && SlugFormat().IsMatch(text) && !PhoneLike().IsMatch(text) ? text : null;
+        text is not null && SlugFormat().IsMatch(text) && !PhoneNumbers.IsIn(text) ? text : null;
 
     private static void Copy(JsonObject source, JsonObject target, ReadOnlySpan<string> path, bool isText)
     {
@@ -61,10 +59,6 @@ public static partial class Scrubber
                     Copy(item, (JsonObject)copies[i]!, path[1..], isText);
         }
     }
-
-    /// <summary>", +" starts a new number.</summary>
-    [GeneratedRegex(@"\d(?:(?!,\s*\+)[^\p{L}\d]{0,5}\d){8,}")]
-    private static partial Regex PhoneLike();
 
     [GeneratedRegex("^(?=.*[A-Z])[A-HJ-NPR-Z0-9]{17}$")]
     private static partial Regex VinFormat();

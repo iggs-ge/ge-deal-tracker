@@ -1,0 +1,191 @@
+[
+ {
+  "id": 1552,
+  "name": "Celimax Retinal Shot Tightening Booster -გამამკვრივებელი ბუსტერი 15ml",
+  "slug": "celimax-retinal-shot-tightening-booster-%e1%83%92%e1%83%90%e1%83%9b%e1%83%90%e1%83%9b%e1%83%99%e1%83%95%e1%83%a0%e1%83%98%e1%83%95%e1%83%94%e1%83%91%e1%83%94%e1%83%9a%e1%83%98-%e1%83%91%e1%83%a3",
+  "parent": 0,
+  "type": "simple",
+  "variation": "",
+  "permalink": "https://hera.ge/product/celimax-retinal-shot-tightening-booster-%e1%83%92%e1%83%90%e1%83%9b%e1%83%90%e1%83%9b%e1%83%99%e1%83%95%e1%83%a0%e1%83%98%e1%83%95%e1%83%94%e1%83%91%e1%83%94%e1%83%9a%e1%83%98-%e1%83%91%e1%83%a3/",
+  "sku": "",
+  "on_sale": false,
+  "prices": {
+   "price": "5500",
+   "regular_price": "5500",
+   "sale_price": "5500",
+   "price_range": null,
+   "currency_code": "GEL",
+   "currency_symbol": "₾",
+   "currency_minor_unit": 2,
+   "currency_decimal_separator": ".",
+   "currency_thousand_separator": ",",
+   "currency_prefix": "",
+   "currency_suffix": " ₾"
+  },
+  "categories": [
+   {
+    "id": 36,
+    "name": "კორეული სახის მოვლა",
+    "slug": "%e1%83%a1%e1%83%90%e1%83%ae%e1%83%98%e1%83%a1-%e1%83%9b%e1%83%9d%e1%83%95%e1%83%9a%e1%83%90",
+    "link": "https://hera.ge/product-category/%e1%83%a1%e1%83%90%e1%83%ae%e1%83%98%e1%83%a1-%e1%83%9b%e1%83%9d%e1%83%95%e1%83%9a%e1%83%90/"
+   }
+  ],
+  "tags": [],
+  "brands": [
+   {
+    "id": 48,
+    "name": "Celimax",
+    "slug": "celimax",
+    "link": "https://hera.ge/brand/celimax/"
+   }
+  ],
+  "attributes": [],
+  "variations": [],
+  "grouped_products": [],
+  "has_options": false,
+  "is_purchasable": true,
+  "is_in_stock": true,
+  "is_on_backorder": false,
+  "low_stock_remaining": 1,
+  "stock_availability": {
+   "text": "1 საწყობშია",
+   "class": "in-stock wd-style-default"
+  },
+  "sold_individually": false,
+  "weight": "",
+  "dimensions": {
+   "length": "",
+   "width": "",
+   "height": ""
+  },
+  "formatted_weight": "არ არის",
+  "formatted_dimensions": "არ არის",
+  "is_password_protected": false
+ },
+ {
+  "id": 1543,
+  "name": "Celimax Retinol Shot Tightening Serum -გამამკვრივებელი შრატი 30ml",
+  "slug": "celimax-retinol-shot-tightening-serum-%e1%83%92%e1%83%90%e1%83%9b%e1%83%90%e1%83%9b%e1%83%99%e1%83%95%e1%83%a0%e1%83%98%e1%83%95%e1%83%94%e1%83%91%e1%83%94%e1%83%9a%e1%83%98-%e1%83%a8%e1%83%a0",
+  "parent": 0,
+  "type": "simple",
+  "variation": "",
+  "permalink": "https://hera.ge/product/celimax-retinol-shot-tightening-serum-%e1%83%92%e1%83%90%e1%83%9b%e1%83%90%e1%83%9b%e1%83%99%e1%83%95%e1%83%a0%e1%83%98%e1%83%95%e1%83%94%e1%83%91%e1%83%94%e1%83%9a%e1%83%98-%e1%83%a8%e1%83%a0/",
+  "sku": "",
+  "on_sale": false,
+  "prices": {
+   "price": "5500",
+   "regular_price": "5500",
+   "sale_price": "5500",
+   "price_range": null,
+   "currency_code": "GEL",
+   "currency_symbol": "₾",
+   "currency_minor_unit": 2,
+   "currency_decimal_separator": ".",
+   "currency_thousand_separator": ",",
+   "currency_prefix": "",
+   "currency_suffix": " ₾"
+  },
+  "categories": [
+   {
+    "id": 36,
+    "name": "კორეული სახის მოვლა",
+    "slug": "%e1%83%a1%e1%83%90%e1%83%ae%e1%83%98%e1%83%a1-%e1%83%9b%e1%83%9d%e1%83%95%e1%83%9a%e1%83%90",
+    "link": "https://hera.ge/product-category/%e1%83%a1%e1%83%90%e1%83%ae%e1%83%98%e1%83%a1-%e1%83%9b%e1%83%9d%e1%83%95%e1%83%9a%e1%83%90/"
+   }
+  ],
+  "tags": [],
+  "brands": [
+   {
+    "id": 48,
+    "name": "Celimax",
+    "slug": "celimax",
+    "link": "https://hera.ge/brand/celimax/"
+   }
+  ],
+  "attributes": [],
+  "variations": [],
+  "grouped_products": [],
+  "has_options": false,
+  "is_purchasable": true,
+  "is_in_stock": true,
+  "is_on_backorder": false,
+  "low_stock_remaining": null,
+  "stock_availability": {
+   "text": "3 საწყობშია",
+   "class": "in-stock wd-style-default"
+  },
+  "sold_individually": false,
+  "weight": "",
+  "dimensions": {
+   "length": "",
+   "width": "",
+   "height": ""
+  },
+  "formatted_weight": "არ არის",
+  "formatted_dimensions": "არ არის",
+  "is_password_protected": false
+ },
+ {
+  "id": 1537,
+  "name": "ANUA Glow Stick Invisible Finish Sunscreen SPF50+ PA++++ მზის დამცავი 18g",
+  "slug": "anua-glow-stick-invisible-finish-sunscreen-spf50-pa-%e1%83%9b%e1%83%96%e1%83%98%e1%83%a1-%e1%83%93%e1%83%90%e1%83%9b%e1%83%aa%e1%83%90%e1%83%95%e1%83%98",
+  "parent": 0,
+  "type": "simple",
+  "variation": "",
+  "permalink": "https://hera.ge/product/anua-glow-stick-invisible-finish-sunscreen-spf50-pa-%e1%83%9b%e1%83%96%e1%83%98%e1%83%a1-%e1%83%93%e1%83%90%e1%83%9b%e1%83%aa%e1%83%90%e1%83%95%e1%83%98/",
+  "sku": "",
+  "on_sale": false,
+  "prices": {
+   "price": "6500",
+   "regular_price": "6500",
+   "sale_price": "6500",
+   "price_range": null,
+   "currency_code": "GEL",
+   "currency_symbol": "₾",
+   "currency_minor_unit": 2,
+   "currency_decimal_separator": ".",
+   "currency_thousand_separator": ",",
+   "currency_prefix": "",
+   "currency_suffix": " ₾"
+  },
+  "categories": [
+   {
+    "id": 36,
+    "name": "კორეული სახის მოვლა",
+    "slug": "%e1%83%a1%e1%83%90%e1%83%ae%e1%83%98%e1%83%a1-%e1%83%9b%e1%83%9d%e1%83%95%e1%83%9a%e1%83%90",
+    "link": "https://hera.ge/product-category/%e1%83%a1%e1%83%90%e1%83%ae%e1%83%98%e1%83%a1-%e1%83%9b%e1%83%9d%e1%83%95%e1%83%9a%e1%83%90/"
+   }
+  ],
+  "tags": [],
+  "brands": [
+   {
+    "id": 47,
+    "name": "Anua",
+    "slug": "anua",
+    "link": "https://hera.ge/brand/anua/"
+   }
+  ],
+  "attributes": [],
+  "variations": [],
+  "grouped_products": [],
+  "has_options": false,
+  "is_purchasable": true,
+  "is_in_stock": true,
+  "is_on_backorder": false,
+  "low_stock_remaining": null,
+  "stock_availability": {
+   "text": "3 საწყობშია",
+   "class": "in-stock wd-style-default"
+  },
+  "sold_individually": false,
+  "weight": "",
+  "dimensions": {
+   "length": "",
+   "width": "",
+   "height": ""
+  },
+  "formatted_weight": "არ არის",
+  "formatted_dimensions": "არ არის",
+  "is_password_protected": false
+ }
+]

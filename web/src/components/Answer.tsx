@@ -7,14 +7,12 @@ import { Card, Section } from './ui'
 
 /** "What does it normally cost, how sure are we, and what is the most to pay?" */
 export function NormalPrice({
-  category,
   price,
   mostToPayGel,
   resaleTime,
   trend,
   children,
 }: {
-  category: string
   price: PriceRangeDto
   mostToPayGel: number | null
   resaleTime?: ResaleTimeDto
@@ -30,7 +28,7 @@ export function NormalPrice({
       <div>
         <h2 className="text-sm text-muted">{t('normal.title')}</h2>
         <p className="text-[1.75rem] leading-tight font-semibold">{perM2(f.gelRange(price.lowGel, price.highGel))}</p>
-        <p className="mt-1 max-w-[70ch]">{t('normal.for', { name: domain.groupName(price.groupName, category) })}</p>
+        <p className="mt-1 max-w-[70ch]">{t('normal.for', { name: domain.groupName(price.groupName) })}</p>
         <p className="text-sm text-muted">{sureness(price.confidence, price.comparables)}</p>
       </div>
       <PriceScale large values={{ low: price.lowGel, high: price.highGel, max: mostToPayGel }} />

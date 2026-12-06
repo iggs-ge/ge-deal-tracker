@@ -28,7 +28,8 @@ internal sealed class PageReader(
         db.ChangeTracker.Clear();
         try
         {
-            await RateTable.LoadAsync(db, TbilisiTime.Today(clock), ct); // no request without a rate: prices could not be stored
+            if (run.Kind != RunKind.Shop) // shops write GEL
+                await RateTable.LoadAsync(db, TbilisiTime.Today(clock), ct); // no request without a rate: prices could not be stored
             await work();
         }
         catch (Exception e)
@@ -78,11 +79,18 @@ internal sealed class PageReader(
         if (unreadable > 0 && unreadable == page.Items.Count)
             throw new FormatException("No item could be read.");
 
-        await categories.LearnAsync(connector.SourceCode, drafts.SelectMany(d => d.SitePath), ct);
+        return new ReadPage(page, await PlacedAsync(connector.SourceCode, drafts, query.SiteCategory, ct), unreadable, now);
+    }
+
+    /// <summary>Different listings, each with its place in the common tree. New site categories are in the context; the caller saves.</summary>
+    /// <param name="siteCategory">The one they were read from. Null: not known.</param>
+    public async Task<List<ListingDraft>> PlacedAsync(string sourceCode, IReadOnlyList<ListingDraft> drafts, string? siteCategory, CancellationToken ct)
+    {
+        await categories.LearnAsync(sourceCode, drafts.SelectMany(d => d.SitePath), ct);
         // What the listing says itself comes first, then the category it was read from.
-        var from = categories.PlaceOf(connector.SourceCode, query.SiteCategory)?.Code;
-        return new ReadPage(page, [.. drafts.DistinctBy(d => d.ExternalId)
-            .Select(d => d with { CategoryCode = categories.PlaceOf(connector.SourceCode, d.SitePath.LastOrDefault()?.Id)?.Code ?? from })], unreadable, now);
+        var from = categories.PlaceOf(sourceCode, siteCategory)?.Code;
+        return [.. drafts.DistinctBy(d => d.ExternalId)
+            .Select(d => d with { CategoryCode = categories.PlaceOf(sourceCode, d.SitePath.LastOrDefault()?.Id)?.Code ?? from })];
     }
 
     /// <summary>Adds the listings to the context and counts the page in the run. The caller saves, so everything of a page is one transaction.</summary>
@@ -91,17 +99,25 @@ internal sealed class PageReader(
         CollectionRun run, ISiteConnector connector, ListQuery query, ReadPage page, IReadOnlyList<ListingDraft> drafts, int heartbeatHours, CancellationToken ct)
     {
         var rates = await RateTable.LoadAsync(db, TbilisiTime.DayOf(page.ReadAt), ct);
-        var sightings = await _ingestor.ApplyAsync(connector.SourceCode, drafts, rates, heartbeatHours, page.ReadAt, ct);
-        await StoreOptionsAsync(connector.SourceCode, query.Catalog, sightings.SelectMany(s => s.Options), ct);
+        var sightings = await StoreAsync(run, query.Catalog, drafts, rates, heartbeatHours, page.ReadAt, SeenBy.App, ct);
 
         run.LastPage = query.Page;
         run.TotalPages = page.Site.TotalPages ?? run.TotalPages;
         run.ItemsSeen += page.Site.Items.Count;
-        run.NewCount += sightings.Count(s => s.IsNew);
-        run.ChangedCount += sightings.Count(s => s.Changed);
         if (page.Unreadable > 0)
             run.Error = $"{page.Unreadable + (run.Error is { } error && int.TryParse(error.Split(' ')[0], out var before) ? before : 0)} items could not be read.";
         db.Update(run);
+        return sightings;
+    }
+
+    /// <summary>Listings and their snapshots, what they teach about the site's values, and the counts in the run. The caller saves.</summary>
+    public async Task<List<Sighting>> StoreAsync(
+        CollectionRun run, SiteCatalog catalog, IReadOnlyList<ListingDraft> drafts, RateTable rates, int heartbeatHours, DateTimeOffset now, SeenBy seenBy, CancellationToken ct)
+    {
+        var sightings = await _ingestor.ApplyAsync(run.SourceCode, drafts, rates, heartbeatHours, now, seenBy, ct);
+        await StoreOptionsAsync(run.SourceCode, catalog, sightings.SelectMany(s => s.Options), ct);
+        run.NewCount += sightings.Count(s => s.IsNew);
+        run.ChangedCount += sightings.Count(s => s.Changed);
         return sightings;
     }
 

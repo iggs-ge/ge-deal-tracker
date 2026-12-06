@@ -1,0 +1,244 @@
+[
+ {
+  "id": 28797,
+  "name": "საფერავი ნახევრადმშრალი, 750 მლ, პაპუნას მარანი",
+  "slug": "saperavinakhevradmshrali-papuna",
+  "parent": 0,
+  "type": "simple",
+  "variation": "",
+  "permalink": "https://wineroom.ge/index.php/product/saperavinakhevradmshrali-papuna/",
+  "sku": "4860102440267",
+  "on_sale": false,
+  "prices": {
+   "price": "3800",
+   "regular_price": "3800",
+   "sale_price": "3800",
+   "price_range": null,
+   "currency_code": "GEL",
+   "currency_symbol": "₾",
+   "currency_minor_unit": 2,
+   "currency_decimal_separator": ",",
+   "currency_thousand_separator": "",
+   "currency_prefix": "",
+   "currency_suffix": " ₾"
+  },
+  "categories": [
+   {
+    "id": 32,
+    "name": "წითელი ღვინო",
+    "slug": "red-wine",
+    "link": "https://wineroom.ge/index.php/product-category/red-wine/"
+   }
+  ],
+  "tags": [],
+  "brands": [],
+  "attributes": [
+   {
+    "id": 2,
+    "name": "Brand",
+    "taxonomy": "pa_brand",
+    "has_variations": false,
+    "terms": [
+     {
+      "id": 97,
+      "name": "პაპუნას მარანი",
+      "slug": "papunas-marani"
+     }
+    ]
+   },
+   {
+    "id": 1,
+    "name": "Color",
+    "taxonomy": "pa_color",
+    "has_variations": false,
+    "terms": [
+     {
+      "id": 75,
+      "name": "წითელი ღვინო",
+      "slug": "color-red"
+     }
+    ]
+   }
+  ],
+  "variations": [],
+  "grouped_products": [],
+  "has_options": false,
+  "is_purchasable": true,
+  "is_in_stock": true,
+  "is_on_backorder": false,
+  "low_stock_remaining": null,
+  "stock_availability": {
+   "text": "",
+   "class": "in-stock"
+  },
+  "sold_individually": false,
+  "weight": "",
+  "dimensions": {
+   "length": "",
+   "width": "",
+   "height": ""
+  },
+  "formatted_weight": "არ არის",
+  "formatted_dimensions": "არ არის",
+  "is_password_protected": false
+ },
+ {
+  "id": 28792,
+  "name": "საფერავი ქვევრის 750 მლ, პაპუნას მარანი",
+  "slug": "kvevris-saperavi",
+  "parent": 0,
+  "type": "simple",
+  "variation": "",
+  "permalink": "https://wineroom.ge/index.php/product/kvevris-saperavi/",
+  "sku": "4860102440243",
+  "on_sale": false,
+  "prices": {
+   "price": "4000",
+   "regular_price": "4000",
+   "sale_price": "4000",
+   "price_range": null,
+   "currency_code": "GEL",
+   "currency_symbol": "₾",
+   "currency_minor_unit": 2,
+   "currency_decimal_separator": ",",
+   "currency_thousand_separator": "",
+   "currency_prefix": "",
+   "currency_suffix": " ₾"
+  },
+  "categories": [
+   {
+    "id": 32,
+    "name": "წითელი ღვინო",
+    "slug": "red-wine",
+    "link": "https://wineroom.ge/index.php/product-category/red-wine/"
+   }
+  ],
+  "tags": [],
+  "brands": [],
+  "attributes": [
+   {
+    "id": 2,
+    "name": "Brand",
+    "taxonomy": "pa_brand",
+    "has_variations": false,
+    "terms": [
+     {
+      "id": 97,
+      "name": "პაპუნას მარანი",
+      "slug": "papunas-marani"
+     }
+    ]
+   },
+   {
+    "id": 1,
+    "name": "Color",
+    "taxonomy": "pa_color",
+    "has_variations": false,
+    "terms": [
+     {
+      "id": 75,
+      "name": "წითელი ღვინო",
+      "slug": "color-red"
+     }
+    ]
+   }
+  ],
+  "variations": [],
+  "grouped_products": [],
+  "has_options": false,
+  "is_purchasable": true,
+  "is_in_stock": true,
+  "is_on_backorder": false,
+  "low_stock_remaining": null,
+  "stock_availability": {
+   "text": "",
+   "class": "in-stock"
+  },
+  "sold_individually": false,
+  "weight": "",
+  "dimensions": {
+   "length": "",
+   "width": "",
+   "height": ""
+  },
+  "formatted_weight": "არ არის",
+  "formatted_dimensions": "არ არის",
+  "is_password_protected": false
+ },
+ {
+  "id": 28788,
+  "name": "რქაწითელი ქვევრი 750 მლ. (ჯიშიაშვილების მარანი)",
+  "slug": "rkatsiteliqvevri-jishiashvilebi",
+  "parent": 0,
+  "type": "simple",
+  "variation": "",
+  "permalink": "https://wineroom.ge/index.php/product/rkatsiteliqvevri-jishiashvilebi/",
+  "sku": "0653437717708",
+  "on_sale": false,
+  "prices": {
+   "price": "3000",
+   "regular_price": "3000",
+   "sale_price": "3000",
+   "price_range": null,
+   "currency_code": "GEL",
+   "currency_symbol": "₾",
+   "currency_minor_unit": 2,
+   "currency_decimal_separator": ",",
+   "currency_thousand_separator": "",
+   "currency_prefix": "",
+   "currency_suffix": " ₾"
+  },
+  "categories": [],
+  "tags": [],
+  "brands": [],
+  "attributes": [
+   {
+    "id": 1,
+    "name": "Color",
+    "taxonomy": "pa_color",
+    "has_variations": false,
+    "terms": [
+     {
+      "id": 76,
+      "name": "თეთრი ღვინო",
+      "slug": "color-white"
+     }
+    ]
+   },
+   {
+    "id": 2,
+    "name": "Brand",
+    "taxonomy": "pa_brand",
+    "has_variations": false,
+    "terms": [
+     {
+      "id": 96,
+      "name": "ჯიშიაშვილები",
+      "slug": "jishiashvilebis-marani"
+     }
+    ]
+   }
+  ],
+  "variations": [],
+  "grouped_products": [],
+  "has_options": false,
+  "is_purchasable": true,
+  "is_in_stock": true,
+  "is_on_backorder": false,
+  "low_stock_remaining": null,
+  "stock_availability": {
+   "text": "",
+   "class": "in-stock"
+  },
+  "sold_individually": false,
+  "weight": "",
+  "dimensions": {
+   "length": "",
+   "width": "",
+   "height": ""
+  },
+  "formatted_weight": "არ არის",
+  "formatted_dimensions": "არ არის",
+  "is_password_protected": false
+ }
+]

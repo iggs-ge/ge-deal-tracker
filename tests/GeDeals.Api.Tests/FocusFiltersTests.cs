@@ -27,6 +27,8 @@ public class FocusFiltersTests
         { "customsCleared", new() { Is = true }, true },
         { "customsCleared", new() { Is = false }, false },
         { "city", new() { In = ["თბილისი"] }, true },
+        { "city", new() { In = ["Tbilisi"] }, true }, // as a customer of the English app types it
+        { "city", new() { In = ["Batumi"] }, false },
         { "sellerType", new() { In = ["dealer"] }, false },
         { "title", new() { Contains = "prius" }, true },
         { "fuel", new() { In = ["hybrid"] }, false }, // unknown fuel does not match

@@ -81,10 +81,11 @@ internal sealed class LiveCheckService(
         {
             // Also when the app closes: a check never stays "running".
             DateTimeOffset? finishedAt = clock.GetUtcNow();
+            var closing = ct.IsCancellationRequested;
             await Checks(liveCheckId).ExecuteUpdateAsync(s => s
-                .SetProperty(c => c.Status, c => c.StopRequested || (c.PagesRead > 0 && ct.IsCancellationRequested) ? LiveCheckStatus.Stopped
-                    : c.PagesRead > 0 ? LiveCheckStatus.Done : LiveCheckStatus.Failed)
-                .SetProperty(c => c.CurrentSource, (string?)null).SetProperty(c => c.Problem, problem).SetProperty(c => c.FinishedAt, finishedAt),
+                .SetProperty(c => c.Status, c => c.StopRequested ? LiveCheckStatus.Stopped
+                    : c.PagesRead > 0 && !closing ? LiveCheckStatus.Done : LiveCheckStatus.Failed)
+                .SetProperty(c => c.CurrentSource, (string?)null).SetProperty(c => c.Problem, c => closing && !c.StopRequested ? "appClosed" : problem).SetProperty(c => c.FinishedAt, finishedAt),
                 CancellationToken.None);
         }
         // The customer pressed "Save and follow" while the last page was read.

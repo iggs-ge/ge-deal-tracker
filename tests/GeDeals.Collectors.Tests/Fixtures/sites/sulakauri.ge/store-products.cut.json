@@ -1,0 +1,269 @@
+[
+ {
+  "id": 90705,
+  "name": "ინგლისური 12 TUNE UP! 4 &#8211; მოსწავლის რვეული",
+  "slug": "inglisuri-12-tune-up-4-mostsavlis-rveuli",
+  "parent": 0,
+  "type": "simple",
+  "variation": "",
+  "permalink": "https://sulakauri.ge/wignebi/inglisuri-12-tune-up-4-mostsavlis-rveuli/",
+  "sku": "9789941375385",
+  "on_sale": false,
+  "prices": {
+   "price": "1200",
+   "regular_price": "1200",
+   "sale_price": "1200",
+   "price_range": null,
+   "currency_code": "GEL",
+   "currency_symbol": "₾",
+   "currency_minor_unit": 2,
+   "currency_decimal_separator": ",",
+   "currency_thousand_separator": "",
+   "currency_prefix": "",
+   "currency_suffix": " ₾"
+  },
+  "categories": [
+   {
+    "id": 3198,
+    "name": "დამხმარე რესურსები",
+    "slug": "damkhmare-resursebi",
+    "link": "https://sulakauri.ge/product-category/tsignebi/saganmanathleblo/damkhmare-resursebi/"
+   },
+   {
+    "id": 3094,
+    "name": "საგანმანათლებლო",
+    "slug": "saganmanathleblo",
+    "link": "https://sulakauri.ge/product-category/tsignebi/saganmanathleblo/"
+   }
+  ],
+  "tags": [
+   {
+    "id": 3358,
+    "name": "დამხმარე რესურსები",
+    "slug": "damkhmare-resursebi",
+    "link": "https://sulakauri.ge/product-tag/damkhmare-resursebi/"
+   },
+   {
+    "id": 3303,
+    "name": "ინგლისური ენა",
+    "slug": "inglisuri-ena",
+    "link": "https://sulakauri.ge/product-tag/inglisuri-ena/"
+   }
+  ],
+  "brands": [],
+  "attributes": [
+   {
+    "id": 4,
+    "name": "ყდის ტიპი",
+    "taxonomy": "pa_qhdis-tipi",
+    "has_variations": false,
+    "terms": [
+     {
+      "id": 3126,
+      "name": "რბილი",
+      "slug": "rbili"
+     }
+    ]
+   }
+  ],
+  "variations": [],
+  "grouped_products": [],
+  "has_options": false,
+  "is_purchasable": true,
+  "is_in_stock": true,
+  "is_on_backorder": false,
+  "low_stock_remaining": null,
+  "stock_availability": {
+   "text": "მარაგში",
+   "class": "in-stock"
+  },
+  "sold_individually": false,
+  "weight": "",
+  "dimensions": {
+   "length": "",
+   "width": "",
+   "height": ""
+  },
+  "formatted_weight": "არ არის",
+  "formatted_dimensions": "არ არის",
+  "is_password_protected": false
+ },
+ {
+  "id": 90702,
+  "name": "ინგლისური 11 TUNE UP! 3 &#8211; მოსწავლის რვეული",
+  "slug": "inglisuri-11-tune-up-3-mostsavlis-rveuli",
+  "parent": 0,
+  "type": "simple",
+  "variation": "",
+  "permalink": "https://sulakauri.ge/wignebi/inglisuri-11-tune-up-3-mostsavlis-rveuli/",
+  "sku": "9789941373701",
+  "on_sale": false,
+  "prices": {
+   "price": "1200",
+   "regular_price": "1200",
+   "sale_price": "1200",
+   "price_range": null,
+   "currency_code": "GEL",
+   "currency_symbol": "₾",
+   "currency_minor_unit": 2,
+   "currency_decimal_separator": ",",
+   "currency_thousand_separator": "",
+   "currency_prefix": "",
+   "currency_suffix": " ₾"
+  },
+  "categories": [
+   {
+    "id": 3198,
+    "name": "დამხმარე რესურსები",
+    "slug": "damkhmare-resursebi",
+    "link": "https://sulakauri.ge/product-category/tsignebi/saganmanathleblo/damkhmare-resursebi/"
+   },
+   {
+    "id": 3094,
+    "name": "საგანმანათლებლო",
+    "slug": "saganmanathleblo",
+    "link": "https://sulakauri.ge/product-category/tsignebi/saganmanathleblo/"
+   }
+  ],
+  "tags": [
+   {
+    "id": 3358,
+    "name": "დამხმარე რესურსები",
+    "slug": "damkhmare-resursebi",
+    "link": "https://sulakauri.ge/product-tag/damkhmare-resursebi/"
+   },
+   {
+    "id": 3303,
+    "name": "ინგლისური ენა",
+    "slug": "inglisuri-ena",
+    "link": "https://sulakauri.ge/product-tag/inglisuri-ena/"
+   }
+  ],
+  "brands": [],
+  "attributes": [
+   {
+    "id": 4,
+    "name": "ყდის ტიპი",
+    "taxonomy": "pa_qhdis-tipi",
+    "has_variations": false,
+    "terms": [
+     {
+      "id": 3126,
+      "name": "რბილი",
+      "slug": "rbili"
+     }
+    ]
+   }
+  ],
+  "variations": [],
+  "grouped_products": [],
+  "has_options": false,
+  "is_purchasable": true,
+  "is_in_stock": true,
+  "is_on_backorder": false,
+  "low_stock_remaining": null,
+  "stock_availability": {
+   "text": "მარაგში",
+   "class": "in-stock"
+  },
+  "sold_individually": false,
+  "weight": "",
+  "dimensions": {
+   "length": "",
+   "width": "",
+   "height": ""
+  },
+  "formatted_weight": "არ არის",
+  "formatted_dimensions": "არ არის",
+  "is_password_protected": false
+ },
+ {
+  "id": 90699,
+  "name": "ინგლისური 10 TUNE UP! 2 &#8211; მოსწავლის რვეული",
+  "slug": "inglisuri-10-tune-up-2-mostsavlis-rveuli",
+  "parent": 0,
+  "type": "simple",
+  "variation": "",
+  "permalink": "https://sulakauri.ge/wignebi/inglisuri-10-tune-up-2-mostsavlis-rveuli/",
+  "sku": "9789941370342",
+  "on_sale": false,
+  "prices": {
+   "price": "1000",
+   "regular_price": "1000",
+   "sale_price": "1000",
+   "price_range": null,
+   "currency_code": "GEL",
+   "currency_symbol": "₾",
+   "currency_minor_unit": 2,
+   "currency_decimal_separator": ",",
+   "currency_thousand_separator": "",
+   "currency_prefix": "",
+   "currency_suffix": " ₾"
+  },
+  "categories": [
+   {
+    "id": 3198,
+    "name": "დამხმარე რესურსები",
+    "slug": "damkhmare-resursebi",
+    "link": "https://sulakauri.ge/product-category/tsignebi/saganmanathleblo/damkhmare-resursebi/"
+   },
+   {
+    "id": 3094,
+    "name": "საგანმანათლებლო",
+    "slug": "saganmanathleblo",
+    "link": "https://sulakauri.ge/product-category/tsignebi/saganmanathleblo/"
+   }
+  ],
+  "tags": [
+   {
+    "id": 3358,
+    "name": "დამხმარე რესურსები",
+    "slug": "damkhmare-resursebi",
+    "link": "https://sulakauri.ge/product-tag/damkhmare-resursebi/"
+   },
+   {
+    "id": 3303,
+    "name": "ინგლისური ენა",
+    "slug": "inglisuri-ena",
+    "link": "https://sulakauri.ge/product-tag/inglisuri-ena/"
+   }
+  ],
+  "brands": [],
+  "attributes": [
+   {
+    "id": 4,
+    "name": "ყდის ტიპი",
+    "taxonomy": "pa_qhdis-tipi",
+    "has_variations": false,
+    "terms": [
+     {
+      "id": 3126,
+      "name": "რბილი",
+      "slug": "rbili"
+     }
+    ]
+   }
+  ],
+  "variations": [],
+  "grouped_products": [],
+  "has_options": false,
+  "is_purchasable": true,
+  "is_in_stock": true,
+  "is_on_backorder": false,
+  "low_stock_remaining": null,
+  "stock_availability": {
+   "text": "მარაგში",
+   "class": "in-stock"
+  },
+  "sold_individually": false,
+  "weight": "",
+  "dimensions": {
+   "length": "",
+   "width": "",
+   "height": ""
+  },
+  "formatted_weight": "არ არის",
+  "formatted_dimensions": "არ არის",
+  "is_password_protected": false
+ }
+]

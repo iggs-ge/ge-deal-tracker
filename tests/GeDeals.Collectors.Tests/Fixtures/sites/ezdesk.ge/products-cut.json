@@ -1,0 +1,501 @@
+{
+ "products": [
+  {
+   "id": 9394976948532,
+   "title": "NB SmooVex A3 FP მონიტორისა და ლეპტოპის სამაგრი",
+   "handle": "nb-smoovex-a3-fp-monitor-and-laptop-arm",
+   "published_at": "2026-12-04T18:51:30+04:00",
+   "created_at": "2026-12-04T17:29:23+04:00",
+   "updated_at": "2026-12-04T21:29:27+04:00",
+   "vendor": "North Bayou",
+   "product_type": "Accessories",
+   "tags": [
+    "menu-accessories"
+   ],
+   "variants": [
+    {
+     "id": 49425212342580,
+     "title": "Black",
+     "option1": "Black",
+     "option2": null,
+     "option3": null,
+     "sku": "ARM-A3-FP",
+     "requires_shipping": true,
+     "taxable": true,
+     "available": true,
+     "price": "209.00",
+     "grams": 0,
+     "compare_at_price": null,
+     "position": 1,
+     "product_id": 9394976948532,
+     "created_at": "2026-12-04T17:29:23+04:00",
+     "updated_at": "2026-12-04T21:29:27+04:00"
+    }
+   ],
+   "options": [
+    {
+     "name": "ფერი",
+     "position": 1,
+     "values": [
+      "Black"
+     ]
+    }
+   ]
+  },
+  {
+   "id": 9394973278516,
+   "title": "NB GF37 მონიტორის სამაგრი",
+   "handle": "monitor-arm-nb-gf37",
+   "published_at": "2026-12-04T17:23:33+04:00",
+   "created_at": "2026-12-04T17:05:44+04:00",
+   "updated_at": "2026-12-04T21:29:27+04:00",
+   "vendor": "North Bayou",
+   "product_type": "Accessories",
+   "tags": [
+    "menu-accessories"
+   ],
+   "variants": [
+    {
+     "id": 49425205625140,
+     "title": "Black",
+     "option1": "Black",
+     "option2": null,
+     "option3": null,
+     "sku": "ARM-GF37",
+     "requires_shipping": true,
+     "taxable": true,
+     "available": true,
+     "price": "249.00",
+     "grams": 0,
+     "compare_at_price": null,
+     "position": 1,
+     "product_id": 9394973278516,
+     "created_at": "2026-12-04T17:05:44+04:00",
+     "updated_at": "2026-12-04T21:29:27+04:00"
+    }
+   ],
+   "options": [
+    {
+     "name": "ფერი",
+     "position": 1,
+     "values": [
+      "Black"
+     ]
+    }
+   ]
+  },
+  {
+   "id": 9394969968948,
+   "title": "FlexiSpot F5 მონიტორის სამაგრი",
+   "handle": "flexispot-f5-monitor-arm",
+   "published_at": "2026-12-04T16:13:03+04:00",
+   "created_at": "2026-12-04T15:54:08+04:00",
+   "updated_at": "2026-12-04T21:29:27+04:00",
+   "vendor": "FlexiSpot",
+   "product_type": "Accessories",
+   "tags": [
+    "menu-accessories"
+   ],
+   "variants": [
+    {
+     "id": 49425195008308,
+     "title": "Black",
+     "option1": "Black",
+     "option2": null,
+     "option3": null,
+     "sku": null,
+     "requires_shipping": true,
+     "taxable": true,
+     "available": true,
+     "price": "159.00",
+     "grams": 0,
+     "compare_at_price": null,
+     "position": 1,
+     "product_id": 9394969968948,
+     "created_at": "2026-12-04T15:54:08+04:00",
+     "updated_at": "2026-12-04T21:29:27+04:00"
+    }
+   ],
+   "options": [
+    {
+     "name": "ფერი",
+     "position": 1,
+     "values": [
+      "Black"
+     ]
+    }
+   ]
+  },
+  {
+   "id": 9394968789300,
+   "title": "FlexiSpot სასიარულო ბილიკი აღმართის ფუნქციით (WPM03)",
+   "handle": "flexispot-auto-incline-walking-treadmill-wpm03",
+   "published_at": "2026-12-04T15:30:03+04:00",
+   "created_at": "2026-12-04T14:49:26+04:00",
+   "updated_at": "2026-12-04T21:29:27+04:00",
+   "vendor": "FlexiSpot",
+   "product_type": "Treadmill",
+   "tags": [
+    "Tracked"
+   ],
+   "variants": [
+    {
+     "id": 49425187799348,
+     "title": "Default Title",
+     "option1": "Default Title",
+     "option2": null,
+     "option3": null,
+     "sku": null,
+     "requires_shipping": true,
+     "taxable": true,
+     "available": true,
+     "price": "1249.00",
+     "grams": 29500,
+     "compare_at_price": null,
+     "position": 1,
+     "product_id": 9394968789300,
+     "created_at": "2026-12-04T14:49:26+04:00",
+     "updated_at": "2026-12-04T21:29:27+04:00"
+    }
+   ],
+   "options": [
+    {
+     "name": "Title",
+     "position": 1,
+     "values": [
+      "Default Title"
+     ]
+    }
+   ]
+  },
+  {
+   "id": 9394965709108,
+   "title": "SIHOO Doro C300 Pro V2 ერგონომიული სავარძელი ფეხის საყრდენით",
+   "handle": "c300-pro-v2",
+   "published_at": "2026-12-04T14:32:51+04:00",
+   "created_at": "2026-12-04T14:09:49+04:00",
+   "updated_at": "2026-12-04T21:29:27+04:00",
+   "vendor": "SIHOO",
+   "product_type": "Chair",
+   "tags": [
+    "menu-chairs",
+    "Tracked"
+   ],
+   "variants": [
+    {
+     "id": 49425179672884,
+     "title": "Black",
+     "option1": "Black",
+     "option2": null,
+     "option3": null,
+     "sku": null,
+     "requires_shipping": true,
+     "taxable": false,
+     "available": true,
+     "price": "2299.00",
+     "grams": 36400,
+     "compare_at_price": null,
+     "position": 1,
+     "product_id": 9394965709108,
+     "created_at": "2026-12-04T14:09:49+04:00",
+     "updated_at": "2026-12-04T21:29:27+04:00"
+    },
+    {
+     "id": 49425179705652,
+     "title": "White",
+     "option1": "White",
+     "option2": null,
+     "option3": null,
+     "sku": null,
+     "requires_shipping": true,
+     "taxable": false,
+     "available": true,
+     "price": "2299.00",
+     "grams": 34400,
+     "compare_at_price": null,
+     "position": 2,
+     "product_id": 9394965709108,
+     "created_at": "2026-12-04T14:09:49+04:00",
+     "updated_at": "2026-12-04T21:29:27+04:00"
+    }
+   ],
+   "options": [
+    {
+     "name": "Color",
+     "position": 1,
+     "values": [
+      "Black",
+      "White"
+     ]
+    }
+   ]
+  },
+  {
+   "id": 9394443911476,
+   "title": "FlexiSpot E1 Pro & SIHOO C300",
+   "handle": "flexispot-e1-pro-sihoo-c300",
+   "published_at": "2026-11-30T19:31:38+04:00",
+   "created_at": "2026-11-30T19:29:35+04:00",
+   "updated_at": "2026-12-04T21:29:27+04:00",
+   "vendor": "EZDESK",
+   "product_type": "Bundle",
+   "tags": [],
+   "variants": [
+    {
+     "id": 49419557372212,
+     "title": "Black frame + Black chair / Black / 120x65",
+     "option1": "Black frame + Black chair",
+     "option2": "Black",
+     "option3": "120x65",
+     "sku": null,
+     "requires_shipping": true,
+     "taxable": true,
+     "available": true,
+     "price": "2723.00",
+     "grams": 0,
+     "compare_at_price": "3198.00",
+     "position": 1,
+     "product_id": 9394443911476,
+     "created_at": "2026-11-30T19:29:35+04:00",
+     "updated_at": "2026-12-04T21:29:27+04:00"
+    },
+    {
+     "id": 49419557404980,
+     "title": "Black frame + Black chair / Black / 140x70",
+     "option1": "Black frame + Black chair",
+     "option2": "Black",
+     "option3": "140x70",
+     "sku": null,
+     "requires_shipping": true,
+     "taxable": true,
+     "available": true,
+     "price": "2813.00",
+     "grams": 0,
+     "compare_at_price": "3288.00",
+     "position": 2,
+     "product_id": 9394443911476,
+     "created_at": "2026-11-30T19:29:35+04:00",
+     "updated_at": "2026-12-04T21:29:27+04:00"
+    },
+    {
+     "id": 49419557437748,
+     "title": "Black frame + Black chair / Black / 160x70",
+     "option1": "Black frame + Black chair",
+     "option2": "Black",
+     "option3": "160x70",
+     "sku": null,
+     "requires_shipping": true,
+     "taxable": true,
+     "available": true,
+     "price": "2833.00",
+     "grams": 0,
+     "compare_at_price": "3308.00",
+     "position": 3,
+     "product_id": 9394443911476,
+     "created_at": "2026-11-30T19:29:35+04:00",
+     "updated_at": "2026-12-04T21:29:27+04:00"
+    },
+    {
+     "id": 49419557470516,
+     "title": "Black frame + Black chair / Dark Chestnut / 120x65",
+     "option1": "Black frame + Black chair",
+     "option2": "Dark Chestnut",
+     "option3": "120x65",
+     "sku": null,
+     "requires_shipping": true,
+     "taxable": true,
+     "available": true,
+     "price": "2723.00",
+     "grams": 0,
+     "compare_at_price": "3198.00",
+     "position": 4,
+     "product_id": 9394443911476,
+     "created_at": "2026-11-30T19:29:35+04:00",
+     "updated_at": "2026-12-04T21:29:27+04:00"
+    }
+   ],
+   "options": [
+    {
+     "name": "Frame and Chair",
+     "position": 1,
+     "values": [
+      "Black frame + Black chair",
+      "White frame + Black chair",
+      "Black frame + Gray chair",
+      "White frame + Gray chair"
+     ]
+    },
+    {
+     "name": "Tabletop Color",
+     "position": 2,
+     "values": [
+      "Black",
+      "Dark Chestnut",
+      "Light Oak"
+     ]
+    },
+    {
+     "name": "Tabletop Size",
+     "position": 3,
+     "values": [
+      "120x65",
+      "140x70",
+      "160x70"
+     ]
+    }
+   ]
+  },
+  {
+   "id": 9390384021812,
+   "title": "FlexiSpot E7 Plus & SIHOO C500",
+   "handle": "flexispot-e7-plus-sihoo-c500",
+   "published_at": "2026-11-20T01:33:19+04:00",
+   "created_at": "2026-11-20T01:19:12+04:00",
+   "updated_at": "2026-12-04T21:29:27+04:00",
+   "vendor": "EZDESK",
+   "product_type": "Bundle",
+   "tags": [],
+   "variants": [
+    {
+     "id": 49397324448052,
+     "title": "Black / 120x65",
+     "option1": "Black",
+     "option2": "120x65",
+     "option3": null,
+     "sku": null,
+     "requires_shipping": true,
+     "taxable": true,
+     "available": true,
+     "price": "3719.00",
+     "grams": 0,
+     "compare_at_price": "5048.00",
+     "position": 1,
+     "product_id": 9390384021812,
+     "created_at": "2026-11-20T01:19:12+04:00",
+     "updated_at": "2026-12-04T21:29:27+04:00"
+    },
+    {
+     "id": 49397324480820,
+     "title": "Black / 140x70",
+     "option1": "Black",
+     "option2": "140x70",
+     "option3": null,
+     "sku": null,
+     "requires_shipping": true,
+     "taxable": true,
+     "available": true,
+     "price": "3809.00",
+     "grams": 0,
+     "compare_at_price": "5138.00",
+     "position": 2,
+     "product_id": 9390384021812,
+     "created_at": "2026-11-20T01:19:12+04:00",
+     "updated_at": "2026-12-04T21:29:27+04:00"
+    },
+    {
+     "id": 49397324513588,
+     "title": "Black / 160x70",
+     "option1": "Black",
+     "option2": "160x70",
+     "option3": null,
+     "sku": null,
+     "requires_shipping": true,
+     "taxable": true,
+     "available": true,
+     "price": "3829.00",
+     "grams": 0,
+     "compare_at_price": "5158.00",
+     "position": 3,
+     "product_id": 9390384021812,
+     "created_at": "2026-11-20T01:19:12+04:00",
+     "updated_at": "2026-12-04T21:29:27+04:00"
+    },
+    {
+     "id": 49397324546356,
+     "title": "Black / 180x70",
+     "option1": "Black",
+     "option2": "180x70",
+     "option3": null,
+     "sku": null,
+     "requires_shipping": true,
+     "taxable": true,
+     "available": true,
+     "price": "3869.00",
+     "grams": 0,
+     "compare_at_price": "5198.00",
+     "position": 4,
+     "product_id": 9390384021812,
+     "created_at": "2026-11-20T01:19:12+04:00",
+     "updated_at": "2026-12-04T21:29:27+04:00"
+    }
+   ],
+   "options": [
+    {
+     "name": "Tabletop Color",
+     "position": 1,
+     "values": [
+      "Black",
+      "Dark Chestnut",
+      "Light Oak"
+     ]
+    },
+    {
+     "name": "Tabletop Size",
+     "position": 2,
+     "values": [
+      "120x65",
+      "140x70",
+      "160x70",
+      "180x70"
+     ]
+    }
+   ]
+  },
+  {
+   "id": 9375828607284,
+   "title": "FlexiSpot ErgoX Pro ერგონომიული სავარძელი",
+   "handle": "flexispot-ergox-pro-ergonomic-chair",
+   "published_at": "2026-11-06T20:34:05+04:00",
+   "created_at": "2026-10-17T14:18:14+04:00",
+   "updated_at": "2026-12-04T21:29:27+04:00",
+   "vendor": "FlexiSpot",
+   "product_type": "Chair",
+   "tags": [
+    "chair-xl",
+    "ergonomic chair",
+    "FlexiSpot",
+    "menu-chairs",
+    "office chair"
+   ],
+   "variants": [
+    {
+     "id": 49334077456692,
+     "title": "Default Title",
+     "option1": "Default Title",
+     "option2": null,
+     "option3": null,
+     "sku": null,
+     "requires_shipping": true,
+     "taxable": true,
+     "available": false,
+     "price": "1799.00",
+     "grams": 0,
+     "compare_at_price": null,
+     "position": 1,
+     "product_id": 9375828607284,
+     "created_at": "2026-10-17T14:18:14+04:00",
+     "updated_at": "2026-12-04T21:29:27+04:00"
+    }
+   ],
+   "options": [
+    {
+     "name": "Title",
+     "position": 1,
+     "values": [
+      "Default Title"
+     ]
+    }
+   ]
+  }
+ ]
+}

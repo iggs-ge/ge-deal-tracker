@@ -1,0 +1,515 @@
+[
+ {
+  "id": 10807,
+  "name": "კარადა 3028",
+  "slug": "karada-3028",
+  "parent": 0,
+  "type": "simple",
+  "variation": "",
+  "permalink": "https://woodshop.ge/product/karada-3028/",
+  "sku": "karada-3028",
+  "on_sale": true,
+  "prices": {
+   "price": "36000",
+   "regular_price": "45000",
+   "sale_price": "36000",
+   "price_range": null,
+   "currency_code": "GEL",
+   "currency_symbol": "₾",
+   "currency_minor_unit": 2,
+   "currency_decimal_separator": ",",
+   "currency_thousand_separator": "",
+   "currency_prefix": "",
+   "currency_suffix": " ₾"
+  },
+  "categories": [
+   {
+    "id": 21,
+    "name": "კარადები",
+    "slug": "karadebi",
+    "link": "https://woodshop.ge/product-category/karadebi/"
+   }
+  ],
+  "tags": [
+   {
+    "id": 92,
+    "name": "bedroom",
+    "slug": "bedroom",
+    "link": "https://woodshop.ge/product-tag/bedroom/"
+   },
+   {
+    "id": 113,
+    "name": "bedroom furniture",
+    "slug": "bedroom-furniture",
+    "link": "https://woodshop.ge/product-tag/bedroom-furniture/"
+   },
+   {
+    "id": 90,
+    "name": "wardrobe",
+    "slug": "wardrobe",
+    "link": "https://woodshop.ge/product-tag/wardrobe/"
+   },
+   {
+    "id": 87,
+    "name": "გარდერობი",
+    "slug": "%e1%83%92%e1%83%90%e1%83%a0%e1%83%93%e1%83%94%e1%83%a0%e1%83%9d%e1%83%91%e1%83%98",
+    "link": "https://woodshop.ge/product-tag/%e1%83%92%e1%83%90%e1%83%a0%e1%83%93%e1%83%94%e1%83%a0%e1%83%9d%e1%83%91%e1%83%98/"
+   },
+   {
+    "id": 86,
+    "name": "კარადა",
+    "slug": "%e1%83%99%e1%83%90%e1%83%a0%e1%83%90%e1%83%93%e1%83%90",
+    "link": "https://woodshop.ge/product-tag/%e1%83%99%e1%83%90%e1%83%a0%e1%83%90%e1%83%93%e1%83%90/"
+   },
+   {
+    "id": 106,
+    "name": "ტანსაცმლის კარდა",
+    "slug": "%e1%83%a2%e1%83%90%e1%83%9c%e1%83%a1%e1%83%90%e1%83%aa%e1%83%9b%e1%83%9a%e1%83%98%e1%83%a1-%e1%83%99%e1%83%90%e1%83%a0%e1%83%93%e1%83%90",
+    "link": "https://woodshop.ge/product-tag/%e1%83%a2%e1%83%90%e1%83%9c%e1%83%a1%e1%83%90%e1%83%aa%e1%83%9b%e1%83%9a%e1%83%98%e1%83%a1-%e1%83%99%e1%83%90%e1%83%a0%e1%83%93%e1%83%90/"
+   }
+  ],
+  "brands": [],
+  "attributes": [],
+  "variations": [],
+  "grouped_products": [],
+  "has_options": false,
+  "is_purchasable": true,
+  "is_in_stock": true,
+  "is_on_backorder": false,
+  "low_stock_remaining": null,
+  "stock_availability": {
+   "text": "",
+   "class": "in-stock"
+  },
+  "sold_individually": false,
+  "weight": "95",
+  "dimensions": {
+   "length": "80",
+   "width": "35",
+   "height": "180"
+  },
+  "formatted_weight": "95 კგ",
+  "formatted_dimensions": "80 × 35 × 180 სმ",
+  "is_password_protected": false
+ },
+ {
+  "id": 10674,
+  "name": "სამზარეულოს კარადები 7005",
+  "slug": "%e1%83%a1%e1%83%90%e1%83%9b%e1%83%96%e1%83%90%e1%83%a0%e1%83%94%e1%83%a3%e1%83%9a%e1%83%9d%e1%83%a1-%e1%83%99%e1%83%90%e1%83%a0%e1%83%90%e1%83%93%e1%83%94%e1%83%91%e1%83%98-7005",
+  "parent": 0,
+  "type": "simple",
+  "variation": "",
+  "permalink": "https://woodshop.ge/product/%e1%83%a1%e1%83%90%e1%83%9b%e1%83%96%e1%83%90%e1%83%a0%e1%83%94%e1%83%a3%e1%83%9a%e1%83%9d%e1%83%a1-%e1%83%99%e1%83%90%e1%83%a0%e1%83%90%e1%83%93%e1%83%94%e1%83%91%e1%83%98-7005/",
+  "sku": "samzareulo-karada-7005",
+  "on_sale": true,
+  "prices": {
+   "price": "157000",
+   "regular_price": "220000",
+   "sale_price": "157000",
+   "price_range": null,
+   "currency_code": "GEL",
+   "currency_symbol": "₾",
+   "currency_minor_unit": 2,
+   "currency_decimal_separator": ",",
+   "currency_thousand_separator": "",
+   "currency_prefix": "",
+   "currency_suffix": " ₾"
+  },
+  "categories": [
+   {
+    "id": 71,
+    "name": "სამზარეულოს კარადები",
+    "slug": "%e1%83%a1%e1%83%90%e1%83%9b%e1%83%96%e1%83%90%e1%83%a0%e1%83%94%e1%83%a3%e1%83%9a%e1%83%9d",
+    "link": "https://woodshop.ge/product-category/%e1%83%a1%e1%83%90%e1%83%9b%e1%83%96%e1%83%90%e1%83%a0%e1%83%94%e1%83%a3%e1%83%9a%e1%83%9d/"
+   }
+  ],
+  "tags": [
+   {
+    "id": 176,
+    "name": "kitchen cabinet",
+    "slug": "kitchen-cabinet",
+    "link": "https://woodshop.ge/product-tag/kitchen-cabinet/"
+   },
+   {
+    "id": 177,
+    "name": "kitchen furniture",
+    "slug": "kitchen-furniture",
+    "link": "https://woodshop.ge/product-tag/kitchen-furniture/"
+   },
+   {
+    "id": 90,
+    "name": "wardrobe",
+    "slug": "wardrobe",
+    "link": "https://woodshop.ge/product-tag/wardrobe/"
+   },
+   {
+    "id": 94,
+    "name": "woodshop",
+    "slug": "woodshop",
+    "link": "https://woodshop.ge/product-tag/woodshop/"
+   },
+   {
+    "id": 86,
+    "name": "კარადა",
+    "slug": "%e1%83%99%e1%83%90%e1%83%a0%e1%83%90%e1%83%93%e1%83%90",
+    "link": "https://woodshop.ge/product-tag/%e1%83%99%e1%83%90%e1%83%a0%e1%83%90%e1%83%93%e1%83%90/"
+   },
+   {
+    "id": 111,
+    "name": "სათავსო",
+    "slug": "%e1%83%a1%e1%83%90%e1%83%97%e1%83%90%e1%83%95%e1%83%a1%e1%83%9d",
+    "link": "https://woodshop.ge/product-tag/%e1%83%a1%e1%83%90%e1%83%97%e1%83%90%e1%83%95%e1%83%a1%e1%83%9d/"
+   },
+   {
+    "id": 178,
+    "name": "სამზარეულოს ავეჯი",
+    "slug": "%e1%83%a1%e1%83%90%e1%83%9b%e1%83%96%e1%83%90%e1%83%a0%e1%83%94%e1%83%a3%e1%83%9a%e1%83%9d%e1%83%a1-%e1%83%90%e1%83%95%e1%83%94%e1%83%af%e1%83%98",
+    "link": "https://woodshop.ge/product-tag/%e1%83%a1%e1%83%90%e1%83%9b%e1%83%96%e1%83%90%e1%83%a0%e1%83%94%e1%83%a3%e1%83%9a%e1%83%9d%e1%83%a1-%e1%83%90%e1%83%95%e1%83%94%e1%83%af%e1%83%98/"
+   },
+   {
+    "id": 179,
+    "name": "სამზარეულოს კარადა",
+    "slug": "%e1%83%a1%e1%83%90%e1%83%9b%e1%83%96%e1%83%90%e1%83%a0%e1%83%94%e1%83%a3%e1%83%9a%e1%83%9d%e1%83%a1-%e1%83%99%e1%83%90%e1%83%a0%e1%83%90%e1%83%93%e1%83%90",
+    "link": "https://woodshop.ge/product-tag/%e1%83%a1%e1%83%90%e1%83%9b%e1%83%96%e1%83%90%e1%83%a0%e1%83%94%e1%83%a3%e1%83%9a%e1%83%9d%e1%83%a1-%e1%83%99%e1%83%90%e1%83%a0%e1%83%90%e1%83%93%e1%83%90/"
+   }
+  ],
+  "brands": [],
+  "attributes": [],
+  "variations": [],
+  "grouped_products": [],
+  "has_options": false,
+  "is_purchasable": true,
+  "is_in_stock": true,
+  "is_on_backorder": false,
+  "low_stock_remaining": null,
+  "stock_availability": {
+   "text": "",
+   "class": "in-stock"
+  },
+  "sold_individually": false,
+  "weight": "175",
+  "dimensions": {
+   "length": "200",
+   "width": "60",
+   "height": "240"
+  },
+  "formatted_weight": "175 კგ",
+  "formatted_dimensions": "200 × 60 × 240 სმ",
+  "is_password_protected": false
+ },
+ {
+  "id": 10664,
+  "name": "კარადა 7003",
+  "slug": "no-title-4",
+  "parent": 0,
+  "type": "simple",
+  "variation": "",
+  "permalink": "https://woodshop.ge/product/no-title-4/",
+  "sku": "karada-7003",
+  "on_sale": true,
+  "prices": {
+   "price": "53000",
+   "regular_price": "74000",
+   "sale_price": "53000",
+   "price_range": null,
+   "currency_code": "GEL",
+   "currency_symbol": "₾",
+   "currency_minor_unit": 2,
+   "currency_decimal_separator": ",",
+   "currency_thousand_separator": "",
+   "currency_prefix": "",
+   "currency_suffix": " ₾"
+  },
+  "categories": [
+   {
+    "id": 71,
+    "name": "სამზარეულოს კარადები",
+    "slug": "%e1%83%a1%e1%83%90%e1%83%9b%e1%83%96%e1%83%90%e1%83%a0%e1%83%94%e1%83%a3%e1%83%9a%e1%83%9d",
+    "link": "https://woodshop.ge/product-category/%e1%83%a1%e1%83%90%e1%83%9b%e1%83%96%e1%83%90%e1%83%a0%e1%83%94%e1%83%a3%e1%83%9a%e1%83%9d/"
+   }
+  ],
+  "tags": [
+   {
+    "id": 176,
+    "name": "kitchen cabinet",
+    "slug": "kitchen-cabinet",
+    "link": "https://woodshop.ge/product-tag/kitchen-cabinet/"
+   },
+   {
+    "id": 177,
+    "name": "kitchen furniture",
+    "slug": "kitchen-furniture",
+    "link": "https://woodshop.ge/product-tag/kitchen-furniture/"
+   },
+   {
+    "id": 90,
+    "name": "wardrobe",
+    "slug": "wardrobe",
+    "link": "https://woodshop.ge/product-tag/wardrobe/"
+   },
+   {
+    "id": 94,
+    "name": "woodshop",
+    "slug": "woodshop",
+    "link": "https://woodshop.ge/product-tag/woodshop/"
+   },
+   {
+    "id": 86,
+    "name": "კარადა",
+    "slug": "%e1%83%99%e1%83%90%e1%83%a0%e1%83%90%e1%83%93%e1%83%90",
+    "link": "https://woodshop.ge/product-tag/%e1%83%99%e1%83%90%e1%83%a0%e1%83%90%e1%83%93%e1%83%90/"
+   },
+   {
+    "id": 111,
+    "name": "სათავსო",
+    "slug": "%e1%83%a1%e1%83%90%e1%83%97%e1%83%90%e1%83%95%e1%83%a1%e1%83%9d",
+    "link": "https://woodshop.ge/product-tag/%e1%83%a1%e1%83%90%e1%83%97%e1%83%90%e1%83%95%e1%83%a1%e1%83%9d/"
+   },
+   {
+    "id": 178,
+    "name": "სამზარეულოს ავეჯი",
+    "slug": "%e1%83%a1%e1%83%90%e1%83%9b%e1%83%96%e1%83%90%e1%83%a0%e1%83%94%e1%83%a3%e1%83%9a%e1%83%9d%e1%83%a1-%e1%83%90%e1%83%95%e1%83%94%e1%83%af%e1%83%98",
+    "link": "https://woodshop.ge/product-tag/%e1%83%a1%e1%83%90%e1%83%9b%e1%83%96%e1%83%90%e1%83%a0%e1%83%94%e1%83%a3%e1%83%9a%e1%83%9d%e1%83%a1-%e1%83%90%e1%83%95%e1%83%94%e1%83%af%e1%83%98/"
+   },
+   {
+    "id": 179,
+    "name": "სამზარეულოს კარადა",
+    "slug": "%e1%83%a1%e1%83%90%e1%83%9b%e1%83%96%e1%83%90%e1%83%a0%e1%83%94%e1%83%a3%e1%83%9a%e1%83%9d%e1%83%a1-%e1%83%99%e1%83%90%e1%83%a0%e1%83%90%e1%83%93%e1%83%90",
+    "link": "https://woodshop.ge/product-tag/%e1%83%a1%e1%83%90%e1%83%9b%e1%83%96%e1%83%90%e1%83%a0%e1%83%94%e1%83%a3%e1%83%9a%e1%83%9d%e1%83%a1-%e1%83%99%e1%83%90%e1%83%a0%e1%83%90%e1%83%93%e1%83%90/"
+   }
+  ],
+  "brands": [],
+  "attributes": [],
+  "variations": [],
+  "grouped_products": [],
+  "has_options": false,
+  "is_purchasable": true,
+  "is_in_stock": true,
+  "is_on_backorder": false,
+  "low_stock_remaining": null,
+  "stock_availability": {
+   "text": "",
+   "class": "in-stock"
+  },
+  "sold_individually": false,
+  "weight": "75",
+  "dimensions": {
+   "length": "190",
+   "width": "100",
+   "height": "35"
+  },
+  "formatted_weight": "75 კგ",
+  "formatted_dimensions": "190 × 100 × 35 სმ",
+  "is_password_protected": false
+ },
+ {
+  "id": 10678,
+  "name": "სამზარეულოს კარადა 7006",
+  "slug": "%e1%83%a1%e1%83%90%e1%83%9b%e1%83%96%e1%83%90%e1%83%a0%e1%83%94%e1%83%a3%e1%83%9a%e1%83%9d%e1%83%a1-%e1%83%99%e1%83%90%e1%83%a0%e1%83%90%e1%83%93%e1%83%90-7006",
+  "parent": 0,
+  "type": "simple",
+  "variation": "",
+  "permalink": "https://woodshop.ge/product/%e1%83%a1%e1%83%90%e1%83%9b%e1%83%96%e1%83%90%e1%83%a0%e1%83%94%e1%83%a3%e1%83%9a%e1%83%9d%e1%83%a1-%e1%83%99%e1%83%90%e1%83%a0%e1%83%90%e1%83%93%e1%83%90-7006/",
+  "sku": "samzareulo-karada-7006",
+  "on_sale": false,
+  "prices": {
+   "price": "138000",
+   "regular_price": "138000",
+   "sale_price": "138000",
+   "price_range": null,
+   "currency_code": "GEL",
+   "currency_symbol": "₾",
+   "currency_minor_unit": 2,
+   "currency_decimal_separator": ",",
+   "currency_thousand_separator": "",
+   "currency_prefix": "",
+   "currency_suffix": " ₾"
+  },
+  "categories": [
+   {
+    "id": 71,
+    "name": "სამზარეულოს კარადები",
+    "slug": "%e1%83%a1%e1%83%90%e1%83%9b%e1%83%96%e1%83%90%e1%83%a0%e1%83%94%e1%83%a3%e1%83%9a%e1%83%9d",
+    "link": "https://woodshop.ge/product-category/%e1%83%a1%e1%83%90%e1%83%9b%e1%83%96%e1%83%90%e1%83%a0%e1%83%94%e1%83%a3%e1%83%9a%e1%83%9d/"
+   }
+  ],
+  "tags": [
+   {
+    "id": 176,
+    "name": "kitchen cabinet",
+    "slug": "kitchen-cabinet",
+    "link": "https://woodshop.ge/product-tag/kitchen-cabinet/"
+   },
+   {
+    "id": 177,
+    "name": "kitchen furniture",
+    "slug": "kitchen-furniture",
+    "link": "https://woodshop.ge/product-tag/kitchen-furniture/"
+   },
+   {
+    "id": 90,
+    "name": "wardrobe",
+    "slug": "wardrobe",
+    "link": "https://woodshop.ge/product-tag/wardrobe/"
+   },
+   {
+    "id": 94,
+    "name": "woodshop",
+    "slug": "woodshop",
+    "link": "https://woodshop.ge/product-tag/woodshop/"
+   },
+   {
+    "id": 86,
+    "name": "კარადა",
+    "slug": "%e1%83%99%e1%83%90%e1%83%a0%e1%83%90%e1%83%93%e1%83%90",
+    "link": "https://woodshop.ge/product-tag/%e1%83%99%e1%83%90%e1%83%a0%e1%83%90%e1%83%93%e1%83%90/"
+   },
+   {
+    "id": 111,
+    "name": "სათავსო",
+    "slug": "%e1%83%a1%e1%83%90%e1%83%97%e1%83%90%e1%83%95%e1%83%a1%e1%83%9d",
+    "link": "https://woodshop.ge/product-tag/%e1%83%a1%e1%83%90%e1%83%97%e1%83%90%e1%83%95%e1%83%a1%e1%83%9d/"
+   },
+   {
+    "id": 178,
+    "name": "სამზარეულოს ავეჯი",
+    "slug": "%e1%83%a1%e1%83%90%e1%83%9b%e1%83%96%e1%83%90%e1%83%a0%e1%83%94%e1%83%a3%e1%83%9a%e1%83%9d%e1%83%a1-%e1%83%90%e1%83%95%e1%83%94%e1%83%af%e1%83%98",
+    "link": "https://woodshop.ge/product-tag/%e1%83%a1%e1%83%90%e1%83%9b%e1%83%96%e1%83%90%e1%83%a0%e1%83%94%e1%83%a3%e1%83%9a%e1%83%9d%e1%83%a1-%e1%83%90%e1%83%95%e1%83%94%e1%83%af%e1%83%98/"
+   },
+   {
+    "id": 179,
+    "name": "სამზარეულოს კარადა",
+    "slug": "%e1%83%a1%e1%83%90%e1%83%9b%e1%83%96%e1%83%90%e1%83%a0%e1%83%94%e1%83%a3%e1%83%9a%e1%83%9d%e1%83%a1-%e1%83%99%e1%83%90%e1%83%a0%e1%83%90%e1%83%93%e1%83%90",
+    "link": "https://woodshop.ge/product-tag/%e1%83%a1%e1%83%90%e1%83%9b%e1%83%96%e1%83%90%e1%83%a0%e1%83%94%e1%83%a3%e1%83%9a%e1%83%9d%e1%83%a1-%e1%83%99%e1%83%90%e1%83%a0%e1%83%90%e1%83%93%e1%83%90/"
+   }
+  ],
+  "brands": [],
+  "attributes": [],
+  "variations": [],
+  "grouped_products": [],
+  "has_options": false,
+  "is_purchasable": true,
+  "is_in_stock": true,
+  "is_on_backorder": false,
+  "low_stock_remaining": null,
+  "stock_availability": {
+   "text": "",
+   "class": "in-stock"
+  },
+  "sold_individually": false,
+  "weight": "120",
+  "dimensions": {
+   "length": "180",
+   "width": "60",
+   "height": "240"
+  },
+  "formatted_weight": "120 კგ",
+  "formatted_dimensions": "180 × 60 × 240 სმ",
+  "is_password_protected": false
+ },
+ {
+  "id": 10670,
+  "name": "კარადა 7004",
+  "slug": "%e1%83%99%e1%83%90%e1%83%a0%e1%83%90%e1%83%93%e1%83%90-7004",
+  "parent": 0,
+  "type": "simple",
+  "variation": "",
+  "permalink": "https://woodshop.ge/product/%e1%83%99%e1%83%90%e1%83%a0%e1%83%90%e1%83%93%e1%83%90-7004/",
+  "sku": "karada-7004",
+  "on_sale": false,
+  "prices": {
+   "price": "53000",
+   "regular_price": "53000",
+   "sale_price": "53000",
+   "price_range": null,
+   "currency_code": "GEL",
+   "currency_symbol": "₾",
+   "currency_minor_unit": 2,
+   "currency_decimal_separator": ",",
+   "currency_thousand_separator": "",
+   "currency_prefix": "",
+   "currency_suffix": " ₾"
+  },
+  "categories": [
+   {
+    "id": 71,
+    "name": "სამზარეულოს კარადები",
+    "slug": "%e1%83%a1%e1%83%90%e1%83%9b%e1%83%96%e1%83%90%e1%83%a0%e1%83%94%e1%83%a3%e1%83%9a%e1%83%9d",
+    "link": "https://woodshop.ge/product-category/%e1%83%a1%e1%83%90%e1%83%9b%e1%83%96%e1%83%90%e1%83%a0%e1%83%94%e1%83%a3%e1%83%9a%e1%83%9d/"
+   }
+  ],
+  "tags": [
+   {
+    "id": 176,
+    "name": "kitchen cabinet",
+    "slug": "kitchen-cabinet",
+    "link": "https://woodshop.ge/product-tag/kitchen-cabinet/"
+   },
+   {
+    "id": 177,
+    "name": "kitchen furniture",
+    "slug": "kitchen-furniture",
+    "link": "https://woodshop.ge/product-tag/kitchen-furniture/"
+   },
+   {
+    "id": 90,
+    "name": "wardrobe",
+    "slug": "wardrobe",
+    "link": "https://woodshop.ge/product-tag/wardrobe/"
+   },
+   {
+    "id": 94,
+    "name": "woodshop",
+    "slug": "woodshop",
+    "link": "https://woodshop.ge/product-tag/woodshop/"
+   },
+   {
+    "id": 86,
+    "name": "კარადა",
+    "slug": "%e1%83%99%e1%83%90%e1%83%a0%e1%83%90%e1%83%93%e1%83%90",
+    "link": "https://woodshop.ge/product-tag/%e1%83%99%e1%83%90%e1%83%a0%e1%83%90%e1%83%93%e1%83%90/"
+   },
+   {
+    "id": 111,
+    "name": "სათავსო",
+    "slug": "%e1%83%a1%e1%83%90%e1%83%97%e1%83%90%e1%83%95%e1%83%a1%e1%83%9d",
+    "link": "https://woodshop.ge/product-tag/%e1%83%a1%e1%83%90%e1%83%97%e1%83%90%e1%83%95%e1%83%a1%e1%83%9d/"
+   },
+   {
+    "id": 178,
+    "name": "სამზარეულოს ავეჯი",
+    "slug": "%e1%83%a1%e1%83%90%e1%83%9b%e1%83%96%e1%83%90%e1%83%a0%e1%83%94%e1%83%a3%e1%83%9a%e1%83%9d%e1%83%a1-%e1%83%90%e1%83%95%e1%83%94%e1%83%af%e1%83%98",
+    "link": "https://woodshop.ge/product-tag/%e1%83%a1%e1%83%90%e1%83%9b%e1%83%96%e1%83%90%e1%83%a0%e1%83%94%e1%83%a3%e1%83%9a%e1%83%9d%e1%83%a1-%e1%83%90%e1%83%95%e1%83%94%e1%83%af%e1%83%98/"
+   },
+   {
+    "id": 179,
+    "name": "სამზარეულოს კარადა",
+    "slug": "%e1%83%a1%e1%83%90%e1%83%9b%e1%83%96%e1%83%90%e1%83%a0%e1%83%94%e1%83%a3%e1%83%9a%e1%83%9d%e1%83%a1-%e1%83%99%e1%83%90%e1%83%a0%e1%83%90%e1%83%93%e1%83%90",
+    "link": "https://woodshop.ge/product-tag/%e1%83%a1%e1%83%90%e1%83%9b%e1%83%96%e1%83%90%e1%83%a0%e1%83%94%e1%83%a3%e1%83%9a%e1%83%9d%e1%83%a1-%e1%83%99%e1%83%90%e1%83%a0%e1%83%90%e1%83%93%e1%83%90/"
+   }
+  ],
+  "brands": [],
+  "attributes": [],
+  "variations": [],
+  "grouped_products": [],
+  "has_options": false,
+  "is_purchasable": true,
+  "is_in_stock": true,
+  "is_on_backorder": false,
+  "low_stock_remaining": null,
+  "stock_availability": {
+   "text": "",
+   "class": "in-stock"
+  },
+  "sold_individually": false,
+  "weight": "95",
+  "dimensions": {
+   "length": "185",
+   "width": "100",
+   "height": "35"
+  },
+  "formatted_weight": "95 კგ",
+  "formatted_dimensions": "185 × 100 × 35 სმ",
+  "is_password_protected": false
+ }
+]

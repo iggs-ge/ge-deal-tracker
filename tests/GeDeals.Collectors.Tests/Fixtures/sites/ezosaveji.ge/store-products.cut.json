@@ -1,0 +1,254 @@
+[
+ {
+  "id": 4164,
+  "name": "საქანელა სკამი",
+  "slug": "saqanela-skami",
+  "parent": 0,
+  "type": "simple",
+  "variation": "",
+  "permalink": "https://ezosaveji.ge/product/saqanela-skami/",
+  "sku": "",
+  "on_sale": false,
+  "prices": {
+   "price": "2000",
+   "regular_price": "2000",
+   "sale_price": "2000",
+   "price_range": null,
+   "currency_code": "GEL",
+   "currency_symbol": "₾",
+   "currency_minor_unit": 0,
+   "currency_decimal_separator": ".",
+   "currency_thousand_separator": ",",
+   "currency_prefix": "₾",
+   "currency_suffix": ""
+  },
+  "categories": [
+   {
+    "id": 47,
+    "name": "საქანელა",
+    "slug": "%e1%83%a1%e1%83%90%e1%83%a5%e1%83%90%e1%83%9c%e1%83%94%e1%83%9a%e1%83%90",
+    "link": "https://ezosaveji.ge/product-category/%e1%83%a1%e1%83%90%e1%83%a5%e1%83%90%e1%83%9c%e1%83%94%e1%83%9a%e1%83%90/"
+   },
+   {
+    "id": 46,
+    "name": "სკამი",
+    "slug": "%e1%83%a1%e1%83%99%e1%83%90%e1%83%9b%e1%83%98",
+    "link": "https://ezosaveji.ge/product-category/%e1%83%a1%e1%83%99%e1%83%90%e1%83%9b%e1%83%98/"
+   }
+  ],
+  "tags": [],
+  "attributes": [],
+  "variations": [],
+  "has_options": false,
+  "is_purchasable": true,
+  "is_in_stock": true,
+  "is_on_backorder": false,
+  "low_stock_remaining": null,
+  "sold_individually": false
+ },
+ {
+  "id": 4156,
+  "name": "ხის შეზლონგი",
+  "slug": "xis-shezlongi",
+  "parent": 0,
+  "type": "simple",
+  "variation": "",
+  "permalink": "https://ezosaveji.ge/product/xis-shezlongi/",
+  "sku": "",
+  "on_sale": false,
+  "prices": {
+   "price": "4000",
+   "regular_price": "4000",
+   "sale_price": "4000",
+   "price_range": null,
+   "currency_code": "GEL",
+   "currency_symbol": "₾",
+   "currency_minor_unit": 0,
+   "currency_decimal_separator": ".",
+   "currency_thousand_separator": ",",
+   "currency_prefix": "₾",
+   "currency_suffix": ""
+  },
+  "categories": [
+   {
+    "id": 49,
+    "name": "შეზლონგი",
+    "slug": "%e1%83%a8%e1%83%94%e1%83%96%e1%83%9a%e1%83%9d%e1%83%9c%e1%83%92%e1%83%98",
+    "link": "https://ezosaveji.ge/product-category/%e1%83%a8%e1%83%94%e1%83%96%e1%83%9a%e1%83%9d%e1%83%9c%e1%83%92%e1%83%98/"
+   }
+  ],
+  "tags": [],
+  "attributes": [],
+  "variations": [],
+  "has_options": false,
+  "is_purchasable": true,
+  "is_in_stock": true,
+  "is_on_backorder": false,
+  "low_stock_remaining": null,
+  "sold_individually": false
+ },
+ {
+  "id": 4155,
+  "name": "VIP ფანჩატური",
+  "slug": "vip-fanchaturi",
+  "parent": 0,
+  "type": "simple",
+  "variation": "",
+  "permalink": "https://ezosaveji.ge/product/vip-fanchaturi/",
+  "sku": "",
+  "on_sale": false,
+  "prices": {
+   "price": "14000",
+   "regular_price": "14000",
+   "sale_price": "14000",
+   "price_range": null,
+   "currency_code": "GEL",
+   "currency_symbol": "₾",
+   "currency_minor_unit": 0,
+   "currency_decimal_separator": ".",
+   "currency_thousand_separator": ",",
+   "currency_prefix": "₾",
+   "currency_suffix": ""
+  },
+  "categories": [
+   {
+    "id": 44,
+    "name": "ფანჩატური",
+    "slug": "%e1%83%a4%e1%83%90%e1%83%9c%e1%83%a9%e1%83%90%e1%83%a2%e1%83%a3%e1%83%a0%e1%83%98",
+    "link": "https://ezosaveji.ge/product-category/%e1%83%a4%e1%83%90%e1%83%9c%e1%83%a9%e1%83%90%e1%83%a2%e1%83%a3%e1%83%a0%e1%83%98/"
+   }
+  ],
+  "tags": [],
+  "attributes": [],
+  "variations": [],
+  "has_options": false,
+  "is_purchasable": true,
+  "is_in_stock": true,
+  "is_on_backorder": false,
+  "low_stock_remaining": null,
+  "sold_individually": false
+ },
+ {
+  "id": 4154,
+  "name": "ვაგონის ტიპის ფანჩატური",
+  "slug": "vagonis-formis-fanchaturi",
+  "parent": 0,
+  "type": "simple",
+  "variation": "",
+  "permalink": "https://ezosaveji.ge/product/vagonis-formis-fanchaturi/",
+  "sku": "",
+  "on_sale": false,
+  "prices": {
+   "price": "4000",
+   "regular_price": "4000",
+   "sale_price": "4000",
+   "price_range": null,
+   "currency_code": "GEL",
+   "currency_symbol": "₾",
+   "currency_minor_unit": 0,
+   "currency_decimal_separator": ".",
+   "currency_thousand_separator": ",",
+   "currency_prefix": "₾",
+   "currency_suffix": ""
+  },
+  "categories": [
+   {
+    "id": 44,
+    "name": "ფანჩატური",
+    "slug": "%e1%83%a4%e1%83%90%e1%83%9c%e1%83%a9%e1%83%90%e1%83%a2%e1%83%a3%e1%83%a0%e1%83%98",
+    "link": "https://ezosaveji.ge/product-category/%e1%83%a4%e1%83%90%e1%83%9c%e1%83%a9%e1%83%90%e1%83%a2%e1%83%a3%e1%83%a0%e1%83%98/"
+   }
+  ],
+  "tags": [],
+  "attributes": [],
+  "variations": [],
+  "has_options": false,
+  "is_purchasable": true,
+  "is_in_stock": true,
+  "is_on_backorder": false,
+  "low_stock_remaining": null,
+  "sold_individually": false
+ },
+ {
+  "id": 4152,
+  "name": "შეზლონგი",
+  "slug": "shezlongi",
+  "parent": 0,
+  "type": "simple",
+  "variation": "",
+  "permalink": "https://ezosaveji.ge/product/shezlongi/",
+  "sku": "",
+  "on_sale": false,
+  "prices": {
+   "price": "1500",
+   "regular_price": "1500",
+   "sale_price": "1500",
+   "price_range": null,
+   "currency_code": "GEL",
+   "currency_symbol": "₾",
+   "currency_minor_unit": 0,
+   "currency_decimal_separator": ".",
+   "currency_thousand_separator": ",",
+   "currency_prefix": "₾",
+   "currency_suffix": ""
+  },
+  "categories": [
+   {
+    "id": 49,
+    "name": "შეზლონგი",
+    "slug": "%e1%83%a8%e1%83%94%e1%83%96%e1%83%9a%e1%83%9d%e1%83%9c%e1%83%92%e1%83%98",
+    "link": "https://ezosaveji.ge/product-category/%e1%83%a8%e1%83%94%e1%83%96%e1%83%9a%e1%83%9d%e1%83%9c%e1%83%92%e1%83%98/"
+   }
+  ],
+  "tags": [],
+  "attributes": [],
+  "variations": [],
+  "has_options": false,
+  "is_purchasable": true,
+  "is_in_stock": true,
+  "is_on_backorder": false,
+  "low_stock_remaining": null,
+  "sold_individually": false
+ },
+ {
+  "id": 4005,
+  "name": "ყავის მაგიდა",
+  "slug": "yavis-magida",
+  "parent": 0,
+  "type": "simple",
+  "variation": "",
+  "permalink": "https://ezosaveji.ge/product/yavis-magida/",
+  "sku": "",
+  "on_sale": false,
+  "prices": {
+   "price": "3500",
+   "regular_price": "3500",
+   "sale_price": "3500",
+   "price_range": null,
+   "currency_code": "GEL",
+   "currency_symbol": "₾",
+   "currency_minor_unit": 0,
+   "currency_decimal_separator": ".",
+   "currency_thousand_separator": ",",
+   "currency_prefix": "₾",
+   "currency_suffix": ""
+  },
+  "categories": [
+   {
+    "id": 43,
+    "name": "მაგიდა",
+    "slug": "%e1%83%9b%e1%83%90%e1%83%92%e1%83%98%e1%83%93%e1%83%90",
+    "link": "https://ezosaveji.ge/product-category/%e1%83%9b%e1%83%90%e1%83%92%e1%83%98%e1%83%93%e1%83%90/"
+   }
+  ],
+  "tags": [],
+  "attributes": [],
+  "variations": [],
+  "has_options": false,
+  "is_purchasable": true,
+  "is_in_stock": true,
+  "is_on_backorder": false,
+  "low_stock_remaining": null,
+  "sold_individually": false
+ }
+]

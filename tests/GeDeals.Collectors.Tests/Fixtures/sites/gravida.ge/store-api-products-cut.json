@@ -1,0 +1,386 @@
+[
+ {
+  "id": 16810,
+  "name": "ჩითის შესამშრალებელი",
+  "slug": "chitis-shesamshralebeli-3",
+  "type": "simple",
+  "permalink": "https://gravida.ge/product/chitis-shesamshralebeli-3/",
+  "sku": "",
+  "on_sale": true,
+  "prices": {
+   "price": "600",
+   "regular_price": "800",
+   "sale_price": "600",
+   "price_range": null,
+   "currency_code": "GEL",
+   "currency_symbol": "₾",
+   "currency_minor_unit": 2,
+   "currency_decimal_separator": ".",
+   "currency_thousand_separator": ",",
+   "currency_prefix": "₾",
+   "currency_suffix": ""
+  },
+  "categories": [
+   {
+    "id": 151,
+    "name": "თეთრეული",
+    "slug": "%e1%83%97%e1%83%94%e1%83%97%e1%83%a0%e1%83%94%e1%83%a3%e1%83%9a%e1%83%98"
+   },
+   {
+    "id": 37,
+    "name": "პლედი პირსახოცი",
+    "slug": "%e1%83%9e%e1%83%9a%e1%83%94%e1%83%93%e1%83%98-%e1%83%9e%e1%83%98%e1%83%a0%e1%83%a1%e1%83%90%e1%83%ae%e1%83%9d%e1%83%aa%e1%83%98"
+   },
+   {
+    "id": 30,
+    "name": "ფასდაკლება",
+    "slug": "fasdakleba"
+   }
+  ],
+  "brands": [],
+  "attributes": [],
+  "variations": [],
+  "is_in_stock": true,
+  "stock_availability": {
+   "text": "",
+   "class": "in-stock"
+  }
+ },
+ {
+  "id": 16809,
+  "name": "ჩითის შესამშრალებელი",
+  "slug": "chitis-shesamshralebeli-2",
+  "type": "simple",
+  "permalink": "https://gravida.ge/product/chitis-shesamshralebeli-2/",
+  "sku": "",
+  "on_sale": true,
+  "prices": {
+   "price": "600",
+   "regular_price": "800",
+   "sale_price": "600",
+   "price_range": null,
+   "currency_code": "GEL",
+   "currency_symbol": "₾",
+   "currency_minor_unit": 2,
+   "currency_decimal_separator": ".",
+   "currency_thousand_separator": ",",
+   "currency_prefix": "₾",
+   "currency_suffix": ""
+  },
+  "categories": [
+   {
+    "id": 151,
+    "name": "თეთრეული",
+    "slug": "%e1%83%97%e1%83%94%e1%83%97%e1%83%a0%e1%83%94%e1%83%a3%e1%83%9a%e1%83%98"
+   },
+   {
+    "id": 37,
+    "name": "პლედი პირსახოცი",
+    "slug": "%e1%83%9e%e1%83%9a%e1%83%94%e1%83%93%e1%83%98-%e1%83%9e%e1%83%98%e1%83%a0%e1%83%a1%e1%83%90%e1%83%ae%e1%83%9d%e1%83%aa%e1%83%98"
+   },
+   {
+    "id": 30,
+    "name": "ფასდაკლება",
+    "slug": "fasdakleba"
+   }
+  ],
+  "brands": [],
+  "attributes": [],
+  "variations": [],
+  "is_in_stock": true,
+  "stock_availability": {
+   "text": "",
+   "class": "in-stock"
+  }
+ },
+ {
+  "id": 16807,
+  "name": "ჩითის შესამშრალებელი",
+  "slug": "chitis-shesamshralebeli",
+  "type": "simple",
+  "permalink": "https://gravida.ge/product/chitis-shesamshralebeli/",
+  "sku": "",
+  "on_sale": true,
+  "prices": {
+   "price": "600",
+   "regular_price": "800",
+   "sale_price": "600",
+   "price_range": null,
+   "currency_code": "GEL",
+   "currency_symbol": "₾",
+   "currency_minor_unit": 2,
+   "currency_decimal_separator": ".",
+   "currency_thousand_separator": ",",
+   "currency_prefix": "₾",
+   "currency_suffix": ""
+  },
+  "categories": [
+   {
+    "id": 151,
+    "name": "თეთრეული",
+    "slug": "%e1%83%97%e1%83%94%e1%83%97%e1%83%a0%e1%83%94%e1%83%a3%e1%83%9a%e1%83%98"
+   },
+   {
+    "id": 37,
+    "name": "პლედი პირსახოცი",
+    "slug": "%e1%83%9e%e1%83%9a%e1%83%94%e1%83%93%e1%83%98-%e1%83%9e%e1%83%98%e1%83%a0%e1%83%a1%e1%83%90%e1%83%ae%e1%83%9d%e1%83%aa%e1%83%98"
+   },
+   {
+    "id": 30,
+    "name": "ფასდაკლება",
+    "slug": "fasdakleba"
+   }
+  ],
+  "brands": [],
+  "attributes": [],
+  "variations": [],
+  "is_in_stock": true,
+  "stock_availability": {
+   "text": "",
+   "class": "in-stock"
+  }
+ },
+ {
+  "id": 16806,
+  "name": "ფლანელის შესამშრაებელი",
+  "slug": "planelis-shesamshraebeli-3",
+  "type": "simple",
+  "permalink": "https://gravida.ge/product/planelis-shesamshraebeli-3/",
+  "sku": "",
+  "on_sale": true,
+  "prices": {
+   "price": "600",
+   "regular_price": "1000",
+   "sale_price": "600",
+   "price_range": null,
+   "currency_code": "GEL",
+   "currency_symbol": "₾",
+   "currency_minor_unit": 2,
+   "currency_decimal_separator": ".",
+   "currency_thousand_separator": ",",
+   "currency_prefix": "₾",
+   "currency_suffix": ""
+  },
+  "categories": [
+   {
+    "id": 151,
+    "name": "თეთრეული",
+    "slug": "%e1%83%97%e1%83%94%e1%83%97%e1%83%a0%e1%83%94%e1%83%a3%e1%83%9a%e1%83%98"
+   },
+   {
+    "id": 37,
+    "name": "პლედი პირსახოცი",
+    "slug": "%e1%83%9e%e1%83%9a%e1%83%94%e1%83%93%e1%83%98-%e1%83%9e%e1%83%98%e1%83%a0%e1%83%a1%e1%83%90%e1%83%ae%e1%83%9d%e1%83%aa%e1%83%98"
+   },
+   {
+    "id": 30,
+    "name": "ფასდაკლება",
+    "slug": "fasdakleba"
+   }
+  ],
+  "brands": [],
+  "attributes": [],
+  "variations": [],
+  "is_in_stock": true,
+  "stock_availability": {
+   "text": "",
+   "class": "in-stock"
+  }
+ },
+ {
+  "id": 16805,
+  "name": "ფლანელის შესამშრაებელი",
+  "slug": "planelis-shesamshraebeli-2",
+  "type": "simple",
+  "permalink": "https://gravida.ge/product/planelis-shesamshraebeli-2/",
+  "sku": "",
+  "on_sale": true,
+  "prices": {
+   "price": "600",
+   "regular_price": "1000",
+   "sale_price": "600",
+   "price_range": null,
+   "currency_code": "GEL",
+   "currency_symbol": "₾",
+   "currency_minor_unit": 2,
+   "currency_decimal_separator": ".",
+   "currency_thousand_separator": ",",
+   "currency_prefix": "₾",
+   "currency_suffix": ""
+  },
+  "categories": [
+   {
+    "id": 151,
+    "name": "თეთრეული",
+    "slug": "%e1%83%97%e1%83%94%e1%83%97%e1%83%a0%e1%83%94%e1%83%a3%e1%83%9a%e1%83%98"
+   },
+   {
+    "id": 37,
+    "name": "პლედი პირსახოცი",
+    "slug": "%e1%83%9e%e1%83%9a%e1%83%94%e1%83%93%e1%83%98-%e1%83%9e%e1%83%98%e1%83%a0%e1%83%a1%e1%83%90%e1%83%ae%e1%83%9d%e1%83%aa%e1%83%98"
+   },
+   {
+    "id": 30,
+    "name": "ფასდაკლება",
+    "slug": "fasdakleba"
+   }
+  ],
+  "brands": [],
+  "attributes": [],
+  "variations": [],
+  "is_in_stock": true,
+  "stock_availability": {
+   "text": "",
+   "class": "in-stock"
+  }
+ },
+ {
+  "id": 16770,
+  "name": "ლაქტაციის ბალიში",
+  "slug": "laktatsiis-balishi-16",
+  "type": "simple",
+  "permalink": "https://gravida.ge/product/laktatsiis-balishi-16/",
+  "sku": "63",
+  "on_sale": false,
+  "prices": {
+   "price": "6300",
+   "regular_price": "6300",
+   "sale_price": "6300",
+   "price_range": null,
+   "currency_code": "GEL",
+   "currency_symbol": "₾",
+   "currency_minor_unit": 2,
+   "currency_decimal_separator": ".",
+   "currency_thousand_separator": ",",
+   "currency_prefix": "₾",
+   "currency_suffix": ""
+  },
+  "categories": [
+   {
+    "id": 23,
+    "name": "ქალი",
+    "slug": "%e1%83%a5%e1%83%90%e1%83%9a%e1%83%98"
+   }
+  ],
+  "brands": [],
+  "attributes": [],
+  "variations": [],
+  "is_in_stock": true,
+  "stock_availability": {
+   "text": "",
+   "class": "in-stock"
+  }
+ },
+ {
+  "id": 16769,
+  "name": "ლაქტაციის ბალიში",
+  "slug": "laktatsiis-balishi-15",
+  "type": "simple",
+  "permalink": "https://gravida.ge/product/laktatsiis-balishi-15/",
+  "sku": "",
+  "on_sale": false,
+  "prices": {
+   "price": "6300",
+   "regular_price": "6300",
+   "sale_price": "6300",
+   "price_range": null,
+   "currency_code": "GEL",
+   "currency_symbol": "₾",
+   "currency_minor_unit": 2,
+   "currency_decimal_separator": ".",
+   "currency_thousand_separator": ",",
+   "currency_prefix": "₾",
+   "currency_suffix": ""
+  },
+  "categories": [
+   {
+    "id": 23,
+    "name": "ქალი",
+    "slug": "%e1%83%a5%e1%83%90%e1%83%9a%e1%83%98"
+   }
+  ],
+  "brands": [],
+  "attributes": [],
+  "variations": [],
+  "is_in_stock": true,
+  "stock_availability": {
+   "text": "",
+   "class": "in-stock"
+  }
+ },
+ {
+  "id": 16751,
+  "name": "რომპერი",
+  "slug": "romperi-6",
+  "type": "variable",
+  "permalink": "https://gravida.ge/product/romperi-6/",
+  "sku": "",
+  "on_sale": false,
+  "prices": {
+   "price": "2900",
+   "regular_price": "2900",
+   "sale_price": "2900",
+   "price_range": null,
+   "currency_code": "GEL",
+   "currency_symbol": "₾",
+   "currency_minor_unit": 2,
+   "currency_decimal_separator": ".",
+   "currency_thousand_separator": ",",
+   "currency_prefix": "₾",
+   "currency_suffix": ""
+  },
+  "categories": [
+   {
+    "id": 51,
+    "name": "რომპერი",
+    "slug": "%e1%83%a0%e1%83%9d%e1%83%9b%e1%83%9e%e1%83%94%e1%83%a0%e1%83%98"
+   }
+  ],
+  "brands": [],
+  "attributes": [
+   {
+    "id": 1,
+    "name": "ზომა",
+    "taxonomy": "pa_size",
+    "has_variations": true,
+    "terms": [
+     {
+      "id": 156,
+      "name": "0-3 თვე",
+      "slug": "0-3-months"
+     },
+     {
+      "id": 157,
+      "name": "3-6 თვე",
+      "slug": "3-6-months"
+     }
+    ]
+   }
+  ],
+  "variations": [
+   {
+    "id": 16752,
+    "attributes": [
+     {
+      "name": "ზომა",
+      "value": "0-3-months"
+     }
+    ]
+   },
+   {
+    "id": 16753,
+    "attributes": [
+     {
+      "name": "ზომა",
+      "value": "3-6-months"
+     }
+    ]
+   }
+  ],
+  "is_in_stock": true,
+  "stock_availability": {
+   "text": "",
+   "class": "in-stock"
+  }
+ }
+]

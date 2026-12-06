@@ -1,0 +1,766 @@
+[
+ {
+  "id": 8159,
+  "name": "Yves Saint Laurent &#8211; Libre L&#8217;Absolu Platine",
+  "type": "simple",
+  "permalink": "https://velfrance.ge/product/yves-saint-laurent-libre-labsolu-platine/",
+  "sku": "",
+  "on_sale": true,
+  "prices": {
+   "price": "58650",
+   "regular_price": "69000",
+   "sale_price": "58650",
+   "price_range": null,
+   "currency_code": "GEL",
+   "currency_symbol": "₾",
+   "currency_minor_unit": 2,
+   "currency_decimal_separator": ",",
+   "currency_thousand_separator": "",
+   "currency_prefix": "",
+   "currency_suffix": " ₾"
+  },
+  "categories": [
+   {
+    "id": 75,
+    "name": "ქალის სუნამოები"
+   }
+  ],
+  "brands": [],
+  "attributes": [
+   {
+    "id": 6,
+    "name": "ბრენდი",
+    "taxonomy": "pa_brands",
+    "has_variations": false,
+    "terms": [
+     {
+      "id": 108,
+      "name": "Yves Saint Laurent",
+      "slug": "yves-saint-laurent"
+     }
+    ]
+   },
+   {
+    "id": 7,
+    "name": "მოცულობა",
+    "taxonomy": "pa_capacity",
+    "has_variations": false,
+    "terms": [
+     {
+      "id": 102,
+      "name": "90ML",
+      "slug": "90ml"
+     }
+    ]
+   }
+  ],
+  "variations": [],
+  "is_in_stock": true,
+  "low_stock_remaining": null,
+  "is_purchasable": true
+ },
+ {
+  "id": 8157,
+  "name": "Kilian &#8211; Intoxicated",
+  "type": "simple",
+  "permalink": "https://velfrance.ge/product/kilian-intoxicated/",
+  "sku": "",
+  "on_sale": true,
+  "prices": {
+   "price": "84575",
+   "regular_price": "99500",
+   "sale_price": "84575",
+   "price_range": null,
+   "currency_code": "GEL",
+   "currency_symbol": "₾",
+   "currency_minor_unit": 2,
+   "currency_decimal_separator": ",",
+   "currency_thousand_separator": "",
+   "currency_prefix": "",
+   "currency_suffix": " ₾"
+  },
+  "categories": [
+   {
+    "id": 72,
+    "name": "კაცის სუნამოები"
+   },
+   {
+    "id": 76,
+    "name": "ნიშური სუნამოები"
+   },
+   {
+    "id": 75,
+    "name": "ქალის სუნამოები"
+   }
+  ],
+  "brands": [],
+  "attributes": [
+   {
+    "id": 6,
+    "name": "ბრენდი",
+    "taxonomy": "pa_brands",
+    "has_variations": false,
+    "terms": [
+     {
+      "id": 121,
+      "name": "Kilian",
+      "slug": "kilian"
+     }
+    ]
+   },
+   {
+    "id": 7,
+    "name": "მოცულობა",
+    "taxonomy": "pa_capacity",
+    "has_variations": false,
+    "terms": [
+     {
+      "id": 113,
+      "name": "50ML",
+      "slug": "50ml"
+     }
+    ]
+   }
+  ],
+  "variations": [],
+  "is_in_stock": true,
+  "low_stock_remaining": null,
+  "is_purchasable": true
+ },
+ {
+  "id": 8155,
+  "name": "Kilian &#8211; Back In Black",
+  "type": "simple",
+  "permalink": "https://velfrance.ge/product/kilian-back-in-black/",
+  "sku": "",
+  "on_sale": true,
+  "prices": {
+   "price": "84575",
+   "regular_price": "99500",
+   "sale_price": "84575",
+   "price_range": null,
+   "currency_code": "GEL",
+   "currency_symbol": "₾",
+   "currency_minor_unit": 2,
+   "currency_decimal_separator": ",",
+   "currency_thousand_separator": "",
+   "currency_prefix": "",
+   "currency_suffix": " ₾"
+  },
+  "categories": [
+   {
+    "id": 72,
+    "name": "კაცის სუნამოები"
+   },
+   {
+    "id": 76,
+    "name": "ნიშური სუნამოები"
+   },
+   {
+    "id": 75,
+    "name": "ქალის სუნამოები"
+   }
+  ],
+  "brands": [],
+  "attributes": [
+   {
+    "id": 6,
+    "name": "ბრენდი",
+    "taxonomy": "pa_brands",
+    "has_variations": false,
+    "terms": [
+     {
+      "id": 121,
+      "name": "Kilian",
+      "slug": "kilian"
+     }
+    ]
+   },
+   {
+    "id": 7,
+    "name": "მოცულობა",
+    "taxonomy": "pa_capacity",
+    "has_variations": false,
+    "terms": [
+     {
+      "id": 113,
+      "name": "50ML",
+      "slug": "50ml"
+     }
+    ]
+   }
+  ],
+  "variations": [],
+  "is_in_stock": true,
+  "low_stock_remaining": null,
+  "is_purchasable": true
+ },
+ {
+  "id": 8153,
+  "name": "Gucci &#8211; Flora Gorgeous Magnolia",
+  "type": "simple",
+  "permalink": "https://velfrance.ge/product/gucci-flora-gorgeous-magnolia/",
+  "sku": "",
+  "on_sale": true,
+  "prices": {
+   "price": "49130",
+   "regular_price": "57800",
+   "sale_price": "49130",
+   "price_range": null,
+   "currency_code": "GEL",
+   "currency_symbol": "₾",
+   "currency_minor_unit": 2,
+   "currency_decimal_separator": ",",
+   "currency_thousand_separator": "",
+   "currency_prefix": "",
+   "currency_suffix": " ₾"
+  },
+  "categories": [
+   {
+    "id": 75,
+    "name": "ქალის სუნამოები"
+   }
+  ],
+  "brands": [],
+  "attributes": [
+   {
+    "id": 6,
+    "name": "ბრენდი",
+    "taxonomy": "pa_brands",
+    "has_variations": false,
+    "terms": [
+     {
+      "id": 149,
+      "name": "Gucci",
+      "slug": "gucci"
+     }
+    ]
+   },
+   {
+    "id": 7,
+    "name": "მოცულობა",
+    "taxonomy": "pa_capacity",
+    "has_variations": false,
+    "terms": [
+     {
+      "id": 92,
+      "name": "100ML",
+      "slug": "100ml"
+     }
+    ]
+   }
+  ],
+  "variations": [],
+  "is_in_stock": true,
+  "low_stock_remaining": null,
+  "is_purchasable": true
+ },
+ {
+  "id": 8151,
+  "name": "Creed &#8211; Aventus Absolu",
+  "type": "simple",
+  "permalink": "https://velfrance.ge/product/creed-aventus-absolu/",
+  "sku": "",
+  "on_sale": true,
+  "prices": {
+   "price": "118150",
+   "regular_price": "139000",
+   "sale_price": "118150",
+   "price_range": null,
+   "currency_code": "GEL",
+   "currency_symbol": "₾",
+   "currency_minor_unit": 2,
+   "currency_decimal_separator": ",",
+   "currency_thousand_separator": "",
+   "currency_prefix": "",
+   "currency_suffix": " ₾"
+  },
+  "categories": [
+   {
+    "id": 72,
+    "name": "კაცის სუნამოები"
+   }
+  ],
+  "brands": [],
+  "attributes": [
+   {
+    "id": 6,
+    "name": "ბრენდი",
+    "taxonomy": "pa_brands",
+    "has_variations": false,
+    "terms": [
+     {
+      "id": 116,
+      "name": "Creed",
+      "slug": "creed"
+     }
+    ]
+   },
+   {
+    "id": 7,
+    "name": "მოცულობა",
+    "taxonomy": "pa_capacity",
+    "has_variations": false,
+    "terms": [
+     {
+      "id": 106,
+      "name": "75ML",
+      "slug": "75ml"
+     }
+    ]
+   }
+  ],
+  "variations": [],
+  "is_in_stock": true,
+  "low_stock_remaining": null,
+  "is_purchasable": true
+ },
+ {
+  "id": 8149,
+  "name": "Chanel &#8211; Coco Mademoiselle EDP",
+  "type": "simple",
+  "permalink": "https://velfrance.ge/product/chanel-coco-mademoiselle-edp/",
+  "sku": "",
+  "on_sale": true,
+  "prices": {
+   "price": "53465",
+   "regular_price": "62900",
+   "sale_price": "53465",
+   "price_range": null,
+   "currency_code": "GEL",
+   "currency_symbol": "₾",
+   "currency_minor_unit": 2,
+   "currency_decimal_separator": ",",
+   "currency_thousand_separator": "",
+   "currency_prefix": "",
+   "currency_suffix": " ₾"
+  },
+  "categories": [
+   {
+    "id": 75,
+    "name": "ქალის სუნამოები"
+   }
+  ],
+  "brands": [],
+  "attributes": [
+   {
+    "id": 6,
+    "name": "ბრენდი",
+    "taxonomy": "pa_brands",
+    "has_variations": false,
+    "terms": [
+     {
+      "id": 107,
+      "name": "Chanel",
+      "slug": "chanel"
+     }
+    ]
+   },
+   {
+    "id": 7,
+    "name": "მოცულობა",
+    "taxonomy": "pa_capacity",
+    "has_variations": false,
+    "terms": [
+     {
+      "id": 92,
+      "name": "100ML",
+      "slug": "100ml"
+     }
+    ]
+   }
+  ],
+  "variations": [],
+  "is_in_stock": true,
+  "low_stock_remaining": null,
+  "is_purchasable": true
+ },
+ {
+  "id": 8140,
+  "name": "Chanel &#8211; Chance Eau Splendide",
+  "type": "simple",
+  "permalink": "https://velfrance.ge/product/chanel-chance-eau-splendide/",
+  "sku": "",
+  "on_sale": true,
+  "prices": {
+   "price": "53975",
+   "regular_price": "63500",
+   "sale_price": "53975",
+   "price_range": null,
+   "currency_code": "GEL",
+   "currency_symbol": "₾",
+   "currency_minor_unit": 2,
+   "currency_decimal_separator": ",",
+   "currency_thousand_separator": "",
+   "currency_prefix": "",
+   "currency_suffix": " ₾"
+  },
+  "categories": [
+   {
+    "id": 75,
+    "name": "ქალის სუნამოები"
+   }
+  ],
+  "brands": [],
+  "attributes": [
+   {
+    "id": 6,
+    "name": "ბრენდი",
+    "taxonomy": "pa_brands",
+    "has_variations": false,
+    "terms": [
+     {
+      "id": 107,
+      "name": "Chanel",
+      "slug": "chanel"
+     }
+    ]
+   },
+   {
+    "id": 7,
+    "name": "მოცულობა",
+    "taxonomy": "pa_capacity",
+    "has_variations": false,
+    "terms": [
+     {
+      "id": 92,
+      "name": "100ML",
+      "slug": "100ml"
+     }
+    ]
+   }
+  ],
+  "variations": [],
+  "is_in_stock": true,
+  "low_stock_remaining": null,
+  "is_purchasable": true
+ },
+ {
+  "id": 7345,
+  "name": "სუნამო Le Labo – Santal 33",
+  "type": "simple",
+  "permalink": "https://velfrance.ge/product/le-labo-santal-33/",
+  "sku": "",
+  "on_sale": true,
+  "prices": {
+   "price": "63325",
+   "regular_price": "74500",
+   "sale_price": "63325",
+   "price_range": null,
+   "currency_code": "GEL",
+   "currency_symbol": "₾",
+   "currency_minor_unit": 2,
+   "currency_decimal_separator": ",",
+   "currency_thousand_separator": "",
+   "currency_prefix": "",
+   "currency_suffix": " ₾"
+  },
+  "categories": [
+   {
+    "id": 72,
+    "name": "კაცის სუნამოები"
+   },
+   {
+    "id": 76,
+    "name": "ნიშური სუნამოები"
+   },
+   {
+    "id": 75,
+    "name": "ქალის სუნამოები"
+   }
+  ],
+  "brands": [],
+  "attributes": [
+   {
+    "id": 6,
+    "name": "ბრენდი",
+    "taxonomy": "pa_brands",
+    "has_variations": false,
+    "terms": [
+     {
+      "id": 141,
+      "name": "Le Labo",
+      "slug": "le-labo"
+     }
+    ]
+   },
+   {
+    "id": 7,
+    "name": "მოცულობა",
+    "taxonomy": "pa_capacity",
+    "has_variations": false,
+    "terms": [
+     {
+      "id": 113,
+      "name": "50ML",
+      "slug": "50ml"
+     }
+    ]
+   }
+  ],
+  "variations": [],
+  "is_in_stock": true,
+  "low_stock_remaining": null,
+  "is_purchasable": true
+ },
+ {
+  "id": 7343,
+  "name": "Unisex Byredo – Vanille Antique",
+  "type": "simple",
+  "permalink": "https://velfrance.ge/product/byredo-vanille-antique/",
+  "sku": "",
+  "on_sale": true,
+  "prices": {
+   "price": "91800",
+   "regular_price": "108000",
+   "sale_price": "91800",
+   "price_range": null,
+   "currency_code": "GEL",
+   "currency_symbol": "₾",
+   "currency_minor_unit": 2,
+   "currency_decimal_separator": ",",
+   "currency_thousand_separator": "",
+   "currency_prefix": "",
+   "currency_suffix": " ₾"
+  },
+  "categories": [
+   {
+    "id": 72,
+    "name": "კაცის სუნამოები"
+   },
+   {
+    "id": 76,
+    "name": "ნიშური სუნამოები"
+   },
+   {
+    "id": 75,
+    "name": "ქალის სუნამოები"
+   }
+  ],
+  "brands": [],
+  "attributes": [
+   {
+    "id": 6,
+    "name": "ბრენდი",
+    "taxonomy": "pa_brands",
+    "has_variations": false,
+    "terms": [
+     {
+      "id": 129,
+      "name": "Byredo",
+      "slug": "byredo"
+     }
+    ]
+   },
+   {
+    "id": 7,
+    "name": "მოცულობა",
+    "taxonomy": "pa_capacity",
+    "has_variations": false,
+    "terms": [
+     {
+      "id": 92,
+      "name": "100ML",
+      "slug": "100ml"
+     }
+    ]
+   }
+  ],
+  "variations": [],
+  "is_in_stock": true,
+  "low_stock_remaining": null,
+  "is_purchasable": true
+ },
+ {
+  "id": 7340,
+  "name": "Bvlgari – Omnia Crystalline",
+  "type": "simple",
+  "permalink": "https://velfrance.ge/product/bvlgari-omnia-crystalline/",
+  "sku": "",
+  "on_sale": true,
+  "prices": {
+   "price": "38590",
+   "regular_price": "45400",
+   "sale_price": "38590",
+   "price_range": null,
+   "currency_code": "GEL",
+   "currency_symbol": "₾",
+   "currency_minor_unit": 2,
+   "currency_decimal_separator": ",",
+   "currency_thousand_separator": "",
+   "currency_prefix": "",
+   "currency_suffix": " ₾"
+  },
+  "categories": [
+   {
+    "id": 75,
+    "name": "ქალის სუნამოები"
+   }
+  ],
+  "brands": [],
+  "attributes": [
+   {
+    "id": 6,
+    "name": "ბრენდი",
+    "taxonomy": "pa_brands",
+    "has_variations": false,
+    "terms": [
+     {
+      "id": 140,
+      "name": "Bvlgari",
+      "slug": "bvlgari"
+     }
+    ]
+   },
+   {
+    "id": 7,
+    "name": "მოცულობა",
+    "taxonomy": "pa_capacity",
+    "has_variations": false,
+    "terms": [
+     {
+      "id": 99,
+      "name": "80ML",
+      "slug": "80ml"
+     }
+    ]
+   }
+  ],
+  "variations": [],
+  "is_in_stock": true,
+  "low_stock_remaining": null,
+  "is_purchasable": true
+ },
+ {
+  "id": 7338,
+  "name": "Bottega Veneta &#8211; XV Salvia Blu",
+  "type": "simple",
+  "permalink": "https://velfrance.ge/product/bottega-veneta-xv-salvia-blu/",
+  "sku": "",
+  "on_sale": true,
+  "prices": {
+   "price": "95965",
+   "regular_price": "112900",
+   "sale_price": "95965",
+   "price_range": null,
+   "currency_code": "GEL",
+   "currency_symbol": "₾",
+   "currency_minor_unit": 2,
+   "currency_decimal_separator": ",",
+   "currency_thousand_separator": "",
+   "currency_prefix": "",
+   "currency_suffix": " ₾"
+  },
+  "categories": [
+   {
+    "id": 72,
+    "name": "კაცის სუნამოები"
+   },
+   {
+    "id": 76,
+    "name": "ნიშური სუნამოები"
+   },
+   {
+    "id": 75,
+    "name": "ქალის სუნამოები"
+   }
+  ],
+  "brands": [],
+  "attributes": [
+   {
+    "id": 6,
+    "name": "ბრენდი",
+    "taxonomy": "pa_brands",
+    "has_variations": false,
+    "terms": [
+     {
+      "id": 126,
+      "name": "Bottega Veneta",
+      "slug": "bottega-veneta"
+     }
+    ]
+   },
+   {
+    "id": 7,
+    "name": "მოცულობა",
+    "taxonomy": "pa_capacity",
+    "has_variations": false,
+    "terms": [
+     {
+      "id": 92,
+      "name": "100ML",
+      "slug": "100ml"
+     }
+    ]
+   }
+  ],
+  "variations": [],
+  "is_in_stock": true,
+  "low_stock_remaining": null,
+  "is_purchasable": true
+ },
+ {
+  "id": 7336,
+  "name": "Bottega Veneta – VII Lilla",
+  "type": "simple",
+  "permalink": "https://velfrance.ge/product/bottega-veneta-vii-lilla/",
+  "sku": "",
+  "on_sale": true,
+  "prices": {
+   "price": "96390",
+   "regular_price": "113400",
+   "sale_price": "96390",
+   "price_range": null,
+   "currency_code": "GEL",
+   "currency_symbol": "₾",
+   "currency_minor_unit": 2,
+   "currency_decimal_separator": ",",
+   "currency_thousand_separator": "",
+   "currency_prefix": "",
+   "currency_suffix": " ₾"
+  },
+  "categories": [
+   {
+    "id": 76,
+    "name": "ნიშური სუნამოები"
+   },
+   {
+    "id": 75,
+    "name": "ქალის სუნამოები"
+   }
+  ],
+  "brands": [],
+  "attributes": [
+   {
+    "id": 6,
+    "name": "ბრენდი",
+    "taxonomy": "pa_brands",
+    "has_variations": false,
+    "terms": [
+     {
+      "id": 126,
+      "name": "Bottega Veneta",
+      "slug": "bottega-veneta"
+     }
+    ]
+   },
+   {
+    "id": 7,
+    "name": "მოცულობა",
+    "taxonomy": "pa_capacity",
+    "has_variations": false,
+    "terms": [
+     {
+      "id": 92,
+      "name": "100ML",
+      "slug": "100ml"
+     }
+    ]
+   }
+  ],
+  "variations": [],
+  "is_in_stock": true,
+  "low_stock_remaining": null,
+  "is_purchasable": true
+ }
+]

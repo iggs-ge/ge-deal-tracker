@@ -1,0 +1,836 @@
+[
+ {
+  "id": 50104,
+  "name": "Logitech G309 LIGHTSPEED Kamisato Ayaka Special Edition (Genshin Impact Edition)",
+  "type": "simple",
+  "permalink": "https://gamers.ge/product/logitech-g309-lightspeed-kamisato-ayaka-special-edition/",
+  "sku": "G50104",
+  "on_sale": false,
+  "prices": {
+   "price": "200",
+   "regular_price": "200",
+   "sale_price": "200",
+   "price_range": null,
+   "currency_code": "GEL",
+   "currency_symbol": "₾",
+   "currency_minor_unit": 0,
+   "currency_decimal_separator": ",",
+   "currency_thousand_separator": "",
+   "currency_prefix": "",
+   "currency_suffix": " ₾"
+  },
+  "categories": [
+   {
+    "id": 89,
+    "name": "მაუსი",
+    "slug": "mouse",
+    "link": "https://gamers.ge/category/accessories/mouse/"
+   },
+   {
+    "id": 82,
+    "name": "პერიფერია",
+    "slug": "accessories",
+    "link": "https://gamers.ge/category/accessories/"
+   }
+  ],
+  "brands": [
+   {
+    "id": 3917,
+    "name": "Logitech",
+    "slug": "logitech",
+    "link": "https://gamers.ge/brand/logitech/"
+   }
+  ],
+  "attributes": [
+   {
+    "id": 2,
+    "name": "ბრენდი",
+    "taxonomy": "pa_brand",
+    "has_variations": false,
+    "terms": [
+     {
+      "id": 236,
+      "name": "Logitech",
+      "slug": "logitech"
+     }
+    ]
+   },
+   {
+    "id": 18,
+    "name": "მდგომარეობა",
+    "taxonomy": "pa_condition",
+    "has_variations": false,
+    "terms": [
+     {
+      "id": 4702,
+      "name": "ახალი",
+      "slug": "new"
+     }
+    ]
+   },
+   {
+    "id": 1,
+    "name": "ფერი",
+    "taxonomy": "pa_color",
+    "has_variations": false,
+    "terms": [
+     {
+      "id": 149,
+      "name": "White",
+      "slug": "white"
+     }
+    ]
+   },
+   {
+    "id": 61,
+    "name": "დაკავშირების ტიპი",
+    "taxonomy": "pa_connection-type",
+    "has_variations": false,
+    "terms": [
+     {
+      "id": 5643,
+      "name": "Wireless",
+      "slug": "wireless"
+     }
+    ]
+   }
+  ],
+  "variations": [],
+  "is_in_stock": true,
+  "low_stock_remaining": null,
+  "stock_availability": {
+   "text": "",
+   "class": "in-stock"
+  }
+ },
+ {
+  "id": 50086,
+  "name": "Logitech G PRO X 2 LIGHTSPEED Black",
+  "type": "simple",
+  "permalink": "https://gamers.ge/product/logitech-g-pro-x-2-lightspeed-black-used/",
+  "sku": "G50086",
+  "on_sale": false,
+  "prices": {
+   "price": "450",
+   "regular_price": "450",
+   "sale_price": "450",
+   "price_range": null,
+   "currency_code": "GEL",
+   "currency_symbol": "₾",
+   "currency_minor_unit": 0,
+   "currency_decimal_separator": ",",
+   "currency_thousand_separator": "",
+   "currency_prefix": "",
+   "currency_suffix": " ₾"
+  },
+  "categories": [
+   {
+    "id": 6314,
+    "name": "გეიმინგ ჰედსეტი",
+    "slug": "gaming-headset",
+    "link": "https://gamers.ge/category/accessories/headset/gaming-headset/"
+   },
+   {
+    "id": 82,
+    "name": "პერიფერია",
+    "slug": "accessories",
+    "link": "https://gamers.ge/category/accessories/"
+   },
+   {
+    "id": 86,
+    "name": "ყურსასმენი",
+    "slug": "headset",
+    "link": "https://gamers.ge/category/accessories/headset/"
+   }
+  ],
+  "brands": [
+   {
+    "id": 3917,
+    "name": "Logitech",
+    "slug": "logitech",
+    "link": "https://gamers.ge/brand/logitech/"
+   }
+  ],
+  "attributes": [
+   {
+    "id": 2,
+    "name": "ბრენდი",
+    "taxonomy": "pa_brand",
+    "has_variations": false,
+    "terms": [
+     {
+      "id": 236,
+      "name": "Logitech",
+      "slug": "logitech"
+     }
+    ]
+   },
+   {
+    "id": 18,
+    "name": "მდგომარეობა",
+    "taxonomy": "pa_condition",
+    "has_variations": false,
+    "terms": [
+     {
+      "id": 4699,
+      "name": "მეორადი",
+      "slug": "used"
+     }
+    ]
+   },
+   {
+    "id": 1,
+    "name": "ფერი",
+    "taxonomy": "pa_color",
+    "has_variations": false,
+    "terms": [
+     {
+      "id": 24,
+      "name": "Black",
+      "slug": "black"
+     }
+    ]
+   },
+   {
+    "id": 75,
+    "name": "ყურსასმენის ტიპი",
+    "taxonomy": "pa_headphone-type",
+    "has_variations": false,
+    "terms": [
+     {
+      "id": 6411,
+      "name": "Over-ear",
+      "slug": "over-ear"
+     }
+    ]
+   },
+   {
+    "id": 61,
+    "name": "დაკავშირების ტიპი",
+    "taxonomy": "pa_connection-type",
+    "has_variations": false,
+    "terms": [
+     {
+      "id": 5644,
+      "name": "Bluetooth",
+      "slug": "bluetooth"
+     },
+     {
+      "id": 5642,
+      "name": "Wired",
+      "slug": "wired"
+     },
+     {
+      "id": 5643,
+      "name": "Wireless",
+      "slug": "wireless"
+     }
+    ]
+   },
+   {
+    "id": 72,
+    "name": "მიკროფონი",
+    "taxonomy": "pa_microphone",
+    "has_variations": false,
+    "terms": [
+     {
+      "id": 6394,
+      "name": "Yes",
+      "slug": "yes"
+     }
+    ]
+   },
+   {
+    "id": 60,
+    "name": "აუდიო ინტერფეისი",
+    "taxonomy": "pa_audio-connector",
+    "has_variations": false,
+    "terms": [
+     {
+      "id": 5640,
+      "name": "3.5mm Jack",
+      "slug": "3-5mm-jack"
+     }
+    ]
+   }
+  ],
+  "variations": [],
+  "is_in_stock": true,
+  "low_stock_remaining": null,
+  "stock_availability": {
+   "text": "",
+   "class": "in-stock"
+  }
+ },
+ {
+  "id": 50071,
+  "name": "MSI Radeon RX 5500 XT GAMING 8G",
+  "type": "simple",
+  "permalink": "https://gamers.ge/product/msi-radeon-rx-5500-xt-gaming-8g/",
+  "sku": "G50071",
+  "on_sale": false,
+  "prices": {
+   "price": "600",
+   "regular_price": "600",
+   "sale_price": "600",
+   "price_range": null,
+   "currency_code": "GEL",
+   "currency_symbol": "₾",
+   "currency_minor_unit": 0,
+   "currency_decimal_separator": ",",
+   "currency_thousand_separator": "",
+   "currency_prefix": "",
+   "currency_suffix": " ₾"
+  },
+  "categories": [
+   {
+    "id": 97,
+    "name": "ვიდეო ბარათი",
+    "slug": "gpu",
+    "link": "https://gamers.ge/category/pc-parts/gpu/"
+   },
+   {
+    "id": 81,
+    "name": "ნაწილები",
+    "slug": "pc-parts",
+    "link": "https://gamers.ge/category/pc-parts/"
+   }
+  ],
+  "brands": [
+   {
+    "id": 3947,
+    "name": "MSI",
+    "slug": "msi",
+    "link": "https://gamers.ge/brand/msi/"
+   }
+  ],
+  "attributes": [
+   {
+    "id": 2,
+    "name": "ბრენდი",
+    "taxonomy": "pa_brand",
+    "has_variations": false,
+    "terms": [
+     {
+      "id": 237,
+      "name": "MSI",
+      "slug": "msi"
+     }
+    ]
+   },
+   {
+    "id": 1,
+    "name": "ფერი",
+    "taxonomy": "pa_color",
+    "has_variations": false,
+    "terms": [
+     {
+      "id": 24,
+      "name": "Black",
+      "slug": "black"
+     }
+    ]
+   },
+   {
+    "id": 18,
+    "name": "მდგომარეობა",
+    "taxonomy": "pa_condition",
+    "has_variations": false,
+    "terms": [
+     {
+      "id": 4699,
+      "name": "მეორადი",
+      "slug": "used"
+     }
+    ]
+   },
+   {
+    "id": 13,
+    "name": "ვიდეო ბარათი",
+    "taxonomy": "pa_gpu",
+    "has_variations": false,
+    "terms": [
+     {
+      "id": 168,
+      "name": "AMD",
+      "slug": "amd"
+     }
+    ]
+   },
+   {
+    "id": 41,
+    "name": "ინტერფეისი (GPU)",
+    "taxonomy": "pa_gpu-interface",
+    "has_variations": false,
+    "terms": [
+     {
+      "id": 5552,
+      "name": "PCIe 4.0",
+      "slug": "pcie-4-0"
+     }
+    ]
+   },
+   {
+    "id": 38,
+    "name": "მოდელი",
+    "taxonomy": "pa_gpu-model",
+    "has_variations": false,
+    "terms": [
+     {
+      "id": 6783,
+      "name": "RX 5500 XT",
+      "slug": "rx-5500-xt"
+     }
+    ]
+   },
+   {
+    "id": 22,
+    "name": "კვების სიმძლავრე",
+    "taxonomy": "pa_psu-wattage",
+    "has_variations": false,
+    "terms": [
+     {
+      "id": 5364,
+      "name": "450W",
+      "slug": "450w"
+     }
+    ]
+   },
+   {
+    "id": 39,
+    "name": "ვიდეო მეხსიერება",
+    "taxonomy": "pa_vram",
+    "has_variations": false,
+    "terms": [
+     {
+      "id": 5540,
+      "name": "8GB",
+      "slug": "8gb"
+     }
+    ]
+   },
+   {
+    "id": 40,
+    "name": "ვიდეო ბარათის მეხსიერების ტიპი",
+    "taxonomy": "pa_vram-type",
+    "has_variations": false,
+    "terms": [
+     {
+      "id": 5548,
+      "name": "GDDR6",
+      "slug": "gddr6"
+     }
+    ]
+   },
+   {
+    "id": 58,
+    "name": "Video Output",
+    "taxonomy": "pa_video-output",
+    "has_variations": false,
+    "terms": [
+     {
+      "id": 5628,
+      "name": "DisplayPort",
+      "slug": "displayport"
+     },
+     {
+      "id": 5627,
+      "name": "HDMI",
+      "slug": "hdmi"
+     }
+    ]
+   },
+   {
+    "id": 42,
+    "name": "ვიდეო ბარათის სიგრძე",
+    "taxonomy": "pa_gpu-length",
+    "has_variations": false,
+    "terms": [
+     {
+      "id": 5554,
+      "name": "under 250mm",
+      "slug": "under-250mm"
+     }
+    ]
+   },
+   {
+    "id": 16,
+    "name": "განათება",
+    "taxonomy": "pa_illumination",
+    "has_variations": false,
+    "terms": [
+     {
+      "id": 308,
+      "name": "RGB",
+      "slug": "rgb"
+     }
+    ]
+   }
+  ],
+  "variations": [],
+  "is_in_stock": true,
+  "low_stock_remaining": null,
+  "stock_availability": {
+   "text": "",
+   "class": "in-stock"
+  }
+ },
+ {
+  "id": 50049,
+  "name": "ASUS PRIME B760-PLUS D4",
+  "type": "simple",
+  "permalink": "https://gamers.ge/product/asus-prime-b760-plus-d4/",
+  "sku": "G50049",
+  "on_sale": false,
+  "prices": {
+   "price": "450",
+   "regular_price": "450",
+   "sale_price": "450",
+   "price_range": null,
+   "currency_code": "GEL",
+   "currency_symbol": "₾",
+   "currency_minor_unit": 0,
+   "currency_decimal_separator": ",",
+   "currency_thousand_separator": "",
+   "currency_prefix": "",
+   "currency_suffix": " ₾"
+  },
+  "categories": [
+   {
+    "id": 101,
+    "name": "დედაპლატა",
+    "slug": "motherboard",
+    "link": "https://gamers.ge/category/pc-parts/motherboard/"
+   },
+   {
+    "id": 81,
+    "name": "ნაწილები",
+    "slug": "pc-parts",
+    "link": "https://gamers.ge/category/pc-parts/"
+   }
+  ],
+  "brands": [
+   {
+    "id": 3920,
+    "name": "ASUS",
+    "slug": "asus",
+    "link": "https://gamers.ge/brand/asus/"
+   }
+  ],
+  "attributes": [
+   {
+    "id": 2,
+    "name": "ბრენდი",
+    "taxonomy": "pa_brand",
+    "has_variations": false,
+    "terms": [
+     {
+      "id": 203,
+      "name": "Asus",
+      "slug": "asus"
+     }
+    ]
+   },
+   {
+    "id": 18,
+    "name": "მდგომარეობა",
+    "taxonomy": "pa_condition",
+    "has_variations": false,
+    "terms": [
+     {
+      "id": 4702,
+      "name": "ახალი",
+      "slug": "new"
+     }
+    ]
+   },
+   {
+    "id": 1,
+    "name": "ფერი",
+    "taxonomy": "pa_color",
+    "has_variations": false,
+    "terms": [
+     {
+      "id": 24,
+      "name": "Black",
+      "slug": "black"
+     }
+    ]
+   },
+   {
+    "id": 27,
+    "name": "ჩიპსეტი",
+    "taxonomy": "pa_chipset",
+    "has_variations": false,
+    "terms": [
+     {
+      "id": 5446,
+      "name": "B760",
+      "slug": "b760"
+     }
+    ]
+   },
+   {
+    "id": 4,
+    "name": "სოკეტი",
+    "taxonomy": "pa_socket",
+    "has_variations": false,
+    "terms": [
+     {
+      "id": 111,
+      "name": "LGA 1700",
+      "slug": "lga-1700"
+     }
+    ]
+   },
+   {
+    "id": 6,
+    "name": "ოპერატიულის ტიპი",
+    "taxonomy": "pa_memory-type",
+    "has_variations": false,
+    "terms": [
+     {
+      "id": 123,
+      "name": "DDR4",
+      "slug": "ddr4"
+     }
+    ]
+   },
+   {
+    "id": 19,
+    "name": "დედადაფის ფორმ-ფაქტორი",
+    "taxonomy": "pa_form-factor",
+    "has_variations": false,
+    "terms": [
+     {
+      "id": 5351,
+      "name": "ATX",
+      "slug": "atx"
+     }
+    ]
+   },
+   {
+    "id": 30,
+    "name": "M.2 სლოტები",
+    "taxonomy": "pa_m2-slots",
+    "has_variations": false,
+    "terms": [
+     {
+      "id": 5479,
+      "name": "3",
+      "slug": "3"
+     }
+    ]
+   },
+   {
+    "id": 29,
+    "name": "მაქს. მეხსიერება",
+    "taxonomy": "pa_max-memory",
+    "has_variations": false,
+    "terms": [
+     {
+      "id": 5473,
+      "name": "128GB",
+      "slug": "128gb"
+     }
+    ]
+   },
+   {
+    "id": 28,
+    "name": "მეხსიერების სლოტები",
+    "taxonomy": "pa_memory-slots",
+    "has_variations": false,
+    "terms": [
+     {
+      "id": 5469,
+      "name": "4",
+      "slug": "4"
+     }
+    ]
+   },
+   {
+    "id": 31,
+    "name": "SATA პორტები",
+    "taxonomy": "pa_sata-ports",
+    "has_variations": false,
+    "terms": [
+     {
+      "id": 5483,
+      "name": "4",
+      "slug": "4"
+     }
+    ]
+   },
+   {
+    "id": 32,
+    "name": "Wi-Fi",
+    "taxonomy": "pa_wifi",
+    "has_variations": false,
+    "terms": [
+     {
+      "id": 5487,
+      "name": "No",
+      "slug": "no"
+     }
+    ]
+   }
+  ],
+  "variations": [],
+  "is_in_stock": true,
+  "low_stock_remaining": null,
+  "stock_availability": {
+   "text": "",
+   "class": "in-stock"
+  }
+ },
+ {
+  "id": 50032,
+  "name": "TEAMGROUP T-Force Vulcan Z 32GB (2x16GB) DDR4 3200MT/s CL16 Black",
+  "type": "simple",
+  "permalink": "https://gamers.ge/product/teamgroup-t-force-vulcan-z-32gb-2x16gb-ddr4-3200-cl16/",
+  "sku": "G50032",
+  "on_sale": false,
+  "prices": {
+   "price": "700",
+   "regular_price": "700",
+   "sale_price": "700",
+   "price_range": null,
+   "currency_code": "GEL",
+   "currency_symbol": "₾",
+   "currency_minor_unit": 0,
+   "currency_decimal_separator": ",",
+   "currency_thousand_separator": "",
+   "currency_prefix": "",
+   "currency_suffix": " ₾"
+  },
+  "categories": [
+   {
+    "id": 98,
+    "name": "ოპერატიული (RAM)",
+    "slug": "ram",
+    "link": "https://gamers.ge/category/pc-parts/ram/"
+   }
+  ],
+  "brands": [
+   {
+    "id": 3943,
+    "name": "TeamGroup",
+    "slug": "teamgroup",
+    "link": "https://gamers.ge/brand/teamgroup/"
+   }
+  ],
+  "attributes": [
+   {
+    "id": 2,
+    "name": "ბრენდი",
+    "taxonomy": "pa_brand",
+    "has_variations": false,
+    "terms": [
+     {
+      "id": 732,
+      "name": "TEAMGROUP",
+      "slug": "teamgroup"
+     }
+    ]
+   },
+   {
+    "id": 18,
+    "name": "მდგომარეობა",
+    "taxonomy": "pa_condition",
+    "has_variations": false,
+    "terms": [
+     {
+      "id": 4699,
+      "name": "მეორადი",
+      "slug": "used"
+     }
+    ]
+   },
+   {
+    "id": 1,
+    "name": "ფერი",
+    "taxonomy": "pa_color",
+    "has_variations": false,
+    "terms": [
+     {
+      "id": 24,
+      "name": "Black",
+      "slug": "black"
+     }
+    ]
+   },
+   {
+    "id": 6,
+    "name": "ოპერატიულის ტიპი",
+    "taxonomy": "pa_memory-type",
+    "has_variations": false,
+    "terms": [
+     {
+      "id": 123,
+      "name": "DDR4",
+      "slug": "ddr4"
+     }
+    ]
+   },
+   {
+    "id": 33,
+    "name": "ოპერატიულის მოცულობა",
+    "taxonomy": "pa_ram-capacity",
+    "has_variations": false,
+    "terms": [
+     {
+      "id": 5491,
+      "name": "32GB",
+      "slug": "32gb"
+     }
+    ]
+   },
+   {
+    "id": 36,
+    "name": "ოპერატიულის ფორმ-ფაქტორი",
+    "taxonomy": "pa_ram-form-factor",
+    "has_variations": false,
+    "terms": [
+     {
+      "id": 5515,
+      "name": "DIMM",
+      "slug": "dimm"
+     }
+    ]
+   },
+   {
+    "id": 35,
+    "name": "ოპერატიულის მოდულების რაოდენობა",
+    "taxonomy": "pa_ram-modules",
+    "has_variations": false,
+    "terms": [
+     {
+      "id": 5513,
+      "name": "2",
+      "slug": "2"
+     }
+    ]
+   },
+   {
+    "id": 34,
+    "name": "ოპერატიულის სიხშირე",
+    "taxonomy": "pa_ram-speed",
+    "has_variations": false,
+    "terms": [
+     {
+      "id": 5677,
+      "name": "3200MHz",
+      "slug": "3200mhz"
+     }
+    ]
+   }
+  ],
+  "variations": [],
+  "is_in_stock": true,
+  "low_stock_remaining": null,
+  "stock_availability": {
+   "text": "",
+   "class": "in-stock"
+  }
+ }
+]

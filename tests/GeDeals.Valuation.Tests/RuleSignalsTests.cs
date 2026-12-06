@@ -110,7 +110,7 @@ public class RuleSignalsTests
         Assert.NotNull(Test(RuleSignal.MaxDaysOnMarket, 30, daysOnMarket: 30));
         Assert.Null(Test(RuleSignal.MaxDaysOnMarket, 30, daysOnMarket: 30.1m));
         Assert.Null(Test(RuleSignal.MaxDaysOnMarket, 30));
-        Assert.Equal("About 1,700 GEL stay after costs", Test(RuleSignal.MinNetProfitGel, 1700, valuation: Valued)!.Text);
+        Assert.Equal("About 1,700 GEL stays after your costs", Test(RuleSignal.MinNetProfitGel, 1700, valuation: Valued)!.Text);
         Assert.Null(Test(RuleSignal.MinNetProfitGel, 1701, valuation: Valued));
         Assert.Null(Test(RuleSignal.MinNetProfitGel, 0));
         Assert.Equal("Private seller", Test(RuleSignal.SellerType, null, seller: SellerType.Private)!.Text);

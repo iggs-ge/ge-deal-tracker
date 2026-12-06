@@ -1,0 +1,865 @@
+[
+ {
+  "id": 3665,
+  "name": "Motor Oil Rolf 5W &#8211; 40",
+  "slug": "motor-oil-rolf-5w-40",
+  "type": "variable",
+  "permalink": "https://otogeorgia.ge/ka/shop/oil/rolf/motor-oil-rolf-5w-40/",
+  "sku": "",
+  "on_sale": true,
+  "prices": {
+   "price": "2000",
+   "regular_price": "4000",
+   "sale_price": "2000",
+   "price_range": {
+    "min_amount": "2000",
+    "max_amount": "7000"
+   },
+   "currency_code": "GEL",
+   "currency_symbol": "₾",
+   "currency_minor_unit": 2,
+   "currency_decimal_separator": ",",
+   "currency_thousand_separator": "",
+   "currency_prefix": "",
+   "currency_suffix": " ₾"
+  },
+  "categories": [
+   {
+    "id": 172,
+    "name": "Oil",
+    "slug": "oil",
+    "link": "https://otogeorgia.ge/ka/product-category/oil/"
+   },
+   {
+    "id": 180,
+    "name": "Rolf",
+    "slug": "rolf",
+    "link": "https://otogeorgia.ge/ka/product-category/oil/rolf/"
+   }
+  ],
+  "brands": [
+   {
+    "id": 179,
+    "name": "Rolf",
+    "slug": "rolf",
+    "link": "https://otogeorgia.ge/ka/brand/rolf/"
+   }
+  ],
+  "attributes": [
+   {
+    "id": 0,
+    "name": "litre",
+    "taxonomy": null,
+    "has_variations": true,
+    "terms": [
+     {
+      "id": 0,
+      "name": "1 L",
+      "slug": "1 L",
+      "default": false
+     },
+     {
+      "id": 0,
+      "name": "4 L",
+      "slug": "4 L",
+      "default": true
+     }
+    ]
+   }
+  ],
+  "is_in_stock": true
+ },
+ {
+  "id": 3662,
+  "name": "Motor Oil Rolf 5W &#8211; 30",
+  "slug": "motor-oil-rolf-5w-30",
+  "type": "variable",
+  "permalink": "https://otogeorgia.ge/ka/shop/oil/rolf/motor-oil-rolf-5w-30/",
+  "sku": "",
+  "on_sale": true,
+  "prices": {
+   "price": "2000",
+   "regular_price": "4000",
+   "sale_price": "2000",
+   "price_range": {
+    "min_amount": "2000",
+    "max_amount": "7000"
+   },
+   "currency_code": "GEL",
+   "currency_symbol": "₾",
+   "currency_minor_unit": 2,
+   "currency_decimal_separator": ",",
+   "currency_thousand_separator": "",
+   "currency_prefix": "",
+   "currency_suffix": " ₾"
+  },
+  "categories": [
+   {
+    "id": 172,
+    "name": "Oil",
+    "slug": "oil",
+    "link": "https://otogeorgia.ge/ka/product-category/oil/"
+   },
+   {
+    "id": 180,
+    "name": "Rolf",
+    "slug": "rolf",
+    "link": "https://otogeorgia.ge/ka/product-category/oil/rolf/"
+   }
+  ],
+  "brands": [
+   {
+    "id": 179,
+    "name": "Rolf",
+    "slug": "rolf",
+    "link": "https://otogeorgia.ge/ka/brand/rolf/"
+   }
+  ],
+  "attributes": [
+   {
+    "id": 0,
+    "name": "litre",
+    "taxonomy": null,
+    "has_variations": true,
+    "terms": [
+     {
+      "id": 0,
+      "name": "1 L",
+      "slug": "1 L",
+      "default": false
+     },
+     {
+      "id": 0,
+      "name": "4 L",
+      "slug": "4 L",
+      "default": true
+     }
+    ]
+   }
+  ],
+  "is_in_stock": true
+ },
+ {
+  "id": 3653,
+  "name": "Motor Oil Rolf 10W &#8211; 40",
+  "slug": "motor-oil-rolf-10w-40",
+  "type": "variable",
+  "permalink": "https://otogeorgia.ge/ka/shop/oil/rolf/motor-oil-rolf-10w-40/",
+  "sku": "",
+  "on_sale": true,
+  "prices": {
+   "price": "1250",
+   "regular_price": "2500",
+   "sale_price": "1250",
+   "price_range": {
+    "min_amount": "1250",
+    "max_amount": "4000"
+   },
+   "currency_code": "GEL",
+   "currency_symbol": "₾",
+   "currency_minor_unit": 2,
+   "currency_decimal_separator": ",",
+   "currency_thousand_separator": "",
+   "currency_prefix": "",
+   "currency_suffix": " ₾"
+  },
+  "categories": [
+   {
+    "id": 172,
+    "name": "Oil",
+    "slug": "oil",
+    "link": "https://otogeorgia.ge/ka/product-category/oil/"
+   },
+   {
+    "id": 180,
+    "name": "Rolf",
+    "slug": "rolf",
+    "link": "https://otogeorgia.ge/ka/product-category/oil/rolf/"
+   }
+  ],
+  "brands": [
+   {
+    "id": 179,
+    "name": "Rolf",
+    "slug": "rolf",
+    "link": "https://otogeorgia.ge/ka/brand/rolf/"
+   }
+  ],
+  "attributes": [
+   {
+    "id": 0,
+    "name": "litre",
+    "taxonomy": null,
+    "has_variations": true,
+    "terms": [
+     {
+      "id": 0,
+      "name": "1 L",
+      "slug": "1 L"
+     },
+     {
+      "id": 0,
+      "name": "4 L",
+      "slug": "4 L"
+     }
+    ]
+   }
+  ],
+  "is_in_stock": true
+ },
+ {
+  "id": 2989,
+  "name": "Accumulator AKBAT 75 12V 75Ah 640A (EN)",
+  "slug": "accumulator-akbat-75-12v-75ah-640a-en",
+  "type": "variable",
+  "permalink": "https://otogeorgia.ge/ka/shop/accumulators/74-75-ah/accumulator-akbat-75-12v-75ah-640a-en/",
+  "sku": "AKBAT75",
+  "on_sale": true,
+  "prices": {
+   "price": "19500",
+   "regular_price": "21500",
+   "sale_price": "19500",
+   "price_range": null,
+   "currency_code": "GEL",
+   "currency_symbol": "₾",
+   "currency_minor_unit": 2,
+   "currency_decimal_separator": ",",
+   "currency_thousand_separator": "",
+   "currency_prefix": "",
+   "currency_suffix": " ₾"
+  },
+  "categories": [
+   {
+    "id": 136,
+    "name": "74/75 Ah",
+    "slug": "74-75-ah",
+    "link": "https://otogeorgia.ge/ka/product-category/accumulators/74-75-ah/"
+   },
+   {
+    "id": 87,
+    "name": "Accumulators",
+    "slug": "accumulators",
+    "link": "https://otogeorgia.ge/ka/product-category/accumulators/"
+   },
+   {
+    "id": 96,
+    "name": "AKBAT",
+    "slug": "akbat",
+    "link": "https://otogeorgia.ge/ka/product-category/accumulators/akbat/"
+   }
+  ],
+  "brands": [
+   {
+    "id": 183,
+    "name": "Akbat",
+    "slug": "akbat",
+    "link": "https://otogeorgia.ge/ka/brand/akbat/"
+   }
+  ],
+  "attributes": [
+   {
+    "id": 4,
+    "name": "Ah",
+    "taxonomy": "pa_ah",
+    "has_variations": false,
+    "terms": [
+     {
+      "id": 107,
+      "name": "75 Ah",
+      "slug": "75-ah"
+     }
+    ]
+   },
+   {
+    "id": 3,
+    "name": "brands",
+    "taxonomy": "pa_brands",
+    "has_variations": false,
+    "terms": [
+     {
+      "id": 109,
+      "name": "Akbat",
+      "slug": "akbat"
+     }
+    ]
+   },
+   {
+    "id": 0,
+    "name": "price whith change",
+    "taxonomy": null,
+    "has_variations": true,
+    "terms": [
+     {
+      "id": 0,
+      "name": "No change",
+      "slug": "No change"
+     },
+     {
+      "id": 0,
+      "name": "change Old",
+      "slug": "change Old"
+     }
+    ]
+   }
+  ],
+  "is_in_stock": true
+ },
+ {
+  "id": 4216,
+  "name": "Polo Expert 110 A/H  870a",
+  "slug": "polo-expert-100-a-h-870a",
+  "type": "variable",
+  "permalink": "https://otogeorgia.ge/ka/shop/accumulators/100-110-ah/polo-expert-100-a-h-870a/",
+  "sku": "",
+  "on_sale": false,
+  "prices": {
+   "price": "50000",
+   "regular_price": "50000",
+   "sale_price": "50000",
+   "price_range": {
+    "min_amount": "50000",
+    "max_amount": "56800"
+   },
+   "currency_code": "GEL",
+   "currency_symbol": "₾",
+   "currency_minor_unit": 2,
+   "currency_decimal_separator": ",",
+   "currency_thousand_separator": "",
+   "currency_prefix": "",
+   "currency_suffix": " ₾"
+  },
+  "categories": [
+   {
+    "id": 137,
+    "name": "100/110 Ah",
+    "slug": "100-110-ah",
+    "link": "https://otogeorgia.ge/ka/product-category/accumulators/100-110-ah/"
+   },
+   {
+    "id": 87,
+    "name": "Accumulators",
+    "slug": "accumulators",
+    "link": "https://otogeorgia.ge/ka/product-category/accumulators/"
+   },
+   {
+    "id": 173,
+    "name": "Polo",
+    "slug": "polo",
+    "link": "https://otogeorgia.ge/ka/product-category/oil/polo/"
+   }
+  ],
+  "brands": [
+   {
+    "id": 176,
+    "name": "Polo",
+    "slug": "polo",
+    "link": "https://otogeorgia.ge/ka/brand/polo/"
+   }
+  ],
+  "attributes": [
+   {
+    "id": 4,
+    "name": "Ah",
+    "taxonomy": "pa_ah",
+    "has_variations": false,
+    "terms": [
+     {
+      "id": 132,
+      "name": "110 Ah",
+      "slug": "110-ah"
+     }
+    ]
+   },
+   {
+    "id": 0,
+    "name": "price with change",
+    "taxonomy": null,
+    "has_variations": true,
+    "terms": [
+     {
+      "id": 0,
+      "name": "old change",
+      "slug": "old change"
+     },
+     {
+      "id": 0,
+      "name": "no change",
+      "slug": "no change"
+     }
+    ]
+   },
+   {
+    "id": 3,
+    "name": "brands",
+    "taxonomy": "pa_brands",
+    "has_variations": false,
+    "terms": [
+     {
+      "id": 182,
+      "name": "Polo",
+      "slug": "polo"
+     }
+    ]
+   }
+  ],
+  "is_in_stock": true
+ },
+ {
+  "id": 4211,
+  "name": "Polo Expert 70 A/H  630a",
+  "slug": "polo-expert-70-a-h-630a",
+  "type": "variable",
+  "permalink": "https://otogeorgia.ge/ka/shop/accumulators/70-ah/polo-expert-70-a-h-630a/",
+  "sku": "",
+  "on_sale": false,
+  "prices": {
+   "price": "37500",
+   "regular_price": "37500",
+   "sale_price": "37500",
+   "price_range": {
+    "min_amount": "37500",
+    "max_amount": "40500"
+   },
+   "currency_code": "GEL",
+   "currency_symbol": "₾",
+   "currency_minor_unit": 2,
+   "currency_decimal_separator": ",",
+   "currency_thousand_separator": "",
+   "currency_prefix": "",
+   "currency_suffix": " ₾"
+  },
+  "categories": [
+   {
+    "id": 145,
+    "name": "70 Ah",
+    "slug": "70-ah",
+    "link": "https://otogeorgia.ge/ka/product-category/accumulators/70-ah/"
+   },
+   {
+    "id": 87,
+    "name": "Accumulators",
+    "slug": "accumulators",
+    "link": "https://otogeorgia.ge/ka/product-category/accumulators/"
+   },
+   {
+    "id": 173,
+    "name": "Polo",
+    "slug": "polo",
+    "link": "https://otogeorgia.ge/ka/product-category/oil/polo/"
+   }
+  ],
+  "brands": [
+   {
+    "id": 176,
+    "name": "Polo",
+    "slug": "polo",
+    "link": "https://otogeorgia.ge/ka/brand/polo/"
+   }
+  ],
+  "attributes": [
+   {
+    "id": 4,
+    "name": "Ah",
+    "taxonomy": "pa_ah",
+    "has_variations": false,
+    "terms": [
+     {
+      "id": 106,
+      "name": "70 ah",
+      "slug": "70-ah"
+     }
+    ]
+   },
+   {
+    "id": 0,
+    "name": "price with change",
+    "taxonomy": null,
+    "has_variations": true,
+    "terms": [
+     {
+      "id": 0,
+      "name": "old change",
+      "slug": "old change"
+     },
+     {
+      "id": 0,
+      "name": "no change",
+      "slug": "no change"
+     }
+    ]
+   },
+   {
+    "id": 3,
+    "name": "brands",
+    "taxonomy": "pa_brands",
+    "has_variations": false,
+    "terms": [
+     {
+      "id": 182,
+      "name": "Polo",
+      "slug": "polo"
+     }
+    ]
+   }
+  ],
+  "is_in_stock": true
+ },
+ {
+  "id": 3853,
+  "name": "Polo Expert 190 A/H 1200 a",
+  "slug": "polo-expert-1200a",
+  "type": "variable",
+  "permalink": "https://otogeorgia.ge/ka/shop/accumulators/190-ah/polo-expert-1200a/",
+  "sku": "",
+  "on_sale": false,
+  "prices": {
+   "price": "97500",
+   "regular_price": "97500",
+   "sale_price": "97500",
+   "price_range": {
+    "min_amount": "97500",
+    "max_amount": "107500"
+   },
+   "currency_code": "GEL",
+   "currency_symbol": "₾",
+   "currency_minor_unit": 2,
+   "currency_decimal_separator": ",",
+   "currency_thousand_separator": "",
+   "currency_prefix": "",
+   "currency_suffix": " ₾"
+  },
+  "categories": [
+   {
+    "id": 146,
+    "name": "190 Ah",
+    "slug": "190-ah",
+    "link": "https://otogeorgia.ge/ka/product-category/accumulators/190-ah/"
+   },
+   {
+    "id": 87,
+    "name": "Accumulators",
+    "slug": "accumulators",
+    "link": "https://otogeorgia.ge/ka/product-category/accumulators/"
+   },
+   {
+    "id": 173,
+    "name": "Polo",
+    "slug": "polo",
+    "link": "https://otogeorgia.ge/ka/product-category/oil/polo/"
+   }
+  ],
+  "brands": [
+   {
+    "id": 176,
+    "name": "Polo",
+    "slug": "polo",
+    "link": "https://otogeorgia.ge/ka/brand/polo/"
+   }
+  ],
+  "attributes": [
+   {
+    "id": 4,
+    "name": "Ah",
+    "taxonomy": "pa_ah",
+    "has_variations": false,
+    "terms": [
+     {
+      "id": 126,
+      "name": "190 Ah",
+      "slug": "190-ah"
+     }
+    ]
+   },
+   {
+    "id": 0,
+    "name": "price with change",
+    "taxonomy": null,
+    "has_variations": true,
+    "terms": [
+     {
+      "id": 0,
+      "name": "old change",
+      "slug": "old change"
+     },
+     {
+      "id": 0,
+      "name": "no change",
+      "slug": "no change"
+     }
+    ]
+   },
+   {
+    "id": 3,
+    "name": "brands",
+    "taxonomy": "pa_brands",
+    "has_variations": false,
+    "terms": [
+     {
+      "id": 182,
+      "name": "Polo",
+      "slug": "polo"
+     }
+    ]
+   }
+  ],
+  "is_in_stock": true
+ },
+ {
+  "id": 3856,
+  "name": "Polo Expert 100 A/H 800 a R+",
+  "slug": "polo-expert-800-a",
+  "type": "variable",
+  "permalink": "https://otogeorgia.ge/ka/shop/accumulators/100-110-ah/polo-expert-800-a/",
+  "sku": "",
+  "on_sale": false,
+  "prices": {
+   "price": "52500",
+   "regular_price": "52500",
+   "sale_price": "52500",
+   "price_range": {
+    "min_amount": "52500",
+    "max_amount": "56500"
+   },
+   "currency_code": "GEL",
+   "currency_symbol": "₾",
+   "currency_minor_unit": 2,
+   "currency_decimal_separator": ",",
+   "currency_thousand_separator": "",
+   "currency_prefix": "",
+   "currency_suffix": " ₾"
+  },
+  "categories": [
+   {
+    "id": 137,
+    "name": "100/110 Ah",
+    "slug": "100-110-ah",
+    "link": "https://otogeorgia.ge/ka/product-category/accumulators/100-110-ah/"
+   },
+   {
+    "id": 87,
+    "name": "Accumulators",
+    "slug": "accumulators",
+    "link": "https://otogeorgia.ge/ka/product-category/accumulators/"
+   },
+   {
+    "id": 173,
+    "name": "Polo",
+    "slug": "polo",
+    "link": "https://otogeorgia.ge/ka/product-category/oil/polo/"
+   }
+  ],
+  "brands": [
+   {
+    "id": 176,
+    "name": "Polo",
+    "slug": "polo",
+    "link": "https://otogeorgia.ge/ka/brand/polo/"
+   }
+  ],
+  "attributes": [
+   {
+    "id": 4,
+    "name": "Ah",
+    "taxonomy": "pa_ah",
+    "has_variations": false,
+    "terms": [
+     {
+      "id": 108,
+      "name": "100 Ah",
+      "slug": "100-ah"
+     }
+    ]
+   },
+   {
+    "id": 0,
+    "name": "price with change",
+    "taxonomy": null,
+    "has_variations": true,
+    "terms": [
+     {
+      "id": 0,
+      "name": "old change",
+      "slug": "old change"
+     },
+     {
+      "id": 0,
+      "name": "no change",
+      "slug": "no change"
+     }
+    ]
+   },
+   {
+    "id": 3,
+    "name": "brands",
+    "taxonomy": "pa_brands",
+    "has_variations": false,
+    "terms": [
+     {
+      "id": 182,
+      "name": "Polo",
+      "slug": "polo"
+     }
+    ]
+   }
+  ],
+  "is_in_stock": true
+ },
+ {
+  "id": 2998,
+  "name": "Accumulator VARTA Silver Dynamic A7 12V 70Ah 760A (EN)",
+  "slug": "accumulator-varta-silver-dynamic-a7-12v-70ah-760a-en",
+  "type": "simple",
+  "permalink": "https://otogeorgia.ge/ka/shop/accumulators/70-ah/accumulator-varta-silver-dynamic-a7-12v-70ah-760a-en/",
+  "sku": "VARTAA7",
+  "on_sale": false,
+  "prices": {
+   "price": "0",
+   "regular_price": "0",
+   "sale_price": "0",
+   "price_range": null,
+   "currency_code": "GEL",
+   "currency_symbol": "₾",
+   "currency_minor_unit": 2,
+   "currency_decimal_separator": ",",
+   "currency_thousand_separator": "",
+   "currency_prefix": "",
+   "currency_suffix": " ₾"
+  },
+  "categories": [
+   {
+    "id": 145,
+    "name": "70 Ah",
+    "slug": "70-ah",
+    "link": "https://otogeorgia.ge/ka/product-category/accumulators/70-ah/"
+   },
+   {
+    "id": 87,
+    "name": "Accumulators",
+    "slug": "accumulators",
+    "link": "https://otogeorgia.ge/ka/product-category/accumulators/"
+   },
+   {
+    "id": 105,
+    "name": "VARTA",
+    "slug": "varta",
+    "link": "https://otogeorgia.ge/ka/product-category/accumulators/varta/"
+   }
+  ],
+  "brands": [
+   {
+    "id": 178,
+    "name": "Varta",
+    "slug": "varta",
+    "link": "https://otogeorgia.ge/ka/brand/varta/"
+   }
+  ],
+  "attributes": [
+   {
+    "id": 4,
+    "name": "Ah",
+    "taxonomy": "pa_ah",
+    "has_variations": false,
+    "terms": [
+     {
+      "id": 106,
+      "name": "70 ah",
+      "slug": "70-ah"
+     }
+    ]
+   },
+   {
+    "id": 3,
+    "name": "brands",
+    "taxonomy": "pa_brands",
+    "has_variations": false,
+    "terms": [
+     {
+      "id": 115,
+      "name": "Varta",
+      "slug": "varta"
+     }
+    ]
+   }
+  ],
+  "is_in_stock": false
+ },
+ {
+  "id": 2994,
+  "name": "Accumulator VARTA Silver Dynamic AGM 12V 105Ah 950A",
+  "slug": "accumulator-varta-silver-dynamic-agm-12v-105ah-950a",
+  "type": "simple",
+  "permalink": "https://otogeorgia.ge/ka/shop/accumulators/105-ah/accumulator-varta-silver-dynamic-agm-12v-105ah-950a/",
+  "sku": "VARTASILVERDYNAMICAGM",
+  "on_sale": false,
+  "prices": {
+   "price": "0",
+   "regular_price": "0",
+   "sale_price": "0",
+   "price_range": null,
+   "currency_code": "GEL",
+   "currency_symbol": "₾",
+   "currency_minor_unit": 2,
+   "currency_decimal_separator": ",",
+   "currency_thousand_separator": "",
+   "currency_prefix": "",
+   "currency_suffix": " ₾"
+  },
+  "categories": [
+   {
+    "id": 144,
+    "name": "105 Ah",
+    "slug": "105-ah",
+    "link": "https://otogeorgia.ge/ka/product-category/accumulators/105-ah/"
+   },
+   {
+    "id": 87,
+    "name": "Accumulators",
+    "slug": "accumulators",
+    "link": "https://otogeorgia.ge/ka/product-category/accumulators/"
+   },
+   {
+    "id": 105,
+    "name": "VARTA",
+    "slug": "varta",
+    "link": "https://otogeorgia.ge/ka/product-category/accumulators/varta/"
+   }
+  ],
+  "brands": [
+   {
+    "id": 178,
+    "name": "Varta",
+    "slug": "varta",
+    "link": "https://otogeorgia.ge/ka/brand/varta/"
+   }
+  ],
+  "attributes": [
+   {
+    "id": 4,
+    "name": "Ah",
+    "taxonomy": "pa_ah",
+    "has_variations": false,
+    "terms": [
+     {
+      "id": 167,
+      "name": "105 Ah",
+      "slug": "105-ah"
+     }
+    ]
+   },
+   {
+    "id": 3,
+    "name": "brands",
+    "taxonomy": "pa_brands",
+    "has_variations": false,
+    "terms": [
+     {
+      "id": 115,
+      "name": "Varta",
+      "slug": "varta"
+     }
+    ]
+   }
+  ],
+  "is_in_stock": false
+ }
+]

@@ -1,0 +1,38 @@
+[
+ {
+  "name": "Taillight KLS RIPPY II ველოსიპედის სანათი",
+  "sku": "1789",
+  "price": 36,
+  "comparePrice": 26,
+  "formattedPrice": "36,00GEL",
+  "formattedComparePrice": "26,00GEL",
+  "isInStock": true,
+  "urlPart": "taillight-kls-rippy-ii",
+  "currency": "GEL",
+  "id": "reduced-1789"
+ },
+ {
+  "name": "KTM REAR LIGHT SMART 0.5W ველოსიპედის უკანა სანათი",
+  "sku": "1635",
+  "price": 35,
+  "comparePrice": 25,
+  "formattedPrice": "35,00GEL",
+  "formattedComparePrice": "25,00GEL",
+  "isInStock": true,
+  "urlPart": "ktm-rear-light-smart-0-5w",
+  "currency": "GEL",
+  "id": "reduced-1635"
+ },
+ {
+  "name": "KTM MULTI OIL 100ML მულტი ზეთი",
+  "sku": "1633",
+  "price": 31,
+  "comparePrice": 21,
+  "formattedPrice": "31,00GEL",
+  "formattedComparePrice": "21,00GEL",
+  "isInStock": true,
+  "urlPart": "ktm-multi-oil-100ml",
+  "currency": "GEL",
+  "id": "reduced-1633"
+ }
+]

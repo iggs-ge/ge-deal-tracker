@@ -1,0 +1,170 @@
+[
+ {
+  "id": 22002,
+  "name": "ტაქტიკური ფეხსაცმელი",
+  "slug": "shoes3",
+  "parent": 0,
+  "type": "simple",
+  "variation": "",
+  "permalink": "https://mytent.ge/shop/shoes/shoes3/",
+  "sku": "19145",
+  "on_sale": true,
+  "prices": {
+   "price": "150",
+   "regular_price": "200",
+   "sale_price": "150",
+   "price_range": null,
+   "currency_code": "GEL",
+   "currency_symbol": "₾",
+   "currency_minor_unit": 0,
+   "currency_decimal_separator": ".",
+   "currency_thousand_separator": ",",
+   "currency_prefix": "",
+   "currency_suffix": "₾"
+  },
+  "categories": [
+   {
+    "id": 235,
+    "name": "ფეხსაცმელი",
+    "slug": "shoes",
+    "link": "https://mytent.ge/product-category/shoes/"
+   }
+  ],
+  "tags": [],
+  "brands": [],
+  "attributes": [],
+  "variations": [],
+  "grouped_products": [],
+  "has_options": false,
+  "is_purchasable": true,
+  "is_in_stock": true,
+  "is_on_backorder": false,
+  "low_stock_remaining": null,
+  "stock_availability": {
+   "text": "მარაგშია",
+   "class": "in-stock"
+  },
+  "sold_individually": false,
+  "weight": "",
+  "dimensions": {
+   "length": "",
+   "width": "",
+   "height": ""
+  },
+  "formatted_weight": "არ არის",
+  "formatted_dimensions": "არ არის",
+  "is_password_protected": false
+ },
+ {
+  "id": 22001,
+  "name": "ტაქტიკური ფეხსაცმელი",
+  "slug": "shoes2",
+  "parent": 0,
+  "type": "simple",
+  "variation": "",
+  "permalink": "https://mytent.ge/shop/shoes/shoes2/",
+  "sku": "72139",
+  "on_sale": true,
+  "prices": {
+   "price": "150",
+   "regular_price": "200",
+   "sale_price": "150",
+   "price_range": null,
+   "currency_code": "GEL",
+   "currency_symbol": "₾",
+   "currency_minor_unit": 0,
+   "currency_decimal_separator": ".",
+   "currency_thousand_separator": ",",
+   "currency_prefix": "",
+   "currency_suffix": "₾"
+  },
+  "categories": [
+   {
+    "id": 235,
+    "name": "ფეხსაცმელი",
+    "slug": "shoes",
+    "link": "https://mytent.ge/product-category/shoes/"
+   }
+  ],
+  "tags": [],
+  "brands": [],
+  "attributes": [],
+  "variations": [],
+  "grouped_products": [],
+  "has_options": false,
+  "is_purchasable": true,
+  "is_in_stock": true,
+  "is_on_backorder": false,
+  "low_stock_remaining": null,
+  "stock_availability": {
+   "text": "მარაგშია",
+   "class": "in-stock"
+  },
+  "sold_individually": false,
+  "weight": "",
+  "dimensions": {
+   "length": "",
+   "width": "",
+   "height": ""
+  },
+  "formatted_weight": "არ არის",
+  "formatted_dimensions": "არ არის",
+  "is_password_protected": false
+ },
+ {
+  "id": 21992,
+  "name": "ტაქტიკური ფეხსაცმელი",
+  "slug": "shoes1",
+  "parent": 0,
+  "type": "simple",
+  "variation": "",
+  "permalink": "https://mytent.ge/shop/shoes/shoes1/",
+  "sku": "66128",
+  "on_sale": true,
+  "prices": {
+   "price": "150",
+   "regular_price": "200",
+   "sale_price": "150",
+   "price_range": null,
+   "currency_code": "GEL",
+   "currency_symbol": "₾",
+   "currency_minor_unit": 0,
+   "currency_decimal_separator": ".",
+   "currency_thousand_separator": ",",
+   "currency_prefix": "",
+   "currency_suffix": "₾"
+  },
+  "categories": [
+   {
+    "id": 235,
+    "name": "ფეხსაცმელი",
+    "slug": "shoes",
+    "link": "https://mytent.ge/product-category/shoes/"
+   }
+  ],
+  "tags": [],
+  "brands": [],
+  "attributes": [],
+  "variations": [],
+  "grouped_products": [],
+  "has_options": false,
+  "is_purchasable": true,
+  "is_in_stock": true,
+  "is_on_backorder": false,
+  "low_stock_remaining": null,
+  "stock_availability": {
+   "text": "მარაგშია",
+   "class": "in-stock"
+  },
+  "sold_individually": false,
+  "weight": "",
+  "dimensions": {
+   "length": "",
+   "width": "",
+   "height": ""
+  },
+  "formatted_weight": "არ არის",
+  "formatted_dimensions": "არ არის",
+  "is_password_protected": false
+ }
+]

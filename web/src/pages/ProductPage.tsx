@@ -6,11 +6,12 @@ import { KindList, NormalPrice, OfferLists } from '../components/Answer'
 import { Channels, WhereToSell } from '../components/Channels'
 import { CheckNowDialog } from '../components/CheckNowDialog'
 import { Chip } from '../components/Chip'
-import { Freshness, useDomain } from '../components/domain'
+import { Freshness, needsMorePages, SaveMore, useDomain } from '../components/domain'
 import { Evidence } from '../components/Evidence'
 import { FilterField, hasReversed } from '../components/FilterField'
 import { Nothing } from '../components/Nothing'
 import { BackLink, Button, ButtonLink, Card, EmptyState, linkClass, Loaded, Notice, Page, Section, Skeleton } from '../components/ui'
+import { NewInShops } from '../components/ShopKinds'
 import { WatchDialog } from '../components/WatchDialog'
 import { useI18n } from '../i18n'
 import { describeFilters, setFilter, type Filters } from '../lib/filters'
@@ -54,15 +55,18 @@ export function ProductPage() {
 }
 
 function Product({ node, category, filterText, onFilters }: { node: CategoryNodeDto; category: CategoryDto; filterText: string; onFilters: (text: string) => void }) {
-  const { t, label } = useI18n()
+  const { t } = useI18n()
   const domain = useDomain()
-  const [draft, setDraft] = useDraft(filterText, onFilters)
+  // "From" above "To" is named at its field and not asked: nothing would fit.
+  const [draft, setDraft] = useDraft(filterText, (text) => {
+    if (!hasReversed(readFilters(text), category)) onFilters(text)
+  })
   const [filtersOpen, setFiltersOpen] = useState(false)
   const [dialog, setDialog] = useState<'watch' | 'check' | null>(null)
   const filters = readFilters(draft)
   const query: ProductQuery = { categoryCode: node.code, filters: readFilters(filterText) }
   // The address follows the fields after a short pause. A click must not be faster than that.
-  const chosen: ProductQuery = { categoryCode: node.code, filters }
+  const chosen: ProductQuery = hasReversed(filters, category) ? query : { categoryCode: node.code, filters }
   const view = useProductView(query)
   const { name, rest } = domain.queryName(query, node)
   const children = domain.children(node.code)
@@ -75,7 +79,7 @@ function Product({ node, category, filterText, onFilters }: { node: CategoryNode
 
   return (
     <>
-      <BackLink to={parent ? nodePath(parent) : '/'}>{parent ? label(parent) : t('nav.deals')}</BackLink>
+      <BackLink to={parent ? nodePath(parent) : '/second-hand'}>{parent ? parent.label : t('nav.secondHand')}</BackLink>
       <Page
         title={name}
         actions={
@@ -96,7 +100,7 @@ function Product({ node, category, filterText, onFilters }: { node: CategoryNode
             <nav aria-label={t('tree.inside')} className="flex flex-wrap gap-2">
               {children.map((child) => (
                 <Link key={child.code} to={nodePath(child, Object.fromEntries(Object.entries(query.filters).filter(([key]) => key === 'price' || key === 'city')))} className="rounded-full bg-surface px-3.5 py-1.5 text-sm font-medium shadow-card hover:bg-well">
-                  {label(child)}
+                  {child.label}
                 </Link>
               ))}
             </nav>
@@ -119,7 +123,7 @@ function Product({ node, category, filterText, onFilters }: { node: CategoryNode
               <Card>
                 <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
                   {fields.map((field) => (
-                    <FilterField
+                    <FilterField category={category.code}
                       key={field.key}
                       field={field}
                       filters={filters}
@@ -128,13 +132,12 @@ function Product({ node, category, filterText, onFilters }: { node: CategoryNode
                     />
                   ))}
                 </div>
-                {hasReversed(filters, category) && <p className="mt-3 text-sm text-bad">{t('product.reversed')}</p>}
               </Card>
             </div>
           )}
         </div>
 
-        <Loaded query={view}>{(found) => <Answer view={found} node={node} category={category} name={name} onFilters={change} onWatch={() => setDialog('watch')} />}</Loaded>
+        <Loaded query={view}>{(found) => <Answer view={found} category={category} name={name} onFilters={change} onWatch={() => setDialog('watch')} />}</Loaded>
       </Page>
       {dialog === 'watch' && <WatchDialog query={chosen} node={node} sites={data?.sites ?? node.sites} onClose={() => setDialog(null)} />}
       {dialog === 'check' && <CheckNowDialog query={chosen} node={node} onClose={() => setDialog(null)} />}
@@ -144,27 +147,25 @@ function Product({ node, category, filterText, onFilters }: { node: CategoryNode
 
 function Answer({
   view,
-  node,
   category,
   name,
   onFilters,
   onWatch,
 }: {
   view: ProductViewDto
-  node: CategoryNodeDto
   category: CategoryDto
   name: string
   onFilters: (filters: Filters) => void
   onWatch: () => void
 }) {
-  const { t, f, label } = useI18n()
+  const { t, f } = useI18n()
   const domain = useDomain()
   const { normalPrice, groups, recentCheck } = view
   // Without one price for all of them, the kinds come first: the customer has to choose.
   const choose = normalPrice === null && groups.length > 1
   const check = checkPath(view.query)
   // Only limits that are often the reason for an empty page are offered to be dropped.
-  const narrow = describeFilters(view.query.filters, category, t, f, label).filter((x) => ['price', 'title', 'city', 'sellerType', 'mileage', 'customsCleared'].includes(x.key))
+  const narrow = describeFilters(view.query.filters, category, t, f).filter((x) => ['price', 'title', 'city', 'sellerType', 'mileage', 'customsCleared'].includes(x.key))
 
   return (
     <div className="space-y-8">
@@ -177,7 +178,7 @@ function Answer({
       )}
 
       {normalPrice && (
-        <NormalPrice category={node.category} price={normalPrice} mostToPayGel={view.mostToPayGel} resaleTime={view.resaleTime} trend={view.trend}>
+        <NormalPrice price={normalPrice} mostToPayGel={view.mostToPayGel} resaleTime={view.resaleTime} trend={view.trend}>
           {view.judgedCount < view.listingCount && (
             <p className="text-sm text-muted">{t('product.judged', { n: f.num(view.judgedCount), total: f.num(view.listingCount) })}</p>
           )}
@@ -190,6 +191,7 @@ function Answer({
           name={name}
           sites={view.sites}
           query={view.query}
+          withoutWords={view.withoutWordsCount}
           actions={
             <>
               {view.focusTargetId === null && <Button onClick={onWatch}>{t('watch.button')}</Button>}
@@ -204,9 +206,10 @@ function Answer({
         />
       ) : (
         <>
-          {!normalPrice && !choose && <Notice title={t('normal.none')}>{domain.whyNot(view.notEnoughReason, view.listingCount)}</Notice>}
+          {!normalPrice && !choose && <Notice title={t('normal.none')}>{domain.whyNot(view.notEnoughReason, groups[0]?.comparables ?? view.listingCount)}</Notice>}
           {choose && <KindList choose groups={groups} />}
           {view.pricedCount < view.listingCount && <p>{t('product.priced', { n: view.listingCount, count: f.num(view.listingCount), priced: f.num(view.pricedCount) })}</p>}
+          {view.others.some(needsMorePages) && <SaveMore />}
           <OfferLists goodDeals={view.goodDeals} goodDealsTotal={view.goodDealsTotal} checkFirst={view.checkFirst} checkFirstTotal={view.checkFirstTotal} others={view.others} said={!normalPrice && !choose ? view.notEnoughReason : null} />
           {!choose && <KindList choose={false} groups={groups} />}
           {view.whereToBuy.length > 0 && (
@@ -221,6 +224,7 @@ function Answer({
       <Evidence evidence={view.evidence} />
 
       <div className="space-y-2">
+        <NewInShops words={name} />
         <p className="text-sm">
           <Link to={`${check}&tab=own`} className={linkClass}>
             {view.ownPriceCount > 0 ? t('product.ownPrices', { n: view.ownPriceCount }) : t('product.addOwnPrice')}

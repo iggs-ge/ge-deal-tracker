@@ -1,4 +1,3 @@
-using System.Text.RegularExpressions;
 using GeDeals.Collectors;
 using GeDeals.Core.Catalog;
 using GeDeals.Core.Entities;
@@ -7,7 +6,7 @@ using GeDeals.Core.Model;
 namespace GeDeals.Api;
 
 /// <summary>What a customer types about one item: a deal to check, or a price they saw (docs/TECHNICAL.md, section 8).</summary>
-internal static partial class ItemInput
+internal static class ItemInput
 {
     private const int MaxCosts = 50, MaxUrl = 500;
     private const decimal MaxPrice = 1_000_000_000;
@@ -74,11 +73,7 @@ internal static partial class ItemInput
     public static string? Clean(string? text) => string.IsNullOrWhiteSpace(text) ? null : Scrubber.RedactPhones(text.Trim());
 
     /// <summary>Many sites repeat the title in the address, and some sellers write their number there. The number of an ad stays, or the link is broken.</summary>
-    public static string? CleanUrl(string? url) => string.IsNullOrWhiteSpace(url) ? null : Mobile().Replace(url.Trim(), "%5B...%5D");
-
-    /// <summary>A Georgian mobile number: 9 digits from 5 on, in the usual groups. In one piece only where it is not the whole part of an address.</summary>
-    [GeneratedRegex(@"(?<![0-9])(?:(?:%2B|[+])?995(?:%20|[-_.+ ])?)?(?:(?<![/=])5[0-9]{8}|5[0-9]{2}(?:%20|[-_.+ ])(?:[0-9]{2}(?:%20|[-_.+ ])[0-9]{2}(?:%20|[-_.+ ])[0-9]{2}|[0-9]{3}(?:%20|[-_.+ ])?[0-9]{3}))(?![0-9])", RegexOptions.IgnoreCase)]
-    private static partial Regex Mobile();
+    public static string? CleanUrl(string? url) => string.IsNullOrWhiteSpace(url) ? null : PhoneNumbers.RedactInAddress(url.Trim());
 
     /// <summary>The place decides the kind of a property. Goods say size and number of pieces in their title, as collected ones do.</summary>
     public static ListingAttributes Clean(ListingAttributes attributes, CategoryNode node, string title)

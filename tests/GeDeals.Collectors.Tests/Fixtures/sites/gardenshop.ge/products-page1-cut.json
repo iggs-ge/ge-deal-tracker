@@ -1,0 +1,212 @@
+[
+ {
+  "id": 13755,
+  "name": "ხერხის სალტე და ჯაჭვი 20 სმ (8″) ტელესკოპური ხერხისთვის",
+  "slug": "gardena-bar-chain-set-20cm",
+  "parent": 0,
+  "type": "simple",
+  "variation": "",
+  "permalink": "https://gardenshop.ge/product/gardena-bar-chain-set-20cm/",
+  "sku": "04048-20.000.00",
+  "on_sale": false,
+  "prices": {
+   "price": "18000",
+   "regular_price": "18000",
+   "sale_price": "18000",
+   "price_range": null,
+   "currency_code": "GEL",
+   "currency_symbol": "₾",
+   "currency_minor_unit": 2,
+   "currency_decimal_separator": ".",
+   "currency_thousand_separator": ",",
+   "currency_prefix": "₾",
+   "currency_suffix": ""
+  },
+  "price_html": "<span class=\"woocommerce-Price-amount amount\"><span class=\"woocommerce-Price-currencySymbol\" dir=\"auto\">&#x20be;</span>180.00</span>",
+  "categories": [
+   {
+    "id": 275,
+    "name": "ტექნიკის და მოწყობილობების აღჭურვილობები",
+    "slug": "equipment-accessories",
+    "link": "https://gardenshop.ge/product-category/equipment-accessories/"
+   },
+   {
+    "id": 276,
+    "name": "ბენზოხერხის ჯაჭვები და მიმმართველები",
+    "slug": "chainsaw-chains-and-bars",
+    "link": "https://gardenshop.ge/product-category/equipment-accessories/chainsaw-chains-and-bars/"
+   }
+  ],
+  "tags": [],
+  "brands": [
+   {
+    "id": 102,
+    "name": "Gardena",
+    "slug": "gardena",
+    "link": "https://gardenshop.ge/brand/gardena/"
+   }
+  ],
+  "attributes": [],
+  "variations": [],
+  "grouped_products": [],
+  "has_options": false,
+  "is_purchasable": true,
+  "is_in_stock": true,
+  "is_on_backorder": false,
+  "low_stock_remaining": null,
+  "stock_availability": {
+   "text": "3 საწყობშია",
+   "class": "in-stock wd-style-default"
+  },
+  "sold_individually": false,
+  "weight": "",
+  "dimensions": {
+   "length": "",
+   "width": "",
+   "height": ""
+  },
+  "formatted_weight": "არ არის",
+  "formatted_dimensions": "არ არის",
+  "is_password_protected": false
+ },
+ {
+  "id": 13752,
+  "name": "ხელთათმანი დასარგავი 10/XL",
+  "slug": "gardena-planting-and-soil-gloves-10-xl",
+  "parent": 0,
+  "type": "simple",
+  "variation": "",
+  "permalink": "https://gardenshop.ge/product/gardena-planting-and-soil-gloves-10-xl/",
+  "sku": "00208-20.000.00",
+  "on_sale": false,
+  "prices": {
+   "price": "4000",
+   "regular_price": "4000",
+   "sale_price": "4000",
+   "price_range": null,
+   "currency_code": "GEL",
+   "currency_symbol": "₾",
+   "currency_minor_unit": 2,
+   "currency_decimal_separator": ".",
+   "currency_thousand_separator": ",",
+   "currency_prefix": "₾",
+   "currency_suffix": ""
+  },
+  "price_html": "<span class=\"woocommerce-Price-amount amount\"><span class=\"woocommerce-Price-currencySymbol\" dir=\"auto\">&#x20be;</span>40.00</span>",
+  "categories": [
+   {
+    "id": 254,
+    "name": "ხელთათმანები",
+    "slug": "gloves",
+    "link": "https://gardenshop.ge/product-category/ground-and-garden-cultivation/gloves/"
+   },
+   {
+    "id": 251,
+    "name": "მიწის და ბაღის დამუშავება",
+    "slug": "ground-and-garden-cultivation",
+    "link": "https://gardenshop.ge/product-category/ground-and-garden-cultivation/"
+   }
+  ],
+  "tags": [],
+  "brands": [
+   {
+    "id": 102,
+    "name": "Gardena",
+    "slug": "gardena",
+    "link": "https://gardenshop.ge/brand/gardena/"
+   }
+  ],
+  "attributes": [],
+  "variations": [],
+  "grouped_products": [],
+  "has_options": false,
+  "is_purchasable": true,
+  "is_in_stock": true,
+  "is_on_backorder": false,
+  "low_stock_remaining": null,
+  "stock_availability": {
+   "text": "3 საწყობშია",
+   "class": "in-stock wd-style-default"
+  },
+  "sold_individually": false,
+  "weight": "",
+  "dimensions": {
+   "length": "",
+   "width": "",
+   "height": ""
+  },
+  "formatted_weight": "არ არის",
+  "formatted_dimensions": "არ არის",
+  "is_password_protected": false
+ },
+ {
+  "id": 13749,
+  "name": "შლანგი კლასიკური 19 მმ (3/4″), მეტრით",
+  "slug": "gardena-classic-hose-3-4-per-metre",
+  "parent": 0,
+  "type": "simple",
+  "variation": "",
+  "permalink": "https://gardenshop.ge/product/gardena-classic-hose-3-4-per-metre/",
+  "sku": "18025-22.000.00",
+  "on_sale": false,
+  "prices": {
+   "price": "1000",
+   "regular_price": "1000",
+   "sale_price": "1000",
+   "price_range": null,
+   "currency_code": "GEL",
+   "currency_symbol": "₾",
+   "currency_minor_unit": 2,
+   "currency_decimal_separator": ".",
+   "currency_thousand_separator": ",",
+   "currency_prefix": "₾",
+   "currency_suffix": ""
+  },
+  "price_html": "<span class=\"woocommerce-Price-amount amount\"><span class=\"woocommerce-Price-currencySymbol\" dir=\"auto\">&#x20be;</span>10.00</span>",
+  "categories": [
+   {
+    "id": 258,
+    "name": "სარწყავი სისტემები",
+    "slug": "irrigation-systems",
+    "link": "https://gardenshop.ge/product-category/irrigation-systems/"
+   },
+   {
+    "id": 260,
+    "name": "შლანგები და აქსესუარები",
+    "slug": "hoses-and-accessories",
+    "link": "https://gardenshop.ge/product-category/irrigation-systems/hoses-and-accessories/"
+   }
+  ],
+  "tags": [],
+  "brands": [
+   {
+    "id": 102,
+    "name": "Gardena",
+    "slug": "gardena",
+    "link": "https://gardenshop.ge/brand/gardena/"
+   }
+  ],
+  "attributes": [],
+  "variations": [],
+  "grouped_products": [],
+  "has_options": false,
+  "is_purchasable": true,
+  "is_in_stock": true,
+  "is_on_backorder": false,
+  "low_stock_remaining": null,
+  "stock_availability": {
+   "text": "200 საწყობშია",
+   "class": "in-stock wd-style-default"
+  },
+  "sold_individually": false,
+  "weight": "",
+  "dimensions": {
+   "length": "",
+   "width": "",
+   "height": ""
+  },
+  "formatted_weight": "არ არის",
+  "formatted_dimensions": "არ არის",
+  "is_password_protected": false
+ }
+]

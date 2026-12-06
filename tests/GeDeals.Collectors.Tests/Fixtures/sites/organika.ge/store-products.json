@@ -1,0 +1,584 @@
+[
+ {
+  "id": 52182,
+  "name": "ორგანული ზეითუნის ზეთი PDO ექსტრა ცივი დაწურვის 1ლ Organic PDO Crete Extra Virgin Olive Oil 1L Mylopotamos",
+  "slug": "organuli-zeithunis-zethi-pdo-eqstra-tsivi-datsurvis-1l-organic-pdo-crete-extra-virgin-olive-oil-1l-mylopotamos",
+  "parent": 0,
+  "type": "simple",
+  "variation": "",
+  "permalink": "https://organika.ge/product/organuli-zeithunis-zethi-pdo-eqstra-tsivi-datsurvis-1l-organic-pdo-crete-extra-virgin-olive-oil-1l-mylopotamos/",
+  "sku": "5200102951193",
+  "on_sale": false,
+  "prices": {
+   "price": "5500",
+   "regular_price": "5500",
+   "sale_price": "5500",
+   "price_range": null,
+   "currency_code": "GEL",
+   "currency_symbol": "₾",
+   "currency_minor_unit": 2,
+   "currency_decimal_separator": ".",
+   "currency_thousand_separator": ".",
+   "currency_prefix": "₾",
+   "currency_suffix": ""
+  },
+  "price_html": "<span class=\"woocommerce-Price-amount amount\"><span class=\"woocommerce-Price-currencySymbol\">&#x20be;</span>55.00</span>",
+  "categories": [
+   {
+    "id": 218,
+    "name": "New",
+    "slug": "new",
+    "link": "https://organika.ge/product-category/new/"
+   },
+   {
+    "id": 46,
+    "name": "Oils/ ზეთები",
+    "slug": "zethebi-oils",
+    "link": "https://organika.ge/product-category/food/zethebi-oils/"
+   }
+  ],
+  "tags": [],
+  "brands": [],
+  "attributes": [],
+  "variations": [],
+  "grouped_products": [],
+  "has_options": false,
+  "is_purchasable": true,
+  "is_in_stock": true,
+  "is_on_backorder": false,
+  "low_stock_remaining": 2,
+  "stock_availability": {
+   "text": "მხოლოდ 2 ცალია მარაგში",
+   "class": "in-stock"
+  },
+  "sold_individually": false
+ },
+ {
+  "id": 52179,
+  "name": "ბოსტნეულის პასტა მწვანე ბარდა ორგანული უგლუტენო 140გ Organic Vegetable Pasta Pea Gluten-Free 140g Allos",
+  "slug": "bostneulis-pasta-mtsvane-barda-organuli-ugluteno-140g-organic-vegetable-pasta-pea-gluten-free-140g-allos",
+  "parent": 0,
+  "type": "simple",
+  "variation": "",
+  "permalink": "https://organika.ge/product/bostneulis-pasta-mtsvane-barda-organuli-ugluteno-140g-organic-vegetable-pasta-pea-gluten-free-140g-allos/",
+  "sku": "4016249371531",
+  "on_sale": false,
+  "prices": {
+   "price": "1150",
+   "regular_price": "1150",
+   "sale_price": "1150",
+   "price_range": null,
+   "currency_code": "GEL",
+   "currency_symbol": "₾",
+   "currency_minor_unit": 2,
+   "currency_decimal_separator": ".",
+   "currency_thousand_separator": ".",
+   "currency_prefix": "₾",
+   "currency_suffix": ""
+  },
+  "price_html": "<span class=\"woocommerce-Price-amount amount\"><span class=\"woocommerce-Price-currencySymbol\">&#x20be;</span>11.50</span>",
+  "categories": [
+   {
+    "id": 78,
+    "name": "Diabetic, Keto/ დიაბეტური, კეტო დიეტა",
+    "slug": "ketogenic-ketogenuri",
+    "link": "https://organika.ge/product-category/ketogenic-ketogenuri/"
+   },
+   {
+    "id": 218,
+    "name": "New",
+    "slug": "new",
+    "link": "https://organika.ge/product-category/new/"
+   },
+   {
+    "id": 54,
+    "name": "Other/ სხვა",
+    "slug": "skhvaother",
+    "link": "https://organika.ge/product-category/food/skhvaother/"
+   }
+  ],
+  "tags": [],
+  "brands": [],
+  "attributes": [],
+  "variations": [],
+  "grouped_products": [],
+  "has_options": false,
+  "is_purchasable": true,
+  "is_in_stock": true,
+  "is_on_backorder": false,
+  "low_stock_remaining": null,
+  "stock_availability": {
+   "text": "მარაგში",
+   "class": "in-stock"
+  },
+  "sold_individually": false
+ },
+ {
+  "id": 52176,
+  "name": "ორგანული მუქი 80% შოკოლადის ბარი უშაქრო უგლუტენო 60გ Organic Gluten-Free Dark Chocolate 80% Without Added Sugar 60g Benjamissimo",
+  "slug": "organuli-muqi-80-shokoladis-bari-ushaqro-ugluteno-60g-organic-gluten-free-dark-chocolate-80-without-added-sugar-60g-benjamissimo",
+  "parent": 0,
+  "type": "simple",
+  "variation": "",
+  "permalink": "https://organika.ge/product/organuli-muqi-80-shokoladis-bari-ushaqro-ugluteno-60g-organic-gluten-free-dark-chocolate-80-without-added-sugar-60g-benjamissimo/",
+  "sku": "3800236132363",
+  "on_sale": false,
+  "prices": {
+   "price": "1600",
+   "regular_price": "1600",
+   "sale_price": "1600",
+   "price_range": null,
+   "currency_code": "GEL",
+   "currency_symbol": "₾",
+   "currency_minor_unit": 2,
+   "currency_decimal_separator": ".",
+   "currency_thousand_separator": ".",
+   "currency_prefix": "₾",
+   "currency_suffix": ""
+  },
+  "price_html": "<span class=\"woocommerce-Price-amount amount\"><span class=\"woocommerce-Price-currencySymbol\">&#x20be;</span>16.00</span>",
+  "categories": [
+   {
+    "id": 66,
+    "name": "Cacao, Nuts &amp; Seeds / კაკაო, თხილი, თესლები",
+    "slug": "nuts-thkhili",
+    "link": "https://organika.ge/product-category/food/nuts-thkhili/"
+   },
+   {
+    "id": 218,
+    "name": "New",
+    "slug": "new",
+    "link": "https://organika.ge/product-category/new/"
+   },
+   {
+    "id": 35,
+    "name": "Sweets &amp; Snacks / სნეკი, ტკბილეული",
+    "slug": "organic-sweets",
+    "link": "https://organika.ge/product-category/food/organic-sweets/"
+   }
+  ],
+  "tags": [],
+  "brands": [],
+  "attributes": [],
+  "variations": [],
+  "grouped_products": [],
+  "has_options": false,
+  "is_purchasable": true,
+  "is_in_stock": true,
+  "is_on_backorder": false,
+  "low_stock_remaining": null,
+  "stock_availability": {
+   "text": "მარაგში",
+   "class": "in-stock"
+  },
+  "sold_individually": false
+ },
+ {
+  "id": 52173,
+  "name": "ორგანული შოკოლადის ბარი თხილით ვეგანური, უგლუტენო 60გ Organic Gluten-Free Vegan Chocolate With Hazelnuts Without Added Sugar 60g Benjamissimo",
+  "slug": "organuli-shokoladis-bari-thkhilith-veganuri-ugluteno-60g-organic-gluten-free-vegan-chocolate-with-hazelnuts-without-added-sugar-60g-benjamissimo",
+  "parent": 0,
+  "type": "simple",
+  "variation": "",
+  "permalink": "https://organika.ge/product/organuli-shokoladis-bari-thkhilith-veganuri-ugluteno-60g-organic-gluten-free-vegan-chocolate-with-hazelnuts-without-added-sugar-60g-benjamissimo/",
+  "sku": "3800236132356",
+  "on_sale": false,
+  "prices": {
+   "price": "1600",
+   "regular_price": "1600",
+   "sale_price": "1600",
+   "price_range": null,
+   "currency_code": "GEL",
+   "currency_symbol": "₾",
+   "currency_minor_unit": 2,
+   "currency_decimal_separator": ".",
+   "currency_thousand_separator": ".",
+   "currency_prefix": "₾",
+   "currency_suffix": ""
+  },
+  "price_html": "<span class=\"woocommerce-Price-amount amount\"><span class=\"woocommerce-Price-currencySymbol\">&#x20be;</span>16.00</span>",
+  "categories": [
+   {
+    "id": 66,
+    "name": "Cacao, Nuts &amp; Seeds / კაკაო, თხილი, თესლები",
+    "slug": "nuts-thkhili",
+    "link": "https://organika.ge/product-category/food/nuts-thkhili/"
+   },
+   {
+    "id": 218,
+    "name": "New",
+    "slug": "new",
+    "link": "https://organika.ge/product-category/new/"
+   },
+   {
+    "id": 35,
+    "name": "Sweets &amp; Snacks / სნეკი, ტკბილეული",
+    "slug": "organic-sweets",
+    "link": "https://organika.ge/product-category/food/organic-sweets/"
+   }
+  ],
+  "tags": [],
+  "brands": [],
+  "attributes": [],
+  "variations": [],
+  "grouped_products": [],
+  "has_options": false,
+  "is_purchasable": true,
+  "is_in_stock": true,
+  "is_on_backorder": false,
+  "low_stock_remaining": null,
+  "stock_availability": {
+   "text": "მარაგში",
+   "class": "in-stock"
+  },
+  "sold_individually": false
+ },
+ {
+  "id": 52169,
+  "name": "ორგანული კაკაოს ბარი კერობი და ფინიკი უგლუტენო 60გ Organic Gluten-Free Vegan Cocoa Bar Carob And Dates 60g Benjamissimo",
+  "slug": "organuli-kakaos-bari-kerobi-da-phiniki-ugluteno-60g-organic-gluten-free-vegan-cocoa-bar-carob-and-dates-60g-benjamissimo",
+  "parent": 0,
+  "type": "simple",
+  "variation": "",
+  "permalink": "https://organika.ge/product/organuli-kakaos-bari-kerobi-da-phiniki-ugluteno-60g-organic-gluten-free-vegan-cocoa-bar-carob-and-dates-60g-benjamissimo/",
+  "sku": "3800236132387",
+  "on_sale": false,
+  "prices": {
+   "price": "1500",
+   "regular_price": "1500",
+   "sale_price": "1500",
+   "price_range": null,
+   "currency_code": "GEL",
+   "currency_symbol": "₾",
+   "currency_minor_unit": 2,
+   "currency_decimal_separator": ".",
+   "currency_thousand_separator": ".",
+   "currency_prefix": "₾",
+   "currency_suffix": ""
+  },
+  "price_html": "<span class=\"woocommerce-Price-amount amount\"><span class=\"woocommerce-Price-currencySymbol\">&#x20be;</span>15.00</span>",
+  "categories": [
+   {
+    "id": 66,
+    "name": "Cacao, Nuts &amp; Seeds / კაკაო, თხილი, თესლები",
+    "slug": "nuts-thkhili",
+    "link": "https://organika.ge/product-category/food/nuts-thkhili/"
+   },
+   {
+    "id": 49,
+    "name": "Coconut &amp; Cacao / ქოქოსი და კაკაო",
+    "slug": "coconut-cacao-qoqosi-da-kakao",
+    "link": "https://organika.ge/product-category/food/nuts-thkhili/coconut-cacao-qoqosi-da-kakao/"
+   },
+   {
+    "id": 218,
+    "name": "New",
+    "slug": "new",
+    "link": "https://organika.ge/product-category/new/"
+   },
+   {
+    "id": 35,
+    "name": "Sweets &amp; Snacks / სნეკი, ტკბილეული",
+    "slug": "organic-sweets",
+    "link": "https://organika.ge/product-category/food/organic-sweets/"
+   }
+  ],
+  "tags": [],
+  "brands": [],
+  "attributes": [],
+  "variations": [],
+  "grouped_products": [],
+  "has_options": false,
+  "is_purchasable": true,
+  "is_in_stock": true,
+  "is_on_backorder": false,
+  "low_stock_remaining": null,
+  "stock_availability": {
+   "text": "მარაგში",
+   "class": "in-stock"
+  },
+  "sold_individually": false
+ },
+ {
+  "id": 52166,
+  "name": "სწრაფი მომზადების შვრიის ფაფა ვაშლი, დარიჩინი, ჩია, ორგანული უგლუტენო 55გ Organic Instant Oatmeal Apple &#8211; Cinnamon &#8211; Chia Gluten-Free 55g Madame Butterfly",
+  "slug": "stsraphi-momzadebis-shvriis-phapha-vashli-darichini-chia-organuli-ugluteno-55g-organic-instant-oatmeal-apple-cinnamon-chia-gluten-free-55g-madame-butterfly",
+  "parent": 0,
+  "type": "simple",
+  "variation": "",
+  "permalink": "https://organika.ge/product/stsraphi-momzadebis-shvriis-phapha-vashli-darichini-chia-organuli-ugluteno-55g-organic-instant-oatmeal-apple-cinnamon-chia-gluten-free-55g-madame-butterfly/",
+  "sku": "5708308037357",
+  "on_sale": false,
+  "prices": {
+   "price": "750",
+   "regular_price": "750",
+   "sale_price": "750",
+   "price_range": null,
+   "currency_code": "GEL",
+   "currency_symbol": "₾",
+   "currency_minor_unit": 2,
+   "currency_decimal_separator": ".",
+   "currency_thousand_separator": ".",
+   "currency_prefix": "₾",
+   "currency_suffix": ""
+  },
+  "price_html": "<span class=\"woocommerce-Price-amount amount\"><span class=\"woocommerce-Price-currencySymbol\">&#x20be;</span>7.50</span>",
+  "categories": [
+   {
+    "id": 76,
+    "name": "Granola &amp; Flakes / გრანოლა, ფანტელები",
+    "slug": "granola-granola",
+    "link": "https://organika.ge/product-category/food/granola-granola/"
+   },
+   {
+    "id": 218,
+    "name": "New",
+    "slug": "new",
+    "link": "https://organika.ge/product-category/new/"
+   }
+  ],
+  "tags": [],
+  "brands": [],
+  "attributes": [],
+  "variations": [],
+  "grouped_products": [],
+  "has_options": false,
+  "is_purchasable": true,
+  "is_in_stock": true,
+  "is_on_backorder": false,
+  "low_stock_remaining": null,
+  "stock_availability": {
+   "text": "მარაგში",
+   "class": "in-stock"
+  },
+  "sold_individually": false
+ },
+ {
+  "id": 52163,
+  "name": "სწრაფი მომზადების ოსპის წვნიანი პომიდვრით, ორგანული 60გ Madame Butterfly",
+  "slug": "stsraphi-momzadebis-ospis-tsvniani-pomidvrith-organuli-60g-madame-butterfly",
+  "parent": 0,
+  "type": "simple",
+  "variation": "",
+  "permalink": "https://organika.ge/product/stsraphi-momzadebis-ospis-tsvniani-pomidvrith-organuli-60g-madame-butterfly/",
+  "sku": "5708308039030",
+  "on_sale": false,
+  "prices": {
+   "price": "1450",
+   "regular_price": "1450",
+   "sale_price": "1450",
+   "price_range": null,
+   "currency_code": "GEL",
+   "currency_symbol": "₾",
+   "currency_minor_unit": 2,
+   "currency_decimal_separator": ".",
+   "currency_thousand_separator": ".",
+   "currency_prefix": "₾",
+   "currency_suffix": ""
+  },
+  "price_html": "<span class=\"woocommerce-Price-amount amount\"><span class=\"woocommerce-Price-currencySymbol\">&#x20be;</span>14.50</span>",
+  "categories": [
+   {
+    "id": 66,
+    "name": "Cacao, Nuts &amp; Seeds / კაკაო, თხილი, თესლები",
+    "slug": "nuts-thkhili",
+    "link": "https://organika.ge/product-category/food/nuts-thkhili/"
+   },
+   {
+    "id": 218,
+    "name": "New",
+    "slug": "new",
+    "link": "https://organika.ge/product-category/new/"
+   }
+  ],
+  "tags": [],
+  "brands": [],
+  "attributes": [],
+  "variations": [],
+  "grouped_products": [],
+  "has_options": false,
+  "is_purchasable": true,
+  "is_in_stock": true,
+  "is_on_backorder": false,
+  "low_stock_remaining": null,
+  "stock_availability": {
+   "text": "მარაგში",
+   "class": "in-stock"
+  },
+  "sold_individually": false
+ },
+ {
+  "id": 52159,
+  "name": "სწრაფი მომზადების შვრიის ფაფა შოკოლადით და თხილით ორგანული უგლუტენო 55გ Organic Instant Oatmeal Chocolate And Hazelnuts Gluten-Free 55g Madame Butterfly",
+  "slug": "stsraphi-momzadebis-shvriis-phapha-shokoladith-da-thkhilith-organuli-ugluteno-55g-organic-instant-oatmeal-chocolate-and-hazelnuts-gluten-free-55g-madame-butterfly",
+  "parent": 0,
+  "type": "simple",
+  "variation": "",
+  "permalink": "https://organika.ge/product/stsraphi-momzadebis-shvriis-phapha-shokoladith-da-thkhilith-organuli-ugluteno-55g-organic-instant-oatmeal-chocolate-and-hazelnuts-gluten-free-55g-madame-butterfly/",
+  "sku": "5708308037913",
+  "on_sale": false,
+  "prices": {
+   "price": "750",
+   "regular_price": "750",
+   "sale_price": "750",
+   "price_range": null,
+   "currency_code": "GEL",
+   "currency_symbol": "₾",
+   "currency_minor_unit": 2,
+   "currency_decimal_separator": ".",
+   "currency_thousand_separator": ".",
+   "currency_prefix": "₾",
+   "currency_suffix": ""
+  },
+  "price_html": "<span class=\"woocommerce-Price-amount amount\"><span class=\"woocommerce-Price-currencySymbol\">&#x20be;</span>7.50</span>",
+  "categories": [
+   {
+    "id": 76,
+    "name": "Granola &amp; Flakes / გრანოლა, ფანტელები",
+    "slug": "granola-granola",
+    "link": "https://organika.ge/product-category/food/granola-granola/"
+   },
+   {
+    "id": 218,
+    "name": "New",
+    "slug": "new",
+    "link": "https://organika.ge/product-category/new/"
+   }
+  ],
+  "tags": [],
+  "brands": [],
+  "attributes": [],
+  "variations": [],
+  "grouped_products": [],
+  "has_options": false,
+  "is_purchasable": true,
+  "is_in_stock": true,
+  "is_on_backorder": false,
+  "low_stock_remaining": null,
+  "stock_availability": {
+   "text": "მარაგში",
+   "class": "in-stock"
+  },
+  "sold_individually": false
+ },
+ {
+  "id": 52156,
+  "name": "სწრაფი მომზადების ოსპის წვნიანი სანელებლებით, ორგანული 60გ Organic Instant Spicy Dhal 60g Madame Butterfly",
+  "slug": "stsraphi-momzadebis-ospis-tsvniani-saneleblebith-organuli-60g-organic-instant-spicy-dhal-60g-madame-butterfly",
+  "parent": 0,
+  "type": "simple",
+  "variation": "",
+  "permalink": "https://organika.ge/product/stsraphi-momzadebis-ospis-tsvniani-saneleblebith-organuli-60g-organic-instant-spicy-dhal-60g-madame-butterfly/",
+  "sku": "5708308039054",
+  "on_sale": false,
+  "prices": {
+   "price": "1450",
+   "regular_price": "1450",
+   "sale_price": "1450",
+   "price_range": null,
+   "currency_code": "GEL",
+   "currency_symbol": "₾",
+   "currency_minor_unit": 2,
+   "currency_decimal_separator": ".",
+   "currency_thousand_separator": ".",
+   "currency_prefix": "₾",
+   "currency_suffix": ""
+  },
+  "price_html": "<span class=\"woocommerce-Price-amount amount\"><span class=\"woocommerce-Price-currencySymbol\">&#x20be;</span>14.50</span>",
+  "categories": [
+   {
+    "id": 38,
+    "name": "Flour / ფქვილი",
+    "slug": "flour-phqvili",
+    "link": "https://organika.ge/product-category/food/flour-phqvili/"
+   },
+   {
+    "id": 15,
+    "name": "Grains &amp; Pulses / მარცვლეული, ლობიო",
+    "slug": "grains-flour",
+    "link": "https://organika.ge/product-category/food/grains-flour/"
+   },
+   {
+    "id": 218,
+    "name": "New",
+    "slug": "new",
+    "link": "https://organika.ge/product-category/new/"
+   }
+  ],
+  "tags": [],
+  "brands": [],
+  "attributes": [],
+  "variations": [],
+  "grouped_products": [],
+  "has_options": false,
+  "is_purchasable": true,
+  "is_in_stock": true,
+  "is_on_backorder": false,
+  "low_stock_remaining": null,
+  "stock_availability": {
+   "text": "მარაგში",
+   "class": "in-stock"
+  },
+  "sold_individually": false
+ },
+ {
+  "id": 51912,
+  "name": "მატჩას პრემიუმ ხარისხის ფხვნილი 100გ Matcha powder premium ceremonial grade 100g Dragon Superfoods",
+  "slug": "matchas-premium-khariskhis-phkhvnili-100g-matcha-powder-premium-ceremonial-grade-100g-dragon-superfoods",
+  "parent": 0,
+  "type": "simple",
+  "variation": "",
+  "permalink": "https://organika.ge/product/matchas-premium-khariskhis-phkhvnili-100g-matcha-powder-premium-ceremonial-grade-100g-dragon-superfoods/",
+  "sku": "3800233784503",
+  "on_sale": false,
+  "prices": {
+   "price": "4500",
+   "regular_price": "4500",
+   "sale_price": "4500",
+   "price_range": null,
+   "currency_code": "GEL",
+   "currency_symbol": "₾",
+   "currency_minor_unit": 2,
+   "currency_decimal_separator": ".",
+   "currency_thousand_separator": ".",
+   "currency_prefix": "₾",
+   "currency_suffix": ""
+  },
+  "price_html": "<span class=\"woocommerce-Price-amount amount\"><span class=\"woocommerce-Price-currencySymbol\">&#x20be;</span>45.00</span>",
+  "categories": [
+   {
+    "id": 218,
+    "name": "New",
+    "slug": "new",
+    "link": "https://organika.ge/product-category/new/"
+   },
+   {
+    "id": 12,
+    "name": "Superfoods/ სუპერფუდი",
+    "slug": "superfood",
+    "link": "https://organika.ge/product-category/superfood/"
+   },
+   {
+    "id": 34,
+    "name": "Tea &amp; Coffee / ჩაი, ყავა",
+    "slug": "super-tea",
+    "link": "https://organika.ge/product-category/food/super-tea/"
+   }
+  ],
+  "tags": [],
+  "brands": [],
+  "attributes": [],
+  "variations": [],
+  "grouped_products": [],
+  "has_options": false,
+  "is_purchasable": true,
+  "is_in_stock": true,
+  "is_on_backorder": false,
+  "low_stock_remaining": null,
+  "stock_availability": {
+   "text": "მარაგში",
+   "class": "in-stock"
+  },
+  "sold_individually": false
+ }
+]

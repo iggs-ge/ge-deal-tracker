@@ -1,0 +1,1158 @@
+[
+ {
+  "id": 107580,
+  "name": "Acer Aspire 16 AI Ultra 5-226V 16/1TB 16 Screen",
+  "type": "simple",
+  "permalink": "https://gstore.ge/product/laptops/brands-laptop/acer/acer-aspire-16-ai-ultra-5-226v-16-1tb-16-screen/",
+  "sku": "A1452MT-2",
+  "on_sale": true,
+  "prices": {
+   "price": "208000",
+   "regular_price": "238000",
+   "sale_price": "208000",
+   "price_range": null,
+   "currency_code": "GEL",
+   "currency_symbol": "₾",
+   "currency_minor_unit": 2,
+   "currency_decimal_separator": ",",
+   "currency_thousand_separator": "",
+   "currency_prefix": "",
+   "currency_suffix": "₾"
+  },
+  "categories": [
+   {
+    "id": 1273,
+    "name": "Acer",
+    "slug": "acer",
+    "link": "https://gstore.ge/product-category/laptops/brands-laptop/acer/"
+   },
+   {
+    "id": 1196,
+    "name": "ლეპტოპი",
+    "slug": "laptops",
+    "link": "https://gstore.ge/product-category/laptops/"
+   }
+  ],
+  "brands": [
+   {
+    "id": 1315,
+    "name": "Acer",
+    "slug": "acer",
+    "link": "https://gstore.ge/brand/acer/"
+   }
+  ],
+  "attributes": [
+   {
+    "id": 4,
+    "name": "Brand",
+    "taxonomy": "pa_brand",
+    "has_variations": false,
+    "terms": [
+     {
+      "id": 636,
+      "name": "Acer",
+      "slug": "acer"
+     }
+    ]
+   },
+   {
+    "id": 1,
+    "name": "Color",
+    "taxonomy": "pa_color",
+    "has_variations": false,
+    "terms": [
+     {
+      "id": 1536,
+      "name": "Mixed",
+      "slug": "mixed"
+     }
+    ]
+   },
+   {
+    "id": 6,
+    "name": "Condition",
+    "taxonomy": "pa_condition",
+    "has_variations": false,
+    "terms": [
+     {
+      "id": 1135,
+      "name": "OPEN BOX",
+      "slug": "open-box"
+     }
+    ]
+   },
+   {
+    "id": 38,
+    "name": "Device Type",
+    "taxonomy": "pa_device_type",
+    "has_variations": false,
+    "terms": [
+     {
+      "id": 1139,
+      "name": "Laptop",
+      "slug": "laptop"
+     }
+    ]
+   },
+   {
+    "id": 23,
+    "name": "Model",
+    "taxonomy": "pa_model",
+    "has_variations": false,
+    "terms": [
+     {
+      "id": 4334,
+      "name": "Acer Aspire 16",
+      "slug": "acer-aspire-16"
+     }
+    ]
+   },
+   {
+    "id": 39,
+    "name": "Storage",
+    "taxonomy": "pa_storage",
+    "has_variations": false,
+    "terms": [
+     {
+      "id": 2154,
+      "name": "N/A",
+      "slug": "n-a"
+     }
+    ]
+   },
+   {
+    "id": 42,
+    "name": "Warehouse",
+    "taxonomy": "pa_warehouse",
+    "has_variations": false,
+    "terms": [
+     {
+      "id": 1205,
+      "name": "თბილისი",
+      "slug": "tbilisi"
+     }
+    ]
+   }
+  ],
+  "variations": [],
+  "is_in_stock": true,
+  "low_stock_remaining": null,
+  "stock_availability": {
+   "text": "",
+   "class": "in-stock"
+  }
+ },
+ {
+  "id": 106841,
+  "name": "HP OmniBook X Flip 16&#8243; 2-in-1 Touch Ryzen AI 7 350 24/1TB",
+  "type": "simple",
+  "permalink": "https://gstore.ge/product/laptops/brands-laptop/hp/hp-omnibook-x-flip-16-2-in-1-touch-ryzen-ai-7-350-24-1tb/",
+  "sku": "D0XT1EA-1-1-1",
+  "on_sale": false,
+  "prices": {
+   "price": "312900",
+   "regular_price": "312900",
+   "sale_price": "312900",
+   "price_range": null,
+   "currency_code": "GEL",
+   "currency_symbol": "₾",
+   "currency_minor_unit": 2,
+   "currency_decimal_separator": ",",
+   "currency_thousand_separator": "",
+   "currency_prefix": "",
+   "currency_suffix": "₾"
+  },
+  "categories": [
+   {
+    "id": 1266,
+    "name": "HP",
+    "slug": "hp",
+    "link": "https://gstore.ge/product-category/laptops/brands-laptop/hp/"
+   },
+   {
+    "id": 1196,
+    "name": "ლეპტოპი",
+    "slug": "laptops",
+    "link": "https://gstore.ge/product-category/laptops/"
+   }
+  ],
+  "brands": [
+   {
+    "id": 1113,
+    "name": "HP",
+    "slug": "hp",
+    "link": "https://gstore.ge/brand/hp/"
+   }
+  ],
+  "attributes": [
+   {
+    "id": 4,
+    "name": "Brand",
+    "taxonomy": "pa_brand",
+    "has_variations": false,
+    "terms": [
+     {
+      "id": 453,
+      "name": "HP",
+      "slug": "hp"
+     }
+    ]
+   },
+   {
+    "id": 1,
+    "name": "Color",
+    "taxonomy": "pa_color",
+    "has_variations": false,
+    "terms": [
+     {
+      "id": 1536,
+      "name": "Mixed",
+      "slug": "mixed"
+     }
+    ]
+   },
+   {
+    "id": 6,
+    "name": "Condition",
+    "taxonomy": "pa_condition",
+    "has_variations": false,
+    "terms": [
+     {
+      "id": 1135,
+      "name": "OPEN BOX",
+      "slug": "open-box"
+     }
+    ]
+   },
+   {
+    "id": 38,
+    "name": "Device Type",
+    "taxonomy": "pa_device_type",
+    "has_variations": false,
+    "terms": [
+     {
+      "id": 1139,
+      "name": "Laptop",
+      "slug": "laptop"
+     }
+    ]
+   },
+   {
+    "id": 23,
+    "name": "Model",
+    "taxonomy": "pa_model",
+    "has_variations": false,
+    "terms": [
+     {
+      "id": 4320,
+      "name": "HP OmniBook X Flip 16\" 2-in-1 Touch Ryzen AI 7 350 24/1TB",
+      "slug": "hp-omnibook-x-flip-16-2-in-1-touch-ryzen-ai-7-350-24-1tb"
+     }
+    ]
+   },
+   {
+    "id": 39,
+    "name": "Storage",
+    "taxonomy": "pa_storage",
+    "has_variations": false,
+    "terms": [
+     {
+      "id": 4321,
+      "name": "24/1TB",
+      "slug": "24-1tb"
+     }
+    ]
+   },
+   {
+    "id": 42,
+    "name": "Warehouse",
+    "taxonomy": "pa_warehouse",
+    "has_variations": false,
+    "terms": [
+     {
+      "id": 1206,
+      "name": "ამერიკა",
+      "slug": "usa"
+     }
+    ]
+   }
+  ],
+  "variations": [],
+  "is_in_stock": true,
+  "low_stock_remaining": null,
+  "stock_availability": {
+   "text": "",
+   "class": "in-stock"
+  }
+ },
+ {
+  "id": 106763,
+  "name": "MSI Vector 16 HX AI 16&#8243; QHD+ 240Hz Core Ultra 9 275HX RTX 5080 16/1TB",
+  "type": "simple",
+  "permalink": "https://gstore.ge/product/laptops/msi-vector-16-hx-ai-16-qhd-240hz-core-ultra-9-275hx-rtx-5080-16-1tb/",
+  "sku": "",
+  "on_sale": false,
+  "prices": {
+   "price": "717900",
+   "regular_price": "717900",
+   "sale_price": "717900",
+   "price_range": null,
+   "currency_code": "GEL",
+   "currency_symbol": "₾",
+   "currency_minor_unit": 2,
+   "currency_decimal_separator": ",",
+   "currency_thousand_separator": "",
+   "currency_prefix": "",
+   "currency_suffix": "₾"
+  },
+  "categories": [
+   {
+    "id": 1196,
+    "name": "ლეპტოპი",
+    "slug": "laptops",
+    "link": "https://gstore.ge/product-category/laptops/"
+   }
+  ],
+  "brands": [
+   {
+    "id": 1316,
+    "name": "MSI",
+    "slug": "msi",
+    "link": "https://gstore.ge/brand/msi/"
+   }
+  ],
+  "attributes": [
+   {
+    "id": 4,
+    "name": "Brand",
+    "taxonomy": "pa_brand",
+    "has_variations": false,
+    "terms": [
+     {
+      "id": 716,
+      "name": "MSI",
+      "slug": "msi"
+     }
+    ]
+   },
+   {
+    "id": 1,
+    "name": "Color",
+    "taxonomy": "pa_color",
+    "has_variations": false,
+    "terms": [
+     {
+      "id": 33,
+      "name": "Black",
+      "slug": "black"
+     }
+    ]
+   },
+   {
+    "id": 6,
+    "name": "Condition",
+    "taxonomy": "pa_condition",
+    "has_variations": false,
+    "terms": [
+     {
+      "id": 1135,
+      "name": "OPEN BOX",
+      "slug": "open-box"
+     }
+    ]
+   },
+   {
+    "id": 38,
+    "name": "Device Type",
+    "taxonomy": "pa_device_type",
+    "has_variations": false,
+    "terms": [
+     {
+      "id": 1139,
+      "name": "Laptop",
+      "slug": "laptop"
+     }
+    ]
+   },
+   {
+    "id": 23,
+    "name": "Model",
+    "taxonomy": "pa_model",
+    "has_variations": false,
+    "terms": [
+     {
+      "id": 4307,
+      "name": "MSI Vector 16 HX AI 16\" QHD+ 240Hz Core Ultra 9 275HX RTX 5080 16/1TB",
+      "slug": "msi-vector-16-hx-ai-16-qhd-240hz-core-ultra-9-275hx-rtx-5080-16-1tb"
+     }
+    ]
+   },
+   {
+    "id": 39,
+    "name": "Storage",
+    "taxonomy": "pa_storage",
+    "has_variations": false,
+    "terms": [
+     {
+      "id": 4157,
+      "name": "16/1TB",
+      "slug": "16-1tb"
+     }
+    ]
+   },
+   {
+    "id": 42,
+    "name": "Warehouse",
+    "taxonomy": "pa_warehouse",
+    "has_variations": false,
+    "terms": [
+     {
+      "id": 1206,
+      "name": "ამერიკა",
+      "slug": "usa"
+     }
+    ]
+   }
+  ],
+  "variations": [],
+  "is_in_stock": true,
+  "low_stock_remaining": null,
+  "stock_availability": {
+   "text": "",
+   "class": "in-stock"
+  }
+ },
+ {
+  "id": 106617,
+  "name": "Acer Nitro Gaming 16&#8243; 165Hz Core 5 210H RTX 5060 16/512GB",
+  "type": "simple",
+  "permalink": "https://gstore.ge/product/laptops/acer-nitro-gaming-16-165hz-core-5-210h-rtx-5060-16-512gb/",
+  "sku": "",
+  "on_sale": false,
+  "prices": {
+   "price": "410900",
+   "regular_price": "410900",
+   "sale_price": "410900",
+   "price_range": null,
+   "currency_code": "GEL",
+   "currency_symbol": "₾",
+   "currency_minor_unit": 2,
+   "currency_decimal_separator": ",",
+   "currency_thousand_separator": "",
+   "currency_prefix": "",
+   "currency_suffix": "₾"
+  },
+  "categories": [
+   {
+    "id": 1196,
+    "name": "ლეპტოპი",
+    "slug": "laptops",
+    "link": "https://gstore.ge/product-category/laptops/"
+   },
+   {
+    "id": 1273,
+    "name": "Acer",
+    "slug": "acer",
+    "link": "https://gstore.ge/product-category/laptops/brands-laptop/acer/"
+   },
+   {
+    "id": 1505,
+    "name": "ბრენდები",
+    "slug": "brands-laptop",
+    "link": "https://gstore.ge/product-category/laptops/brands-laptop/"
+   }
+  ],
+  "brands": [
+   {
+    "id": 1315,
+    "name": "Acer",
+    "slug": "acer",
+    "link": "https://gstore.ge/brand/acer/"
+   }
+  ],
+  "attributes": [
+   {
+    "id": 4,
+    "name": "Brand",
+    "taxonomy": "pa_brand",
+    "has_variations": false,
+    "terms": [
+     {
+      "id": 636,
+      "name": "Acer",
+      "slug": "acer"
+     }
+    ]
+   },
+   {
+    "id": 1,
+    "name": "Color",
+    "taxonomy": "pa_color",
+    "has_variations": false,
+    "terms": [
+     {
+      "id": 33,
+      "name": "Black",
+      "slug": "black"
+     }
+    ]
+   },
+   {
+    "id": 6,
+    "name": "Condition",
+    "taxonomy": "pa_condition",
+    "has_variations": false,
+    "terms": [
+     {
+      "id": 1135,
+      "name": "OPEN BOX",
+      "slug": "open-box"
+     }
+    ]
+   },
+   {
+    "id": 38,
+    "name": "Device Type",
+    "taxonomy": "pa_device_type",
+    "has_variations": false,
+    "terms": [
+     {
+      "id": 1139,
+      "name": "Laptop",
+      "slug": "laptop"
+     }
+    ]
+   },
+   {
+    "id": 23,
+    "name": "Model",
+    "taxonomy": "pa_model",
+    "has_variations": false,
+    "terms": [
+     {
+      "id": 4292,
+      "name": "Acer Nitro Gaming 16\" 165Hz Core 5 210H RTX 5060 16/512GB",
+      "slug": "acer-nitro-gaming-16-165hz-core-5-210h-rtx-5060-16-512gb"
+     }
+    ]
+   },
+   {
+    "id": 39,
+    "name": "Storage",
+    "taxonomy": "pa_storage",
+    "has_variations": false,
+    "terms": [
+     {
+      "id": 4156,
+      "name": "16/512GB",
+      "slug": "16-512gb"
+     }
+    ]
+   },
+   {
+    "id": 42,
+    "name": "Warehouse",
+    "taxonomy": "pa_warehouse",
+    "has_variations": false,
+    "terms": [
+     {
+      "id": 1206,
+      "name": "ამერიკა",
+      "slug": "usa"
+     }
+    ]
+   }
+  ],
+  "variations": [],
+  "is_in_stock": true,
+  "low_stock_remaining": null,
+  "stock_availability": {
+   "text": "",
+   "class": "in-stock"
+  }
+ },
+ {
+  "id": 105915,
+  "name": "MacBook Air M3 13-inch 16GB 256GB Space Gray",
+  "type": "simple",
+  "permalink": "https://gstore.ge/product/laptops/macbook-air-m3-13-inch-16gb-256gb-space-gray/",
+  "sku": "",
+  "on_sale": false,
+  "prices": {
+   "price": "358000",
+   "regular_price": "358000",
+   "sale_price": "358000",
+   "price_range": null,
+   "currency_code": "GEL",
+   "currency_symbol": "₾",
+   "currency_minor_unit": 2,
+   "currency_decimal_separator": ",",
+   "currency_thousand_separator": "",
+   "currency_prefix": "",
+   "currency_suffix": "₾"
+  },
+  "categories": [
+   {
+    "id": 1196,
+    "name": "ლეპტოპი",
+    "slug": "laptops",
+    "link": "https://gstore.ge/product-category/laptops/"
+   },
+   {
+    "id": 2079,
+    "name": "Macbook",
+    "slug": "macbooks",
+    "link": "https://gstore.ge/product-category/laptops/brands-laptop/macbooks/"
+   }
+  ],
+  "brands": [
+   {
+    "id": 1115,
+    "name": "Apple",
+    "slug": "apple",
+    "link": "https://gstore.ge/brand/apple/"
+   }
+  ],
+  "attributes": [
+   {
+    "id": 4,
+    "name": "Brand",
+    "taxonomy": "pa_brand",
+    "has_variations": false,
+    "terms": [
+     {
+      "id": 166,
+      "name": "Apple",
+      "slug": "apple"
+     }
+    ]
+   },
+   {
+    "id": 1,
+    "name": "Color",
+    "taxonomy": "pa_color",
+    "has_variations": false,
+    "terms": [
+     {
+      "id": 37,
+      "name": "Space Gray",
+      "slug": "space-gray"
+     }
+    ]
+   },
+   {
+    "id": 6,
+    "name": "Condition",
+    "taxonomy": "pa_condition",
+    "has_variations": false,
+    "terms": [
+     {
+      "id": 1136,
+      "name": "USED (A)",
+      "slug": "used-a"
+     }
+    ]
+   },
+   {
+    "id": 38,
+    "name": "Device Type",
+    "taxonomy": "pa_device_type",
+    "has_variations": false,
+    "terms": [
+     {
+      "id": 1139,
+      "name": "Laptop",
+      "slug": "laptop"
+     }
+    ]
+   },
+   {
+    "id": 23,
+    "name": "Model",
+    "taxonomy": "pa_model",
+    "has_variations": false,
+    "terms": [
+     {
+      "id": 1557,
+      "name": "Apple Macbook",
+      "slug": "apple-macbook"
+     }
+    ]
+   },
+   {
+    "id": 39,
+    "name": "Storage",
+    "taxonomy": "pa_storage",
+    "has_variations": false,
+    "terms": [
+     {
+      "id": 2154,
+      "name": "N/A",
+      "slug": "n-a"
+     }
+    ]
+   },
+   {
+    "id": 42,
+    "name": "Warehouse",
+    "taxonomy": "pa_warehouse",
+    "has_variations": false,
+    "terms": [
+     {
+      "id": 1206,
+      "name": "ამერიკა",
+      "slug": "usa"
+     }
+    ]
+   }
+  ],
+  "variations": [],
+  "is_in_stock": true,
+  "low_stock_remaining": null,
+  "stock_availability": {
+   "text": "",
+   "class": "in-stock"
+  }
+ },
+ {
+  "id": 105162,
+  "name": "iPhone 12 Pro Max 128GB White",
+  "type": "simple",
+  "permalink": "https://gstore.ge/product/smartphones/brands/apple/iphone-12-pro-max-128gb-white/",
+  "sku": "GST-68991-1-1",
+  "on_sale": true,
+  "prices": {
+   "price": "118000",
+   "regular_price": "134900",
+   "sale_price": "118000",
+   "price_range": null,
+   "currency_code": "GEL",
+   "currency_symbol": "₾",
+   "currency_minor_unit": 2,
+   "currency_decimal_separator": ",",
+   "currency_thousand_separator": "",
+   "currency_prefix": "",
+   "currency_suffix": "₾"
+  },
+  "categories": [
+   {
+    "id": 856,
+    "name": "Apple",
+    "slug": "apple",
+    "link": "https://gstore.ge/product-category/smartphones/brands/apple/"
+   }
+  ],
+  "brands": [
+   {
+    "id": 1115,
+    "name": "Apple",
+    "slug": "apple",
+    "link": "https://gstore.ge/brand/apple/"
+   }
+  ],
+  "attributes": [
+   {
+    "id": 4,
+    "name": "Brand",
+    "taxonomy": "pa_brand",
+    "has_variations": false,
+    "terms": [
+     {
+      "id": 166,
+      "name": "Apple",
+      "slug": "apple"
+     }
+    ]
+   },
+   {
+    "id": 1,
+    "name": "Color",
+    "taxonomy": "pa_color",
+    "has_variations": false,
+    "terms": [
+     {
+      "id": 141,
+      "name": "Sierra Blue",
+      "slug": "sierra-blue"
+     }
+    ]
+   },
+   {
+    "id": 6,
+    "name": "Condition",
+    "taxonomy": "pa_condition",
+    "has_variations": false,
+    "terms": [
+     {
+      "id": 1136,
+      "name": "USED (A)",
+      "slug": "used-a"
+     }
+    ]
+   },
+   {
+    "id": 38,
+    "name": "Device Type",
+    "taxonomy": "pa_device_type",
+    "has_variations": false,
+    "terms": [
+     {
+      "id": 1138,
+      "name": "iPhones",
+      "slug": "iphones"
+     }
+    ]
+   },
+   {
+    "id": 23,
+    "name": "Model",
+    "taxonomy": "pa_model",
+    "has_variations": false,
+    "terms": [
+     {
+      "id": 4244,
+      "name": "iPhone 12 Pro Max",
+      "slug": "iphone-12-pro-max"
+     }
+    ]
+   },
+   {
+    "id": 39,
+    "name": "Storage",
+    "taxonomy": "pa_storage",
+    "has_variations": false,
+    "terms": [
+     {
+      "id": 1140,
+      "name": "128GB",
+      "slug": "128gb"
+     }
+    ]
+   },
+   {
+    "id": 42,
+    "name": "Warehouse",
+    "taxonomy": "pa_warehouse",
+    "has_variations": false,
+    "terms": [
+     {
+      "id": 1205,
+      "name": "თბილისი",
+      "slug": "tbilisi"
+     }
+    ]
+   }
+  ],
+  "variations": [],
+  "is_in_stock": true,
+  "low_stock_remaining": null,
+  "stock_availability": {
+   "text": "",
+   "class": "in-stock"
+  }
+ },
+ {
+  "id": 104693,
+  "name": "Aspor 60W Fast Charging USB-C to USB-C Nylon Braided Cable Data Transmission 1.2 M Length",
+  "type": "simple",
+  "permalink": "https://gstore.ge/product/accessories/charging-power/chargers/aspor-60w-fast-charging-usb-c-to-usb-c/",
+  "sku": "AC-19",
+  "on_sale": false,
+  "prices": {
+   "price": "1300",
+   "regular_price": "1300",
+   "sale_price": "1300",
+   "price_range": null,
+   "currency_code": "GEL",
+   "currency_symbol": "₾",
+   "currency_minor_unit": 2,
+   "currency_decimal_separator": ",",
+   "currency_thousand_separator": "",
+   "currency_prefix": "",
+   "currency_suffix": "₾"
+  },
+  "categories": [
+   {
+    "id": 1478,
+    "name": "Adapters",
+    "slug": "power-adapters",
+    "link": "https://gstore.ge/product-category/accessories/power-adapters/"
+   },
+   {
+    "id": 1475,
+    "name": "Charging &amp; Power",
+    "slug": "charging-power",
+    "link": "https://gstore.ge/product-category/accessories/charging-power/"
+   },
+   {
+    "id": 1275,
+    "name": "აქსესუარები",
+    "slug": "accessories",
+    "link": "https://gstore.ge/product-category/accessories/"
+   },
+   {
+    "id": 1479,
+    "name": "დამტენები",
+    "slug": "chargers",
+    "link": "https://gstore.ge/product-category/accessories/charging-power/chargers/"
+   }
+  ],
+  "brands": [
+   {
+    "id": 1462,
+    "name": "Trust",
+    "slug": "trust",
+    "link": "https://gstore.ge/brand/trust/"
+   }
+  ],
+  "attributes": [
+   {
+    "id": 4,
+    "name": "Brand",
+    "taxonomy": "pa_brand",
+    "has_variations": false,
+    "terms": [
+     {
+      "id": 4178,
+      "name": "Aspor",
+      "slug": "aspor"
+     }
+    ]
+   },
+   {
+    "id": 1,
+    "name": "Color",
+    "taxonomy": "pa_color",
+    "has_variations": false,
+    "terms": [
+     {
+      "id": 147,
+      "name": "Green",
+      "slug": "green"
+     }
+    ]
+   },
+   {
+    "id": 6,
+    "name": "Condition",
+    "taxonomy": "pa_condition",
+    "has_variations": false,
+    "terms": [
+     {
+      "id": 1134,
+      "name": "NEW",
+      "slug": "new"
+     }
+    ]
+   },
+   {
+    "id": 38,
+    "name": "Device Type",
+    "taxonomy": "pa_device_type",
+    "has_variations": false,
+    "terms": [
+     {
+      "id": 1137,
+      "name": "Accessories",
+      "slug": "accessories"
+     }
+    ]
+   },
+   {
+    "id": 23,
+    "name": "Model",
+    "taxonomy": "pa_model",
+    "has_variations": false,
+    "terms": [
+     {
+      "id": 4238,
+      "name": "Aspor Charging Cable",
+      "slug": "aspor-charging-cable"
+     }
+    ]
+   },
+   {
+    "id": 39,
+    "name": "Storage",
+    "taxonomy": "pa_storage",
+    "has_variations": false,
+    "terms": [
+     {
+      "id": 2154,
+      "name": "N/A",
+      "slug": "n-a"
+     }
+    ]
+   },
+   {
+    "id": 42,
+    "name": "Warehouse",
+    "taxonomy": "pa_warehouse",
+    "has_variations": false,
+    "terms": [
+     {
+      "id": 1205,
+      "name": "თბილისი",
+      "slug": "tbilisi"
+     }
+    ]
+   }
+  ],
+  "variations": [],
+  "is_in_stock": true,
+  "low_stock_remaining": null,
+  "stock_availability": {
+   "text": "",
+   "class": "in-stock"
+  }
+ },
+ {
+  "id": 104649,
+  "name": "Aspor Powerbank 22.5W PD + QC 3.0 LCD DISPLAY QUICK CHARGE FAST CHARGE Capacity: 20000mAh",
+  "type": "simple",
+  "permalink": "https://gstore.ge/product/accessories/charging-power/powerbank/aspor-powerbank-22-5w-pd-qc-3-0/",
+  "sku": "A336",
+  "on_sale": false,
+  "prices": {
+   "price": "6900",
+   "regular_price": "6900",
+   "sale_price": "6900",
+   "price_range": null,
+   "currency_code": "GEL",
+   "currency_symbol": "₾",
+   "currency_minor_unit": 2,
+   "currency_decimal_separator": ",",
+   "currency_thousand_separator": "",
+   "currency_prefix": "",
+   "currency_suffix": "₾"
+  },
+  "categories": [
+   {
+    "id": 1475,
+    "name": "Charging &amp; Power",
+    "slug": "charging-power",
+    "link": "https://gstore.ge/product-category/accessories/charging-power/"
+   },
+   {
+    "id": 1275,
+    "name": "აქსესუარები",
+    "slug": "accessories",
+    "link": "https://gstore.ge/product-category/accessories/"
+   },
+   {
+    "id": 1480,
+    "name": "ფოუერბანკი",
+    "slug": "powerbank",
+    "link": "https://gstore.ge/product-category/accessories/charging-power/powerbank/"
+   }
+  ],
+  "brands": [
+   {
+    "id": 1462,
+    "name": "Trust",
+    "slug": "trust",
+    "link": "https://gstore.ge/brand/trust/"
+   }
+  ],
+  "attributes": [
+   {
+    "id": 4,
+    "name": "Brand",
+    "taxonomy": "pa_brand",
+    "has_variations": false,
+    "terms": [
+     {
+      "id": 4178,
+      "name": "Aspor",
+      "slug": "aspor"
+     }
+    ]
+   },
+   {
+    "id": 1,
+    "name": "Color",
+    "taxonomy": "pa_color",
+    "has_variations": false,
+    "terms": [
+     {
+      "id": 147,
+      "name": "Green",
+      "slug": "green"
+     }
+    ]
+   },
+   {
+    "id": 6,
+    "name": "Condition",
+    "taxonomy": "pa_condition",
+    "has_variations": false,
+    "terms": [
+     {
+      "id": 1134,
+      "name": "NEW",
+      "slug": "new"
+     }
+    ]
+   },
+   {
+    "id": 38,
+    "name": "Device Type",
+    "taxonomy": "pa_device_type",
+    "has_variations": false,
+    "terms": [
+     {
+      "id": 1137,
+      "name": "Accessories",
+      "slug": "accessories"
+     }
+    ]
+   },
+   {
+    "id": 23,
+    "name": "Model",
+    "taxonomy": "pa_model",
+    "has_variations": false,
+    "terms": [
+     {
+      "id": 4236,
+      "name": "Aspor Powerbank",
+      "slug": "aspor-powerbank"
+     }
+    ]
+   },
+   {
+    "id": 39,
+    "name": "Storage",
+    "taxonomy": "pa_storage",
+    "has_variations": false,
+    "terms": [
+     {
+      "id": 2154,
+      "name": "N/A",
+      "slug": "n-a"
+     }
+    ]
+   },
+   {
+    "id": 42,
+    "name": "Warehouse",
+    "taxonomy": "pa_warehouse",
+    "has_variations": false,
+    "terms": [
+     {
+      "id": 1205,
+      "name": "თბილისი",
+      "slug": "tbilisi"
+     }
+    ]
+   }
+  ],
+  "variations": [],
+  "is_in_stock": true,
+  "low_stock_remaining": null,
+  "stock_availability": {
+   "text": "",
+   "class": "in-stock"
+  }
+ }
+]

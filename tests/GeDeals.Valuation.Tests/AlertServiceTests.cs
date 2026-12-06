@@ -23,22 +23,21 @@ public class AlertServiceTests(TestDatabase database) : DatabaseTest(database)
     }
 
     [Fact]
-    public async Task A_site_that_asks_to_slow_down_is_not_a_refusal_and_georgian_is_the_default()
+    public async Task A_site_that_asks_to_slow_down_is_not_a_refusal()
     {
         await SaveAsync(new Source { Code = "ssge", Name = "ss.ge", BaseUrl = "https://example.test", BlockedAt = Now, BlockedKind = StopKind.RateLimited });
         await CheckHealthAsync(await Run(RunStatus.Blocked, source: "ssge"), await Run(RunStatus.Partial, source: "mymarket")); // partial: the limit of the day
         var alert = Assert.Single(await Alerts());
-        Assert.Equal(("rateLimited", "ssge: საიტმა გვთხოვა, ნელა წავიკითხოთ. სანამ არ განაახლებ, აღარაფერს ვკითხავთ."), (alert.Code, alert.Text));
+        Assert.Equal(("rateLimited", "ss.ge said that we read too much. We stopped reading it. To go on, press \"Continue reading\" in Settings, Sites."), (alert.Code, alert.Text));
     }
 
     [Fact]
     public async Task Failed_and_blocked_runs_are_reported_once_a_day_per_source_and_cause()
     {
-        await SettingsAsync(Settings with { MessageLanguage = "en" });
         await CheckHealthAsync(await Run(RunStatus.Ok, 30), await Run(RunStatus.Failed, error: "HTTP 500 on page 1"), await Run(RunStatus.Failed, error: "HTTP 502 on page 2"),
             await Run(RunStatus.Blocked), await Run(RunStatus.Failed, source: "nbg", kind: RunKind.Rates));
         var alerts = await Alerts();
-        Assert.Equal(["myauto: collecting failed. HTTP 500 on page 1", "myauto: the site refused access. Nothing more is requested from it until you continue it.", "nbg: collecting failed."],
+        Assert.Equal(["myauto could not be read several times. HTTP 500 on page 1", "myauto refused to answer. We stopped reading it. To go on, press \"Continue reading\" in Settings, Sites.", "nbg could not be read several times."],
             alerts.Select(a => a.Text));
         Assert.Equal(["failed", "refused", "failed"], alerts.Select(a => a.Code));
         Assert.All(alerts, a => Assert.Equal((AlertKind.Health, AlertStatus.NotSent, "telegram_not_connected"), (a.Kind, a.Status, a.StatusDetail)));
@@ -60,22 +59,37 @@ public class AlertServiceTests(TestDatabase database) : DatabaseTest(database)
         await CheckHealthAsync(await Run(RunStatus.Ok, kind: RunKind.Sweep), await Run(RunStatus.Ok, source: "mymarket"));
         Assert.Empty(await Alerts());
         Telegram.Configured = true;
-        await SettingsAsync(Settings with { MessageLanguage = "en" });
         await CheckHealthAsync(await Run(RunStatus.Ok));
         Assert.Equal(AlertStatus.Sent, Assert.Single(await Alerts()).Status);
-        Assert.Contains("suddenly returned no listings", Assert.Single(Telegram.Sent));
+        Assert.Contains("gave no listings", Assert.Single(Telegram.Sent));
     }
 
     [Fact]
     public void The_message_names_the_doubt()
     {
-        string Text(Listing x, WarningCode doubt)
+        string Text(Listing x, WarningCode doubt, decimal? max = null)
         {
-            x.Valuation = new() { Verdict = Verdict.CheckFirst, Warnings = [doubt] };
-            return AlertTexts.Deal("List", x, [], "en");
+            x.Valuation = new() { Verdict = Verdict.CheckFirst, Warnings = [doubt], MaxBuyGel = max };
+            return AlertTexts.Deal("List", x, []);
         }
-        Assert.StartsWith("Cheap, check it first: the ad does not say a detail that decides the price", Text(Phone(1000, x => x.Attributes = x.Attributes with { StorageGb = null }), WarningCode.DetailNotSaid));
+        Assert.StartsWith("Cheap, check it first: the listing does not say a detail that decides the price", Text(Phone(1000, x => x.Attributes = x.Attributes with { StorageGb = null }), WarningCode.DetailNotSaid));
+        var car = Text(Car(15000), WarningCode.WheelNotSaid, 14000);
+        Assert.StartsWith("Cheap, check it first: we do not know on which side the wheel is", car);
+        Assert.Contains("\nOnly if the wheel is on the left: do not pay more than 14,000", car);
         Assert.StartsWith("Cheap, check it first: similar ones were found only by their titles", Text(Goods("tires", "Michelin 205/55 R16", 300), WarningCode.AlikeByTitle));
+    }
+
+    [Fact]
+    public void The_message_is_English_and_keeps_the_Georgian_title_to_find_the_ad()
+    {
+        Assert.Equal("""
+            2-room flat, 61.5 m², Vake
+            Price: 200,000 GEL · Tbilisi
+            Watch list: List
+            Title on the site: იყიდება 2 ოთახიანი ბინა ვაკეში
+            x
+            """.ReplaceLineEndings("\n"), AlertTexts.Deal("List", Flat(200_000, 61.5m, x => (x.Title, x.Url) = ("იყიდება 2 ოთახიანი ბინა ვაკეში", "x")), []));
+        Assert.DoesNotContain("Title on the site", AlertTexts.Deal("List", Car(15000), []));
     }
 
     private const string Token = "123:not-a-real-token";

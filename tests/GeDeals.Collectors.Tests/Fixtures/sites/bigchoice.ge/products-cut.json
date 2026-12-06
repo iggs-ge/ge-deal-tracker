@@ -1,0 +1,166 @@
+[
+ {
+  "id": 15333,
+  "name": "კამერა,ECO,IP,Hilook,IPC-T241HE-UC(2.8mm),4MP,Fixed,Turret,IR20m,Mic,PoE,IP67",
+  "permalink": "https://bigchoice.ge/product/%e1%83%99%e1%83%90%e1%83%9b%e1%83%94%e1%83%a0%e1%83%90ecoiphilookipc-t241he-uc2-8mm4mpfixedturretir20mmicpoeip67/",
+  "type": "simple",
+  "sku": "",
+  "prices": {
+   "price": "12000",
+   "regular_price": "15000",
+   "sale_price": "12000",
+   "price_range": null,
+   "currency_code": "GEL",
+   "currency_symbol": "₾",
+   "currency_minor_unit": 2,
+   "currency_decimal_separator": ",",
+   "currency_thousand_separator": "",
+   "currency_prefix": "",
+   "currency_suffix": " ₾"
+  },
+  "on_sale": true,
+  "is_in_stock": true,
+  "brands": [],
+  "categories": [
+   {
+    "id": 88,
+    "name": "აიპი კამერები",
+    "slug": "ip-kamerebi",
+    "link": "https://bigchoice.ge/product-category/kamerebi/ip-kamerebi/"
+   },
+   {
+    "id": 70,
+    "name": "სათვალთვალო კამერები",
+    "slug": "kamerebi",
+    "link": "https://bigchoice.ge/product-category/kamerebi/"
+   }
+  ],
+  "variations": []
+ },
+ {
+  "id": 8721,
+  "name": "კამერა NST-IPH7105-A",
+  "permalink": "https://bigchoice.ge/product/nst-iph7105-a-camera/",
+  "sku": "",
+  "prices": {
+   "price": "0",
+   "regular_price": "0",
+   "sale_price": "0",
+   "price_range": null,
+   "currency_code": "GEL",
+   "currency_symbol": "₾",
+   "currency_minor_unit": 2,
+   "currency_decimal_separator": ",",
+   "currency_thousand_separator": "",
+   "currency_prefix": "",
+   "currency_suffix": " ₾"
+  },
+  "on_sale": false,
+  "is_in_stock": true,
+  "categories": [
+   {
+    "id": 209,
+    "name": "ვიდეო მეთვალყურეობის სისტემები",
+    "slug": "video-metvalyureobis-sistemebi",
+    "link": "https://bigchoice.ge/product-category/video-metvalyureobis-sistemebi/"
+   },
+   {
+    "id": 88,
+    "name": "აიპი კამერები",
+    "slug": "ip-kamerebi",
+    "link": "https://bigchoice.ge/product-category/kamerebi/ip-kamerebi/"
+   },
+   {
+    "id": 70,
+    "name": "სათვალთვალო კამერები",
+    "slug": "kamerebi",
+    "link": "https://bigchoice.ge/product-category/kamerebi/"
+   }
+  ]
+ },
+ {
+  "id": 14770,
+  "name": "4MP მოძრავი Wi-Fi სამეთვალყურეო IP კამერა (NST-IPC7364-3)",
+  "permalink": "https://bigchoice.ge/product/4mp-modzravi-wifi-kamera-nst-ipc7364-3/",
+  "type": "simple",
+  "sku": "",
+  "prices": {
+   "price": "35000",
+   "regular_price": "35000",
+   "sale_price": "35000",
+   "price_range": null,
+   "currency_code": "GEL",
+   "currency_symbol": "₾",
+   "currency_minor_unit": 2,
+   "currency_decimal_separator": ",",
+   "currency_thousand_separator": "",
+   "currency_prefix": "",
+   "currency_suffix": " ₾"
+  },
+  "on_sale": false,
+  "is_in_stock": false,
+  "brands": [],
+  "categories": [
+   {
+    "id": 90,
+    "name": "Wi-Fi კამერები",
+    "slug": "wifi-kamerebi",
+    "link": "https://bigchoice.ge/product-category/kamerebi/wifi-kamerebi/"
+   },
+   {
+    "id": 209,
+    "name": "ვიდეო მეთვალყურეობის სისტემები",
+    "slug": "video-metvalyureobis-sistemebi",
+    "link": "https://bigchoice.ge/product-category/video-metvalyureobis-sistemebi/"
+   },
+   {
+    "id": 88,
+    "name": "აიპი კამერები",
+    "slug": "ip-kamerebi",
+    "link": "https://bigchoice.ge/product-category/kamerebi/ip-kamerebi/"
+   },
+   {
+    "id": 70,
+    "name": "სათვალთვალო კამერები",
+    "slug": "kamerebi",
+    "link": "https://bigchoice.ge/product-category/kamerebi/"
+   }
+  ],
+  "variations": []
+ },
+ {
+  "id": 8547,
+  "name": "კვების ბლოკი 8 ამპერი (GMY-1208A)",
+  "permalink": "https://bigchoice.ge/product/kvebis-bloki-8-amperi/",
+  "sku": "",
+  "prices": {
+   "price": "5900",
+   "regular_price": "5900",
+   "sale_price": "5900",
+   "price_range": null,
+   "currency_code": "GEL",
+   "currency_symbol": "₾",
+   "currency_minor_unit": 2,
+   "currency_decimal_separator": ",",
+   "currency_thousand_separator": "",
+   "currency_prefix": "",
+   "currency_suffix": " ₾"
+  },
+  "on_sale": false,
+  "is_in_stock": true,
+  "categories": [
+   {
+    "id": 210,
+    "name": "კვების ბლოკები და აქსესუარები",
+    "slug": "kvebis-blokebi-da-aqsesuarebi",
+    "link": "https://bigchoice.ge/product-category/kvebis-blokebi-da-aqsesuarebi/"
+   },
+   {
+    "id": 72,
+    "name": "კვების ბლოკები",
+    "slug": "kvebis-blokebi",
+    "link": "https://bigchoice.ge/product-category/kvebis-blokebi/"
+   }
+  ]
+ }
+]

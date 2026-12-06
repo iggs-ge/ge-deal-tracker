@@ -14,14 +14,19 @@ internal sealed class AlertService(AppDbContext db, ITelegramSender telegram, Al
     {
         var now = clock.GetUtcNow();
         var yesterday = now.AddHours(-24);
-        var language = (await db.GetSettingsAsync(ct)).MessageLanguage;
         var alerts = new List<Alert>();
+        var names = await db.Sources.ToDictionaryAsync(s => s.Code, s => s.Name, ct);
         foreach (var run in await db.CollectionRuns.AsNoTracking().Where(r => runIds.Contains(r.Id)).OrderBy(r => r.Id).ToListAsync(ct))
         {
             // Pages that the limit of the day did not allow are no problem of the site.
             var code = run.Status switch
             {
-                RunStatus.Blocked => await db.Sources.AnyAsync(s => s.Code == run.SourceCode && s.BlockedKind == StopKind.RateLimited, ct) ? "rateLimited" : "refused",
+                RunStatus.Blocked => await db.Sources.Where(s => s.Code == run.SourceCode).Select(s => s.BlockedKind).SingleOrDefaultAsync(ct) switch
+                {
+                    StopKind.RateLimited => "rateLimited",
+                    StopKind.Forbidden => "forbidden",
+                    _ => "refused",
+                },
                 RunStatus.Failed => "failed",
                 _ when await SuddenlyEmptyAsync(run, ct) => "empty",
                 _ => null,
@@ -31,7 +36,7 @@ internal sealed class AlertService(AppDbContext db, ITelegramSender telegram, Al
                 continue;
             alerts.Add(new Alert
             {
-                Kind = AlertKind.Health, SourceCode = run.SourceCode, Code = code, CreatedAt = now, Text = AlertTexts.Health(run.SourceCode, code, run.Error, language),
+                Kind = AlertKind.Health, SourceCode = run.SourceCode, Code = code, CreatedAt = now, Text = AlertTexts.Health(names.GetValueOrDefault(run.SourceCode, run.SourceCode), code, run.Error),
             });
         }
         await dispatcher.SaveAndSendAsync(alerts, alerts.Count, ct);

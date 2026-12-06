@@ -1,0 +1,1017 @@
+[
+ {
+  "id": 281596,
+  "name": "New Balance 990 ქალის",
+  "slug": "new-balance-990-qalis",
+  "parent": 0,
+  "type": "variable",
+  "variation": "",
+  "permalink": "https://paradisi.ge/product/new-balance-990-qalis/",
+  "sku": "VARG-6902",
+  "on_sale": false,
+  "prices": {
+   "price": "92900",
+   "regular_price": "92900",
+   "sale_price": "92900",
+   "price_range": null,
+   "currency_code": "GEL",
+   "currency_symbol": "₾",
+   "currency_minor_unit": 2,
+   "currency_decimal_separator": ",",
+   "currency_thousand_separator": " ",
+   "currency_prefix": "",
+   "currency_suffix": " ₾"
+  },
+  "price_html": "<span class=\"woocommerce-Price-amount amount\">929,00&nbsp;<span class=\"woocommerce-Price-currencySymbol\" dir=\"auto\">&#x20be;</span></span>",
+  "categories": [
+   {
+    "id": 76,
+    "name": "ქალის სპორტული ფეხსაცმელი",
+    "slug": "qalis-sportuli-phekhsatsmel",
+    "link": "https://paradisi.ge/product-category/qalis-sportuli-phekhsatsmel/"
+   }
+  ],
+  "tags": [
+   {
+    "id": 155,
+    "name": "ფეხსაცმელი",
+    "slug": "phekhsatsmeli",
+    "link": "https://paradisi.ge/product-tag/phekhsatsmeli/"
+   }
+  ],
+  "brands": [],
+  "attributes": [
+   {
+    "id": 7,
+    "name": "სქესი",
+    "taxonomy": "pa_sex",
+    "has_variations": true,
+    "terms": [
+     {
+      "id": 632,
+      "name": "ქალი",
+      "slug": "qali",
+      "default": true
+     }
+    ]
+   },
+   {
+    "id": 2,
+    "name": "ზომა",
+    "taxonomy": "pa_size",
+    "has_variations": true,
+    "terms": [
+     {
+      "id": 828,
+      "name": "36.5",
+      "slug": "36-5"
+     },
+     {
+      "id": 781,
+      "name": "37",
+      "slug": "37"
+     },
+     {
+      "id": 818,
+      "name": "37.5",
+      "slug": "37-5"
+     },
+     {
+      "id": 770,
+      "name": "38",
+      "slug": "38"
+     },
+     {
+      "id": 782,
+      "name": "39",
+      "slug": "39"
+     },
+     {
+      "id": 769,
+      "name": "40",
+      "slug": "40"
+     },
+     {
+      "id": 829,
+      "name": "40.5",
+      "slug": "40-5"
+     },
+     {
+      "id": 786,
+      "name": "41",
+      "slug": "41"
+     }
+    ]
+   },
+   {
+    "id": 4,
+    "name": "ფერი",
+    "taxonomy": "pa_colour",
+    "has_variations": true,
+    "terms": [
+     {
+      "id": 186,
+      "name": "ნაცრისფერი",
+      "slug": "natsrispheri",
+      "default": true
+     }
+    ]
+   },
+   {
+    "id": 5,
+    "name": "ბრენდი",
+    "taxonomy": "pa_brand",
+    "has_variations": true,
+    "terms": [
+     {
+      "id": 172,
+      "name": "NEW BALANCE",
+      "slug": "new-balance",
+      "default": true
+     }
+    ]
+   }
+  ],
+  "variations": [
+   {
+    "id": 281597,
+    "attributes": [
+     {
+      "name": "სქესი",
+      "value": "qali"
+     },
+     {
+      "name": "ზომა",
+      "value": "36-5"
+     },
+     {
+      "name": "ფერი",
+      "value": "natsrispheri"
+     },
+     {
+      "name": "ბრენდი",
+      "value": "new-balance"
+     }
+    ]
+   },
+   {
+    "id": 281598,
+    "attributes": [
+     {
+      "name": "სქესი",
+      "value": "qali"
+     },
+     {
+      "name": "ზომა",
+      "value": "37"
+     },
+     {
+      "name": "ფერი",
+      "value": "natsrispheri"
+     },
+     {
+      "name": "ბრენდი",
+      "value": "new-balance"
+     }
+    ]
+   },
+   {
+    "id": 281599,
+    "attributes": [
+     {
+      "name": "სქესი",
+      "value": "qali"
+     },
+     {
+      "name": "ზომა",
+      "value": "37-5"
+     },
+     {
+      "name": "ფერი",
+      "value": "natsrispheri"
+     },
+     {
+      "name": "ბრენდი",
+      "value": "new-balance"
+     }
+    ]
+   },
+   {
+    "id": 281600,
+    "attributes": [
+     {
+      "name": "სქესი",
+      "value": "qali"
+     },
+     {
+      "name": "ზომა",
+      "value": "38"
+     },
+     {
+      "name": "ფერი",
+      "value": "natsrispheri"
+     },
+     {
+      "name": "ბრენდი",
+      "value": "new-balance"
+     }
+    ]
+   },
+   {
+    "id": 281601,
+    "attributes": [
+     {
+      "name": "სქესი",
+      "value": "qali"
+     },
+     {
+      "name": "ზომა",
+      "value": "39"
+     },
+     {
+      "name": "ფერი",
+      "value": "natsrispheri"
+     },
+     {
+      "name": "ბრენდი",
+      "value": "new-balance"
+     }
+    ]
+   },
+   {
+    "id": 281602,
+    "attributes": [
+     {
+      "name": "სქესი",
+      "value": "qali"
+     },
+     {
+      "name": "ზომა",
+      "value": "40"
+     },
+     {
+      "name": "ფერი",
+      "value": "natsrispheri"
+     },
+     {
+      "name": "ბრენდი",
+      "value": "new-balance"
+     }
+    ]
+   },
+   {
+    "id": 281603,
+    "attributes": [
+     {
+      "name": "სქესი",
+      "value": "qali"
+     },
+     {
+      "name": "ზომა",
+      "value": "40-5"
+     },
+     {
+      "name": "ფერი",
+      "value": "natsrispheri"
+     },
+     {
+      "name": "ბრენდი",
+      "value": "new-balance"
+     }
+    ]
+   },
+   {
+    "id": 281604,
+    "attributes": [
+     {
+      "name": "სქესი",
+      "value": "qali"
+     },
+     {
+      "name": "ზომა",
+      "value": "41"
+     },
+     {
+      "name": "ფერი",
+      "value": "natsrispheri"
+     },
+     {
+      "name": "ბრენდი",
+      "value": "new-balance"
+     }
+    ]
+   }
+  ],
+  "grouped_products": [],
+  "has_options": true,
+  "is_purchasable": true,
+  "is_in_stock": true,
+  "is_on_backorder": false,
+  "low_stock_remaining": null,
+  "stock_availability": {
+   "text": "",
+   "class": "in-stock"
+  },
+  "sold_individually": false,
+  "weight": "",
+  "dimensions": {
+   "length": "",
+   "width": "",
+   "height": ""
+  },
+  "formatted_weight": "არ არის",
+  "formatted_dimensions": "არ არის",
+  "is_password_protected": false,
+  "_links": {
+   "self": [
+    {
+     "href": "https://paradisi.ge/wp-json/wc/store/v1/products/281596",
+     "targetHints": {
+      "allow": [
+       "GET"
+      ]
+     }
+    }
+   ],
+   "collection": [
+    {
+     "href": "https://paradisi.ge/wp-json/wc/store/v1/products"
+    }
+   ],
+   "related": [
+    {
+     "embeddable": true,
+     "href": "https://paradisi.ge/wp-json/wc/store/v1/products?related=281596&per_page=10"
+    }
+   ]
+  }
+ },
+ {
+  "id": 281575,
+  "name": "New Balance 990 კაცის",
+  "slug": "new-balance-990-katsis",
+  "parent": 0,
+  "type": "variable",
+  "variation": "",
+  "permalink": "https://paradisi.ge/product/new-balance-990-katsis/",
+  "sku": "VARG-6868",
+  "on_sale": false,
+  "prices": {
+   "price": "92900",
+   "regular_price": "92900",
+   "sale_price": "92900",
+   "price_range": null,
+   "currency_code": "GEL",
+   "currency_symbol": "₾",
+   "currency_minor_unit": 2,
+   "currency_decimal_separator": ",",
+   "currency_thousand_separator": " ",
+   "currency_prefix": "",
+   "currency_suffix": " ₾"
+  },
+  "price_html": "<span class=\"woocommerce-Price-amount amount\">929,00&nbsp;<span class=\"woocommerce-Price-currencySymbol\" dir=\"auto\">&#x20be;</span></span>",
+  "categories": [
+   {
+    "id": 77,
+    "name": "კაცის სპორტული ფეხსაცმელი",
+    "slug": "katsis-sportuli-phekhsatsmel",
+    "link": "https://paradisi.ge/product-category/katsis-sportuli-phekhsatsmel/"
+   }
+  ],
+  "tags": [
+   {
+    "id": 155,
+    "name": "ფეხსაცმელი",
+    "slug": "phekhsatsmeli",
+    "link": "https://paradisi.ge/product-tag/phekhsatsmeli/"
+   }
+  ],
+  "brands": [],
+  "attributes": [
+   {
+    "id": 7,
+    "name": "სქესი",
+    "taxonomy": "pa_sex",
+    "has_variations": true,
+    "terms": [
+     {
+      "id": 635,
+      "name": "კაცი",
+      "slug": "katsi",
+      "default": true
+     }
+    ]
+   },
+   {
+    "id": 2,
+    "name": "ზომა",
+    "taxonomy": "pa_size",
+    "has_variations": true,
+    "terms": [
+     {
+      "id": 769,
+      "name": "40",
+      "slug": "40"
+     },
+     {
+      "id": 824,
+      "name": "41.5",
+      "slug": "41-5"
+     },
+     {
+      "id": 779,
+      "name": "42",
+      "slug": "42"
+     },
+     {
+      "id": 825,
+      "name": "42.5",
+      "slug": "42-5"
+     },
+     {
+      "id": 787,
+      "name": "43",
+      "slug": "43"
+     },
+     {
+      "id": 780,
+      "name": "44",
+      "slug": "44"
+     },
+     {
+      "id": 826,
+      "name": "44.5",
+      "slug": "44-5"
+     },
+     {
+      "id": 771,
+      "name": "45",
+      "slug": "45"
+     }
+    ]
+   },
+   {
+    "id": 4,
+    "name": "ფერი",
+    "taxonomy": "pa_colour",
+    "has_variations": true,
+    "terms": [
+     {
+      "id": 186,
+      "name": "ნაცრისფერი",
+      "slug": "natsrispheri",
+      "default": true
+     }
+    ]
+   },
+   {
+    "id": 5,
+    "name": "ბრენდი",
+    "taxonomy": "pa_brand",
+    "has_variations": true,
+    "terms": [
+     {
+      "id": 172,
+      "name": "NEW BALANCE",
+      "slug": "new-balance",
+      "default": true
+     }
+    ]
+   }
+  ],
+  "variations": [
+   {
+    "id": 281576,
+    "attributes": [
+     {
+      "name": "სქესი",
+      "value": "katsi"
+     },
+     {
+      "name": "ზომა",
+      "value": "40"
+     },
+     {
+      "name": "ფერი",
+      "value": "natsrispheri"
+     },
+     {
+      "name": "ბრენდი",
+      "value": "new-balance"
+     }
+    ]
+   },
+   {
+    "id": 281577,
+    "attributes": [
+     {
+      "name": "სქესი",
+      "value": "katsi"
+     },
+     {
+      "name": "ზომა",
+      "value": "41-5"
+     },
+     {
+      "name": "ფერი",
+      "value": "natsrispheri"
+     },
+     {
+      "name": "ბრენდი",
+      "value": "new-balance"
+     }
+    ]
+   },
+   {
+    "id": 281578,
+    "attributes": [
+     {
+      "name": "სქესი",
+      "value": "katsi"
+     },
+     {
+      "name": "ზომა",
+      "value": "42"
+     },
+     {
+      "name": "ფერი",
+      "value": "natsrispheri"
+     },
+     {
+      "name": "ბრენდი",
+      "value": "new-balance"
+     }
+    ]
+   },
+   {
+    "id": 281579,
+    "attributes": [
+     {
+      "name": "სქესი",
+      "value": "katsi"
+     },
+     {
+      "name": "ზომა",
+      "value": "42-5"
+     },
+     {
+      "name": "ფერი",
+      "value": "natsrispheri"
+     },
+     {
+      "name": "ბრენდი",
+      "value": "new-balance"
+     }
+    ]
+   },
+   {
+    "id": 281580,
+    "attributes": [
+     {
+      "name": "სქესი",
+      "value": "katsi"
+     },
+     {
+      "name": "ზომა",
+      "value": "43"
+     },
+     {
+      "name": "ფერი",
+      "value": "natsrispheri"
+     },
+     {
+      "name": "ბრენდი",
+      "value": "new-balance"
+     }
+    ]
+   },
+   {
+    "id": 281581,
+    "attributes": [
+     {
+      "name": "სქესი",
+      "value": "katsi"
+     },
+     {
+      "name": "ზომა",
+      "value": "44"
+     },
+     {
+      "name": "ფერი",
+      "value": "natsrispheri"
+     },
+     {
+      "name": "ბრენდი",
+      "value": "new-balance"
+     }
+    ]
+   },
+   {
+    "id": 281582,
+    "attributes": [
+     {
+      "name": "სქესი",
+      "value": "katsi"
+     },
+     {
+      "name": "ზომა",
+      "value": "44-5"
+     },
+     {
+      "name": "ფერი",
+      "value": "natsrispheri"
+     },
+     {
+      "name": "ბრენდი",
+      "value": "new-balance"
+     }
+    ]
+   },
+   {
+    "id": 281583,
+    "attributes": [
+     {
+      "name": "სქესი",
+      "value": "katsi"
+     },
+     {
+      "name": "ზომა",
+      "value": "45"
+     },
+     {
+      "name": "ფერი",
+      "value": "natsrispheri"
+     },
+     {
+      "name": "ბრენდი",
+      "value": "new-balance"
+     }
+    ]
+   }
+  ],
+  "grouped_products": [],
+  "has_options": true,
+  "is_purchasable": true,
+  "is_in_stock": true,
+  "is_on_backorder": false,
+  "low_stock_remaining": null,
+  "stock_availability": {
+   "text": "",
+   "class": "in-stock"
+  },
+  "sold_individually": false,
+  "weight": "",
+  "dimensions": {
+   "length": "",
+   "width": "",
+   "height": ""
+  },
+  "formatted_weight": "არ არის",
+  "formatted_dimensions": "არ არის",
+  "is_password_protected": false,
+  "_links": {
+   "self": [
+    {
+     "href": "https://paradisi.ge/wp-json/wc/store/v1/products/281575",
+     "targetHints": {
+      "allow": [
+       "GET"
+      ]
+     }
+    }
+   ],
+   "collection": [
+    {
+     "href": "https://paradisi.ge/wp-json/wc/store/v1/products"
+    }
+   ],
+   "related": [
+    {
+     "embeddable": true,
+     "href": "https://paradisi.ge/wp-json/wc/store/v1/products?related=281575&per_page=10"
+    }
+   ]
+  }
+ },
+ {
+  "id": 287193,
+  "name": "EA7 Emporio Armani ქალის კედი",
+  "slug": "ea7-emporio-armani-qalis-kedi-4",
+  "parent": 0,
+  "type": "variable",
+  "variation": "",
+  "permalink": "https://paradisi.ge/product/ea7-emporio-armani-qalis-kedi-4/",
+  "sku": "VARG-7159",
+  "on_sale": false,
+  "prices": {
+   "price": "72900",
+   "regular_price": "72900",
+   "sale_price": "72900",
+   "price_range": null,
+   "currency_code": "GEL",
+   "currency_symbol": "₾",
+   "currency_minor_unit": 2,
+   "currency_decimal_separator": ",",
+   "currency_thousand_separator": " ",
+   "currency_prefix": "",
+   "currency_suffix": " ₾"
+  },
+  "price_html": "<span class=\"woocommerce-Price-amount amount\">729,00&nbsp;<span class=\"woocommerce-Price-currencySymbol\" dir=\"auto\">&#x20be;</span></span>",
+  "categories": [
+   {
+    "id": 93,
+    "name": "ქალის კედი",
+    "slug": "qalis-kedi",
+    "link": "https://paradisi.ge/product-category/qalis-kedi/"
+   }
+  ],
+  "tags": [
+   {
+    "id": 155,
+    "name": "ფეხსაცმელი",
+    "slug": "phekhsatsmeli",
+    "link": "https://paradisi.ge/product-tag/phekhsatsmeli/"
+   }
+  ],
+  "brands": [],
+  "attributes": [
+   {
+    "id": 7,
+    "name": "სქესი",
+    "taxonomy": "pa_sex",
+    "has_variations": true,
+    "terms": [
+     {
+      "id": 632,
+      "name": "ქალი",
+      "slug": "qali",
+      "default": true
+     }
+    ]
+   },
+   {
+    "id": 2,
+    "name": "ზომა",
+    "taxonomy": "pa_size",
+    "has_variations": true,
+    "terms": [
+     {
+      "id": 802,
+      "name": "36 ⅔",
+      "slug": "36-2"
+     },
+     {
+      "id": 794,
+      "name": "37 ⅓",
+      "slug": "37-2"
+     },
+     {
+      "id": 770,
+      "name": "38",
+      "slug": "38"
+     },
+     {
+      "id": 803,
+      "name": "38 ⅔",
+      "slug": "38-2"
+     },
+     {
+      "id": 796,
+      "name": "39 ⅓",
+      "slug": "39-2"
+     },
+     {
+      "id": 769,
+      "name": "40",
+      "slug": "40"
+     },
+     {
+      "id": 795,
+      "name": "40 ⅔",
+      "slug": "40-2"
+     }
+    ]
+   },
+   {
+    "id": 4,
+    "name": "ფერი",
+    "taxonomy": "pa_colour",
+    "has_variations": true,
+    "terms": [
+     {
+      "id": 171,
+      "name": "თეთრი",
+      "slug": "thethri",
+      "default": true
+     }
+    ]
+   },
+   {
+    "id": 5,
+    "name": "ბრენდი",
+    "taxonomy": "pa_brand",
+    "has_variations": true,
+    "terms": [
+     {
+      "id": 165,
+      "name": "EA7 EMPORIO ARMANI",
+      "slug": "ea7-emporio-armani",
+      "default": true
+     }
+    ]
+   }
+  ],
+  "variations": [
+   {
+    "id": 287194,
+    "attributes": [
+     {
+      "name": "სქესი",
+      "value": "qali"
+     },
+     {
+      "name": "ზომა",
+      "value": "36-2"
+     },
+     {
+      "name": "ფერი",
+      "value": "thethri"
+     },
+     {
+      "name": "ბრენდი",
+      "value": "ea7-emporio-armani"
+     }
+    ]
+   },
+   {
+    "id": 287195,
+    "attributes": [
+     {
+      "name": "სქესი",
+      "value": "qali"
+     },
+     {
+      "name": "ზომა",
+      "value": "37-2"
+     },
+     {
+      "name": "ფერი",
+      "value": "thethri"
+     },
+     {
+      "name": "ბრენდი",
+      "value": "ea7-emporio-armani"
+     }
+    ]
+   },
+   {
+    "id": 287196,
+    "attributes": [
+     {
+      "name": "სქესი",
+      "value": "qali"
+     },
+     {
+      "name": "ზომა",
+      "value": "38"
+     },
+     {
+      "name": "ფერი",
+      "value": "thethri"
+     },
+     {
+      "name": "ბრენდი",
+      "value": "ea7-emporio-armani"
+     }
+    ]
+   },
+   {
+    "id": 287197,
+    "attributes": [
+     {
+      "name": "სქესი",
+      "value": "qali"
+     },
+     {
+      "name": "ზომა",
+      "value": "38-2"
+     },
+     {
+      "name": "ფერი",
+      "value": "thethri"
+     },
+     {
+      "name": "ბრენდი",
+      "value": "ea7-emporio-armani"
+     }
+    ]
+   },
+   {
+    "id": 287198,
+    "attributes": [
+     {
+      "name": "სქესი",
+      "value": "qali"
+     },
+     {
+      "name": "ზომა",
+      "value": "39-2"
+     },
+     {
+      "name": "ფერი",
+      "value": "thethri"
+     },
+     {
+      "name": "ბრენდი",
+      "value": "ea7-emporio-armani"
+     }
+    ]
+   },
+   {
+    "id": 287199,
+    "attributes": [
+     {
+      "name": "სქესი",
+      "value": "qali"
+     },
+     {
+      "name": "ზომა",
+      "value": "40"
+     },
+     {
+      "name": "ფერი",
+      "value": "thethri"
+     },
+     {
+      "name": "ბრენდი",
+      "value": "ea7-emporio-armani"
+     }
+    ]
+   },
+   {
+    "id": 287200,
+    "attributes": [
+     {
+      "name": "სქესი",
+      "value": "qali"
+     },
+     {
+      "name": "ზომა",
+      "value": "40-2"
+     },
+     {
+      "name": "ფერი",
+      "value": "thethri"
+     },
+     {
+      "name": "ბრენდი",
+      "value": "ea7-emporio-armani"
+     }
+    ]
+   }
+  ],
+  "grouped_products": [],
+  "has_options": true,
+  "is_purchasable": true,
+  "is_in_stock": true,
+  "is_on_backorder": false,
+  "low_stock_remaining": null,
+  "stock_availability": {
+   "text": "",
+   "class": "in-stock"
+  },
+  "sold_individually": false,
+  "weight": "",
+  "dimensions": {
+   "length": "",
+   "width": "",
+   "height": ""
+  },
+  "formatted_weight": "არ არის",
+  "formatted_dimensions": "არ არის",
+  "is_password_protected": false,
+  "_links": {
+   "self": [
+    {
+     "href": "https://paradisi.ge/wp-json/wc/store/v1/products/287193",
+     "targetHints": {
+      "allow": [
+       "GET"
+      ]
+     }
+    }
+   ],
+   "collection": [
+    {
+     "href": "https://paradisi.ge/wp-json/wc/store/v1/products"
+    }
+   ],
+   "related": [
+    {
+     "embeddable": true,
+     "href": "https://paradisi.ge/wp-json/wc/store/v1/products?related=287193&per_page=10"
+    }
+   ]
+  }
+ }
+]

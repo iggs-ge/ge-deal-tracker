@@ -40,8 +40,11 @@ public static class ListingSearch
                 case FieldType.Bool:
                     where.Add($"(attributes->>'{field.Key}')::boolean = {Add(filter.Is!.Value)}");
                     break;
+                case var _ when field.Key == "city": // "Tbilisi" is also "თბილისი"
+                    where.Add($"{SearchText.NormalizeSql("city")} = any({Add(filter.In!.Select(SearchText.Normalize).ToArray())})");
+                    break;
                 default:
-                    var column = field.Key switch { "city" => "city", "sellerType" => "seller_type", _ => $"attributes->>'{field.Key}'" };
+                    var column = field.Key == "sellerType" ? "seller_type" : $"attributes->>'{field.Key}'";
                     where.Add($"lower({column}) = any({Add(filter.In!.Select(v => v.ToLowerInvariant()).ToArray())})");
                     break;
             }

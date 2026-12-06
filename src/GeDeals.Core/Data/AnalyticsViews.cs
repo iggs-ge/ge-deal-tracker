@@ -16,7 +16,14 @@ public static class AnalyticsViews
         ["listing_lifetimes"] = "first_seen_day",
         ["listing_changes"] = "day",
         ["advice_history"] = "day",
+        ["shop_products"] = "seen_day",
+        ["shop_prices"] = "last_day",
+        ["shop_facts"] = "seen_day",
+        ["niches_now"] = "calculated_day",
     };
+
+    /// <summary>They have no column "category".</summary>
+    public static readonly string[] ShopViews = ["shop_products", "shop_prices", "shop_facts", "niches_now"];
 
     public const string Drop = "drop schema if exists analytics cascade;";
 
@@ -70,5 +77,55 @@ public static class AnalyticsViews
                a.at, (a.at at time zone interval '4 hours')::date as day, a.rule_version, a.verdict, a.confidence, a.comparables,
                a.price_gel, a.market_price_gel, a.below_market_pct, a.max_buy_gel, a.net_profit_gel
         from advice_history a join listings l on l.id = a.listing_id;
+        """;
+
+    // New goods in shops. The migration that came first creates the schema with Create, so Create never changes.
+
+    public const string DropShops = "drop view if exists analytics.shop_products, analytics.shop_prices;";
+
+    public const string CreateShops = """
+        create view analytics.shop_products as
+        select i.id as item_id, i.product_id, p.kind_code, p.brand, p.model_code, p.colour, p.detail, p.size_amount, p.size_unit, p.for_whom, p.barcode,
+               i.shop_code, s.name as shop_name, i.read_on, i.place, i.title, i.price, i.price_for, i.unit_price, i.unit, i.check_size,
+               i.old_price as old_price_said, i.offer_from, i.offer_until, i.stock, i.verdict,
+               (i.first_seen_at at time zone interval '4 hours')::date as first_seen_day, i.seen_on as seen_day, i.url
+        from shop_items i join shop_products p on p.id = i.product_id join shops s on s.code = i.shop_code;
+
+        create view analytics.shop_prices as
+        select r.id as period_id, r.item_id, i.product_id, i.shop_code, s.name as shop_name, i.read_on, i.title, r.price, r.price_for, r.reduced,
+               r.old_price as old_price_said, r.offer_from, r.offer_until, r.first_offer_until,
+               (r.first_seen_at at time zone interval '4 hours')::date as first_day, (r.last_seen_at at time zone interval '4 hours')::date as last_day, r.look_days
+        from shop_prices r join shop_items i on i.id = r.item_id join shops s on s.code = i.shop_code;
+        """;
+
+    // The whole market (docs/PLAN_MARKET.md, section 9). The same two views with new columns at the end, and two new ones.
+
+    public const string DropMarket = "drop view if exists analytics.shop_facts, analytics.niches_now;" + DropShops;
+
+    public const string CreateMarket = """
+        create or replace view analytics.shop_products as
+        select i.id as item_id, i.product_id, p.kind_code, p.brand, p.model_code, p.colour, p.detail, p.size_amount, p.size_unit, p.for_whom, p.barcode,
+               i.shop_code, s.name as shop_name, i.read_on, i.place, i.title, i.price, i.price_for, i.unit_price, i.unit, i.check_size,
+               i.old_price as old_price_said, i.offer_from, i.offer_until, i.stock, i.verdict,
+               (i.first_seen_at at time zone interval '4 hours')::date as first_seen_day, i.seen_on as seen_day, i.url,
+               i.condition, i.price_from, i.asked, i.asked_in, i.stock_count
+        from shop_items i join shop_products p on p.id = i.product_id join shops s on s.code = i.shop_code;
+
+        create or replace view analytics.shop_prices as
+        select r.id as period_id, r.item_id, i.product_id, i.shop_code, s.name as shop_name, i.read_on, i.title, r.price, r.price_for, r.reduced,
+               r.old_price as old_price_said, r.offer_from, r.offer_until, r.first_offer_until,
+               (r.first_seen_at at time zone interval '4 hours')::date as first_day, (r.last_seen_at at time zone interval '4 hours')::date as last_day, r.look_days,
+               r.currency, r.gap_days, r.price_from, r.condition
+        from shop_prices r join shop_items i on i.id = r.item_id join shops s on s.code = i.shop_code;
+
+        create view analytics.shop_facts as
+        select p.id as product_id, p.kind_code, p.condition, p.brand, f.key as fact, f.value #>> '{}' as value, i.seen_day
+        from shop_products p cross join lateral jsonb_each(p.facts) f
+        join (select product_id, max(seen_on) as seen_day from shop_items group by product_id) i on i.product_id = p.id;
+
+        create view analytics.niches_now as
+        select key, kind_code, state, goods, sellers, begin_gel, left_over_gel, most_to_pay_gel, lowest_gel, facts::text as facts, signs::text as signs, against::text as against,
+               early_until, first_shown_on, calculated_on as calculated_day
+        from niches;
         """;
 }

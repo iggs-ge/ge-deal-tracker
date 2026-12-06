@@ -1,0 +1,213 @@
+[
+ {
+  "id": 60519,
+  "name": "COMODE Giselle Black Dress",
+  "type": "variable",
+  "permalink": "https://comode.ge/product/comode-giselle-black-dress/",
+  "sku": "",
+  "on_sale": false,
+  "prices": {
+   "price": "85000",
+   "regular_price": "85000",
+   "sale_price": "85000",
+   "price_range": null,
+   "currency_code": "GEL",
+   "currency_symbol": "₾",
+   "currency_minor_unit": 2,
+   "currency_decimal_separator": ".",
+   "currency_thousand_separator": ",",
+   "currency_prefix": "",
+   "currency_suffix": "₾"
+  },
+  "categories": [
+   "All clothing",
+   "Clothing",
+   "Dresses",
+   "New"
+  ],
+  "attributes": [
+   {
+    "id": 1,
+    "name": "Size",
+    "taxonomy": "pa_size",
+    "has_variations": true,
+    "terms": [
+     {
+      "id": 365,
+      "name": "L",
+      "slug": "l-ka"
+     },
+     {
+      "id": 364,
+      "name": "M",
+      "slug": "m-ka"
+     },
+     {
+      "id": 363,
+      "name": "S",
+      "slug": "s-ka"
+     }
+    ]
+   }
+  ],
+  "is_in_stock": true
+ },
+ {
+  "id": 60515,
+  "name": "COMODE Victoria Black Dress",
+  "type": "variable",
+  "permalink": "https://comode.ge/product/comode-victoria-black-dress/",
+  "sku": "",
+  "on_sale": false,
+  "prices": {
+   "price": "75000",
+   "regular_price": "75000",
+   "sale_price": "75000",
+   "price_range": null,
+   "currency_code": "GEL",
+   "currency_symbol": "₾",
+   "currency_minor_unit": 2,
+   "currency_decimal_separator": ".",
+   "currency_thousand_separator": ",",
+   "currency_prefix": "",
+   "currency_suffix": "₾"
+  },
+  "categories": [
+   "All clothing",
+   "Clothing",
+   "New"
+  ],
+  "attributes": [
+   {
+    "id": 1,
+    "name": "Size",
+    "taxonomy": "pa_size",
+    "has_variations": true,
+    "terms": [
+     {
+      "id": 365,
+      "name": "L",
+      "slug": "l-ka"
+     },
+     {
+      "id": 364,
+      "name": "M",
+      "slug": "m-ka"
+     },
+     {
+      "id": 363,
+      "name": "S",
+      "slug": "s-ka"
+     }
+    ]
+   }
+  ],
+  "is_in_stock": true
+ },
+ {
+  "id": 60510,
+  "name": "COMODE Natalie Velvet Dress",
+  "type": "variable",
+  "permalink": "https://comode.ge/product/comode-natalie-velvet-dress/",
+  "sku": "",
+  "on_sale": false,
+  "prices": {
+   "price": "69500",
+   "regular_price": "69500",
+   "sale_price": "69500",
+   "price_range": null,
+   "currency_code": "GEL",
+   "currency_symbol": "₾",
+   "currency_minor_unit": 2,
+   "currency_decimal_separator": ".",
+   "currency_thousand_separator": ",",
+   "currency_prefix": "",
+   "currency_suffix": "₾"
+  },
+  "categories": [
+   "All clothing",
+   "Clothing",
+   "Dresses",
+   "New"
+  ],
+  "attributes": [
+   {
+    "id": 1,
+    "name": "Size",
+    "taxonomy": "pa_size",
+    "has_variations": true,
+    "terms": [
+     {
+      "id": 365,
+      "name": "L",
+      "slug": "l-ka"
+     },
+     {
+      "id": 364,
+      "name": "M",
+      "slug": "m-ka"
+     },
+     {
+      "id": 363,
+      "name": "S",
+      "slug": "s-ka"
+     }
+    ]
+   }
+  ],
+  "is_in_stock": true
+ },
+ {
+  "id": 60500,
+  "name": "COMODE Kate Burgundy Dress",
+  "type": "variable",
+  "permalink": "https://comode.ge/product/comode-kate-burgundy-dress/",
+  "sku": "",
+  "on_sale": false,
+  "prices": {
+   "price": "65000",
+   "regular_price": "65000",
+   "sale_price": "65000",
+   "price_range": null,
+   "currency_code": "GEL",
+   "currency_symbol": "₾",
+   "currency_minor_unit": 2,
+   "currency_decimal_separator": ".",
+   "currency_thousand_separator": ",",
+   "currency_prefix": "",
+   "currency_suffix": "₾"
+  },
+  "categories": [
+   "All clothing",
+   "Clothing",
+   "Dresses",
+   "New"
+  ],
+  "attributes": [
+   {
+    "id": 1,
+    "name": "Size",
+    "taxonomy": "pa_size",
+    "has_variations": true,
+    "terms": [
+     {
+      "id": 365,
+      "name": "L",
+      "slug": "l-ka"
+     },
+     {
+      "id": 364,
+      "name": "M",
+      "slug": "m-ka"
+     },
+     {
+      "id": 363,
+      "name": "S",
+      "slug": "s-ka"
+     }
+    ]
+   }
+  ],
+  "is_in_stock": true
+ }
+]

@@ -1,0 +1,624 @@
+[
+ {
+  "id": 65928,
+  "name": "AMTILE 1627 REAL GREIGE MATT(NOVIN) 60*60 0.72m P2",
+  "slug": "1001001627-2",
+  "parent": 0,
+  "type": "simple",
+  "variation": "",
+  "permalink": "https://amtile.ge/ka/product/1001001627-2/",
+  "sku": "1001001627",
+  "on_sale": false,
+  "prices": {
+   "price": "6500",
+   "regular_price": "6500",
+   "sale_price": "6500",
+   "price_range": null,
+   "currency_code": "GEL",
+   "currency_symbol": "₾",
+   "currency_minor_unit": 2,
+   "currency_decimal_separator": ".",
+   "currency_thousand_separator": ",",
+   "currency_prefix": "",
+   "currency_suffix": "₾"
+  },
+  "price_html": "<span class=\"woocommerce-Price-amount amount\">65.00<span class=\"woocommerce-Price-currencySymbol\" dir=\"auto\">&#x20be;</span></span>/კვ.მ",
+  "categories": [
+   {
+    "id": 124,
+    "name": "Uncategorized",
+    "slug": "uncategorized-ka",
+    "link": "https://amtile.ge/ka/product-category/uncategorized-ka/"
+   },
+   {
+    "id": 888,
+    "name": "ახალი პროდუქტები",
+    "slug": "new-arrivals-ge",
+    "link": "https://amtile.ge/ka/product-category/new-arrivals-ge/"
+   },
+   {
+    "id": 171,
+    "name": "მეტლახი 60x60",
+    "slug": "metlaxi-60x60",
+    "link": "https://amtile.ge/ka/product-category/metlaxi-60x60/"
+   }
+  ],
+  "tags": [],
+  "brands": [],
+  "attributes": [
+   {
+    "id": 0,
+    "name": "ID | კოდი",
+    "taxonomy": null,
+    "has_variations": false,
+    "terms": [
+     {
+      "id": 0,
+      "name": "1001001627",
+      "slug": "1001001627"
+     }
+    ]
+   },
+   {
+    "id": 0,
+    "name": "Size | ზომა",
+    "taxonomy": null,
+    "has_variations": false,
+    "terms": [
+     {
+      "id": 0,
+      "name": "60x60",
+      "slug": "60x60"
+     }
+    ]
+   },
+   {
+    "id": 0,
+    "name": "Surface | ზედაპირი",
+    "taxonomy": null,
+    "has_variations": false,
+    "terms": [
+     {
+      "id": 0,
+      "name": "Matt\nMATTE",
+      "slug": "Matt\nMATTE"
+     }
+    ]
+   },
+   {
+    "id": 0,
+    "name": "Coverage | დაფარვა",
+    "taxonomy": null,
+    "has_variations": false,
+    "terms": [
+     {
+      "id": 0,
+      "name": "0.72m",
+      "slug": "0.72m"
+     }
+    ]
+   }
+  ],
+  "variations": [],
+  "grouped_products": [],
+  "has_options": false,
+  "is_purchasable": true,
+  "is_in_stock": true,
+  "is_on_backorder": false,
+  "low_stock_remaining": null,
+  "stock_availability": {
+   "text": "252 საწყობშია",
+   "class": "in-stock"
+  },
+  "sold_individually": false,
+  "weight": "",
+  "dimensions": {
+   "length": "60",
+   "width": "60",
+   "height": ""
+  },
+  "formatted_weight": "არ არის",
+  "formatted_dimensions": "60 × 60 სმ",
+  "is_password_protected": false
+ },
+ {
+  "id": 65927,
+  "name": "AMTILE 1627 REAL GREIGE MATT(NOVIN) 60*60 0.72m P2",
+  "slug": "1001001627-3",
+  "parent": 0,
+  "type": "simple",
+  "variation": "",
+  "permalink": "https://amtile.ge/ru/product/1001001627-3/",
+  "sku": "1001001627",
+  "on_sale": false,
+  "prices": {
+   "price": "6500",
+   "regular_price": "6500",
+   "sale_price": "6500",
+   "price_range": null,
+   "currency_code": "GEL",
+   "currency_symbol": "₾",
+   "currency_minor_unit": 2,
+   "currency_decimal_separator": ".",
+   "currency_thousand_separator": ",",
+   "currency_prefix": "",
+   "currency_suffix": "₾"
+  },
+  "price_html": "<span class=\"woocommerce-Price-amount amount\">65.00<span class=\"woocommerce-Price-currencySymbol\" dir=\"auto\">&#x20be;</span></span>/კვ.მ",
+  "categories": [
+   {
+    "id": 1763,
+    "name": "60x60",
+    "slug": "60x60-ru",
+    "link": "https://amtile.ge/ru/product-category/60x60-ru/"
+   },
+   {
+    "id": 1749,
+    "name": "Uncategorized",
+    "slug": "uncategorized-ru",
+    "link": "https://amtile.ge/ru/product-category/uncategorized-ru/"
+   },
+   {
+    "id": 1765,
+    "name": "новые продукты",
+    "slug": "new-arrivals-ru",
+    "link": "https://amtile.ge/ru/product-category/new-arrivals-ru/"
+   },
+   {
+    "id": 1767,
+    "name": "плитка",
+    "slug": "tiles-ru",
+    "link": "https://amtile.ge/ru/product-category/tiles-ru/"
+   }
+  ],
+  "tags": [],
+  "brands": [],
+  "attributes": [
+   {
+    "id": 0,
+    "name": "ID | კოდი",
+    "taxonomy": null,
+    "has_variations": false,
+    "terms": [
+     {
+      "id": 0,
+      "name": "1001001627",
+      "slug": "1001001627"
+     }
+    ]
+   },
+   {
+    "id": 0,
+    "name": "Size | ზომა",
+    "taxonomy": null,
+    "has_variations": false,
+    "terms": [
+     {
+      "id": 0,
+      "name": "60x60",
+      "slug": "60x60"
+     }
+    ]
+   },
+   {
+    "id": 0,
+    "name": "Surface | ზედაპირი",
+    "taxonomy": null,
+    "has_variations": false,
+    "terms": [
+     {
+      "id": 0,
+      "name": "Matt\nMATTE",
+      "slug": "Matt\nMATTE"
+     }
+    ]
+   },
+   {
+    "id": 0,
+    "name": "Coverage | დაფარვა",
+    "taxonomy": null,
+    "has_variations": false,
+    "terms": [
+     {
+      "id": 0,
+      "name": "0.72m",
+      "slug": "0.72m"
+     }
+    ]
+   }
+  ],
+  "variations": [],
+  "grouped_products": [],
+  "has_options": false,
+  "is_purchasable": true,
+  "is_in_stock": true,
+  "is_on_backorder": false,
+  "low_stock_remaining": null,
+  "stock_availability": {
+   "text": "252 საწყობშია",
+   "class": "in-stock"
+  },
+  "sold_individually": false,
+  "weight": "",
+  "dimensions": {
+   "length": "60",
+   "width": "60",
+   "height": ""
+  },
+  "formatted_weight": "არ არის",
+  "formatted_dimensions": "60 × 60 სმ",
+  "is_password_protected": false
+ },
+ {
+  "id": 65926,
+  "name": "AMTILE 1627 REAL GREIGE MATT(NOVIN) 60*60 0.72m P2",
+  "slug": "1001001627",
+  "parent": 0,
+  "type": "simple",
+  "variation": "",
+  "permalink": "https://amtile.ge/product/1001001627/",
+  "sku": "1001001627",
+  "on_sale": false,
+  "prices": {
+   "price": "6500",
+   "regular_price": "6500",
+   "sale_price": "6500",
+   "price_range": null,
+   "currency_code": "GEL",
+   "currency_symbol": "₾",
+   "currency_minor_unit": 2,
+   "currency_decimal_separator": ".",
+   "currency_thousand_separator": ",",
+   "currency_prefix": "",
+   "currency_suffix": "₾"
+  },
+  "price_html": "<span class=\"woocommerce-Price-amount amount\">65.00<span class=\"woocommerce-Price-currencySymbol\" dir=\"auto\">&#x20be;</span></span>/კვ.მ",
+  "categories": [
+   {
+    "id": 24,
+    "name": "60x60",
+    "slug": "60x60",
+    "link": "https://amtile.ge/product-category/tiles/floor-tiles/60x60/"
+   },
+   {
+    "id": 36,
+    "name": "60x60",
+    "slug": "60x60-en",
+    "link": "https://amtile.ge/product-category/60x60-en/"
+   },
+   {
+    "id": 22,
+    "name": "Floor",
+    "slug": "floor-tiles",
+    "link": "https://amtile.ge/product-category/tiles/floor-tiles/"
+   },
+   {
+    "id": 1092,
+    "name": "Floor Tile",
+    "slug": "floor-tile",
+    "link": "https://amtile.ge/product-category/floor-tile/"
+   },
+   {
+    "id": 886,
+    "name": "New Arrivals",
+    "slug": "new-arrivals",
+    "link": "https://amtile.ge/product-category/new-arrivals/"
+   },
+   {
+    "id": 20,
+    "name": "Tiles",
+    "slug": "tiles",
+    "link": "https://amtile.ge/product-category/tiles/"
+   }
+  ],
+  "tags": [],
+  "brands": [],
+  "attributes": [
+   {
+    "id": 0,
+    "name": "ID | კოდი",
+    "taxonomy": null,
+    "has_variations": false,
+    "terms": [
+     {
+      "id": 0,
+      "name": "1001001627",
+      "slug": "1001001627"
+     }
+    ]
+   },
+   {
+    "id": 0,
+    "name": "Size | ზომა",
+    "taxonomy": null,
+    "has_variations": false,
+    "terms": [
+     {
+      "id": 0,
+      "name": "60x60",
+      "slug": "60x60"
+     }
+    ]
+   },
+   {
+    "id": 0,
+    "name": "Surface | ზედაპირი",
+    "taxonomy": null,
+    "has_variations": false,
+    "terms": [
+     {
+      "id": 0,
+      "name": "Matt\nMATTE",
+      "slug": "Matt\nMATTE"
+     }
+    ]
+   },
+   {
+    "id": 0,
+    "name": "Coverage | დაფარვა",
+    "taxonomy": null,
+    "has_variations": false,
+    "terms": [
+     {
+      "id": 0,
+      "name": "0.72m",
+      "slug": "0.72m"
+     }
+    ]
+   }
+  ],
+  "variations": [],
+  "grouped_products": [],
+  "has_options": false,
+  "is_purchasable": true,
+  "is_in_stock": true,
+  "is_on_backorder": false,
+  "low_stock_remaining": null,
+  "stock_availability": {
+   "text": "252 საწყობშია",
+   "class": "in-stock"
+  },
+  "sold_individually": false,
+  "weight": "",
+  "dimensions": {
+   "length": "60",
+   "width": "60",
+   "height": ""
+  },
+  "formatted_weight": "არ არის",
+  "formatted_dimensions": "60 × 60 სმ",
+  "is_password_protected": false
+ },
+ {
+  "id": 65578,
+  "name": "AMTILE 1621 PETRA MATT(JORDAN) 58.95*58.95 1.39m P4",
+  "slug": "1001001621-2",
+  "parent": 0,
+  "type": "simple",
+  "variation": "",
+  "permalink": "https://amtile.ge/ka/product/1001001621-2/",
+  "sku": "1001001621",
+  "on_sale": true,
+  "prices": {
+   "price": "1400",
+   "regular_price": "2400",
+   "sale_price": "1400",
+   "price_range": null,
+   "currency_code": "GEL",
+   "currency_symbol": "₾",
+   "currency_minor_unit": 2,
+   "currency_decimal_separator": ".",
+   "currency_thousand_separator": ",",
+   "currency_prefix": "",
+   "currency_suffix": "₾"
+  },
+  "price_html": "<del aria-hidden=\"true\"><span class=\"woocommerce-Price-amount amount\">24.00<span class=\"woocommerce-Price-currencySymbol\" dir=\"auto\">&#x20be;</span></span></del> <span class=\"screen-reader-text\">Original price was: 24.00&#x20be;.</span><ins aria-hidden=\"true\"><span class=\"woocommerce-Price-amount amount\">14.00<span class=\"woocommerce-Price-currencySymbol\" dir=\"auto\">&#x20be;</span></span></ins><span class=\"screen-reader-text\">Current price is: 14.00&#x20be;.</span>/კვ.მ",
+  "categories": [
+   {
+    "id": 171,
+    "name": "მეტლახი 60x60",
+    "slug": "metlaxi-60x60",
+    "link": "https://amtile.ge/ka/product-category/metlaxi-60x60/"
+   },
+   {
+    "id": 570,
+    "name": "ფასდაკლება",
+    "slug": "discount-ge",
+    "link": "https://amtile.ge/ka/product-category/discount-ge/"
+   }
+  ],
+  "tags": [],
+  "brands": [],
+  "attributes": [
+   {
+    "id": 0,
+    "name": "Size | ზომა",
+    "taxonomy": null,
+    "has_variations": false,
+    "terms": [
+     {
+      "id": 0,
+      "name": "58.95*58.95",
+      "slug": "58.95*58.95"
+     }
+    ]
+   },
+   {
+    "id": 0,
+    "name": "Surface | ზედაპირი",
+    "taxonomy": null,
+    "has_variations": false,
+    "terms": [
+     {
+      "id": 0,
+      "name": "Matt\nმატოვი",
+      "slug": "Matt\nმატოვი"
+     }
+    ]
+   },
+   {
+    "id": 0,
+    "name": "Number Per Box | ნაჭრების რაოდენობა თითო კოლოფზე",
+    "taxonomy": null,
+    "has_variations": false,
+    "terms": [
+     {
+      "id": 0,
+      "name": "4",
+      "slug": "4"
+     }
+    ]
+   },
+   {
+    "id": 0,
+    "name": "Coverage | დაფარვა",
+    "taxonomy": null,
+    "has_variations": false,
+    "terms": [
+     {
+      "id": 0,
+      "name": "1.39m",
+      "slug": "1.39m"
+     }
+    ]
+   }
+  ],
+  "variations": [],
+  "grouped_products": [],
+  "has_options": false,
+  "is_purchasable": true,
+  "is_in_stock": true,
+  "is_on_backorder": false,
+  "low_stock_remaining": null,
+  "stock_availability": {
+   "text": "311.7075 საწყობშია",
+   "class": "in-stock"
+  },
+  "sold_individually": false,
+  "weight": "",
+  "dimensions": {
+   "length": "58.95",
+   "width": "58.95",
+   "height": ""
+  },
+  "formatted_weight": "არ არის",
+  "formatted_dimensions": "58.95 × 58.95 სმ",
+  "is_password_protected": false
+ },
+ {
+  "id": 65577,
+  "name": "AMTILE 1621 PETRA MATT(JORDAN) 58.95*58.95 1.39m P4",
+  "slug": "1001001621-3",
+  "parent": 0,
+  "type": "simple",
+  "variation": "",
+  "permalink": "https://amtile.ge/ru/product/1001001621-3/",
+  "sku": "1001001621",
+  "on_sale": true,
+  "prices": {
+   "price": "1400",
+   "regular_price": "2400",
+   "sale_price": "1400",
+   "price_range": null,
+   "currency_code": "GEL",
+   "currency_symbol": "₾",
+   "currency_minor_unit": 2,
+   "currency_decimal_separator": ".",
+   "currency_thousand_separator": ",",
+   "currency_prefix": "",
+   "currency_suffix": "₾"
+  },
+  "price_html": "<del aria-hidden=\"true\"><span class=\"woocommerce-Price-amount amount\">24.00<span class=\"woocommerce-Price-currencySymbol\" dir=\"auto\">&#x20be;</span></span></del> <span class=\"screen-reader-text\">Original price was: 24.00&#x20be;.</span><ins aria-hidden=\"true\"><span class=\"woocommerce-Price-amount amount\">14.00<span class=\"woocommerce-Price-currencySymbol\" dir=\"auto\">&#x20be;</span></span></ins><span class=\"screen-reader-text\">Current price is: 14.00&#x20be;.</span>/კვ.მ",
+  "categories": [
+   {
+    "id": 1763,
+    "name": "60x60",
+    "slug": "60x60-ru",
+    "link": "https://amtile.ge/ru/product-category/60x60-ru/"
+   },
+   {
+    "id": 1767,
+    "name": "плитка",
+    "slug": "tiles-ru",
+    "link": "https://amtile.ge/ru/product-category/tiles-ru/"
+   }
+  ],
+  "tags": [],
+  "brands": [],
+  "attributes": [
+   {
+    "id": 0,
+    "name": "Size | ზომა",
+    "taxonomy": null,
+    "has_variations": false,
+    "terms": [
+     {
+      "id": 0,
+      "name": "58.95*58.95",
+      "slug": "58.95*58.95"
+     }
+    ]
+   },
+   {
+    "id": 0,
+    "name": "Surface | ზედაპირი",
+    "taxonomy": null,
+    "has_variations": false,
+    "terms": [
+     {
+      "id": 0,
+      "name": "Matt\nმატოვი",
+      "slug": "Matt\nმატოვი"
+     }
+    ]
+   },
+   {
+    "id": 0,
+    "name": "Number Per Box | ნაჭრების რაოდენობა თითო კოლოფზე",
+    "taxonomy": null,
+    "has_variations": false,
+    "terms": [
+     {
+      "id": 0,
+      "name": "4",
+      "slug": "4"
+     }
+    ]
+   },
+   {
+    "id": 0,
+    "name": "Coverage | დაფარვა",
+    "taxonomy": null,
+    "has_variations": false,
+    "terms": [
+     {
+      "id": 0,
+      "name": "1.39m",
+      "slug": "1.39m"
+     }
+    ]
+   }
+  ],
+  "variations": [],
+  "grouped_products": [],
+  "has_options": false,
+  "is_purchasable": true,
+  "is_in_stock": true,
+  "is_on_backorder": false,
+  "low_stock_remaining": null,
+  "stock_availability": {
+   "text": "311.7075 საწყობშია",
+   "class": "in-stock"
+  },
+  "sold_individually": false,
+  "weight": "",
+  "dimensions": {
+   "length": "58.95",
+   "width": "58.95",
+   "height": ""
+  },
+  "formatted_weight": "არ არის",
+  "formatted_dimensions": "58.95 × 58.95 სმ",
+  "is_password_protected": false
+ }
+]

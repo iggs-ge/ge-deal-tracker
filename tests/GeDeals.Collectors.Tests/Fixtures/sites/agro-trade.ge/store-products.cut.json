@@ -1,0 +1,393 @@
+[
+ {
+  "id": 9521,
+  "name": "AGRI170B მსხვილღერძიანი,  დიდი რედუქტორი",
+  "slug": "agri170b-%e1%83%9b%e1%83%a1%e1%83%ae%e1%83%95%e1%83%98%e1%83%9a%e1%83%a6%e1%83%94%e1%83%a0%e1%83%ab%e1%83%98%e1%83%90%e1%83%9c%e1%83%98-%e1%83%93%e1%83%98%e1%83%93%e1%83%98-%e1%83%a0%e1%83%94",
+  "parent": 0,
+  "type": "simple",
+  "variation": "",
+  "permalink": "https://agro-trade.ge/product/agri170b-%e1%83%9b%e1%83%a1%e1%83%ae%e1%83%95%e1%83%98%e1%83%9a%e1%83%a6%e1%83%94%e1%83%a0%e1%83%ab%e1%83%98%e1%83%90%e1%83%9c%e1%83%98-%e1%83%93%e1%83%98%e1%83%93%e1%83%98-%e1%83%a0%e1%83%94/",
+  "sku": "",
+  "on_sale": false,
+  "prices": {
+   "price": "130000",
+   "regular_price": "130000",
+   "sale_price": "130000",
+   "price_range": null,
+   "currency_code": "GEL",
+   "currency_symbol": "₾",
+   "currency_minor_unit": 2,
+   "currency_decimal_separator": ".",
+   "currency_thousand_separator": "",
+   "currency_prefix": "",
+   "currency_suffix": " ₾"
+  },
+  "categories": [],
+  "tags": [
+   {
+    "id": 210,
+    "name": "7 HP",
+    "slug": "7-hp",
+    "link": "https://agro-trade.ge/product-tag/7-hp/"
+   },
+   {
+    "id": 158,
+    "name": "Agricultural",
+    "slug": "agricultural",
+    "link": "https://agro-trade.ge/product-tag/agricultural/"
+   },
+   {
+    "id": 112,
+    "name": "Agro Trade",
+    "slug": "agro-trade",
+    "link": "https://agro-trade.ge/product-tag/agro-trade/"
+   },
+   {
+    "id": 421,
+    "name": "მინიკულტივატორი",
+    "slug": "%e1%83%9b%e1%83%98%e1%83%9c%e1%83%98%e1%83%99%e1%83%a3%e1%83%9a%e1%83%a2%e1%83%98%e1%83%95%e1%83%90%e1%83%a2%e1%83%9d%e1%83%a0%e1%83%98",
+    "link": "https://agro-trade.ge/product-tag/%e1%83%9b%e1%83%98%e1%83%9c%e1%83%98%e1%83%99%e1%83%a3%e1%83%9a%e1%83%a2%e1%83%98%e1%83%95%e1%83%90%e1%83%a2%e1%83%9d%e1%83%a0%e1%83%98/"
+   },
+   {
+    "id": 473,
+    "name": "მიწის დამუშავება",
+    "slug": "%e1%83%9b%e1%83%98%e1%83%ac%e1%83%98%e1%83%a1-%e1%83%93%e1%83%90%e1%83%9b%e1%83%a3%e1%83%a8%e1%83%90%e1%83%95%e1%83%94%e1%83%91%e1%83%90",
+    "link": "https://agro-trade.ge/product-tag/%e1%83%9b%e1%83%98%e1%83%ac%e1%83%98%e1%83%a1-%e1%83%93%e1%83%90%e1%83%9b%e1%83%a3%e1%83%a8%e1%83%90%e1%83%95%e1%83%94%e1%83%91%e1%83%90/"
+   },
+   {
+    "id": 157,
+    "name": "სასოფლო-სამეურნეო",
+    "slug": "%e1%83%a1%e1%83%90%e1%83%a1%e1%83%9d%e1%83%a4%e1%83%9a%e1%83%9d-%e1%83%a1%e1%83%90%e1%83%9b%e1%83%94%e1%83%a3%e1%83%a0%e1%83%9c%e1%83%94%e1%83%9d",
+    "link": "https://agro-trade.ge/product-tag/%e1%83%a1%e1%83%90%e1%83%a1%e1%83%9d%e1%83%a4%e1%83%9a%e1%83%9d-%e1%83%a1%e1%83%90%e1%83%9b%e1%83%94%e1%83%a3%e1%83%a0%e1%83%9c%e1%83%94%e1%83%9d/"
+   }
+  ],
+  "brands": [
+   {
+    "id": 412,
+    "name": "AGRI",
+    "slug": "agri",
+    "link": "https://agro-trade.ge/brand/agri/"
+   }
+  ],
+  "attributes": [],
+  "variations": [],
+  "grouped_products": [],
+  "has_options": false,
+  "is_purchasable": true,
+  "is_in_stock": true,
+  "is_on_backorder": false,
+  "low_stock_remaining": null,
+  "stock_availability": {
+   "text": "",
+   "class": "in-stock"
+  },
+  "sold_individually": false,
+  "weight": "",
+  "dimensions": {
+   "length": "",
+   "width": "",
+   "height": ""
+  },
+  "formatted_weight": "არ არის",
+  "formatted_dimensions": "არ არის",
+  "is_password_protected": false
+ },
+ {
+  "id": 8734,
+  "name": "ბალახის სათიბი მოტობლოკი",
+  "slug": "balaxis-satibi-motobloki-jrf-1001a-rato",
+  "parent": 0,
+  "type": "simple",
+  "variation": "",
+  "permalink": "https://agro-trade.ge/product/balaxis-satibi-motobloki-jrf-1001a-rato/",
+  "sku": "",
+  "on_sale": false,
+  "prices": {
+   "price": "200000",
+   "regular_price": "200000",
+   "sale_price": "200000",
+   "price_range": null,
+   "currency_code": "GEL",
+   "currency_symbol": "₾",
+   "currency_minor_unit": 2,
+   "currency_decimal_separator": ".",
+   "currency_thousand_separator": "",
+   "currency_prefix": "",
+   "currency_suffix": " ₾"
+  },
+  "categories": [
+   {
+    "id": 73,
+    "name": "ბალახის სათიბები",
+    "slug": "grass-mowing",
+    "link": "https://agro-trade.ge/product-category/grass-mowing/"
+   }
+  ],
+  "tags": [
+   {
+    "id": 112,
+    "name": "Agro Trade",
+    "slug": "agro-trade",
+    "link": "https://agro-trade.ge/product-tag/agro-trade/"
+   },
+   {
+    "id": 128,
+    "name": "Feed Crushing Machine",
+    "slug": "feed-crushing-machine",
+    "link": "https://agro-trade.ge/product-tag/feed-crushing-machine/"
+   },
+   {
+    "id": 464,
+    "name": "rato",
+    "slug": "rato",
+    "link": "https://agro-trade.ge/product-tag/rato/"
+   },
+   {
+    "id": 96,
+    "name": "აგრო თრეიდი",
+    "slug": "%e1%83%90%e1%83%92%e1%83%a0%e1%83%9d-%e1%83%97%e1%83%a0%e1%83%94%e1%83%98%e1%83%93%e1%83%98",
+    "link": "https://agro-trade.ge/product-tag/%e1%83%90%e1%83%92%e1%83%a0%e1%83%9d-%e1%83%97%e1%83%a0%e1%83%94%e1%83%98%e1%83%93%e1%83%98/"
+   },
+   {
+    "id": 230,
+    "name": "ბალახის სათიბი",
+    "slug": "%e1%83%91%e1%83%90%e1%83%9a%e1%83%90%e1%83%ae%e1%83%98%e1%83%a1-%e1%83%a1%e1%83%90%e1%83%97%e1%83%98%e1%83%91%e1%83%98",
+    "link": "https://agro-trade.ge/product-tag/%e1%83%91%e1%83%90%e1%83%9a%e1%83%90%e1%83%ae%e1%83%98%e1%83%a1-%e1%83%a1%e1%83%90%e1%83%97%e1%83%98%e1%83%91%e1%83%98/"
+   },
+   {
+    "id": 130,
+    "name": "მანქანა",
+    "slug": "%e1%83%9b%e1%83%90%e1%83%9c%e1%83%a5%e1%83%90%e1%83%9c%e1%83%90",
+    "link": "https://agro-trade.ge/product-tag/%e1%83%9b%e1%83%90%e1%83%9c%e1%83%a5%e1%83%90%e1%83%9c%e1%83%90/"
+   }
+  ],
+  "brands": [],
+  "attributes": [],
+  "variations": [],
+  "grouped_products": [],
+  "has_options": false,
+  "is_purchasable": true,
+  "is_in_stock": false,
+  "is_on_backorder": false,
+  "low_stock_remaining": null,
+  "stock_availability": {
+   "text": "არ არის მარაგში",
+   "class": "out-of-stock"
+  },
+  "sold_individually": false,
+  "weight": "",
+  "dimensions": {
+   "length": "",
+   "width": "",
+   "height": ""
+  },
+  "formatted_weight": "არ არის",
+  "formatted_dimensions": "არ არის",
+  "is_password_protected": false
+ },
+ {
+  "id": 8412,
+  "name": "მოტობლოკის მისაბმელი AGRI",
+  "slug": "motoblo%e1%83%99is-misabmeli-agri-1",
+  "parent": 0,
+  "type": "simple",
+  "variation": "",
+  "permalink": "https://agro-trade.ge/product/motoblo%e1%83%99is-misabmeli-agri-1/",
+  "sku": "AGRI-1",
+  "on_sale": false,
+  "prices": {
+   "price": "135000",
+   "regular_price": "135000",
+   "sale_price": "135000",
+   "price_range": null,
+   "currency_code": "GEL",
+   "currency_symbol": "₾",
+   "currency_minor_unit": 2,
+   "currency_decimal_separator": ".",
+   "currency_thousand_separator": "",
+   "currency_prefix": "",
+   "currency_suffix": " ₾"
+  },
+  "categories": [],
+  "tags": [
+   {
+    "id": 413,
+    "name": "AGRI",
+    "slug": "agri",
+    "link": "https://agro-trade.ge/product-tag/agri/"
+   },
+   {
+    "id": 112,
+    "name": "Agro Trade",
+    "slug": "agro-trade",
+    "link": "https://agro-trade.ge/product-tag/agro-trade/"
+   },
+   {
+    "id": 193,
+    "name": "Power Tiller",
+    "slug": "power-tiller",
+    "link": "https://agro-trade.ge/product-tag/power-tiller/"
+   },
+   {
+    "id": 96,
+    "name": "აგრო თრეიდი",
+    "slug": "%e1%83%90%e1%83%92%e1%83%a0%e1%83%9d-%e1%83%97%e1%83%a0%e1%83%94%e1%83%98%e1%83%93%e1%83%98",
+    "link": "https://agro-trade.ge/product-tag/%e1%83%90%e1%83%92%e1%83%a0%e1%83%9d-%e1%83%97%e1%83%a0%e1%83%94%e1%83%98%e1%83%93%e1%83%98/"
+   },
+   {
+    "id": 95,
+    "name": "კულტივატორი",
+    "slug": "%e1%83%99%e1%83%a3%e1%83%9a%e1%83%a2%e1%83%98%e1%83%95%e1%83%90%e1%83%a2%e1%83%9d%e1%83%a0%e1%83%98",
+    "link": "https://agro-trade.ge/product-tag/%e1%83%99%e1%83%a3%e1%83%9a%e1%83%a2%e1%83%98%e1%83%95%e1%83%90%e1%83%a2%e1%83%9d%e1%83%a0%e1%83%98/"
+   },
+   {
+    "id": 106,
+    "name": "მისაბმელი",
+    "slug": "%e1%83%9b%e1%83%98%e1%83%a1%e1%83%90%e1%83%91%e1%83%9b%e1%83%94%e1%83%9a%e1%83%98",
+    "link": "https://agro-trade.ge/product-tag/%e1%83%9b%e1%83%98%e1%83%a1%e1%83%90%e1%83%91%e1%83%9b%e1%83%94%e1%83%9a%e1%83%98/"
+   },
+   {
+    "id": 415,
+    "name": "მიწის დამამუშავებელი ტექნიკა",
+    "slug": "%e1%83%9b%e1%83%98%e1%83%ac%e1%83%98%e1%83%a1-%e1%83%93%e1%83%90%e1%83%9b%e1%83%90%e1%83%9b%e1%83%a3%e1%83%a8%e1%83%90%e1%83%95%e1%83%94%e1%83%91%e1%83%94%e1%83%9a%e1%83%98-%e1%83%a2%e1%83%94%e1%83%a5",
+    "link": "https://agro-trade.ge/product-tag/%e1%83%9b%e1%83%98%e1%83%ac%e1%83%98%e1%83%a1-%e1%83%93%e1%83%90%e1%83%9b%e1%83%90%e1%83%9b%e1%83%a3%e1%83%a8%e1%83%90%e1%83%95%e1%83%94%e1%83%91%e1%83%94%e1%83%9a%e1%83%98-%e1%83%a2%e1%83%94%e1%83%a5/"
+   },
+   {
+    "id": 97,
+    "name": "მოტობლოკი",
+    "slug": "%e1%83%9b%e1%83%9d%e1%83%a2%e1%83%9d%e1%83%91%e1%83%9a%e1%83%9d%e1%83%99%e1%83%98",
+    "link": "https://agro-trade.ge/product-tag/%e1%83%9b%e1%83%9d%e1%83%a2%e1%83%9d%e1%83%91%e1%83%9a%e1%83%9d%e1%83%99%e1%83%98/"
+   },
+   {
+    "id": 419,
+    "name": "სამუხრუჭე სისტემა",
+    "slug": "%e1%83%a1%e1%83%90%e1%83%9b%e1%83%a3%e1%83%ae%e1%83%a0%e1%83%a3%e1%83%ad%e1%83%94-%e1%83%a1%e1%83%98%e1%83%a1%e1%83%a2%e1%83%94%e1%83%9b%e1%83%90",
+    "link": "https://agro-trade.ge/product-tag/%e1%83%a1%e1%83%90%e1%83%9b%e1%83%a3%e1%83%ae%e1%83%a0%e1%83%a3%e1%83%ad%e1%83%94-%e1%83%a1%e1%83%98%e1%83%a1%e1%83%a2%e1%83%94%e1%83%9b%e1%83%90/"
+   },
+   {
+    "id": 417,
+    "name": "ტექნიკა",
+    "slug": "%e1%83%a2%e1%83%94%e1%83%a5%e1%83%9c%e1%83%98%e1%83%99%e1%83%90",
+    "link": "https://agro-trade.ge/product-tag/%e1%83%a2%e1%83%94%e1%83%a5%e1%83%9c%e1%83%98%e1%83%99%e1%83%90/"
+   }
+  ],
+  "brands": [
+   {
+    "id": 412,
+    "name": "AGRI",
+    "slug": "agri",
+    "link": "https://agro-trade.ge/brand/agri/"
+   }
+  ],
+  "attributes": [],
+  "variations": [],
+  "grouped_products": [],
+  "has_options": false,
+  "is_purchasable": true,
+  "is_in_stock": true,
+  "is_on_backorder": false,
+  "low_stock_remaining": null,
+  "stock_availability": {
+   "text": "",
+   "class": "in-stock"
+  },
+  "sold_individually": true,
+  "weight": "",
+  "dimensions": {
+   "length": "",
+   "width": "",
+   "height": ""
+  },
+  "formatted_weight": "არ არის",
+  "formatted_dimensions": "არ არის",
+  "is_password_protected": false
+ },
+ {
+  "id": 8163,
+  "name": "ინსტრუმენტების ჩანთა რეზინის ძირით",
+  "slug": "instrumentebis-chanta-ft90415",
+  "parent": 0,
+  "type": "simple",
+  "variation": "",
+  "permalink": "https://agro-trade.ge/product/instrumentebis-chanta-ft90415/",
+  "sku": "",
+  "on_sale": false,
+  "prices": {
+   "price": "4000",
+   "regular_price": "4000",
+   "sale_price": "4000",
+   "price_range": null,
+   "currency_code": "GEL",
+   "currency_symbol": "₾",
+   "currency_minor_unit": 2,
+   "currency_decimal_separator": ".",
+   "currency_thousand_separator": "",
+   "currency_prefix": "",
+   "currency_suffix": " ₾"
+  },
+  "categories": [
+   {
+    "id": 92,
+    "name": "სხვადასხვა",
+    "slug": "%e1%83%a1%e1%83%ae%e1%83%95%e1%83%90%e1%83%93%e1%83%90%e1%83%a1%e1%83%ae%e1%83%95%e1%83%90",
+    "link": "https://agro-trade.ge/product-category/%e1%83%a1%e1%83%ae%e1%83%95%e1%83%90%e1%83%93%e1%83%90%e1%83%a1%e1%83%ae%e1%83%95%e1%83%90/"
+   }
+  ],
+  "tags": [
+   {
+    "id": 275,
+    "name": "Fixtop",
+    "slug": "fixtop",
+    "link": "https://agro-trade.ge/product-tag/fixtop/"
+   },
+   {
+    "id": 335,
+    "name": "ინსტრუმენტების ჩანთა",
+    "slug": "%e1%83%98%e1%83%9c%e1%83%a1%e1%83%a2%e1%83%a0%e1%83%a3%e1%83%9b%e1%83%94%e1%83%9c%e1%83%a2%e1%83%94%e1%83%91%e1%83%98%e1%83%a1-%e1%83%a9%e1%83%90%e1%83%9c%e1%83%97%e1%83%90",
+    "link": "https://agro-trade.ge/product-tag/%e1%83%98%e1%83%9c%e1%83%a1%e1%83%a2%e1%83%a0%e1%83%a3%e1%83%9b%e1%83%94%e1%83%9c%e1%83%a2%e1%83%94%e1%83%91%e1%83%98%e1%83%a1-%e1%83%a9%e1%83%90%e1%83%9c%e1%83%97%e1%83%90/"
+   },
+   {
+    "id": 338,
+    "name": "რეზინისძირიანი ჩანთა",
+    "slug": "%e1%83%a0%e1%83%94%e1%83%96%e1%83%98%e1%83%9c%e1%83%98%e1%83%a1%e1%83%ab%e1%83%98%e1%83%a0%e1%83%98%e1%83%90%e1%83%9c%e1%83%98-%e1%83%a9%e1%83%90%e1%83%9c%e1%83%97%e1%83%90",
+    "link": "https://agro-trade.ge/product-tag/%e1%83%a0%e1%83%94%e1%83%96%e1%83%98%e1%83%9c%e1%83%98%e1%83%a1%e1%83%ab%e1%83%98%e1%83%a0%e1%83%98%e1%83%90%e1%83%9c%e1%83%98-%e1%83%a9%e1%83%90%e1%83%9c%e1%83%97%e1%83%90/"
+   },
+   {
+    "id": 336,
+    "name": "ხელოსნის ჩანთა",
+    "slug": "%e1%83%ae%e1%83%94%e1%83%9a%e1%83%9d%e1%83%a1%e1%83%9c%e1%83%98%e1%83%a1-%e1%83%a9%e1%83%90%e1%83%9c%e1%83%97%e1%83%90",
+    "link": "https://agro-trade.ge/product-tag/%e1%83%ae%e1%83%94%e1%83%9a%e1%83%9d%e1%83%a1%e1%83%9c%e1%83%98%e1%83%a1-%e1%83%a9%e1%83%90%e1%83%9c%e1%83%97%e1%83%90/"
+   }
+  ],
+  "brands": [
+   {
+    "id": 252,
+    "name": "Fixtop",
+    "slug": "fixtop",
+    "link": "https://agro-trade.ge/brand/fixtop/"
+   }
+  ],
+  "attributes": [],
+  "variations": [],
+  "grouped_products": [],
+  "has_options": false,
+  "is_purchasable": true,
+  "is_in_stock": true,
+  "is_on_backorder": false,
+  "low_stock_remaining": null,
+  "stock_availability": {
+   "text": "",
+   "class": "in-stock"
+  },
+  "sold_individually": false,
+  "weight": "",
+  "dimensions": {
+   "length": "",
+   "width": "",
+   "height": ""
+  },
+  "formatted_weight": "არ არის",
+  "formatted_dimensions": "არ არის",
+  "is_password_protected": false
+ }
+]

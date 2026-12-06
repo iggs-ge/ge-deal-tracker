@@ -19,7 +19,7 @@ internal static class Samples
         New(Categories.Cars, SourceCodes.MyAuto, priceGel, new ListingAttributes
         {
             Make = "Toyota", Model = "Prius", Year = year, Engine = 1.8m, Fuel = "hybrid", Gearbox = "automatic", CustomsCleared = true,
-            Mileage = 150_000,
+            Mileage = 150_000, RightHandDrive = false,
         }, "cars", change);
 
     public static Listing Flat(decimal? priceGel, decimal area = 50, Action<Listing>? change = null) =>
@@ -68,7 +68,7 @@ internal static class Samples
         {
             Id = id, SourceCode = source, ExternalId = id.ToString(), Url = "https://example.test/" + id, Title = "Sample " + id,
             Category = category, CategoryCode = node, DealType = DealType.Sale, SellerType = SellerType.Private, City = "თბილისი", Attributes = attributes,
-            FirstSeen = Now.AddDays(-20), LastSeen = Now.AddHours(-1), Status = ListingStatus.Active,
+            FirstSeen = Now.AddDays(-20), LastSeen = Now.AddHours(-1), MarketSeenAt = Now.AddHours(-1), Status = ListingStatus.Active,
         };
         x.Price = x.PriceGel = priceGel;
         x.Currency = priceGel is null ? null : "GEL";

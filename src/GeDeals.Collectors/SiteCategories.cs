@@ -85,7 +85,7 @@ internal sealed class SiteCategories(AppDbContext db)
             return known;
         var node = new CategoryNode
         {
-            Code = code, ParentCode = parent.Code, Category = parent.Category, LabelKa = name, LabelEn = name, Size = parent.Size,
+            Code = code, ParentCode = parent.Code, Category = parent.Category, LabelKa = name, LabelEn = SearchText.Romanize(name), Size = parent.Size,
             SortOrder = Tree.Nodes.Values.Max(n => n.SortOrder) + 1,
         };
         db.Add(node);

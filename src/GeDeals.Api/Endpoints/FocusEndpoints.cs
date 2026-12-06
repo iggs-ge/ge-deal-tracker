@@ -40,7 +40,7 @@ internal static class FocusEndpoints
         {
             // The running job writes rows that point to the target.
             if (queue.Running is { Kind: JobKind.Focus or JobKind.Sweep } running && running.TargetId == id)
-                return Results.Problem("This target is being collected right now. Try again in a minute.", statusCode: StatusCodes.Status409Conflict);
+                return Validation.Conflict("targetRunning", "This target is being collected right now. Try again in a minute.");
             DateTimeOffset? now = clock.GetUtcNow();
             return await db.FocusTargets.Where(t => t.Id == id)
                 .ExecuteUpdateAsync(s => s.SetProperty(t => t.DeletedAt, now).SetProperty(t => t.Active, false), ct) > 0

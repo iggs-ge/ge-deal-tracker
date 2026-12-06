@@ -1,0 +1,1572 @@
+[
+ {
+  "id": 14051,
+  "name": "ახმეტის ქისი",
+  "slug": "%e1%83%90%e1%83%ae%e1%83%9b%e1%83%94%e1%83%a2%e1%83%98%e1%83%a1-%e1%83%a5%e1%83%98%e1%83%a1%e1%83%98",
+  "parent": 0,
+  "type": "simple",
+  "variation": "",
+  "permalink": "https://ktwbatumiwine.ge/product/%e1%83%90%e1%83%ae%e1%83%9b%e1%83%94%e1%83%a2%e1%83%98%e1%83%a1-%e1%83%a5%e1%83%98%e1%83%a1%e1%83%98/",
+  "sku": "48600120200430",
+  "on_sale": false,
+  "prices": {
+   "price": "3800",
+   "regular_price": "3800",
+   "sale_price": "3800",
+   "price_range": null,
+   "currency_code": "GEL",
+   "currency_symbol": "₾",
+   "currency_minor_unit": 2,
+   "currency_decimal_separator": ".",
+   "currency_thousand_separator": " ",
+   "currency_prefix": "",
+   "currency_suffix": " ₾"
+  },
+  "categories": [
+   {
+    "id": 245,
+    "name": "ღვინო",
+    "slug": "%e1%83%a6%e1%83%95%e1%83%98%e1%83%9c%e1%83%9d",
+    "link": "https://ktwbatumiwine.ge/product-category/%e1%83%a6%e1%83%95%e1%83%98%e1%83%9c%e1%83%9d/"
+   },
+   {
+    "id": 285,
+    "name": "შატო მანავი",
+    "slug": "%e1%83%a8%e1%83%90%e1%83%a2%e1%83%9d-%e1%83%9b%e1%83%90%e1%83%9c%e1%83%90%e1%83%95%e1%83%98",
+    "link": "https://ktwbatumiwine.ge/product-category/%e1%83%ad%e1%83%90%e1%83%ad%e1%83%90/%e1%83%a8%e1%83%90%e1%83%a2%e1%83%9d-%e1%83%9b%e1%83%90%e1%83%9c%e1%83%90%e1%83%95%e1%83%98/"
+   }
+  ],
+  "tags": [],
+  "brands": [
+   {
+    "id": 434,
+    "name": "ბრენდი",
+    "slug": "%e1%83%91%e1%83%a0%e1%83%94%e1%83%9c%e1%83%93%e1%83%98",
+    "link": "https://ktwbatumiwine.ge/brand/%e1%83%91%e1%83%a0%e1%83%94%e1%83%9c%e1%83%93%e1%83%98/"
+   },
+   {
+    "id": 442,
+    "name": "შატო მანავი",
+    "slug": "chateu-manavi",
+    "link": "https://ktwbatumiwine.ge/brand/chateu-manavi/"
+   }
+  ],
+  "attributes": [
+   {
+    "id": 11,
+    "name": "ალკოჰოლის შემცველობა",
+    "taxonomy": "pa_ალკოჰოლის",
+    "has_variations": false,
+    "terms": [
+     {
+      "id": 197,
+      "name": "13 %",
+      "slug": "13"
+     }
+    ]
+   },
+   {
+    "id": 18,
+    "name": "ყურძნის ჯიში",
+    "taxonomy": "pa_ყურძნის",
+    "has_variations": false,
+    "terms": [
+     {
+      "id": 219,
+      "name": "ქისი",
+      "slug": "%e1%83%a5%e1%83%98%e1%83%a1%e1%83%98"
+     }
+    ]
+   },
+   {
+    "id": 16,
+    "name": "რეგიონი/მიკროზონა",
+    "taxonomy": "pa_რეგიონი",
+    "has_variations": false,
+    "terms": [
+     {
+      "id": 451,
+      "name": "ახმეტა",
+      "slug": "%e1%83%90%e1%83%ae%e1%83%9b%e1%83%94%e1%83%a2%e1%83%90"
+     }
+    ]
+   },
+   {
+    "id": 17,
+    "name": "დამზადების წესი",
+    "taxonomy": "pa_დამზა",
+    "has_variations": false,
+    "terms": [
+     {
+      "id": 202,
+      "name": "კლასიკური მეთოდი",
+      "slug": "%e1%83%99%e1%83%9a%e1%83%90%e1%83%a1%e1%83%98%e1%83%99%e1%83%a3%e1%83%a0%e1%83%98-%e1%83%9b%e1%83%94%e1%83%97%e1%83%9d%e1%83%93%e1%83%98"
+     }
+    ]
+   },
+   {
+    "id": 15,
+    "name": "ტიპი",
+    "taxonomy": "pa_ტიპი",
+    "has_variations": false,
+    "terms": [
+     {
+      "id": 236,
+      "name": "თეთრი",
+      "slug": "%e1%83%97%e1%83%94%e1%83%97%e1%83%a0%e1%83%98"
+     },
+     {
+      "id": 241,
+      "name": "მშრალი",
+      "slug": "%e1%83%9b%e1%83%a8%e1%83%a0%e1%83%90%e1%83%9a%e1%83%98"
+     }
+    ]
+   },
+   {
+    "id": 19,
+    "name": "ბრენდები",
+    "taxonomy": "pa_ბრენდები",
+    "has_variations": false,
+    "terms": [
+     {
+      "id": 227,
+      "name": "შატო მანავი",
+      "slug": "%e1%83%a8%e1%83%90%e1%83%a2%e1%83%9d-%e1%83%9b%e1%83%90%e1%83%9c%e1%83%90%e1%83%95%e1%83%98"
+     }
+    ]
+   },
+   {
+    "id": 12,
+    "name": "მოცულობა",
+    "taxonomy": "pa_მოცულობა",
+    "has_variations": false,
+    "terms": [
+     {
+      "id": 204,
+      "name": "0.750 ლ",
+      "slug": "750-%e1%83%9a"
+     }
+    ]
+   },
+   {
+    "id": 8,
+    "name": "ლოკაცია",
+    "taxonomy": "pa_ლოკაცია",
+    "has_variations": false,
+    "terms": [
+     {
+      "id": 155,
+      "name": "ბათუმი",
+      "slug": "%e1%83%91%e1%83%90%e1%83%97%e1%83%a3%e1%83%9b%e1%83%98"
+     },
+     {
+      "id": 156,
+      "name": "ქუთაისი",
+      "slug": "%e1%83%a5%e1%83%a3%e1%83%97%e1%83%90%e1%83%98%e1%83%a1%e1%83%98"
+     },
+     {
+      "id": 157,
+      "name": "თბილისი",
+      "slug": "%e1%83%97%e1%83%91%e1%83%98%e1%83%9a%e1%83%98%e1%83%a1%e1%83%98"
+     }
+    ]
+   }
+  ],
+  "variations": [],
+  "grouped_products": [],
+  "has_options": false,
+  "is_purchasable": true,
+  "is_in_stock": true,
+  "is_on_backorder": false,
+  "low_stock_remaining": null,
+  "stock_availability": {
+   "text": "",
+   "class": "in-stock"
+  },
+  "sold_individually": false,
+  "weight": "",
+  "dimensions": {
+   "length": "",
+   "width": "",
+   "height": ""
+  },
+  "formatted_weight": "არ არის",
+  "formatted_dimensions": "არ არის",
+  "is_password_protected": false,
+  "_links": {
+   "self": [
+    {
+     "href": "https://ktwbatumiwine.ge/wp-json/wc/store/v1/products/14051",
+     "targetHints": {
+      "allow": [
+       "GET"
+      ]
+     }
+    }
+   ],
+   "collection": [
+    {
+     "href": "https://ktwbatumiwine.ge/wp-json/wc/store/v1/products"
+    }
+   ],
+   "related": [
+    {
+     "embeddable": true,
+     "href": "https://ktwbatumiwine.ge/wp-json/wc/store/v1/products?related=14051&per_page=10"
+    }
+   ]
+  }
+ },
+ {
+  "id": 14033,
+  "name": "ქართული ჩაროზი",
+  "slug": "%e1%83%a5%e1%83%90%e1%83%a0%e1%83%97%e1%83%a3%e1%83%9a%e1%83%98-%e1%83%a9%e1%83%90%e1%83%a0%e1%83%9d%e1%83%96%e1%83%98-2",
+  "parent": 0,
+  "type": "simple",
+  "variation": "",
+  "permalink": "https://ktwbatumiwine.ge/product/%e1%83%a5%e1%83%90%e1%83%a0%e1%83%97%e1%83%a3%e1%83%9a%e1%83%98-%e1%83%a9%e1%83%90%e1%83%a0%e1%83%9d%e1%83%96%e1%83%98-2/",
+  "sku": "",
+  "on_sale": false,
+  "prices": {
+   "price": "4600",
+   "regular_price": "4600",
+   "sale_price": "4600",
+   "price_range": null,
+   "currency_code": "GEL",
+   "currency_symbol": "₾",
+   "currency_minor_unit": 2,
+   "currency_decimal_separator": ".",
+   "currency_thousand_separator": " ",
+   "currency_prefix": "",
+   "currency_suffix": " ₾"
+  },
+  "categories": [
+   {
+    "id": 452,
+    "name": "ქართული ჩაროზი",
+    "slug": "%e1%83%a5%e1%83%90%e1%83%a0%e1%83%97%e1%83%a3%e1%83%9a%e1%83%98-%e1%83%a9%e1%83%90%e1%83%a0%e1%83%9d%e1%83%96%e1%83%98",
+    "link": "https://ktwbatumiwine.ge/product-category/%e1%83%a5%e1%83%90%e1%83%a0%e1%83%97%e1%83%a3%e1%83%9a%e1%83%98-%e1%83%a9%e1%83%90%e1%83%a0%e1%83%9d%e1%83%96%e1%83%98/"
+   }
+  ],
+  "tags": [],
+  "brands": [],
+  "attributes": [
+   {
+    "id": 19,
+    "name": "ბრენდები",
+    "taxonomy": "pa_ბრენდები",
+    "has_variations": false,
+    "terms": [
+     {
+      "id": 455,
+      "name": "ნენა",
+      "slug": "%e1%83%9c%e1%83%94%e1%83%9c%e1%83%90"
+     }
+    ]
+   },
+   {
+    "id": 15,
+    "name": "ტიპი",
+    "taxonomy": "pa_ტიპი",
+    "has_variations": false,
+    "terms": [
+     {
+      "id": 379,
+      "name": "მურაბა",
+      "slug": "%e1%83%9b%e1%83%a3%e1%83%a0%e1%83%90%e1%83%91%e1%83%90"
+     },
+     {
+      "id": 380,
+      "name": "ჯემი",
+      "slug": "%e1%83%af%e1%83%94%e1%83%9b%e1%83%98"
+     },
+     {
+      "id": 390,
+      "name": "საწებელი",
+      "slug": "%e1%83%a1%e1%83%90%e1%83%ac%e1%83%94%e1%83%91%e1%83%94%e1%83%9a%e1%83%98"
+     },
+     {
+      "id": 392,
+      "name": "ზეთი",
+      "slug": "%e1%83%96%e1%83%94%e1%83%97%e1%83%98"
+     }
+    ]
+   }
+  ],
+  "variations": [],
+  "grouped_products": [],
+  "has_options": false,
+  "is_purchasable": true,
+  "is_in_stock": true,
+  "is_on_backorder": false,
+  "low_stock_remaining": null,
+  "stock_availability": {
+   "text": "",
+   "class": "in-stock"
+  },
+  "sold_individually": false,
+  "weight": "",
+  "dimensions": {
+   "length": "",
+   "width": "",
+   "height": ""
+  },
+  "formatted_weight": "არ არის",
+  "formatted_dimensions": "არ არის",
+  "is_password_protected": false,
+  "_links": {
+   "self": [
+    {
+     "href": "https://ktwbatumiwine.ge/wp-json/wc/store/v1/products/14033",
+     "targetHints": {
+      "allow": [
+       "GET"
+      ]
+     }
+    }
+   ],
+   "collection": [
+    {
+     "href": "https://ktwbatumiwine.ge/wp-json/wc/store/v1/products"
+    }
+   ],
+   "related": [
+    {
+     "embeddable": true,
+     "href": "https://ktwbatumiwine.ge/wp-json/wc/store/v1/products?related=14033&per_page=10"
+    }
+   ]
+  }
+ },
+ {
+  "id": 14022,
+  "name": "ქართული ჩაროზი",
+  "slug": "%e1%83%a5%e1%83%90%e1%83%a0%e1%83%97%e1%83%a3%e1%83%9a%e1%83%98-%e1%83%a9%e1%83%90%e1%83%a0%e1%83%9d%e1%83%96%e1%83%98",
+  "parent": 0,
+  "type": "simple",
+  "variation": "",
+  "permalink": "https://ktwbatumiwine.ge/product/%e1%83%a5%e1%83%90%e1%83%a0%e1%83%97%e1%83%a3%e1%83%9a%e1%83%98-%e1%83%a9%e1%83%90%e1%83%a0%e1%83%9d%e1%83%96%e1%83%98/",
+  "sku": "",
+  "on_sale": false,
+  "prices": {
+   "price": "4400",
+   "regular_price": "4400",
+   "sale_price": "4400",
+   "price_range": null,
+   "currency_code": "GEL",
+   "currency_symbol": "₾",
+   "currency_minor_unit": 2,
+   "currency_decimal_separator": ".",
+   "currency_thousand_separator": " ",
+   "currency_prefix": "",
+   "currency_suffix": " ₾"
+  },
+  "categories": [
+   {
+    "id": 452,
+    "name": "ქართული ჩაროზი",
+    "slug": "%e1%83%a5%e1%83%90%e1%83%a0%e1%83%97%e1%83%a3%e1%83%9a%e1%83%98-%e1%83%a9%e1%83%90%e1%83%a0%e1%83%9d%e1%83%96%e1%83%98",
+    "link": "https://ktwbatumiwine.ge/product-category/%e1%83%a5%e1%83%90%e1%83%a0%e1%83%97%e1%83%a3%e1%83%9a%e1%83%98-%e1%83%a9%e1%83%90%e1%83%a0%e1%83%9d%e1%83%96%e1%83%98/"
+   }
+  ],
+  "tags": [],
+  "brands": [],
+  "attributes": [
+   {
+    "id": 19,
+    "name": "ბრენდები",
+    "taxonomy": "pa_ბრენდები",
+    "has_variations": false,
+    "terms": [
+     {
+      "id": 455,
+      "name": "ნენა",
+      "slug": "%e1%83%9c%e1%83%94%e1%83%9c%e1%83%90"
+     }
+    ]
+   },
+   {
+    "id": 15,
+    "name": "ტიპი",
+    "taxonomy": "pa_ტიპი",
+    "has_variations": false,
+    "terms": [
+     {
+      "id": 379,
+      "name": "მურაბა",
+      "slug": "%e1%83%9b%e1%83%a3%e1%83%a0%e1%83%90%e1%83%91%e1%83%90"
+     },
+     {
+      "id": 386,
+      "name": "ჩაი",
+      "slug": "%e1%83%a9%e1%83%90%e1%83%98"
+     },
+     {
+      "id": 390,
+      "name": "საწებელი",
+      "slug": "%e1%83%a1%e1%83%90%e1%83%ac%e1%83%94%e1%83%91%e1%83%94%e1%83%9a%e1%83%98"
+     },
+     {
+      "id": 394,
+      "name": "თაფლი",
+      "slug": "%e1%83%97%e1%83%90%e1%83%a4%e1%83%9a%e1%83%98"
+     }
+    ]
+   }
+  ],
+  "variations": [],
+  "grouped_products": [],
+  "has_options": false,
+  "is_purchasable": true,
+  "is_in_stock": true,
+  "is_on_backorder": false,
+  "low_stock_remaining": null,
+  "stock_availability": {
+   "text": "",
+   "class": "in-stock"
+  },
+  "sold_individually": false,
+  "weight": "",
+  "dimensions": {
+   "length": "",
+   "width": "",
+   "height": ""
+  },
+  "formatted_weight": "არ არის",
+  "formatted_dimensions": "არ არის",
+  "is_password_protected": false,
+  "_links": {
+   "self": [
+    {
+     "href": "https://ktwbatumiwine.ge/wp-json/wc/store/v1/products/14022",
+     "targetHints": {
+      "allow": [
+       "GET"
+      ]
+     }
+    }
+   ],
+   "collection": [
+    {
+     "href": "https://ktwbatumiwine.ge/wp-json/wc/store/v1/products"
+    }
+   ],
+   "related": [
+    {
+     "embeddable": true,
+     "href": "https://ktwbatumiwine.ge/wp-json/wc/store/v1/products?related=14022&per_page=10"
+    }
+   ]
+  }
+ },
+ {
+  "id": 14019,
+  "name": "ქინძმარაული",
+  "slug": "%e1%83%a5%e1%83%98%e1%83%9c%e1%83%ab%e1%83%9b%e1%83%90%e1%83%a0%e1%83%90%e1%83%a3%e1%83%9a%e1%83%98-3",
+  "parent": 0,
+  "type": "simple",
+  "variation": "",
+  "permalink": "https://ktwbatumiwine.ge/product/%e1%83%a5%e1%83%98%e1%83%9c%e1%83%ab%e1%83%9b%e1%83%90%e1%83%a0%e1%83%90%e1%83%a3%e1%83%9a%e1%83%98-3/",
+  "sku": "4860120200058",
+  "on_sale": false,
+  "prices": {
+   "price": "2800",
+   "regular_price": "2800",
+   "sale_price": "2800",
+   "price_range": null,
+   "currency_code": "GEL",
+   "currency_symbol": "₾",
+   "currency_minor_unit": 2,
+   "currency_decimal_separator": ".",
+   "currency_thousand_separator": " ",
+   "currency_prefix": "",
+   "currency_suffix": " ₾"
+  },
+  "categories": [
+   {
+    "id": 245,
+    "name": "ღვინო",
+    "slug": "%e1%83%a6%e1%83%95%e1%83%98%e1%83%9c%e1%83%9d",
+    "link": "https://ktwbatumiwine.ge/product-category/%e1%83%a6%e1%83%95%e1%83%98%e1%83%9c%e1%83%9d/"
+   },
+   {
+    "id": 285,
+    "name": "შატო მანავი",
+    "slug": "%e1%83%a8%e1%83%90%e1%83%a2%e1%83%9d-%e1%83%9b%e1%83%90%e1%83%9c%e1%83%90%e1%83%95%e1%83%98",
+    "link": "https://ktwbatumiwine.ge/product-category/%e1%83%ad%e1%83%90%e1%83%ad%e1%83%90/%e1%83%a8%e1%83%90%e1%83%a2%e1%83%9d-%e1%83%9b%e1%83%90%e1%83%9c%e1%83%90%e1%83%95%e1%83%98/"
+   }
+  ],
+  "tags": [],
+  "brands": [
+   {
+    "id": 434,
+    "name": "ბრენდი",
+    "slug": "%e1%83%91%e1%83%a0%e1%83%94%e1%83%9c%e1%83%93%e1%83%98",
+    "link": "https://ktwbatumiwine.ge/brand/%e1%83%91%e1%83%a0%e1%83%94%e1%83%9c%e1%83%93%e1%83%98/"
+   },
+   {
+    "id": 442,
+    "name": "შატო მანავი",
+    "slug": "chateu-manavi",
+    "link": "https://ktwbatumiwine.ge/brand/chateu-manavi/"
+   }
+  ],
+  "attributes": [
+   {
+    "id": 11,
+    "name": "ალკოჰოლის შემცველობა",
+    "taxonomy": "pa_ალკოჰოლის",
+    "has_variations": false,
+    "terms": [
+     {
+      "id": 212,
+      "name": "11.5 %",
+      "slug": "11-5"
+     }
+    ]
+   },
+   {
+    "id": 18,
+    "name": "ყურძნის ჯიში",
+    "taxonomy": "pa_ყურძნის",
+    "has_variations": false,
+    "terms": [
+     {
+      "id": 234,
+      "name": "საფერავი",
+      "slug": "%e1%83%a1%e1%83%90%e1%83%a4%e1%83%94%e1%83%a0%e1%83%90%e1%83%95%e1%83%98"
+     }
+    ]
+   },
+   {
+    "id": 16,
+    "name": "რეგიონი/მიკროზონა",
+    "taxonomy": "pa_რეგიონი",
+    "has_variations": false,
+    "terms": [
+     {
+      "id": 232,
+      "name": "კახეთი",
+      "slug": "%e1%83%99%e1%83%90%e1%83%ae%e1%83%94%e1%83%97%e1%83%98"
+     }
+    ]
+   },
+   {
+    "id": 15,
+    "name": "ტიპი",
+    "taxonomy": "pa_ტიპი",
+    "has_variations": false,
+    "terms": [
+     {
+      "id": 240,
+      "name": "წითელი",
+      "slug": "%e1%83%ac%e1%83%98%e1%83%97%e1%83%94%e1%83%9a%e1%83%98"
+     },
+     {
+      "id": 247,
+      "name": "ნახევრად ტკბილი",
+      "slug": "%e1%83%9c%e1%83%90%e1%83%ae%e1%83%94%e1%83%95%e1%83%a0%e1%83%90%e1%83%93-%e1%83%a2%e1%83%99%e1%83%91%e1%83%98%e1%83%9a%e1%83%98"
+     }
+    ]
+   },
+   {
+    "id": 17,
+    "name": "დამზადების წესი",
+    "taxonomy": "pa_დამზა",
+    "has_variations": false,
+    "terms": [
+     {
+      "id": 202,
+      "name": "კლასიკური მეთოდი",
+      "slug": "%e1%83%99%e1%83%9a%e1%83%90%e1%83%a1%e1%83%98%e1%83%99%e1%83%a3%e1%83%a0%e1%83%98-%e1%83%9b%e1%83%94%e1%83%97%e1%83%9d%e1%83%93%e1%83%98"
+     }
+    ]
+   },
+   {
+    "id": 8,
+    "name": "ლოკაცია",
+    "taxonomy": "pa_ლოკაცია",
+    "has_variations": false,
+    "terms": [
+     {
+      "id": 155,
+      "name": "ბათუმი",
+      "slug": "%e1%83%91%e1%83%90%e1%83%97%e1%83%a3%e1%83%9b%e1%83%98"
+     },
+     {
+      "id": 156,
+      "name": "ქუთაისი",
+      "slug": "%e1%83%a5%e1%83%a3%e1%83%97%e1%83%90%e1%83%98%e1%83%a1%e1%83%98"
+     },
+     {
+      "id": 157,
+      "name": "თბილისი",
+      "slug": "%e1%83%97%e1%83%91%e1%83%98%e1%83%9a%e1%83%98%e1%83%a1%e1%83%98"
+     }
+    ]
+   },
+   {
+    "id": 19,
+    "name": "ბრენდები",
+    "taxonomy": "pa_ბრენდები",
+    "has_variations": false,
+    "terms": [
+     {
+      "id": 227,
+      "name": "შატო მანავი",
+      "slug": "%e1%83%a8%e1%83%90%e1%83%a2%e1%83%9d-%e1%83%9b%e1%83%90%e1%83%9c%e1%83%90%e1%83%95%e1%83%98"
+     }
+    ]
+   },
+   {
+    "id": 12,
+    "name": "მოცულობა",
+    "taxonomy": "pa_მოცულობა",
+    "has_variations": false,
+    "terms": [
+     {
+      "id": 204,
+      "name": "0.750 ლ",
+      "slug": "750-%e1%83%9a"
+     }
+    ]
+   }
+  ],
+  "variations": [],
+  "grouped_products": [],
+  "has_options": false,
+  "is_purchasable": true,
+  "is_in_stock": true,
+  "is_on_backorder": false,
+  "low_stock_remaining": null,
+  "stock_availability": {
+   "text": "",
+   "class": "in-stock"
+  },
+  "sold_individually": false,
+  "weight": "",
+  "dimensions": {
+   "length": "",
+   "width": "",
+   "height": ""
+  },
+  "formatted_weight": "არ არის",
+  "formatted_dimensions": "არ არის",
+  "is_password_protected": false,
+  "_links": {
+   "self": [
+    {
+     "href": "https://ktwbatumiwine.ge/wp-json/wc/store/v1/products/14019",
+     "targetHints": {
+      "allow": [
+       "GET"
+      ]
+     }
+    }
+   ],
+   "collection": [
+    {
+     "href": "https://ktwbatumiwine.ge/wp-json/wc/store/v1/products"
+    }
+   ],
+   "related": [
+    {
+     "embeddable": true,
+     "href": "https://ktwbatumiwine.ge/wp-json/wc/store/v1/products?related=14019&per_page=10"
+    }
+   ]
+  }
+ },
+ {
+  "id": 14015,
+  "name": "ტვიში",
+  "slug": "%e1%83%a2%e1%83%95%e1%83%98%e1%83%a8%e1%83%98-2",
+  "parent": 0,
+  "type": "simple",
+  "variation": "",
+  "permalink": "https://ktwbatumiwine.ge/product/%e1%83%a2%e1%83%95%e1%83%98%e1%83%a8%e1%83%98-2/",
+  "sku": "4860120200355",
+  "on_sale": false,
+  "prices": {
+   "price": "3200",
+   "regular_price": "3200",
+   "sale_price": "3200",
+   "price_range": null,
+   "currency_code": "GEL",
+   "currency_symbol": "₾",
+   "currency_minor_unit": 2,
+   "currency_decimal_separator": ".",
+   "currency_thousand_separator": " ",
+   "currency_prefix": "",
+   "currency_suffix": " ₾"
+  },
+  "categories": [
+   {
+    "id": 245,
+    "name": "ღვინო",
+    "slug": "%e1%83%a6%e1%83%95%e1%83%98%e1%83%9c%e1%83%9d",
+    "link": "https://ktwbatumiwine.ge/product-category/%e1%83%a6%e1%83%95%e1%83%98%e1%83%9c%e1%83%9d/"
+   },
+   {
+    "id": 285,
+    "name": "შატო მანავი",
+    "slug": "%e1%83%a8%e1%83%90%e1%83%a2%e1%83%9d-%e1%83%9b%e1%83%90%e1%83%9c%e1%83%90%e1%83%95%e1%83%98",
+    "link": "https://ktwbatumiwine.ge/product-category/%e1%83%ad%e1%83%90%e1%83%ad%e1%83%90/%e1%83%a8%e1%83%90%e1%83%a2%e1%83%9d-%e1%83%9b%e1%83%90%e1%83%9c%e1%83%90%e1%83%95%e1%83%98/"
+   }
+  ],
+  "tags": [],
+  "brands": [
+   {
+    "id": 434,
+    "name": "ბრენდი",
+    "slug": "%e1%83%91%e1%83%a0%e1%83%94%e1%83%9c%e1%83%93%e1%83%98",
+    "link": "https://ktwbatumiwine.ge/brand/%e1%83%91%e1%83%a0%e1%83%94%e1%83%9c%e1%83%93%e1%83%98/"
+   },
+   {
+    "id": 442,
+    "name": "შატო მანავი",
+    "slug": "chateu-manavi",
+    "link": "https://ktwbatumiwine.ge/brand/chateu-manavi/"
+   }
+  ],
+  "attributes": [
+   {
+    "id": 11,
+    "name": "ალკოჰოლის შემცველობა",
+    "taxonomy": "pa_ალკოჰოლის",
+    "has_variations": false,
+    "terms": [
+     {
+      "id": 212,
+      "name": "11.5 %",
+      "slug": "11-5"
+     }
+    ]
+   },
+   {
+    "id": 18,
+    "name": "ყურძნის ჯიში",
+    "taxonomy": "pa_ყურძნის",
+    "has_variations": false,
+    "terms": [
+     {
+      "id": 199,
+      "name": "ცოლიკოური",
+      "slug": "%e1%83%aa%e1%83%9d%e1%83%9a%e1%83%98%e1%83%99%e1%83%9d%e1%83%a3%e1%83%a0%e1%83%98"
+     }
+    ]
+   },
+   {
+    "id": 16,
+    "name": "რეგიონი/მიკროზონა",
+    "taxonomy": "pa_რეგიონი",
+    "has_variations": false,
+    "terms": [
+     {
+      "id": 210,
+      "name": "რაჭა-ლეჩხუმი",
+      "slug": "%e1%83%a0%e1%83%90%e1%83%ad%e1%83%90-%e1%83%9a%e1%83%94%e1%83%a9%e1%83%ae%e1%83%a3%e1%83%9b%e1%83%98"
+     }
+    ]
+   },
+   {
+    "id": 22,
+    "name": "სახეობა",
+    "taxonomy": "pa_სახეობა",
+    "has_variations": false,
+    "terms": [
+     {
+      "id": 348,
+      "name": "ნახევრად ტკბილი",
+      "slug": "%e1%83%9c%e1%83%90%e1%83%ae%e1%83%94%e1%83%95%e1%83%a0%e1%83%90%e1%83%93-%e1%83%a2%e1%83%99%e1%83%91%e1%83%98%e1%83%9a%e1%83%98"
+     }
+    ]
+   },
+   {
+    "id": 15,
+    "name": "ტიპი",
+    "taxonomy": "pa_ტიპი",
+    "has_variations": false,
+    "terms": [
+     {
+      "id": 236,
+      "name": "თეთრი",
+      "slug": "%e1%83%97%e1%83%94%e1%83%97%e1%83%a0%e1%83%98"
+     },
+     {
+      "id": 247,
+      "name": "ნახევრად ტკბილი",
+      "slug": "%e1%83%9c%e1%83%90%e1%83%ae%e1%83%94%e1%83%95%e1%83%a0%e1%83%90%e1%83%93-%e1%83%a2%e1%83%99%e1%83%91%e1%83%98%e1%83%9a%e1%83%98"
+     }
+    ]
+   },
+   {
+    "id": 17,
+    "name": "დამზადების წესი",
+    "taxonomy": "pa_დამზა",
+    "has_variations": false,
+    "terms": [
+     {
+      "id": 202,
+      "name": "კლასიკური მეთოდი",
+      "slug": "%e1%83%99%e1%83%9a%e1%83%90%e1%83%a1%e1%83%98%e1%83%99%e1%83%a3%e1%83%a0%e1%83%98-%e1%83%9b%e1%83%94%e1%83%97%e1%83%9d%e1%83%93%e1%83%98"
+     }
+    ]
+   },
+   {
+    "id": 19,
+    "name": "ბრენდები",
+    "taxonomy": "pa_ბრენდები",
+    "has_variations": false,
+    "terms": [
+     {
+      "id": 227,
+      "name": "შატო მანავი",
+      "slug": "%e1%83%a8%e1%83%90%e1%83%a2%e1%83%9d-%e1%83%9b%e1%83%90%e1%83%9c%e1%83%90%e1%83%95%e1%83%98"
+     }
+    ]
+   },
+   {
+    "id": 8,
+    "name": "ლოკაცია",
+    "taxonomy": "pa_ლოკაცია",
+    "has_variations": false,
+    "terms": [
+     {
+      "id": 155,
+      "name": "ბათუმი",
+      "slug": "%e1%83%91%e1%83%90%e1%83%97%e1%83%a3%e1%83%9b%e1%83%98"
+     },
+     {
+      "id": 156,
+      "name": "ქუთაისი",
+      "slug": "%e1%83%a5%e1%83%a3%e1%83%97%e1%83%90%e1%83%98%e1%83%a1%e1%83%98"
+     },
+     {
+      "id": 157,
+      "name": "თბილისი",
+      "slug": "%e1%83%97%e1%83%91%e1%83%98%e1%83%9a%e1%83%98%e1%83%a1%e1%83%98"
+     }
+    ]
+   },
+   {
+    "id": 12,
+    "name": "მოცულობა",
+    "taxonomy": "pa_მოცულობა",
+    "has_variations": false,
+    "terms": [
+     {
+      "id": 204,
+      "name": "0.750 ლ",
+      "slug": "750-%e1%83%9a"
+     }
+    ]
+   }
+  ],
+  "variations": [],
+  "grouped_products": [],
+  "has_options": false,
+  "is_purchasable": true,
+  "is_in_stock": true,
+  "is_on_backorder": false,
+  "low_stock_remaining": null,
+  "stock_availability": {
+   "text": "",
+   "class": "in-stock"
+  },
+  "sold_individually": false,
+  "weight": "",
+  "dimensions": {
+   "length": "",
+   "width": "",
+   "height": ""
+  },
+  "formatted_weight": "არ არის",
+  "formatted_dimensions": "არ არის",
+  "is_password_protected": false,
+  "_links": {
+   "self": [
+    {
+     "href": "https://ktwbatumiwine.ge/wp-json/wc/store/v1/products/14015",
+     "targetHints": {
+      "allow": [
+       "GET"
+      ]
+     }
+    }
+   ],
+   "collection": [
+    {
+     "href": "https://ktwbatumiwine.ge/wp-json/wc/store/v1/products"
+    }
+   ],
+   "related": [
+    {
+     "embeddable": true,
+     "href": "https://ktwbatumiwine.ge/wp-json/wc/store/v1/products?related=14015&per_page=10"
+    }
+   ]
+  }
+ },
+ {
+  "id": 14011,
+  "name": "ოცხანური საფერე",
+  "slug": "%e1%83%9d%e1%83%aa%e1%83%ae%e1%83%90%e1%83%9c%e1%83%a3%e1%83%a0%e1%83%98%e1%83%a1-%e1%83%a1%e1%83%90%e1%83%a4%e1%83%94%e1%83%a0%e1%83%94",
+  "parent": 0,
+  "type": "simple",
+  "variation": "",
+  "permalink": "https://ktwbatumiwine.ge/product/%e1%83%9d%e1%83%aa%e1%83%ae%e1%83%90%e1%83%9c%e1%83%a3%e1%83%a0%e1%83%98%e1%83%a1-%e1%83%a1%e1%83%90%e1%83%a4%e1%83%94%e1%83%a0%e1%83%94/",
+  "sku": "4860013083348",
+  "on_sale": false,
+  "prices": {
+   "price": "3500",
+   "regular_price": "3500",
+   "sale_price": "3500",
+   "price_range": null,
+   "currency_code": "GEL",
+   "currency_symbol": "₾",
+   "currency_minor_unit": 2,
+   "currency_decimal_separator": ".",
+   "currency_thousand_separator": " ",
+   "currency_prefix": "",
+   "currency_suffix": " ₾"
+  },
+  "categories": [
+   {
+    "id": 284,
+    "name": "სპეციალური კოლექცია",
+    "slug": "%e1%83%a1%e1%83%9e%e1%83%94%e1%83%aa%e1%83%98%e1%83%90%e1%83%9a%e1%83%a3%e1%83%a0%e1%83%98-%e1%83%99%e1%83%9d%e1%83%9a%e1%83%94%e1%83%a5%e1%83%aa%e1%83%98%e1%83%90",
+    "link": "https://ktwbatumiwine.ge/product-category/%e1%83%ad%e1%83%90%e1%83%ad%e1%83%90/%e1%83%a1%e1%83%9e%e1%83%94%e1%83%aa%e1%83%98%e1%83%90%e1%83%9a%e1%83%a3%e1%83%a0%e1%83%98-%e1%83%99%e1%83%9d%e1%83%9a%e1%83%94%e1%83%a5%e1%83%aa%e1%83%98%e1%83%90/"
+   },
+   {
+    "id": 245,
+    "name": "ღვინო",
+    "slug": "%e1%83%a6%e1%83%95%e1%83%98%e1%83%9c%e1%83%9d",
+    "link": "https://ktwbatumiwine.ge/product-category/%e1%83%a6%e1%83%95%e1%83%98%e1%83%9c%e1%83%9d/"
+   }
+  ],
+  "tags": [],
+  "brands": [
+   {
+    "id": 434,
+    "name": "ბრენდი",
+    "slug": "%e1%83%91%e1%83%a0%e1%83%94%e1%83%9c%e1%83%93%e1%83%98",
+    "link": "https://ktwbatumiwine.ge/brand/%e1%83%91%e1%83%a0%e1%83%94%e1%83%9c%e1%83%93%e1%83%98/"
+   }
+  ],
+  "attributes": [
+   {
+    "id": 11,
+    "name": "ალკოჰოლის შემცველობა",
+    "taxonomy": "pa_ალკოჰოლის",
+    "has_variations": false,
+    "terms": [
+     {
+      "id": 209,
+      "name": "12 %",
+      "slug": "12"
+     }
+    ]
+   },
+   {
+    "id": 18,
+    "name": "ყურძნის ჯიში",
+    "taxonomy": "pa_ყურძნის",
+    "has_variations": false,
+    "terms": [
+     {
+      "id": 454,
+      "name": "ოცხანური საფერე",
+      "slug": "%e1%83%9d%e1%83%aa%e1%83%ae%e1%83%90%e1%83%9c%e1%83%a3%e1%83%a0%e1%83%98-%e1%83%a1%e1%83%90%e1%83%a4%e1%83%94%e1%83%a0%e1%83%94"
+     }
+    ]
+   },
+   {
+    "id": 16,
+    "name": "რეგიონი/მიკროზონა",
+    "taxonomy": "pa_რეგიონი",
+    "has_variations": false,
+    "terms": [
+     {
+      "id": 195,
+      "name": "იმერეთი",
+      "slug": "%e1%83%98%e1%83%9b%e1%83%94%e1%83%a0%e1%83%94%e1%83%97%e1%83%98"
+     }
+    ]
+   },
+   {
+    "id": 17,
+    "name": "დამზადების წესი",
+    "taxonomy": "pa_დამზა",
+    "has_variations": false,
+    "terms": [
+     {
+      "id": 244,
+      "name": "მუხის კასრი",
+      "slug": "%e1%83%9b%e1%83%a3%e1%83%ae%e1%83%98%e1%83%a1-%e1%83%99%e1%83%90%e1%83%a1%e1%83%a0%e1%83%98"
+     }
+    ]
+   },
+   {
+    "id": 15,
+    "name": "ტიპი",
+    "taxonomy": "pa_ტიპი",
+    "has_variations": false,
+    "terms": [
+     {
+      "id": 240,
+      "name": "წითელი",
+      "slug": "%e1%83%ac%e1%83%98%e1%83%97%e1%83%94%e1%83%9a%e1%83%98"
+     },
+     {
+      "id": 241,
+      "name": "მშრალი",
+      "slug": "%e1%83%9b%e1%83%a8%e1%83%a0%e1%83%90%e1%83%9a%e1%83%98"
+     }
+    ]
+   },
+   {
+    "id": 8,
+    "name": "ლოკაცია",
+    "taxonomy": "pa_ლოკაცია",
+    "has_variations": false,
+    "terms": [
+     {
+      "id": 155,
+      "name": "ბათუმი",
+      "slug": "%e1%83%91%e1%83%90%e1%83%97%e1%83%a3%e1%83%9b%e1%83%98"
+     },
+     {
+      "id": 156,
+      "name": "ქუთაისი",
+      "slug": "%e1%83%a5%e1%83%a3%e1%83%97%e1%83%90%e1%83%98%e1%83%a1%e1%83%98"
+     },
+     {
+      "id": 157,
+      "name": "თბილისი",
+      "slug": "%e1%83%97%e1%83%91%e1%83%98%e1%83%9a%e1%83%98%e1%83%a1%e1%83%98"
+     }
+    ]
+   },
+   {
+    "id": 19,
+    "name": "ბრენდები",
+    "taxonomy": "pa_ბრენდები",
+    "has_variations": false,
+    "terms": [
+     {
+      "id": 260,
+      "name": "სპეციალური კოლექცია",
+      "slug": "%e1%83%a1%e1%83%9e%e1%83%94%e1%83%aa%e1%83%98%e1%83%90%e1%83%9a%e1%83%a3%e1%83%a0%e1%83%98-%e1%83%99%e1%83%9d%e1%83%9a%e1%83%94%e1%83%a5%e1%83%aa%e1%83%98%e1%83%90"
+     }
+    ]
+   },
+   {
+    "id": 12,
+    "name": "მოცულობა",
+    "taxonomy": "pa_მოცულობა",
+    "has_variations": false,
+    "terms": [
+     {
+      "id": 204,
+      "name": "0.750 ლ",
+      "slug": "750-%e1%83%9a"
+     }
+    ]
+   }
+  ],
+  "variations": [],
+  "grouped_products": [],
+  "has_options": false,
+  "is_purchasable": true,
+  "is_in_stock": true,
+  "is_on_backorder": false,
+  "low_stock_remaining": null,
+  "stock_availability": {
+   "text": "",
+   "class": "in-stock"
+  },
+  "sold_individually": false,
+  "weight": "",
+  "dimensions": {
+   "length": "",
+   "width": "",
+   "height": ""
+  },
+  "formatted_weight": "არ არის",
+  "formatted_dimensions": "არ არის",
+  "is_password_protected": false,
+  "_links": {
+   "self": [
+    {
+     "href": "https://ktwbatumiwine.ge/wp-json/wc/store/v1/products/14011",
+     "targetHints": {
+      "allow": [
+       "GET"
+      ]
+     }
+    }
+   ],
+   "collection": [
+    {
+     "href": "https://ktwbatumiwine.ge/wp-json/wc/store/v1/products"
+    }
+   ],
+   "related": [
+    {
+     "embeddable": true,
+     "href": "https://ktwbatumiwine.ge/wp-json/wc/store/v1/products?related=14011&per_page=10"
+    }
+   ]
+  }
+ },
+ {
+  "id": 14008,
+  "name": "ოჯალეში",
+  "slug": "%e1%83%9d%e1%83%af%e1%83%90%e1%83%9a%e1%83%94%e1%83%a8%e1%83%98-2",
+  "parent": 0,
+  "type": "simple",
+  "variation": "",
+  "permalink": "https://ktwbatumiwine.ge/product/%e1%83%9d%e1%83%af%e1%83%90%e1%83%9a%e1%83%94%e1%83%a8%e1%83%98-2/",
+  "sku": "4860120200379",
+  "on_sale": false,
+  "prices": {
+   "price": "3600",
+   "regular_price": "3600",
+   "sale_price": "2880",
+   "price_range": null,
+   "currency_code": "GEL",
+   "currency_symbol": "₾",
+   "currency_minor_unit": 2,
+   "currency_decimal_separator": ".",
+   "currency_thousand_separator": " ",
+   "currency_prefix": "",
+   "currency_suffix": " ₾"
+  },
+  "categories": [
+   {
+    "id": 245,
+    "name": "ღვინო",
+    "slug": "%e1%83%a6%e1%83%95%e1%83%98%e1%83%9c%e1%83%9d",
+    "link": "https://ktwbatumiwine.ge/product-category/%e1%83%a6%e1%83%95%e1%83%98%e1%83%9c%e1%83%9d/"
+   },
+   {
+    "id": 285,
+    "name": "შატო მანავი",
+    "slug": "%e1%83%a8%e1%83%90%e1%83%a2%e1%83%9d-%e1%83%9b%e1%83%90%e1%83%9c%e1%83%90%e1%83%95%e1%83%98",
+    "link": "https://ktwbatumiwine.ge/product-category/%e1%83%ad%e1%83%90%e1%83%ad%e1%83%90/%e1%83%a8%e1%83%90%e1%83%a2%e1%83%9d-%e1%83%9b%e1%83%90%e1%83%9c%e1%83%90%e1%83%95%e1%83%98/"
+   }
+  ],
+  "tags": [],
+  "brands": [
+   {
+    "id": 434,
+    "name": "ბრენდი",
+    "slug": "%e1%83%91%e1%83%a0%e1%83%94%e1%83%9c%e1%83%93%e1%83%98",
+    "link": "https://ktwbatumiwine.ge/brand/%e1%83%91%e1%83%a0%e1%83%94%e1%83%9c%e1%83%93%e1%83%98/"
+   },
+   {
+    "id": 442,
+    "name": "შატო მანავი",
+    "slug": "chateu-manavi",
+    "link": "https://ktwbatumiwine.ge/brand/chateu-manavi/"
+   }
+  ],
+  "attributes": [
+   {
+    "id": 11,
+    "name": "ალკოჰოლის შემცველობა",
+    "taxonomy": "pa_ალკოჰოლის",
+    "has_variations": false,
+    "terms": [
+     {
+      "id": 212,
+      "name": "11.5 %",
+      "slug": "11-5"
+     }
+    ]
+   },
+   {
+    "id": 18,
+    "name": "ყურძნის ჯიში",
+    "taxonomy": "pa_ყურძნის",
+    "has_variations": false,
+    "terms": [
+     {
+      "id": 251,
+      "name": "ოჯალეში",
+      "slug": "%e1%83%9d%e1%83%af%e1%83%90%e1%83%9a%e1%83%94%e1%83%a8%e1%83%98"
+     }
+    ]
+   },
+   {
+    "id": 16,
+    "name": "რეგიონი/მიკროზონა",
+    "taxonomy": "pa_რეგიონი",
+    "has_variations": false,
+    "terms": [
+     {
+      "id": 210,
+      "name": "რაჭა-ლეჩხუმი",
+      "slug": "%e1%83%a0%e1%83%90%e1%83%ad%e1%83%90-%e1%83%9a%e1%83%94%e1%83%a9%e1%83%ae%e1%83%a3%e1%83%9b%e1%83%98"
+     }
+    ]
+   },
+   {
+    "id": 17,
+    "name": "დამზადების წესი",
+    "taxonomy": "pa_დამზა",
+    "has_variations": false,
+    "terms": [
+     {
+      "id": 202,
+      "name": "კლასიკური მეთოდი",
+      "slug": "%e1%83%99%e1%83%9a%e1%83%90%e1%83%a1%e1%83%98%e1%83%99%e1%83%a3%e1%83%a0%e1%83%98-%e1%83%9b%e1%83%94%e1%83%97%e1%83%9d%e1%83%93%e1%83%98"
+     }
+    ]
+   },
+   {
+    "id": 22,
+    "name": "სახეობა",
+    "taxonomy": "pa_სახეობა",
+    "has_variations": false,
+    "terms": [
+     {
+      "id": 348,
+      "name": "ნახევრად ტკბილი",
+      "slug": "%e1%83%9c%e1%83%90%e1%83%ae%e1%83%94%e1%83%95%e1%83%a0%e1%83%90%e1%83%93-%e1%83%a2%e1%83%99%e1%83%91%e1%83%98%e1%83%9a%e1%83%98"
+     }
+    ]
+   },
+   {
+    "id": 15,
+    "name": "ტიპი",
+    "taxonomy": "pa_ტიპი",
+    "has_variations": false,
+    "terms": [
+     {
+      "id": 240,
+      "name": "წითელი",
+      "slug": "%e1%83%ac%e1%83%98%e1%83%97%e1%83%94%e1%83%9a%e1%83%98"
+     },
+     {
+      "id": 247,
+      "name": "ნახევრად ტკბილი",
+      "slug": "%e1%83%9c%e1%83%90%e1%83%ae%e1%83%94%e1%83%95%e1%83%a0%e1%83%90%e1%83%93-%e1%83%a2%e1%83%99%e1%83%91%e1%83%98%e1%83%9a%e1%83%98"
+     }
+    ]
+   },
+   {
+    "id": 8,
+    "name": "ლოკაცია",
+    "taxonomy": "pa_ლოკაცია",
+    "has_variations": false,
+    "terms": [
+     {
+      "id": 155,
+      "name": "ბათუმი",
+      "slug": "%e1%83%91%e1%83%90%e1%83%97%e1%83%a3%e1%83%9b%e1%83%98"
+     },
+     {
+      "id": 156,
+      "name": "ქუთაისი",
+      "slug": "%e1%83%a5%e1%83%a3%e1%83%97%e1%83%90%e1%83%98%e1%83%a1%e1%83%98"
+     },
+     {
+      "id": 157,
+      "name": "თბილისი",
+      "slug": "%e1%83%97%e1%83%91%e1%83%98%e1%83%9a%e1%83%98%e1%83%a1%e1%83%98"
+     }
+    ]
+   },
+   {
+    "id": 19,
+    "name": "ბრენდები",
+    "taxonomy": "pa_ბრენდები",
+    "has_variations": false,
+    "terms": [
+     {
+      "id": 227,
+      "name": "შატო მანავი",
+      "slug": "%e1%83%a8%e1%83%90%e1%83%a2%e1%83%9d-%e1%83%9b%e1%83%90%e1%83%9c%e1%83%90%e1%83%95%e1%83%98"
+     }
+    ]
+   },
+   {
+    "id": 12,
+    "name": "მოცულობა",
+    "taxonomy": "pa_მოცულობა",
+    "has_variations": false,
+    "terms": [
+     {
+      "id": 204,
+      "name": "0.750 ლ",
+      "slug": "750-%e1%83%9a"
+     }
+    ]
+   }
+  ],
+  "variations": [],
+  "grouped_products": [],
+  "has_options": false,
+  "is_purchasable": true,
+  "is_in_stock": true,
+  "is_on_backorder": false,
+  "low_stock_remaining": null,
+  "stock_availability": {
+   "text": "",
+   "class": "in-stock"
+  },
+  "sold_individually": false,
+  "weight": "",
+  "dimensions": {
+   "length": "",
+   "width": "",
+   "height": ""
+  },
+  "formatted_weight": "არ არის",
+  "formatted_dimensions": "არ არის",
+  "is_password_protected": false,
+  "_links": {
+   "self": [
+    {
+     "href": "https://ktwbatumiwine.ge/wp-json/wc/store/v1/products/14008",
+     "targetHints": {
+      "allow": [
+       "GET"
+      ]
+     }
+    }
+   ],
+   "collection": [
+    {
+     "href": "https://ktwbatumiwine.ge/wp-json/wc/store/v1/products"
+    }
+   ],
+   "related": [
+    {
+     "embeddable": true,
+     "href": "https://ktwbatumiwine.ge/wp-json/wc/store/v1/products?related=14008&per_page=10"
+    }
+   ]
+  }
+ },
+ {
+  "id": 14004,
+  "name": "მუკუზანი",
+  "slug": "%e1%83%9b%e1%83%a3%e1%83%99%e1%83%a3%e1%83%96%e1%83%90%e1%83%9c%e1%83%98",
+  "parent": 0,
+  "type": "simple",
+  "variation": "",
+  "permalink": "https://ktwbatumiwine.ge/product/%e1%83%9b%e1%83%a3%e1%83%99%e1%83%a3%e1%83%96%e1%83%90%e1%83%9c%e1%83%98/",
+  "sku": "4860120200065",
+  "on_sale": false,
+  "prices": {
+   "price": "3000",
+   "regular_price": "3000",
+   "sale_price": "2400",
+   "price_range": null,
+   "currency_code": "GEL",
+   "currency_symbol": "₾",
+   "currency_minor_unit": 2,
+   "currency_decimal_separator": ".",
+   "currency_thousand_separator": " ",
+   "currency_prefix": "",
+   "currency_suffix": " ₾"
+  },
+  "categories": [
+   {
+    "id": 245,
+    "name": "ღვინო",
+    "slug": "%e1%83%a6%e1%83%95%e1%83%98%e1%83%9c%e1%83%9d",
+    "link": "https://ktwbatumiwine.ge/product-category/%e1%83%a6%e1%83%95%e1%83%98%e1%83%9c%e1%83%9d/"
+   },
+   {
+    "id": 285,
+    "name": "შატო მანავი",
+    "slug": "%e1%83%a8%e1%83%90%e1%83%a2%e1%83%9d-%e1%83%9b%e1%83%90%e1%83%9c%e1%83%90%e1%83%95%e1%83%98",
+    "link": "https://ktwbatumiwine.ge/product-category/%e1%83%ad%e1%83%90%e1%83%ad%e1%83%90/%e1%83%a8%e1%83%90%e1%83%a2%e1%83%9d-%e1%83%9b%e1%83%90%e1%83%9c%e1%83%90%e1%83%95%e1%83%98/"
+   }
+  ],
+  "tags": [],
+  "brands": [
+   {
+    "id": 434,
+    "name": "ბრენდი",
+    "slug": "%e1%83%91%e1%83%a0%e1%83%94%e1%83%9c%e1%83%93%e1%83%98",
+    "link": "https://ktwbatumiwine.ge/brand/%e1%83%91%e1%83%a0%e1%83%94%e1%83%9c%e1%83%93%e1%83%98/"
+   },
+   {
+    "id": 442,
+    "name": "შატო მანავი",
+    "slug": "chateu-manavi",
+    "link": "https://ktwbatumiwine.ge/brand/chateu-manavi/"
+   }
+  ],
+  "attributes": [
+   {
+    "id": 11,
+    "name": "ალკოჰოლის შემცველობა",
+    "taxonomy": "pa_ალკოჰოლის",
+    "has_variations": false,
+    "terms": [
+     {
+      "id": 209,
+      "name": "12 %",
+      "slug": "12"
+     }
+    ]
+   },
+   {
+    "id": 18,
+    "name": "ყურძნის ჯიში",
+    "taxonomy": "pa_ყურძნის",
+    "has_variations": false,
+    "terms": [
+     {
+      "id": 234,
+      "name": "საფერავი",
+      "slug": "%e1%83%a1%e1%83%90%e1%83%a4%e1%83%94%e1%83%a0%e1%83%90%e1%83%95%e1%83%98"
+     }
+    ]
+   },
+   {
+    "id": 16,
+    "name": "რეგიონი/მიკროზონა",
+    "taxonomy": "pa_რეგიონი",
+    "has_variations": false,
+    "terms": [
+     {
+      "id": 232,
+      "name": "კახეთი",
+      "slug": "%e1%83%99%e1%83%90%e1%83%ae%e1%83%94%e1%83%97%e1%83%98"
+     }
+    ]
+   },
+   {
+    "id": 17,
+    "name": "დამზადების წესი",
+    "taxonomy": "pa_დამზა",
+    "has_variations": false,
+    "terms": [
+     {
+      "id": 244,
+      "name": "მუხის კასრი",
+      "slug": "%e1%83%9b%e1%83%a3%e1%83%ae%e1%83%98%e1%83%a1-%e1%83%99%e1%83%90%e1%83%a1%e1%83%a0%e1%83%98"
+     }
+    ]
+   },
+   {
+    "id": 22,
+    "name": "სახეობა",
+    "taxonomy": "pa_სახეობა",
+    "has_variations": false,
+    "terms": [
+     {
+      "id": 346,
+      "name": "მშრალი",
+      "slug": "%e1%83%9b%e1%83%a8%e1%83%a0%e1%83%90%e1%83%9a%e1%83%98"
+     }
+    ]
+   },
+   {
+    "id": 15,
+    "name": "ტიპი",
+    "taxonomy": "pa_ტიპი",
+    "has_variations": false,
+    "terms": [
+     {
+      "id": 240,
+      "name": "წითელი",
+      "slug": "%e1%83%ac%e1%83%98%e1%83%97%e1%83%94%e1%83%9a%e1%83%98"
+     },
+     {
+      "id": 241,
+      "name": "მშრალი",
+      "slug": "%e1%83%9b%e1%83%a8%e1%83%a0%e1%83%90%e1%83%9a%e1%83%98"
+     }
+    ]
+   },
+   {
+    "id": 8,
+    "name": "ლოკაცია",
+    "taxonomy": "pa_ლოკაცია",
+    "has_variations": false,
+    "terms": [
+     {
+      "id": 155,
+      "name": "ბათუმი",
+      "slug": "%e1%83%91%e1%83%90%e1%83%97%e1%83%a3%e1%83%9b%e1%83%98"
+     },
+     {
+      "id": 156,
+      "name": "ქუთაისი",
+      "slug": "%e1%83%a5%e1%83%a3%e1%83%97%e1%83%90%e1%83%98%e1%83%a1%e1%83%98"
+     },
+     {
+      "id": 157,
+      "name": "თბილისი",
+      "slug": "%e1%83%97%e1%83%91%e1%83%98%e1%83%9a%e1%83%98%e1%83%a1%e1%83%98"
+     }
+    ]
+   },
+   {
+    "id": 19,
+    "name": "ბრენდები",
+    "taxonomy": "pa_ბრენდები",
+    "has_variations": false,
+    "terms": [
+     {
+      "id": 227,
+      "name": "შატო მანავი",
+      "slug": "%e1%83%a8%e1%83%90%e1%83%a2%e1%83%9d-%e1%83%9b%e1%83%90%e1%83%9c%e1%83%90%e1%83%95%e1%83%98"
+     }
+    ]
+   }
+  ],
+  "variations": [],
+  "grouped_products": [],
+  "has_options": false,
+  "is_purchasable": true,
+  "is_in_stock": true,
+  "is_on_backorder": false,
+  "low_stock_remaining": null,
+  "stock_availability": {
+   "text": "",
+   "class": "in-stock"
+  },
+  "sold_individually": false,
+  "weight": "",
+  "dimensions": {
+   "length": "",
+   "width": "",
+   "height": ""
+  },
+  "formatted_weight": "არ არის",
+  "formatted_dimensions": "არ არის",
+  "is_password_protected": false,
+  "_links": {
+   "self": [
+    {
+     "href": "https://ktwbatumiwine.ge/wp-json/wc/store/v1/products/14004",
+     "targetHints": {
+      "allow": [
+       "GET"
+      ]
+     }
+    }
+   ],
+   "collection": [
+    {
+     "href": "https://ktwbatumiwine.ge/wp-json/wc/store/v1/products"
+    }
+   ],
+   "related": [
+    {
+     "embeddable": true,
+     "href": "https://ktwbatumiwine.ge/wp-json/wc/store/v1/products?related=14004&per_page=10"
+    }
+   ]
+  }
+ }
+]

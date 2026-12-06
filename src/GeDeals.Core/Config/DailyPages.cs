@@ -14,6 +14,9 @@ public static class DailyPages
     /// <summary>Most pages the whole-market reading takes at once.</summary>
     public const int RotationSlice = 5;
 
+    /// <summary>robots.txt of a shop has its own few requests: the limit of the customer must not keep us from looking at it.</summary>
+    public const int RobotsADay = 4;
+
     /// <summary>Most requests of one kind on one day.</summary>
     public static int Quota(string source, int dailyLimit, RunKind kind)
     {
@@ -36,7 +39,9 @@ public static class DailyPages
     public static int Free(
         string source, int dailyLimit, IReadOnlyDictionary<RunKind, int> used, RunKind kind, DateTimeOffset now, bool atOnce = false)
     {
-        var left = Math.Max(0, dailyLimit - used.Values.Sum());
+        if (kind == RunKind.Robots)
+            return Math.Max(0, RobotsADay - used.GetValueOrDefault(kind));
+        var left = Math.Max(0, dailyLimit - used.Where(u => u.Key != RunKind.Robots).Sum(u => u.Value));
         var time = now.ToOffset(TbilisiTime.Offset).TimeOfDay;
         if (kind == RunKind.Rotation && time.Hours >= LeftoversFromHour)
             return left;

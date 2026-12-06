@@ -1,0 +1,246 @@
+[
+ {
+  "id": 45073,
+  "name": "Viking Villrein Neo SC Rubber Boots Hunting Green",
+  "permalink": "https://oge.ge/en/product/viking-villrein-neo-sc-rubber-boots-hunting-green/",
+  "type": "variable",
+  "sku": "45064",
+  "prices": {
+   "price": "23900",
+   "regular_price": "23900",
+   "sale_price": "23900",
+   "price_range": null,
+   "currency_code": "GEL",
+   "currency_symbol": "₾",
+   "currency_minor_unit": 2,
+   "currency_decimal_separator": ",",
+   "currency_thousand_separator": "",
+   "currency_prefix": "",
+   "currency_suffix": " ₾"
+  },
+  "on_sale": false,
+  "is_in_stock": true,
+  "brands": [
+   {
+    "id": 14068,
+    "name": "Viking",
+    "slug": "viking",
+    "link": "https://oge.ge/brand/viking/"
+   }
+  ],
+  "categories": [
+   {
+    "id": 463,
+    "name": "Footwear",
+    "slug": "footwear",
+    "link": "https://oge.ge/en/product-category/hiking/footwear/"
+   }
+  ],
+  "variations": [
+   {
+    "id": 45076,
+    "attributes": [
+     {
+      "name": "SIZE",
+      "value": "37"
+     }
+    ]
+   },
+   {
+    "id": 45079,
+    "attributes": [
+     {
+      "name": "SIZE",
+      "value": "38"
+     }
+    ]
+   },
+   {
+    "id": 45082,
+    "attributes": [
+     {
+      "name": "SIZE",
+      "value": "39"
+     }
+    ]
+   },
+   {
+    "id": 45085,
+    "attributes": [
+     {
+      "name": "SIZE",
+      "value": "40"
+     }
+    ]
+   },
+   {
+    "id": 45088,
+    "attributes": [
+     {
+      "name": "SIZE",
+      "value": "41"
+     }
+    ]
+   },
+   {
+    "id": 45091,
+    "attributes": [
+     {
+      "name": "SIZE",
+      "value": "42"
+     }
+    ]
+   },
+   {
+    "id": 45094,
+    "attributes": [
+     {
+      "name": "SIZE",
+      "value": "43"
+     }
+    ]
+   },
+   {
+    "id": 45097,
+    "attributes": [
+     {
+      "name": "SIZE",
+      "value": "44"
+     }
+    ]
+   },
+   {
+    "id": 45100,
+    "attributes": [
+     {
+      "name": "SIZE",
+      "value": "45"
+     }
+    ]
+   },
+   {
+    "id": 45103,
+    "attributes": [
+     {
+      "name": "SIZE",
+      "value": "46"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": 45053,
+  "name": "Cosone Avalanche shovel",
+  "permalink": "https://oge.ge/en/product/level-cape-digger-avalanche-shovel-kopiya/",
+  "type": "simple",
+  "sku": "45051",
+  "prices": {
+   "price": "9900",
+   "regular_price": "12900",
+   "sale_price": "9900",
+   "price_range": null,
+   "currency_code": "GEL",
+   "currency_symbol": "₾",
+   "currency_minor_unit": 2,
+   "currency_decimal_separator": ",",
+   "currency_thousand_separator": "",
+   "currency_prefix": "",
+   "currency_suffix": " ₾"
+  },
+  "on_sale": true,
+  "is_in_stock": true,
+  "brands": [],
+  "categories": [
+   {
+    "id": 12636,
+    "name": "Avalanche equipment",
+    "slug": "avalanche-equipment",
+    "link": "https://oge.ge/en/product-category/skis/avalanche-equipment/"
+   },
+   {
+    "id": 12638,
+    "name": "Avalanche equipment",
+    "slug": "avalanche-equipment-snowboarding",
+    "link": "https://oge.ge/en/product-category/snowboarding/avalanche-equipment-snowboarding/"
+   },
+   {
+    "id": 3913,
+    "name": "Safety",
+    "slug": "safety",
+    "link": "https://oge.ge/en/product-category/hiking/safety/"
+   }
+  ],
+  "variations": []
+ },
+ {
+  "id": 41643,
+  "name": "ქურთუკი Karrimor Orbit Softshell Black",
+  "permalink": "https://oge.ge/ka/product/khurthuki-karrimor-hot-rock-thermolite-black-kopiya/",
+  "type": "variable",
+  "sku": "41643",
+  "prices": {
+   "price": "26900",
+   "regular_price": "26900",
+   "sale_price": "26900",
+   "price_range": null,
+   "currency_code": "GEL",
+   "currency_symbol": "₾",
+   "currency_minor_unit": 2,
+   "currency_decimal_separator": ",",
+   "currency_thousand_separator": "",
+   "currency_prefix": "",
+   "currency_suffix": " ₾"
+  },
+  "on_sale": false,
+  "is_in_stock": true,
+  "brands": [
+   {
+    "id": 7788,
+    "name": "Karrimor",
+    "slug": "karrimor",
+    "link": "https://oge.ge/brand/karrimor/"
+   }
+  ],
+  "categories": [
+   {
+    "id": 6797,
+    "name": "ტანსაცმელი",
+    "slug": "tansatsmeli-thkhilamuri",
+    "link": "https://oge.ge/ka/product-category/thkhilamuri/tansatsmeli-thkhilamuri/"
+   },
+   {
+    "id": 9408,
+    "name": "ქურთუკი",
+    "slug": "khurthuki",
+    "link": "https://oge.ge/ka/product-category/tourism/tansatsmeli/khurthuki/"
+   },
+   {
+    "id": 10348,
+    "name": "ქურთუკი",
+    "slug": "khurthuki-tansatsmeli-snouboarding",
+    "link": "https://oge.ge/ka/product-category/snouboarding/tansatsmeli-snouboarding/khurthuki-tansatsmeli-snouboarding/"
+   }
+  ],
+  "variations": [
+   {
+    "id": 41655,
+    "attributes": [
+     {
+      "name": "Size",
+      "value": "xl"
+     }
+    ]
+   },
+   {
+    "id": 41658,
+    "attributes": [
+     {
+      "name": "Size",
+      "value": "s"
+     }
+    ]
+   }
+  ]
+ }
+]

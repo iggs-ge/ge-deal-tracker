@@ -25,6 +25,17 @@ public class GroupingTests
     }
 
     [Theory]
+    [InlineData("lpg", "variator", "Toyota Prius 2016, 1.8 l, LPG, CVT, customs cleared")]
+    [InlineData("plugin_hybrid", "manual", "Toyota Prius 2016, 1.8 l, plug-in hybrid, manual, customs cleared")]
+    [InlineData("steam", null, "Toyota Prius 2016, 1.8 l, steam, customs cleared")]
+    public void A_car_is_named_with_the_words_of_the_details(string fuel, string? gearbox, string name)
+    {
+        var key = For(Car(1, change: x => x.Attributes = x.Attributes with { Fuel = fuel, Gearbox = gearbox }))!;
+        Assert.Equal(name, key.Name);
+        Assert.Contains($"|{fuel}|", key.Key); // what belongs together does not change
+    }
+
+    [Theory]
     [InlineData(39.9, 0)]
     [InlineData(40, 1)]
     [InlineData(59.9, 1)]

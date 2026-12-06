@@ -1,0 +1,100 @@
+[
+ {
+  "id": 44396,
+  "name": "წერტილოვანი განათება დისტანციური მართვით 200მ",
+  "permalink": "https://www.webmart.ge/product/%e1%83%ac%e1%83%94%e1%83%a0%e1%83%a2%e1%83%98%e1%83%9a%e1%83%9d%e1%83%95%e1%83%90%e1%83%9c%e1%83%98-%e1%83%92%e1%83%90%e1%83%9c%e1%83%90%e1%83%97%e1%83%94%e1%83%91%e1%83%90-%e1%83%93%e1%83%98-2/",
+  "type": "simple",
+  "sku": "",
+  "prices": {
+   "price": "9900",
+   "regular_price": "18900",
+   "sale_price": "9900",
+   "price_range": null,
+   "currency_code": "GEL",
+   "currency_symbol": "₾",
+   "currency_minor_unit": 2,
+   "currency_decimal_separator": ".",
+   "currency_thousand_separator": ",",
+   "currency_prefix": "₾",
+   "currency_suffix": ""
+  },
+  "on_sale": true,
+  "is_in_stock": true,
+  "brands": [],
+  "categories": [
+   {
+    "id": 46,
+    "name": "განათება",
+    "slug": "%e1%83%92%e1%83%90%e1%83%9c%e1%83%90%e1%83%97%e1%83%94%e1%83%91%e1%83%90",
+    "link": "https://www.webmart.ge/product-category/%e1%83%a1%e1%83%90%e1%83%90%e1%83%ae%e1%83%90%e1%83%9a%e1%83%ac%e1%83%9a%e1%83%9d/%e1%83%92%e1%83%90%e1%83%9c%e1%83%90%e1%83%97%e1%83%94%e1%83%91%e1%83%90/"
+   }
+  ],
+  "variations": []
+ },
+ {
+  "id": 24927,
+  "name": "Realme 11 4G 8/256GB",
+  "permalink": "https://www.webmart.ge/product/realme-11-4g-8-256gb/",
+  "type": "simple",
+  "sku": "",
+  "prices": {
+   "price": "0",
+   "regular_price": "0",
+   "sale_price": "0",
+   "price_range": null,
+   "currency_code": "GEL",
+   "currency_symbol": "₾",
+   "currency_minor_unit": 2,
+   "currency_decimal_separator": ".",
+   "currency_thousand_separator": ",",
+   "currency_prefix": "₾",
+   "currency_suffix": ""
+  },
+  "on_sale": false,
+  "is_in_stock": true,
+  "categories": [
+   {
+    "id": 49,
+    "name": "მობილური ტელეფონები",
+    "slug": "%e1%83%9b%e1%83%9d%e1%83%91%e1%83%98%e1%83%9a%e1%83%a3%e1%83%a0%e1%83%98-%e1%83%a2%e1%83%94%e1%83%9a%e1%83%94%e1%83%a4%e1%83%9d%e1%83%9c%e1%83%94%e1%83%91%e1%83%98",
+    "link": "https://www.webmart.ge/product-category/%e1%83%9b%e1%83%9d%e1%83%91%e1%83%98%e1%83%9a%e1%83%a3%e1%83%a0%e1%83%98-%e1%83%a2%e1%83%94%e1%83%9a%e1%83%94%e1%83%a4%e1%83%9d%e1%83%9c%e1%83%94%e1%83%91%e1%83%98/"
+   },
+   {
+    "id": 17,
+    "name": "მობილური ტელეფონი",
+    "slug": "%e1%83%9b%e1%83%9d%e1%83%91%e1%83%98%e1%83%9a%e1%83%a3%e1%83%a0%e1%83%94%e1%83%91%e1%83%98",
+    "link": "https://www.webmart.ge/product-category/%e1%83%9b%e1%83%9d%e1%83%91%e1%83%98%e1%83%9a%e1%83%a3%e1%83%a0%e1%83%94%e1%83%91%e1%83%98/"
+   }
+  ]
+ },
+ {
+  "id": 22818,
+  "name": "აეროგრილი Sokany AF-005 8.5ლ",
+  "permalink": "https://www.webmart.ge/product/%e1%83%90%e1%83%94%e1%83%a0%e1%83%9d%e1%83%92%e1%83%a0%e1%83%98%e1%83%9a%e1%83%98-sokany-af-005-8-5%e1%83%9a/",
+  "type": "simple",
+  "sku": "",
+  "prices": {
+   "price": "21500",
+   "regular_price": "25000",
+   "sale_price": "21500",
+   "price_range": null,
+   "currency_code": "GEL",
+   "currency_symbol": "₾",
+   "currency_minor_unit": 2,
+   "currency_decimal_separator": ".",
+   "currency_thousand_separator": ",",
+   "currency_prefix": "₾",
+   "currency_suffix": ""
+  },
+  "on_sale": true,
+  "is_in_stock": true,
+  "categories": [
+   {
+    "id": 19,
+    "name": "სამზარეულოს ტექნიკა",
+    "slug": "%e1%83%a1%e1%83%90%e1%83%9d%e1%83%af%e1%83%90%e1%83%ae%e1%83%9d",
+    "link": "https://www.webmart.ge/product-category/%e1%83%a1%e1%83%90%e1%83%9d%e1%83%af%e1%83%90%e1%83%ae%e1%83%9d/"
+   }
+  ]
+ }
+]

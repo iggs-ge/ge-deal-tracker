@@ -1,0 +1,432 @@
+[
+ {
+  "id": 11165,
+  "name": "ჩანთა ლალა &#8211; ლურჯი",
+  "slug": "%e1%83%a9%e1%83%90%e1%83%9c%e1%83%97%e1%83%90-%e1%83%9a%e1%83%90%e1%83%9a%e1%83%90-%e1%83%9a%e1%83%a3%e1%83%a0%e1%83%af%e1%83%98",
+  "parent": 0,
+  "type": "simple",
+  "variation": "",
+  "permalink": "https://cosmo.com.ge/%e1%83%a9%e1%83%90%e1%83%9c%e1%83%97%e1%83%90-%e1%83%9a%e1%83%90%e1%83%9a%e1%83%90-%e1%83%9a%e1%83%a3%e1%83%a0%e1%83%af%e1%83%98/",
+  "sku": "",
+  "on_sale": true,
+  "prices": {
+   "price": "11920",
+   "regular_price": "14900",
+   "sale_price": "11920",
+   "price_range": null,
+   "currency_code": "GEL",
+   "currency_symbol": "₾",
+   "currency_minor_unit": 2,
+   "currency_decimal_separator": ",",
+   "currency_thousand_separator": "",
+   "currency_prefix": "",
+   "currency_suffix": " ₾"
+  },
+  "categories": [
+   {
+    "id": 186,
+    "name": "ჩანთები",
+    "slug": "%e1%83%a9%e1%83%90%e1%83%9c%e1%83%97%e1%83%94%e1%83%91%e1%83%98",
+    "link": "https://cosmo.com.ge/product-category/%e1%83%a9%e1%83%90%e1%83%9c%e1%83%97%e1%83%94%e1%83%91%e1%83%98/"
+   },
+   {
+    "id": 192,
+    "name": "ლალა",
+    "slug": "%e1%83%9a%e1%83%90%e1%83%9a%e1%83%90-%e1%83%a9%e1%83%90%e1%83%9c%e1%83%97%e1%83%94%e1%83%91%e1%83%98-%e1%83%93%e1%83%90-%e1%83%a1%e1%83%90%e1%83%a4%e1%83%a3%e1%83%9a%e1%83%94%e1%83%94%e1%83%91",
+    "link": "https://cosmo.com.ge/product-category/%e1%83%99%e1%83%9d%e1%83%9a%e1%83%94%e1%83%a5%e1%83%aa%e1%83%98%e1%83%94%e1%83%91%e1%83%98/%e1%83%9a%e1%83%90%e1%83%9a%e1%83%90-%e1%83%a9%e1%83%90%e1%83%9c%e1%83%97%e1%83%94%e1%83%91%e1%83%98-%e1%83%93%e1%83%90-%e1%83%a1%e1%83%90%e1%83%a4%e1%83%a3%e1%83%9a%e1%83%94%e1%83%94%e1%83%91/"
+   },
+   {
+    "id": 93,
+    "name": "ლალა ჩანთა",
+    "slug": "%e1%83%9a%e1%83%90%e1%83%9a%e1%83%90-%e1%83%a9%e1%83%90%e1%83%9c%e1%83%97%e1%83%90",
+    "link": "https://cosmo.com.ge/product-category/%e1%83%99%e1%83%9d%e1%83%9a%e1%83%94%e1%83%a5%e1%83%aa%e1%83%98%e1%83%94%e1%83%91%e1%83%98/%e1%83%9a%e1%83%90%e1%83%9a%e1%83%90-%e1%83%a9%e1%83%90%e1%83%9c%e1%83%97%e1%83%94%e1%83%91%e1%83%98-%e1%83%93%e1%83%90-%e1%83%a1%e1%83%90%e1%83%a4%e1%83%a3%e1%83%9a%e1%83%94%e1%83%94%e1%83%91/%e1%83%9a%e1%83%90%e1%83%9a%e1%83%90-%e1%83%a9%e1%83%90%e1%83%9c%e1%83%97%e1%83%90/"
+   },
+   {
+    "id": 64,
+    "name": "მაღაზია",
+    "slug": "%e1%83%9b%e1%83%90%e1%83%a6%e1%83%90%e1%83%96%e1%83%98%e1%83%90",
+    "link": "https://cosmo.com.ge/product-category/%e1%83%9b%e1%83%90%e1%83%a6%e1%83%90%e1%83%96%e1%83%98%e1%83%90/"
+   },
+   {
+    "id": 260,
+    "name": "სადა ლალა ჩანთა",
+    "slug": "%e1%83%a1%e1%83%90%e1%83%93%e1%83%90-%e1%83%9a%e1%83%90%e1%83%9a%e1%83%90-%e1%83%a9%e1%83%90%e1%83%9c%e1%83%97%e1%83%90",
+    "link": "https://cosmo.com.ge/product-category/%e1%83%99%e1%83%9d%e1%83%9a%e1%83%94%e1%83%a5%e1%83%aa%e1%83%98%e1%83%94%e1%83%91%e1%83%98/%e1%83%9a%e1%83%90%e1%83%9a%e1%83%90-%e1%83%a9%e1%83%90%e1%83%9c%e1%83%97%e1%83%94%e1%83%91%e1%83%98-%e1%83%93%e1%83%90-%e1%83%a1%e1%83%90%e1%83%a4%e1%83%a3%e1%83%9a%e1%83%94%e1%83%94%e1%83%91/%e1%83%9a%e1%83%90%e1%83%9a%e1%83%90-%e1%83%a9%e1%83%90%e1%83%9c%e1%83%97%e1%83%90/%e1%83%a1%e1%83%90%e1%83%93%e1%83%90-%e1%83%9a%e1%83%90%e1%83%9a%e1%83%90-%e1%83%a9%e1%83%90%e1%83%9c%e1%83%97%e1%83%90/"
+   },
+   {
+    "id": 56,
+    "name": "ქალის საჩუქარი",
+    "slug": "gift-for-woman",
+    "link": "https://cosmo.com.ge/product-category/gift-for-woman/"
+   },
+   {
+    "id": 212,
+    "name": "შეთავაზებები",
+    "slug": "sales",
+    "link": "https://cosmo.com.ge/product-category/sales/"
+   }
+  ],
+  "tags": [],
+  "brands": [],
+  "attributes": [],
+  "variations": [],
+  "grouped_products": [],
+  "has_options": false,
+  "is_purchasable": true,
+  "is_in_stock": true,
+  "is_on_backorder": false,
+  "low_stock_remaining": null,
+  "stock_availability": {
+   "text": "",
+   "class": "in-stock"
+  },
+  "sold_individually": false,
+  "weight": "",
+  "dimensions": {
+   "length": "",
+   "width": "",
+   "height": ""
+  },
+  "formatted_weight": "არ არის",
+  "formatted_dimensions": "არ არის",
+  "is_password_protected": false
+ },
+ {
+  "id": 10942,
+  "name": "ფოთლები — ლალა სასაჩუქრე ნაკრები — ყავისფერი",
+  "slug": "%e1%83%a4%e1%83%9d%e1%83%97%e1%83%9a%e1%83%94%e1%83%91%e1%83%98-%e1%83%9a%e1%83%90%e1%83%9a%e1%83%90-%e1%83%a1%e1%83%90%e1%83%a1%e1%83%90%e1%83%a9%e1%83%a3%e1%83%a5%e1%83%a0%e1%83%94",
+  "parent": 0,
+  "type": "simple",
+  "variation": "",
+  "permalink": "https://cosmo.com.ge/%e1%83%a4%e1%83%9d%e1%83%97%e1%83%9a%e1%83%94%e1%83%91%e1%83%98-%e1%83%9a%e1%83%90%e1%83%9a%e1%83%90-%e1%83%a1%e1%83%90%e1%83%a1%e1%83%90%e1%83%a9%e1%83%a3%e1%83%a5%e1%83%a0%e1%83%94/",
+  "sku": "",
+  "on_sale": true,
+  "prices": {
+   "price": "24430",
+   "regular_price": "34900",
+   "sale_price": "24430",
+   "price_range": null,
+   "currency_code": "GEL",
+   "currency_symbol": "₾",
+   "currency_minor_unit": 2,
+   "currency_decimal_separator": ",",
+   "currency_thousand_separator": "",
+   "currency_prefix": "",
+   "currency_suffix": " ₾"
+  },
+  "categories": [
+   {
+    "id": 185,
+    "name": "სასაჩუქრე ნაკრებები",
+    "slug": "%e1%83%a1%e1%83%90%e1%83%a1%e1%83%90%e1%83%a9%e1%83%a3%e1%83%a5%e1%83%a0%e1%83%94-%e1%83%9c%e1%83%90%e1%83%99%e1%83%a0%e1%83%94%e1%83%91%e1%83%94%e1%83%91%e1%83%98",
+    "link": "https://cosmo.com.ge/product-category/%e1%83%a1%e1%83%90%e1%83%a1%e1%83%90%e1%83%a9%e1%83%a3%e1%83%a5%e1%83%a0%e1%83%94-%e1%83%9c%e1%83%90%e1%83%99%e1%83%a0%e1%83%94%e1%83%91%e1%83%94%e1%83%91%e1%83%98/"
+   },
+   {
+    "id": 192,
+    "name": "ლალა",
+    "slug": "%e1%83%9a%e1%83%90%e1%83%9a%e1%83%90-%e1%83%a9%e1%83%90%e1%83%9c%e1%83%97%e1%83%94%e1%83%91%e1%83%98-%e1%83%93%e1%83%90-%e1%83%a1%e1%83%90%e1%83%a4%e1%83%a3%e1%83%9a%e1%83%94%e1%83%94%e1%83%91",
+    "link": "https://cosmo.com.ge/product-category/%e1%83%99%e1%83%9d%e1%83%9a%e1%83%94%e1%83%a5%e1%83%aa%e1%83%98%e1%83%94%e1%83%91%e1%83%98/%e1%83%9a%e1%83%90%e1%83%9a%e1%83%90-%e1%83%a9%e1%83%90%e1%83%9c%e1%83%97%e1%83%94%e1%83%91%e1%83%98-%e1%83%93%e1%83%90-%e1%83%a1%e1%83%90%e1%83%a4%e1%83%a3%e1%83%9a%e1%83%94%e1%83%94%e1%83%91/"
+   },
+   {
+    "id": 201,
+    "name": "ლალა ნაკრები",
+    "slug": "%e1%83%9a%e1%83%90%e1%83%9a%e1%83%90-%e1%83%9c%e1%83%90%e1%83%99%e1%83%a0%e1%83%94%e1%83%91%e1%83%98",
+    "link": "https://cosmo.com.ge/product-category/%e1%83%99%e1%83%9d%e1%83%9a%e1%83%94%e1%83%a5%e1%83%aa%e1%83%98%e1%83%94%e1%83%91%e1%83%98/%e1%83%9a%e1%83%90%e1%83%9a%e1%83%90-%e1%83%a9%e1%83%90%e1%83%9c%e1%83%97%e1%83%94%e1%83%91%e1%83%98-%e1%83%93%e1%83%90-%e1%83%a1%e1%83%90%e1%83%a4%e1%83%a3%e1%83%9a%e1%83%94%e1%83%94%e1%83%91/%e1%83%9a%e1%83%90%e1%83%9a%e1%83%90-%e1%83%9c%e1%83%90%e1%83%99%e1%83%a0%e1%83%94%e1%83%91%e1%83%98/"
+   },
+   {
+    "id": 256,
+    "name": "ლალა ნაკრები ყუთით",
+    "slug": "%e1%83%9a%e1%83%90%e1%83%9a%e1%83%90-%e1%83%9c%e1%83%90%e1%83%99%e1%83%a0%e1%83%94%e1%83%91%e1%83%98-%e1%83%a7%e1%83%a3%e1%83%97%e1%83%98%e1%83%97",
+    "link": "https://cosmo.com.ge/product-category/%e1%83%99%e1%83%9d%e1%83%9a%e1%83%94%e1%83%a5%e1%83%aa%e1%83%98%e1%83%94%e1%83%91%e1%83%98/%e1%83%9a%e1%83%90%e1%83%9a%e1%83%90-%e1%83%a9%e1%83%90%e1%83%9c%e1%83%97%e1%83%94%e1%83%91%e1%83%98-%e1%83%93%e1%83%90-%e1%83%a1%e1%83%90%e1%83%a4%e1%83%a3%e1%83%9a%e1%83%94%e1%83%94%e1%83%91/%e1%83%9a%e1%83%90%e1%83%9a%e1%83%90-%e1%83%9c%e1%83%90%e1%83%99%e1%83%a0%e1%83%94%e1%83%91%e1%83%98/%e1%83%9a%e1%83%90%e1%83%9a%e1%83%90-%e1%83%9c%e1%83%90%e1%83%99%e1%83%a0%e1%83%94%e1%83%91%e1%83%98-%e1%83%a7%e1%83%a3%e1%83%97%e1%83%98%e1%83%97/"
+   },
+   {
+    "id": 64,
+    "name": "მაღაზია",
+    "slug": "%e1%83%9b%e1%83%90%e1%83%a6%e1%83%90%e1%83%96%e1%83%98%e1%83%90",
+    "link": "https://cosmo.com.ge/product-category/%e1%83%9b%e1%83%90%e1%83%a6%e1%83%90%e1%83%96%e1%83%98%e1%83%90/"
+   },
+   {
+    "id": 218,
+    "name": "მოხატული ლალა ჩანთები და საფულეები",
+    "slug": "%e1%83%9b%e1%83%9d%e1%83%ae%e1%83%90%e1%83%a2%e1%83%a3%e1%83%9a%e1%83%98-%e1%83%9a%e1%83%90%e1%83%9a%e1%83%90-%e1%83%a9%e1%83%90%e1%83%9c%e1%83%97%e1%83%94%e1%83%91%e1%83%98-%e1%83%93%e1%83%90",
+    "link": "https://cosmo.com.ge/product-category/%e1%83%99%e1%83%9d%e1%83%9a%e1%83%94%e1%83%a5%e1%83%aa%e1%83%98%e1%83%94%e1%83%91%e1%83%98/%e1%83%9a%e1%83%90%e1%83%9a%e1%83%90-%e1%83%a9%e1%83%90%e1%83%9c%e1%83%97%e1%83%94%e1%83%91%e1%83%98-%e1%83%93%e1%83%90-%e1%83%a1%e1%83%90%e1%83%a4%e1%83%a3%e1%83%9a%e1%83%94%e1%83%94%e1%83%91/%e1%83%9b%e1%83%9d%e1%83%ae%e1%83%90%e1%83%a2%e1%83%a3%e1%83%9a%e1%83%98-%e1%83%9a%e1%83%90%e1%83%9a%e1%83%90-%e1%83%a9%e1%83%90%e1%83%9c%e1%83%97%e1%83%94%e1%83%91%e1%83%98-%e1%83%93%e1%83%90/"
+   },
+   {
+    "id": 187,
+    "name": "ტყავი",
+    "slug": "%e1%83%9c%e1%83%90%e1%83%99%e1%83%a0%e1%83%94%e1%83%91%e1%83%98-%e1%83%a5%e1%83%90%e1%83%9a%e1%83%98%e1%83%a1-%e1%83%a2%e1%83%a7%e1%83%90%e1%83%95%e1%83%98",
+    "link": "https://cosmo.com.ge/product-category/%e1%83%a1%e1%83%90%e1%83%a1%e1%83%90%e1%83%a9%e1%83%a3%e1%83%a5%e1%83%a0%e1%83%94-%e1%83%9c%e1%83%90%e1%83%99%e1%83%a0%e1%83%94%e1%83%91%e1%83%94%e1%83%91%e1%83%98/%e1%83%9c%e1%83%90%e1%83%99%e1%83%a0%e1%83%94%e1%83%91%e1%83%98-%e1%83%a5%e1%83%90%e1%83%9a%e1%83%98%e1%83%a1/%e1%83%9c%e1%83%90%e1%83%99%e1%83%a0%e1%83%94%e1%83%91%e1%83%98-%e1%83%a5%e1%83%90%e1%83%9a%e1%83%98%e1%83%a1-%e1%83%a2%e1%83%a7%e1%83%90%e1%83%95%e1%83%98/"
+   },
+   {
+    "id": 111,
+    "name": "ქალის ნაკრები",
+    "slug": "%e1%83%9c%e1%83%90%e1%83%99%e1%83%a0%e1%83%94%e1%83%91%e1%83%98-%e1%83%a5%e1%83%90%e1%83%9a%e1%83%98%e1%83%a1",
+    "link": "https://cosmo.com.ge/product-category/%e1%83%a1%e1%83%90%e1%83%a1%e1%83%90%e1%83%a9%e1%83%a3%e1%83%a5%e1%83%a0%e1%83%94-%e1%83%9c%e1%83%90%e1%83%99%e1%83%a0%e1%83%94%e1%83%91%e1%83%94%e1%83%91%e1%83%98/%e1%83%9c%e1%83%90%e1%83%99%e1%83%a0%e1%83%94%e1%83%91%e1%83%98-%e1%83%a5%e1%83%90%e1%83%9a%e1%83%98%e1%83%a1/"
+   },
+   {
+    "id": 56,
+    "name": "ქალის საჩუქარი",
+    "slug": "gift-for-woman",
+    "link": "https://cosmo.com.ge/product-category/gift-for-woman/"
+   },
+   {
+    "id": 212,
+    "name": "შეთავაზებები",
+    "slug": "sales",
+    "link": "https://cosmo.com.ge/product-category/sales/"
+   }
+  ],
+  "tags": [],
+  "brands": [],
+  "attributes": [],
+  "variations": [],
+  "grouped_products": [],
+  "has_options": false,
+  "is_purchasable": true,
+  "is_in_stock": true,
+  "is_on_backorder": false,
+  "low_stock_remaining": null,
+  "stock_availability": {
+   "text": "",
+   "class": "in-stock"
+  },
+  "sold_individually": false,
+  "weight": "",
+  "dimensions": {
+   "length": "",
+   "width": "",
+   "height": ""
+  },
+  "formatted_weight": "არ არის",
+  "formatted_dimensions": "არ არის",
+  "is_password_protected": false
+ },
+ {
+  "id": 8241,
+  "name": "აბრეშუმის შარფი — ქართველი ქალები",
+  "slug": "%e1%83%a8%e1%83%90%e1%83%a0%e1%83%a4%e1%83%98-%e1%83%a5%e1%83%90%e1%83%a0%e1%83%97%e1%83%95%e1%83%94%e1%83%9a%e1%83%98-%e1%83%a5%e1%83%90%e1%83%9a%e1%83%94%e1%83%91%e1%83%98",
+  "parent": 0,
+  "type": "variable",
+  "variation": "",
+  "permalink": "https://cosmo.com.ge/%e1%83%a8%e1%83%90%e1%83%a0%e1%83%a4%e1%83%98-%e1%83%a5%e1%83%90%e1%83%a0%e1%83%97%e1%83%95%e1%83%94%e1%83%9a%e1%83%98-%e1%83%a5%e1%83%90%e1%83%9a%e1%83%94%e1%83%91%e1%83%98/",
+  "sku": "",
+  "on_sale": false,
+  "prices": {
+   "price": "4900",
+   "regular_price": "4900",
+   "sale_price": "4900",
+   "price_range": {
+    "min_amount": "4900",
+    "max_amount": "7900"
+   },
+   "currency_code": "GEL",
+   "currency_symbol": "₾",
+   "currency_minor_unit": 2,
+   "currency_decimal_separator": ",",
+   "currency_thousand_separator": "",
+   "currency_prefix": "",
+   "currency_suffix": " ₾"
+  },
+  "categories": [
+   {
+    "id": 55,
+    "name": "შარფები",
+    "slug": "%e1%83%a8%e1%83%90%e1%83%a0%e1%83%a4%e1%83%94%e1%83%91%e1%83%98",
+    "link": "https://cosmo.com.ge/product-category/%e1%83%a8%e1%83%90%e1%83%a0%e1%83%a4%e1%83%94%e1%83%91%e1%83%98/"
+   },
+   {
+    "id": 64,
+    "name": "მაღაზია",
+    "slug": "%e1%83%9b%e1%83%90%e1%83%a6%e1%83%90%e1%83%96%e1%83%98%e1%83%90",
+    "link": "https://cosmo.com.ge/product-category/%e1%83%9b%e1%83%90%e1%83%a6%e1%83%90%e1%83%96%e1%83%98%e1%83%90/"
+   },
+   {
+    "id": 60,
+    "name": "სხვადასხვა",
+    "slug": "%e1%83%a1%e1%83%ae%e1%83%95%e1%83%90%e1%83%93%e1%83%90%e1%83%a1%e1%83%ae%e1%83%95%e1%83%90",
+    "link": "https://cosmo.com.ge/product-category/%e1%83%a1%e1%83%ae%e1%83%95%e1%83%90%e1%83%93%e1%83%90%e1%83%a1%e1%83%ae%e1%83%95%e1%83%90/"
+   },
+   {
+    "id": 56,
+    "name": "ქალის საჩუქარი",
+    "slug": "gift-for-woman",
+    "link": "https://cosmo.com.ge/product-category/gift-for-woman/"
+   },
+   {
+    "id": 212,
+    "name": "შეთავაზებები",
+    "slug": "sales",
+    "link": "https://cosmo.com.ge/product-category/sales/"
+   }
+  ],
+  "tags": [],
+  "brands": [],
+  "attributes": [
+   {
+    "id": 2,
+    "name": "ზომა",
+    "taxonomy": "pa_size",
+    "has_variations": true,
+    "terms": [
+     {
+      "id": 190,
+      "name": "50/50 სმ",
+      "slug": "50-50-%e1%83%a1%e1%83%9b"
+     },
+     {
+      "id": 191,
+      "name": "70/70 სმ",
+      "slug": "70-70-%e1%83%a1%e1%83%9b"
+     },
+     {
+      "id": 204,
+      "name": "90/90 სმ",
+      "slug": "90-90-%e1%83%a1%e1%83%9b"
+     }
+    ]
+   }
+  ],
+  "variations": [
+   {
+    "id": 8242,
+    "attributes": [
+     {
+      "name": "ზომა",
+      "value": "50-50-%e1%83%a1%e1%83%9b"
+     }
+    ]
+   },
+   {
+    "id": 8243,
+    "attributes": [
+     {
+      "name": "ზომა",
+      "value": "70-70-%e1%83%a1%e1%83%9b"
+     }
+    ]
+   },
+   {
+    "id": 8244,
+    "attributes": [
+     {
+      "name": "ზომა",
+      "value": "90-90-%e1%83%a1%e1%83%9b"
+     }
+    ]
+   }
+  ],
+  "grouped_products": [],
+  "has_options": true,
+  "is_purchasable": true,
+  "is_in_stock": true,
+  "is_on_backorder": false,
+  "low_stock_remaining": null,
+  "stock_availability": {
+   "text": "",
+   "class": "in-stock"
+  },
+  "sold_individually": false,
+  "weight": "",
+  "dimensions": {
+   "length": "",
+   "width": "",
+   "height": ""
+  },
+  "formatted_weight": "არ არის",
+  "formatted_dimensions": "არ არის",
+  "is_password_protected": false
+ },
+ {
+  "id": 10940,
+  "name": "ხელნაკეთი საფულე ტყავის &#8211; მუქი ყავისფერი",
+  "slug": "%e1%83%ae%e1%83%94%e1%83%9a%e1%83%9c%e1%83%90%e1%83%99%e1%83%94%e1%83%97%e1%83%98-%e1%83%a1%e1%83%90%e1%83%a4%e1%83%a3%e1%83%9a%e1%83%94-%e1%83%a2%e1%83%a7%e1%83%90%e1%83%95%e1%83%98%e1%83%a1-4",
+  "parent": 0,
+  "type": "simple",
+  "variation": "",
+  "permalink": "https://cosmo.com.ge/%e1%83%ae%e1%83%94%e1%83%9a%e1%83%9c%e1%83%90%e1%83%99%e1%83%94%e1%83%97%e1%83%98-%e1%83%a1%e1%83%90%e1%83%a4%e1%83%a3%e1%83%9a%e1%83%94-%e1%83%a2%e1%83%a7%e1%83%90%e1%83%95%e1%83%98%e1%83%a1-4/",
+  "sku": "",
+  "on_sale": false,
+  "prices": {
+   "price": "11900",
+   "regular_price": "11900",
+   "sale_price": "11900",
+   "price_range": null,
+   "currency_code": "GEL",
+   "currency_symbol": "₾",
+   "currency_minor_unit": 2,
+   "currency_decimal_separator": ",",
+   "currency_thousand_separator": "",
+   "currency_prefix": "",
+   "currency_suffix": " ₾"
+  },
+  "categories": [
+   {
+    "id": 53,
+    "name": "საფულეები",
+    "slug": "%e1%83%a1%e1%83%90%e1%83%a4%e1%83%a3%e1%83%9a%e1%83%94%e1%83%94%e1%83%91%e1%83%98",
+    "link": "https://cosmo.com.ge/product-category/%e1%83%a1%e1%83%90%e1%83%a4%e1%83%a3%e1%83%9a%e1%83%94%e1%83%94%e1%83%91%e1%83%98/"
+   },
+   {
+    "id": 71,
+    "name": "კაცის საფულეები",
+    "slug": "%e1%83%a1%e1%83%90%e1%83%a4%e1%83%a3%e1%83%9a%e1%83%94-%e1%83%99%e1%83%90%e1%83%aa%e1%83%98%e1%83%a1",
+    "link": "https://cosmo.com.ge/product-category/%e1%83%a1%e1%83%90%e1%83%a4%e1%83%a3%e1%83%9a%e1%83%94%e1%83%94%e1%83%91%e1%83%98/%e1%83%a1%e1%83%90%e1%83%a4%e1%83%a3%e1%83%9a%e1%83%94-%e1%83%99%e1%83%90%e1%83%aa%e1%83%98%e1%83%a1/"
+   },
+   {
+    "id": 57,
+    "name": "კაცის საჩუქარი",
+    "slug": "gift-for-man",
+    "link": "https://cosmo.com.ge/product-category/gift-for-man/"
+   },
+   {
+    "id": 64,
+    "name": "მაღაზია",
+    "slug": "%e1%83%9b%e1%83%90%e1%83%a6%e1%83%90%e1%83%96%e1%83%98%e1%83%90",
+    "link": "https://cosmo.com.ge/product-category/%e1%83%9b%e1%83%90%e1%83%a6%e1%83%90%e1%83%96%e1%83%98%e1%83%90/"
+   },
+   {
+    "id": 193,
+    "name": "პერსონალიზაცია",
+    "slug": "%e1%83%9e%e1%83%94%e1%83%a0%e1%83%a1%e1%83%9d%e1%83%9c%e1%83%90%e1%83%9a%e1%83%98%e1%83%96%e1%83%90%e1%83%aa%e1%83%98%e1%83%90",
+    "link": "https://cosmo.com.ge/product-category/%e1%83%9e%e1%83%94%e1%83%a0%e1%83%a1%e1%83%9d%e1%83%9c%e1%83%90%e1%83%9a%e1%83%98%e1%83%96%e1%83%90%e1%83%aa%e1%83%98%e1%83%90/"
+   },
+   {
+    "id": 99,
+    "name": "ქალის საფულეები",
+    "slug": "%e1%83%a1%e1%83%90%e1%83%a4%e1%83%a3%e1%83%9a%e1%83%94-%e1%83%a5%e1%83%90%e1%83%9a%e1%83%98%e1%83%a1",
+    "link": "https://cosmo.com.ge/product-category/%e1%83%a1%e1%83%90%e1%83%a4%e1%83%a3%e1%83%9a%e1%83%94%e1%83%94%e1%83%91%e1%83%98/%e1%83%a1%e1%83%90%e1%83%a4%e1%83%a3%e1%83%9a%e1%83%94-%e1%83%a5%e1%83%90%e1%83%9a%e1%83%98%e1%83%a1/"
+   }
+  ],
+  "tags": [
+   {
+    "id": 194,
+    "name": "გრავირება",
+    "slug": "%e1%83%92%e1%83%a0%e1%83%90%e1%83%95%e1%83%98%e1%83%a0%e1%83%94%e1%83%91%e1%83%90",
+    "link": "https://cosmo.com.ge/product-tag/%e1%83%92%e1%83%a0%e1%83%90%e1%83%95%e1%83%98%e1%83%a0%e1%83%94%e1%83%91%e1%83%90/"
+   }
+  ],
+  "brands": [],
+  "attributes": [],
+  "variations": [],
+  "grouped_products": [],
+  "has_options": false,
+  "is_purchasable": true,
+  "is_in_stock": true,
+  "is_on_backorder": false,
+  "low_stock_remaining": null,
+  "stock_availability": {
+   "text": "",
+   "class": "in-stock"
+  },
+  "sold_individually": false,
+  "weight": "",
+  "dimensions": {
+   "length": "",
+   "width": "",
+   "height": ""
+  },
+  "formatted_weight": "არ არის",
+  "formatted_dimensions": "არ არის",
+  "is_password_protected": false
+ }
+]

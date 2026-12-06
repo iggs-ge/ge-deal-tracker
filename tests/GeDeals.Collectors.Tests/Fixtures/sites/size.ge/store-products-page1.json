@@ -1,0 +1,421 @@
+[
+ {
+  "id": 20457,
+  "name": "New balance 1300JP3",
+  "slug": "new-balance-1300jp3",
+  "parent": 0,
+  "type": "variable",
+  "variation": "",
+  "permalink": "https://size.ge/ka/product/new-balance-1300jp3/",
+  "sku": "NB30",
+  "on_sale": true,
+  "prices": {
+   "price": "7000",
+   "regular_price": "15000",
+   "sale_price": "7000",
+   "price_range": null,
+   "currency_code": "GEL",
+   "currency_symbol": "₾",
+   "currency_minor_unit": 2,
+   "currency_decimal_separator": ",",
+   "currency_thousand_separator": "",
+   "currency_prefix": "",
+   "currency_suffix": " ₾"
+  },
+  "categories": [
+   {
+    "id": 436,
+    "name": "კაცის ფეხსაცმელი",
+    "slug": "men-shoes",
+    "link": "https://size.ge/ka/product-category/sneakers/men-shoes/"
+   },
+   {
+    "id": 435,
+    "name": "ქალის ფეხსაცმელი",
+    "slug": "women-shoes",
+    "link": "https://size.ge/ka/product-category/sneakers/women-shoes/"
+   }
+  ],
+  "tags": [],
+  "brands": [
+   {
+    "id": 342,
+    "name": "New Balance",
+    "slug": "new-balance",
+    "link": "https://size.ge/ka/brand/new-balance/"
+   }
+  ],
+  "attributes": [
+   {
+    "id": 5,
+    "name": "Size",
+    "taxonomy": "pa_size",
+    "has_variations": true,
+    "terms": [
+     {
+      "id": 134,
+      "name": "41",
+      "slug": "41"
+     },
+     {
+      "id": 135,
+      "name": "42",
+      "slug": "42"
+     },
+     {
+      "id": 136,
+      "name": "43",
+      "slug": "43"
+     },
+     {
+      "id": 137,
+      "name": "44",
+      "slug": "44"
+     },
+     {
+      "id": 138,
+      "name": "45",
+      "slug": "45"
+     }
+    ]
+   }
+  ],
+  "variations": [
+   {
+    "id": 20458,
+    "attributes": [
+     {
+      "name": "Size",
+      "value": "41"
+     }
+    ]
+   },
+   {
+    "id": 20459,
+    "attributes": [
+     {
+      "name": "Size",
+      "value": "42"
+     }
+    ]
+   },
+   {
+    "id": 20460,
+    "attributes": [
+     {
+      "name": "Size",
+      "value": "43"
+     }
+    ]
+   },
+   {
+    "id": 20461,
+    "attributes": [
+     {
+      "name": "Size",
+      "value": "44"
+     }
+    ]
+   },
+   {
+    "id": 20462,
+    "attributes": [
+     {
+      "name": "Size",
+      "value": "45"
+     }
+    ]
+   }
+  ],
+  "grouped_products": [],
+  "has_options": true,
+  "is_purchasable": true,
+  "is_in_stock": true,
+  "is_on_backorder": false,
+  "low_stock_remaining": null,
+  "stock_availability": {
+   "text": "",
+   "class": "in-stock"
+  },
+  "sold_individually": false,
+  "weight": "",
+  "dimensions": {
+   "length": "",
+   "width": "",
+   "height": ""
+  },
+  "formatted_weight": "არ არის",
+  "formatted_dimensions": "არ არის",
+  "is_password_protected": false
+ },
+ {
+  "id": 20450,
+  "name": "New balance 990",
+  "slug": "new-balance-990",
+  "parent": 0,
+  "type": "variable",
+  "variation": "",
+  "permalink": "https://size.ge/ka/product/new-balance-990/",
+  "sku": "NB29",
+  "on_sale": true,
+  "prices": {
+   "price": "7000",
+   "regular_price": "14000",
+   "sale_price": "7000",
+   "price_range": null,
+   "currency_code": "GEL",
+   "currency_symbol": "₾",
+   "currency_minor_unit": 2,
+   "currency_decimal_separator": ",",
+   "currency_thousand_separator": "",
+   "currency_prefix": "",
+   "currency_suffix": " ₾"
+  },
+  "categories": [
+   {
+    "id": 436,
+    "name": "კაცის ფეხსაცმელი",
+    "slug": "men-shoes",
+    "link": "https://size.ge/ka/product-category/sneakers/men-shoes/"
+   },
+   {
+    "id": 435,
+    "name": "ქალის ფეხსაცმელი",
+    "slug": "women-shoes",
+    "link": "https://size.ge/ka/product-category/sneakers/women-shoes/"
+   }
+  ],
+  "tags": [],
+  "brands": [
+   {
+    "id": 342,
+    "name": "New Balance",
+    "slug": "new-balance",
+    "link": "https://size.ge/ka/brand/new-balance/"
+   }
+  ],
+  "attributes": [
+   {
+    "id": 5,
+    "name": "Size",
+    "taxonomy": "pa_size",
+    "has_variations": true,
+    "terms": [
+     {
+      "id": 129,
+      "name": "36",
+      "slug": "36"
+     },
+     {
+      "id": 130,
+      "name": "37",
+      "slug": "37"
+     },
+     {
+      "id": 131,
+      "name": "38",
+      "slug": "38"
+     },
+     {
+      "id": 132,
+      "name": "39",
+      "slug": "39"
+     }
+    ]
+   }
+  ],
+  "variations": [
+   {
+    "id": 20451,
+    "attributes": [
+     {
+      "name": "Size",
+      "value": "36"
+     }
+    ]
+   },
+   {
+    "id": 20452,
+    "attributes": [
+     {
+      "name": "Size",
+      "value": "37"
+     }
+    ]
+   },
+   {
+    "id": 20453,
+    "attributes": [
+     {
+      "name": "Size",
+      "value": "38"
+     }
+    ]
+   },
+   {
+    "id": 20454,
+    "attributes": [
+     {
+      "name": "Size",
+      "value": "39"
+     }
+    ]
+   }
+  ],
+  "grouped_products": [],
+  "has_options": true,
+  "is_purchasable": true,
+  "is_in_stock": true,
+  "is_on_backorder": false,
+  "low_stock_remaining": null,
+  "stock_availability": {
+   "text": "",
+   "class": "in-stock"
+  },
+  "sold_individually": false,
+  "weight": "",
+  "dimensions": {
+   "length": "",
+   "width": "",
+   "height": ""
+  },
+  "formatted_weight": "არ არის",
+  "formatted_dimensions": "არ არის",
+  "is_password_protected": false
+ },
+ {
+  "id": 20443,
+  "name": "New balance 9060",
+  "slug": "new-balance-9060",
+  "parent": 0,
+  "type": "variable",
+  "variation": "",
+  "permalink": "https://size.ge/ka/product/new-balance-9060/",
+  "sku": "NB28",
+  "on_sale": true,
+  "prices": {
+   "price": "7000",
+   "regular_price": "15000",
+   "sale_price": "7000",
+   "price_range": null,
+   "currency_code": "GEL",
+   "currency_symbol": "₾",
+   "currency_minor_unit": 2,
+   "currency_decimal_separator": ",",
+   "currency_thousand_separator": "",
+   "currency_prefix": "",
+   "currency_suffix": " ₾"
+  },
+  "categories": [
+   {
+    "id": 436,
+    "name": "კაცის ფეხსაცმელი",
+    "slug": "men-shoes",
+    "link": "https://size.ge/ka/product-category/sneakers/men-shoes/"
+   },
+   {
+    "id": 435,
+    "name": "ქალის ფეხსაცმელი",
+    "slug": "women-shoes",
+    "link": "https://size.ge/ka/product-category/sneakers/women-shoes/"
+   }
+  ],
+  "tags": [],
+  "brands": [
+   {
+    "id": 342,
+    "name": "New Balance",
+    "slug": "new-balance",
+    "link": "https://size.ge/ka/brand/new-balance/"
+   }
+  ],
+  "attributes": [
+   {
+    "id": 5,
+    "name": "Size",
+    "taxonomy": "pa_size",
+    "has_variations": true,
+    "terms": [
+     {
+      "id": 129,
+      "name": "36",
+      "slug": "36"
+     },
+     {
+      "id": 130,
+      "name": "37",
+      "slug": "37"
+     },
+     {
+      "id": 132,
+      "name": "39",
+      "slug": "39"
+     },
+     {
+      "id": 134,
+      "name": "41",
+      "slug": "41"
+     }
+    ]
+   }
+  ],
+  "variations": [
+   {
+    "id": 20444,
+    "attributes": [
+     {
+      "name": "Size",
+      "value": "36"
+     }
+    ]
+   },
+   {
+    "id": 20445,
+    "attributes": [
+     {
+      "name": "Size",
+      "value": "37"
+     }
+    ]
+   },
+   {
+    "id": 20446,
+    "attributes": [
+     {
+      "name": "Size",
+      "value": "39"
+     }
+    ]
+   },
+   {
+    "id": 20447,
+    "attributes": [
+     {
+      "name": "Size",
+      "value": "41"
+     }
+    ]
+   }
+  ],
+  "grouped_products": [],
+  "has_options": true,
+  "is_purchasable": true,
+  "is_in_stock": true,
+  "is_on_backorder": false,
+  "low_stock_remaining": null,
+  "stock_availability": {
+   "text": "",
+   "class": "in-stock"
+  },
+  "sold_individually": false,
+  "weight": "",
+  "dimensions": {
+   "length": "",
+   "width": "",
+   "height": ""
+  },
+  "formatted_weight": "არ არის",
+  "formatted_dimensions": "არ არის",
+  "is_password_protected": false
+ }
+]

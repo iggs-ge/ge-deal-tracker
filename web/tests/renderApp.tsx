@@ -6,7 +6,6 @@ import { createMock, type Scenario } from '../dev/mock'
 import { createQueryClient } from '../src/api/queryClient'
 import { App } from '../src/App'
 import { ToastProvider } from '../src/components/toast'
-import { I18nProvider, type Lang } from '../src/i18n'
 
 export interface Call {
   method: string
@@ -15,14 +14,13 @@ export interface Call {
 }
 
 /** They are sent with a body, but only ask something. */
-const QUESTIONS = /\/(products\/view|live-checks\/estimate|listings\/\d+\/plan)$/
+const QUESTIONS = /\/(products\/view|shops\/targets\/preview|resell\/calculate|live-checks\/estimate|listings\/\d+\/plan)$/
 
 /**
  * The real app at an address, with the mock behind fetch. Returns the calls that changed something.
  * "adapt" changes an answer of the mock before the app gets it.
  */
-export function renderApp(path: string, scenario: Scenario = 'full', lang: Lang = 'en', adapt: (url: string, answer: unknown) => void = () => {}) {
-  localStorage.setItem('lang', lang)
+export function renderApp(path: string, scenario: Scenario = 'full', adapt: (url: string, answer: unknown) => void = () => {}) {
   const mock = createMock(scenario)
   const changes: Call[] = []
   vi.stubGlobal('fetch', async (url: string, init: RequestInit = {}) => {
@@ -37,13 +35,11 @@ export function renderApp(path: string, scenario: Scenario = 'full', lang: Lang 
   client.setDefaultOptions({ queries: { ...client.getDefaultOptions().queries, retry: false } })
   const { unmount } = render(
     <QueryClientProvider client={client}>
-      <I18nProvider>
-        <ToastProvider>
-          <MemoryRouter initialEntries={[path]}>
-            <App />
-          </MemoryRouter>
-        </ToastProvider>
-      </I18nProvider>
+      <ToastProvider>
+        <MemoryRouter initialEntries={[path]}>
+          <App />
+        </MemoryRouter>
+      </ToastProvider>
     </QueryClientProvider>,
   )
   return { changes, unmount }

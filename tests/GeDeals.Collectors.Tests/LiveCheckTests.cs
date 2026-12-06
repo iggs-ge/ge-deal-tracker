@@ -175,6 +175,27 @@ public class LiveCheckTests(TestDatabase database) : IClassFixture<TestDatabase>
         Assert.Equal((status, problem), (check.Status, check.Problem));
     }
 
+    [Theory]
+    [InlineData(0)]
+    [InlineData(1)]
+    public async Task When_the_app_closes_during_a_check_it_says_so(int goodPages)
+    {
+        await using var harness = await CreateAsync(database);
+        var id = await StartAsync(harness, Toyota);
+        using var closing = new CancellationTokenSource();
+        harness.Answer = r =>
+        {
+            if (PageOf(r) > goodPages)
+                closing.Cancel();
+            closing.Token.ThrowIfCancellationRequested();
+            return Ok(CarPage(PageOf(r), 50, 500, new Car(PageOf(r))));
+        };
+        await Assert.ThrowsAnyAsync<OperationCanceledException>(() => harness.UseAsync<ILiveCheckService, CollectionResult>(s => s.RunAsync(id, closing.Token)));
+        await using var db = harness.Db();
+        var check = await db.LiveChecks.SingleAsync(c => c.Id == id);
+        Assert.Equal((LiveCheckStatus.Failed, "appClosed", goodPages), (check.Status, check.Problem, check.PagesRead));
+    }
+
     [Fact]
     public async Task A_site_that_asks_to_slow_down_is_named_so()
     {

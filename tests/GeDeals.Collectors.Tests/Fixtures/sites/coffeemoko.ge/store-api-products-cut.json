@@ -1,0 +1,347 @@
+[
+ {
+  "id": 17904,
+  "name": "Moko Beans &#8211; Brazil &#038; Indonesia 1000g.",
+  "slug": "moko-beans-brazil-indonesia-1000g",
+  "type": "simple",
+  "permalink": "https://coffeemoko.ge/en/product/moko-beans-brazil-indonesia-1000g/",
+  "sku": "",
+  "on_sale": false,
+  "prices": {
+   "price": "850",
+   "regular_price": "850",
+   "sale_price": "850",
+   "price_range": null,
+   "currency_code": "GEL",
+   "currency_symbol": "₾",
+   "currency_minor_unit": 1,
+   "currency_decimal_separator": ".",
+   "currency_thousand_separator": ",",
+   "currency_prefix": "₾",
+   "currency_suffix": ""
+  },
+  "categories": [
+   {
+    "id": 105,
+    "name": "Beans",
+    "slug": "beans"
+   }
+  ],
+  "brands": [],
+  "attributes": [],
+  "variations": [],
+  "is_in_stock": true,
+  "stock_availability": {
+   "text": "",
+   "class": "in-stock"
+  }
+ },
+ {
+  "id": 13321,
+  "name": "Eureka Disko Automatic Tamper",
+  "slug": "eureka-disko-automatic-tamper",
+  "type": "simple",
+  "permalink": "https://coffeemoko.ge/en/product/eureka-disko-automatic-tamper/",
+  "sku": "",
+  "on_sale": false,
+  "prices": {
+   "price": "22000",
+   "regular_price": "22000",
+   "sale_price": "22000",
+   "price_range": null,
+   "currency_code": "GEL",
+   "currency_symbol": "₾",
+   "currency_minor_unit": 1,
+   "currency_decimal_separator": ".",
+   "currency_thousand_separator": ",",
+   "currency_prefix": "₾",
+   "currency_suffix": ""
+  },
+  "categories": [
+   {
+    "id": 129,
+    "name": "Grinders",
+    "slug": "coffee-grinders"
+   }
+  ],
+  "brands": [
+   {
+    "id": 134,
+    "name": "Eureka",
+    "slug": "eureka",
+    "link": "https://coffeemoko.ge/en/product-brand/eureka/"
+   }
+  ],
+  "attributes": [],
+  "variations": [],
+  "is_in_stock": true,
+  "stock_availability": {
+   "text": "",
+   "class": "in-stock"
+  }
+ },
+ {
+  "id": 13319,
+  "name": "Eureka Atom W 75",
+  "slug": "eureka-atom-w-75",
+  "type": "simple",
+  "permalink": "https://coffeemoko.ge/en/product/eureka-atom-w-75/",
+  "sku": "",
+  "on_sale": false,
+  "prices": {
+   "price": "55000",
+   "regular_price": "55000",
+   "sale_price": "55000",
+   "price_range": null,
+   "currency_code": "GEL",
+   "currency_symbol": "₾",
+   "currency_minor_unit": 1,
+   "currency_decimal_separator": ".",
+   "currency_thousand_separator": ",",
+   "currency_prefix": "₾",
+   "currency_suffix": ""
+  },
+  "categories": [
+   {
+    "id": 129,
+    "name": "Grinders",
+    "slug": "coffee-grinders"
+   }
+  ],
+  "brands": [
+   {
+    "id": 134,
+    "name": "Eureka",
+    "slug": "eureka",
+    "link": "https://coffeemoko.ge/en/product-brand/eureka/"
+   }
+  ],
+  "attributes": [],
+  "variations": [],
+  "is_in_stock": true,
+  "stock_availability": {
+   "text": "",
+   "class": "in-stock"
+  }
+ },
+ {
+  "id": 13311,
+  "name": "Elektra Barlume",
+  "slug": "elektra-barlume",
+  "type": "simple",
+  "permalink": "https://coffeemoko.ge/en/product/elektra-barlume/",
+  "sku": "",
+  "on_sale": false,
+  "prices": {
+   "price": "220000",
+   "regular_price": "220000",
+   "sale_price": "220000",
+   "price_range": null,
+   "currency_code": "GEL",
+   "currency_symbol": "₾",
+   "currency_minor_unit": 1,
+   "currency_decimal_separator": ".",
+   "currency_thousand_separator": ",",
+   "currency_prefix": "₾",
+   "currency_suffix": ""
+  },
+  "categories": [
+   {
+    "id": 161,
+    "name": "Coffee Machine",
+    "slug": "coffee-machine"
+   }
+  ],
+  "brands": [
+   {
+    "id": 160,
+    "name": "Elektra",
+    "slug": "elektra",
+    "link": "https://coffeemoko.ge/en/product-brand/elektra/"
+   }
+  ],
+  "attributes": [],
+  "variations": [],
+  "is_in_stock": true,
+  "stock_availability": {
+   "text": "",
+   "class": "in-stock"
+  }
+ },
+ {
+  "id": 13299,
+  "name": "Elektra Evok",
+  "slug": "elektra-evok",
+  "type": "simple",
+  "permalink": "https://coffeemoko.ge/en/product/elektra-evok/",
+  "sku": "",
+  "on_sale": false,
+  "prices": {
+   "price": "200000",
+   "regular_price": "200000",
+   "sale_price": "200000",
+   "price_range": null,
+   "currency_code": "GEL",
+   "currency_symbol": "₾",
+   "currency_minor_unit": 1,
+   "currency_decimal_separator": ".",
+   "currency_thousand_separator": ",",
+   "currency_prefix": "₾",
+   "currency_suffix": ""
+  },
+  "categories": [
+   {
+    "id": 161,
+    "name": "Coffee Machine",
+    "slug": "coffee-machine"
+   }
+  ],
+  "brands": [
+   {
+    "id": 160,
+    "name": "Elektra",
+    "slug": "elektra",
+    "link": "https://coffeemoko.ge/en/product-brand/elektra/"
+   }
+  ],
+  "attributes": [],
+  "variations": [],
+  "is_in_stock": true,
+  "stock_availability": {
+   "text": "",
+   "class": "in-stock"
+  }
+ },
+ {
+  "id": 13287,
+  "name": "Elektra Eklipto",
+  "slug": "elektra-eklipto",
+  "type": "simple",
+  "permalink": "https://coffeemoko.ge/en/product/elektra-eklipto/",
+  "sku": "",
+  "on_sale": false,
+  "prices": {
+   "price": "130000",
+   "regular_price": "130000",
+   "sale_price": "130000",
+   "price_range": null,
+   "currency_code": "GEL",
+   "currency_symbol": "₾",
+   "currency_minor_unit": 1,
+   "currency_decimal_separator": ".",
+   "currency_thousand_separator": ",",
+   "currency_prefix": "₾",
+   "currency_suffix": ""
+  },
+  "categories": [
+   {
+    "id": 161,
+    "name": "Coffee Machine",
+    "slug": "coffee-machine"
+   }
+  ],
+  "brands": [
+   {
+    "id": 160,
+    "name": "Elektra",
+    "slug": "elektra",
+    "link": "https://coffeemoko.ge/en/product-brand/elektra/"
+   }
+  ],
+  "attributes": [],
+  "variations": [],
+  "is_in_stock": true,
+  "stock_availability": {
+   "text": "",
+   "class": "in-stock"
+  }
+ },
+ {
+  "id": 12722,
+  "name": "Moko Beans &#8211; Brazil 1000g.",
+  "slug": "moko-beans-brazil-1000g",
+  "type": "simple",
+  "permalink": "https://coffeemoko.ge/en/product/moko-beans-brazil-1000g/",
+  "sku": "BBB2-1-1",
+  "on_sale": false,
+  "prices": {
+   "price": "850",
+   "regular_price": "850",
+   "sale_price": "850",
+   "price_range": null,
+   "currency_code": "GEL",
+   "currency_symbol": "₾",
+   "currency_minor_unit": 1,
+   "currency_decimal_separator": ".",
+   "currency_thousand_separator": ",",
+   "currency_prefix": "₾",
+   "currency_suffix": ""
+  },
+  "categories": [
+   {
+    "id": 105,
+    "name": "Beans",
+    "slug": "beans"
+   }
+  ],
+  "brands": [
+   {
+    "id": 48,
+    "name": "Moko",
+    "slug": "moko",
+    "link": "https://coffeemoko.ge/en/product-brand/moko/"
+   }
+  ],
+  "attributes": [],
+  "variations": [],
+  "is_in_stock": true,
+  "stock_availability": {
+   "text": "",
+   "class": "in-stock"
+  }
+ },
+ {
+  "id": 12719,
+  "name": "Moko Beans &#8211; Oro 1000g.",
+  "slug": "moko-beans-oro-1000g",
+  "type": "simple",
+  "permalink": "https://coffeemoko.ge/en/product/moko-beans-oro-1000g/",
+  "sku": "BCO2-1",
+  "on_sale": false,
+  "prices": {
+   "price": "1000",
+   "regular_price": "1000",
+   "sale_price": "1000",
+   "price_range": null,
+   "currency_code": "GEL",
+   "currency_symbol": "₾",
+   "currency_minor_unit": 1,
+   "currency_decimal_separator": ".",
+   "currency_thousand_separator": ",",
+   "currency_prefix": "₾",
+   "currency_suffix": ""
+  },
+  "categories": [
+   {
+    "id": 105,
+    "name": "Beans",
+    "slug": "beans"
+   }
+  ],
+  "brands": [
+   {
+    "id": 48,
+    "name": "Moko",
+    "slug": "moko",
+    "link": "https://coffeemoko.ge/en/product-brand/moko/"
+   }
+  ],
+  "attributes": [],
+  "variations": [],
+  "is_in_stock": true,
+  "stock_availability": {
+   "text": "",
+   "class": "in-stock"
+  }
+ }
+]

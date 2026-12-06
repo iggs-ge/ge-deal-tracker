@@ -1,0 +1,632 @@
+[
+ {
+  "id": 6041,
+  "name": "Apple MacBook Air 13-inch Retina (2020) A2179",
+  "slug": "apple-macbook-air-13-inch-retina-a2179",
+  "parent": 0,
+  "type": "simple",
+  "variation": "",
+  "permalink": "https://mylaptop.ge/shop/apple-macbook-air-13-inch-retina-a2179/",
+  "sku": "9541",
+  "on_sale": true,
+  "prices": {
+   "price": "99900",
+   "regular_price": "119900",
+   "sale_price": "99900",
+   "price_range": null,
+   "currency_code": "GEL",
+   "currency_symbol": "₾",
+   "currency_minor_unit": 2,
+   "currency_decimal_separator": ",",
+   "currency_thousand_separator": "",
+   "currency_prefix": "",
+   "currency_suffix": " ₾"
+  },
+  "categories": [
+   {
+    "id": 19,
+    "name": "ლეპტოპები",
+    "slug": "laptops",
+    "link": "https://mylaptop.ge/product-category/laptops/"
+   }
+  ],
+  "tags": [],
+  "brands": [],
+  "attributes": [
+   {
+    "id": 3,
+    "name": "ბრენდი",
+    "taxonomy": "pa_brand",
+    "has_variations": false,
+    "terms": [
+     {
+      "id": 221,
+      "name": "APPLE",
+      "slug": "apple"
+     }
+    ]
+   },
+   {
+    "id": 10,
+    "name": "ეკრანის ზომა",
+    "taxonomy": "pa_screen-size",
+    "has_variations": false,
+    "terms": [
+     {
+      "id": 4390,
+      "name": "13.3-inch Retina 2560×1600 IPS, True Tone, 227 PPI",
+      "slug": "13-3-inch-retina-2560x1600-ips-true-tone-227-ppi"
+     }
+    ]
+   },
+   {
+    "id": 8,
+    "name": "პროცესორი",
+    "taxonomy": "pa_processor",
+    "has_variations": false,
+    "terms": [
+     {
+      "id": 4385,
+      "name": "10th Gen Intel Core i5-1030NG7, 4 Core / 8 Thread, 1.1 GHz – 3.5 GHz Turbo, 6 MB Cache",
+      "slug": "10th-gen-intel-core-i5-1030ng7-4-core-8-thread-1-1-ghz-3-5-ghz-turbo-6-mb-cache"
+     }
+    ]
+   },
+   {
+    "id": 9,
+    "name": "ოპერატიული",
+    "taxonomy": "pa_ram-ddr4",
+    "has_variations": false,
+    "terms": [
+     {
+      "id": 2296,
+      "name": "8 GB DDR4",
+      "slug": "8-gb-ddr4"
+     }
+    ]
+   },
+   {
+    "id": 4,
+    "name": "მოცულობა (SSD)",
+    "taxonomy": "pa_capacity",
+    "has_variations": false,
+    "terms": [
+     {
+      "id": 75,
+      "name": "256 GB",
+      "slug": "256-gb"
+     }
+    ]
+   },
+   {
+    "id": 5,
+    "name": "ვიდეო ბარათი",
+    "taxonomy": "pa_gpu",
+    "has_variations": false,
+    "terms": [
+     {
+      "id": 4395,
+      "name": "Intel Iris Plus Graphics — Shared Memory",
+      "slug": "intel-iris-plus-graphics-shared-memory"
+     }
+    ]
+   },
+   {
+    "id": 2,
+    "name": "ბატარეა",
+    "taxonomy": "pa_battery",
+    "has_variations": false,
+    "terms": [
+     {
+      "id": 2821,
+      "name": "50 Wh (კარგი)",
+      "slug": "50-wh-%e1%83%99%e1%83%90%e1%83%a0%e1%83%92%e1%83%98"
+     }
+    ]
+   },
+   {
+    "id": 1,
+    "name": "ადაპტერი",
+    "taxonomy": "pa_adapter",
+    "has_variations": false,
+    "terms": [
+     {
+      "id": 4400,
+      "name": "30 W",
+      "slug": "30-w"
+     }
+    ]
+   },
+   {
+    "id": 7,
+    "name": "ოპერაციული სისტემა",
+    "taxonomy": "pa_operation-system",
+    "has_variations": false,
+    "terms": [
+     {
+      "id": 3795,
+      "name": "macOS",
+      "slug": "macos-2"
+     }
+    ]
+   },
+   {
+    "id": 6,
+    "name": "მდგომარეობა",
+    "taxonomy": "pa_mdgomareoba",
+    "has_variations": false,
+    "terms": [
+     {
+      "id": 2366,
+      "name": "მეორადი",
+      "slug": "%e1%83%9b%e1%83%94%e1%83%9d%e1%83%a0%e1%83%90%e1%83%93%e1%83%98-ka"
+     }
+    ]
+   }
+  ],
+  "variations": [],
+  "grouped_products": [],
+  "has_options": false,
+  "is_purchasable": true,
+  "is_in_stock": true,
+  "is_on_backorder": false,
+  "low_stock_remaining": null,
+  "stock_availability": {
+   "text": "",
+   "class": "in-stock"
+  },
+  "sold_individually": false,
+  "weight": "",
+  "dimensions": {
+   "length": "",
+   "width": "",
+   "height": ""
+  },
+  "formatted_weight": "არ არის",
+  "formatted_dimensions": "არ არის",
+  "is_password_protected": false,
+  "_links": {
+   "self": [
+    {
+     "href": "https://mylaptop.ge/wp-json/wc/store/v1/products/6041",
+     "targetHints": {
+      "allow": [
+       "GET"
+      ]
+     }
+    }
+   ],
+   "collection": [
+    {
+     "href": "https://mylaptop.ge/wp-json/wc/store/v1/products"
+    }
+   ],
+   "related": [
+    {
+     "embeddable": true,
+     "href": "https://mylaptop.ge/wp-json/wc/store/v1/products?related=6041&per_page=10"
+    }
+   ]
+  }
+ },
+ {
+  "id": 6034,
+  "name": "Apple MacBook Pro 15-inch (2018) A1990",
+  "slug": "apple-macbook-pro-15-inch-a1990",
+  "parent": 0,
+  "type": "simple",
+  "variation": "",
+  "permalink": "https://mylaptop.ge/shop/apple-macbook-pro-15-inch-a1990/",
+  "sku": "9540",
+  "on_sale": false,
+  "prices": {
+   "price": "129900",
+   "regular_price": "129900",
+   "sale_price": "129900",
+   "price_range": null,
+   "currency_code": "GEL",
+   "currency_symbol": "₾",
+   "currency_minor_unit": 2,
+   "currency_decimal_separator": ",",
+   "currency_thousand_separator": "",
+   "currency_prefix": "",
+   "currency_suffix": " ₾"
+  },
+  "categories": [
+   {
+    "id": 19,
+    "name": "ლეპტოპები",
+    "slug": "laptops",
+    "link": "https://mylaptop.ge/product-category/laptops/"
+   }
+  ],
+  "tags": [],
+  "brands": [],
+  "attributes": [
+   {
+    "id": 3,
+    "name": "ბრენდი",
+    "taxonomy": "pa_brand",
+    "has_variations": false,
+    "terms": [
+     {
+      "id": 221,
+      "name": "APPLE",
+      "slug": "apple"
+     }
+    ]
+   },
+   {
+    "id": 10,
+    "name": "ეკრანის ზომა",
+    "taxonomy": "pa_screen-size",
+    "has_variations": false,
+    "terms": [
+     {
+      "id": 4369,
+      "name": "15.4-inch Retina 2880×1800 IPS, 500 nits, Wide Color P3, True Tone",
+      "slug": "15-4-inch-retina-2880x1800-ips-500-nits-wide-color-p3-true-tone"
+     }
+    ]
+   },
+   {
+    "id": 8,
+    "name": "პროცესორი",
+    "taxonomy": "pa_processor",
+    "has_variations": false,
+    "terms": [
+     {
+      "id": 4364,
+      "name": "8th Gen Intel Core i7-8850H, 6 Core / 12 Thread, 2.6 GHz – 4.3 GHz Turbo, 9 MB Cache",
+      "slug": "8th-gen-intel-core-i7-8850h-6-core-12-thread-2-6-ghz-4-3-ghz-turbo-9-mb-cache"
+     }
+    ]
+   },
+   {
+    "id": 9,
+    "name": "ოპერატიული",
+    "taxonomy": "pa_ram-ddr4",
+    "has_variations": false,
+    "terms": [
+     {
+      "id": 2033,
+      "name": "16 GB DDR4",
+      "slug": "16-gb-ddr4"
+     }
+    ]
+   },
+   {
+    "id": 4,
+    "name": "მოცულობა (SSD)",
+    "taxonomy": "pa_capacity",
+    "has_variations": false,
+    "terms": [
+     {
+      "id": 83,
+      "name": "512 GB",
+      "slug": "512-gb"
+     }
+    ]
+   },
+   {
+    "id": 5,
+    "name": "ვიდეო ბარათი",
+    "taxonomy": "pa_gpu",
+    "has_variations": false,
+    "terms": [
+     {
+      "id": 4374,
+      "name": "AMD Radeon Pro 560X 4 GB GDDR5 + Intel UHD Graphics 630",
+      "slug": "amd-radeon-pro-560x-4-gb-gddr5-intel-uhd-graphics-630"
+     }
+    ]
+   },
+   {
+    "id": 2,
+    "name": "ბატარეა",
+    "taxonomy": "pa_battery",
+    "has_variations": false,
+    "terms": [
+     {
+      "id": 2728,
+      "name": "83 Wh (კარგი)",
+      "slug": "83-wh-%e1%83%99%e1%83%90%e1%83%a0%e1%83%92%e1%83%98"
+     }
+    ]
+   },
+   {
+    "id": 1,
+    "name": "ადაპტერი",
+    "taxonomy": "pa_adapter",
+    "has_variations": false,
+    "terms": [
+     {
+      "id": 4379,
+      "name": "87 W",
+      "slug": "87-w"
+     }
+    ]
+   },
+   {
+    "id": 7,
+    "name": "ოპერაციული სისტემა",
+    "taxonomy": "pa_operation-system",
+    "has_variations": false,
+    "terms": [
+     {
+      "id": 3795,
+      "name": "macOS",
+      "slug": "macos-2"
+     }
+    ]
+   },
+   {
+    "id": 6,
+    "name": "მდგომარეობა",
+    "taxonomy": "pa_mdgomareoba",
+    "has_variations": false,
+    "terms": [
+     {
+      "id": 2366,
+      "name": "მეორადი",
+      "slug": "%e1%83%9b%e1%83%94%e1%83%9d%e1%83%a0%e1%83%90%e1%83%93%e1%83%98-ka"
+     }
+    ]
+   }
+  ],
+  "variations": [],
+  "grouped_products": [],
+  "has_options": false,
+  "is_purchasable": true,
+  "is_in_stock": true,
+  "is_on_backorder": false,
+  "low_stock_remaining": null,
+  "stock_availability": {
+   "text": "",
+   "class": "in-stock"
+  },
+  "sold_individually": false,
+  "weight": "",
+  "dimensions": {
+   "length": "",
+   "width": "",
+   "height": ""
+  },
+  "formatted_weight": "არ არის",
+  "formatted_dimensions": "არ არის",
+  "is_password_protected": false,
+  "_links": {
+   "self": [
+    {
+     "href": "https://mylaptop.ge/wp-json/wc/store/v1/products/6034",
+     "targetHints": {
+      "allow": [
+       "GET"
+      ]
+     }
+    }
+   ],
+   "collection": [
+    {
+     "href": "https://mylaptop.ge/wp-json/wc/store/v1/products"
+    }
+   ],
+   "related": [
+    {
+     "embeddable": true,
+     "href": "https://mylaptop.ge/wp-json/wc/store/v1/products?related=6034&per_page=10"
+    }
+   ]
+  }
+ },
+ {
+  "id": 6027,
+  "name": "Apple MacBook Pro 16-inch (2019) A2141",
+  "slug": "apple-macbook-pro-16-inch-a2141",
+  "parent": 0,
+  "type": "simple",
+  "variation": "",
+  "permalink": "https://mylaptop.ge/shop/apple-macbook-pro-16-inch-a2141/",
+  "sku": "9537",
+  "on_sale": false,
+  "prices": {
+   "price": "129900",
+   "regular_price": "129900",
+   "sale_price": "129900",
+   "price_range": null,
+   "currency_code": "GEL",
+   "currency_symbol": "₾",
+   "currency_minor_unit": 2,
+   "currency_decimal_separator": ",",
+   "currency_thousand_separator": "",
+   "currency_prefix": "",
+   "currency_suffix": " ₾"
+  },
+  "categories": [
+   {
+    "id": 19,
+    "name": "ლეპტოპები",
+    "slug": "laptops",
+    "link": "https://mylaptop.ge/product-category/laptops/"
+   }
+  ],
+  "tags": [],
+  "brands": [],
+  "attributes": [
+   {
+    "id": 3,
+    "name": "ბრენდი",
+    "taxonomy": "pa_brand",
+    "has_variations": false,
+    "terms": [
+     {
+      "id": 221,
+      "name": "APPLE",
+      "slug": "apple"
+     }
+    ]
+   },
+   {
+    "id": 10,
+    "name": "ეკრანის ზომა",
+    "taxonomy": "pa_screen-size",
+    "has_variations": false,
+    "terms": [
+     {
+      "id": 4341,
+      "name": "16-inch Retina 3072×1920 IPS, 500 nits, Wide Color P3, True Tone",
+      "slug": "16-inch-retina-3072x1920-ips-500-nits-wide-color-p3-true-tone"
+     }
+    ]
+   },
+   {
+    "id": 8,
+    "name": "პროცესორი",
+    "taxonomy": "pa_processor",
+    "has_variations": false,
+    "terms": [
+     {
+      "id": 4336,
+      "name": "9th Gen Intel Core i7-9750H, 6 Core / 12 Thread, 2.6 GHz – 4.5 GHz Turbo, 12 MB Cache",
+      "slug": "9th-gen-intel-core-i7-9750h-6-core-12-thread-2-6-ghz-4-5-ghz-turbo-12-mb-cache"
+     }
+    ]
+   },
+   {
+    "id": 9,
+    "name": "ოპერატიული",
+    "taxonomy": "pa_ram-ddr4",
+    "has_variations": false,
+    "terms": [
+     {
+      "id": 2033,
+      "name": "16 GB DDR4",
+      "slug": "16-gb-ddr4"
+     }
+    ]
+   },
+   {
+    "id": 4,
+    "name": "მოცულობა (SSD)",
+    "taxonomy": "pa_capacity",
+    "has_variations": false,
+    "terms": [
+     {
+      "id": 83,
+      "name": "512 GB",
+      "slug": "512-gb"
+     }
+    ]
+   },
+   {
+    "id": 5,
+    "name": "ვიდეო ბარათი",
+    "taxonomy": "pa_gpu",
+    "has_variations": false,
+    "terms": [
+     {
+      "id": 4346,
+      "name": "AMD Radeon Pro 5300M 4 GB GDDR6 + Intel UHD Graphics 630",
+      "slug": "amd-radeon-pro-5300m-4-gb-gddr6-intel-uhd-graphics-630"
+     }
+    ]
+   },
+   {
+    "id": 2,
+    "name": "ბატარეა",
+    "taxonomy": "pa_battery",
+    "has_variations": false,
+    "terms": [
+     {
+      "id": 4356,
+      "name": "100 Wh (კარგი)",
+      "slug": "100-wh-%e1%83%99%e1%83%90%e1%83%a0%e1%83%92%e1%83%98"
+     }
+    ]
+   },
+   {
+    "id": 1,
+    "name": "ადაპტერი",
+    "taxonomy": "pa_adapter",
+    "has_variations": false,
+    "terms": [
+     {
+      "id": 4351,
+      "name": "96 W",
+      "slug": "96-w"
+     }
+    ]
+   },
+   {
+    "id": 7,
+    "name": "ოპერაციული სისტემა",
+    "taxonomy": "pa_operation-system",
+    "has_variations": false,
+    "terms": [
+     {
+      "id": 3795,
+      "name": "macOS",
+      "slug": "macos-2"
+     }
+    ]
+   },
+   {
+    "id": 6,
+    "name": "მდგომარეობა",
+    "taxonomy": "pa_mdgomareoba",
+    "has_variations": false,
+    "terms": [
+     {
+      "id": 2366,
+      "name": "მეორადი",
+      "slug": "%e1%83%9b%e1%83%94%e1%83%9d%e1%83%a0%e1%83%90%e1%83%93%e1%83%98-ka"
+     }
+    ]
+   }
+  ],
+  "variations": [],
+  "grouped_products": [],
+  "has_options": false,
+  "is_purchasable": true,
+  "is_in_stock": true,
+  "is_on_backorder": false,
+  "low_stock_remaining": null,
+  "stock_availability": {
+   "text": "",
+   "class": "in-stock"
+  },
+  "sold_individually": false,
+  "weight": "",
+  "dimensions": {
+   "length": "",
+   "width": "",
+   "height": ""
+  },
+  "formatted_weight": "არ არის",
+  "formatted_dimensions": "არ არის",
+  "is_password_protected": false,
+  "_links": {
+   "self": [
+    {
+     "href": "https://mylaptop.ge/wp-json/wc/store/v1/products/6027",
+     "targetHints": {
+      "allow": [
+       "GET"
+      ]
+     }
+    }
+   ],
+   "collection": [
+    {
+     "href": "https://mylaptop.ge/wp-json/wc/store/v1/products"
+    }
+   ],
+   "related": [
+    {
+     "embeddable": true,
+     "href": "https://mylaptop.ge/wp-json/wc/store/v1/products?related=6027&per_page=10"
+    }
+   ]
+  }
+ }
+]

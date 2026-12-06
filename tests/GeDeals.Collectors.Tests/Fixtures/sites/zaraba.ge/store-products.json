@@ -1,0 +1,1074 @@
+[
+ {
+  "id": 17812,
+  "name": "სამზარეულოს მეტალის ნიჟარა 50-50",
+  "slug": "%e1%83%a1%e1%83%90%e1%83%9b%e1%83%96%e1%83%90%e1%83%a0%e1%83%94%e1%83%a3%e1%83%9a%e1%83%9d%e1%83%a1-%e1%83%9b%e1%83%94%e1%83%a2%e1%83%90%e1%83%9a%e1%83%98%e1%83%a1-%e1%83%9c%e1%83%98%e1%83%9f-3",
+  "parent": 0,
+  "type": "simple",
+  "variation": "",
+  "permalink": "https://zaraba.ge/product/%e1%83%a1%e1%83%90%e1%83%9b%e1%83%96%e1%83%90%e1%83%a0%e1%83%94%e1%83%a3%e1%83%9a%e1%83%9d%e1%83%a1-%e1%83%9b%e1%83%94%e1%83%a2%e1%83%90%e1%83%9a%e1%83%98%e1%83%a1-%e1%83%9c%e1%83%98%e1%83%9f-3/",
+  "sku": "",
+  "on_sale": false,
+  "prices": {
+   "price": "12000",
+   "regular_price": "12000",
+   "sale_price": "12000",
+   "price_range": null,
+   "currency_code": "GEL",
+   "currency_symbol": "₾",
+   "currency_minor_unit": 2,
+   "currency_decimal_separator": ".",
+   "currency_thousand_separator": ",",
+   "currency_prefix": "",
+   "currency_suffix": "₾"
+  },
+  "price_html": "<span class=\"electro-price\"><span class=\"woocommerce-Price-amount amount\">120.00<span class=\"woocommerce-Price-currencySymbol\" dir=\"auto\">&#x20be;</span></span></span>",
+  "categories": [
+   {
+    "id": 1442,
+    "name": "სამზარეულო",
+    "slug": "%e1%83%a1%e1%83%90%e1%83%9b%e1%83%96%e1%83%90%e1%83%a0%e1%83%94%e1%83%a3%e1%83%9a%e1%83%9d",
+    "link": "https://zaraba.ge/product-category/%e1%83%a1%e1%83%90%e1%83%9b%e1%83%96%e1%83%90%e1%83%a0%e1%83%94%e1%83%a3%e1%83%9a%e1%83%9d/"
+   },
+   {
+    "id": 1445,
+    "name": "უჟანგავი ფოლადის ნიჟარა",
+    "slug": "%e1%83%a3%e1%83%9f%e1%83%90%e1%83%9c%e1%83%92%e1%83%90%e1%83%95%e1%83%98-%e1%83%a4%e1%83%9d%e1%83%9a%e1%83%90%e1%83%93%e1%83%98%e1%83%a1-%e1%83%9c%e1%83%98%e1%83%9f%e1%83%90%e1%83%a0%e1%83%90",
+    "link": "https://zaraba.ge/product-category/%e1%83%a1%e1%83%90%e1%83%9b%e1%83%96%e1%83%90%e1%83%a0%e1%83%94%e1%83%a3%e1%83%9a%e1%83%9d/%e1%83%a3%e1%83%9f%e1%83%90%e1%83%9c%e1%83%92%e1%83%90%e1%83%95%e1%83%98-%e1%83%a4%e1%83%9d%e1%83%9a%e1%83%90%e1%83%93%e1%83%98%e1%83%a1-%e1%83%9c%e1%83%98%e1%83%9f%e1%83%90%e1%83%a0%e1%83%90/"
+   }
+  ],
+  "tags": [
+   {
+    "id": 1561,
+    "name": "1-ნი ნიჟარა",
+    "slug": "1-%e1%83%9c%e1%83%98-%e1%83%9c%e1%83%98%e1%83%9f%e1%83%90%e1%83%a0%e1%83%90",
+    "link": "https://zaraba.ge/product-tag/1-%e1%83%9c%e1%83%98-%e1%83%9c%e1%83%98%e1%83%9f%e1%83%90%e1%83%a0%e1%83%90/"
+   },
+   {
+    "id": 1567,
+    "name": "samzareulos nijara",
+    "slug": "samzareulos-nijara",
+    "link": "https://zaraba.ge/product-tag/samzareulos-nijara/"
+   },
+   {
+    "id": 1554,
+    "name": "stainless steel sink",
+    "slug": "stainless-steel-sink",
+    "link": "https://zaraba.ge/product-tag/stainless-steel-sink/"
+   },
+   {
+    "id": 1560,
+    "name": "კუხნის ნიჟარა",
+    "slug": "%e1%83%99%e1%83%a3%e1%83%ae%e1%83%9c%e1%83%98%e1%83%a1-%e1%83%9c%e1%83%98%e1%83%9f%e1%83%90%e1%83%a0%e1%83%90",
+    "link": "https://zaraba.ge/product-tag/%e1%83%99%e1%83%a3%e1%83%ae%e1%83%9c%e1%83%98%e1%83%a1-%e1%83%9c%e1%83%98%e1%83%9f%e1%83%90%e1%83%a0%e1%83%90/"
+   },
+   {
+    "id": 1553,
+    "name": "სამზარეულოს აქსესუარები",
+    "slug": "%e1%83%a1%e1%83%90%e1%83%9b%e1%83%96%e1%83%90%e1%83%a0%e1%83%94%e1%83%a3%e1%83%9a%e1%83%9d%e1%83%a1-%e1%83%90%e1%83%a5%e1%83%a1%e1%83%94%e1%83%a1%e1%83%a3%e1%83%90%e1%83%a0%e1%83%94%e1%83%91%e1%83%98",
+    "link": "https://zaraba.ge/product-tag/%e1%83%a1%e1%83%90%e1%83%9b%e1%83%96%e1%83%90%e1%83%a0%e1%83%94%e1%83%a3%e1%83%9a%e1%83%9d%e1%83%a1-%e1%83%90%e1%83%a5%e1%83%a1%e1%83%94%e1%83%a1%e1%83%a3%e1%83%90%e1%83%a0%e1%83%94%e1%83%91%e1%83%98/"
+   },
+   {
+    "id": 1559,
+    "name": "სამზარეულოს უჟანგავი მეტალის ნიჟარა",
+    "slug": "%e1%83%a1%e1%83%90%e1%83%9b%e1%83%96%e1%83%90%e1%83%a0%e1%83%94%e1%83%a3%e1%83%9a%e1%83%9d%e1%83%a1-%e1%83%a3%e1%83%9f%e1%83%90%e1%83%9c%e1%83%92%e1%83%90%e1%83%95%e1%83%98-%e1%83%9b%e1%83%94%e1%83%a2",
+    "link": "https://zaraba.ge/product-tag/%e1%83%a1%e1%83%90%e1%83%9b%e1%83%96%e1%83%90%e1%83%a0%e1%83%94%e1%83%a3%e1%83%9a%e1%83%9d%e1%83%a1-%e1%83%a3%e1%83%9f%e1%83%90%e1%83%9c%e1%83%92%e1%83%90%e1%83%95%e1%83%98-%e1%83%9b%e1%83%94%e1%83%a2/"
+   },
+   {
+    "id": 1556,
+    "name": "სამზარეულოს ფოლადის ნიჟარა",
+    "slug": "%e1%83%a1%e1%83%90%e1%83%9b%e1%83%96%e1%83%90%e1%83%a0%e1%83%94%e1%83%a3%e1%83%9a%e1%83%9d%e1%83%a1-%e1%83%a4%e1%83%9d%e1%83%9a%e1%83%90%e1%83%93%e1%83%98%e1%83%a1-%e1%83%9c%e1%83%98%e1%83%9f%e1%83%90",
+    "link": "https://zaraba.ge/product-tag/%e1%83%a1%e1%83%90%e1%83%9b%e1%83%96%e1%83%90%e1%83%a0%e1%83%94%e1%83%a3%e1%83%9a%e1%83%9d%e1%83%a1-%e1%83%a4%e1%83%9d%e1%83%9a%e1%83%90%e1%83%93%e1%83%98%e1%83%a1-%e1%83%9c%e1%83%98%e1%83%9f%e1%83%90/"
+   }
+  ],
+  "brands": [],
+  "attributes": [],
+  "variations": [],
+  "grouped_products": [],
+  "has_options": false,
+  "is_purchasable": true,
+  "is_in_stock": true,
+  "is_on_backorder": false,
+  "low_stock_remaining": null,
+  "stock_availability": {
+   "text": "",
+   "class": "in-stock"
+  },
+  "sold_individually": false,
+  "weight": "",
+  "dimensions": {
+   "length": "",
+   "width": "",
+   "height": ""
+  },
+  "formatted_weight": "არ არის",
+  "formatted_dimensions": "არ არის",
+  "is_password_protected": false
+ },
+ {
+  "id": 17808,
+  "name": "სამზარეულოს 2-ნი ნიჟარა 78-43",
+  "slug": "%e1%83%a1%e1%83%90%e1%83%9b%e1%83%96%e1%83%90%e1%83%a0%e1%83%94%e1%83%a3%e1%83%9a%e1%83%9d%e1%83%a1-2-%e1%83%9c%e1%83%98-%e1%83%9c%e1%83%98%e1%83%9f%e1%83%90%e1%83%a0%e1%83%90-78-43-2",
+  "parent": 0,
+  "type": "simple",
+  "variation": "",
+  "permalink": "https://zaraba.ge/product/%e1%83%a1%e1%83%90%e1%83%9b%e1%83%96%e1%83%90%e1%83%a0%e1%83%94%e1%83%a3%e1%83%9a%e1%83%9d%e1%83%a1-2-%e1%83%9c%e1%83%98-%e1%83%9c%e1%83%98%e1%83%9f%e1%83%90%e1%83%a0%e1%83%90-78-43-2/",
+  "sku": "",
+  "on_sale": false,
+  "prices": {
+   "price": "15500",
+   "regular_price": "15500",
+   "sale_price": "15500",
+   "price_range": null,
+   "currency_code": "GEL",
+   "currency_symbol": "₾",
+   "currency_minor_unit": 2,
+   "currency_decimal_separator": ".",
+   "currency_thousand_separator": ",",
+   "currency_prefix": "",
+   "currency_suffix": "₾"
+  },
+  "price_html": "<span class=\"electro-price\"><span class=\"woocommerce-Price-amount amount\">155.00<span class=\"woocommerce-Price-currencySymbol\" dir=\"auto\">&#x20be;</span></span></span>",
+  "categories": [
+   {
+    "id": 1442,
+    "name": "სამზარეულო",
+    "slug": "%e1%83%a1%e1%83%90%e1%83%9b%e1%83%96%e1%83%90%e1%83%a0%e1%83%94%e1%83%a3%e1%83%9a%e1%83%9d",
+    "link": "https://zaraba.ge/product-category/%e1%83%a1%e1%83%90%e1%83%9b%e1%83%96%e1%83%90%e1%83%a0%e1%83%94%e1%83%a3%e1%83%9a%e1%83%9d/"
+   },
+   {
+    "id": 1445,
+    "name": "უჟანგავი ფოლადის ნიჟარა",
+    "slug": "%e1%83%a3%e1%83%9f%e1%83%90%e1%83%9c%e1%83%92%e1%83%90%e1%83%95%e1%83%98-%e1%83%a4%e1%83%9d%e1%83%9a%e1%83%90%e1%83%93%e1%83%98%e1%83%a1-%e1%83%9c%e1%83%98%e1%83%9f%e1%83%90%e1%83%a0%e1%83%90",
+    "link": "https://zaraba.ge/product-category/%e1%83%a1%e1%83%90%e1%83%9b%e1%83%96%e1%83%90%e1%83%a0%e1%83%94%e1%83%a3%e1%83%9a%e1%83%9d/%e1%83%a3%e1%83%9f%e1%83%90%e1%83%9c%e1%83%92%e1%83%90%e1%83%95%e1%83%98-%e1%83%a4%e1%83%9d%e1%83%9a%e1%83%90%e1%83%93%e1%83%98%e1%83%a1-%e1%83%9c%e1%83%98%e1%83%9f%e1%83%90%e1%83%a0%e1%83%90/"
+   }
+  ],
+  "tags": [
+   {
+    "id": 1562,
+    "name": "2-ნი ნიჟარა",
+    "slug": "2-%e1%83%9c%e1%83%98-%e1%83%9c%e1%83%98%e1%83%9f%e1%83%90%e1%83%a0%e1%83%90",
+    "link": "https://zaraba.ge/product-tag/2-%e1%83%9c%e1%83%98-%e1%83%9c%e1%83%98%e1%83%9f%e1%83%90%e1%83%a0%e1%83%90/"
+   },
+   {
+    "id": 1563,
+    "name": "double kitchen sink",
+    "slug": "double-kitchen-sink",
+    "link": "https://zaraba.ge/product-tag/double-kitchen-sink/"
+   },
+   {
+    "id": 1568,
+    "name": "samzareulos 2-ni nijara",
+    "slug": "samzareulos-2-ni-nijara",
+    "link": "https://zaraba.ge/product-tag/samzareulos-2-ni-nijara/"
+   },
+   {
+    "id": 1567,
+    "name": "samzareulos nijara",
+    "slug": "samzareulos-nijara",
+    "link": "https://zaraba.ge/product-tag/samzareulos-nijara/"
+   },
+   {
+    "id": 1560,
+    "name": "კუხნის ნიჟარა",
+    "slug": "%e1%83%99%e1%83%a3%e1%83%ae%e1%83%9c%e1%83%98%e1%83%a1-%e1%83%9c%e1%83%98%e1%83%9f%e1%83%90%e1%83%a0%e1%83%90",
+    "link": "https://zaraba.ge/product-tag/%e1%83%99%e1%83%a3%e1%83%ae%e1%83%9c%e1%83%98%e1%83%a1-%e1%83%9c%e1%83%98%e1%83%9f%e1%83%90%e1%83%a0%e1%83%90/"
+   }
+  ],
+  "brands": [],
+  "attributes": [],
+  "variations": [],
+  "grouped_products": [],
+  "has_options": false,
+  "is_purchasable": true,
+  "is_in_stock": true,
+  "is_on_backorder": false,
+  "low_stock_remaining": null,
+  "stock_availability": {
+   "text": "",
+   "class": "in-stock"
+  },
+  "sold_individually": false,
+  "weight": "",
+  "dimensions": {
+   "length": "",
+   "width": "",
+   "height": ""
+  },
+  "formatted_weight": "არ არის",
+  "formatted_dimensions": "არ არის",
+  "is_password_protected": false
+ },
+ {
+  "id": 17803,
+  "name": "სამზარეულოს 2-ნი ნიჟარა 78-43",
+  "slug": "%e1%83%a1%e1%83%90%e1%83%9b%e1%83%96%e1%83%90%e1%83%a0%e1%83%94%e1%83%a3%e1%83%9a%e1%83%9d%e1%83%a1-2-%e1%83%9c%e1%83%98-%e1%83%9c%e1%83%98%e1%83%9f%e1%83%90%e1%83%a0%e1%83%90-78-43",
+  "parent": 0,
+  "type": "simple",
+  "variation": "",
+  "permalink": "https://zaraba.ge/product/%e1%83%a1%e1%83%90%e1%83%9b%e1%83%96%e1%83%90%e1%83%a0%e1%83%94%e1%83%a3%e1%83%9a%e1%83%9d%e1%83%a1-2-%e1%83%9c%e1%83%98-%e1%83%9c%e1%83%98%e1%83%9f%e1%83%90%e1%83%a0%e1%83%90-78-43/",
+  "sku": "",
+  "on_sale": false,
+  "prices": {
+   "price": "14500",
+   "regular_price": "14500",
+   "sale_price": "14500",
+   "price_range": null,
+   "currency_code": "GEL",
+   "currency_symbol": "₾",
+   "currency_minor_unit": 2,
+   "currency_decimal_separator": ".",
+   "currency_thousand_separator": ",",
+   "currency_prefix": "",
+   "currency_suffix": "₾"
+  },
+  "price_html": "<span class=\"electro-price\"><span class=\"woocommerce-Price-amount amount\">145.00<span class=\"woocommerce-Price-currencySymbol\" dir=\"auto\">&#x20be;</span></span></span>",
+  "categories": [
+   {
+    "id": 1442,
+    "name": "სამზარეულო",
+    "slug": "%e1%83%a1%e1%83%90%e1%83%9b%e1%83%96%e1%83%90%e1%83%a0%e1%83%94%e1%83%a3%e1%83%9a%e1%83%9d",
+    "link": "https://zaraba.ge/product-category/%e1%83%a1%e1%83%90%e1%83%9b%e1%83%96%e1%83%90%e1%83%a0%e1%83%94%e1%83%a3%e1%83%9a%e1%83%9d/"
+   },
+   {
+    "id": 1445,
+    "name": "უჟანგავი ფოლადის ნიჟარა",
+    "slug": "%e1%83%a3%e1%83%9f%e1%83%90%e1%83%9c%e1%83%92%e1%83%90%e1%83%95%e1%83%98-%e1%83%a4%e1%83%9d%e1%83%9a%e1%83%90%e1%83%93%e1%83%98%e1%83%a1-%e1%83%9c%e1%83%98%e1%83%9f%e1%83%90%e1%83%a0%e1%83%90",
+    "link": "https://zaraba.ge/product-category/%e1%83%a1%e1%83%90%e1%83%9b%e1%83%96%e1%83%90%e1%83%a0%e1%83%94%e1%83%a3%e1%83%9a%e1%83%9d/%e1%83%a3%e1%83%9f%e1%83%90%e1%83%9c%e1%83%92%e1%83%90%e1%83%95%e1%83%98-%e1%83%a4%e1%83%9d%e1%83%9a%e1%83%90%e1%83%93%e1%83%98%e1%83%a1-%e1%83%9c%e1%83%98%e1%83%9f%e1%83%90%e1%83%a0%e1%83%90/"
+   }
+  ],
+  "tags": [
+   {
+    "id": 1562,
+    "name": "2-ნი ნიჟარა",
+    "slug": "2-%e1%83%9c%e1%83%98-%e1%83%9c%e1%83%98%e1%83%9f%e1%83%90%e1%83%a0%e1%83%90",
+    "link": "https://zaraba.ge/product-tag/2-%e1%83%9c%e1%83%98-%e1%83%9c%e1%83%98%e1%83%9f%e1%83%90%e1%83%a0%e1%83%90/"
+   },
+   {
+    "id": 1565,
+    "name": "double basin sink",
+    "slug": "double-basin-sink",
+    "link": "https://zaraba.ge/product-tag/double-basin-sink/"
+   },
+   {
+    "id": 1563,
+    "name": "double kitchen sink",
+    "slug": "double-kitchen-sink",
+    "link": "https://zaraba.ge/product-tag/double-kitchen-sink/"
+   },
+   {
+    "id": 1568,
+    "name": "samzareulos 2-ni nijara",
+    "slug": "samzareulos-2-ni-nijara",
+    "link": "https://zaraba.ge/product-tag/samzareulos-2-ni-nijara/"
+   },
+   {
+    "id": 1567,
+    "name": "samzareulos nijara",
+    "slug": "samzareulos-nijara",
+    "link": "https://zaraba.ge/product-tag/samzareulos-nijara/"
+   },
+   {
+    "id": 1554,
+    "name": "stainless steel sink",
+    "slug": "stainless-steel-sink",
+    "link": "https://zaraba.ge/product-tag/stainless-steel-sink/"
+   },
+   {
+    "id": 1553,
+    "name": "სამზარეულოს აქსესუარები",
+    "slug": "%e1%83%a1%e1%83%90%e1%83%9b%e1%83%96%e1%83%90%e1%83%a0%e1%83%94%e1%83%a3%e1%83%9a%e1%83%9d%e1%83%a1-%e1%83%90%e1%83%a5%e1%83%a1%e1%83%94%e1%83%a1%e1%83%a3%e1%83%90%e1%83%a0%e1%83%94%e1%83%91%e1%83%98",
+    "link": "https://zaraba.ge/product-tag/%e1%83%a1%e1%83%90%e1%83%9b%e1%83%96%e1%83%90%e1%83%a0%e1%83%94%e1%83%a3%e1%83%9a%e1%83%9d%e1%83%a1-%e1%83%90%e1%83%a5%e1%83%a1%e1%83%94%e1%83%a1%e1%83%a3%e1%83%90%e1%83%a0%e1%83%94%e1%83%91%e1%83%98/"
+   },
+   {
+    "id": 1548,
+    "name": "სამზარეულოს ნიჟარა",
+    "slug": "%e1%83%a1%e1%83%90%e1%83%9b%e1%83%96%e1%83%90%e1%83%a0%e1%83%94%e1%83%a3%e1%83%9a%e1%83%9d%e1%83%a1-%e1%83%9c%e1%83%98%e1%83%9f%e1%83%90%e1%83%a0%e1%83%90",
+    "link": "https://zaraba.ge/product-tag/%e1%83%a1%e1%83%90%e1%83%9b%e1%83%96%e1%83%90%e1%83%a0%e1%83%94%e1%83%a3%e1%83%9a%e1%83%9d%e1%83%a1-%e1%83%9c%e1%83%98%e1%83%9f%e1%83%90%e1%83%a0%e1%83%90/"
+   },
+   {
+    "id": 1559,
+    "name": "სამზარეულოს უჟანგავი მეტალის ნიჟარა",
+    "slug": "%e1%83%a1%e1%83%90%e1%83%9b%e1%83%96%e1%83%90%e1%83%a0%e1%83%94%e1%83%a3%e1%83%9a%e1%83%9d%e1%83%a1-%e1%83%a3%e1%83%9f%e1%83%90%e1%83%9c%e1%83%92%e1%83%90%e1%83%95%e1%83%98-%e1%83%9b%e1%83%94%e1%83%a2",
+    "link": "https://zaraba.ge/product-tag/%e1%83%a1%e1%83%90%e1%83%9b%e1%83%96%e1%83%90%e1%83%a0%e1%83%94%e1%83%a3%e1%83%9a%e1%83%9d%e1%83%a1-%e1%83%a3%e1%83%9f%e1%83%90%e1%83%9c%e1%83%92%e1%83%90%e1%83%95%e1%83%98-%e1%83%9b%e1%83%94%e1%83%a2/"
+   }
+  ],
+  "brands": [],
+  "attributes": [],
+  "variations": [],
+  "grouped_products": [],
+  "has_options": false,
+  "is_purchasable": true,
+  "is_in_stock": true,
+  "is_on_backorder": false,
+  "low_stock_remaining": null,
+  "stock_availability": {
+   "text": "",
+   "class": "in-stock"
+  },
+  "sold_individually": false,
+  "weight": "",
+  "dimensions": {
+   "length": "",
+   "width": "",
+   "height": ""
+  },
+  "formatted_weight": "არ არის",
+  "formatted_dimensions": "არ არის",
+  "is_password_protected": false
+ },
+ {
+  "id": 17798,
+  "name": "სამზარეულოს 2-ნი ნიჟარა 72-45",
+  "slug": "%e1%83%a1%e1%83%90%e1%83%9b%e1%83%96%e1%83%90%e1%83%a0%e1%83%94%e1%83%a3%e1%83%9a%e1%83%9d%e1%83%a1-2-%e1%83%9c%e1%83%98-%e1%83%9c%e1%83%98%e1%83%9f%e1%83%90%e1%83%a0%e1%83%90-72-45",
+  "parent": 0,
+  "type": "simple",
+  "variation": "",
+  "permalink": "https://zaraba.ge/product/%e1%83%a1%e1%83%90%e1%83%9b%e1%83%96%e1%83%90%e1%83%a0%e1%83%94%e1%83%a3%e1%83%9a%e1%83%9d%e1%83%a1-2-%e1%83%9c%e1%83%98-%e1%83%9c%e1%83%98%e1%83%9f%e1%83%90%e1%83%a0%e1%83%90-72-45/",
+  "sku": "",
+  "on_sale": false,
+  "prices": {
+   "price": "14500",
+   "regular_price": "14500",
+   "sale_price": "14500",
+   "price_range": null,
+   "currency_code": "GEL",
+   "currency_symbol": "₾",
+   "currency_minor_unit": 2,
+   "currency_decimal_separator": ".",
+   "currency_thousand_separator": ",",
+   "currency_prefix": "",
+   "currency_suffix": "₾"
+  },
+  "price_html": "<span class=\"electro-price\"><span class=\"woocommerce-Price-amount amount\">145.00<span class=\"woocommerce-Price-currencySymbol\" dir=\"auto\">&#x20be;</span></span></span>",
+  "categories": [
+   {
+    "id": 1445,
+    "name": "უჟანგავი ფოლადის ნიჟარა",
+    "slug": "%e1%83%a3%e1%83%9f%e1%83%90%e1%83%9c%e1%83%92%e1%83%90%e1%83%95%e1%83%98-%e1%83%a4%e1%83%9d%e1%83%9a%e1%83%90%e1%83%93%e1%83%98%e1%83%a1-%e1%83%9c%e1%83%98%e1%83%9f%e1%83%90%e1%83%a0%e1%83%90",
+    "link": "https://zaraba.ge/product-category/%e1%83%a1%e1%83%90%e1%83%9b%e1%83%96%e1%83%90%e1%83%a0%e1%83%94%e1%83%a3%e1%83%9a%e1%83%9d/%e1%83%a3%e1%83%9f%e1%83%90%e1%83%9c%e1%83%92%e1%83%90%e1%83%95%e1%83%98-%e1%83%a4%e1%83%9d%e1%83%9a%e1%83%90%e1%83%93%e1%83%98%e1%83%a1-%e1%83%9c%e1%83%98%e1%83%9f%e1%83%90%e1%83%a0%e1%83%90/"
+   },
+   {
+    "id": 1442,
+    "name": "სამზარეულო",
+    "slug": "%e1%83%a1%e1%83%90%e1%83%9b%e1%83%96%e1%83%90%e1%83%a0%e1%83%94%e1%83%a3%e1%83%9a%e1%83%9d",
+    "link": "https://zaraba.ge/product-category/%e1%83%a1%e1%83%90%e1%83%9b%e1%83%96%e1%83%90%e1%83%a0%e1%83%94%e1%83%a3%e1%83%9a%e1%83%9d/"
+   }
+  ],
+  "tags": [
+   {
+    "id": 1562,
+    "name": "2-ნი ნიჟარა",
+    "slug": "2-%e1%83%9c%e1%83%98-%e1%83%9c%e1%83%98%e1%83%9f%e1%83%90%e1%83%a0%e1%83%90",
+    "link": "https://zaraba.ge/product-tag/2-%e1%83%9c%e1%83%98-%e1%83%9c%e1%83%98%e1%83%9f%e1%83%90%e1%83%a0%e1%83%90/"
+   },
+   {
+    "id": 1565,
+    "name": "double basin sink",
+    "slug": "double-basin-sink",
+    "link": "https://zaraba.ge/product-tag/double-basin-sink/"
+   },
+   {
+    "id": 1563,
+    "name": "double kitchen sink",
+    "slug": "double-kitchen-sink",
+    "link": "https://zaraba.ge/product-tag/double-kitchen-sink/"
+   },
+   {
+    "id": 1564,
+    "name": "kitchen sink stainless steel",
+    "slug": "kitchen-sink-stainless-steel",
+    "link": "https://zaraba.ge/product-tag/kitchen-sink-stainless-steel/"
+   },
+   {
+    "id": 1554,
+    "name": "stainless steel sink",
+    "slug": "stainless-steel-sink",
+    "link": "https://zaraba.ge/product-tag/stainless-steel-sink/"
+   },
+   {
+    "id": 1566,
+    "name": "steel kitchen sink",
+    "slug": "steel-kitchen-sink",
+    "link": "https://zaraba.ge/product-tag/steel-kitchen-sink/"
+   },
+   {
+    "id": 1560,
+    "name": "კუხნის ნიჟარა",
+    "slug": "%e1%83%99%e1%83%a3%e1%83%ae%e1%83%9c%e1%83%98%e1%83%a1-%e1%83%9c%e1%83%98%e1%83%9f%e1%83%90%e1%83%a0%e1%83%90",
+    "link": "https://zaraba.ge/product-tag/%e1%83%99%e1%83%a3%e1%83%ae%e1%83%9c%e1%83%98%e1%83%a1-%e1%83%9c%e1%83%98%e1%83%9f%e1%83%90%e1%83%a0%e1%83%90/"
+   },
+   {
+    "id": 1553,
+    "name": "სამზარეულოს აქსესუარები",
+    "slug": "%e1%83%a1%e1%83%90%e1%83%9b%e1%83%96%e1%83%90%e1%83%a0%e1%83%94%e1%83%a3%e1%83%9a%e1%83%9d%e1%83%a1-%e1%83%90%e1%83%a5%e1%83%a1%e1%83%94%e1%83%a1%e1%83%a3%e1%83%90%e1%83%a0%e1%83%94%e1%83%91%e1%83%98",
+    "link": "https://zaraba.ge/product-tag/%e1%83%a1%e1%83%90%e1%83%9b%e1%83%96%e1%83%90%e1%83%a0%e1%83%94%e1%83%a3%e1%83%9a%e1%83%9d%e1%83%a1-%e1%83%90%e1%83%a5%e1%83%a1%e1%83%94%e1%83%a1%e1%83%a3%e1%83%90%e1%83%a0%e1%83%94%e1%83%91%e1%83%98/"
+   },
+   {
+    "id": 1559,
+    "name": "სამზარეულოს უჟანგავი მეტალის ნიჟარა",
+    "slug": "%e1%83%a1%e1%83%90%e1%83%9b%e1%83%96%e1%83%90%e1%83%a0%e1%83%94%e1%83%a3%e1%83%9a%e1%83%9d%e1%83%a1-%e1%83%a3%e1%83%9f%e1%83%90%e1%83%9c%e1%83%92%e1%83%90%e1%83%95%e1%83%98-%e1%83%9b%e1%83%94%e1%83%a2",
+    "link": "https://zaraba.ge/product-tag/%e1%83%a1%e1%83%90%e1%83%9b%e1%83%96%e1%83%90%e1%83%a0%e1%83%94%e1%83%a3%e1%83%9a%e1%83%9d%e1%83%a1-%e1%83%a3%e1%83%9f%e1%83%90%e1%83%9c%e1%83%92%e1%83%90%e1%83%95%e1%83%98-%e1%83%9b%e1%83%94%e1%83%a2/"
+   },
+   {
+    "id": 1556,
+    "name": "სამზარეულოს ფოლადის ნიჟარა",
+    "slug": "%e1%83%a1%e1%83%90%e1%83%9b%e1%83%96%e1%83%90%e1%83%a0%e1%83%94%e1%83%a3%e1%83%9a%e1%83%9d%e1%83%a1-%e1%83%a4%e1%83%9d%e1%83%9a%e1%83%90%e1%83%93%e1%83%98%e1%83%a1-%e1%83%9c%e1%83%98%e1%83%9f%e1%83%90",
+    "link": "https://zaraba.ge/product-tag/%e1%83%a1%e1%83%90%e1%83%9b%e1%83%96%e1%83%90%e1%83%a0%e1%83%94%e1%83%a3%e1%83%9a%e1%83%9d%e1%83%a1-%e1%83%a4%e1%83%9d%e1%83%9a%e1%83%90%e1%83%93%e1%83%98%e1%83%a1-%e1%83%9c%e1%83%98%e1%83%9f%e1%83%90/"
+   }
+  ],
+  "brands": [],
+  "attributes": [],
+  "variations": [],
+  "grouped_products": [],
+  "has_options": false,
+  "is_purchasable": true,
+  "is_in_stock": true,
+  "is_on_backorder": false,
+  "low_stock_remaining": null,
+  "stock_availability": {
+   "text": "",
+   "class": "in-stock"
+  },
+  "sold_individually": false,
+  "weight": "",
+  "dimensions": {
+   "length": "",
+   "width": "",
+   "height": ""
+  },
+  "formatted_weight": "არ არის",
+  "formatted_dimensions": "არ არის",
+  "is_password_protected": false
+ },
+ {
+  "id": 17793,
+  "name": "სამზარეულოს ნიჟარა 75-45",
+  "slug": "%e1%83%a1%e1%83%90%e1%83%9b%e1%83%96%e1%83%90%e1%83%a0%e1%83%94%e1%83%a3%e1%83%9a%e1%83%9d%e1%83%a1-%e1%83%9c%e1%83%98%e1%83%9f%e1%83%90%e1%83%a0%e1%83%90-75-45",
+  "parent": 0,
+  "type": "simple",
+  "variation": "",
+  "permalink": "https://zaraba.ge/product/%e1%83%a1%e1%83%90%e1%83%9b%e1%83%96%e1%83%90%e1%83%a0%e1%83%94%e1%83%a3%e1%83%9a%e1%83%9d%e1%83%a1-%e1%83%9c%e1%83%98%e1%83%9f%e1%83%90%e1%83%a0%e1%83%90-75-45/",
+  "sku": "",
+  "on_sale": false,
+  "prices": {
+   "price": "14000",
+   "regular_price": "14000",
+   "sale_price": "14000",
+   "price_range": null,
+   "currency_code": "GEL",
+   "currency_symbol": "₾",
+   "currency_minor_unit": 2,
+   "currency_decimal_separator": ".",
+   "currency_thousand_separator": ",",
+   "currency_prefix": "",
+   "currency_suffix": "₾"
+  },
+  "price_html": "<span class=\"electro-price\"><span class=\"woocommerce-Price-amount amount\">140.00<span class=\"woocommerce-Price-currencySymbol\" dir=\"auto\">&#x20be;</span></span></span>",
+  "categories": [
+   {
+    "id": 1442,
+    "name": "სამზარეულო",
+    "slug": "%e1%83%a1%e1%83%90%e1%83%9b%e1%83%96%e1%83%90%e1%83%a0%e1%83%94%e1%83%a3%e1%83%9a%e1%83%9d",
+    "link": "https://zaraba.ge/product-category/%e1%83%a1%e1%83%90%e1%83%9b%e1%83%96%e1%83%90%e1%83%a0%e1%83%94%e1%83%a3%e1%83%9a%e1%83%9d/"
+   },
+   {
+    "id": 1445,
+    "name": "უჟანგავი ფოლადის ნიჟარა",
+    "slug": "%e1%83%a3%e1%83%9f%e1%83%90%e1%83%9c%e1%83%92%e1%83%90%e1%83%95%e1%83%98-%e1%83%a4%e1%83%9d%e1%83%9a%e1%83%90%e1%83%93%e1%83%98%e1%83%a1-%e1%83%9c%e1%83%98%e1%83%9f%e1%83%90%e1%83%a0%e1%83%90",
+    "link": "https://zaraba.ge/product-category/%e1%83%a1%e1%83%90%e1%83%9b%e1%83%96%e1%83%90%e1%83%a0%e1%83%94%e1%83%a3%e1%83%9a%e1%83%9d/%e1%83%a3%e1%83%9f%e1%83%90%e1%83%9c%e1%83%92%e1%83%90%e1%83%95%e1%83%98-%e1%83%a4%e1%83%9d%e1%83%9a%e1%83%90%e1%83%93%e1%83%98%e1%83%a1-%e1%83%9c%e1%83%98%e1%83%9f%e1%83%90%e1%83%a0%e1%83%90/"
+   }
+  ],
+  "tags": [
+   {
+    "id": 1561,
+    "name": "1-ნი ნიჟარა",
+    "slug": "1-%e1%83%9c%e1%83%98-%e1%83%9c%e1%83%98%e1%83%9f%e1%83%90%e1%83%a0%e1%83%90",
+    "link": "https://zaraba.ge/product-tag/1-%e1%83%9c%e1%83%98-%e1%83%9c%e1%83%98%e1%83%9f%e1%83%90%e1%83%a0%e1%83%90/"
+   },
+   {
+    "id": 1554,
+    "name": "stainless steel sink",
+    "slug": "stainless-steel-sink",
+    "link": "https://zaraba.ge/product-tag/stainless-steel-sink/"
+   },
+   {
+    "id": 1550,
+    "name": "კვადრატული ნიჟარა",
+    "slug": "%e1%83%99%e1%83%95%e1%83%90%e1%83%93%e1%83%a0%e1%83%90%e1%83%a2%e1%83%a3%e1%83%9a%e1%83%98-%e1%83%9c%e1%83%98%e1%83%9f%e1%83%90%e1%83%a0%e1%83%90",
+    "link": "https://zaraba.ge/product-tag/%e1%83%99%e1%83%95%e1%83%90%e1%83%93%e1%83%a0%e1%83%90%e1%83%a2%e1%83%a3%e1%83%9a%e1%83%98-%e1%83%9c%e1%83%98%e1%83%9f%e1%83%90%e1%83%a0%e1%83%90/"
+   },
+   {
+    "id": 1553,
+    "name": "სამზარეულოს აქსესუარები",
+    "slug": "%e1%83%a1%e1%83%90%e1%83%9b%e1%83%96%e1%83%90%e1%83%a0%e1%83%94%e1%83%a3%e1%83%9a%e1%83%9d%e1%83%a1-%e1%83%90%e1%83%a5%e1%83%a1%e1%83%94%e1%83%a1%e1%83%a3%e1%83%90%e1%83%a0%e1%83%94%e1%83%91%e1%83%98",
+    "link": "https://zaraba.ge/product-tag/%e1%83%a1%e1%83%90%e1%83%9b%e1%83%96%e1%83%90%e1%83%a0%e1%83%94%e1%83%a3%e1%83%9a%e1%83%9d%e1%83%a1-%e1%83%90%e1%83%a5%e1%83%a1%e1%83%94%e1%83%a1%e1%83%a3%e1%83%90%e1%83%a0%e1%83%94%e1%83%91%e1%83%98/"
+   },
+   {
+    "id": 1548,
+    "name": "სამზარეულოს ნიჟარა",
+    "slug": "%e1%83%a1%e1%83%90%e1%83%9b%e1%83%96%e1%83%90%e1%83%a0%e1%83%94%e1%83%a3%e1%83%9a%e1%83%9d%e1%83%a1-%e1%83%9c%e1%83%98%e1%83%9f%e1%83%90%e1%83%a0%e1%83%90",
+    "link": "https://zaraba.ge/product-tag/%e1%83%a1%e1%83%90%e1%83%9b%e1%83%96%e1%83%90%e1%83%a0%e1%83%94%e1%83%a3%e1%83%9a%e1%83%9d%e1%83%a1-%e1%83%9c%e1%83%98%e1%83%9f%e1%83%90%e1%83%a0%e1%83%90/"
+   },
+   {
+    "id": 1559,
+    "name": "სამზარეულოს უჟანგავი მეტალის ნიჟარა",
+    "slug": "%e1%83%a1%e1%83%90%e1%83%9b%e1%83%96%e1%83%90%e1%83%a0%e1%83%94%e1%83%a3%e1%83%9a%e1%83%9d%e1%83%a1-%e1%83%a3%e1%83%9f%e1%83%90%e1%83%9c%e1%83%92%e1%83%90%e1%83%95%e1%83%98-%e1%83%9b%e1%83%94%e1%83%a2",
+    "link": "https://zaraba.ge/product-tag/%e1%83%a1%e1%83%90%e1%83%9b%e1%83%96%e1%83%90%e1%83%a0%e1%83%94%e1%83%a3%e1%83%9a%e1%83%9d%e1%83%a1-%e1%83%a3%e1%83%9f%e1%83%90%e1%83%9c%e1%83%92%e1%83%90%e1%83%95%e1%83%98-%e1%83%9b%e1%83%94%e1%83%a2/"
+   },
+   {
+    "id": 1556,
+    "name": "სამზარეულოს ფოლადის ნიჟარა",
+    "slug": "%e1%83%a1%e1%83%90%e1%83%9b%e1%83%96%e1%83%90%e1%83%a0%e1%83%94%e1%83%a3%e1%83%9a%e1%83%9d%e1%83%a1-%e1%83%a4%e1%83%9d%e1%83%9a%e1%83%90%e1%83%93%e1%83%98%e1%83%a1-%e1%83%9c%e1%83%98%e1%83%9f%e1%83%90",
+    "link": "https://zaraba.ge/product-tag/%e1%83%a1%e1%83%90%e1%83%9b%e1%83%96%e1%83%90%e1%83%a0%e1%83%94%e1%83%a3%e1%83%9a%e1%83%9d%e1%83%a1-%e1%83%a4%e1%83%9d%e1%83%9a%e1%83%90%e1%83%93%e1%83%98%e1%83%a1-%e1%83%9c%e1%83%98%e1%83%9f%e1%83%90/"
+   }
+  ],
+  "brands": [],
+  "attributes": [],
+  "variations": [],
+  "grouped_products": [],
+  "has_options": false,
+  "is_purchasable": true,
+  "is_in_stock": true,
+  "is_on_backorder": false,
+  "low_stock_remaining": null,
+  "stock_availability": {
+   "text": "",
+   "class": "in-stock"
+  },
+  "sold_individually": false,
+  "weight": "",
+  "dimensions": {
+   "length": "",
+   "width": "",
+   "height": ""
+  },
+  "formatted_weight": "არ არის",
+  "formatted_dimensions": "არ არის",
+  "is_password_protected": false
+ },
+ {
+  "id": 17790,
+  "name": "სამზარეულოს ნიჟარა 68-45",
+  "slug": "%e1%83%a1%e1%83%90%e1%83%9b%e1%83%96%e1%83%90%e1%83%a0%e1%83%94%e1%83%a3%e1%83%9a%e1%83%9d%e1%83%a1-%e1%83%9c%e1%83%98%e1%83%9f%e1%83%90%e1%83%a0%e1%83%90-68-45",
+  "parent": 0,
+  "type": "simple",
+  "variation": "",
+  "permalink": "https://zaraba.ge/product/%e1%83%a1%e1%83%90%e1%83%9b%e1%83%96%e1%83%90%e1%83%a0%e1%83%94%e1%83%a3%e1%83%9a%e1%83%9d%e1%83%a1-%e1%83%9c%e1%83%98%e1%83%9f%e1%83%90%e1%83%a0%e1%83%90-68-45/",
+  "sku": "",
+  "on_sale": false,
+  "prices": {
+   "price": "13000",
+   "regular_price": "13000",
+   "sale_price": "13000",
+   "price_range": null,
+   "currency_code": "GEL",
+   "currency_symbol": "₾",
+   "currency_minor_unit": 2,
+   "currency_decimal_separator": ".",
+   "currency_thousand_separator": ",",
+   "currency_prefix": "",
+   "currency_suffix": "₾"
+  },
+  "price_html": "<span class=\"electro-price\"><span class=\"woocommerce-Price-amount amount\">130.00<span class=\"woocommerce-Price-currencySymbol\" dir=\"auto\">&#x20be;</span></span></span>",
+  "categories": [
+   {
+    "id": 1442,
+    "name": "სამზარეულო",
+    "slug": "%e1%83%a1%e1%83%90%e1%83%9b%e1%83%96%e1%83%90%e1%83%a0%e1%83%94%e1%83%a3%e1%83%9a%e1%83%9d",
+    "link": "https://zaraba.ge/product-category/%e1%83%a1%e1%83%90%e1%83%9b%e1%83%96%e1%83%90%e1%83%a0%e1%83%94%e1%83%a3%e1%83%9a%e1%83%9d/"
+   },
+   {
+    "id": 1445,
+    "name": "უჟანგავი ფოლადის ნიჟარა",
+    "slug": "%e1%83%a3%e1%83%9f%e1%83%90%e1%83%9c%e1%83%92%e1%83%90%e1%83%95%e1%83%98-%e1%83%a4%e1%83%9d%e1%83%9a%e1%83%90%e1%83%93%e1%83%98%e1%83%a1-%e1%83%9c%e1%83%98%e1%83%9f%e1%83%90%e1%83%a0%e1%83%90",
+    "link": "https://zaraba.ge/product-category/%e1%83%a1%e1%83%90%e1%83%9b%e1%83%96%e1%83%90%e1%83%a0%e1%83%94%e1%83%a3%e1%83%9a%e1%83%9d/%e1%83%a3%e1%83%9f%e1%83%90%e1%83%9c%e1%83%92%e1%83%90%e1%83%95%e1%83%98-%e1%83%a4%e1%83%9d%e1%83%9a%e1%83%90%e1%83%93%e1%83%98%e1%83%a1-%e1%83%9c%e1%83%98%e1%83%9f%e1%83%90%e1%83%a0%e1%83%90/"
+   }
+  ],
+  "tags": [
+   {
+    "id": 1561,
+    "name": "1-ნი ნიჟარა",
+    "slug": "1-%e1%83%9c%e1%83%98-%e1%83%9c%e1%83%98%e1%83%9f%e1%83%90%e1%83%a0%e1%83%90",
+    "link": "https://zaraba.ge/product-tag/1-%e1%83%9c%e1%83%98-%e1%83%9c%e1%83%98%e1%83%9f%e1%83%90%e1%83%a0%e1%83%90/"
+   },
+   {
+    "id": 1554,
+    "name": "stainless steel sink",
+    "slug": "stainless-steel-sink",
+    "link": "https://zaraba.ge/product-tag/stainless-steel-sink/"
+   },
+   {
+    "id": 1547,
+    "name": "ნიჟარა",
+    "slug": "%e1%83%9c%e1%83%98%e1%83%9f%e1%83%90%e1%83%a0%e1%83%90",
+    "link": "https://zaraba.ge/product-tag/%e1%83%9c%e1%83%98%e1%83%9f%e1%83%90%e1%83%a0%e1%83%90/"
+   },
+   {
+    "id": 1553,
+    "name": "სამზარეულოს აქსესუარები",
+    "slug": "%e1%83%a1%e1%83%90%e1%83%9b%e1%83%96%e1%83%90%e1%83%a0%e1%83%94%e1%83%a3%e1%83%9a%e1%83%9d%e1%83%a1-%e1%83%90%e1%83%a5%e1%83%a1%e1%83%94%e1%83%a1%e1%83%a3%e1%83%90%e1%83%a0%e1%83%94%e1%83%91%e1%83%98",
+    "link": "https://zaraba.ge/product-tag/%e1%83%a1%e1%83%90%e1%83%9b%e1%83%96%e1%83%90%e1%83%a0%e1%83%94%e1%83%a3%e1%83%9a%e1%83%9d%e1%83%a1-%e1%83%90%e1%83%a5%e1%83%a1%e1%83%94%e1%83%a1%e1%83%a3%e1%83%90%e1%83%a0%e1%83%94%e1%83%91%e1%83%98/"
+   },
+   {
+    "id": 1548,
+    "name": "სამზარეულოს ნიჟარა",
+    "slug": "%e1%83%a1%e1%83%90%e1%83%9b%e1%83%96%e1%83%90%e1%83%a0%e1%83%94%e1%83%a3%e1%83%9a%e1%83%9d%e1%83%a1-%e1%83%9c%e1%83%98%e1%83%9f%e1%83%90%e1%83%a0%e1%83%90",
+    "link": "https://zaraba.ge/product-tag/%e1%83%a1%e1%83%90%e1%83%9b%e1%83%96%e1%83%90%e1%83%a0%e1%83%94%e1%83%a3%e1%83%9a%e1%83%9d%e1%83%a1-%e1%83%9c%e1%83%98%e1%83%9f%e1%83%90%e1%83%a0%e1%83%90/"
+   },
+   {
+    "id": 1559,
+    "name": "სამზარეულოს უჟანგავი მეტალის ნიჟარა",
+    "slug": "%e1%83%a1%e1%83%90%e1%83%9b%e1%83%96%e1%83%90%e1%83%a0%e1%83%94%e1%83%a3%e1%83%9a%e1%83%9d%e1%83%a1-%e1%83%a3%e1%83%9f%e1%83%90%e1%83%9c%e1%83%92%e1%83%90%e1%83%95%e1%83%98-%e1%83%9b%e1%83%94%e1%83%a2",
+    "link": "https://zaraba.ge/product-tag/%e1%83%a1%e1%83%90%e1%83%9b%e1%83%96%e1%83%90%e1%83%a0%e1%83%94%e1%83%a3%e1%83%9a%e1%83%9d%e1%83%a1-%e1%83%a3%e1%83%9f%e1%83%90%e1%83%9c%e1%83%92%e1%83%90%e1%83%95%e1%83%98-%e1%83%9b%e1%83%94%e1%83%a2/"
+   },
+   {
+    "id": 1556,
+    "name": "სამზარეულოს ფოლადის ნიჟარა",
+    "slug": "%e1%83%a1%e1%83%90%e1%83%9b%e1%83%96%e1%83%90%e1%83%a0%e1%83%94%e1%83%a3%e1%83%9a%e1%83%9d%e1%83%a1-%e1%83%a4%e1%83%9d%e1%83%9a%e1%83%90%e1%83%93%e1%83%98%e1%83%a1-%e1%83%9c%e1%83%98%e1%83%9f%e1%83%90",
+    "link": "https://zaraba.ge/product-tag/%e1%83%a1%e1%83%90%e1%83%9b%e1%83%96%e1%83%90%e1%83%a0%e1%83%94%e1%83%a3%e1%83%9a%e1%83%9d%e1%83%a1-%e1%83%a4%e1%83%9d%e1%83%9a%e1%83%90%e1%83%93%e1%83%98%e1%83%a1-%e1%83%9c%e1%83%98%e1%83%9f%e1%83%90/"
+   }
+  ],
+  "brands": [],
+  "attributes": [],
+  "variations": [],
+  "grouped_products": [],
+  "has_options": false,
+  "is_purchasable": true,
+  "is_in_stock": true,
+  "is_on_backorder": false,
+  "low_stock_remaining": null,
+  "stock_availability": {
+   "text": "",
+   "class": "in-stock"
+  },
+  "sold_individually": false,
+  "weight": "",
+  "dimensions": {
+   "length": "",
+   "width": "",
+   "height": ""
+  },
+  "formatted_weight": "არ არის",
+  "formatted_dimensions": "არ არის",
+  "is_password_protected": false
+ },
+ {
+  "id": 17786,
+  "name": "სამზარეულოს ნიჟარა 60X45",
+  "slug": "%e1%83%a1%e1%83%90%e1%83%9b%e1%83%96%e1%83%90%e1%83%a0%e1%83%94%e1%83%a3%e1%83%9a%e1%83%9d%e1%83%a1-%e1%83%9c%e1%83%98%e1%83%9f%e1%83%90%e1%83%a0%e1%83%90-60x45",
+  "parent": 0,
+  "type": "simple",
+  "variation": "",
+  "permalink": "https://zaraba.ge/product/%e1%83%a1%e1%83%90%e1%83%9b%e1%83%96%e1%83%90%e1%83%a0%e1%83%94%e1%83%a3%e1%83%9a%e1%83%9d%e1%83%a1-%e1%83%9c%e1%83%98%e1%83%9f%e1%83%90%e1%83%a0%e1%83%90-60x45/",
+  "sku": "",
+  "on_sale": false,
+  "prices": {
+   "price": "12000",
+   "regular_price": "12000",
+   "sale_price": "12000",
+   "price_range": null,
+   "currency_code": "GEL",
+   "currency_symbol": "₾",
+   "currency_minor_unit": 2,
+   "currency_decimal_separator": ".",
+   "currency_thousand_separator": ",",
+   "currency_prefix": "",
+   "currency_suffix": "₾"
+  },
+  "price_html": "<span class=\"electro-price\"><span class=\"woocommerce-Price-amount amount\">120.00<span class=\"woocommerce-Price-currencySymbol\" dir=\"auto\">&#x20be;</span></span></span>",
+  "categories": [
+   {
+    "id": 1442,
+    "name": "სამზარეულო",
+    "slug": "%e1%83%a1%e1%83%90%e1%83%9b%e1%83%96%e1%83%90%e1%83%a0%e1%83%94%e1%83%a3%e1%83%9a%e1%83%9d",
+    "link": "https://zaraba.ge/product-category/%e1%83%a1%e1%83%90%e1%83%9b%e1%83%96%e1%83%90%e1%83%a0%e1%83%94%e1%83%a3%e1%83%9a%e1%83%9d/"
+   },
+   {
+    "id": 1445,
+    "name": "უჟანგავი ფოლადის ნიჟარა",
+    "slug": "%e1%83%a3%e1%83%9f%e1%83%90%e1%83%9c%e1%83%92%e1%83%90%e1%83%95%e1%83%98-%e1%83%a4%e1%83%9d%e1%83%9a%e1%83%90%e1%83%93%e1%83%98%e1%83%a1-%e1%83%9c%e1%83%98%e1%83%9f%e1%83%90%e1%83%a0%e1%83%90",
+    "link": "https://zaraba.ge/product-category/%e1%83%a1%e1%83%90%e1%83%9b%e1%83%96%e1%83%90%e1%83%a0%e1%83%94%e1%83%a3%e1%83%9a%e1%83%9d/%e1%83%a3%e1%83%9f%e1%83%90%e1%83%9c%e1%83%92%e1%83%90%e1%83%95%e1%83%98-%e1%83%a4%e1%83%9d%e1%83%9a%e1%83%90%e1%83%93%e1%83%98%e1%83%a1-%e1%83%9c%e1%83%98%e1%83%9f%e1%83%90%e1%83%a0%e1%83%90/"
+   }
+  ],
+  "tags": [
+   {
+    "id": 1550,
+    "name": "კვადრატული ნიჟარა",
+    "slug": "%e1%83%99%e1%83%95%e1%83%90%e1%83%93%e1%83%a0%e1%83%90%e1%83%a2%e1%83%a3%e1%83%9a%e1%83%98-%e1%83%9c%e1%83%98%e1%83%9f%e1%83%90%e1%83%a0%e1%83%90",
+    "link": "https://zaraba.ge/product-tag/%e1%83%99%e1%83%95%e1%83%90%e1%83%93%e1%83%a0%e1%83%90%e1%83%a2%e1%83%a3%e1%83%9a%e1%83%98-%e1%83%9c%e1%83%98%e1%83%9f%e1%83%90%e1%83%a0%e1%83%90/"
+   },
+   {
+    "id": 1560,
+    "name": "კუხნის ნიჟარა",
+    "slug": "%e1%83%99%e1%83%a3%e1%83%ae%e1%83%9c%e1%83%98%e1%83%a1-%e1%83%9c%e1%83%98%e1%83%9f%e1%83%90%e1%83%a0%e1%83%90",
+    "link": "https://zaraba.ge/product-tag/%e1%83%99%e1%83%a3%e1%83%ae%e1%83%9c%e1%83%98%e1%83%a1-%e1%83%9c%e1%83%98%e1%83%9f%e1%83%90%e1%83%a0%e1%83%90/"
+   },
+   {
+    "id": 1547,
+    "name": "ნიჟარა",
+    "slug": "%e1%83%9c%e1%83%98%e1%83%9f%e1%83%90%e1%83%a0%e1%83%90",
+    "link": "https://zaraba.ge/product-tag/%e1%83%9c%e1%83%98%e1%83%9f%e1%83%90%e1%83%a0%e1%83%90/"
+   },
+   {
+    "id": 1553,
+    "name": "სამზარეულოს აქსესუარები",
+    "slug": "%e1%83%a1%e1%83%90%e1%83%9b%e1%83%96%e1%83%90%e1%83%a0%e1%83%94%e1%83%a3%e1%83%9a%e1%83%9d%e1%83%a1-%e1%83%90%e1%83%a5%e1%83%a1%e1%83%94%e1%83%a1%e1%83%a3%e1%83%90%e1%83%a0%e1%83%94%e1%83%91%e1%83%98",
+    "link": "https://zaraba.ge/product-tag/%e1%83%a1%e1%83%90%e1%83%9b%e1%83%96%e1%83%90%e1%83%a0%e1%83%94%e1%83%a3%e1%83%9a%e1%83%9d%e1%83%a1-%e1%83%90%e1%83%a5%e1%83%a1%e1%83%94%e1%83%a1%e1%83%a3%e1%83%90%e1%83%a0%e1%83%94%e1%83%91%e1%83%98/"
+   },
+   {
+    "id": 1548,
+    "name": "სამზარეულოს ნიჟარა",
+    "slug": "%e1%83%a1%e1%83%90%e1%83%9b%e1%83%96%e1%83%90%e1%83%a0%e1%83%94%e1%83%a3%e1%83%9a%e1%83%9d%e1%83%a1-%e1%83%9c%e1%83%98%e1%83%9f%e1%83%90%e1%83%a0%e1%83%90",
+    "link": "https://zaraba.ge/product-tag/%e1%83%a1%e1%83%90%e1%83%9b%e1%83%96%e1%83%90%e1%83%a0%e1%83%94%e1%83%a3%e1%83%9a%e1%83%9d%e1%83%a1-%e1%83%9c%e1%83%98%e1%83%9f%e1%83%90%e1%83%a0%e1%83%90/"
+   },
+   {
+    "id": 1559,
+    "name": "სამზარეულოს უჟანგავი მეტალის ნიჟარა",
+    "slug": "%e1%83%a1%e1%83%90%e1%83%9b%e1%83%96%e1%83%90%e1%83%a0%e1%83%94%e1%83%a3%e1%83%9a%e1%83%9d%e1%83%a1-%e1%83%a3%e1%83%9f%e1%83%90%e1%83%9c%e1%83%92%e1%83%90%e1%83%95%e1%83%98-%e1%83%9b%e1%83%94%e1%83%a2",
+    "link": "https://zaraba.ge/product-tag/%e1%83%a1%e1%83%90%e1%83%9b%e1%83%96%e1%83%90%e1%83%a0%e1%83%94%e1%83%a3%e1%83%9a%e1%83%9d%e1%83%a1-%e1%83%a3%e1%83%9f%e1%83%90%e1%83%9c%e1%83%92%e1%83%90%e1%83%95%e1%83%98-%e1%83%9b%e1%83%94%e1%83%a2/"
+   },
+   {
+    "id": 1556,
+    "name": "სამზარეულოს ფოლადის ნიჟარა",
+    "slug": "%e1%83%a1%e1%83%90%e1%83%9b%e1%83%96%e1%83%90%e1%83%a0%e1%83%94%e1%83%a3%e1%83%9a%e1%83%9d%e1%83%a1-%e1%83%a4%e1%83%9d%e1%83%9a%e1%83%90%e1%83%93%e1%83%98%e1%83%a1-%e1%83%9c%e1%83%98%e1%83%9f%e1%83%90",
+    "link": "https://zaraba.ge/product-tag/%e1%83%a1%e1%83%90%e1%83%9b%e1%83%96%e1%83%90%e1%83%a0%e1%83%94%e1%83%a3%e1%83%9a%e1%83%9d%e1%83%a1-%e1%83%a4%e1%83%9d%e1%83%9a%e1%83%90%e1%83%93%e1%83%98%e1%83%a1-%e1%83%9c%e1%83%98%e1%83%9f%e1%83%90/"
+   }
+  ],
+  "brands": [],
+  "attributes": [],
+  "variations": [],
+  "grouped_products": [],
+  "has_options": false,
+  "is_purchasable": true,
+  "is_in_stock": true,
+  "is_on_backorder": false,
+  "low_stock_remaining": null,
+  "stock_availability": {
+   "text": "",
+   "class": "in-stock"
+  },
+  "sold_individually": false,
+  "weight": "",
+  "dimensions": {
+   "length": "",
+   "width": "",
+   "height": ""
+  },
+  "formatted_weight": "არ არის",
+  "formatted_dimensions": "არ არის",
+  "is_password_protected": false
+ },
+ {
+  "id": 17782,
+  "name": "სამზარეულოს ნიჟარ 55-45",
+  "slug": "%e1%83%a1%e1%83%90%e1%83%9b%e1%83%96%e1%83%90%e1%83%a0%e1%83%94%e1%83%a3%e1%83%9a%e1%83%9d%e1%83%a1-%e1%83%9c%e1%83%98%e1%83%9f%e1%83%90%e1%83%a0",
+  "parent": 0,
+  "type": "simple",
+  "variation": "",
+  "permalink": "https://zaraba.ge/product/%e1%83%a1%e1%83%90%e1%83%9b%e1%83%96%e1%83%90%e1%83%a0%e1%83%94%e1%83%a3%e1%83%9a%e1%83%9d%e1%83%a1-%e1%83%9c%e1%83%98%e1%83%9f%e1%83%90%e1%83%a0/",
+  "sku": "",
+  "on_sale": false,
+  "prices": {
+   "price": "11000",
+   "regular_price": "11000",
+   "sale_price": "11000",
+   "price_range": null,
+   "currency_code": "GEL",
+   "currency_symbol": "₾",
+   "currency_minor_unit": 2,
+   "currency_decimal_separator": ".",
+   "currency_thousand_separator": ",",
+   "currency_prefix": "",
+   "currency_suffix": "₾"
+  },
+  "price_html": "<span class=\"electro-price\"><span class=\"woocommerce-Price-amount amount\">110.00<span class=\"woocommerce-Price-currencySymbol\" dir=\"auto\">&#x20be;</span></span></span>",
+  "categories": [
+   {
+    "id": 1442,
+    "name": "სამზარეულო",
+    "slug": "%e1%83%a1%e1%83%90%e1%83%9b%e1%83%96%e1%83%90%e1%83%a0%e1%83%94%e1%83%a3%e1%83%9a%e1%83%9d",
+    "link": "https://zaraba.ge/product-category/%e1%83%a1%e1%83%90%e1%83%9b%e1%83%96%e1%83%90%e1%83%a0%e1%83%94%e1%83%a3%e1%83%9a%e1%83%9d/"
+   },
+   {
+    "id": 1445,
+    "name": "უჟანგავი ფოლადის ნიჟარა",
+    "slug": "%e1%83%a3%e1%83%9f%e1%83%90%e1%83%9c%e1%83%92%e1%83%90%e1%83%95%e1%83%98-%e1%83%a4%e1%83%9d%e1%83%9a%e1%83%90%e1%83%93%e1%83%98%e1%83%a1-%e1%83%9c%e1%83%98%e1%83%9f%e1%83%90%e1%83%a0%e1%83%90",
+    "link": "https://zaraba.ge/product-category/%e1%83%a1%e1%83%90%e1%83%9b%e1%83%96%e1%83%90%e1%83%a0%e1%83%94%e1%83%a3%e1%83%9a%e1%83%9d/%e1%83%a3%e1%83%9f%e1%83%90%e1%83%9c%e1%83%92%e1%83%90%e1%83%95%e1%83%98-%e1%83%a4%e1%83%9d%e1%83%9a%e1%83%90%e1%83%93%e1%83%98%e1%83%a1-%e1%83%9c%e1%83%98%e1%83%9f%e1%83%90%e1%83%a0%e1%83%90/"
+   }
+  ],
+  "tags": [
+   {
+    "id": 1557,
+    "name": "55-45 სამზარეულოს ნიჟარა",
+    "slug": "55-45-%e1%83%a1%e1%83%90%e1%83%9b%e1%83%96%e1%83%90%e1%83%a0%e1%83%94%e1%83%a3%e1%83%9a%e1%83%9d%e1%83%a1-%e1%83%9c%e1%83%98%e1%83%9f%e1%83%90%e1%83%a0%e1%83%90",
+    "link": "https://zaraba.ge/product-tag/55-45-%e1%83%a1%e1%83%90%e1%83%9b%e1%83%96%e1%83%90%e1%83%a0%e1%83%94%e1%83%a3%e1%83%9a%e1%83%9d%e1%83%a1-%e1%83%9c%e1%83%98%e1%83%9f%e1%83%90%e1%83%a0%e1%83%90/"
+   },
+   {
+    "id": 1554,
+    "name": "stainless steel sink",
+    "slug": "stainless-steel-sink",
+    "link": "https://zaraba.ge/product-tag/stainless-steel-sink/"
+   },
+   {
+    "id": 1548,
+    "name": "სამზარეულოს ნიჟარა",
+    "slug": "%e1%83%a1%e1%83%90%e1%83%9b%e1%83%96%e1%83%90%e1%83%a0%e1%83%94%e1%83%a3%e1%83%9a%e1%83%9d%e1%83%a1-%e1%83%9c%e1%83%98%e1%83%9f%e1%83%90%e1%83%a0%e1%83%90",
+    "link": "https://zaraba.ge/product-tag/%e1%83%a1%e1%83%90%e1%83%9b%e1%83%96%e1%83%90%e1%83%a0%e1%83%94%e1%83%a3%e1%83%9a%e1%83%9d%e1%83%a1-%e1%83%9c%e1%83%98%e1%83%9f%e1%83%90%e1%83%a0%e1%83%90/"
+   },
+   {
+    "id": 1559,
+    "name": "სამზარეულოს უჟანგავი მეტალის ნიჟარა",
+    "slug": "%e1%83%a1%e1%83%90%e1%83%9b%e1%83%96%e1%83%90%e1%83%a0%e1%83%94%e1%83%a3%e1%83%9a%e1%83%9d%e1%83%a1-%e1%83%a3%e1%83%9f%e1%83%90%e1%83%9c%e1%83%92%e1%83%90%e1%83%95%e1%83%98-%e1%83%9b%e1%83%94%e1%83%a2",
+    "link": "https://zaraba.ge/product-tag/%e1%83%a1%e1%83%90%e1%83%9b%e1%83%96%e1%83%90%e1%83%a0%e1%83%94%e1%83%a3%e1%83%9a%e1%83%9d%e1%83%a1-%e1%83%a3%e1%83%9f%e1%83%90%e1%83%9c%e1%83%92%e1%83%90%e1%83%95%e1%83%98-%e1%83%9b%e1%83%94%e1%83%a2/"
+   },
+   {
+    "id": 1556,
+    "name": "სამზარეულოს ფოლადის ნიჟარა",
+    "slug": "%e1%83%a1%e1%83%90%e1%83%9b%e1%83%96%e1%83%90%e1%83%a0%e1%83%94%e1%83%a3%e1%83%9a%e1%83%9d%e1%83%a1-%e1%83%a4%e1%83%9d%e1%83%9a%e1%83%90%e1%83%93%e1%83%98%e1%83%a1-%e1%83%9c%e1%83%98%e1%83%9f%e1%83%90",
+    "link": "https://zaraba.ge/product-tag/%e1%83%a1%e1%83%90%e1%83%9b%e1%83%96%e1%83%90%e1%83%a0%e1%83%94%e1%83%a3%e1%83%9a%e1%83%9d%e1%83%a1-%e1%83%a4%e1%83%9d%e1%83%9a%e1%83%90%e1%83%93%e1%83%98%e1%83%a1-%e1%83%9c%e1%83%98%e1%83%9f%e1%83%90/"
+   },
+   {
+    "id": 1558,
+    "name": "უჟანგავი მეტალის ნიჟარა",
+    "slug": "%e1%83%a3%e1%83%9f%e1%83%90%e1%83%9c%e1%83%92%e1%83%90%e1%83%95%e1%83%98-%e1%83%9b%e1%83%94%e1%83%a2%e1%83%90%e1%83%9a%e1%83%98%e1%83%a1-%e1%83%9c%e1%83%98%e1%83%9f%e1%83%90%e1%83%a0%e1%83%90",
+    "link": "https://zaraba.ge/product-tag/%e1%83%a3%e1%83%9f%e1%83%90%e1%83%9c%e1%83%92%e1%83%90%e1%83%95%e1%83%98-%e1%83%9b%e1%83%94%e1%83%a2%e1%83%90%e1%83%9a%e1%83%98%e1%83%a1-%e1%83%9c%e1%83%98%e1%83%9f%e1%83%90%e1%83%a0%e1%83%90/"
+   }
+  ],
+  "brands": [],
+  "attributes": [],
+  "variations": [],
+  "grouped_products": [],
+  "has_options": false,
+  "is_purchasable": true,
+  "is_in_stock": true,
+  "is_on_backorder": false,
+  "low_stock_remaining": null,
+  "stock_availability": {
+   "text": "",
+   "class": "in-stock"
+  },
+  "sold_individually": false,
+  "weight": "",
+  "dimensions": {
+   "length": "",
+   "width": "",
+   "height": ""
+  },
+  "formatted_weight": "არ არის",
+  "formatted_dimensions": "არ არის",
+  "is_password_protected": false
+ },
+ {
+  "id": 17777,
+  "name": "სამზარეულოს მეტალის ნიჟარა 50-42",
+  "slug": "%e1%83%a1%e1%83%90%e1%83%9b%e1%83%96%e1%83%90%e1%83%a0%e1%83%94%e1%83%a3%e1%83%9a%e1%83%9d%e1%83%a1-%e1%83%9b%e1%83%94%e1%83%a2%e1%83%90%e1%83%9a%e1%83%98%e1%83%a1-%e1%83%9c%e1%83%98%e1%83%9f-2",
+  "parent": 0,
+  "type": "simple",
+  "variation": "",
+  "permalink": "https://zaraba.ge/product/%e1%83%a1%e1%83%90%e1%83%9b%e1%83%96%e1%83%90%e1%83%a0%e1%83%94%e1%83%a3%e1%83%9a%e1%83%9d%e1%83%a1-%e1%83%9b%e1%83%94%e1%83%a2%e1%83%90%e1%83%9a%e1%83%98%e1%83%a1-%e1%83%9c%e1%83%98%e1%83%9f-2/",
+  "sku": "",
+  "on_sale": false,
+  "prices": {
+   "price": "10000",
+   "regular_price": "10000",
+   "sale_price": "10000",
+   "price_range": null,
+   "currency_code": "GEL",
+   "currency_symbol": "₾",
+   "currency_minor_unit": 2,
+   "currency_decimal_separator": ".",
+   "currency_thousand_separator": ",",
+   "currency_prefix": "",
+   "currency_suffix": "₾"
+  },
+  "price_html": "<span class=\"electro-price\"><span class=\"woocommerce-Price-amount amount\">100.00<span class=\"woocommerce-Price-currencySymbol\" dir=\"auto\">&#x20be;</span></span></span>",
+  "categories": [
+   {
+    "id": 1442,
+    "name": "სამზარეულო",
+    "slug": "%e1%83%a1%e1%83%90%e1%83%9b%e1%83%96%e1%83%90%e1%83%a0%e1%83%94%e1%83%a3%e1%83%9a%e1%83%9d",
+    "link": "https://zaraba.ge/product-category/%e1%83%a1%e1%83%90%e1%83%9b%e1%83%96%e1%83%90%e1%83%a0%e1%83%94%e1%83%a3%e1%83%9a%e1%83%9d/"
+   },
+   {
+    "id": 1445,
+    "name": "უჟანგავი ფოლადის ნიჟარა",
+    "slug": "%e1%83%a3%e1%83%9f%e1%83%90%e1%83%9c%e1%83%92%e1%83%90%e1%83%95%e1%83%98-%e1%83%a4%e1%83%9d%e1%83%9a%e1%83%90%e1%83%93%e1%83%98%e1%83%a1-%e1%83%9c%e1%83%98%e1%83%9f%e1%83%90%e1%83%a0%e1%83%90",
+    "link": "https://zaraba.ge/product-category/%e1%83%a1%e1%83%90%e1%83%9b%e1%83%96%e1%83%90%e1%83%a0%e1%83%94%e1%83%a3%e1%83%9a%e1%83%9d/%e1%83%a3%e1%83%9f%e1%83%90%e1%83%9c%e1%83%92%e1%83%90%e1%83%95%e1%83%98-%e1%83%a4%e1%83%9d%e1%83%9a%e1%83%90%e1%83%93%e1%83%98%e1%83%a1-%e1%83%9c%e1%83%98%e1%83%9f%e1%83%90%e1%83%a0%e1%83%90/"
+   }
+  ],
+  "tags": [
+   {
+    "id": 1555,
+    "name": "50-42 ფოლადის ნიჟარა",
+    "slug": "50-42-%e1%83%a4%e1%83%9d%e1%83%9a%e1%83%90%e1%83%93%e1%83%98%e1%83%a1-%e1%83%9c%e1%83%98%e1%83%9f%e1%83%90%e1%83%a0%e1%83%90",
+    "link": "https://zaraba.ge/product-tag/50-42-%e1%83%a4%e1%83%9d%e1%83%9a%e1%83%90%e1%83%93%e1%83%98%e1%83%a1-%e1%83%9c%e1%83%98%e1%83%9f%e1%83%90%e1%83%a0%e1%83%90/"
+   },
+   {
+    "id": 1554,
+    "name": "stainless steel sink",
+    "slug": "stainless-steel-sink",
+    "link": "https://zaraba.ge/product-tag/stainless-steel-sink/"
+   },
+   {
+    "id": 1550,
+    "name": "კვადრატული ნიჟარა",
+    "slug": "%e1%83%99%e1%83%95%e1%83%90%e1%83%93%e1%83%a0%e1%83%90%e1%83%a2%e1%83%a3%e1%83%9a%e1%83%98-%e1%83%9c%e1%83%98%e1%83%9f%e1%83%90%e1%83%a0%e1%83%90",
+    "link": "https://zaraba.ge/product-tag/%e1%83%99%e1%83%95%e1%83%90%e1%83%93%e1%83%a0%e1%83%90%e1%83%a2%e1%83%a3%e1%83%9a%e1%83%98-%e1%83%9c%e1%83%98%e1%83%9f%e1%83%90%e1%83%a0%e1%83%90/"
+   },
+   {
+    "id": 1553,
+    "name": "სამზარეულოს აქსესუარები",
+    "slug": "%e1%83%a1%e1%83%90%e1%83%9b%e1%83%96%e1%83%90%e1%83%a0%e1%83%94%e1%83%a3%e1%83%9a%e1%83%9d%e1%83%a1-%e1%83%90%e1%83%a5%e1%83%a1%e1%83%94%e1%83%a1%e1%83%a3%e1%83%90%e1%83%a0%e1%83%94%e1%83%91%e1%83%98",
+    "link": "https://zaraba.ge/product-tag/%e1%83%a1%e1%83%90%e1%83%9b%e1%83%96%e1%83%90%e1%83%a0%e1%83%94%e1%83%a3%e1%83%9a%e1%83%9d%e1%83%a1-%e1%83%90%e1%83%a5%e1%83%a1%e1%83%94%e1%83%a1%e1%83%a3%e1%83%90%e1%83%a0%e1%83%94%e1%83%91%e1%83%98/"
+   },
+   {
+    "id": 1548,
+    "name": "სამზარეულოს ნიჟარა",
+    "slug": "%e1%83%a1%e1%83%90%e1%83%9b%e1%83%96%e1%83%90%e1%83%a0%e1%83%94%e1%83%a3%e1%83%9a%e1%83%9d%e1%83%a1-%e1%83%9c%e1%83%98%e1%83%9f%e1%83%90%e1%83%a0%e1%83%90",
+    "link": "https://zaraba.ge/product-tag/%e1%83%a1%e1%83%90%e1%83%9b%e1%83%96%e1%83%90%e1%83%a0%e1%83%94%e1%83%a3%e1%83%9a%e1%83%9d%e1%83%a1-%e1%83%9c%e1%83%98%e1%83%9f%e1%83%90%e1%83%a0%e1%83%90/"
+   },
+   {
+    "id": 1556,
+    "name": "სამზარეულოს ფოლადის ნიჟარა",
+    "slug": "%e1%83%a1%e1%83%90%e1%83%9b%e1%83%96%e1%83%90%e1%83%a0%e1%83%94%e1%83%a3%e1%83%9a%e1%83%9d%e1%83%a1-%e1%83%a4%e1%83%9d%e1%83%9a%e1%83%90%e1%83%93%e1%83%98%e1%83%a1-%e1%83%9c%e1%83%98%e1%83%9f%e1%83%90",
+    "link": "https://zaraba.ge/product-tag/%e1%83%a1%e1%83%90%e1%83%9b%e1%83%96%e1%83%90%e1%83%a0%e1%83%94%e1%83%a3%e1%83%9a%e1%83%9d%e1%83%a1-%e1%83%a4%e1%83%9d%e1%83%9a%e1%83%90%e1%83%93%e1%83%98%e1%83%a1-%e1%83%9c%e1%83%98%e1%83%9f%e1%83%90/"
+   }
+  ],
+  "brands": [],
+  "attributes": [],
+  "variations": [],
+  "grouped_products": [],
+  "has_options": false,
+  "is_purchasable": true,
+  "is_in_stock": true,
+  "is_on_backorder": false,
+  "low_stock_remaining": null,
+  "stock_availability": {
+   "text": "",
+   "class": "in-stock"
+  },
+  "sold_individually": false,
+  "weight": "",
+  "dimensions": {
+   "length": "",
+   "width": "",
+   "height": ""
+  },
+  "formatted_weight": "არ არის",
+  "formatted_dimensions": "არ არის",
+  "is_password_protected": false
+ },
+ {
+  "id": 17772,
+  "name": "სამზარეულოს მეტალის ნიჟარა 40-40",
+  "slug": "%e1%83%a1%e1%83%90%e1%83%9b%e1%83%96%e1%83%90%e1%83%a0%e1%83%94%e1%83%a3%e1%83%9a%e1%83%9d%e1%83%a1-%e1%83%9b%e1%83%94%e1%83%a2%e1%83%90%e1%83%9a%e1%83%98%e1%83%a1-%e1%83%9c%e1%83%98%e1%83%9f%e1%83%90",
+  "parent": 0,
+  "type": "simple",
+  "variation": "",
+  "permalink": "https://zaraba.ge/product/%e1%83%a1%e1%83%90%e1%83%9b%e1%83%96%e1%83%90%e1%83%a0%e1%83%94%e1%83%a3%e1%83%9a%e1%83%9d%e1%83%a1-%e1%83%9b%e1%83%94%e1%83%a2%e1%83%90%e1%83%9a%e1%83%98%e1%83%a1-%e1%83%9c%e1%83%98%e1%83%9f%e1%83%90/",
+  "sku": "",
+  "on_sale": false,
+  "prices": {
+   "price": "9000",
+   "regular_price": "9000",
+   "sale_price": "9000",
+   "price_range": null,
+   "currency_code": "GEL",
+   "currency_symbol": "₾",
+   "currency_minor_unit": 2,
+   "currency_decimal_separator": ".",
+   "currency_thousand_separator": ",",
+   "currency_prefix": "",
+   "currency_suffix": "₾"
+  },
+  "price_html": "<span class=\"electro-price\"><span class=\"woocommerce-Price-amount amount\">90.00<span class=\"woocommerce-Price-currencySymbol\" dir=\"auto\">&#x20be;</span></span></span>",
+  "categories": [
+   {
+    "id": 1442,
+    "name": "სამზარეულო",
+    "slug": "%e1%83%a1%e1%83%90%e1%83%9b%e1%83%96%e1%83%90%e1%83%a0%e1%83%94%e1%83%a3%e1%83%9a%e1%83%9d",
+    "link": "https://zaraba.ge/product-category/%e1%83%a1%e1%83%90%e1%83%9b%e1%83%96%e1%83%90%e1%83%a0%e1%83%94%e1%83%a3%e1%83%9a%e1%83%9d/"
+   },
+   {
+    "id": 1445,
+    "name": "უჟანგავი ფოლადის ნიჟარა",
+    "slug": "%e1%83%a3%e1%83%9f%e1%83%90%e1%83%9c%e1%83%92%e1%83%90%e1%83%95%e1%83%98-%e1%83%a4%e1%83%9d%e1%83%9a%e1%83%90%e1%83%93%e1%83%98%e1%83%a1-%e1%83%9c%e1%83%98%e1%83%9f%e1%83%90%e1%83%a0%e1%83%90",
+    "link": "https://zaraba.ge/product-category/%e1%83%a1%e1%83%90%e1%83%9b%e1%83%96%e1%83%90%e1%83%a0%e1%83%94%e1%83%a3%e1%83%9a%e1%83%9d/%e1%83%a3%e1%83%9f%e1%83%90%e1%83%9c%e1%83%92%e1%83%90%e1%83%95%e1%83%98-%e1%83%a4%e1%83%9d%e1%83%9a%e1%83%90%e1%83%93%e1%83%98%e1%83%a1-%e1%83%9c%e1%83%98%e1%83%9f%e1%83%90%e1%83%a0%e1%83%90/"
+   }
+  ],
+  "tags": [
+   {
+    "id": 1551,
+    "name": "40X40 ნიჟარა",
+    "slug": "40x40-%e1%83%9c%e1%83%98%e1%83%9f%e1%83%90%e1%83%a0%e1%83%90",
+    "link": "https://zaraba.ge/product-tag/40x40-%e1%83%9c%e1%83%98%e1%83%9f%e1%83%90%e1%83%a0%e1%83%90/"
+   },
+   {
+    "id": 1554,
+    "name": "stainless steel sink",
+    "slug": "stainless-steel-sink",
+    "link": "https://zaraba.ge/product-tag/stainless-steel-sink/"
+   },
+   {
+    "id": 1550,
+    "name": "კვადრატული ნიჟარა",
+    "slug": "%e1%83%99%e1%83%95%e1%83%90%e1%83%93%e1%83%a0%e1%83%90%e1%83%a2%e1%83%a3%e1%83%9a%e1%83%98-%e1%83%9c%e1%83%98%e1%83%9f%e1%83%90%e1%83%a0%e1%83%90",
+    "link": "https://zaraba.ge/product-tag/%e1%83%99%e1%83%95%e1%83%90%e1%83%93%e1%83%a0%e1%83%90%e1%83%a2%e1%83%a3%e1%83%9a%e1%83%98-%e1%83%9c%e1%83%98%e1%83%9f%e1%83%90%e1%83%a0%e1%83%90/"
+   },
+   {
+    "id": 1547,
+    "name": "ნიჟარა",
+    "slug": "%e1%83%9c%e1%83%98%e1%83%9f%e1%83%90%e1%83%a0%e1%83%90",
+    "link": "https://zaraba.ge/product-tag/%e1%83%9c%e1%83%98%e1%83%9f%e1%83%90%e1%83%a0%e1%83%90/"
+   },
+   {
+    "id": 1553,
+    "name": "სამზარეულოს აქსესუარები",
+    "slug": "%e1%83%a1%e1%83%90%e1%83%9b%e1%83%96%e1%83%90%e1%83%a0%e1%83%94%e1%83%a3%e1%83%9a%e1%83%9d%e1%83%a1-%e1%83%90%e1%83%a5%e1%83%a1%e1%83%94%e1%83%a1%e1%83%a3%e1%83%90%e1%83%a0%e1%83%94%e1%83%91%e1%83%98",
+    "link": "https://zaraba.ge/product-tag/%e1%83%a1%e1%83%90%e1%83%9b%e1%83%96%e1%83%90%e1%83%a0%e1%83%94%e1%83%a3%e1%83%9a%e1%83%9d%e1%83%a1-%e1%83%90%e1%83%a5%e1%83%a1%e1%83%94%e1%83%a1%e1%83%a3%e1%83%90%e1%83%a0%e1%83%94%e1%83%91%e1%83%98/"
+   },
+   {
+    "id": 1548,
+    "name": "სამზარეულოს ნიჟარა",
+    "slug": "%e1%83%a1%e1%83%90%e1%83%9b%e1%83%96%e1%83%90%e1%83%a0%e1%83%94%e1%83%a3%e1%83%9a%e1%83%9d%e1%83%a1-%e1%83%9c%e1%83%98%e1%83%9f%e1%83%90%e1%83%a0%e1%83%90",
+    "link": "https://zaraba.ge/product-tag/%e1%83%a1%e1%83%90%e1%83%9b%e1%83%96%e1%83%90%e1%83%a0%e1%83%94%e1%83%a3%e1%83%9a%e1%83%9d%e1%83%a1-%e1%83%9c%e1%83%98%e1%83%9f%e1%83%90%e1%83%a0%e1%83%90/"
+   },
+   {
+    "id": 1549,
+    "name": "უჟანგავი ფოლადის ნიჟარა",
+    "slug": "%e1%83%a3%e1%83%9f%e1%83%90%e1%83%9c%e1%83%92%e1%83%90%e1%83%95%e1%83%98-%e1%83%a4%e1%83%9d%e1%83%9a%e1%83%90%e1%83%93%e1%83%98%e1%83%a1-%e1%83%9c%e1%83%98%e1%83%9f%e1%83%90%e1%83%a0%e1%83%90",
+    "link": "https://zaraba.ge/product-tag/%e1%83%a3%e1%83%9f%e1%83%90%e1%83%9c%e1%83%92%e1%83%90%e1%83%95%e1%83%98-%e1%83%a4%e1%83%9d%e1%83%9a%e1%83%90%e1%83%93%e1%83%98%e1%83%a1-%e1%83%9c%e1%83%98%e1%83%9f%e1%83%90%e1%83%a0%e1%83%90/"
+   },
+   {
+    "id": 1552,
+    "name": "ღრმა ნიჟარა",
+    "slug": "%e1%83%a6%e1%83%a0%e1%83%9b%e1%83%90-%e1%83%9c%e1%83%98%e1%83%9f%e1%83%90%e1%83%a0%e1%83%90",
+    "link": "https://zaraba.ge/product-tag/%e1%83%a6%e1%83%a0%e1%83%9b%e1%83%90-%e1%83%9c%e1%83%98%e1%83%9f%e1%83%90%e1%83%a0%e1%83%90/"
+   }
+  ],
+  "brands": [],
+  "attributes": [],
+  "variations": [],
+  "grouped_products": [],
+  "has_options": false,
+  "is_purchasable": true,
+  "is_in_stock": true,
+  "is_on_backorder": false,
+  "low_stock_remaining": null,
+  "stock_availability": {
+   "text": "",
+   "class": "in-stock"
+  },
+  "sold_individually": false,
+  "weight": "",
+  "dimensions": {
+   "length": "",
+   "width": "",
+   "height": ""
+  },
+  "formatted_weight": "არ არის",
+  "formatted_dimensions": "არ არის",
+  "is_password_protected": false
+ }
+]

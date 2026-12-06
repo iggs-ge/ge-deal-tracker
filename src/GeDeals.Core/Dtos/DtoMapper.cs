@@ -13,7 +13,7 @@ public static class DtoMapper
         x.Price, x.Currency, x.PriceGel, x.PriceUsd,
         x.Category == Categories.RealEstate && x.PriceGel is not null && x.AreaM2 > 0
             ? Math.Round(x.PriceGel.Value / x.AreaM2.Value, 2) : null,
-        x.Views, x.Promoted, x.FirstSeen, x.LastSeen, x.SitePostedDate, copies, x.GroupId, x.Group?.Name, x.Valuation?.ToDto());
+        x.Views, x.Promoted, x.FirstSeen, x.LastSeen, x.SavedAt == x.LastSeen ? x.SavedAt : null, x.SitePostedDate, copies, x.GroupId, x.Group?.Name, x.Valuation?.ToDto());
 
     public static ValuationDto ToDto(this ListingValuation v) => new(
         v.Verdict, v.NotEnoughReason, v.Confidence, v.Comparables, v.MarketPriceGel, v.MarketLowGel, v.MarketHighGel, v.BelowMarketPct,

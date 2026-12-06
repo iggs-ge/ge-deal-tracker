@@ -77,6 +77,16 @@ public class EvidenceServiceTests(TestDatabase database) : DatabaseTest(database
         Assert.Empty(await EvidenceAsync(e => e.ForProductAsync(new ProductQuery("chairs", new Dictionary<string, FilterValue>()), default)));
     }
 
+    /// <summary>Now is March 2027. The second quarter should have been replaced long ago.</summary>
+    [Fact]
+    public async Task An_old_price_index_is_shown_but_speaks_for_nothing()
+    {
+        var flat = Flat(1);
+        await SaveAsync(flat, Fact("rppi:tbilisi", "2026-Q2", ("changeYearPct", "8")));
+        var index = await Of(flat, "tbilisiPriceIndex");
+        Assert.Equal((EvidenceState.Found, EvidenceEffect.Info, "2026-Q2"), (index.State, index.Effect, index.Values["period"]));
+    }
+
     [Theory]
     [InlineData("TOYOTA", "2016", EvidenceEffect.For)]
     [InlineData("TOYOTA", "2012", EvidenceEffect.Against)]

@@ -1,0 +1,610 @@
+[
+ {
+  "id": 10120,
+  "name": "სამზარეულოს ქაღალდის ხელსახოცი დანაყოფებით",
+  "type": "simple",
+  "permalink": "https://www.safesept.ge/category/higiena/%e1%83%a5%e1%83%90%e1%83%a6%e1%83%90%e1%83%9a%e1%83%93%e1%83%98%e1%83%a1-%e1%83%ae%e1%83%94%e1%83%9a%e1%83%a1%e1%83%90%e1%83%ae%e1%83%9d%e1%83%aa%e1%83%98/%e1%83%a1%e1%83%90%e1%83%9b%e1%83%96%e1%83%90%e1%83%a0%e1%83%94%e1%83%a3%e1%83%9a%e1%83%9d%e1%83%a1-%e1%83%a5%e1%83%90%e1%83%a6%e1%83%90%e1%83%9a%e1%83%93%e1%83%98%e1%83%a1-%e1%83%ae%e1%83%94-2/",
+  "sku": "12014-1-1",
+  "on_sale": true,
+  "prices": {
+   "price": "710",
+   "regular_price": "1000",
+   "sale_price": "710",
+   "price_range": null,
+   "currency_code": "GEL",
+   "currency_symbol": "₾",
+   "currency_minor_unit": 2,
+   "currency_decimal_separator": ".",
+   "currency_thousand_separator": ",",
+   "currency_prefix": "₾",
+   "currency_suffix": ""
+  },
+  "categories": [
+   {
+    "id": 76,
+    "name": "ფასდაკლება"
+   },
+   {
+    "id": 249,
+    "name": "ქაღალდის ხელსახოცი"
+   },
+   {
+    "id": 228,
+    "name": "ჰიგიენა/ქიმია"
+   }
+  ],
+  "attributes": [],
+  "variations": [],
+  "is_in_stock": true,
+  "low_stock_remaining": null,
+  "is_purchasable": true
+ },
+ {
+  "id": 10119,
+  "name": "სამზარეულოს ქაღალდის ხელსახოცი დანაყოფების გარეშე  იმპორტული",
+  "type": "simple",
+  "permalink": "https://www.safesept.ge/category/higiena/%e1%83%a5%e1%83%90%e1%83%a6%e1%83%90%e1%83%9a%e1%83%93%e1%83%98%e1%83%a1-%e1%83%ae%e1%83%94%e1%83%9a%e1%83%a1%e1%83%90%e1%83%ae%e1%83%9d%e1%83%aa%e1%83%98/%e1%83%a1%e1%83%90%e1%83%9b%e1%83%96%e1%83%90%e1%83%a0%e1%83%94%e1%83%a3%e1%83%9a%e1%83%9d%e1%83%a1-%e1%83%a5%e1%83%90%e1%83%a6%e1%83%90%e1%83%9a%e1%83%93%e1%83%98%e1%83%a1-%e1%83%ae%e1%83%94%e1%83%9a/",
+  "sku": "12014-1",
+  "on_sale": true,
+  "prices": {
+   "price": "710",
+   "regular_price": "1000",
+   "sale_price": "710",
+   "price_range": null,
+   "currency_code": "GEL",
+   "currency_symbol": "₾",
+   "currency_minor_unit": 2,
+   "currency_decimal_separator": ".",
+   "currency_thousand_separator": ",",
+   "currency_prefix": "₾",
+   "currency_suffix": ""
+  },
+  "categories": [
+   {
+    "id": 76,
+    "name": "ფასდაკლება"
+   },
+   {
+    "id": 249,
+    "name": "ქაღალდის ხელსახოცი"
+   },
+   {
+    "id": 228,
+    "name": "ჰიგიენა/ქიმია"
+   }
+  ],
+  "attributes": [],
+  "variations": [],
+  "is_in_stock": true,
+  "low_stock_remaining": null,
+  "is_purchasable": true
+ },
+ {
+  "id": 9983,
+  "name": "ზეტის ქაღალდის ხელსახოცი იმპორტული",
+  "type": "simple",
+  "permalink": "https://www.safesept.ge/category/higiena/%e1%83%a5%e1%83%90%e1%83%a6%e1%83%90%e1%83%9a%e1%83%93%e1%83%98%e1%83%a1-%e1%83%ae%e1%83%94%e1%83%9a%e1%83%a1%e1%83%90%e1%83%ae%e1%83%9d%e1%83%aa%e1%83%98/z-xelsaxoci-turquli/",
+  "sku": "10186",
+  "on_sale": true,
+  "prices": {
+   "price": "320",
+   "regular_price": "390",
+   "sale_price": "320",
+   "price_range": null,
+   "currency_code": "GEL",
+   "currency_symbol": "₾",
+   "currency_minor_unit": 2,
+   "currency_decimal_separator": ".",
+   "currency_thousand_separator": ",",
+   "currency_prefix": "₾",
+   "currency_suffix": ""
+  },
+  "categories": [
+   {
+    "id": 76,
+    "name": "ფასდაკლება"
+   },
+   {
+    "id": 249,
+    "name": "ქაღალდის ხელსახოცი"
+   },
+   {
+    "id": 228,
+    "name": "ჰიგიენა/ქიმია"
+   }
+  ],
+  "attributes": [],
+  "variations": [],
+  "is_in_stock": false,
+  "low_stock_remaining": null,
+  "is_purchasable": true
+ },
+ {
+  "id": 9955,
+  "name": "იასამნისფერი ბახილები 100 ცალი",
+  "type": "simple",
+  "permalink": "https://www.safesept.ge/category/samedicino/baxilebi-iasamnisferi/",
+  "sku": "15000",
+  "on_sale": false,
+  "prices": {
+   "price": "1500",
+   "regular_price": "1500",
+   "sale_price": "1500",
+   "price_range": null,
+   "currency_code": "GEL",
+   "currency_symbol": "₾",
+   "currency_minor_unit": 2,
+   "currency_decimal_separator": ".",
+   "currency_thousand_separator": ",",
+   "currency_prefix": "₾",
+   "currency_suffix": ""
+  },
+  "categories": [
+   {
+    "id": 91,
+    "name": "ბახილები"
+   },
+   {
+    "id": 62,
+    "name": "სამედიცინო"
+   }
+  ],
+  "attributes": [],
+  "variations": [],
+  "is_in_stock": false,
+  "low_stock_remaining": 0,
+  "is_purchasable": true
+ },
+ {
+  "id": 9942,
+  "name": "თხევადი საპნის / სადეზინფექციოს დისპენსერი 500 მლ",
+  "type": "simple",
+  "permalink": "https://www.safesept.ge/category/dispenseri/dispenseri-500ml/",
+  "sku": "12021",
+  "on_sale": false,
+  "prices": {
+   "price": "1860",
+   "regular_price": "1860",
+   "sale_price": "1860",
+   "price_range": null,
+   "currency_code": "GEL",
+   "currency_symbol": "₾",
+   "currency_minor_unit": 2,
+   "currency_decimal_separator": ".",
+   "currency_thousand_separator": ",",
+   "currency_prefix": "₾",
+   "currency_suffix": ""
+  },
+  "categories": [
+   {
+    "id": 90,
+    "name": "დისპენსერი"
+   }
+  ],
+  "attributes": [
+   {
+    "id": 3,
+    "name": "ფერი",
+    "taxonomy": "pa_pa-color",
+    "has_variations": false,
+    "terms": [
+     {
+      "id": 128,
+      "name": "თეთრი",
+      "slug": "white"
+     }
+    ]
+   },
+   {
+    "id": 2,
+    "name": "მოცულობა",
+    "taxonomy": "pa_volume",
+    "has_variations": false,
+    "terms": [
+     {
+      "id": 277,
+      "name": "500 მლ",
+      "slug": "500-%e1%83%9b%e1%83%9a"
+     }
+    ]
+   }
+  ],
+  "variations": [],
+  "is_in_stock": false,
+  "low_stock_remaining": null,
+  "is_purchasable": true
+ },
+ {
+  "id": 9940,
+  "name": "სველი ხელსახოცი 25 ცალი",
+  "type": "simple",
+  "permalink": "https://www.safesept.ge/category/higiena/wet-wipes/sveli-xelsaxoci-25c/",
+  "sku": "12020",
+  "on_sale": false,
+  "prices": {
+   "price": "440",
+   "regular_price": "440",
+   "sale_price": "440",
+   "price_range": null,
+   "currency_code": "GEL",
+   "currency_symbol": "₾",
+   "currency_minor_unit": 2,
+   "currency_decimal_separator": ".",
+   "currency_thousand_separator": ",",
+   "currency_prefix": "₾",
+   "currency_suffix": ""
+  },
+  "categories": [
+   {
+    "id": 240,
+    "name": "სველი ხელსახოცი"
+   },
+   {
+    "id": 228,
+    "name": "ჰიგიენა/ქიმია"
+   }
+  ],
+  "attributes": [
+   {
+    "id": 10,
+    "name": "რაოდენობა შეფუთვაში",
+    "taxonomy": "pa_lot",
+    "has_variations": false,
+    "terms": [
+     {
+      "id": 237,
+      "name": "120",
+      "slug": "120"
+     }
+    ]
+   },
+   {
+    "id": 7,
+    "name": "ბრენდი",
+    "taxonomy": "pa_brand",
+    "has_variations": false,
+    "terms": [
+     {
+      "id": 238,
+      "name": "Bittol",
+      "slug": "bittol"
+     }
+    ]
+   },
+   {
+    "id": 6,
+    "name": "მწარმოებელი ქვეყანა",
+    "taxonomy": "pa_country",
+    "has_variations": false,
+    "terms": [
+     {
+      "id": 239,
+      "name": "თურქეთი",
+      "slug": "%e1%83%97%e1%83%a3%e1%83%a0%e1%83%a5%e1%83%94%e1%83%97%e1%83%98"
+     }
+    ]
+   },
+   {
+    "id": 0,
+    "name": "ტიპი",
+    "taxonomy": null,
+    "has_variations": false,
+    "terms": [
+     {
+      "id": 0,
+      "name": "ანტიბაქტერიული",
+      "slug": "ანტიბაქტერიული"
+     }
+    ]
+   }
+  ],
+  "variations": [],
+  "is_in_stock": false,
+  "low_stock_remaining": null,
+  "is_purchasable": true
+ },
+ {
+  "id": 9916,
+  "name": "სველი ხელსახოცი 120 ცალი",
+  "type": "simple",
+  "permalink": "https://www.safesept.ge/category/higiena/wet-wipes/wet-wipes/",
+  "sku": "10184",
+  "on_sale": false,
+  "prices": {
+   "price": "600",
+   "regular_price": "600",
+   "sale_price": "600",
+   "price_range": null,
+   "currency_code": "GEL",
+   "currency_symbol": "₾",
+   "currency_minor_unit": 2,
+   "currency_decimal_separator": ".",
+   "currency_thousand_separator": ",",
+   "currency_prefix": "₾",
+   "currency_suffix": ""
+  },
+  "categories": [
+   {
+    "id": 240,
+    "name": "სველი ხელსახოცი"
+   },
+   {
+    "id": 228,
+    "name": "ჰიგიენა/ქიმია"
+   }
+  ],
+  "attributes": [
+   {
+    "id": 10,
+    "name": "რაოდენობა შეფუთვაში",
+    "taxonomy": "pa_lot",
+    "has_variations": false,
+    "terms": [
+     {
+      "id": 237,
+      "name": "120",
+      "slug": "120"
+     }
+    ]
+   },
+   {
+    "id": 7,
+    "name": "ბრენდი",
+    "taxonomy": "pa_brand",
+    "has_variations": false,
+    "terms": [
+     {
+      "id": 238,
+      "name": "Bittol",
+      "slug": "bittol"
+     }
+    ]
+   },
+   {
+    "id": 6,
+    "name": "მწარმოებელი ქვეყანა",
+    "taxonomy": "pa_country",
+    "has_variations": false,
+    "terms": [
+     {
+      "id": 239,
+      "name": "თურქეთი",
+      "slug": "%e1%83%97%e1%83%a3%e1%83%a0%e1%83%a5%e1%83%94%e1%83%97%e1%83%98"
+     }
+    ]
+   },
+   {
+    "id": 0,
+    "name": "ტიპი",
+    "taxonomy": null,
+    "has_variations": false,
+    "terms": [
+     {
+      "id": 0,
+      "name": "ანტიბაქტერიული",
+      "slug": "ანტიბაქტერიული"
+     }
+    ]
+   }
+  ],
+  "variations": [],
+  "is_in_stock": false,
+  "low_stock_remaining": null,
+  "is_purchasable": true
+ },
+ {
+  "id": 9903,
+  "name": "რესპირატორი KN95/FFP2 შავი 10 ცალი ფილტრის გარეშე",
+  "type": "simple",
+  "permalink": "https://www.safesept.ge/category/%e1%83%9e%e1%83%98%e1%83%a0%e1%83%91%e1%83%90%e1%83%93%e1%83%94/ertjeradi/respiratori-kn95-ffp2-ufiltro/",
+  "sku": "10182",
+  "on_sale": true,
+  "prices": {
+   "price": "2950",
+   "regular_price": "3700",
+   "sale_price": "2950",
+   "price_range": null,
+   "currency_code": "GEL",
+   "currency_symbol": "₾",
+   "currency_minor_unit": 2,
+   "currency_decimal_separator": ".",
+   "currency_thousand_separator": ",",
+   "currency_prefix": "₾",
+   "currency_suffix": ""
+  },
+  "categories": [
+   {
+    "id": 134,
+    "name": "ერთჯერადი / რესპირატორი"
+   },
+   {
+    "id": 88,
+    "name": "პირბადე"
+   },
+   {
+    "id": 76,
+    "name": "ფასდაკლება"
+   }
+  ],
+  "attributes": [],
+  "variations": [],
+  "is_in_stock": true,
+  "low_stock_remaining": null,
+  "is_purchasable": true
+ },
+ {
+  "id": 9887,
+  "name": "რესპირატორი KN95 / FFP2 შავი ფილტრის გარეშე",
+  "type": "simple",
+  "permalink": "https://www.safesept.ge/category/%e1%83%9e%e1%83%98%e1%83%a0%e1%83%91%e1%83%90%e1%83%93%e1%83%94/ertjeradi/kn95-shavi-ufiltro/",
+  "sku": "10114-1",
+  "on_sale": true,
+  "prices": {
+   "price": "295",
+   "regular_price": "500",
+   "sale_price": "295",
+   "price_range": null,
+   "currency_code": "GEL",
+   "currency_symbol": "₾",
+   "currency_minor_unit": 2,
+   "currency_decimal_separator": ".",
+   "currency_thousand_separator": ",",
+   "currency_prefix": "₾",
+   "currency_suffix": ""
+  },
+  "categories": [
+   {
+    "id": 134,
+    "name": "ერთჯერადი / რესპირატორი"
+   },
+   {
+    "id": 88,
+    "name": "პირბადე"
+   },
+   {
+    "id": 76,
+    "name": "ფასდაკლება"
+   }
+  ],
+  "attributes": [],
+  "variations": [],
+  "is_in_stock": true,
+  "low_stock_remaining": null,
+  "is_purchasable": true
+ },
+ {
+  "id": 9881,
+  "name": "მეტლახის საპრიალებელი კონცენტრატი 5 ლტ",
+  "type": "simple",
+  "permalink": "https://www.safesept.ge/category/higiena/metlakhi-iatakis-movla/metlaxis-saprialebeli/",
+  "sku": "",
+  "on_sale": false,
+  "prices": {
+   "price": "2500",
+   "regular_price": "2500",
+   "sale_price": "2500",
+   "price_range": null,
+   "currency_code": "GEL",
+   "currency_symbol": "₾",
+   "currency_minor_unit": 2,
+   "currency_decimal_separator": ".",
+   "currency_thousand_separator": ",",
+   "currency_prefix": "₾",
+   "currency_suffix": ""
+  },
+  "categories": [
+   {
+    "id": 261,
+    "name": "იატაკი/მეტლახის მოვლა"
+   },
+   {
+    "id": 262,
+    "name": "სამზარეულო/აბაზანის მოვლა"
+   },
+   {
+    "id": 228,
+    "name": "ჰიგიენა/ქიმია"
+   }
+  ],
+  "attributes": [
+   {
+    "id": 7,
+    "name": "ბრენდი",
+    "taxonomy": "pa_brand",
+    "has_variations": false,
+    "terms": [
+     {
+      "id": 275,
+      "name": "Dr. Prakti",
+      "slug": "dr-prakti"
+     }
+    ]
+   },
+   {
+    "id": 6,
+    "name": "მწარმოებელი ქვეყანა",
+    "taxonomy": "pa_country",
+    "has_variations": false,
+    "terms": [
+     {
+      "id": 276,
+      "name": "პოლონეთი",
+      "slug": "%e1%83%9e%e1%83%9d%e1%83%9a%e1%83%9d%e1%83%9c%e1%83%94%e1%83%97%e1%83%98"
+     }
+    ]
+   }
+  ],
+  "variations": [],
+  "is_in_stock": true,
+  "low_stock_remaining": null,
+  "is_purchasable": true
+ },
+ {
+  "id": 9857,
+  "name": "დეზობარიერის ჩასაფენი ხალიჩა",
+  "type": "simple",
+  "permalink": "https://www.safesept.ge/category/dezobarieri/dezobarieris-xalicha/",
+  "sku": "10052-1",
+  "on_sale": false,
+  "prices": {
+   "price": "3800",
+   "regular_price": "3800",
+   "sale_price": "3800",
+   "price_range": null,
+   "currency_code": "GEL",
+   "currency_symbol": "₾",
+   "currency_minor_unit": 2,
+   "currency_decimal_separator": ".",
+   "currency_thousand_separator": ",",
+   "currency_prefix": "₾",
+   "currency_suffix": ""
+  },
+  "categories": [
+   {
+    "id": 87,
+    "name": "დეზობარიერი"
+   }
+  ],
+  "attributes": [],
+  "variations": [],
+  "is_in_stock": true,
+  "low_stock_remaining": null,
+  "is_purchasable": true
+ },
+ {
+  "id": 9823,
+  "name": "დომესტოსი 3,2 ლტ",
+  "type": "simple",
+  "permalink": "https://www.safesept.ge/category/higiena/samzareulo-abazanis-movla/domestosi-3200ml/",
+  "sku": "",
+  "on_sale": false,
+  "prices": {
+   "price": "1700",
+   "regular_price": "1700",
+   "sale_price": "1700",
+   "price_range": null,
+   "currency_code": "GEL",
+   "currency_symbol": "₾",
+   "currency_minor_unit": 2,
+   "currency_decimal_separator": ".",
+   "currency_thousand_separator": ",",
+   "currency_prefix": "₾",
+   "currency_suffix": ""
+  },
+  "categories": [
+   {
+    "id": 262,
+    "name": "სამზარეულო/აბაზანის მოვლა"
+   },
+   {
+    "id": 228,
+    "name": "ჰიგიენა/ქიმია"
+   }
+  ],
+  "attributes": [],
+  "variations": [],
+  "is_in_stock": true,
+  "low_stock_remaining": null,
+  "is_purchasable": true
+ }
+]

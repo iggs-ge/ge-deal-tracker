@@ -1,0 +1,258 @@
+{
+ "name": "All Products",
+ "productsWithMetaData": {
+  "totalCount": 443,
+  "list": [
+   {
+    "id": "3fd10e09-1d2e-6d05-0ec4-8718ce2b3f4e",
+    "options": [
+     {
+      "id": "feb8388c-0337-431e-adcf-50c1dc3732e3",
+      "key": "ზომა"
+     },
+     {
+      "id": "50cc0d8a-9c0b-482b-9ddc-b59c468ae88f",
+      "key": "სეზონი"
+     }
+    ],
+    "minPriceVariant": null,
+    "customTextFields": [],
+    "productType": "physical",
+    "ribbon": "",
+    "additionalRibbons": [],
+    "price": 55,
+    "comparePrice": 0,
+    "pricePerUnit": null,
+    "sku": "93198",
+    "isInStock": true,
+    "urlPart": "წითელი-კომბინიზონი",
+    "formattedComparePrice": "",
+    "formattedPrice": "55,00GEL",
+    "formattedPricePerUnit": null,
+    "pricePerUnitData": null,
+    "itemDiscount": null,
+    "digitalProductFileItems": [],
+    "name": "წითელი კომბინიზონი",
+    "currency": "GEL",
+    "isManageProductItems": true,
+    "productItemsPreOrderAvailability": "no_variants",
+    "isTrackingInventory": false,
+    "inventory": {
+     "status": "in_stock",
+     "quantity": 0,
+     "availableForPreOrder": false,
+     "preOrderInfoView": {
+      "limit": null
+     }
+    },
+    "subscriptionPlans": {
+     "list": []
+    },
+    "discount": {
+     "value": 0
+    },
+    "groupInfo": null
+   },
+   {
+    "id": "7c0b35a8-7627-6a66-7e1a-ad146fe49618",
+    "options": [
+     {
+      "id": "feb8388c-0337-431e-adcf-50c1dc3732e3",
+      "key": "ზომა"
+     },
+     {
+      "id": "50cc0d8a-9c0b-482b-9ddc-b59c468ae88f",
+      "key": "სეზონი"
+     }
+    ],
+    "minPriceVariant": null,
+    "customTextFields": [],
+    "productType": "physical",
+    "ribbon": "",
+    "additionalRibbons": [],
+    "price": 65,
+    "comparePrice": 0,
+    "pricePerUnit": null,
+    "sku": "93200",
+    "isInStock": true,
+    "urlPart": "კრემისფერი-კომბინიზონი",
+    "formattedComparePrice": "",
+    "formattedPrice": "65,00GEL",
+    "formattedPricePerUnit": null,
+    "pricePerUnitData": null,
+    "itemDiscount": null,
+    "digitalProductFileItems": [],
+    "name": "კრემისფერი კომბინიზონი",
+    "currency": "GEL",
+    "isManageProductItems": true,
+    "productItemsPreOrderAvailability": "no_variants",
+    "isTrackingInventory": false,
+    "inventory": {
+     "status": "in_stock",
+     "quantity": 0,
+     "availableForPreOrder": false,
+     "preOrderInfoView": {
+      "limit": null
+     }
+    },
+    "subscriptionPlans": {
+     "list": []
+    },
+    "discount": {
+     "value": 0
+    },
+    "groupInfo": null
+   },
+   {
+    "id": "2617e3c3-e2a6-aa74-38a5-569aeff39e20",
+    "options": [
+     {
+      "id": "feb8388c-0337-431e-adcf-50c1dc3732e3",
+      "key": "ზომა"
+     },
+     {
+      "id": "50cc0d8a-9c0b-482b-9ddc-b59c468ae88f",
+      "key": "სეზონი"
+     }
+    ],
+    "minPriceVariant": null,
+    "customTextFields": [],
+    "productType": "physical",
+    "ribbon": "",
+    "additionalRibbons": [],
+    "price": 65,
+    "comparePrice": 0,
+    "pricePerUnit": null,
+    "sku": "93199",
+    "isInStock": true,
+    "urlPart": "მწვანე-კომბინიზონი-2",
+    "formattedComparePrice": "",
+    "formattedPrice": "65,00GEL",
+    "formattedPricePerUnit": null,
+    "pricePerUnitData": null,
+    "itemDiscount": null,
+    "digitalProductFileItems": [],
+    "name": "მწვანე კომბინიზონი",
+    "currency": "GEL",
+    "isManageProductItems": true,
+    "productItemsPreOrderAvailability": "no_variants",
+    "isTrackingInventory": false,
+    "inventory": {
+     "status": "in_stock",
+     "quantity": 0,
+     "availableForPreOrder": false,
+     "preOrderInfoView": {
+      "limit": null
+     }
+    },
+    "subscriptionPlans": {
+     "list": []
+    },
+    "discount": {
+     "value": 0
+    },
+    "groupInfo": null
+   },
+   {
+    "id": "ab7da9f7-91c2-4397-5e8b-cad85daddd02",
+    "options": [
+     {
+      "id": "feb8388c-0337-431e-adcf-50c1dc3732e3",
+      "key": "ზომა"
+     },
+     {
+      "id": "50cc0d8a-9c0b-482b-9ddc-b59c468ae88f",
+      "key": "სეზონი"
+     }
+    ],
+    "minPriceVariant": null,
+    "customTextFields": [],
+    "productType": "physical",
+    "ribbon": "",
+    "additionalRibbons": [],
+    "price": 39,
+    "comparePrice": 0,
+    "pricePerUnit": null,
+    "sku": "93180",
+    "isInStock": true,
+    "urlPart": "ნაცრისფერი-ველვეტის-მაისური-1",
+    "formattedComparePrice": "",
+    "formattedPrice": "39,00GEL",
+    "formattedPricePerUnit": null,
+    "pricePerUnitData": null,
+    "itemDiscount": null,
+    "digitalProductFileItems": [],
+    "name": "ნაცრისფერი ველვეტის მაისური",
+    "currency": "GEL",
+    "isManageProductItems": true,
+    "productItemsPreOrderAvailability": "no_variants",
+    "isTrackingInventory": false,
+    "inventory": {
+     "status": "in_stock",
+     "quantity": 0,
+     "availableForPreOrder": false,
+     "preOrderInfoView": {
+      "limit": null
+     }
+    },
+    "subscriptionPlans": {
+     "list": []
+    },
+    "discount": {
+     "value": 0
+    },
+    "groupInfo": null
+   },
+   {
+    "id": "d50aa785-eb24-a59a-4f69-563a74c460f0",
+    "options": [
+     {
+      "id": "feb8388c-0337-431e-adcf-50c1dc3732e3",
+      "key": "ზომა"
+     },
+     {
+      "id": "50cc0d8a-9c0b-482b-9ddc-b59c468ae88f",
+      "key": "სეზონი"
+     }
+    ],
+    "minPriceVariant": null,
+    "customTextFields": [],
+    "productType": "physical",
+    "ribbon": "",
+    "additionalRibbons": [],
+    "price": 39,
+    "comparePrice": 0,
+    "pricePerUnit": null,
+    "sku": "93197",
+    "isInStock": true,
+    "urlPart": "ვარდისფერი-ველვეტის-მაისური-1",
+    "formattedComparePrice": "",
+    "formattedPrice": "39,00GEL",
+    "formattedPricePerUnit": null,
+    "pricePerUnitData": null,
+    "itemDiscount": null,
+    "digitalProductFileItems": [],
+    "name": "ვარდისფერი ველვეტის მაისური",
+    "currency": "GEL",
+    "isManageProductItems": true,
+    "productItemsPreOrderAvailability": "no_variants",
+    "isTrackingInventory": false,
+    "inventory": {
+     "status": "in_stock",
+     "quantity": 0,
+     "availableForPreOrder": false,
+     "preOrderInfoView": {
+      "limit": null
+     }
+    },
+    "subscriptionPlans": {
+     "list": []
+    },
+    "discount": {
+     "value": 0
+    },
+    "groupInfo": null
+   }
+  ]
+ }
+}

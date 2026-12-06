@@ -1,0 +1,386 @@
+[
+ {
+  "id": 4713,
+  "name": "Cube Flying circus",
+  "slug": "flying-circus",
+  "parent": 0,
+  "type": "simple",
+  "variation": "",
+  "permalink": "https://veloplus.ge/product/flying-circus/",
+  "sku": "846100",
+  "on_sale": false,
+  "prices": {
+   "price": "299500",
+   "regular_price": "299500",
+   "sale_price": "299500",
+   "price_range": null,
+   "currency_code": "GEL",
+   "currency_symbol": "₾",
+   "currency_minor_unit": 2,
+   "currency_decimal_separator": ".",
+   "currency_thousand_separator": ",",
+   "currency_prefix": "",
+   "currency_suffix": "₾"
+  },
+  "categories": [
+   {
+    "id": 100,
+    "name": "17\"M",
+    "slug": "zoma-m",
+    "link": "https://veloplus.ge/product-category/mountain-bike/zoma-m/"
+   },
+   {
+    "id": 406,
+    "name": "18\"M",
+    "slug": "18-m",
+    "link": "https://veloplus.ge/product-category/mountain-bike/18-m/"
+   },
+   {
+    "id": 824,
+    "name": "Dirt Jump",
+    "slug": "dirt-jump",
+    "link": "https://veloplus.ge/product-category/dirt-jump/"
+   }
+  ],
+  "tags": [
+   {
+    "id": 106,
+    "name": "Cube",
+    "slug": "cube",
+    "link": "https://veloplus.ge/product-tag/cube/"
+   },
+   {
+    "id": 825,
+    "name": "dirtjump",
+    "slug": "dirtjump",
+    "link": "https://veloplus.ge/product-tag/dirtjump/"
+   }
+  ],
+  "attributes": [],
+  "variations": [],
+  "has_options": false,
+  "is_purchasable": true,
+  "is_in_stock": true,
+  "is_on_backorder": false,
+  "low_stock_remaining": null,
+  "sold_individually": false
+ },
+ {
+  "id": 4696,
+  "name": "Shimano Mineral Oil &#8211; 100ml",
+  "slug": "shimano-mineral-oil-100ml",
+  "parent": 0,
+  "type": "simple",
+  "variation": "",
+  "permalink": "https://veloplus.ge/product/shimano-mineral-oil-100ml/",
+  "sku": "665544110-1",
+  "on_sale": false,
+  "prices": {
+   "price": "5500",
+   "regular_price": "5500",
+   "sale_price": "5500",
+   "price_range": null,
+   "currency_code": "GEL",
+   "currency_symbol": "₾",
+   "currency_minor_unit": 2,
+   "currency_decimal_separator": ".",
+   "currency_thousand_separator": ",",
+   "currency_prefix": "",
+   "currency_suffix": "₾"
+  },
+  "categories": [
+   {
+    "id": 111,
+    "name": "საპოხი საშუალებები",
+    "slug": "sapoxi-sashualebebi",
+    "link": "https://veloplus.ge/product-category/sapoxi-sashualebebi/"
+   }
+  ],
+  "tags": [],
+  "attributes": [],
+  "variations": [],
+  "has_options": false,
+  "is_purchasable": true,
+  "is_in_stock": true,
+  "is_on_backorder": false,
+  "low_stock_remaining": 1,
+  "sold_individually": false
+ },
+ {
+  "id": 4677,
+  "name": "RFR PRO HPA Grips",
+  "slug": "rfr-pro-hpa-grips",
+  "parent": 0,
+  "type": "simple",
+  "variation": "",
+  "permalink": "https://veloplus.ge/product/rfr-pro-hpa-grips/",
+  "sku": "",
+  "on_sale": false,
+  "prices": {
+   "price": "6500",
+   "regular_price": "6500",
+   "sale_price": "6500",
+   "price_range": null,
+   "currency_code": "GEL",
+   "currency_symbol": "₾",
+   "currency_minor_unit": 2,
+   "currency_decimal_separator": ".",
+   "currency_thousand_separator": ",",
+   "currency_prefix": "",
+   "currency_suffix": "₾"
+  },
+  "categories": [
+   {
+    "id": 254,
+    "name": "სახელურები",
+    "slug": "sakhelurebi",
+    "link": "https://veloplus.ge/product-category/sakhelurebi/"
+   }
+  ],
+  "tags": [
+   {
+    "id": 817,
+    "name": "Gripsebi",
+    "slug": "gripsebi",
+    "link": "https://veloplus.ge/product-tag/gripsebi/"
+   },
+   {
+    "id": 282,
+    "name": "rfr",
+    "slug": "rfr",
+    "link": "https://veloplus.ge/product-tag/rfr/"
+   },
+   {
+    "id": 816,
+    "name": "RFR Grips",
+    "slug": "rfr-grips",
+    "link": "https://veloplus.ge/product-tag/rfr-grips/"
+   }
+  ],
+  "attributes": [],
+  "variations": [],
+  "has_options": false,
+  "is_purchasable": true,
+  "is_in_stock": true,
+  "is_on_backorder": false,
+  "low_stock_remaining": null,
+  "sold_individually": false
+ },
+ {
+  "id": 4683,
+  "name": "Cube Nuroad Skygrey&#8217;n&#8217;black",
+  "slug": "cube-nuroad-skygreynblack",
+  "parent": 0,
+  "type": "variable",
+  "variation": "",
+  "permalink": "https://veloplus.ge/product/cube-nuroad-skygreynblack/",
+  "sku": "3311223",
+  "on_sale": false,
+  "prices": {
+   "price": "319500",
+   "regular_price": "319500",
+   "sale_price": "319500",
+   "price_range": null,
+   "currency_code": "GEL",
+   "currency_symbol": "₾",
+   "currency_minor_unit": 2,
+   "currency_decimal_separator": ".",
+   "currency_thousand_separator": ",",
+   "currency_prefix": "",
+   "currency_suffix": "₾"
+  },
+  "categories": [
+   {
+    "id": 818,
+    "name": "Nuroad",
+    "slug": "nuroad",
+    "link": "https://veloplus.ge/product-category/city-tour/nuroad/"
+   },
+   {
+    "id": 823,
+    "name": "გრაველი",
+    "slug": "gravel-bicycle",
+    "link": "https://veloplus.ge/product-category/gravel-bicycle/"
+   }
+  ],
+  "tags": [
+   {
+    "id": 106,
+    "name": "Cube",
+    "slug": "cube",
+    "link": "https://veloplus.ge/product-tag/cube/"
+   },
+   {
+    "id": 819,
+    "name": "Cube Nuroad",
+    "slug": "cube-nuroad",
+    "link": "https://veloplus.ge/product-tag/cube-nuroad/"
+   },
+   {
+    "id": 822,
+    "name": "Nuroad",
+    "slug": "nuroad",
+    "link": "https://veloplus.ge/product-tag/nuroad/"
+   },
+   {
+    "id": 820,
+    "name": "Nuroad Bike",
+    "slug": "nuroad-bike",
+    "link": "https://veloplus.ge/product-tag/nuroad-bike/"
+   },
+   {
+    "id": 821,
+    "name": "Nuroad City Bike",
+    "slug": "nuroad-city-bike",
+    "link": "https://veloplus.ge/product-tag/nuroad-city-bike/"
+   }
+  ],
+  "attributes": [
+   {
+    "id": 4,
+    "name": "ზომა",
+    "taxonomy": "pa_ზომა",
+    "has_variations": true,
+    "terms": [
+     {
+      "id": 405,
+      "name": "18\"M",
+      "slug": "18-m"
+     }
+    ]
+   },
+   {
+    "id": 3,
+    "name": "ფერი",
+    "taxonomy": "pa_feri",
+    "has_variations": true,
+    "terms": [
+     {
+      "id": 134,
+      "name": "ცისფერი",
+      "slug": "skyblue",
+      "default": true
+     }
+    ]
+   }
+  ],
+  "variations": [
+   {
+    "id": 4684,
+    "attributes": [
+     {
+      "name": "ზომა",
+      "value": "18-m"
+     },
+     {
+      "name": "ფერი",
+      "value": "skyblue"
+     }
+    ]
+   }
+  ],
+  "has_options": true,
+  "is_purchasable": true,
+  "is_in_stock": false,
+  "is_on_backorder": false,
+  "low_stock_remaining": null,
+  "sold_individually": false
+ },
+ {
+  "id": 4670,
+  "name": "Cube Water Bottle 400 ml",
+  "slug": "cube-water-bottle-400-ml",
+  "parent": 0,
+  "type": "variable",
+  "variation": "",
+  "permalink": "https://veloplus.ge/product/cube-water-bottle-400-ml/",
+  "sku": "",
+  "on_sale": false,
+  "prices": {
+   "price": "2000",
+   "regular_price": "2000",
+   "sale_price": "2000",
+   "price_range": null,
+   "currency_code": "GEL",
+   "currency_symbol": "₾",
+   "currency_minor_unit": 2,
+   "currency_decimal_separator": ".",
+   "currency_thousand_separator": ",",
+   "currency_prefix": "",
+   "currency_suffix": "₾"
+  },
+  "categories": [
+   {
+    "id": 53,
+    "name": "ბოთლები",
+    "slug": "botlebi",
+    "link": "https://veloplus.ge/product-category/aksesuarebi/botlebi/"
+   }
+  ],
+  "tags": [
+   {
+    "id": 814,
+    "name": "400ml cube bottle",
+    "slug": "400ml-cube-bottle",
+    "link": "https://veloplus.ge/product-tag/400ml-cube-bottle/"
+   },
+   {
+    "id": 811,
+    "name": "Cube Bottle 13044",
+    "slug": "cube-bottle-13044",
+    "link": "https://veloplus.ge/product-tag/cube-bottle-13044/"
+   },
+   {
+    "id": 813,
+    "name": "Cube Bottle 400",
+    "slug": "cube-bottle-400",
+    "link": "https://veloplus.ge/product-tag/cube-bottle-400/"
+   },
+   {
+    "id": 815,
+    "name": "Cube grez bottle",
+    "slug": "cube-grez-bottle",
+    "link": "https://veloplus.ge/product-tag/cube-grez-bottle/"
+   },
+   {
+    "id": 812,
+    "name": "Cube Water Bottle",
+    "slug": "cube-water-bottle",
+    "link": "https://veloplus.ge/product-tag/cube-water-bottle/"
+   }
+  ],
+  "attributes": [
+   {
+    "id": 6,
+    "name": "ლიტრაჟი",
+    "taxonomy": "pa_litri",
+    "has_variations": true,
+    "terms": [
+     {
+      "id": 251,
+      "name": "400ml",
+      "slug": "400ml",
+      "default": true
+     }
+    ]
+   }
+  ],
+  "variations": [
+   {
+    "id": 4671,
+    "attributes": [
+     {
+      "name": "ლიტრაჟი",
+      "value": "400ml"
+     }
+    ]
+   }
+  ],
+  "has_options": true,
+  "is_purchasable": true,
+  "is_in_stock": true,
+  "is_on_backorder": false,
+  "low_stock_remaining": null,
+  "sold_individually": false
+ }
+]

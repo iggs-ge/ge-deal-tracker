@@ -2,7 +2,7 @@ import { useState } from 'react'
 import { api } from '../api/client'
 import { useAction, useCategories, useSettings, useStatus } from '../api/hooks'
 import type { AppSettings, CategoryNodeDto, CategorySiteDto } from '../api/types'
-import { isStopped, useDomain } from '../components/domain'
+import { isStopped, SaveLink, useDomain } from '../components/domain'
 import { NumberField, SelectField, Switch, TextField } from '../components/forms'
 import { useToast } from '../components/toast'
 import { ActionError, BackLink, Button, buttonClass, Card, linkClass, Loaded, Page, RowList, Section, Stat } from '../components/ui'
@@ -36,9 +36,10 @@ function Stored() {
     <Loaded query={status} rows={1}>
       {(data) => (
         <Card>
-          <dl className="grid grid-cols-2 gap-x-8 gap-y-5 lg:grid-cols-4">
+          <dl className="grid grid-cols-2 gap-x-8 gap-y-5 lg:grid-cols-5">
             <Stat label={t('data.listings')} value={f.num(data.listingCount)} note={data.collectingSince && t('data.since', { date: f.date(data.collectingSince) })} />
             <Stat label={t('data.prices')} value={f.num(data.snapshotCount)} note={t('data.pricesNote')} />
+            <Stat label={t('data.shopPrices')} value={f.num(data.shopPriceCount)} note={t('data.shopPricesNote')} />
             <Stat label={t('data.size')} value={t('data.mb', { n: f.num(data.databaseBytes / 1_048_576, 1) })} />
             <Stat label={t('data.backup')} small value={data.lastBackupAt ? f.dateTime(data.lastBackupAt) : t('data.noBackup')} note={t('data.backupNote')} />
           </dl>
@@ -66,6 +67,9 @@ function WholeMarket() {
               label={t('market.wholeSwitch')}
             />
             <ActionError error={save.error} />
+            <p className="text-sm empty:hidden">
+              <SaveLink sources={nodes.flatMap((x) => x.sites.filter(isStopped).map((s) => s.sourceCode))} />
+            </p>
             <RowList>
               {nodes
                 .filter((x) => x.parentCode === null)
@@ -82,21 +86,21 @@ function WholeMarket() {
 
 /** One place with its switch. The ones inside it can be opened and switched off alone. */
 function PlaceRow({ node, nodes, off }: { node: CategoryNodeDto; nodes: CategoryNodeDto[]; off: boolean }) {
-  const { t, f, label } = useI18n()
+  const { t, f } = useI18n()
   const save = useAction((rotationEnabled: boolean) => api.put(`/categories/${node.code}`, { rotationEnabled }))
   const children = nodes.filter((x) => x.parentCode === node.code)
   return (
     <li className="px-4 py-3 sm:px-5">
       <div className="flex items-start justify-between gap-4">
         <div className="min-w-0 text-sm">
-          <h3 className="text-[15px] font-medium">{label(node)}</h3>
+          <h3 className="text-[15px] font-medium">{node.label}</h3>
           <p className="text-muted">{t('count.listings', { n: node.listingCount, count: f.num(node.listingCount) })}</p>
           {node.sites.map((site) => (
             <SiteCoverage key={site.sourceCode} site={site} />
           ))}
           <ActionError error={save.error} />
         </div>
-        <Switch checked={node.rotationEnabled} disabled={off || save.isPending} onChange={(on) => save.mutate(on)} label={t('market.readPlace', { name: label(node) })} />
+        <Switch checked={node.rotationEnabled} disabled={off || save.isPending} onChange={(on) => save.mutate(on)} label={t('market.readPlace', { name: node.label })} />
       </div>
       {children.length > 0 && (
         <details className="mt-1">
@@ -132,19 +136,21 @@ function SiteCoverage({ site }: { site: CategorySiteDto }) {
 }
 
 /** The names of the stable views (docs/TECHNICAL.md, section 3.3). */
-const VIEWS = ['price_history', 'daily_market_prices', 'listing_lifetimes', 'listing_changes', 'advice_history'] as const
+const VIEWS = ['price_history', 'daily_market_prices', 'listing_lifetimes', 'listing_changes', 'advice_history', 'shop_products', 'shop_prices'] as const
+/** Shops have other kinds, so these two have no category. */
+const ofShops = (view: string) => view.startsWith('shop_')
 
 function Export() {
-  const { t, label } = useI18n()
+  const { t } = useI18n()
   const { categories } = useDomain()
   const [view, setView] = useState<(typeof VIEWS)[number]>('price_history')
   const [from, setFrom] = useState(() => today(Date.now() - 30 * 86_400_000))
   const [to, setTo] = useState(() => today())
   const [category, setCategory] = useState('')
   const wrong = from === '' || to === '' || from > to
-  const query = new URLSearchParams({ from, to, ...(category && { category }) })
+  const query = new URLSearchParams({ from, to, ...(category && !ofShops(view) && { category }) })
   return (
-    <Section title={t('export.title')} hint={t('export.hint')}>
+    <Section title={t('export.title')} hint={`${t('export.hint')} ${t('export.places')}`}>
       <Card className="space-y-5 p-5 sm:p-6">
         <div className="grid gap-5 sm:grid-cols-2">
           <SelectField
@@ -154,12 +160,13 @@ function Export() {
             onChange={setView}
             options={VIEWS.map((value) => ({ value, label: t(`export.${value}`) }))}
           />
-          <SelectField
+          {!ofShops(view) && <SelectField
             label={t('common.category')}
+            hint={category === 'general' ? t('common.otherGoods') : undefined}
             value={category}
             onChange={setCategory}
-            options={[{ value: '', label: t('common.all') }, ...categories.map((c) => ({ value: c.code, label: label(c) }))]}
-          />
+            options={[{ value: '', label: t('common.all') }, ...categories.map((c) => ({ value: c.code, label: c.label }))]}
+          />}
           <TextField label={t('export.from')} type="date" value={from} onChange={setFrom} max={today()} />
           <TextField label={t('export.to')} type="date" value={to} onChange={setTo} max={today()} error={wrong ? t('export.wrong') : undefined} />
         </div>
@@ -173,7 +180,7 @@ function Export() {
   )
 }
 
-type SettingKey = Exclude<keyof AppSettings, 'rotationEnabled' | 'messageLanguage'>
+type SettingKey = Exclude<keyof AppSettings, 'rotationEnabled'>
 
 /** Limits are the ones the API enforces (docs/TECHNICAL.md section 8). */
 const settingGroups: { title: Key; fields: { key: SettingKey; min: number; max: number; pct?: true }[] }[] = [

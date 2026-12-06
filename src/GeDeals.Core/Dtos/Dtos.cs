@@ -1,5 +1,6 @@
 using GeDeals.Core.Catalog;
 using GeDeals.Core.Model;
+using GeDeals.Core.Shops;
 
 namespace GeDeals.Core.Dtos;
 
@@ -16,13 +17,18 @@ public sealed record PagedDto<T>(IReadOnlyList<T> Items, int Total, int Page, in
 /// <param name="LastNewListingAt">When the newest listing was first seen.</param>
 /// <param name="NewDealCount">Items found on the watch list that the customer has not seen yet. Not all of them are good deals.</param>
 /// <param name="DatabaseBytes">Size of the database on disk.</param>
+/// <param name="ExtensionFolder">Where the extension of "Save this page" is on this PC. The customer chooses this folder in Chrome.</param>
+/// <param name="ReadsSites">False: the app was started without reading, so it looks at no site.</param>
+/// <param name="NewShopFindCount">Messages of "My list" about shops that the customer has not seen yet.</param>
+/// <param name="ShopPriceCount">Prices of shops that we know, also old ones.</param>
 public sealed record StatusDto(
     DateTimeOffset? CollectingSince, int HistoryDays, int MinHistoryDays, DataState TrendsState,
     int ListingCount, int ActiveListingCount, int SnapshotCount,
     string? RunningJob, int QueuedJobs,
     decimal? UsdRate, DateOnly? UsdRateValidFrom,
     bool TelegramConnected, IReadOnlyList<string> BlockedSources,
-    DateTimeOffset? LastNewListingAt, int NewDealCount, long DatabaseBytes, DateTimeOffset? LastBackupAt);
+    DateTimeOffset? LastNewListingAt, int NewDealCount, long DatabaseBytes, DateTimeOffset? LastBackupAt, string ExtensionFolder, bool ReadsSites,
+    int NewShopFindCount, int ShopPriceCount);
 
 // Settings use Model.AppSettings as request and response.
 
@@ -31,26 +37,66 @@ public sealed record StatusDto(
 /// <param name="Cities">Where something is for sale now. The city field of a category also has what its sites offer, such as countries of cars.</param>
 public sealed record CatalogDto(IReadOnlyList<CategoryDto> Categories, IReadOnlyList<string> Cities);
 public sealed record CategoryDto(
-    string Code, string LabelKa, string LabelEn, bool Valued,
+    string Code, string Label, bool Valued,
     IReadOnlyList<string> SourceCodes, IReadOnlyList<FieldDto> Fields);
 /// <param name="IncompleteOn">Sites that do not give all values of this field, so a filter on it can miss their listings.</param>
 /// <param name="Options">Only for multi fields. Empty when nothing is known yet: the UI then accepts free text.</param>
 public sealed record FieldDto(
-    string Key, FieldType Type, string LabelKa, string LabelEn, bool Segment, string? Unit, string? ParentKey,
+    string Key, FieldType Type, string Label, bool Segment, string? Unit, string? ParentKey,
     IReadOnlyList<string> IncompleteOn, IReadOnlyList<OptionDto> Options);
-public sealed record OptionDto(string Value, string LabelKa, string LabelEn, string? ParentValue);
+public sealed record OptionDto(string Value, string Label, string? ParentValue);
 
 // ---- sources ----
 
 /// <param name="WatchedPagesPerDay">The part of the daily limit for all watched products together: so often the app can look at this site.</param>
+/// <param name="LastRun">Of the app. Pages that the user saved are not in it, and not in the health: they say nothing about the site.</param>
+/// <param name="SavedAt">When the user last saved a page of this site.</param>
+/// <param name="ReadEveryDays">Shops only: 1, 2 or 7.</param>
+/// <param name="ShopItemCount">Shops only: prices that were read here, also old ones.</param>
+/// <param name="NotRecognisedCount">Shops only: those of which we know only roughly what they are.</param>
+/// <param name="RoundDays">Shops only: days until everything was read once, at this limit. Null: never.</param>
+/// <param name="RoundDoneOn">Shops only: the day when the last round was complete.</param>
+/// <param name="CutLists">Shops only: lists that show only their first part.</param>
+/// <param name="Reader">The shop system, when no code of its own reads it.</param>
+/// <param name="Own">Added by the customer.</param>
+/// <param name="Sells">Codes of kinds. Empty: not said.</param>
+/// <param name="SiteGoods">So many the shop says that it has.</param>
+/// <param name="Goods">So many of them we know and did not see disappear.</param>
+/// <param name="NextOn">The next day with a request. Null: never.</param>
+/// <param name="NeedsYou">A person should look at it.</param>
+/// <param name="TermsUrl">Its rules.</param>
+/// <param name="ShopGroup">Of shop-sites.json: electronics, food and so on. Null: not a shop of the file.</param>
+/// <param name="OffBecause">Off until the customer switches it on by itself: shopify, adults. The page of sites never switches it on with others.</param>
 public sealed record SourceDto(
     string Code, string Name, string BaseUrl, int ConnectorLevel, IReadOnlyList<string> Categories,
     bool Enabled, decimal MinSecondsBetweenRequests,
     DateTimeOffset? BlockedAt, string? BlockedReason, StopKind? BlockedKind, DateTimeOffset? RetryAfter,
     int DailyPageLimit, int PagesToday, int WatchedPagesPerDay,
-    SourceHealth Health, int ListingCount, CollectionRunDto? LastRun, DateTimeOffset? LastSuccessAt, int ErrorsLast24h);
+    SourceHealth Health, int ListingCount, CollectionRunDto? LastRun, DateTimeOffset? LastSuccessAt, DateTimeOffset? SavedAt, int ErrorsLast24h,
+    SourceGroup Group, int ReadEveryDays, int ShopItemCount, int NotRecognisedCount, int? RoundDays, DateOnly? RoundDoneOn, int CutLists,
+    string? Reader, bool Own, IReadOnlyList<string> Sells, int? SiteGoods, int Goods, DateOnly? NextOn, SiteTrouble? NeedsYou, string? TermsUrl, bool FirstForMe,
+    string? ShopGroup, string? OffBecause);
+/// <param name="Codes">Many at once.</param>
+/// <param name="Enabled">Null: it stays.</param>
+/// <param name="FirstForMe">These are read before the others. Null: it stays.</param>
+public sealed record SourcesUpdateDto(string[] Codes, bool? Enabled = null, bool? FirstForMe = null);
+/// <summary>How a site was before the change, for Undo. One that cannot be switched on is not in the answer.</summary>
+public sealed record SourceStateDto(string Code, bool Enabled, bool FirstForMe);
+/// <summary>The three parts of the page "Sites". Other: the bank and the official sources of facts.</summary>
+public enum SourceGroup { Shop, SecondHand, Other }
 public enum SourceHealth { Ok, Warning, Error, Blocked, Off, NeverRun }
-public sealed record SourceUpdateDto(bool Enabled, decimal MinSecondsBetweenRequests, int DailyPageLimit);
+/// <param name="ReadEveryDays">Null: it stays.</param>
+public sealed record SourceUpdateDto(bool Enabled, decimal MinSecondsBetweenRequests, int DailyPageLimit, int? ReadEveryDays = null);
+public sealed record LookStartDto(string Address);
+/// <param name="Sells">Codes of kinds. Empty: anything.</param>
+/// <param name="Codes">What the codes of the shop are.</param>
+/// <param name="Condition">New, used or notSaid.</param>
+public sealed record LookSaveDto(string[] Sells, ShopCodeKind Codes, ShopRowCondition Condition);
+public sealed record RulesAnswerDto(RulesAnswer Answer);
+/// <summary>What is known of a shop that the customer looks at. Asked and Most: its requests.</summary>
+public sealed record LookDto(
+    string Code, string BaseUrl, LookStep Step, int Asked, int Most, DateOnly Since, string? Problem, RulesAnswer? Answer, string? RulesUrl, IReadOnlyList<string> Links, IReadOnlyList<string> Sentences,
+    string? System, int? Goods, int? Pages, IReadOnlyList<LookGood> Preview);
 public sealed record CollectionRunDto(
     int Id, RunKind Kind, string SourceCode, int? FocusTargetId, string? FocusTargetName, string? CategoryCode,
     DateTimeOffset StartedAt, DateTimeOffset? FinishedAt, RunStatus Status, StopReason? StopReason,
@@ -85,13 +131,14 @@ public sealed record RunQueuedDto(bool Queued, string? Reason);
 // ---- listings ----
 
 /// <param name="Id">0: seen in a live check only, so it has no page of its own.</param>
+/// <param name="SavedAt">Only when the user saw it last, on a page that they saved. The same time as LastSeen then.</param>
 /// <param name="SitePostedDate">True posting date, only where the site gives one.</param>
 /// <param name="Copies">How often the same item is listed now, with this one. Lists show the cheapest.</param>
 public sealed record ListingSummaryDto(
     long Id, string SourceCode, string Url, string Title, string Category, string? CategoryCode, DealType DealType, SellerType SellerType,
     string? City, decimal? AreaM2, ListingAttributes Attributes, ListingStatus Status,
     decimal? Price, string? Currency, decimal? PriceGel, decimal? PriceUsd, decimal? PricePerM2Gel,
-    int? Views, bool Promoted, DateTimeOffset FirstSeen, DateTimeOffset LastSeen, DateTimeOffset? SitePostedDate, int Copies,
+    int? Views, bool Promoted, DateTimeOffset FirstSeen, DateTimeOffset LastSeen, DateTimeOffset? SavedAt, DateTimeOffset? SitePostedDate, int Copies,
     int? GroupId, string? GroupName, ValuationDto? Valuation);
 
 /// <summary>Null on a listing that was never valued. Which amounts a verdict has: TECHNICAL.md, section 7.3.</summary>
@@ -165,8 +212,9 @@ public sealed record MarketPointDto(
 /// <param name="State">NotEnoughData when Latest has no median.</param>
 /// <param name="NotEnoughReason">Why there is no normal price; null when there is one.</param>
 /// <param name="Latest">Null when the group never had a normal price.</param>
+/// <param name="Comparables">How many count for the normal price, also when they are too few. Listings from a page sorted by price do not.</param>
 public sealed record MarketGroupDto(
-    int Id, string Name, string Category, string? City, ListingAttributes KeyAttributes, int ListingCount,
+    int Id, string Name, string Category, string? City, ListingAttributes KeyAttributes, int ListingCount, int Comparables,
     DataState State, NotEnoughReason? NotEnoughReason, MarketPointDto? Latest, ResaleTimeDto ResaleTime, TrendDto Trend);
 
 public sealed record MarketGroupDetailDto(MarketGroupDto Group, IReadOnlyList<MarketPointDto> Points);
@@ -191,10 +239,11 @@ public sealed record DealStatusInputDto(DealStatus Status);
 public sealed record DealsSeenDto(IReadOnlyList<long> ListingIds);
 
 /// <param name="Code">Health alerts: refused, rateLimited, failed or empty.</param>
+/// <param name="ListingName">In English, see <see cref="Catalog.ListingName"/>.</param>
 /// <param name="Text">As sent to Telegram. The web app shows the listing and the reasons instead when they are there.</param>
 public sealed record AlertDto(
     long Id, DateTimeOffset CreatedAt, AlertKind Kind, AlertChannel Channel, AlertStatus Status, string? StatusDetail, string? Code,
-    long? ListingId, string? ListingTitle, string? SourceCode, IReadOnlyList<Reason> Reasons, string Text, DateTimeOffset? SentAt);
+    long? ListingId, string? ListingName, string? SourceCode, IReadOnlyList<Reason> Reasons, string Text, DateTimeOffset? SentAt, long? ShopProductId, int? FlipId = null);
 
 // ---- cost profiles, flips ----
 
@@ -203,21 +252,69 @@ public sealed record CostProfileDto(
 /// <summary>Saving marks the costs as set, also when the list is empty ("I have no costs").</summary>
 public sealed record CostProfileInputDto(IReadOnlyList<CostItem> Costs, decimal NegotiationPct, decimal? MinProfitGel);
 
+/// <param name="BuyPriceGel">For all pieces.</param>
+/// <param name="RealProfitGel">Of what was sold, without its costs and the selling fee. Null before the first sale.</param>
+/// <param name="BreakEvenGel">Each piece must bring at least so much.</param>
+/// <param name="Sales">Empty with a selling price: everything was sold at once.</param>
+/// <param name="ShopNow">The cheapest shop now. Null: no current price, or no product of shops.</param>
+/// <param name="BelowBreakEven">Shops ask less than the break-even.</param>
+/// <param name="SecondHand">What private ads of the same model ask (docs/PLAN_0.9.md, section 5). Null: no product of shops.</param>
+/// <param name="AskGel">The price to ask for each piece: the middle of the ads. Null: we cannot say, or nothing is left.</param>
+/// <param name="AskLeftOverGel">If the pieces that are left sell at <paramref name="AskGel"/>, after the fee. Below 0: short of what was put in.</param>
+/// <param name="CarefulLeftOverGel">If they sell at the careful price of <paramref name="SecondHand"/>.</param>
 public sealed record FlipDto(
     int Id, long? ListingId, string Title, string Category,
     decimal BuyPriceGel, DateOnly BoughtAt, string? BoughtWhere, IReadOnlyList<ActualCost> ActualCosts, decimal TotalCostsGel,
     decimal? SellPriceGel, DateOnly? SoldAt, string? SoldWhere, string? Notes,
     decimal? MarketPriceAtBuyGel, decimal? ExpectedResaleGel, decimal? ExpectedProfitGel,
-    decimal? RealProfitGel, decimal? RoiPct, int DaysHeld);
+    decimal? RealProfitGel, decimal? RoiPct, int DaysHeld,
+    long? ShopProductId, int Pieces, int PiecesLeft, bool Planned, decimal? HopedPriceGel, DateOnly? SellBy, decimal SellingFeePct,
+    IReadOnlyList<FlipSale> Sales, ResellEvidence? Evidence, decimal BreakEvenGel, ShopNowDto? ShopNow, bool BelowBreakEven,
+    SecondHandDto? SecondHand = null, decimal? AskGel = null, decimal? AskLeftOverGel = null, decimal? CarefulLeftOverGel = null, FlipHoldDto? Hold = null);
+
+/// <summary>Facts with their day, never advice: "sell" stands only on the button that records a sale (docs/PLAN_0.9.md, section 6.2).</summary>
+/// <param name="BoughtDayPrice">The cheapest daily price of shops on the day of the purchase. Its own price each when no shop price of that day is known.</param>
+/// <param name="Line">The lower of the break-even and <paramref name="BoughtDayPrice"/>. Shops below the break-even alone would be true from the first day.</param>
+/// <param name="BelowLine">The cheapest shop now asks less than <paramref name="Line"/>.</param>
+/// <param name="LowestSinceBought">The cheapest daily price of today is below that of the day of the purchase and not above any day since.</param>
+/// <param name="From">The cheapest daily price 14 days ago. Null unless the direction is known.</param>
+/// <param name="To">The cheapest daily price of today. Null: no price of shops is known.</param>
+/// <param name="JudgeOn">With TooEarly: 14 days after the first own price. Null: it can be said, or nobody knows when (no price, or too few looks).</param>
+/// <param name="DaysLeft">Until the day he gave. Below 0: past it. Null: no day.</param>
+/// <param name="TiedUpLeft">What the pieces that are left cost, with their costs.</param>
+/// <param name="Order">1 is the first to look at: past the day, below the line, falling, fewest days left, longest held.</param>
+public sealed record FlipHoldDto(
+    decimal BoughtDayPrice, decimal Line, bool BelowLine, bool LowestSinceBought, HoldDirection Direction, decimal? From, decimal? To, DateOnly? JudgeOn,
+    int? DaysLeft, int DaysHeld, decimal TiedUpLeft, int Order);
+
+/// <summary>The cheapest daily price of shops today against 14 days ago: 3% and more up is rising, 3% and more down is falling.</summary>
+public enum HoldDirection { Rising, Steady, Falling, TooEarly }
 /// <param name="ListingId">Only used when creating; copies the estimate of that moment.</param>
+/// <param name="SellPriceGel">Not used when there are single sales: those decide.</param>
+/// <param name="BoughtAt">Of a plan: the planned day.</param>
+/// <param name="Evidence">Why it is bought. Only used when creating.</param>
+/// <param name="Track">Only used when creating: follow the product in "My list", so that its price in shops stays current.</param>
 public sealed record FlipInputDto(
     long? ListingId, string Title, string Category,
     decimal BuyPriceGel, DateOnly BoughtAt, string? BoughtWhere, IReadOnlyList<ActualCost> ActualCosts,
-    decimal? SellPriceGel, DateOnly? SoldAt, string? SoldWhere, string? Notes);
+    decimal? SellPriceGel, DateOnly? SoldAt, string? SoldWhere, string? Notes,
+    long? ShopProductId = null, int Pieces = 1, bool Planned = false, decimal? HopedPriceGel = null, DateOnly? SellBy = null, decimal SellingFeePct = 0,
+    ResellEvidence? Evidence = null, bool Track = false);
+/// <param name="AmountGel">Received for all these pieces, before the fee.</param>
+public sealed record FlipSaleInputDto(DateOnly Day, int Pieces, decimal AmountGel, string? Where = null);
+/// <summary>A plan becomes a purchase.</summary>
+/// <param name="BuyPriceGel">For all pieces. Null: as planned.</param>
+public sealed record FlipBuyInputDto(DateOnly Day, decimal? BuyPriceGel = null, string? Where = null, bool Track = false);
 public sealed record FlipsDto(IReadOnlyList<FlipDto> Items, FlipSummaryDto Summary);
+/// <summary>Plans are in none of these numbers.</summary>
+/// <param name="InvestedOpenGel">In the pieces that are not sold.</param>
+/// <param name="RealProfitGel">Of everything that was sold, also of a part.</param>
+/// <param name="Reasons">How purchases ended that were made for one reason, from 5 on.</param>
 public sealed record FlipSummaryDto(
     int OpenCount, int SoldCount, decimal InvestedOpenGel, decimal RealProfitGel,
-    decimal? AverageDaysHeld, IReadOnlyList<FlipAccuracyDto> Accuracy);
+    decimal? AverageDaysHeld, IReadOnlyList<FlipAccuracyDto> Accuracy, IReadOnlyList<FlipReasonDto> Reasons);
+/// <param name="Better">So many brought more than they cost.</param>
+public sealed record FlipReasonDto(ResellReason Code, int Count, int Better);
 /// <summary>How good the estimates were, per category, from sold flips that have an estimate.</summary>
 /// <param name="MeasuredNegotiationPct">Median of 1 - sell price / market price at buy; null below 3 flips.</param>
 public sealed record FlipAccuracyDto(

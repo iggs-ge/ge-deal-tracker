@@ -24,7 +24,7 @@ public class EndpointTests : IAsyncLifetime
         SearchText = $"toyota prius {_nextId} tbilisi", DuplicateKey = item,
         Attributes = new() { Make = "Toyota", Model = "Prius", Year = 2018 },
         Price = priceGel, Currency = priceGel is null ? null : "GEL", PriceGel = priceGel, PriceUsd = priceGel / 2.5m,
-        FirstSeen = firstSeen ?? ApiFactory.Start, LastSeen = ApiFactory.Start, Valuation = valuation,
+        FirstSeen = firstSeen ?? ApiFactory.Start, LastSeen = ApiFactory.Start, MarketSeenAt = ApiFactory.Start, Valuation = valuation,
     };
 
     private static ListingValuation Value(decimal net, decimal? score, params WarningCode[] warnings) => new()
@@ -77,7 +77,9 @@ public class EndpointTests : IAsyncLifetime
     public async Task A_target_that_is_being_collected_is_not_deleted()
     {
         _app.Queue.Running = new Job(JobKind.Sweep, 1);
-        Assert.Equal(HttpStatusCode.Conflict, (await _app.SendAsync(Delete, "/focus-targets/1")).StatusCode);
+        var refused = await _app.SendAsync(Delete, "/focus-targets/1");
+        Assert.Equal(HttpStatusCode.Conflict, refused.StatusCode);
+        Assert.Contains("\"code\":\"targetRunning\"", await refused.Content.ReadAsStringAsync());
         _app.Queue.Running = null;
         Assert.Equal(HttpStatusCode.NoContent, (await _app.SendAsync(Delete, "/focus-targets/1")).StatusCode);
     }
@@ -117,7 +119,9 @@ public class EndpointTests : IAsyncLifetime
         }
         const int flats = 2, phones = 3;
         Assert.Equal("workerOff", await RunAsync(flats, RunKind.Focus));
+        Assert.False((await _app.GetAsync<StatusDto>("/status")).ReadsSites);
         _app.Queue.ReadsSites = true;
+        Assert.True((await _app.GetAsync<StatusDto>("/status")).ReadsSites);
         Assert.Equal("noSite", await RunAsync(phones, RunKind.Focus)); // mymarket starts blocked
         Assert.Null(await RunAsync(flats, RunKind.Focus));
         Assert.Equal("alreadyQueued", await RunAsync(flats, RunKind.Focus));
@@ -287,6 +291,15 @@ public class EndpointTests : IAsyncLifetime
     }
 
     [Fact]
+    public async Task Settings_of_an_older_version_still_work()
+    {
+        await using (var db = _app.Db())
+            await db.Database.ExecuteSqlRawAsync("update settings set data = data || '{{\"messageLanguage\": \"ka\"}}'");
+        var settings = await _app.GetAsync<AppSettings>("/settings");
+        Assert.Equal(settings, await _app.SendAsync<AppSettings>(Put, "/settings", settings));
+    }
+
+    [Fact]
     public async Task Settings_are_saved_within_limits()
     {
         var input = new AppSettings { SweepPagesPerDay = 40, MinComparables = 12 };
@@ -307,7 +320,7 @@ public class EndpointTests : IAsyncLifetime
             Option(SourceCodes.SsGe, "district", "ვაკე", "თბილისი"));
         var fields = (await _app.GetAsync<CatalogDto>("/catalog")).Categories.Single(c => c.Code == Categories.RealEstate).Fields;
         Assert.Equal(["ბათუმი", "თბილისი"], fields.Single(f => f.Key == "city").Options.Select(o => o.Value));
-        Assert.Equal(new OptionDto("ვაკე", "ვაკე", "ვაკე", "თბილისი"), Assert.Single(fields.Single(f => f.Key == "district").Options));
+        Assert.Equal(new OptionDto("ვაკე", "Vake", "თბილისი"), Assert.Single(fields.Single(f => f.Key == "district").Options));
     }
 
     /// <summary>The car sites also offer Germany and "on the way": whoever looks for a chair gets only places where something is for sale.</summary>
@@ -323,8 +336,14 @@ public class EndpointTests : IAsyncLifetime
         }
         await _app.SaveAsync(
             new CatalogOption { SourceCode = SourceCodes.MyAuto, Category = Categories.Cars, Field = "city", Value = "გერმანია", SourceValue = "1" },
-            In("თბილისი"), In("თბილისი"), In("ბათუმი"), In(null), In("ფოთი", x => x.Status = ListingStatus.Removed), In("გორი", x => x.DealType = DealType.Rent));
-        Assert.Equal(["ბათუმი", "თბილისი"], (await _app.GetAsync<CatalogDto>("/catalog")).Cities);
+            In("ზუგდიდი"), In("თბილისი"), In("თბილისი"), In("ბათუმი"), In("ქუთაისი"), In(null), In("ფოთი", x => x.Status = ListingStatus.Removed), In("გორი", x => x.DealType = DealType.Rent));
+        // Batumi, Kutaisi, Tbilisi, Zugdidi: the order of the names that the customer sees.
+        var catalog = await _app.GetAsync<CatalogDto>("/catalog");
+        Assert.Equal(["ბათუმი", "ქუთაისი", "თბილისი", "ზუგდიდი"], catalog.Cities);
+        // No site offers a list of cities for goods, so they get these.
+        IEnumerable<string> Offered(string category) => catalog.Categories.Single(c => c.Code == category).Fields.Single(f => f.Key == "city").Options.Select(o => o.Label);
+        Assert.Equal(["Batumi", "Kutaisi", "Tbilisi", "Zugdidi"], Offered(Categories.General));
+        Assert.Equal(["Germany"], Offered(Categories.Cars));
     }
 
     // ---- listings ----
@@ -524,7 +543,16 @@ public class EndpointTests : IAsyncLifetime
         health.Kind = AlertKind.Health;
         await _app.SaveAsync(health);
         await _app.SaveAsync(Alert("Profit 748,694 GEL")); // from the old rules: its text must not be shown any more
-        Assert.Equal(["second", "first"], (await _app.GetAsync<AlertDto[]>("/alerts")).Select(a => a.Text));
+        var listing = new Listing
+        {
+            SourceCode = "ssge", ExternalId = "alert-1", Url = "x", Title = "იყიდება 2 ოთახიანი ბინა ვაკეში", Category = Categories.RealEstate, CategoryCode = "flats", City = "თბილისი", AreaM2 = 61,
+            Attributes = new() { PropertyType = "flat", Rooms = 2, District = "ვაკე" }, FirstSeen = ApiFactory.Start, LastSeen = ApiFactory.Start,
+        };
+        var flat = Alert("flat", reason);
+        flat.Listing = listing;
+        await _app.SaveAsync(flat);
+        Assert.Equal("2-room flat, 61 m², Vake", (await _app.GetAsync<AlertDto[]>("/alerts?limit=1"))[0].ListingName);
+        Assert.Equal(["flat", "second", "first"], (await _app.GetAsync<AlertDto[]>("/alerts")).Select(a => a.Text));
         Assert.Equal("telegram_not_connected", Assert.Single(await _app.GetAsync<AlertDto[]>("/alerts?limit=1")).StatusDetail);
     }
 

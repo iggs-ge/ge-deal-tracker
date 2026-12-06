@@ -2,6 +2,7 @@ using System.Text.Json;
 using GeDeals.Collectors.Http;
 using GeDeals.Core.Entities;
 using GeDeals.Core.Model;
+using GeDeals.Core.Shops;
 
 namespace GeDeals.Collectors;
 
@@ -31,6 +32,9 @@ internal static class RunResult
                 break;
             case SiteErrorException:
                 run.Finish(failed, StopReason.Error, e.Message + page);
+                break;
+            case SiteTroubleException:
+                run.Finish(failed, StopReason.Error, e.Message);
                 break;
             case FormatException or JsonException:
                 run.Finish(failed, StopReason.Error, "The answer had an unexpected format." + page);

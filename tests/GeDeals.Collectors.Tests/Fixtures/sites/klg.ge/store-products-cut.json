@@ -1,0 +1,942 @@
+[
+ {
+  "id": 70341,
+  "name": "მონიტორი: Asus 27&#8243; TUF Gaming VG27AQE5A",
+  "type": "simple",
+  "permalink": "https://klg.ge/product/monitori-asus-27-tuf-gaming-vg27aqe5a/",
+  "sku": "70341",
+  "on_sale": false,
+  "prices": {
+   "price": "599",
+   "regular_price": "599",
+   "sale_price": "599",
+   "price_range": null,
+   "currency_code": "GEL",
+   "currency_symbol": "₾",
+   "currency_minor_unit": 0,
+   "currency_decimal_separator": ".",
+   "currency_thousand_separator": ",",
+   "currency_prefix": "",
+   "currency_suffix": " ₾"
+  },
+  "categories": [
+   {
+    "id": 234,
+    "name": "მონიტორები",
+    "slug": "monitors",
+    "link": "https://klg.ge/product-category/computers/monitors/"
+   }
+  ],
+  "brands": [],
+  "attributes": [
+   {
+    "id": 1,
+    "name": "მწარმოებელი",
+    "taxonomy": "pa_brand",
+    "has_variations": false,
+    "terms": [
+     {
+      "id": 283,
+      "name": "Asus",
+      "slug": "asus"
+     }
+    ]
+   },
+   {
+    "id": 2,
+    "name": "ეკრანის ზომა",
+    "taxonomy": "pa_screen-size",
+    "has_variations": false,
+    "terms": [
+     {
+      "id": 2139,
+      "name": "27\"",
+      "slug": "27"
+     }
+    ]
+   },
+   {
+    "id": 39,
+    "name": "რეზოლუცია",
+    "taxonomy": "pa_matrix-resolution",
+    "has_variations": false,
+    "terms": [
+     {
+      "id": 5678,
+      "name": "2560x1440",
+      "slug": "2560-x-1440"
+     }
+    ]
+   },
+   {
+    "id": 67,
+    "name": "ეკრანის ტიპი",
+    "taxonomy": "pa_screen-type",
+    "has_variations": false,
+    "terms": [
+     {
+      "id": 2124,
+      "name": "IPS",
+      "slug": "ips"
+     }
+    ]
+   },
+   {
+    "id": 10,
+    "name": "რეაგირების დრო",
+    "taxonomy": "pa_time-responce",
+    "has_variations": false,
+    "terms": [
+     {
+      "id": 5266,
+      "name": "0.3ms",
+      "slug": "0-3ms"
+     }
+    ]
+   }
+  ],
+  "variations": [],
+  "is_in_stock": true,
+  "low_stock_remaining": null,
+  "stock_availability": {
+   "text": "მარაგი: 10+ ერთეული",
+   "class": "in-stock"
+  }
+ },
+ {
+  "id": 70304,
+  "name": "ნოუთბუქი: Asus TUF Gaming 16 FX610JH-TU083W 16&#8243; 8GB NVIDIA GeForce RTX 5050 Laptop Core i7-14650HX 16GB 512GB Off Black",
+  "type": "simple",
+  "permalink": "https://klg.ge/product/nouthbuqi-asus-tuf-gaming-16-fx610jh-tu083w-16-8gb-nvidia-geforce-rtx-5050-laptop-core-i7-14650hx-16gb-512gb-off-black/",
+  "sku": "70304",
+  "on_sale": false,
+  "prices": {
+   "price": "5405",
+   "regular_price": "5405",
+   "sale_price": "5405",
+   "price_range": null,
+   "currency_code": "GEL",
+   "currency_symbol": "₾",
+   "currency_minor_unit": 0,
+   "currency_decimal_separator": ".",
+   "currency_thousand_separator": ",",
+   "currency_prefix": "",
+   "currency_suffix": " ₾"
+  },
+  "categories": [],
+  "brands": [],
+  "attributes": [
+   {
+    "id": 1,
+    "name": "მწარმოებელი",
+    "taxonomy": "pa_brand",
+    "has_variations": false,
+    "terms": [
+     {
+      "id": 283,
+      "name": "Asus",
+      "slug": "asus"
+     }
+    ]
+   },
+   {
+    "id": 4,
+    "name": "პროცესორი",
+    "taxonomy": "pa_cpu",
+    "has_variations": false,
+    "terms": [
+     {
+      "id": 1325,
+      "name": "Intel Core i7",
+      "slug": "intel-core-i7"
+     }
+    ]
+   },
+   {
+    "id": 5,
+    "name": "ბირთვის რაოდენობა",
+    "taxonomy": "pa_cpu-core",
+    "has_variations": false,
+    "terms": [
+     {
+      "id": 4867,
+      "name": "16 ბირთვი 24 ნაკადი",
+      "slug": "16-birthvi-24-nakadi"
+     }
+    ]
+   },
+   {
+    "id": 2,
+    "name": "ეკრანის ზომა",
+    "taxonomy": "pa_screen-size",
+    "has_variations": false,
+    "terms": [
+     {
+      "id": 4006,
+      "name": "16\"",
+      "slug": "16"
+     }
+    ]
+   },
+   {
+    "id": 39,
+    "name": "რეზოლუცია",
+    "taxonomy": "pa_matrix-resolution",
+    "has_variations": false,
+    "terms": [
+     {
+      "id": 5682,
+      "name": "1920x1200",
+      "slug": "1920x1200"
+     }
+    ]
+   },
+   {
+    "id": 6,
+    "name": "ოპერატიული მეხსიერება",
+    "taxonomy": "pa_memory",
+    "has_variations": false,
+    "terms": [
+     {
+      "id": 1318,
+      "name": "16GB",
+      "slug": "16gb"
+     }
+    ]
+   },
+   {
+    "id": 66,
+    "name": "მყარი დისკის ტიპი",
+    "taxonomy": "pa_hdd-type",
+    "has_variations": false,
+    "terms": [
+     {
+      "id": 2064,
+      "name": "SSD",
+      "slug": "ssd"
+     }
+    ]
+   },
+   {
+    "id": 7,
+    "name": "მოცულობა",
+    "taxonomy": "pa_hdd",
+    "has_variations": false,
+    "terms": [
+     {
+      "id": 295,
+      "name": "512GB",
+      "slug": "512gb"
+     }
+    ]
+   }
+  ],
+  "variations": [],
+  "is_in_stock": true,
+  "low_stock_remaining": 1,
+  "stock_availability": {
+   "text": "მარაგი: 1",
+   "class": "in-stock"
+  }
+ },
+ {
+  "id": 70291,
+  "name": "ნოუთბუქი: Asus Vivobook 15 M1502UA-BQ059W 15.6 AMD Ryzen 5 125 8GB 512GB Cool Silver",
+  "type": "simple",
+  "permalink": "https://klg.ge/product/nouthbuqi-asus-vivobook-15-m1502ua-bq059w-15-6-amd-ryzen-5-125-8gb-512gb-cool-silver/",
+  "sku": "70291",
+  "on_sale": false,
+  "prices": {
+   "price": "2400",
+   "regular_price": "2400",
+   "sale_price": "2400",
+   "price_range": null,
+   "currency_code": "GEL",
+   "currency_symbol": "₾",
+   "currency_minor_unit": 0,
+   "currency_decimal_separator": ".",
+   "currency_thousand_separator": ",",
+   "currency_prefix": "",
+   "currency_suffix": " ₾"
+  },
+  "categories": [],
+  "brands": [],
+  "attributes": [
+   {
+    "id": 1,
+    "name": "მწარმოებელი",
+    "taxonomy": "pa_brand",
+    "has_variations": false,
+    "terms": [
+     {
+      "id": 283,
+      "name": "Asus",
+      "slug": "asus"
+     }
+    ]
+   },
+   {
+    "id": 4,
+    "name": "პროცესორი",
+    "taxonomy": "pa_cpu",
+    "has_variations": false,
+    "terms": [
+     {
+      "id": 2003,
+      "name": "AMD Ryzen 5",
+      "slug": "amd-ryzen-5"
+     }
+    ]
+   },
+   {
+    "id": 5,
+    "name": "ბირთვის რაოდენობა",
+    "taxonomy": "pa_cpu-core",
+    "has_variations": false,
+    "terms": [
+     {
+      "id": 275,
+      "name": "4 ბირთვი 8 ნაკადი",
+      "slug": "4"
+     }
+    ]
+   },
+   {
+    "id": 2,
+    "name": "ეკრანის ზომა",
+    "taxonomy": "pa_screen-size",
+    "has_variations": false,
+    "terms": [
+     {
+      "id": 286,
+      "name": "15.6\"",
+      "slug": "15-6"
+     }
+    ]
+   },
+   {
+    "id": 39,
+    "name": "რეზოლუცია",
+    "taxonomy": "pa_matrix-resolution",
+    "has_variations": false,
+    "terms": [
+     {
+      "id": 5682,
+      "name": "1920x1200",
+      "slug": "1920x1200"
+     }
+    ]
+   },
+   {
+    "id": 6,
+    "name": "ოპერატიული მეხსიერება",
+    "taxonomy": "pa_memory",
+    "has_variations": false,
+    "terms": [
+     {
+      "id": 276,
+      "name": "8GB",
+      "slug": "8gb"
+     }
+    ]
+   },
+   {
+    "id": 66,
+    "name": "მყარი დისკის ტიპი",
+    "taxonomy": "pa_hdd-type",
+    "has_variations": false,
+    "terms": [
+     {
+      "id": 2064,
+      "name": "SSD",
+      "slug": "ssd"
+     }
+    ]
+   },
+   {
+    "id": 7,
+    "name": "მოცულობა",
+    "taxonomy": "pa_hdd",
+    "has_variations": false,
+    "terms": [
+     {
+      "id": 295,
+      "name": "512GB",
+      "slug": "512gb"
+     }
+    ]
+   }
+  ],
+  "variations": [],
+  "is_in_stock": true,
+  "low_stock_remaining": 1,
+  "stock_availability": {
+   "text": "მარაგი: 1",
+   "class": "in-stock"
+  }
+ },
+ {
+  "id": 70278,
+  "name": "ნოუთბუქი: HP HyperX Omen Clamshell Hanna-HX 26C1 Core i9-14900HX 24GB 512GB",
+  "type": "simple",
+  "permalink": "https://klg.ge/product/nouthbuqi-hp-hyperx-omen-clamshell-hanna-hx-26c1-core-i9-14900hx-24gb-512gb/",
+  "sku": "70278",
+  "on_sale": false,
+  "prices": {
+   "price": "8574",
+   "regular_price": "8574",
+   "sale_price": "8574",
+   "price_range": null,
+   "currency_code": "GEL",
+   "currency_symbol": "₾",
+   "currency_minor_unit": 0,
+   "currency_decimal_separator": ".",
+   "currency_thousand_separator": ",",
+   "currency_prefix": "",
+   "currency_suffix": " ₾"
+  },
+  "categories": [],
+  "brands": [],
+  "attributes": [
+   {
+    "id": 1,
+    "name": "მწარმოებელი",
+    "taxonomy": "pa_brand",
+    "has_variations": false,
+    "terms": [
+     {
+      "id": 1240,
+      "name": "HP",
+      "slug": "hp"
+     }
+    ]
+   },
+   {
+    "id": 4,
+    "name": "პროცესორი",
+    "taxonomy": "pa_cpu",
+    "has_variations": false,
+    "terms": [
+     {
+      "id": 1326,
+      "name": "Intel Core i9",
+      "slug": "intel-core-i9"
+     }
+    ]
+   },
+   {
+    "id": 5,
+    "name": "ბირთვის რაოდენობა",
+    "taxonomy": "pa_cpu-core",
+    "has_variations": false,
+    "terms": [
+     {
+      "id": 4206,
+      "name": "24 ბირთვი 32 ნაკადი",
+      "slug": "24-birthvi-32-nakadi"
+     }
+    ]
+   },
+   {
+    "id": 2,
+    "name": "ეკრანის ზომა",
+    "taxonomy": "pa_screen-size",
+    "has_variations": false,
+    "terms": [
+     {
+      "id": 4006,
+      "name": "16\"",
+      "slug": "16"
+     }
+    ]
+   },
+   {
+    "id": 39,
+    "name": "რეზოლუცია",
+    "taxonomy": "pa_matrix-resolution",
+    "has_variations": false,
+    "terms": [
+     {
+      "id": 5684,
+      "name": "2560x1600",
+      "slug": "2560x1600"
+     }
+    ]
+   },
+   {
+    "id": 6,
+    "name": "ოპერატიული მეხსიერება",
+    "taxonomy": "pa_memory",
+    "has_variations": false,
+    "terms": [
+     {
+      "id": 3777,
+      "name": "24GB",
+      "slug": "24gb"
+     }
+    ]
+   },
+   {
+    "id": 66,
+    "name": "მყარი დისკის ტიპი",
+    "taxonomy": "pa_hdd-type",
+    "has_variations": false,
+    "terms": [
+     {
+      "id": 2064,
+      "name": "SSD",
+      "slug": "ssd"
+     }
+    ]
+   },
+   {
+    "id": 7,
+    "name": "მოცულობა",
+    "taxonomy": "pa_hdd",
+    "has_variations": false,
+    "terms": [
+     {
+      "id": 295,
+      "name": "512GB",
+      "slug": "512gb"
+     }
+    ]
+   }
+  ],
+  "variations": [],
+  "is_in_stock": true,
+  "low_stock_remaining": 1,
+  "stock_availability": {
+   "text": "მარაგი: 1",
+   "class": "in-stock"
+  }
+ },
+ {
+  "id": 70249,
+  "name": "ნოუთბუქი: Lenovo ThinkPad T16 Gen 5 16&#8243; WUXGA Ryzen 7 PRO 249 16GB 512GB",
+  "type": "simple",
+  "permalink": "https://klg.ge/product/nouthbuqi-lenovo-thinkpad-t16-gen-5-16-wuxga-ryzen-7-pro-249-16gb-512gb/",
+  "sku": "70249",
+  "on_sale": false,
+  "prices": {
+   "price": "5480",
+   "regular_price": "5480",
+   "sale_price": "5480",
+   "price_range": null,
+   "currency_code": "GEL",
+   "currency_symbol": "₾",
+   "currency_minor_unit": 0,
+   "currency_decimal_separator": ".",
+   "currency_thousand_separator": ",",
+   "currency_prefix": "",
+   "currency_suffix": " ₾"
+  },
+  "categories": [],
+  "brands": [],
+  "attributes": [
+   {
+    "id": 1,
+    "name": "მწარმოებელი",
+    "taxonomy": "pa_brand",
+    "has_variations": false,
+    "terms": [
+     {
+      "id": 267,
+      "name": "Lenovo",
+      "slug": "lenovo"
+     }
+    ]
+   },
+   {
+    "id": 4,
+    "name": "პროცესორი",
+    "taxonomy": "pa_cpu",
+    "has_variations": false,
+    "terms": [
+     {
+      "id": 2843,
+      "name": "AMD Ryzen 7",
+      "slug": "amd-ryzen-7"
+     }
+    ]
+   },
+   {
+    "id": 5,
+    "name": "ბირთვის რაოდენობა",
+    "taxonomy": "pa_cpu-core",
+    "has_variations": false,
+    "terms": [
+     {
+      "id": 2009,
+      "name": "8 ბირთვი 16 ნაკადი",
+      "slug": "8-16"
+     }
+    ]
+   },
+   {
+    "id": 2,
+    "name": "ეკრანის ზომა",
+    "taxonomy": "pa_screen-size",
+    "has_variations": false,
+    "terms": [
+     {
+      "id": 4006,
+      "name": "16\"",
+      "slug": "16"
+     }
+    ]
+   },
+   {
+    "id": 39,
+    "name": "რეზოლუცია",
+    "taxonomy": "pa_matrix-resolution",
+    "has_variations": false,
+    "terms": [
+     {
+      "id": 5682,
+      "name": "1920x1200",
+      "slug": "1920x1200"
+     }
+    ]
+   },
+   {
+    "id": 6,
+    "name": "ოპერატიული მეხსიერება",
+    "taxonomy": "pa_memory",
+    "has_variations": false,
+    "terms": [
+     {
+      "id": 1318,
+      "name": "16GB",
+      "slug": "16gb"
+     }
+    ]
+   },
+   {
+    "id": 66,
+    "name": "მყარი დისკის ტიპი",
+    "taxonomy": "pa_hdd-type",
+    "has_variations": false,
+    "terms": [
+     {
+      "id": 2064,
+      "name": "SSD",
+      "slug": "ssd"
+     }
+    ]
+   },
+   {
+    "id": 7,
+    "name": "მოცულობა",
+    "taxonomy": "pa_hdd",
+    "has_variations": false,
+    "terms": [
+     {
+      "id": 295,
+      "name": "512GB",
+      "slug": "512gb"
+     }
+    ]
+   }
+  ],
+  "variations": [],
+  "is_in_stock": true,
+  "low_stock_remaining": null,
+  "stock_availability": {
+   "text": "მარაგი: 10+ ერთეული",
+   "class": "in-stock"
+  }
+ },
+ {
+  "id": 70236,
+  "name": "ნოუთბუქი: Lenovo IdeaPad Slim 3 15IWC11 15.3&#8243; WUXGA, Core 7 350 16GB 512GB",
+  "type": "simple",
+  "permalink": "https://klg.ge/product/nouthbuqi-lenovo-ideapad-slim-3-15iwc11-15-3-wuxga-core-7-350-16gb-512gb/",
+  "sku": "70236",
+  "on_sale": false,
+  "prices": {
+   "price": "3864",
+   "regular_price": "3864",
+   "sale_price": "3864",
+   "price_range": null,
+   "currency_code": "GEL",
+   "currency_symbol": "₾",
+   "currency_minor_unit": 0,
+   "currency_decimal_separator": ".",
+   "currency_thousand_separator": ",",
+   "currency_prefix": "",
+   "currency_suffix": " ₾"
+  },
+  "categories": [],
+  "brands": [],
+  "attributes": [
+   {
+    "id": 1,
+    "name": "მწარმოებელი",
+    "taxonomy": "pa_brand",
+    "has_variations": false,
+    "terms": [
+     {
+      "id": 267,
+      "name": "Lenovo",
+      "slug": "lenovo"
+     }
+    ]
+   },
+   {
+    "id": 4,
+    "name": "პროცესორი",
+    "taxonomy": "pa_cpu",
+    "has_variations": false,
+    "terms": [
+     {
+      "id": 1325,
+      "name": "Intel Core i7",
+      "slug": "intel-core-i7"
+     }
+    ]
+   },
+   {
+    "id": 5,
+    "name": "ბირთვის რაოდენობა",
+    "taxonomy": "pa_cpu-core",
+    "has_variations": false,
+    "terms": [
+     {
+      "id": 1361,
+      "name": "6 ბირთვი 6 ნაკადი",
+      "slug": "6-6"
+     }
+    ]
+   },
+   {
+    "id": 2,
+    "name": "ეკრანის ზომა",
+    "taxonomy": "pa_screen-size",
+    "has_variations": false,
+    "terms": [
+     {
+      "id": 5116,
+      "name": "15.3\"",
+      "slug": "15-3"
+     }
+    ]
+   },
+   {
+    "id": 39,
+    "name": "რეზოლუცია",
+    "taxonomy": "pa_matrix-resolution",
+    "has_variations": false,
+    "terms": [
+     {
+      "id": 5682,
+      "name": "1920x1200",
+      "slug": "1920x1200"
+     }
+    ]
+   },
+   {
+    "id": 6,
+    "name": "ოპერატიული მეხსიერება",
+    "taxonomy": "pa_memory",
+    "has_variations": false,
+    "terms": [
+     {
+      "id": 1318,
+      "name": "16GB",
+      "slug": "16gb"
+     }
+    ]
+   },
+   {
+    "id": 66,
+    "name": "მყარი დისკის ტიპი",
+    "taxonomy": "pa_hdd-type",
+    "has_variations": false,
+    "terms": [
+     {
+      "id": 2064,
+      "name": "SSD",
+      "slug": "ssd"
+     }
+    ]
+   },
+   {
+    "id": 7,
+    "name": "მოცულობა",
+    "taxonomy": "pa_hdd",
+    "has_variations": false,
+    "terms": [
+     {
+      "id": 295,
+      "name": "512GB",
+      "slug": "512gb"
+     }
+    ]
+   }
+  ],
+  "variations": [],
+  "is_in_stock": true,
+  "low_stock_remaining": null,
+  "stock_availability": {
+   "text": "მარაგი: 10+ ერთეული",
+   "class": "in-stock"
+  }
+ },
+ {
+  "id": 70168,
+  "name": "დინამიკი: Edifier ES300 Ivory",
+  "type": "simple",
+  "permalink": "https://klg.ge/product/dinamiki-edifier-es300-ivory/",
+  "sku": "70168",
+  "on_sale": false,
+  "prices": {
+   "price": "649",
+   "regular_price": "649",
+   "sale_price": "649",
+   "price_range": null,
+   "currency_code": "GEL",
+   "currency_symbol": "₾",
+   "currency_minor_unit": 0,
+   "currency_decimal_separator": ".",
+   "currency_thousand_separator": ",",
+   "currency_prefix": "",
+   "currency_suffix": " ₾"
+  },
+  "categories": [
+   {
+    "id": 111,
+    "name": "დინამიკები",
+    "slug": "speakers",
+    "link": "https://klg.ge/product-category/computers-periferia/speakers/"
+   }
+  ],
+  "brands": [],
+  "attributes": [
+   {
+    "id": 1,
+    "name": "მწარმოებელი",
+    "taxonomy": "pa_brand",
+    "has_variations": false,
+    "terms": [
+     {
+      "id": 3660,
+      "name": "Edifier",
+      "slug": "edifier"
+     }
+    ]
+   }
+  ],
+  "variations": [],
+  "is_in_stock": true,
+  "low_stock_remaining": null,
+  "stock_availability": {
+   "text": "მარაგი: 3",
+   "class": "in-stock"
+  }
+ },
+ {
+  "id": 70134,
+  "name": "პროექტორის ეკრანი: Acer M87-S01MW 181&#215;191 cm",
+  "type": "simple",
+  "permalink": "https://klg.ge/product/proeqtoris-ekrani-acer-m87-s01mw-181x191-cm/",
+  "sku": "70134",
+  "on_sale": false,
+  "prices": {
+   "price": "363",
+   "regular_price": "363",
+   "sale_price": "363",
+   "price_range": null,
+   "currency_code": "GEL",
+   "currency_symbol": "₾",
+   "currency_minor_unit": 0,
+   "currency_decimal_separator": ".",
+   "currency_thousand_separator": ",",
+   "currency_prefix": "",
+   "currency_suffix": " ₾"
+  },
+  "categories": [
+   {
+    "id": 28,
+    "name": "პროექტორის ეკრანები",
+    "slug": "saproeqtsio-ekranebi",
+    "link": "https://klg.ge/product-category/projectors-interactive/saproeqtsio-ekranebi/"
+   }
+  ],
+  "brands": [],
+  "attributes": [
+   {
+    "id": 1,
+    "name": "მწარმოებელი",
+    "taxonomy": "pa_brand",
+    "has_variations": false,
+    "terms": [
+     {
+      "id": 282,
+      "name": "Acer",
+      "slug": "acer"
+     }
+    ]
+   },
+   {
+    "id": 35,
+    "name": "მონტაჟის ტიპი",
+    "taxonomy": "pa_installation-type",
+    "has_variations": false,
+    "terms": [
+     {
+      "id": 1021,
+      "name": "კედლის / ჭერის",
+      "slug": "1021"
+     }
+    ]
+   },
+   {
+    "id": 36,
+    "name": "მართვის ტიპი",
+    "taxonomy": "pa_management-type",
+    "has_variations": false,
+    "terms": [
+     {
+      "id": 1018,
+      "name": "ხელით",
+      "slug": "1018"
+     }
+    ]
+   },
+   {
+    "id": 135,
+    "name": "ეკრანის ზომა (cm)",
+    "taxonomy": "pa_screensize-projector",
+    "has_variations": false,
+    "terms": [
+     {
+      "id": 3430,
+      "name": "180x180",
+      "slug": "180x180"
+     }
+    ]
+   },
+   {
+    "id": 136,
+    "name": "ეკრანის ფორმატი",
+    "taxonomy": "pa_screenformat",
+    "has_variations": false,
+    "terms": [
+     {
+      "id": 3424,
+      "name": "1:1",
+      "slug": "1-1"
+     }
+    ]
+   }
+  ],
+  "variations": [],
+  "is_in_stock": true,
+  "low_stock_remaining": null,
+  "stock_availability": {
+   "text": "მარაგი: 5+ ერთეული",
+   "class": "in-stock"
+  }
+ }
+]

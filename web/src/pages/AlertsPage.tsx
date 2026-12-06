@@ -1,11 +1,12 @@
 import { useState } from 'react'
 import { Link } from 'react-router'
 import { api } from '../api/client'
-import { useAction, useAlerts, useFocusTargets, useRules, useSettings, useStatus } from '../api/hooks'
-import type { AlertDto, AlertStatus, AppSettings, RuleCondition, RuleDto, RuleInputDto, RuleSignal } from '../api/types'
+import { useAction, useAlerts, useFocusTargets, useRules, useSaveShopSettings, useShopSettings, useStatus } from '../api/hooks'
+import type { AlertDto, AlertStatus, BriefWhen, RuleCondition, RuleDto, RuleInputDto, RuleSignal } from '../api/types'
 import { useDomain } from '../components/domain'
 import { NumberField, RemoveButton, Segmented, SelectField, Switch, TextField } from '../components/forms'
 import { Icon } from '../components/icons'
+import { ShopMessage } from '../components/shops'
 import { useToast } from '../components/toast'
 import { ActionError, BackLink, Button, ButtonLink, Card, ConfirmDialog, Dialog, EmptyState, linkClass, Loaded, Page, RowList, Section, Tag, type Tone } from '../components/ui'
 import { useI18n } from '../i18n'
@@ -19,6 +20,7 @@ export function AlertsPage() {
       <BackLink to="/settings">{t('nav.settings')}</BackLink>
       <Page title={t('nav.alerts')} lead={t('alerts.lead')}>
         <Telegram />
+        <BriefWhenChoice />
         <Alerts />
         <Rules />
       </Page>
@@ -251,7 +253,6 @@ function Telegram() {
           <Card className="space-y-4 p-5 sm:p-6">
             <Tag tone={connected ? 'good' : 'neutral'}>{t(connected ? 'telegram.connected' : 'telegram.notConnected')}</Tag>
             <p className="max-w-[65ch] text-muted">{t(connected ? 'telegram.connectedText' : 'telegram.notConnectedText')}</p>
-            <MessageLanguage />
             {!connected && (
               <details>
                 <summary className={`w-fit ${linkClass}`}>{t('telegram.how')}</summary>
@@ -271,28 +272,6 @@ function Telegram() {
         )}
       </Loaded>
     </Section>
-  )
-}
-
-function MessageLanguage() {
-  const { t } = useI18n()
-  const toast = useToast()
-  const settings = useSettings().data
-  const save = useAction((input: AppSettings) => api.put('/settings', input))
-  if (!settings) return null
-  return (
-    <div className="max-w-64">
-      <SelectField
-        label={t('telegram.language')}
-        value={settings.messageLanguage}
-        onChange={(messageLanguage) => save.mutate({ ...settings, messageLanguage }, { onSuccess: () => toast({ text: t('common.saved') }) })}
-        options={[
-          { value: 'ka', label: 'ქართული' },
-          { value: 'en', label: 'English' },
-        ]}
-      />
-      <ActionError error={save.error} />
-    </div>
   )
 }
 
@@ -322,29 +301,37 @@ function Alerts() {
   )
 }
 
-const CODES = ['refused', 'rateLimited', 'failed', 'empty'] as const
+const CODES = ['refused', 'rateLimited', 'forbidden', 'failed', 'empty'] as const
 const isCode = (code: string | null): code is (typeof CODES)[number] => CODES.some((x) => x === code)
 
-/** `text` is the Telegram message. Here the sentence is written from the facts, in the language of the interface. */
+/** `text` is the Telegram message. Here the sentence is written from the facts. */
 function AlertRow({ alert }: { alert: AlertDto }) {
   const { t, f } = useI18n()
   const domain = useDomain()
   const site = alert.sourceCode ? domain.sourceName(alert.sourceCode) : ''
   const detail =
     alert.statusDetail === 'telegram_not_connected' ? t('alerts.notConnected') : alert.statusDetail === 'limit_reached' ? t('alerts.limit') : alert.statusDetail
+  // The message begins with the answer and its doubt. Like the price of that day they stand nowhere else.
+  const lines = alert.text.split('\n')
+  const answer = /^(Good deal|Cheap, check it first)/.test(lines[0]) ? lines[0] : ''
+  const signals = new Set(alert.reasons.map((r) => r.signal))
+  const reasons = alert.reasons.filter(
+    (r) => !(r.signal === 'goodDeal' && (signals.has('belowMarketPct') || signals.has('belowM2MedianPct'))) && !(r.signal === 'belowM2MedianPct' && signals.has('belowMarketPct')),
+  )
   return (
     <li className="grid gap-x-6 gap-y-2 px-5 py-4 sm:grid-cols-[minmax(0,1fr)_14rem]">
       <div className="min-w-0 space-y-1">
-        <h3 className="font-medium break-words">
+        {alert.kind === 'shopPrice' ? <ShopMessage alert={alert} /> : <h3 className="font-medium break-words">
           {alert.listingId === null ? (
             alert.kind === 'health' && !alert.sourceCode ? t('alerts.backup') : isCode(alert.code) ? t(`alerts.code.${alert.code}`, { site }) : t('alerts.code.other', { site })
           ) : (
             <Link to={`/listings/${alert.listingId}`} className="hover:text-link">
-              {alert.listingTitle ?? t('alerts.openListing')}
+              {alert.listingName ?? t('alerts.openListing')}
             </Link>
           )}
-        </h3>
-        {alert.reasons.length > 0 && <p className="text-sm">{alert.reasons.map((r) => describeReason(r, t, f)).join('. ')}</p>}
+        </h3>}
+        {answer && <p className="text-sm">{[answer, lines.find((x) => x.startsWith('Price: '))].filter(Boolean).join('. ')}</p>}
+        {reasons.length > 0 && <p className="text-sm">{reasons.map((r) => describeReason(r, t, f)).join('. ')}</p>}
         <p className="text-sm text-muted">{f.relative(alert.createdAt)}</p>
       </div>
       <div className="text-sm">
@@ -352,5 +339,24 @@ function AlertRow({ alert }: { alert: AlertDto }) {
         {detail && <p className="text-muted">{detail}</p>}
       </div>
     </li>
+  )
+}
+
+/** The money brief as a message (docs/PLAN_0.9.md, section 8.1). The page and the block on Home work whatever is chosen here. */
+function BriefWhenChoice() {
+  const { t } = useI18n()
+  const settings = useShopSettings().data
+  const save = useSaveShopSettings()
+  if (!settings) return null
+  return (
+    <Section title={t('brief.when')} hint={t('brief.whenHint')} actions={<Link to="/brief" className={`text-sm ${linkClass}`}>{t('brief.open')}</Link>}>
+      <Segmented<BriefWhen>
+        label={t('brief.when')}
+        value={settings.brief ?? 'day'}
+        onChange={(brief) => save.mutate(() => ({ brief }))}
+        options={(['off', 'day', 'week'] as const).map((value) => ({ value, label: t(`brief.when.${value}`) }))}
+      />
+      <ActionError error={save.error} />
+    </Section>
   )
 }

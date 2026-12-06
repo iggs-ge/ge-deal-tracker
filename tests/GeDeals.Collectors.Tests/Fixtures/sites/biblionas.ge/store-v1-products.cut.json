@@ -1,0 +1,296 @@
+[
+ {
+  "id": 34597,
+  "name": "Конструктор  Очень странные дела: Изнанка  2287 деталей",
+  "type": "simple",
+  "permalink": "https://biblionas.ge/product/%d0%ba%d0%be%d0%bd%d1%81%d1%82%d1%80%d1%83%d0%ba%d1%82%d0%be%d1%80-%d0%be%d1%87%d0%b5%d0%bd%d1%8c-%d1%81%d1%82%d1%80%d0%b0%d0%bd%d0%bd%d1%8b%d0%b5-%d0%b4%d0%b5%d0%bb%d0%b0-%d0%b8%d0%b7%d0%bd%d0%b0/",
+  "sku": "",
+  "on_sale": false,
+  "prices": {
+   "price": "250",
+   "regular_price": "250",
+   "sale_price": "250",
+   "price_range": null,
+   "currency_code": "GEL",
+   "currency_symbol": "₾",
+   "currency_minor_unit": 0,
+   "currency_decimal_separator": ",",
+   "currency_thousand_separator": "",
+   "currency_prefix": "",
+   "currency_suffix": " ₾"
+  },
+  "categories": [
+   {
+    "id": 513,
+    "name": "Игрушки",
+    "slug": "%d0%b8%d0%b3%d1%80%d1%83%d1%88%d0%ba%d0%b8",
+    "link": "https://biblionas.ge/product-category/%d0%b8%d0%b3%d1%80%d1%83%d1%88%d0%ba%d0%b8/"
+   }
+  ],
+  "brands": [],
+  "attributes": [
+   {
+    "id": 1,
+    "name": "Для кого",
+    "taxonomy": "pa_color",
+    "has_variations": false,
+    "terms": [
+     {
+      "id": 129,
+      "name": "Взрослым",
+      "slug": "adults"
+     },
+     {
+      "id": 130,
+      "name": "Детям",
+      "slug": "%d0%b4%d0%b5%d1%82%d1%81%d0%ba%d0%b8%d0%b5-%d0%ba%d0%bd%d0%b8%d0%b3%d0%b8-%d0%b2-%d0%b3%d1%80%d1%83%d0%b7%d0%b8%d0%b8"
+     }
+    ]
+   }
+  ],
+  "is_in_stock": true,
+  "low_stock_remaining": 1
+ },
+ {
+  "id": 34596,
+  "name": "Новогодний бокс (фэнтези)",
+  "type": "simple",
+  "permalink": "https://biblionas.ge/product/%d0%bd%d0%be%d0%b2%d0%be%d0%b3%d0%be%d0%b4%d0%bd%d0%b8%d0%b9-%d0%b1%d0%be%d0%ba%d1%81-%d1%84%d1%8d%d0%bd%d1%82%d0%b5%d0%b7%d0%b8/",
+  "sku": "",
+  "on_sale": false,
+  "prices": {
+   "price": "130",
+   "regular_price": "130",
+   "sale_price": "130",
+   "price_range": null,
+   "currency_code": "GEL",
+   "currency_symbol": "₾",
+   "currency_minor_unit": 0,
+   "currency_decimal_separator": ",",
+   "currency_thousand_separator": "",
+   "currency_prefix": "",
+   "currency_suffix": " ₾"
+  },
+  "categories": [
+   {
+    "id": 387,
+    "name": "Книжный бокс",
+    "slug": "%d0%ba%d0%bd%d0%b8%d0%b6%d0%bd%d1%8b%d0%b9-%d0%b1%d0%be%d0%ba%d1%81",
+    "link": "https://biblionas.ge/product-category/%d0%ba%d0%bd%d0%b8%d0%b6%d0%bd%d1%8b%d0%b9-%d0%b1%d0%be%d0%ba%d1%81/"
+   }
+  ],
+  "brands": [],
+  "attributes": [],
+  "is_in_stock": true,
+  "low_stock_remaining": 0
+ },
+ {
+  "id": 34595,
+  "name": "Новогодний бокс (детектив)",
+  "type": "simple",
+  "permalink": "https://biblionas.ge/product/%d0%bd%d0%be%d0%b2%d0%be%d0%b3%d0%be%d0%b4%d0%bd%d0%b8%d0%b9-%d0%b1%d0%be%d0%ba%d1%81-%d0%b4%d0%b5%d1%82%d0%b5%d0%ba%d1%82%d0%b8%d0%b2/",
+  "sku": "",
+  "on_sale": false,
+  "prices": {
+   "price": "130",
+   "regular_price": "130",
+   "sale_price": "130",
+   "price_range": null,
+   "currency_code": "GEL",
+   "currency_symbol": "₾",
+   "currency_minor_unit": 0,
+   "currency_decimal_separator": ",",
+   "currency_thousand_separator": "",
+   "currency_prefix": "",
+   "currency_suffix": " ₾"
+  },
+  "categories": [
+   {
+    "id": 387,
+    "name": "Книжный бокс",
+    "slug": "%d0%ba%d0%bd%d0%b8%d0%b6%d0%bd%d1%8b%d0%b9-%d0%b1%d0%be%d0%ba%d1%81",
+    "link": "https://biblionas.ge/product-category/%d0%ba%d0%bd%d0%b8%d0%b6%d0%bd%d1%8b%d0%b9-%d0%b1%d0%be%d0%ba%d1%81/"
+   }
+  ],
+  "brands": [],
+  "attributes": [],
+  "is_in_stock": true,
+  "low_stock_remaining": 0
+ },
+ {
+  "id": 34309,
+  "name": "Соленый раф для влюбленных / Виктория Арана",
+  "type": "simple",
+  "permalink": "https://biblionas.ge/product/%d1%81%d0%be%d0%bb%d0%b5%d0%bd%d1%8b%d0%b9-%d1%80%d0%b0%d1%84-%d0%b4%d0%bb%d1%8f-%d0%b2%d0%bb%d1%8e%d0%b1%d0%bb%d0%b5%d0%bd%d0%bd%d1%8b%d1%85-%d0%b2%d0%b8%d0%ba%d1%82%d0%be%d1%80%d0%b8%d1%8f-%d0%b0/",
+  "sku": "",
+  "on_sale": true,
+  "prices": {
+   "price": "30",
+   "regular_price": "45",
+   "sale_price": "30",
+   "price_range": null,
+   "currency_code": "GEL",
+   "currency_symbol": "₾",
+   "currency_minor_unit": 0,
+   "currency_decimal_separator": ",",
+   "currency_thousand_separator": "",
+   "currency_prefix": "",
+   "currency_suffix": " ₾"
+  },
+  "categories": [
+   {
+    "id": 403,
+    "name": "Young Adult",
+    "slug": "young-adult",
+    "link": "https://biblionas.ge/product-category/%d0%ba%d0%bd%d0%b8%d0%b3%d0%b8/%d0%b2%d0%b7%d1%80%d0%be%d1%81%d0%bb%d0%be%d0%b5/novel/young-adult/"
+   },
+   {
+    "id": 384,
+    "name": "Книги",
+    "slug": "%d0%ba%d0%bd%d0%b8%d0%b3%d0%b8",
+    "link": "https://biblionas.ge/product-category/%d0%ba%d0%bd%d0%b8%d0%b3%d0%b8/"
+   },
+   {
+    "id": 268,
+    "name": "Лучшие книги месяца",
+    "slug": "%d0%bb%d1%83%d1%87%d1%88%d0%b8%d0%b5-%d0%ba%d0%bd%d0%b8%d0%b3%d0%b8-%d0%bc%d0%b5%d1%81%d1%8f%d1%86%d0%b0",
+    "link": "https://biblionas.ge/product-category/%d0%ba%d0%bd%d0%b8%d0%b3%d0%b8/%d0%bb%d1%83%d1%87%d1%88%d0%b8%d0%b5-%d0%ba%d0%bd%d0%b8%d0%b3%d0%b8-%d0%bc%d0%b5%d1%81%d1%8f%d1%86%d0%b0/"
+   },
+   {
+    "id": 86,
+    "name": "Романы",
+    "slug": "novel",
+    "link": "https://biblionas.ge/product-category/%d0%ba%d0%bd%d0%b8%d0%b3%d0%b8/%d0%b2%d0%b7%d1%80%d0%be%d1%81%d0%bb%d0%be%d0%b5/novel/"
+   }
+  ],
+  "brands": [],
+  "attributes": [
+   {
+    "id": 1,
+    "name": "Для кого",
+    "taxonomy": "pa_color",
+    "has_variations": false,
+    "terms": [
+     {
+      "id": 129,
+      "name": "Взрослым",
+      "slug": "adults"
+     }
+    ]
+   },
+   {
+    "id": 12,
+    "name": "Издательство",
+    "taxonomy": "pa_издательство",
+    "has_variations": false,
+    "terms": [
+     {
+      "id": 284,
+      "name": "МАХАОН",
+      "slug": "%d0%bc%d0%b0%d1%85%d0%b0%d0%be%d0%bd"
+     }
+    ]
+   },
+   {
+    "id": 11,
+    "name": "Переплет",
+    "taxonomy": "pa_переплет",
+    "has_variations": false,
+    "terms": [
+     {
+      "id": 242,
+      "name": "Твердый",
+      "slug": "%d1%82%d0%b2%d0%b5%d1%80%d0%b4%d1%8b%d0%b9"
+     }
+    ]
+   }
+  ],
+  "is_in_stock": true,
+  "low_stock_remaining": 1
+ },
+ {
+  "id": 34308,
+  "name": "Все, что мы помним / Брюс Нэш",
+  "type": "simple",
+  "permalink": "https://biblionas.ge/product/%d0%b2%d1%81%d0%b5-%d1%87%d1%82%d0%be-%d0%bc%d1%8b-%d0%bf%d0%be%d0%bc%d0%bd%d0%b8%d0%bc-%d0%b1%d1%80%d1%8e%d1%81-%d0%bd%d1%8d%d1%88/",
+  "sku": "",
+  "on_sale": true,
+  "prices": {
+   "price": "15",
+   "regular_price": "22",
+   "sale_price": "15",
+   "price_range": null,
+   "currency_code": "GEL",
+   "currency_symbol": "₾",
+   "currency_minor_unit": 0,
+   "currency_decimal_separator": ",",
+   "currency_thousand_separator": "",
+   "currency_prefix": "",
+   "currency_suffix": " ₾"
+  },
+  "categories": [
+   {
+    "id": 116,
+    "name": "Детективы",
+    "slug": "%d0%b4%d0%b5%d1%82%d0%b5%d0%ba%d1%82%d0%b8%d0%b2%d1%8b",
+    "link": "https://biblionas.ge/product-category/%d0%ba%d0%bd%d0%b8%d0%b3%d0%b8/%d0%b2%d0%b7%d1%80%d0%be%d1%81%d0%bb%d0%be%d0%b5/%d0%b4%d0%b5%d1%82%d0%b5%d0%ba%d1%82%d0%b8%d0%b2%d1%8b/"
+   },
+   {
+    "id": 384,
+    "name": "Книги",
+    "slug": "%d0%ba%d0%bd%d0%b8%d0%b3%d0%b8",
+    "link": "https://biblionas.ge/product-category/%d0%ba%d0%bd%d0%b8%d0%b3%d0%b8/"
+   },
+   {
+    "id": 268,
+    "name": "Лучшие книги месяца",
+    "slug": "%d0%bb%d1%83%d1%87%d1%88%d0%b8%d0%b5-%d0%ba%d0%bd%d0%b8%d0%b3%d0%b8-%d0%bc%d0%b5%d1%81%d1%8f%d1%86%d0%b0",
+    "link": "https://biblionas.ge/product-category/%d0%ba%d0%bd%d0%b8%d0%b3%d0%b8/%d0%bb%d1%83%d1%87%d1%88%d0%b8%d0%b5-%d0%ba%d0%bd%d0%b8%d0%b3%d0%b8-%d0%bc%d0%b5%d1%81%d1%8f%d1%86%d0%b0/"
+   }
+  ],
+  "brands": [],
+  "attributes": [
+   {
+    "id": 1,
+    "name": "Для кого",
+    "taxonomy": "pa_color",
+    "has_variations": false,
+    "terms": [
+     {
+      "id": 129,
+      "name": "Взрослым",
+      "slug": "adults"
+     }
+    ]
+   },
+   {
+    "id": 12,
+    "name": "Издательство",
+    "taxonomy": "pa_издательство",
+    "has_variations": false,
+    "terms": [
+     {
+      "id": 278,
+      "name": "INSPIRIA",
+      "slug": "inspiria"
+     }
+    ]
+   },
+   {
+    "id": 11,
+    "name": "Переплет",
+    "taxonomy": "pa_переплет",
+    "has_variations": false,
+    "terms": [
+     {
+      "id": 242,
+      "name": "Твердый",
+      "slug": "%d1%82%d0%b2%d0%b5%d1%80%d0%b4%d1%8b%d0%b9"
+     }
+    ]
+   }
+  ],
+  "is_in_stock": true,
+  "low_stock_remaining": 1
+ }
+]

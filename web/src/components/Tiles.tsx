@@ -7,7 +7,7 @@ import { Icon, isIcon } from './icons'
 
 /** One kind of thing to buy. It says what is there, and nothing when nothing was read. */
 export function Tile({ node }: { node: CategoryNodeDto }) {
-  const { t, label } = useI18n()
+  const { t } = useI18n()
   const count = useCount()
   const { path } = useChosen()
   return (
@@ -17,7 +17,7 @@ export function Tile({ node }: { node: CategoryNodeDto }) {
     >
       {isIcon(node.code) && <Icon name={node.code} className="size-6 shrink-0 text-link" />}
       <span className="min-w-0">
-        <span className="block text-[13px] leading-tight font-medium break-words sm:text-sm">{label(node)}</span>
+        <span className="block text-[13px] leading-tight font-medium break-words sm:text-sm">{node.label}</span>
         <span className={`mt-0.5 block text-xs leading-tight text-muted ${node.listingCount === 0 ? 'max-sm:sr-only' : ''}`}>
         {node.goodDealCount > 0
           ? t('count.goodDeals', { n: node.goodDealCount })

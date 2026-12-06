@@ -57,6 +57,35 @@ public class SearchChoicesTests
     public void Words_lead_to_a_kind_of_product_with_its_filters(string text, string expected) =>
         Assert.Equal(expected, string.Join('|', SearchChoices.Of(text, Tree, Options, 2026).Select(Show)));
 
+    [Theory]
+    [InlineData("flat under 300,000", "flat", 300000, "GEL")]
+    [InlineData("2 room flat up to $120k in vake", "2 room flat in vake", 120000, "USD")]
+    [InlineData("prius below 9 500 usd", "prius", 9500, "USD")]
+    [InlineData("iphone less than 900 lari", "iphone", 900, "GEL")]
+    [InlineData("iphone max 900 gel", "iphone", 900, "GEL")]
+    [InlineData("ბინა 300000-მდე ვაკეში", "ბინა ვაკეში", 300000, "GEL")]
+    [InlineData("ბინა 100 000 დოლარამდე", "ბინა", 100000, "USD")]
+    [InlineData("სკამი 50 ლარამდე", "სკამი", 50, "GEL")]
+    [InlineData("under 500", "", 500, "GEL")]
+    [InlineData("iphone 13 pro max 256", "iphone 13 pro max 256", null, null)]
+    [InlineData("flat up to 3 rooms", "flat up to 3 rooms", null, null)]
+    [InlineData("prius under 150 000 km", "prius under 150 000 km", null, null)]
+    [InlineData("under 256gb", "under 256gb", null, null)]
+    [InlineData("under 99999999999999999999999999999999", "under 99999999999999999999999999999999", null, null)]
+    [InlineData("flat under", "flat under", null, null)]
+    [InlineData(null, "", null, null)]
+    public void A_highest_price_is_read_from_the_words(string? text, string rest, int? max, string? currency)
+    {
+        var (product, price) = SearchChoices.HighestPrice(text);
+        Assert.Equal((rest, max, currency), (product, (int?)price?.Max, price?.Currency));
+    }
+
+    [Theory]
+    [InlineData("flat under 300,000", "flats price=-300000")]
+    [InlineData("2 room flat vake up to 300k", "flats city=თბილისი district=ვაკე price=-300000 rooms=2-2")]
+    public void A_highest_price_is_a_filter_and_no_word_of_the_title(string text, string expected) =>
+        Assert.Equal(expected, string.Join('|', SearchChoices.Of(text, Tree, Options, 2026).Select(Show)));
+
     private static readonly CatalogOption[] RealCars = [.. AutoPapaData.Options.Select(o => Option(Categories.Cars, o.Field, o.Value, o.Make))];
 
     /// <summary>The 625 models of autopapa.ge are choices as soon as the site is there. Many of them are ordinary words or numbers.</summary>

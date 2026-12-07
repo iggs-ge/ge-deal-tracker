@@ -1,0 +1,8 @@
+{
+  "kinds": { "phones": "memory", "tablets": "memory", "smart-watches": "watch-case", "game-consoles": null },
+  "marks": { "iphone": "Apple", "ipad": "Apple", "galaxy": "Samsung", "playstation": "Sony", "პლეისთეიშენი": "Sony", "პლეისტეიშენი": "Sony", "ps5": "Sony" },
+  "same": { "ps5": "playstation 5", "პლეისთეიშენი": "playstation", "პლეისტეიშენი": "playstation" },
+  "nothing": ["edition"],
+  "names": { "iphone": "iPhone", "ipad": "iPad", "galaxy": "Galaxy", "playstation": "PlayStation" },
+  "never": ["bundle", "set", "kit", "combo", "ნაკრები", "კომპლექტი", "комплект", "набор", "refurbished", "renewed", "used", "მეორადი", "demo", "outlet", "აუთლეტი", "აუტლეტი", "damaged", "დაზიანებული", "replica", "copy"]
+}

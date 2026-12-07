@@ -115,3 +115,26 @@ export const HIDDEN_WORDS = {
   fur: { ბეწვი: 'hide.furWord', ტყავი: 'hide.leather' },
   pets: { ძაღლი: 'hide.dog', კატა: 'hide.cat' },
 } satisfies Record<string, Record<string, Key>>
+
+/** The host of an address on another site, or the whole address when it is not https. */
+export function hostOf(address: string) {
+  try {
+    const url = new URL(address)
+    return url.protocol === 'https:' ? url.host : address
+  } catch {
+    return address
+  }
+}
+
+/** A path with its letters as they are: "/ka/მაცივრები" and not "%E1%83%9B…". Without the query, which only the reader needs, such as its "?page=1". */
+export function addressPath(address: string) {
+  try {
+    const url = new URL(address)
+    return decodeURIComponent(url.pathname)
+  } catch {
+    return address
+  }
+}
+
+/** A price is current for 7 days (ShopQueries.CurrentDays). The last day on which one seen on this day still counts. */
+export const currentUntil = (day: string) => new Date(Date.parse(day) + 7 * 86_400_000).toISOString().slice(0, 10)

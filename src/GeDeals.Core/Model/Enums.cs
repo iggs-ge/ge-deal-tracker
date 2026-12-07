@@ -64,9 +64,14 @@ public enum StopKind { Refused, RateLimited, Forbidden }
 /// Why a shop needs a look (docs/PLAN_MARKET.md, section 4.6). WrongPrices: half of its prices changed by the same 10 or 100. NoPrices: most of them are gone, or in
 /// another currency. OtherThings: its numbers mean other goods now. FewCards: fewer than half of the last round. SoldOut: hardly anything is in stock.
 /// PageChanged: no goods can be found on it. NoAnswer: it says nothing, and after <see cref="Entities.Source.ClosedAfterDays"/> days it is probably closed.
-/// These two are never stored: Stopped, it refused or its rules changed. ReadRules: it waits until the customer has read its rules.
+/// NoRobots: its robots.txt is a web page, and nothing is read until the customer says if it may be read without one (docs/PLAN_0.10.md, section 4.2).
+/// These three are never stored: Stopped, it refused or its rules changed. ReadRules: it waits until the customer has read its rules. Moved: a list of it sends
+/// us to another site (shop_lists.moved_to).
 /// </summary>
-public enum SiteTrouble { WrongPrices, NoPrices, OtherThings, FewCards, SoldOut, PageChanged, NoAnswer, Stopped, ReadRules }
+public enum SiteTrouble { WrongPrices, NoPrices, OtherThings, FewCards, SoldOut, PageChanged, NoAnswer, Stopped, ReadRules, NoRobots, Moved }
+
+/// <summary>What the customer said about a shop whose robots.txt is a web page: read it as if it had none, or not at all.</summary>
+public enum NoRobotsAnswer { Yes, No }
 
 /// <summary>What the customer said after reading the rules of a shop.</summary>
 public enum RulesAnswer { Read, Forbidden, NotSure }

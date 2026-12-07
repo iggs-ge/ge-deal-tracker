@@ -10,10 +10,12 @@ using Microsoft.Extensions.FileProviders;
 var builder = WebApplication.CreateBuilder(args);
 builder.Configuration.AddJsonFile(ProjectPaths.SecretsFile, optional: false);
 // Set in code, so that no setting or environment variable can open the app to the network.
-builder.WebHost.ConfigureKestrel(kestrel => LocalOnly.Listen(kestrel));
+// The port is App:Port, 5080 without it: a copy beside the real app takes another one (docs/PLAN_0.10.md, section 8.4).
+builder.WebHost.ConfigureKestrel(kestrel => LocalOnly.Listen(kestrel, AppHost.Port(builder.Configuration)));
 
+// The secrets file comes after the environment variables, but it has no "App" part, so App__Database can name the database of a copy.
 builder.Services.AddDbContext<AppDbContext>((services, options) =>
-    AppDbContext.Configure(options, services.GetRequiredService<IConfiguration>().GetConnectionString("Default")!));
+    AppDbContext.Configure(options, AppHost.ConnectionString(services.GetRequiredService<IConfiguration>())));
 builder.Services.AddSingleton(TimeProvider.System);
 builder.Services.ConfigureHttpJsonOptions(options =>
 {
@@ -28,11 +30,14 @@ builder.Services.AddGeDealsCollectors();
 builder.Services.AddGeDealsValuation();
 builder.Services.AddSingleton(services =>
 {
-    var database = services.GetRequiredService<IConfiguration>().GetConnectionString("Default")!;
+    var database = AppHost.ConnectionString(services.GetRequiredService<IConfiguration>());
     return new Backup(Backup.FolderOf(database), Backup.PgDump, database);
 });
+builder.Services.AddSingleton<IDisks, Disks>();
+builder.Services.AddSingleton<BackupChecker>();
 builder.Services.AddSingleton<JobQueue>();
 builder.Services.AddSingleton<ShopBoard>();
+builder.Services.AddSingleton<GeDeals.Core.Shops.ShopSameCache>();
 builder.Services.AddSingleton<JobRunner>();
 builder.Services.AddHostedService<CollectionWorker>();
 builder.Services.AddHostedService<ShopLanes>();
@@ -76,6 +81,8 @@ api.MapFlips();
 api.MapResell();
 api.MapShops();
 api.MapFinds();
+api.MapUpdates();
+api.MapData();
 api.Map("/{**path}", () => Results.NotFound());
 
 app.Run();

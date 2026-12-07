@@ -2,7 +2,7 @@
   "manifest_version": 3,
   "name": "GE Deal Tracker",
   "description": "Saves the listings or the product of the open page to GE Deal Tracker on this PC, when you click. It asks the site for nothing.",
-  "version": "1.2",
+  "version": "1.3",
   "minimum_chrome_version": "120",
   "key": "MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEA4us0H+eTGpMENZ1NMzfNrcxES6BvBvopyqCGulTWU6h+wHz9EymhUwugEOCqE3veKBDGE7XbKsfTwFvXFgRv5+MGVedroMU3iE7N3GkQz1Rh+8SZ3CRcaUdL9XqHJ0mQ6migXo589vpuo6SwMKbkLfbsvFNwrTF4EX7NKehfWgJl1tyTVy+6M11FTnlz3nf6g0znQixUr5p1KCc6wSgiXrbl9Sxf7TCPZnMKHO7c7J0IaFakr7kiUvJJFNXuJjLriQpDQO846TiYkfx3Xiy9xZ89m6ubCNBhd4tV472zSdd+6vFuTqGVivoBqfFtZGtcKDHLN2iHWNjhARnG18IcPwIDAQAB",
   "permissions": [

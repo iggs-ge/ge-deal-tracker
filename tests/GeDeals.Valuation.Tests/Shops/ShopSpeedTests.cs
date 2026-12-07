@@ -188,6 +188,8 @@ public class ShopSpeedTests(TestDatabase database, ITestOutputHelper output) : S
         await TimeAsync("resell/ideas", own => new ResellService(own, clock).GetIdeasAsync(new(null, null, null, null, null, 1), default), i => $"{i.Total} ideas");
         // "Spend my budget" (docs/PLAN_0.9.md, section 4.7): the ideas again, and the mixes of this risk and of the next. It reports, it is no gate.
         await TimeAsync("resell/budget", own => new BudgetService(own, clock).GetAsync(new NicheChoices { Risk = NicheRisk.Normal }, [], default), b => $"{b.Lines.Count} lines, {b.More.Sum(m => m.Count)} more");
+        // "Same product?" (docs/PLAN_0.10.md, section 9.2) is made in the request when its 5 minutes are over, and after every join.
+        await TimeAsync("shops/same", own => new ShopSame(own).PairsAsync(Day, default), p => $"{p.Count} pairs");
 
         await using (var judging = Db())
         {

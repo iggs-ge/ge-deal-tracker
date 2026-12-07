@@ -16,12 +16,12 @@ internal sealed record ShopRow(ShopProduct Product, List<ShopItem> Items, List<S
 
     public static async Task<List<ShopRow>> LoadAsync(AppDbContext db, Expression<Func<ShopProduct, bool>> where, DateOnly today, CancellationToken ct) =>
         // A thing whose variants stand beside it is not shown.
-        [.. (await db.ShopProducts.AsNoTracking().Include(p => p.Items.Where(i => i.VariantOf != i.ExternalId)).ThenInclude(i => i.Shop).Where(where).Where(p => p.Items.Any(i => i.VariantOf != i.ExternalId)).OrderBy(p => p.Id).ToListAsync(ct))
+        [.. (await db.ShopProducts.AsNoTracking().Include(p => p.Items.Where(i => i.VariantOf != i.ExternalId && (!i.LeftOut || i.CheckedPrice != null))).ThenInclude(i => i.Shop).Where(where).Where(p => p.Items.Any(i => i.VariantOf != i.ExternalId && (!i.LeftOut || i.CheckedPrice != null))).OrderBy(p => p.Id).ToListAsync(ct))
             .Select(p => new ShopRow(p, p.Items, ShopVerdicts.OnePerShop(p.Items, i => i, IsOwnSite, today), today))];
 
     /// <param name="items">All of some products, with product and shop.</param>
     public static IEnumerable<ShopRow> Of(IEnumerable<ShopItem> items, DateOnly today) =>
-        items.Where(i => i.VariantOf != i.ExternalId).OrderBy(i => i.Id).GroupBy(i => i.Product!).Select(g => new ShopRow(g.Key, [.. g], ShopVerdicts.OnePerShop([.. g], i => i, IsOwnSite, today), today));
+        items.Where(i => i.VariantOf != i.ExternalId && !i.IsTwin).OrderBy(i => i.Id).GroupBy(i => i.Product!).Select(g => new ShopRow(g.Key, [.. g], ShopVerdicts.OnePerShop([.. g], i => i, IsOwnSite, today), today));
 
     public static bool IsOwnSite(ShopItem item) => item.Shop!.OwnSourceCode == item.ReadOn;
 
@@ -49,7 +49,7 @@ internal sealed record ShopRow(ShopProduct Product, List<ShopItem> Items, List<S
 
     /// <summary>A buyer can perhaps go to the cheaper shop with the question, so the others say nothing until it is clear.</summary>
     public ShopResellState ResellState() =>
-        Main.Exists(i => i.Verdict == ShopVerdict.CheckFirst && (Sellable.Count < 2 || (i.PriceFor == Sellable[0].PriceFor && i.Price < Sellable[0].Price))) ? ShopResellState.Question
+        Main.Exists(i => i.Verdict == ShopVerdict.CheckFirst && !i.IsFarFromKind && (Sellable.Count < 2 || (i.PriceFor == Sellable[0].PriceFor && i.Price < Sellable[0].Price))) ? ShopResellState.Question
             : Sellable.Count >= 2 ? ShopResellState.Ok
             : Main.Count >= 2 && Main.Exists(i => i.Shop!.PrivateUse) ? ShopResellState.PrivateUse
             : ShopResellState.OneShop;

@@ -35,7 +35,8 @@ internal sealed partial class FindService(AppDbContext db, ShopWords words, Time
         "ends" => "offer_until nulls last, rank, price",
         "difference" => "gap_pct desc nulls last, price",
         "discount" => "offer_pct desc nulls last, price",
-        "best" => "rank, rank_pct desc, price",
+        // Far too cheap for its kind comes last: a hub for 92 ₾ is no MacBook (docs/PLAN_0.10.md, section 6.2).
+        "best" => "cheap_for_kind, rank, rank_pct desc, price",
         _ => "price",
     }) + ", id";
 
@@ -262,10 +263,16 @@ internal sealed partial class FindService(AppDbContext db, ShopWords words, Time
         var few = await sql.CountUpToAsync(db, where, MostCounted + 1, ct) <= MostCounted;
         var ofKind = kinds is [var one] ? one : null;
         var counts = few ? await CountAsync(sql, where, filters, ofKind, ct) : await CountKindsAsync(sql, where, filters, ct);
+        // "macbook" is understood as laptops, and the hubs and drives with that word stay one click away in the kinds.
+        if (asked is null && kinds.Count > 0 && left.Length > 0)
+            counts = [.. counts.Where(c => c.Of != "kind"), .. await sql.ReadAsync(db,
+                $"select kind_code, count(*)::int from finds where {FindSql.And(filters.Values.Prepend(FindSql.And([sql.Words(left), query.Old ? $"not ({current})" : current])))} group by 1",
+                r => new Counted("kind", r.GetString(0), r.GetInt32(1)), ct)];
         var order = OrderOf(query.Order ?? (ofKind?.Unit is null ? "best" : "unit"), ofKind?.Unit);
-        // Without a kind, the one that the words name comes first: "iphone 15" is a phone before a case for it.
+        // Without a kind, the one that the words name comes first: "iphone 15" is a phone before a case for it. Parts come after the other kinds then.
         if (kinds.Count == 0 && left.Length > 0 && ShopKinds.Search(left) is [var named, ..])
-            order = $"({KindsSql(sql, [named])}) desc, {order}";
+            order = named.Device && ShopKinds.All.Where(k => k.Part).ToList() is var parts
+                ? $"({KindsSql(sql, [named])}) desc, ({KindsSql(sql, parts)}), {order}" : $"({KindsSql(sql, [named])}) desc, {order}";
         var lines = await LinesAsync(await PageAsync(db, sql, all, order, query.Page, ct), query.Shop, filters.ContainsKey(Size) ? understood.Find(u => u.Filter == Size)?.Value ?? query.Size : null, ct);
         var old = query.Old || !few ? 0 : await sql.CountAsync(db, "count(*)", FindSql.And(filters.Values.Prepend($"not ({current})").Prepend(things)), ct);
 
@@ -444,7 +451,7 @@ internal sealed partial class FindService(AppDbContext db, ShopWords words, Time
         var other = ad.Currency is not (null or ShopMoney.Gel);
         var price = new ShopPriceDto(0, ad.SourceCode, board, false, ad.PriceGel ?? 0, PriceFor.Piece, null, null, false, null, null, null, null, seen, null, ad.Status == ListingStatus.Active,
             ad.Status == ListingStatus.Active ? ShopState.Current : ShopState.Gone, ShopPlace.Online, ShopStock.Unknown, [], null, [], ad.Url, ShopLinkTo.Shop, ad.RemovedAt is { } gone ? TbilisiTime.DayOf(gone) : null, null, [],
-            Asked: other ? ad.Price : null, AskedIn: other ? ad.Currency : null, Condition: ShopCondition.Ad);
+            Asked: other ? ad.Price : null, AskedIn: other ? ad.Currency : null, Condition: ShopCondition.Ad, SeenAt: ad.LastSeen);
         return new(0, ad.Title, ad.Title, false, kind.Code, kind.Name, brand, null, null, null, null, 1, ad.Status == ListingStatus.Active ? ShopSection.Current : ShopSection.Old, price, 1, null,
             ShopCondition.Ad, ShopViewService.FactsOf(kind, ShopFacts.Read(kind.Code, ad.Title, null, brand).Facts), false, other ? ad.Price : null, other ? ad.Currency : null, null, ad.Id);
     }

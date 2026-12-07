@@ -165,6 +165,15 @@ public sealed class ShopRepair(AppDbContext db)
             await db.SaveChangesAsync(ct);
         }
         await db.Flips.Where(f => f.ShopProductId == newer.Id).ExecuteUpdateAsync(s => s.SetProperty(f => f.ShopProductId, older.Id), ct);
+        // What the owner said about the newer one in "Same product?" stays true of the product that has it now: its rows go with it.
+        await db.Database.ExecuteSqlAsync($"""
+            insert into shop_not_same (product_a, product_b, said_at, skip_until)
+            select least(o, {older.Id}), greatest(o, {older.Id}), s.said_at, s.skip_until
+            from (select case when product_a = {newer.Id} then product_b else product_a end o, said_at, skip_until from shop_not_same
+                where (product_a = {newer.Id} or product_b = {newer.Id})) s
+            where s.o <> {older.Id}
+            on conflict do nothing
+            """, ct);
         db.Remove(newer);
         await db.SaveChangesAsync(ct); // before its keys go to the other one: they are unique
         (older.Barcode, older.CodeKey, older.NameKey) = (barcode, codeKey, nameKey);

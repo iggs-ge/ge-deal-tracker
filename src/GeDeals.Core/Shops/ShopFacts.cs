@@ -63,9 +63,9 @@ public static partial class ShopFacts
         f => (f.Value.Values ?? []).SelectMany(v => v.Value.Select(s => (v.Key, Stems: Stems(Clean(s)).Select(w => w.Stem).ToArray()))).Where(v => v.Stems.Length > 0).ToArray());
 
     /// <summary>Another file reads more or better, so the facts of all goods are worked out again (the job "Facts").</summary>
-    public static string Version { get; } = Hash("shop-facts.json", "shop-kinds.json", "shop-brands.json") + "-" + KeyRule;
+    public static string Version { get; } = Hash("shop-facts.json", "shop-kinds.json", "shop-brands.json", "shop-models.json") + "-" + KeyRule;
 
-    /// <summary>Raise it with every change of the code of ShopIdentity.FactKey or NameKey, so that stored keys are written again.</summary>
+    /// <summary>Raise it with every change of the code of ShopIdentity.FactKey or NameKey, or of ShopModels, so that stored keys are written again.</summary>
     private const int KeyRule = 2;
 
     /// <summary>Its own, or those of the group above it: all clothes have a colour.</summary>

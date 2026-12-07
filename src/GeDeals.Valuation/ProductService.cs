@@ -28,7 +28,7 @@ internal sealed partial class ProductService(AppDbContext db, IEvidenceService e
     {
         var tree = await CategoryTree.LoadAsync(db, ct);
         var now = clock.GetUtcNow();
-        var link = await ListingLinks.FindAsync(db, text, ct) is { } id ? (await SummariesAsync([id], ct)).SingleOrDefault() : null;
+        var link = await ListingLinks.FindAsync(db, text, ct) is { } id ? (await SummariesAsync([id], now, ct)).SingleOrDefault() : null;
         var (product, price) = SearchChoices.HighestPrice(text);
         var words = SearchText.Words(product);
         if (words.Length == 0 && price is null)
@@ -57,7 +57,7 @@ internal sealed partial class ProductService(AppDbContext db, IEvidenceService e
         return new SearchDto(
             SearchChoices.Of(text, tree, options, TbilisiTime.DayOf(now).Year), nodes,
             named.Count == 0 ? [] : [.. (await products.OrderByDescending(p => p.ActiveCount).ThenBy(p => p.Name).Take(ProductsFound).ToListAsync(ct)).Select(p => p.ToDto())],
-            await SummariesAsync(await listings.OrderByDescending(x => x.FirstSeen).ThenByDescending(x => x.Id).Take(ListingsFound).Select(x => x.Id).ToListAsync(ct), ct), link);
+            await SummariesAsync(await listings.OrderByDescending(x => x.FirstSeen).ThenByDescending(x => x.Id).Take(ListingsFound).Select(x => x.Id).ToListAsync(ct), now, ct), link);
     }
 
     /// <summary>A long word also without its ending, and a well-known name in every spelling.</summary>
@@ -67,9 +67,12 @@ internal sealed partial class ProductService(AppDbContext db, IEvidenceService e
         return [.. forms.Concat(forms.SelectMany(f => Spellings[f]).SelectMany(s => s)).Distinct()];
     }
 
-    private async Task<IReadOnlyList<ListingSummaryDto>> SummariesAsync(List<long> ids, CancellationToken ct) =>
-        [.. (await db.Listings.AsNoTracking().Include(x => x.Group).Include(x => x.Valuation).Where(x => ids.Contains(x.Id)).ToListAsync(ct))
-            .OrderBy(x => ids.IndexOf(x.Id)).Select(x => x.ToSummaryDto())];
+    private async Task<IReadOnlyList<ListingSummaryDto>> SummariesAsync(List<long> ids, DateTimeOffset now, CancellationToken ct)
+    {
+        var stopped = await ListingStale.StoppedAsync(db, ct);
+        return [.. (await db.Listings.AsNoTracking().Include(x => x.Group).Include(x => x.Valuation).Where(x => ids.Contains(x.Id)).ToListAsync(ct))
+            .OrderBy(x => ids.IndexOf(x.Id)).Select(x => x.ToSummaryDto(staleSince: ListingStale.Since(x, stopped, now)))];
+    }
 
     // ---- product page ----
 
@@ -86,10 +89,10 @@ internal sealed partial class ProductService(AppDbContext db, IEvidenceService e
         var codes = tree.WithDescendants(node.Code);
         var forPrice = FocusFilters.ForPrice(node.Category, query.Filters);
 
-        var offers = await OffersAsync(OnSale(db.SearchListings(node.Category, codes, query.Filters)), ct);
+        var offers = await OffersAsync(OnSale(db.SearchListings(node.Category, codes, query.Filters)), now, ct);
         var ranked = new RankedOffers(offers, now, settings);
         var market = FocusFilters.Key(forPrice) == FocusFilters.Key(query.Filters) ? offers
-            : await OffersAsync(OnSale(db.SearchListings(node.Category, codes, forPrice)), ct);
+            : await OffersAsync(OnSale(db.SearchListings(node.Category, codes, forPrice)), now, ct);
         var own = await OwnPrices.LoadAsync(db, node.Category, codes, forPrice, kinds, now, settings, profile, ct);
         var prices = await PricesAsync(node, market, own, tree, profile, settings, now, ct);
 
@@ -97,7 +100,7 @@ internal sealed partial class ProductService(AppDbContext db, IEvidenceService e
         var key = FocusFilters.Key(query.Filters);
         async Task<int> CountWithoutAsync(params string[] fields) =>
             offers.Count > 0 || !fields.Any(query.Filters.ContainsKey) ? 0
-            : (await OffersAsync(OnSale(db.SearchListings(node.Category, codes, query.Filters.Where(f => !fields.Contains(f.Key)).ToDictionary())), ct)).Select(o => o.Item).Distinct().Count();
+            : (await OffersAsync(OnSale(db.SearchListings(node.Category, codes, query.Filters.Where(f => !fields.Contains(f.Key)).ToDictionary())), now, ct)).Select(o => o.Item).Distinct().Count();
         var withoutWords = await CountWithoutAsync("title");
         return new ProductViewDto(
             query, (await ProductAsync(node, query, tree, kinds, ct))?.ToDto(), ranked.Items.Count, ranked.Items.Count(o => o.PriceGel > 0), ranked.Items.Count(o => o.MarketPriceGel is not null),
@@ -127,19 +130,22 @@ internal sealed partial class ProductService(AppDbContext db, IEvidenceService e
     private static IQueryable<Listing> OnSale(IQueryable<Listing> listings) =>
         listings.AsNoTracking().Where(x => x.Status == ListingStatus.Active && x.DealType == DealType.Sale);
 
-    private static async Task<List<Offer>> OffersAsync(IQueryable<Listing> listings, CancellationToken ct) =>
-        (await listings.Select(x => new
+    private async Task<List<Offer>> OffersAsync(IQueryable<Listing> listings, DateTimeOffset now, CancellationToken ct)
+    {
+        var (stopped, staleBefore) = ((await ListingStale.StoppedAsync(db, ct)).ToList(), now.AddDays(-ListingStale.Days));
+        return (await listings.Select(x => new
         {
             x.Id, x.DuplicateKey, x.GroupId, x.PriceGel, x.FirstSeen, x.LastSeen, Verdict = (Verdict?)x.Valuation!.Verdict, Confidence = (Confidence?)x.Valuation.Confidence,
-            x.Valuation.BelowMarketPct, x.Valuation.MarketPriceGel, x.Valuation.Score, x.Valuation.Warnings,
+            x.Valuation.BelowMarketPct, x.Valuation.MarketPriceGel, x.Valuation.Score, x.Valuation.Warnings, Stale = x.LastSeen < staleBefore && stopped.Contains(x.SourceCode),
         }).ToListAsync(ct)).ConvertAll(x => new Offer(
             x.Id, x.DuplicateKey ?? $"id:{x.Id}", x.GroupId, x.PriceGel, x.FirstSeen, x.LastSeen, x.Verdict ?? Verdict.NotValued, x.Confidence ?? Confidence.None,
-            x.BelowMarketPct, x.MarketPriceGel, x.Score, x.Warnings?.Contains(WarningCode.SuspiciousPrice) == true));
+            x.BelowMarketPct, x.MarketPriceGel, x.Score, x.Warnings?.Contains(WarningCode.SuspiciousPrice) == true, Stale: x.Stale));
+    }
 
     private async Task<ChoicePrices> PricesAsync(
         CategoryNode node, List<Offer> market, OwnPrices own, CategoryTree tree, CostProfile profile, AppSettings settings, DateTimeOffset now, CancellationToken ct)
     {
-        var counts = market.Where(o => o.GroupId is not null).GroupBy(o => o.GroupId!.Value).ToDictionary(g => g.Key, g => g.Select(o => o.Item).Distinct().Count());
+        var counts = market.Where(o => o.GroupId is not null && !o.Stale).GroupBy(o => o.GroupId!.Value).ToDictionary(g => g.Key, g => g.Select(o => o.Item).Distinct().Count());
         var several = await db.ProductGroups.Where(g => counts.Keys.Contains(g.Id) && g.ProductId != null).Select(g => g.ProductId).Distinct().CountAsync(ct) > 1;
         var ids = counts.OrderByDescending(c => c.Value).ThenBy(c => c.Key).Take(ChoicePrices.GroupsShown).Select(c => c.Key).ToList();
         var groups = (await db.ProductGroups.AsNoTracking().Where(g => ids.Contains(g.Id)).ToListAsync(ct)).OrderBy(g => ids.IndexOf(g.Id)).ToList();
@@ -290,7 +296,8 @@ internal sealed partial class ProductService(AppDbContext db, IEvidenceService e
         var ranked = new RankedOffers(matches.Select(x => Offer.Of(x, items[x])), now, settings);
 
         var market = all.Where(x => ForSale(x) && codes.Contains(x.CategoryCode) && FocusFilters.Matches(x, forPrice)).ToList();
-        var counted = market.Where(x => x.Group is not null).GroupBy(x => x.Group!).Select(g => (g.Key, Count: g.Select(x => items[x]).Distinct().Count()))
+        var stopped = await ListingStale.StoppedAsync(db, ct);
+        var counted = market.Where(x => x.Group is not null && ListingStale.Since(x, stopped, now) is null).GroupBy(x => x.Group!).Select(g => (g.Key, Count: g.Select(x => items[x]).Distinct().Count()))
             .OrderByDescending(g => g.Count).ThenBy(g => g.Key.Name, StringComparer.Ordinal).Take(ChoicePrices.GroupsShown).ToList();
         var several = market.Where(x => x.Group is not null).Select(x => ProductKey.For(node.Category, x.CategoryCode, x.City, x.Attributes, tree, kinds)?.Key).OfType<string>().Distinct().Count() > 1;
         var own = await OwnPrices.LoadAsync(db, node.Category, codes, forPrice, kinds, now, settings, profile, ct);

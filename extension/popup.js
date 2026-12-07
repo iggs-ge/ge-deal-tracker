@@ -140,6 +140,8 @@ const FACTS = {
   raisedBefore: 'It was raised to {price} for some days, until {day}. It is not below its usual price now',
   shopSays: 'The shop says it was {price} (−{pct})',
   doubtfulOther: '{shop} asks {price}. Check it first: is it the same thing?',
+  farFromKind: 'Far from others of its kind (middle price {price}). Check it first: it may be another thing or a wrong price.',
+  farFromKindUnit: 'Far from others of its kind (middle price {price} per {unit}). Check it first: it may be another thing or a wrong price.',
 }
 
 /** Why the app cannot save a page of a shop, and the text for it. */
@@ -498,13 +500,13 @@ async function verdictOf(saved, shops) {
 }
 
 function reason(fact, price, shops) {
-  return fill(FACTS[fact.code], {
+  return fill(FACTS[fact.code === 'farFromKind' && fact.unit ? 'farFromKindUnit' : fact.code], {
     price: fact.price === null ? '' : shopPrice(fact.price),
     pct: `${Math.round(fact.percent ?? 0)}%`,
     n: fact.count,
     day: fact.day && new Date(fact.day).toLocaleDateString('en-GB', { day: 'numeric', month: 'long', timeZone: 'UTC' }),
     shop: shops.find((x) => x.code === fact.shop)?.name ?? fact.shop,
-    unit: { l: 'litre', kg: 'kilo', m2: 'm²' }[price.unit] ?? 'piece',
+    unit: { l: 'litre', kg: 'kilo', m2: 'm²' }[fact.unit ?? price.unit] ?? 'piece',
   })
 }
 

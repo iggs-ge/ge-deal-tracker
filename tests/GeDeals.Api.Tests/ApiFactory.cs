@@ -39,6 +39,8 @@ public class ApiFactory : WebApplicationFactory<Program>, IAsyncLifetime
     public TestDatabase Database { get; } = new();
     internal JumpClock Clock { get; } = new(Start);
     internal FakeSites Sites { get; } = new();
+    /// <summary>The drives of this PC: none but the one of the backups, with room enough, until a test says otherwise.</summary>
+    internal FakeDisks Disks { get; } = new();
     internal JobQueue Queue => Services.GetRequiredService<JobQueue>();
     internal JobRunner Runner => Services.GetRequiredService<JobRunner>();
 
@@ -64,6 +66,7 @@ public class ApiFactory : WebApplicationFactory<Program>, IAsyncLifetime
             services.AddSingleton<TimeProvider>(Clock);
             services.AddSingleton(new RawStore(Path.Combine(_folder, "raw")));
             services.AddSingleton(new Backup(Backups, PgDump, Database.ConnectionString));
+            services.AddSingleton<IDisks>(Disks);
             services.AddHttpClient(SiteClient.HttpClientName).ConfigurePrimaryHttpMessageHandler(() => Sites);
         });
     }
@@ -121,6 +124,16 @@ public class ApiFactory : WebApplicationFactory<Program>, IAsyncLifetime
         if (Directory.Exists(_folder))
             Directory.Delete(_folder, true);
     }
+}
+
+/// <summary>Drives as a test wants them. A drive is a folder of the test.</summary>
+internal sealed class FakeDisks : IDisks
+{
+    public List<GeDeals.Core.Dtos.DriveDto> List { get; } = [];
+    public long Free { get; set; } = 1L << 50;
+    public IReadOnlyList<GeDeals.Core.Dtos.DriveDto> Drives(string backups) => List;
+    public long FreeBytes(string folder) => Free;
+    public bool IsReady(string root) => Directory.Exists(root);
 }
 
 /// <summary>Stands between the app and the internet.</summary>

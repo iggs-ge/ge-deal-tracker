@@ -1,4 +1,5 @@
 using System.Net;
+using GeDeals.Core.Config;
 using Microsoft.AspNetCore.Server.Kestrel.Core;
 
 namespace GeDeals.Api;
@@ -9,8 +10,6 @@ namespace GeDeals.Api;
 /// </summary>
 internal static class LocalOnly
 {
-    public const int Port = 5080;
-
     /// <summary>The extension of "Save this page". Chrome makes this id from the key in extension/manifest.json, so no website and no other extension of the store can have it.</summary>
     public const string ExtensionId = "fmiggcdhcliimlcegbnhjnpogjgbnmic";
     /// <summary>The only change the extension may make, and only it.</summary>
@@ -18,7 +17,8 @@ internal static class LocalOnly
 
     private static readonly string[] Hosts = ["127.0.0.1", "localhost"];
 
-    public static void Listen(KestrelServerOptions kestrel, int port = Port)
+    /// <param name="port">App:Port, 5080 for the real app (docs/PLAN_0.10.md, section 8.4).</param>
+    public static void Listen(KestrelServerOptions kestrel, int port)
     {
         kestrel.Configure(); // replaces the settings under "Kestrel", which could add other addresses
         kestrel.Listen(IPAddress.Loopback, port);
@@ -26,7 +26,8 @@ internal static class LocalOnly
 
     public static void UseLocalOnly(this WebApplication app)
     {
-        var origins = Hosts.Select(h => $"http://{h}:{Port}").ToList();
+        var port = AppHost.Port(app.Configuration);
+        var origins = Hosts.Select(h => $"http://{h}:{port}").ToList();
         if (app.Environment.IsDevelopment())
             origins.AddRange(Hosts.Select(h => $"http://{h}:5173")); // npm run dev
 

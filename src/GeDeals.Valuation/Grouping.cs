@@ -1,3 +1,4 @@
+using System.Collections.Concurrent;
 using System.Globalization;
 using System.Text.RegularExpressions;
 using GeDeals.Core.Catalog;
@@ -29,29 +30,19 @@ internal sealed class Kinds(CategoryTree tree, IEnumerable<(string Code, string 
         n => (n.Seed.Names ?? []).SelectMany(x => x.Value.Append(x.Key).Select(s => (Grouping.Words(s), Grouping.Words(x.Key)))).ToList());
 
     private readonly ILookup<string, string> _stored = brands.Select(b => (b.Code, Brand: Grouping.Words(b.Brand))).Distinct().ToLookup(b => b.Code, b => b.Brand);
-    private readonly Dictionary<string, bool> _mixed = [];
-    private readonly Dictionary<string, List<(string Spelling, string Brand)>> _brands = [];
+    // Tests share one Kinds between threads (Samples.Known).
+    private readonly ConcurrentDictionary<string, bool> _mixed = [];
+    private readonly ConcurrentDictionary<string, List<(string Spelling, string Brand)>> _brands = [];
 
     /// <summary>Different kinds of things are below this place, so what the listing is, is not known.</summary>
-    public bool IsMixed(string? code)
-    {
-        if (tree.Find(code) is null)
-            return false;
-        if (!_mixed.TryGetValue(code!, out var mixed))
-            _mixed.Add(code!, mixed = tree.IsMixed(code!));
-        return mixed;
-    }
+    public bool IsMixed(string? code) => tree.Find(code) is not null && _mixed.GetOrAdd(code!, tree.IsMixed);
 
     public bool QuantityMustBeSaid(string? code) => Path(code).Any(SoldInSets.Contains);
 
     /// <summary>Brands of this place and of those above it, in every spelling: "mishleni" is "michelin".</summary>
-    public IReadOnlyList<(string Spelling, string Brand)> Brands(string? code)
-    {
-        if (!_brands.TryGetValue(code ?? "", out var known))
-            _brands.Add(code ?? "", known = [.. Path(code)
-                .SelectMany(c => WellKnown.GetValueOrDefault(c, []).Concat(_stored[c].Select(b => (Spelling: b, Brand: b)))).DistinctBy(b => b.Spelling)]);
-        return known;
-    }
+    public IReadOnlyList<(string Spelling, string Brand)> Brands(string? code) =>
+        _brands.GetOrAdd(code ?? "", _ => [.. Path(code)
+            .SelectMany(c => WellKnown.GetValueOrDefault(c, []).Concat(_stored[c].Select(b => (Spelling: b, Brand: b)))).DistinctBy(b => b.Spelling)]);
 
     private IEnumerable<string> Path(string? code)
     {

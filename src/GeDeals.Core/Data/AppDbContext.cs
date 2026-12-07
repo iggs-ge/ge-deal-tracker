@@ -55,6 +55,10 @@ public class AppDbContext(DbContextOptions<AppDbContext> options) : DbContext(op
     public DbSet<Niche> Niches => Set<Niche>();
     public DbSet<NicheMark> NicheMarks => Set<NicheMark>();
     public DbSet<Brief> Briefs => Set<Brief>();
+    public DbSet<ShopUpdate> ShopUpdates => Set<ShopUpdate>();
+    public DbSet<SourceDay> SourceDays => Set<SourceDay>();
+    public DbSet<BackupCheck> BackupChecks => Set<BackupCheck>();
+    public DbSet<ShopNotSame> ShopNotSame => Set<ShopNotSame>();
 
     public static void Configure(DbContextOptionsBuilder options, string connectionString) =>
         options.UseNpgsql(connectionString).UseSnakeCaseNamingConvention()
@@ -110,6 +114,7 @@ public class AppDbContext(DbContextOptions<AppDbContext> options) : DbContext(op
         {
             e.HasIndex(x => new { x.SourceCode, x.StartedAt });
             e.HasOne(x => x.FocusTarget).WithMany().OnDelete(DeleteBehavior.SetNull);
+            e.HasOne<ShopUpdate>().WithMany().HasForeignKey(x => x.UpdateId).OnDelete(DeleteBehavior.SetNull);
         });
 
         model.Entity<CatalogOption>()
@@ -127,6 +132,7 @@ public class AppDbContext(DbContextOptions<AppDbContext> options) : DbContext(op
             e.Property(x => x.Id).ValueGeneratedNever();
             Json(e.Property(x => x.Data));
             Json(e.Property(x => x.Shops)).HasDefaultValueSql("'{}'");
+            e.Property(x => x.Repaired010).HasColumnName("repaired_010");
         });
 
         model.Entity<Listing>(e =>
@@ -298,6 +304,7 @@ public class AppDbContext(DbContextOptions<AppDbContext> options) : DbContext(op
             e.HasIndex(x => x.ModelKey);
             e.HasIndex(x => x.KindCode);
             e.HasIndex(x => x.FactKey);
+            e.HasIndex(x => x.DeviceKey);
             e.Property(x => x.Apart).HasDefaultValueSql("'{}'");
             e.Property(x => x.SizeAmount).HasPrecision(12, 4);
             e.Property(x => x.Condition).HasDefaultValue(ShopCondition.New);
@@ -316,6 +323,8 @@ public class AppDbContext(DbContextOptions<AppDbContext> options) : DbContext(op
             e.Property(x => x.RankPct).HasPrecision(6, 2);
             e.Property(x => x.CheckedPrice).HasPrecision(12, 2);
             e.HasIndex(x => x.ShopRef);
+            // "Title and site disagree" reads only these.
+            e.HasIndex(x => x.OverruledKind).HasFilter("overruled_kind is not null");
             e.Property(x => x.Condition).HasDefaultValue(ShopCondition.New);
             Json(e.Property(x => x.Attributes)).HasDefaultValueSql("'{}'");
             Json(e.Property(x => x.Sizes));
@@ -353,6 +362,8 @@ public class AppDbContext(DbContextOptions<AppDbContext> options) : DbContext(op
             e.HasIndex(x => new { x.KindCode, x.Price });
             e.HasIndex(x => new { x.KindCode, x.Rank, x.RankPct });
             e.HasIndex(x => new { x.Rank, x.RankPct, x.Price, x.Id }).IsDescending(false, true, false, false);
+            // "Best first" since version 0.10: what is far too cheap for its kind comes last.
+            e.HasIndex(x => new { x.CheapForKind, x.Rank, x.RankPct, x.Price, x.Id }).IsDescending(false, false, true, false, false);
             // Ideas, "the biggest difference" and "ends soon" read the first rows of these.
             e.HasIndex(x => new { x.GapGel, x.Id }).IsDescending(true, false).HasFilter("gap_gel > 0");
             e.HasIndex(x => x.OfferUntil).HasFilter("offer_pct is not null");
@@ -375,6 +386,37 @@ public class AppDbContext(DbContextOptions<AppDbContext> options) : DbContext(op
         model.Entity<NicheMark>().HasKey(x => x.Key);
 
         model.Entity<Brief>().HasKey(x => new { x.Day, x.Period });
+
+        model.Entity<ShopUpdate>(e =>
+        {
+            e.HasIndex(x => x.AskedAt);
+            Json(e.Property(x => x.Find));
+            Json(e.Property(x => x.Plan));
+        });
+
+        model.Entity<SourceDay>(e =>
+        {
+            e.HasKey(x => new { x.SourceCode, x.Day });
+            e.HasIndex(x => x.Day);
+            e.Property(x => x.Seen2d).HasColumnName("seen_2d");
+            e.HasOne<Source>().WithMany().HasForeignKey(x => x.SourceCode).OnDelete(DeleteBehavior.Cascade);
+        });
+
+        model.Entity<ShopNotSame>(e =>
+        {
+            e.ToTable("shop_not_same");
+            e.HasKey(x => new { x.ProductA, x.ProductB });
+            e.HasIndex(x => x.ProductB);
+            // A product that was joined into another one is gone, and so are its answers.
+            e.HasOne<ShopProduct>().WithMany().HasForeignKey(x => x.ProductA).OnDelete(DeleteBehavior.Cascade);
+            e.HasOne<ShopProduct>().WithMany().HasForeignKey(x => x.ProductB).OnDelete(DeleteBehavior.Cascade);
+        });
+
+        model.Entity<BackupCheck>(e =>
+        {
+            e.HasIndex(x => new { x.Kind, x.At });
+            Json(e.Property(x => x.Counts)).HasDefaultValueSql("'{}'");
+        });
 
         model.Entity<ShopListState>(e =>
         {

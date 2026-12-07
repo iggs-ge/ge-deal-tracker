@@ -1,10 +1,10 @@
 import { useState, type ReactNode } from 'react'
 import { Link, useSearchParams } from 'react-router'
 import { api } from '../api/client'
-import { useAction, useSaveShopSettings, useShopSettings } from '../api/hooks'
-import type { RulesAnswer, SourceDto, SourcesUpdateDto, SourceStateDto } from '../api/types'
+import { useAction, useSamePairs, useSaveShopSettings, useShopSettings } from '../api/hooks'
+import type { NoRobotsDto, RulesAnswer, SourceDto, SourcesUpdateDto, SourceStateDto } from '../api/types'
 import { useI18n, type Key } from '../i18n'
-import { SHOP_GROUPS } from '../lib/shops'
+import { hostOf, SHOP_GROUPS } from '../lib/shops'
 import { useRecent } from '../lib/recent'
 import { SelectField, Switch, TextField } from './forms'
 import { Icon } from './icons'
@@ -23,9 +23,16 @@ export type SiteState = (typeof SITE_STATES)[number]
 /** One state for each shop site, the most urgent one. */
 export const stateOf = (x: SourceDto): SiteState =>
   x.blockedAt ? 'stopped' : x.needsYou === 'readRules' ? 'rules' : x.needsYou ? 'needsYou' : !x.enabled ? 'off' : x.health === 'neverRun' ? 'never' : 'ok'
-const OFF_BECAUSE: Record<string, Key> = { shopify: 'sites.offBecause.shopify', adults: 'sites.offBecause.adults' }
+const OFF_BECAUSE: Record<string, Key> = { shopify: 'sites.offBecause.shopify', adults: 'sites.offBecause.adults', noRobots: 'sites.offBecause.noRobots' }
 const STATE_TONE: Record<SiteState, Tone> = { needsYou: 'warn', rules: 'warn', stopped: 'bad', off: 'neutral', never: 'neutral', ok: 'good' }
 const inTime = (x: SourceDto) => stateOf(x) === 'ok' && x.roundDays !== null && x.roundDays <= CURRENT_DAYS
+/** "Need you" with the rule of Data health and of "Data today": a trouble in needsYou. A site that is off and stopped is stopped, but needs nothing now. */
+const needYou = (sites: SourceDto[]) => {
+  const needs = sites.filter((x) => x.needsYou !== null).length
+  const rules = sites.filter((x) => x.needsYou === 'readRules').length
+  const stopped = sites.filter((x) => x.needsYou === 'stopped').length
+  return { needs, rules, stopped, other: needs - rules - stopped }
+}
 /** A group that this web app does not know yet keeps its code. */
 function useGroupName() {
   const { t } = useI18n()
@@ -40,6 +47,7 @@ const groupOf = (x: SourceDto) => (x.own ? OWN : (x.shopGroup ?? OTHER))
  */
 export function ShopSites({ sites, card }: { sites: SourceDto[]; card: (site: SourceDto) => ReactNode }) {
   const { t, f } = useI18n()
+  const pairs = useSamePairs(1).data?.total ?? 0
   const [params, setParams] = useSearchParams()
   const toast = useToast()
   const groupName = useGroupName()
@@ -91,10 +99,12 @@ export function ShopSites({ sites, card }: { sites: SourceDto[]; card: (site: So
   return (
     <div className="space-y-6">
       <p className="max-w-[80ch] text-sm text-muted">
-        {t('sites.summary', { on: sites.filter((x) => x.enabled).length, inTime: sites.filter(inTime).length, never: count('never'), needs: count('needsYou'), stopped: count('stopped'), rules: count('rules') })}
+        {t('sites.summary', { on: sites.filter((x) => x.enabled).length, inTime: sites.filter(inTime).length, never: count('never'), ...needYou(sites) })}
       </p>
       <FirstQuestion sites={sites} />
       <ReadRules sites={sites.filter((x) => stateOf(x) === 'rules')} />
+      <NoRobots sites={sites.filter((x) => x.needsYou === 'noRobots' && !x.blockedAt)} />
+      <MovedAway sites={sites.filter((x) => x.enabled && !x.blockedAt)} />
       <div className="grid gap-3 sm:grid-cols-3">
         <SelectField label={t('sites.filter.group')} value={group} onChange={(x) => filter('group', x)} options={[{ value: '', label: t('common.any') }, ...[...SHOP_GROUPS, OTHER, OWN].map((x) => ({ value: x, label: groupName(x) }))]} />
         <SelectField label={t('sites.filter.state')} value={state} onChange={(x) => filter('state', x)} options={[{ value: '', label: t('common.any') }, ...SITE_STATES.map((x) => ({ value: x, label: t('sites.stateCount', { state: t(`sites.state.${x}`), n: count(x) }) }))]} />
@@ -155,6 +165,11 @@ export function ShopSites({ sites, card }: { sites: SourceDto[]; card: (site: So
         <Link to="/settings/sites/unsorted" className={linkClass}>
           {t('unsorted.title')}
         </Link>
+        {pairs > 0 && (
+          <Link to="/settings/sites/unsorted?tab=same" className={linkClass}>
+            {t('pairs.count', { n: pairs, count: f.num(pairs) })}
+          </Link>
+        )}
         <span className="text-muted">{t('sites.ofSites', { n: f.num(sites.length) })}</span>
       </p>
     </div>
@@ -228,7 +243,8 @@ function ReadRules({ sites }: { sites: SourceDto[] }) {
   )
 }
 
-function RulesAnswers({ site }: { site: SourceDto }) {
+/** The three answers about the rules of a site, on its card and in the table of Data health. */
+export function RulesAnswers({ site }: { site: SourceDto }) {
   const { t } = useI18n()
   const toast = useToast()
   const answer = useAction((value: RulesAnswer) => api.post(`/sources/${encodeURIComponent(site.code)}/rules`, { answer: value }))
@@ -245,6 +261,90 @@ function RulesAnswers({ site }: { site: SourceDto }) {
         {t('sites.rules.notSure')}
       </Button>
       <ActionError error={answer.error} />
+    </div>
+  )
+}
+
+/** Shops whose robots.txt is a page of the shop. Nothing is read there until the customer has read their rules and said Yes or No. */
+function NoRobots({ sites }: { sites: SourceDto[] }) {
+  const { t } = useI18n()
+  if (sites.length === 0) return null
+  return (
+    <Section title={t('sites.noRobots.title', { n: sites.length })} hint={t('sites.noRobots.hint')}>
+      <ul className="divide-y divide-line overflow-hidden rounded-2xl bg-surface shadow-card">
+        {sites.map((x) => (
+          <li key={x.code} className="flex flex-wrap items-center justify-between gap-x-6 gap-y-2 px-4 py-3.5 sm:px-5">
+            <div className="min-w-0 max-w-[60ch]">
+              <p className="font-medium">{x.name}</p>
+              <p className="text-sm text-muted">{t('sites.noRobots.text', { name: x.name })}</p>
+              <p className="flex flex-wrap gap-x-4 text-sm">
+                {x.termsUrl && <ExternalLink href={x.termsUrl}>{t('sites.rules.open')}</ExternalLink>}
+                <ExternalLink href={x.baseUrl}>{t('sites.noRobots.home')}</ExternalLink>
+              </p>
+            </div>
+            <NoRobotsAnswers site={x} />
+          </li>
+        ))}
+      </ul>
+    </Section>
+  )
+}
+
+function NoRobotsAnswers({ site }: { site: SourceDto }) {
+  const { t } = useI18n()
+  const toast = useToast()
+  const answer = useAction((yes: boolean) => api.post(`/sources/${encodeURIComponent(site.code)}/no-robots`, { yes } satisfies NoRobotsDto))
+  const send = (yes: boolean) => answer.mutate(yes, { onSuccess: () => toast({ text: t(yes ? 'sites.noRobots.done.yes' : 'sites.noRobots.done.no', { name: site.name }) }) })
+  return (
+    <div className="flex flex-wrap items-center gap-2">
+      <Button kind="primary" busy={answer.isPending} onClick={() => send(true)}>
+        {t('sites.noRobots.yes')}
+      </Button>
+      <Button busy={answer.isPending} onClick={() => send(false)}>
+        {t('sites.noRobots.no')}
+      </Button>
+      <ActionError error={answer.error} />
+    </div>
+  )
+}
+
+/** Lists that a shop sends to another site. The app never follows it there; the other lists of the shop go on. */
+function MovedAway({ sites }: { sites: SourceDto[] }) {
+  const { t } = useI18n()
+  const lists = sites.flatMap((site) => site.moved.filter((x) => x.otherSite).map((moved) => ({ site, moved })))
+  if (lists.length === 0) return null
+  return (
+    <Section title={t('sites.moved.title', { n: lists.length })} hint={t('sites.moved.hint')}>
+      <ul className="divide-y divide-line overflow-hidden rounded-2xl bg-surface shadow-card">
+        {lists.map(({ site, moved }) => (
+          <li key={`${site.code} ${moved.list}`} className="flex flex-wrap items-center justify-between gap-x-6 gap-y-2 px-4 py-3.5 sm:px-5">
+            <div className="min-w-0 max-w-[60ch]">
+              <p className="font-medium">{site.name}</p>
+              <p className="text-sm text-muted">{t('sites.moved.text', { list: moved.list, host: hostOf(moved.to) })}</p>
+            </div>
+            <LeaveOut site={site} list={moved.list} />
+          </li>
+        ))}
+      </ul>
+    </Section>
+  )
+}
+
+function LeaveOut({ site, list }: { site: SourceDto; list: string }) {
+  const { t } = useI18n()
+  const toast = useToast()
+  const leave = useAction(() => api.post(`/sources/${encodeURIComponent(site.code)}/lists/${encodeURIComponent(list)}/leave-out`, {}))
+  const again = useAction(() => api.post(`/sources/${encodeURIComponent(site.code)}/lists/${encodeURIComponent(list)}/read-again`, {}))
+  const busy = leave.isPending || again.isPending
+  return (
+    <div className="flex flex-wrap items-center gap-2">
+      <Button busy={busy} onClick={() => leave.mutate(undefined, { onSuccess: () => toast({ text: t('sites.moved.done', { list, name: site.name }) }) })}>
+        {t('sites.moved.leaveOut')}
+      </Button>
+      <Button busy={busy} onClick={() => again.mutate(undefined, { onSuccess: () => toast({ text: t('sites.moved.readAgainDone', { list, name: site.name }) }) })}>
+        {t('sites.moved.readAgain')}
+      </Button>
+      <ActionError error={leave.error ?? again.error} />
     </div>
   )
 }

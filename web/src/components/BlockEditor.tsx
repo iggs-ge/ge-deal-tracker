@@ -8,10 +8,10 @@ import { KindsPicker } from './ShopKinds'
 import { ActionError, Button, Card } from './ui'
 
 const BLOCKS: Record<string, Key> = {
-  myList: 'nav.myList', newYear: 'newYear.title', ideas: 'home.ideas', worthALook: 'home.worthALook', endsSoon: 'home.endsSoon', secondHand: 'home.secondHand', toSell: 'home.toSell', cheaper: 'home.cheaper', brief: 'home.brief',
+  myList: 'nav.myList', newYear: 'newYear.title', ideas: 'home.ideas', worthALook: 'home.worthALook', endsSoon: 'home.endsSoon', secondHand: 'home.secondHand', toSell: 'home.toSell', cheaper: 'home.cheaper', brief: 'home.brief', dataToday: 'home.dataToday',
 }
 /** As on the server, ShopSettings.AllBlocks. */
-const HIDDEN_AT_FIRST = ['toSell', 'cheaper', 'brief']
+const HIDDEN_AT_FIRST = ['toSell', 'cheaper', 'brief', 'dataToday']
 const AT_FIRST: ShopBlock[] = Object.keys(BLOCKS).map((code) => ({ code, shown: !HIDDEN_AT_FIRST.includes(code), rows: 5, value: null }))
 const ROWS = [3, 5, 10]
 const WITHOUT_ROWS = ['newYear']

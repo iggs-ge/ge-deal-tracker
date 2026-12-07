@@ -1,6 +1,7 @@
 using GeDeals.Api.Worker;
 using GeDeals.Core.Config;
 using GeDeals.Core.Contracts;
+using GeDeals.Core.Dtos;
 using GeDeals.Core.Entities;
 using GeDeals.Core.Model;
 using GeDeals.Core.Shops;
@@ -42,7 +43,8 @@ public class WorkerTests : IAsyncLifetime
     }
 
     private JobRunner NewRunner(Backup? backup = null) => new(
-        _services.GetRequiredService<IServiceScopeFactory>(), Queue, new ShopBoard(), backup ?? _app.Services.GetRequiredService<Backup>(), Clock, NullLogger<JobRunner>.Instance);
+        _services.GetRequiredService<IServiceScopeFactory>(), Queue, new ShopBoard(), backup ?? _app.Services.GetRequiredService<Backup>(),
+        _app.Services.GetRequiredService<BackupChecker>(), Clock, NullLogger<JobRunner>.Instance);
 
     /// <summary>Runs everything that is due and returns the calls.</summary>
     private async Task<string> RunAllAsync()
@@ -189,7 +191,7 @@ public class WorkerTests : IAsyncLifetime
         Assert.Equal((0, null), (Queue.WaitingCount, Queue.Running)); // the status does not say that it runs
         Clock.Advance(TimeSpan.FromDays(1));
         Assert.Equal("value:all rules:1 rules:2 rules:3 rules:4 expired", await RunAllAsync());
-        Assert.Equal(["ge_deals-2026-12-02.dump", "ge_deals-2026-12-03.dump"], Directory.GetFiles(_app.Backups).Select(Path.GetFileName).Order());
+        Assert.Equal(["ge_deals-2026-12-02.dump", "ge_deals-2026-12-03.dump"], Directory.GetFiles(_app.Backups, "*.dump").Select(Path.GetFileName).Order());
     }
 
     [Fact]
@@ -207,6 +209,7 @@ public class WorkerTests : IAsyncLifetime
         _recorder.FailOn = "value:cars";
         _recorder.Calls.Clear();
         Assert.True(await _runner.RunNextAsync(default)); // backup
+        Assert.True(await _runner.RunNextAsync(default)); // the day of each site
         Assert.True(await _runner.RunNextAsync(default)); // rates
         Assert.True(await _runner.RunNextAsync(default)); // catalog
         Assert.False(await _runner.RunNextAsync(default)); // focus:1 fails while calculating: the worker pauses
@@ -228,6 +231,25 @@ public class WorkerTests : IAsyncLifetime
                 await db.CollectionRuns.CountAsync(r => r.Status == RunStatus.Interrupted)));
         // No focus run, sweep, list of categories or rotation again: they ran today. The others have their own daily limit.
         Assert.Equal("check value:all rules:1 rules:2 rules:3 rules:4 evidence expired", await RunAllAsync());
+    }
+
+    /// <summary>"Update now" whose sites were read when the app stopped would else say "Reading…" for good, and count among the 5 open ones.</summary>
+    [Fact]
+    public async Task A_restart_reads_again_what_an_update_had_not_read_and_ends_the_rest()
+    {
+        static UpdateSitePlan Site(string code, int read) => new() { Source = code, Name = code, State = UpdateState.Reading, Read = read, Steps = [new("a", 1, false, []), new("a", 2, false, [])] };
+        var open = new ShopUpdate { AskedAt = Start, Scope = UpdateScope.Search, State = UpdateState.Reading, Plan = new() { Sites = [Site("a", 0), Site("b", 1)] } };
+        var one = new ShopUpdate { AskedAt = Start, Scope = UpdateScope.Site, SourceCode = "c", State = UpdateState.Reading, Plan = new() { Sites = [Site("c", 2)] } };
+        var stopped = new ShopUpdate { AskedAt = Start, Scope = UpdateScope.Site, SourceCode = "d", State = UpdateState.Nothing, FinishedAt = Start, Plan = new() { Sites = [Site("d", 0)] } };
+        await _app.SaveAsync(open, one, stopped);
+
+        await NewRunner().MarkInterruptedRunsAsync(default);
+        await using var db = _app.Db();
+        var rows = await db.ShopUpdates.AsNoTracking().OrderBy(u => u.Id).ToListAsync();
+        Assert.Equal((UpdateState.Reading, UpdateState.Waiting, null), (rows[0].State, rows[0].Plan.Sites[0].State, rows[0].Plan.Sites[0].Reason));
+        Assert.Equal((UpdateState.Partly, UpdateReason.Interrupted), (rows[0].Plan.Sites[1].State, rows[0].Plan.Sites[1].Reason!.Value));
+        Assert.Equal((UpdateState.Partly, UpdateState.Partly, Start), (rows[1].State, rows[1].Plan.Sites[0].State, rows[1].FinishedAt!.Value));
+        Assert.Equal((UpdateState.Nothing, UpdateState.Nothing, UpdateReason.Stopped), (rows[2].State, rows[2].Plan.Sites[0].State, rows[2].Plan.Sites[0].Reason!.Value));
     }
 
     // ---- pages of the day ----
@@ -404,7 +426,7 @@ public class WorkerTests : IAsyncLifetime
 
         _runner = NewRunner();
         await RunAllAsync();
-        Assert.Equal(["ge_deals-2026-12-02.dump"], Directory.GetFiles(_app.Backups).Select(Path.GetFileName));
+        Assert.Equal(["ge_deals-2026-12-02.dump"], Directory.GetFiles(_app.Backups, "*.dump").Select(Path.GetFileName));
         Assert.NotNull((await _app.GetAsync<Core.Dtos.StatusDto>("/status")).LastBackupAt);
     }
 

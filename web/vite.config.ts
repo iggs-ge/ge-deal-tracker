@@ -15,8 +15,10 @@ export default defineConfig(async ({ command, mode }) => ({
     strictPort: true,
     // The names of the shops that nobody reads stand in one file of the extension.
     fs: { allow: ['.', '../extension'] },
-    proxy: mode === 'mock' ? undefined : { '/api': 'http://127.0.0.1:5080' },
+    proxy: mode === 'mock' ? undefined : { '/api': process.env.GEDEALS_API ?? 'http://127.0.0.1:5080' }, // a copy of the app: GEDEALS_API=http://127.0.0.1:5081
   },
+  // OneDrive marks the folders as reparse points, and the resolver of the tests, the dev server and the build does not follow them to the packages.
+  resolve: { preserveSymlinks: true },
   test: {
     environment: 'happy-dom',
     include: ['tests/**/*.test.{ts,tsx}'],

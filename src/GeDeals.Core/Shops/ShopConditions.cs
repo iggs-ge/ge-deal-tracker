@@ -25,7 +25,7 @@ public static partial class ShopConditions
             return ShopCondition.Copy;
         if (shop is ShopRowCondition.Ad or ShopRowCondition.Auction)
             return shop == ShopRowCondition.Ad ? ShopCondition.Ad : ShopCondition.Auction;
-        if (Has(Used()))
+        if (Has(Used()) || IsWorn(title))
             return ShopCondition.Used;
         if (Has(Opened()) || (code is not null && Returned().IsMatch(code)) || (Tray().IsMatch(title) && Processor().IsMatch(title)) || OutletLabel().IsMatch(said ?? "") || OutletLabel().IsMatch(title) && title.Contains('('))
             return ShopCondition.Opened;
@@ -43,6 +43,15 @@ public static partial class ShopConditions
     }
 
     private const string Begin = @"(?<![\p{L}\p{N}])(?:", End = @")(?![\p{L}\p{N}])";
+
+    /// <summary>"Battery:92% Cycle:339": a phone that was charged before (docs/PLAN_0.10.md, section 5.1). "Cycle: 0" says nothing.</summary>
+    private static bool IsWorn(string title) => BatteryShare().IsMatch(title) && Cycles().Match(title) is { Success: true } cycles && cycles.Groups[1].Value.Trim('0').Length > 0;
+
+    [GeneratedRegex(Begin + "battery" + End + @"\s*:?\s*\d{1,3}\s*%", RegexOptions.IgnoreCase)]
+    private static partial Regex BatteryShare();
+
+    [GeneratedRegex(Begin + "cycles?" + End + @"\s*:?\s*(\d+)", RegexOptions.IgnoreCase)]
+    private static partial Regex Cycles();
 
     /// <summary>"Copy" only in brackets: copy paper is none.</summary>
     [GeneratedRegex(Begin + "replicas?|რეპლიკა|რეპლიკები|реплика|реплики" + End + @"|\(\s*copy\s*\)", RegexOptions.IgnoreCase)]

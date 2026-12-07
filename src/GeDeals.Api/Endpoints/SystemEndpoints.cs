@@ -4,6 +4,7 @@ using GeDeals.Core.Config;
 using GeDeals.Core.Contracts;
 using GeDeals.Core.Data;
 using GeDeals.Core.Dtos;
+using GeDeals.Core.Entities;
 using GeDeals.Core.Model;
 using Microsoft.EntityFrameworkCore;
 
@@ -34,9 +35,11 @@ internal static class SystemEndpoints
         var history = since is null ? 0 : (int)(clock.GetUtcNow() - since.Value).TotalDays;
         var today = TbilisiTime.Today(clock);
         var rate = await db.ExchangeRates.Where(r => r.Currency == "USD" && r.ValidFrom <= today).OrderByDescending(r => r.ValidFrom).FirstOrDefaultAsync(ct);
+        var restore = await db.BackupChecks.AsNoTracking().Where(c => c.Kind == BackupCheckKind.Restore).OrderByDescending(c => c.Id).FirstOrDefaultAsync(ct);
+        var copy = await BackupChecker.SecondCopyAsync(db, settings.BackupCopyFolder, ct);
         return new StatusDto(
             since, history, settings.MinHistoryDays, history < settings.MinHistoryDays ? DataState.Collecting : DataState.Ok,
-            await db.Listings.CountAsync(ct), await db.Listings.CountAsync(l => l.Status == ListingStatus.Active, ct), await db.ListingSnapshots.CountAsync(ct),
+            await db.Listings.CountAsync(ct), await db.Listings.Where(ListingStale.NotStale(db, clock.GetUtcNow())).CountAsync(l => l.Status == ListingStatus.Active, ct), await db.ListingSnapshots.CountAsync(ct),
             queue.Running?.Name ?? (shops.Busy.Count > 0 ? "shops" : null), queue.WaitingCount,
             rate?.GelPerUnit, rate?.ValidFrom,
             alerts.TelegramConnected,
@@ -45,12 +48,17 @@ internal static class SystemEndpoints
             await db.CurrentDeals().Where(d => d.Status == DealStatus.New).Select(d => d.Listing!.DuplicateKey ?? d.ListingId.ToString()).Distinct().CountAsync(ct),
             await db.Database.SqlQueryRaw<long>("select pg_database_size(current_database()) as \"Value\"").SingleAsync(ct),
             backup.LastAt, Path.Combine(ProjectPaths.Root, "extension"), queue.ReadsSites,
-            await db.Alerts.CountAsync(a => a.Kind == AlertKind.ShopPrice && a.SeenAt == null, ct), await db.ShopItems.CountAsync(ct));
+            await db.Alerts.CountAsync(a => a.Kind == AlertKind.ShopPrice && a.SeenAt == null, ct), await db.ShopItems.CountAsync(ct),
+            restore?.At, restore?.Ok, copy.At, copy.Folder);
     }
 
-    private static async Task<IResult> SaveSettingsAsync(AppSettings input, AppDbContext db, JobQueue queue, CancellationToken ct)
+    private static async Task<IResult> SaveSettingsAsync(AppSettings input, AppDbContext db, JobQueue queue, IDisks disks, Backup backup, CancellationToken ct)
     {
         var check = new Validation();
+        var before = await db.AppSettingsAsync(ct);
+        // A drive from the list, or the one that was chosen before, also while it is not connected.
+        check.Check(input.BackupCopyFolder is null || input.BackupCopyFolder == before.BackupCopyFolder || disks.Drives(backup.Folder).Any(d => d.Root == input.BackupCopyFolder),
+            "backupCopyFolder", "Choose a drive from the list.");
         check.Range(input.SweepPagesPerDay, 1, 200, "sweepPagesPerDay");
         check.Range(input.FocusMaxPages, 1, 20, "focusMaxPages");
         check.Range(input.FocusStopAfterUnchanged, 1, 365, "focusStopAfterUnchanged");
@@ -72,7 +80,8 @@ internal static class SystemEndpoints
 
         (await db.Settings.SingleAsync(ct)).Data = input;
         await db.SaveChangesAsync(ct);
-        queue.Add(new Job(JobKind.Valuation));
+        if (input.BackupCopyFolder == before.BackupCopyFolder || input with { BackupCopyFolder = before.BackupCopyFolder } != before) // a new drive of the second copy alone changes no advice
+            queue.Add(new Job(JobKind.Valuation));
         return Results.Ok(input);
     }
 

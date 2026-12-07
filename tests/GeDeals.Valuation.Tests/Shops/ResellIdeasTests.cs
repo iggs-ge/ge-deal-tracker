@@ -176,6 +176,23 @@ public class ResellIdeasTests(TestDatabase database) : ShopTest(database)
         Assert.Equal("", await ShownAsync());
     }
 
+    /// <summary>An old price of the shop more than 5 times the price is no discount (docs/PLAN_0.10.md, section 5.2), so no sale is on.</summary>
+    [Fact]
+    public async Task An_old_price_that_is_not_believed_is_no_sale()
+    {
+        ShopDraft Chair(decimal price, decimal? old = null) => new("chair", "Chair Oslo", price) { ShopCode = "gorgia", OldPrice = old, KindCode = "furniture" };
+        foreach (var day in new[] { 0, 5, 10, 15 })
+        {
+            GoTo(Dec4.AddDays(day));
+            await ReadAsync("gorgia", Chair(1399));
+        }
+        GoTo(Dec4.AddDays(16));
+        await ReadAsync("gorgia", Chair(1049, 6000));
+        var idea = Assert.Single((await IdeasAsync()).Ideas);
+        Assert.Equal([new(ResellReason.OwnHistory, 1399, "Gorgia", Dec4, Dec4.AddDays(15))], idea.Evidence);
+        Assert.DoesNotContain(idea.Against, a => a.Code == ResellDoubt.SaleIsOn);
+    }
+
     [Fact]
     public async Task A_price_that_was_always_reduced_is_no_history()
     {

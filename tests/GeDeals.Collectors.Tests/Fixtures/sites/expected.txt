@@ -149,10 +149,10 @@ store-products-cut.json: 4 cards, 4 goods, 0 not read
 10940 | ხელნაკეთი საფულე ტყავის – მუქი ყავისფერი | 119 GEL |  | InStock | New |  |  | საფულეები | https://cosmo.com.ge/ხელნაკეთი-საფულე-ტყავის-4/
 
 # protools.ge
-home-cards-cut.html: 3 cards, 3 goods, 0 not read
-/ka/grinders-cutting/gws-18v-10-solo | კუთხსახეხი Bosch GWS 18V-10 | 450 GEL |  | Unknown | New |  |  | grinders-cutting | https://www.protools.ge/ka/grinders-cutting/gws-18v-10-solo
-/ka/drills-hammers/gbh-18v-22-x-solo | პერფორატორი Bosch GBH 18V-22 X | 650 GEL |  | Unknown | New |  |  | drills-hammers | https://www.protools.ge/ka/drills-hammers/gbh-18v-22-x-solo
-/ka/drills-hammers/gsr-185-li-solo | ბურღი-სახრახნისი Bosch GSR 185-LI | 300 GEL |  | Unknown | New |  |  | drills-hammers | https://www.protools.ge/ka/drills-hammers/gsr-185-li-solo
+products-cut.html: 3 cards, 3 goods, 0 not read
+/ka/saws/bes710-qs-2100w-254mm-single-bevel-slide-mitre-saw | BES710-QS სადენიანი ტორცული ხერხი | 800 GEL |  | Unknown | New |  |  | saws | https://www.protools.ge/ka/saws/bes710-qs-2100w-254mm-single-bevel-slide-mitre-saw
+/ka/saws/bes700-qs-single-bevel-slide-electric-mitre-saw | BES700-QS სადენიანი ტორცული ხერხი | 700 GEL |  | Unknown | New |  |  | saws | https://www.protools.ge/ka/saws/bes700-qs-single-bevel-slide-electric-mitre-saw
+/ka/impact-fastening/tw141dwae-12v-cordless-impact-wrench-cxt | TW141DWAE 12V აკუმულატორული დარტყმითი განჩდამჭერი CXT ® | 350 GEL | 500 | Unknown | New |  |  | impact-fastening | https://www.protools.ge/ka/impact-fastening/tw141dwae-12v-cordless-impact-wrench-cxt
 
 # myjumanji.ge
 home-cards-cut.html: 3 cards, 3 goods, 0 not read

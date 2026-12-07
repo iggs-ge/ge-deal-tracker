@@ -1,0 +1,424 @@
+# GE Deal Tracker: Business
+
+How the collected prices are meant to turn into money, how one deal is judged, and what is proven and what is not. State of version 0.10, 2026-12-07.
+
+Other guides: [1. Product](1-product.md) (what the screens do) · [3. System design](3-system-design.md) (parts and data) · [4. Technical flow](4-technical-flow.md) (how a price travels through the code).
+
+Real numbers in this guide were read with GET requests from the app on http://127.0.0.1:5080 on **2026-12-07**, the first day of 0.10. The app was still sorting all goods again that day (the job "facts" was running), so counts can move by some percent. They are rounded.
+
+---
+
+## 1. The idea in one paragraph
+
+Georgian shops and boards show today's price and forget yesterday's. The app reads them slowly every day and **keeps every price it has seen**. With that history it can say three things: *this price is really low* (against its own long price history per shop, which Georgian sites do not keep), *another shop asks more for the same thing*, and *this kind of goods has signs of a gap*. Part of this exists elsewhere: pricechek.ge also shows the prices of many shops and, for some, the price it saw before (section 3.2). The owner uses that to **buy now and sell later** for more. The app never buys, never sells and never promises profit. It shows facts and the numbers a buyer needs. The person decides.
+
+Three words are used with care everywhere, in the app and here:
+
+| Word | Means |
+|---|---|
+| **Difference** | The gap between two prices that somebody *asks*. Nobody paid them yet |
+| **Left over** | What would stay *if* it sells at a given price, after costs and fee |
+| **Profit** | Only after a real sale, from the money really received |
+
+---
+
+## 2. From data to money
+
+```mermaid
+flowchart LR
+    A[Shops and boards<br/>read slowly each day] --> B[(Price history<br/>since 4 Dec 2026)]
+    B --> C[Verdict per price<br/>good, normal, check it first]
+    B --> D[Ideas<br/>one product, one gap]
+    B --> E[Niches<br/>a group with signs]
+    D --> F[Spend my budget<br/>a mix for X lari]
+    E --> F
+    F --> G[Plans]
+    G -->|owner buys| H[Purchases<br/>hold or sell facts]
+    H -->|owner sells| I[Real result<br/>profit or loss]
+    I -.->|which reasons worked| F
+```
+
+- **Collect**: 240 of 275 sources are switched on (shop sites, pricechek.ge, Geostat and second-hand boards). 11 sources are stopped: 6 of the 7 second-hand boards and 5 shop sites (Gorgia, Alta, Jaokeni, AdaShop, GoodBuild). Goods that are offered now were read on 217 sites; pricechek.ge brings prices of many more shops, so about 240 shops have prices (`/api/shops`). Each site is read within a daily page limit and with a pause between pages. How: [3. System design](3-system-design.md).
+- **Judge**: each price gets a verdict, and each product a possible gap to another shop or to its own past.
+- **Choose**: Ideas, Niches and Spend my budget turn gaps into a short buying list.
+- **Act and learn**: the owner records what he bought and sold. The app compares the real result with the plan and, after enough sales, says which reasons worked.
+
+On 2026-12-07 the last two steps had no data: **0 plans and 0 purchases** (`/api/flips`).
+
+---
+
+## 3. The money flows
+
+A money flow is a reason why something bought today could bring more later. The app knows five. They differ a lot in how much data supports them today.
+
+| Flow | Buy | Sell | What the app gives | State on 2026-12-07 |
+|---|---|---|---|---|
+| **Shop to shop** | New, at the cheapest shop | To a private buyer, below what the dearer shop asks | Ideas with reason "Another shop asks more now", Spend my budget, niche sign G | **The main flow.** 504 of 541 ideas within 2,000 ₾ |
+| **Earlier price** | New, at a shop whose price fell | Near the earlier price | Ideas with reason "It was seen for more before" | 37 ideas. The earlier price comes from pricechek.ge, not from us |
+| **Sale to after the sale** | During a shop's sale, below its usual price | Later, near the usual price | Ideas with reason "It cost more while we watched" | **0 ideas.** Needs 14 days of our own history: from about 18 December |
+| **Shop to second-hand** | New in a shop | Used, on a board | A careful second-hand price for phones, tablets and smart watches; niche sign U | **No model has a price yet.** Best case: iPhone 15 128 GB, 3 of the 12 private ads needed |
+| **Season** | In the cheap months | In the dear months | "When to buy" from Geostat, niche sign W | Clear only for clothes and shoes (mostly winter ones). Electronics: 1 to 3%, no season |
+
+Niches are not a sixth flow. They are a way to find **where** these flows happen: a kind of goods, narrowed by a brand or a fact (section 3.6).
+
+There is also the older **second-hand to second-hand** flow (buy an underpriced used car, flat or phone from an ad, sell it at the normal price). Its rules are in [PRODUCT.md, section 5](../PRODUCT.md#5-when-we-call-something-a-good-deal). It is mostly idle: six of seven boards are stopped (they refused or limited us), only gancxadebebi.ge is read. On 2026-12-07 there were 890 stored ads (651 active, all from gancxadebebi.ge; the rest are older ss.ge ads) and **0 good deals**.
+
+### 3.1 Shop to shop
+
+Two shops sell the same product. One asks 179 ₾, the other 298 ₾. Buy at the cheap one, sell to someone who would otherwise buy at the dear one.
+
+The weak point is plain, and the app says it on every such line: **a buyer can buy at the cheap shop too.** So the selling price must stay below the dearer shop, and the buyer must not find the cheap shop. On 2026-12-07 this doubt stood first on 504 of 541 ideas.
+
+Real example (Spend my budget, Careful, 2,000 ₾, seen 2026-12-07):
+
+> **LEGO Maleficent in Dragon Form 43240.** Brickline asks 179 ₾ (read on 5 December). Kubiki asks 298.30 ₾, same barcode. The difference is 119.30 ₾, 40%. Brickline itself says it was 355 ₾ (shown, never counted).
+
+The worked numbers for this line are in section 4.4.
+
+**Where the gaps are.** Gaps between shops exist only where the same product is known in two shops. That is rare: 2,611 of 244,364 products (about 1%) are in two or more shops (`/api/data/health`). And the gaps cluster:
+
+| Ideas within 2,000 ₾, 2026-12-07 | Count |
+|---|---|
+| All | 541 |
+| Construction sets (LEGO) | 165 |
+| Washing machines, air conditioners, fridges, TVs | 145 together |
+| Bought at Brickline, the other shop is Kubiki | 145 |
+| Bought at Megasmart | 130 |
+| Gap from 12% (1 in 10 lower) to 36% (1 in 10 higher), middle 23% | |
+| Buying price from 85 ₾ to 1,440 ₾ (same spread), middle about 420 ₾ | |
+
+So today "shop to shop" means mostly **LEGO between two toy shops, and large appliances between a few electronics shops**. Clothes, food, home and tools almost never have a second price.
+
+### 3.2 Earlier price
+
+pricechek.ge shows prices of many shops and, for some, the price it saw before. The app uses that earlier price as a reason ("pricechek.ge saw it for 329 ₾ before"). It is weaker than another shop's current price: the earlier price is past, and the shop may sell at the low price for a long time. Two rules keep it honest:
+
+- **The price of another shop is the ceiling.** Nobody pays a reseller more than a shop asks now. If another shop sells it cheaper than the earlier price, the gap shrinks to that, and may vanish.
+- Careful never uses this reason (section 4.5).
+
+Example (Normal, 2,000 ₾, 2026-12-07): Laifen hair dryer SE at iTechnics 199 ₾, pricechek.ge saw it for 329 ₾ before. Against it: a sale is on, so a buyer can buy at the sale price too; only one shop known; warranty.
+
+### 3.3 Sale to after the sale
+
+Our own history gives the **usual price** of each product at each shop. A price at least 10% below it is a good price, and a reason to buy and sell later near the usual price. This is the flow that needs our own data most, and it starts only when the data is old enough: the first usual prices appear from about **18 December 2026**. Until then this column is empty, and the app says so.
+
+### 3.4 Shop to second-hand
+
+Buy new in a shop, sell as used. This only makes sense when used ones are asked near the new price. The app works out a **careful second-hand price**, only for phones, tablets and smart watches:
+
+- From **private ads** of the same model and memory (today only yarmarka.ge). Used phones that shops sell are shown on a line of their own and never mixed in: they are a higher price level with a warranty.
+- At least **12 ads**, and the middle half of their prices must spread less than 40% of the middle price. Otherwise: no number.
+- Careful price = the lower quarter of the ads, less 5% for bargaining.
+- If even the lower quarter is above twice the new price, the ads are probably of another thing (a phone case in the kind "phones"), and there is no number.
+
+On 2026-12-07, **14 phones and tablets among the ideas had no second-hand price** (too few private ads). The best was "Apple iPhone 15, 128 GB": 3 private ads of 12 needed, and shops sell used ones from 1,319 ₾ (9 at Breezy, Gstore, Mobilecorner). Ideas and Spend my budget show the second-hand line only when a price is known, so on those pages nothing is shown for them. Other goods get no second-hand line at all.
+
+### 3.5 Season
+
+Geostat publishes, since 2011, how the average price of about 270 goods in Georgia changes month by month. The app turns that into a level per month (100 = the dearest month). Of the 36 Geostat goods matched to our kinds, 10 have a clear season (8% or more), and all are clothes and shoes, mostly winter ones:
+
+| Goods | Cheapest month | Dearest month | Low to high |
+|---|---|---|---|
+| Woman's winter shoes | September | November | 23% |
+| Man's winter shoes | August | November | 20% |
+| Child's jacket | August | December | 17% |
+| Woman's summer shoes | September | May | 12% |
+| Air conditioner, phone, TV, fridge, washing machine | | | about 1 to 3%: no season |
+
+This is a country average over many shops and years, not a price of one product. So season is **only a line** next to an idea and a niche sign. It never makes an idea, and never changes a verdict. It also corrects a common wish: air conditioners are *not* clearly dearer in summer.
+
+### 3.6 Niches
+
+A **niche** is a group of goods, such as "Construction sets, Botanical" or "Mobile phones, Apple, 13 Pro, 128 GB, used", that shows **signs** from prices and stock. Signs the app works out today:
+
+| Sign | Meaning | From when |
+|---|---|---|
+| G. Other shops ask more | Of the goods that 2+ shops sell, at least 3 and 20% show a gap that passes the rules | First day |
+| F. Few sellers | Only 2 or 3 of the shops we read have it in stock | First day |
+| U. Used keeps its price | Used ones are asked for at least 70% of the cheapest new one | First day, a few iPhones |
+| W. Season | Geostat says the dear months come within the time the owner can wait | First day |
+| O. Sold out in several shops | At least 3 goods and 10% sold out in 2+ shops | 14 days of stock data: 19 December |
+| N. Stock numbers fall | Pieces in stock go down at several goods (about 30 shops give counts) | 14 days: 19 December |
+
+Two more signs were planned and are **not built**: A, "ads disappear quickly" (no source: the boards that could carry it are off until their rules are read), and R, "the lowest price rises" (needs 30 days). Details: [PLAN_MARKET.md, section 8](../PLAN_MARKET.md#8-niche-finder).
+
+Niches fall into three groups: **You can begin** (something can be bought today that passes the rules), **Worth watching** (signs, but nothing to buy at a price that leaves something), and **Too early to say** (signs whose days are not over).
+
+On 2026-12-07, with Careful and 2,000 ₾: 4 to begin with (all LEGO themes: Botanical, Duplo, Friends, Jurassic World), 1 worth watching, 271 too early. With Normal: about 20 to begin with (LEGO, TVs, microwaves, phones and others).
+
+> **Worth watching example.** "Mobile phones, Apple, 13 Pro, 128 GB, used": 9 used ones at 3 shops (Gstore, Mobilecorner, Webmart), asked at about 81% of the new price, the cheapest at 1,280 ₾. Few sellers: 3 of the 34 phone sellers we read. The card says the most one may pay to break even is 1,280 ₾ (no costs set), and gives links to search by hand.
+
+---
+
+## 4. How one deal is judged
+
+### 4.1 Good price (one price at one shop)
+
+Every shop price gets one verdict, the first that fits. Full rules: [PRODUCT_SHOPS.md, section 4](../PRODUCT_SHOPS.md#4-is-it-a-good-price).
+
+| Verdict | When |
+|---|---|
+| **Check it first** | More than 40% below the next cheapest shop, its usual price (when the low price was seen on one day only), or the earlier price of pricechek.ge. Or 100 times above or below the middle price of its kind (kinds with 30 or more goods). Probably an error, another thing, or another size |
+| **Cheaper elsewhere** | Another shop asks 5% or more less now |
+| **Good price** | 10% or more below its **usual price**, or 10% or more below the **middle price of at least 2 other shops** |
+| **Lowest price we have seen** | No usual price (the goods are always on sale), but 10% or more below the middle of the earlier, also reduced, prices. Needs 14 days with 3 looks too: from about 18 December |
+| **Above its usual price** | 10% or more above the usual price |
+| **Normal price** | The usual price is known, and this is near it |
+| **Too early to say** | Everything else |
+
+The owner can change two numbers in Settings: the good-price percent (**10%**) and the smallest difference (**10 ₾**). They also set the idea rule in 4.3 and the 10 ₾ per piece in 4.5. A price is current for **7 days** after it was seen. After that it is grey and is never a reason. For up to 21 days it can still lower the reference of another shop's idea (section 4.3).
+
+### 4.2 Usual price
+
+The **usual price** is the middle of the prices we saw on the days before the present price began (within 60 days). It needs **14 days with at least 3 looks**. A price the shop calls "reduced" counts as usual only after 30 days. A price that stays the same for 14 days, and that the shop does not call reduced, is the usual price.
+
+So the usual price is the app's defence against fake discounts. The app gives **18 December 2026** as the first day it can be known (history start + 14 days); a price unchanged and not reduced since 4 December can qualify a day earlier.
+
+### 4.3 An idea (one product, one gap)
+
+An **idea** is a product that one shop sells clearly below a **reference** price. The reference is, strongest first:
+
+1. **Another shop asks more now** (same product, same unit, no doubt).
+2. **Own history** ("It cost more while we watched"): our usual price at that shop.
+3. **Seen before** on pricechek.ge.
+
+"The shop says it was …" is shown in grey and **never** counts. Used goods (Breezy) are a line, never the reference for a new good.
+
+The reference is **never above the lowest price of the other shops**. Here a price of another shop counts if it was seen in the last 21 days, so an old price can lower the reference and take an idea away. An idea needs all three:
+
+- the difference is at least **10 ₾**,
+- and at least **10%** of the reference (both numbers set in Settings, section 4.1),
+- and the reference is above the **break-even** of one piece, with the owner's costs and fee.
+
+Never an idea: food that does not keep, securities, crypto, currencies, precious metals and jewellery, weapons, medicines, tobacco, goods for adults, copies, shops whose terms allow private use only, "from" prices, and prices marked "Check it first".
+
+```mermaid
+flowchart TD
+    P[A current price at one shop] --> Q{Check it first?}
+    Q -->|yes| X[Not an idea.<br/>Listed under 'Look at these first']
+    Q -->|no| R{A reference?<br/>other shop, own history,<br/>pricechek earlier price}
+    R -->|none| N[No idea]
+    R -->|yes| L[Cap the reference at<br/>the cheapest other shop]
+    L --> S{Difference at least<br/>10 lari and 10%?}
+    S -->|no| N
+    S -->|yes| B{Reference above<br/>break-even?}
+    B -->|no| N
+    B -->|yes| I[Idea, with 'for' and 'against']
+```
+
+### 4.4 Break-even, careful selling price, left-over
+
+All money sums use one formula set (`ResaleMath`), the same in the calculator, Ideas, Spend my budget and My purchases.
+
+| Number | Formula |
+|---|---|
+| Money tied up | pieces × price each + costs |
+| Break-even (one piece) | tied up ÷ pieces ÷ (1 − fee), rounded **up** to 0.01 ₾ |
+| Careful selling price | reference × (1 − 5% bargaining), or the second-hand price if that is lower |
+| Left over | pieces × selling price × (1 − fee) − tied up |
+| Ratio | left over ÷ tied up |
+
+Costs come from **cost profiles** per category (transport as a fixed amount, a percent of buying, a fee as a percent of selling). On 2026-12-07 all five profiles (cars, real estate, electronics, parts, general) were **not set**. Then costs are 0, the fee is 0, the break-even equals the buying price, and every left-over is too high. The app says this on every page.
+
+The LEGO line of 3.1, as the app showed it (no costs):
+
+| | Value |
+|---|---|
+| Pieces | 2 (the default limit "at most 2 of one thing") |
+| Tied up | 2 × 179 = **358 ₾** |
+| Careful selling price | 298.30 × 0.95 = **283.39 ₾** |
+| Break-even | **179 ₾** (no costs, no fee) |
+| Left over if both sell at 283.39 ₾ | 2 × 283.39 − 358 = **208.78 ₾**, 58% of what is tied up |
+
+The same line with **made-up costs** to show their weight: 20 ₾ transport per piece and a 5% selling fee. Tied up 398 ₾, break-even 209.48 ₾, left over 140.44 ₾ (35%). One third of the left-over goes, from two small costs.
+
+### 4.5 Risk levels
+
+The owner chooses Careful (default), Normal or Open. In Spend my budget they mean:
+
+| | Careful | Normal | Open |
+|---|---|---|---|
+| Reasons that count | Another shop, **joined by barcode or maker code on both items**; or own history | + joins by title or facts, + pricechek.ge earlier price | as Normal |
+| Gap above 40% | Left out | In, with "check it is the same thing" | In, with that doubt |
+| Selling price | Reference less 5%, or the second-hand price if lower | The reference | The reference |
+| Smallest left-over of a line | 15% of its money | 10% | 5% |
+| Always | at least 10 ₾ left per piece (the smallest difference of Settings), in stock or stock not said | | |
+
+A pair joined by hand in "Same product?" (0.10) counts as Normal, not Careful: only codes printed by the shops count as sure.
+
+Niches use the same three words, with their own rule: Careful needs 2 signs, one of them strong (G, N, A or U), and G only with sure codes; Normal needs one strong sign and any second, or G alone with 5+ goods; Open needs one strong sign.
+
+---
+
+## 5. Spend my budget, in words
+
+The owner's question was: "I can say my budget and it can tell me what is best to buy to sell later." Spend my budget answers it for one amount of money. Plan: [PLAN_0.9.md, section 4](../PLAN_0.9.md#4-budget-spend-my-budget).
+
+**He chooses** (all from lists, saved): money (50 ₾ to 20,000 ₾), the day to sell by, risk, kinds he knows, large things yes or no, and limits: at most N of one thing (default 2), at most X% of the money in one kind (40%), in one shop (50%), and the board he sells on (its costs then count).
+
+**The app then:**
+
+1. Takes all ideas that fit the money, kinds and the risk (section 4.5).
+2. Works out each line with the careful or normal selling price.
+3. Puts lines **more than 40% apart last** (the widest gaps are most often a stale price or another thing), and the rest by **most left over per lari** first. Not by the largest amount: by amount, the whole budget would go into one fridge.
+4. Takes pieces one by one while money, stock and the limits per thing, kind and shop allow. The first piece of the first line is never held back by the kind or shop limit.
+5. Names the money it **could not place**, with the reason ("the ideas left cost more (from 419 ₾)", or that 121 ideas need more than 40% of the money in one kind). It never fills the rest with weaker ideas.
+6. Shows how much more the next risk level or a higher limit would place.
+7. One click saves all lines as plans, with Undo.
+
+```mermaid
+flowchart LR
+    M[Money and choices] --> C[Ideas that fit]
+    C --> R{Risk rule}
+    R --> O[Order: under 40% apart first,<br/>then most left over per lari]
+    O --> T[Take piece by piece<br/>within money, stock,<br/>kind and shop limits]
+    T --> A[Lines to buy]
+    T --> U[Money not placed,<br/>with its reason]
+```
+
+**Real answer for 2,000 ₾, 2026-12-07** (no costs set):
+
+| | Careful | Normal |
+|---|---|---|
+| Lines | 8 | 7 |
+| Money tied up | about 1,590 ₾ | about 2,000 ₾ |
+| Left over if all sell at the shown prices | about 810 ₾ | about 1,300 ₾ |
+| Not placed | about 410 ₾ (LEGO hit the 40% kind limit) | about 2 ₾ |
+| What | 4 LEGO sets (Brickline against Kubiki), 3 Nike children's clothes (Dressup against Topsport), 1 book (Bookland against Sulakauri) | LEGO, a Tefal kettle, 2 Laifen hair dryers and a memory card on earlier prices, a book |
+
+Each line carries "for" and "against", and the day it can be judged against our own history (18 to 21 December for these lines). The page always says: "These are differences between prices we see, not sales and not profit."
+
+**After buying**, "Hold or sell" shows facts for each purchase: the cheapest shop now, the direction of shop prices over 14 days (up or down by 3% or more, else steady), used prices, days left, money tied up. Two messages: shops went below the break-even *and* below the price of the day of buying, and the day he gave has passed. No line ever says "sell" or "hold". "New chances" can send a message when a new idea fits his choices (off by default, at most 1, 3 or 5 a day). The "Money brief" puts it together each morning or Monday. These were tested only with made-up data, because there is no purchase yet.
+
+---
+
+## 6. What each decision needs, and when it becomes reliable
+
+Our shop history began on **4 December 2026**. Many answers simply need time.
+
+| Decision | Data it needs | Reliable from |
+|---|---|---|
+| Another shop asks more | Same product, current at 2+ shops | First day, but only for about 1% of products |
+| Careful line | Same + barcode or maker code on both items | First day, mostly LEGO and appliances |
+| Good price against its usual price | 14 days with 3 looks (offers: 30 days) | About **18 December 2026** |
+| Idea by own history | Same | About 18 December 2026 |
+| All pricechek.ge product pages looked at | Reading within daily limits | About 15 December 2026 |
+| Direction of shop prices (Hold or sell) | Our first price 14+ days ago, 3+ looks | 18 to 19 December for the first goods |
+| Stock falls, sold out (signs N, O) | 14 days of stock data | 19 December 2026 |
+| Second-hand price | 12 private ads of one model, spread under 40% | Unknown. Not one model on 2026-12-07 |
+| Second-hand good deal | 12 similar listings in 30 days (15 for "good deal") | Waits for the stopped boards |
+| Which reasons work | 5 sold purchases of one reason | After the owner buys and sells |
+| "Cheaper than last December" | One year of history | December 2027 |
+| Own season curves | Several years | Not before 2028; Geostat fills the gap |
+
+```mermaid
+gantt
+    title When answers become possible (shop history began 4 Dec 2026)
+    dateFormat YYYY-MM-DD
+    axisFormat %d %b
+    section Today
+    Other shops ask more, Geostat season   :done, a1, 2026-12-04, 1d
+    section First weeks
+    pricechek.ge pages all looked at       :a2, 2026-12-04, 2026-12-15
+    Usual price, own-history ideas         :milestone, m1, 2026-12-18, 0d
+    Stock falls, sold out                  :milestone, m2, 2026-12-19, 0d
+    section Later
+    Check the rules with real numbers      :a3, 2027-01-01, 2027-01-31
+    Same month last year                   :milestone, m3, 2027-12-04, 0d
+```
+
+---
+
+## 7. Limits and risks
+
+| Risk | What it means | What the app does |
+|---|---|---|
+| **We see prices, not sales** | No site tells what really sold, how fast, or at what final price | Never says "sells well", "will", or "profit" before a sale. "Sell by" is the owner's day, not a forecast |
+| **A buyer can buy at the cheap shop too** | The gap between two open shops is visible to everyone | First doubt on every such line. Careful sells 5% below the dear shop |
+| **Thin data** | About 1% of products are in two shops. Ideas cluster in LEGO and appliances; two shop pairs give about 40% of them | Limits per kind and shop. A coverage line in Spend my budget: 1,790 goods compared of 220,347 read |
+| **Fake discounts** | "Was 355 ₾, now 179 ₾" may never have been true | The shop's old price is shown in grey and never counts. An old price more than 5 times the price is not shown at all. A good price needs our own usual price or other shops |
+| **Wrong matches and errors** | Another size, a box against a piece, a case in "phones", a typo | "Check it first" above 40% below; 100 times from its kind. In a sample, 8 of 50 flagged prices were real, so some real bargains wait behind it |
+| **Stale prices** | A price read 5 days ago may be gone | Current for 7 days only. 0.10 adds "Update now" and shows the age of every price |
+| **Costs not set** | All left-overs are too high | Warning on every page until costs are set |
+| **One board for used prices** | Private ads on yarmarka.ge can be old, broken or false | 12 ads and the 40% spread rule, or no number. Words say "asked", never "sold for" |
+| **Sources can stop** | 11 sources are stopped: 6 of the 7 second-hand boards (they refused or limited us) and 5 shop sites, among them Gorgia and Alta. 25 sources showed an error on 2026-12-07 | Data health page with one action per site |
+| **Warranty and receipts** | A resold new item may lose the shop's warranty | A line under "against" |
+| **Rules of sites** | Some shops allow private use only; 23 sites wait until a person reads their rules | Such shops are never a reason or an idea |
+| **Nothing proven** | No plan, no purchase, no sale yet | The first real test is the owner's (section 10) |
+
+---
+
+## 8. The price history as an asset
+
+Georgian sites overwrite a price when it changes. The app keeps every price with the days it was seen. That makes the database the real asset of the project, and it grows in value every day it runs:
+
+| On 2026-12-07 | |
+|---|---|
+| Shop offers (items) kept | about 249,000 (one product at one shop, gone ones included), each with its price periods |
+| Products | about 244,000, read on 217 sites |
+| Seen in the last 2 days | 98% |
+| History since | 4 December 2026 |
+| Database size | about 0.8 to 0.9 GB (it grew during the day; the Data page shows it in MB), backed up daily |
+
+What only this history can do, now or later:
+
+- **Unmask fake discounts**: "the shop says −40%, but it cost this for 30 days".
+- **Own-history ideas**: buy below the usual price, sell near it (from about 18 December).
+- **Stock signals**: goods running out across shops (from 19 December).
+- **Same month last year**: was it cheaper last December? (from December 2027).
+- **Own seasons** per kind, instead of the country average (after some years).
+- **Learning**: which reasons led to real results, once purchases are sold.
+
+History cannot be bought back later: a day not read is lost. That is why 0.10 spent its effort on data gathering (broken sites back, wrong data put right, data health, checked backups) and not on new money features. See [PLAN_0.10.md](../PLAN_0.10.md).
+
+The data is kept on one PC with daily backups (the last 14 days and the first of each month), and an optional second copy on another drive. No seller names, phones or photos are stored. The project rules forbid a public site or re-publishing listings ([PRODUCT.md, section 1](../PRODUCT.md#1-what-we-are-building)), so any use of the data beyond the owner is an open question, not a plan.
+
+---
+
+## 9. What to measure to know it works
+
+Some measures exist in the app today; others are suggestions.
+
+| Question | Measure | In the app? |
+|---|---|---|
+| Does it make money? | Real result of sold pieces, after costs and fee | **Yes**, My plans and purchases |
+| Were the plans right? | Expected result against the real result, per category | **Yes**, after sales |
+| Which reasons work? | "Of 6 bought because another shop asked more, 4 brought more than they cost" | **Yes**, from 5 sold of one reason |
+| How long is money tied up? | Days held, money in unsold items | **Yes** |
+| Is the data fresh and complete? | Share seen in 2 days (98% on 2026-12-07), sources with errors (25), "needs you" (53) | **Yes**, Data health |
+| How much can be compared? | Products in 2+ shops (2,611), compared goods in the budget (1,790) | **Yes** |
+| How much of a budget can be placed? | Placed of 2,000 ₾ with Careful (about 1,590 ₾ on 2026-12-07) | Shown on the page, not stored over time |
+| Do ideas last? | Share of ideas still standing after 7 and 14 days | **No**, an idea to build |
+| Is "Check it first" right? | Share of flagged prices that were real | **No**, measured once by hand (8 of 50) |
+| Do sellers lower prices to sell? | Asked price against the price really received | Partly: the accuracy per category shows the usual discount after 3 sales |
+
+The simplest honest test: **set the costs, buy two or three Careful lines, record every sale, and look at the result after the sell-by day.**
+
+---
+
+## 10. Next business steps (ideas, not decided)
+
+Everything in this section is an idea. Nothing of it is built or agreed.
+
+1. **Set costs first.** Transport and fees per category. Without them every number is too optimistic.
+2. **A small real test** after 18 December, when own history begins: 2,000 ₾ with Careful, compared with the Ideas of the same day (also in [OVERVIEW.md](../OVERVIEW.md#what-could-come-next)). Record each sale to start the learning loop.
+3. **More products in two shops.** Work through "Same product?" for phones, tablets and consoles. This adds comparisons for Normal (not for Careful).
+4. **Sources that show sales speed.** The boards that could carry sign A are off until a person reads their rules (decision D2 in [HANDOFF.md](../HANDOFF.md#decide-before-the-upgrade)). Without them the app cannot say how fast anything sells.
+5. **Season buying.** Winter clothes and shoes are cheapest in August and September. A season list could be tried then, with small amounts.
+6. **Check the rules with real numbers in January** (10%, 40%, 14 days, the 100-times band), once there are weeks of history.
+7. **Abroad.** Buying abroad and selling in Georgia was researched and parked: no site abroad is cleared for reading, and import costs are not verified ([research/abroad-and-import-costs.md](../research/abroad-and-import-costs.md)). The owner said: "lets stay in georgia for now".
+8. **Learn per reason.** When 5 purchases of one reason are sold, give more weight to the reasons that worked. Today the app only reports them.
+
+---
+
+## Where to read more
+
+| Topic | Document |
+|---|---|
+| Good price rules for shops | [PRODUCT_SHOPS.md](../PRODUCT_SHOPS.md), section 4 |
+| Buy to resell, the calculator, season | [PLAN_0.8.md](../PLAN_0.8.md), section 4 |
+| Niches and their signs | [PLAN_MARKET.md](../PLAN_MARKET.md), section 8 |
+| Spend my budget, second-hand price, hold or sell, brief | [PLAN_0.9.md](../PLAN_0.9.md), sections 4 to 8 |
+| Data gathering, data health | [PLAN_0.10.md](../PLAN_0.10.md) |
+| Second-hand good deal | [PRODUCT.md](../PRODUCT.md), section 5 |
+| What is proven and what is not | [HANDOFF.md](../HANDOFF.md) |

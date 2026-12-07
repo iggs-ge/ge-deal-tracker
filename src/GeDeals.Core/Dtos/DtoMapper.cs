@@ -7,13 +7,14 @@ namespace GeDeals.Core.Dtos;
 public static class DtoMapper
 {
     /// <summary>Load the listing with Include(x => x.Group) and Include(x => x.Valuation).</summary>
-    public static ListingSummaryDto ToSummaryDto(this Listing x, int copies = 1) => new(
+    /// <param name="staleSince">See <see cref="Catalog.ListingStale"/>.</param>
+    public static ListingSummaryDto ToSummaryDto(this Listing x, int copies = 1, DateOnly? staleSince = null) => new(
         x.Id, x.SourceCode, x.Url, x.Title, x.Category, x.CategoryCode, x.DealType, x.SellerType,
         x.City, x.AreaM2, x.Attributes, x.Status,
         x.Price, x.Currency, x.PriceGel, x.PriceUsd,
         x.Category == Categories.RealEstate && x.PriceGel is not null && x.AreaM2 > 0
             ? Math.Round(x.PriceGel.Value / x.AreaM2.Value, 2) : null,
-        x.Views, x.Promoted, x.FirstSeen, x.LastSeen, x.SavedAt == x.LastSeen ? x.SavedAt : null, x.SitePostedDate, copies, x.GroupId, x.Group?.Name, x.Valuation?.ToDto());
+        x.Views, x.Promoted, x.FirstSeen, x.LastSeen, x.SavedAt == x.LastSeen ? x.SavedAt : null, x.SitePostedDate, copies, x.GroupId, x.Group?.Name, x.Valuation?.ToDto(), staleSince);
 
     public static ValuationDto ToDto(this ListingValuation v) => new(
         v.Verdict, v.NotEnoughReason, v.Confidence, v.Comparables, v.MarketPriceGel, v.MarketLowGel, v.MarketHighGel, v.BelowMarketPct,

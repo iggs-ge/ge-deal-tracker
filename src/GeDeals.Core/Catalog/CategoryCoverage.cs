@@ -24,14 +24,17 @@ public static class CategoryCoverage
         var rotation = ((await db.Settings.AsNoTracking().SingleOrDefaultAsync(ct))?.Data ?? new()).RotationEnabled;
         var inRotation = siteCategories.Where(c => rotation && c.Readable && tree.RotationEnabled(c.CategoryCode)).ToLookup(c => c.SourceCode);
 
+        // A stale ad is shown, but it is not on sale as far as anyone can see (docs/PLAN_0.10.md, section 5.3).
+        var (stopped, staleBefore) = ((await ListingStale.StoppedAsync(db, ct)).ToList(), now.AddDays(-ListingStale.Days));
         var listings = (await db.Listings.Where(l => l.CategoryCode != null).GroupBy(l => new { l.CategoryCode, l.SourceCode })
             .Select(g => new
             {
-                g.Key.CategoryCode, g.Key.SourceCode, Active = g.Count(l => l.Status == ListingStatus.Active && l.DealType == DealType.Sale),
+                g.Key.CategoryCode, g.Key.SourceCode,
+                Active = g.Count(l => l.Status == ListingStatus.Active && l.DealType == DealType.Sale && (l.LastSeen >= staleBefore || !stopped.Contains(l.SourceCode))),
                 NewAt = g.Max(l => l.FirstSeen), SeenAt = g.Max(l => l.LastSeen), SavedAt = g.Max(l => l.SavedAt),
             }).ToListAsync(ct)).ToLookup(l => l.CategoryCode!);
         // An item that is posted more than once counts once. Its copies can be at different places and on different sites.
-        var onSale = db.Listings.Where(l => l.CategoryCode != null && l.DuplicateKey != null && l.Status == ListingStatus.Active && l.DealType == DealType.Sale);
+        var onSale = db.Listings.Where(l => l.CategoryCode != null && l.DuplicateKey != null && l.Status == ListingStatus.Active && l.DealType == DealType.Sale).Where(ListingStale.NotStale(db, now));
         var repeated = onSale.GroupBy(l => l.DuplicateKey).Where(g => g.Count() > 1).Select(g => g.Key);
         var copies = (await onSale.Where(l => repeated.Contains(l.DuplicateKey)).Select(l => new { l.CategoryCode, l.DuplicateKey }).ToListAsync(ct)).ToLookup(l => l.CategoryCode!, l => l.DuplicateKey);
         var advice = (await db.Products.GroupBy(p => p.CategoryCode)

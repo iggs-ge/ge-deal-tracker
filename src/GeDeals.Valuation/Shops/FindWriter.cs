@@ -11,10 +11,13 @@ using NpgsqlTypes;
 namespace GeDeals.Valuation.Shops;
 
 /// <summary>Writes the table that lists ask (docs/PLAN_MARKET.md, section 6.2). Everything in it can be made again from the other tables.</summary>
-internal sealed class FindWriter(AppDbContext db, DateOnly today)
+/// <param name="pieces">The middle price of one piece in each kind (<c>ShopPriceService.PiecesAsync</c>): a line far below it comes last.</param>
+internal sealed class FindWriter(AppDbContext db, DateOnly today, IReadOnlyDictionary<string, KindMiddle>? pieces = null)
 {
     /// <summary>With another one all rows are written again. Add one when a row gets other contents.</summary>
-    public const string Version = "1";
+    public const string Version = "3";
+    /// <summary>A price below a tenth of the middle of its kind is probably something for the thing, not the thing (docs/PLAN_0.10.md, section 6.2).</summary>
+    public const int CheapTimes = 10;
     private const int ListingsAtOnce = 1000;
     /// <summary>What nobody saw for so long leaves the lists (docs/PLAN_MARKET.md, section 6.2). Its history and its page stay.</summary>
     public const int KeptDays = 60;
@@ -45,14 +48,18 @@ internal sealed class FindWriter(AppDbContext db, DateOnly today)
             ProductId = product.Id, KindCode = row.Kind.Code, Condition = product.Condition, Brand = product.Brand, ForWhom = product.ForWhom,
             Shops = [.. shown.Select(i => i.ShopCode).Distinct()], Sizes = [.. shown.SelectMany(i => ShopSuggest.SizesOf(product, i)).Distinct()],
             SizesSure = shown.Exists(i => i.Sizes.Count > 0) && shown.TrueForAll(i => i.Sizes.TrueForAll(s => s.InStock is not null)),
-            Price = best.Price, UnitPrice = best.CheckSize ? null : best.UnitPrice, Unit = best.CheckSize ? null : best.Unit, PriceFrom = best.PriceFrom, Asked = best.Asked, AskedIn = best.AskedIn,
+            Price = best.Price, UnitPrice = best.CheckSize || best.IsFarFromKind ? null : best.UnitPrice, Unit = best.CheckSize || best.IsFarFromKind ? null : best.Unit, PriceFrom = best.PriceFrom, Asked = best.Asked, AskedIn = best.AskedIn,
             Gone = best.StateOf(today) is ShopState.SoldOut or ShopState.Gone, SeenOn = best.SeenOn, OfferUntil = best.OfferUntil,
-            OfferPct = best.OldPrice is not { } old ? null : best.ReadOn == SourceCodes.Pricechek ? 0 : ShopVerdicts.Below(best.Price, old),
-            Prices = (short)Math.Min(current.Count, short.MaxValue), ModelKey = row.Kind.Unit is null ? product.ModelKey : null, Rank = best.Rank, RankPct = best.RankPct,
+            OfferPct = (best.ReadOn == SourceCodes.Pricechek ? best.OldPrice : ShopQueries.BelievableOld(best.Price, best.OldPrice)) is not { } old ? null : best.ReadOn == SourceCodes.Pricechek ? 0 : ShopVerdicts.Below(best.Price, old),
+            Prices = (short)Math.Min(current.Count, short.MaxValue), ModelKey = row.Kind.Unit is null ? product.ModelKey : null, Rank = best.Rank, RankPct = best.RankPct, CheapForKind = IsCheapForKind(row.Kind, best),
             Facts = product.Facts, Words = Vector(FindSql.Lexemes(product.SearchText, row.Items.Where(i => i.Url is not null).Select(i => ShopSuggest.LinkKey(i.Url!)).OfType<string>())),
             GapGel = gap?.Gel, GapPct = gap?.Pct, GapReason = gap?.Reason,
         };
     }
+
+    /// <summary>Also a price whose unit the site does not say: it may be for a metre ("Brakes inner cable end cap 1,6mm" for 0.50 ₾ among bicycles).</summary>
+    private bool IsCheapForKind(ShopKind kind, ShopItem best) =>
+        best.PriceFor is PriceFor.Piece or PriceFor.NotSaid && pieces?.GetValueOrDefault(kind.Code) is { } middle && best.Price * CheapTimes < middle.Price;
 
     /// <summary>The most that one of the reasons of "Buy to resell" can give. The rules themselves are asked again when ideas are shown, so here nothing is left out that can be one.</summary>
     private (decimal Gel, decimal Pct, ResellReason Reason)? Gap(ShopRow row, ILookup<long, ShopPrice> periods)
@@ -119,7 +126,7 @@ internal sealed class FindWriter(AppDbContext db, DateOnly today)
         try
         {
             await using var copy = await ((NpgsqlConnection)db.Database.GetDbConnection()).BeginBinaryImportAsync(
-                "copy finds (product_id, listing_id, kind_code, condition, brand, shops, sizes, sizes_sure, for_whom, price, unit_price, unit, price_from, asked, asked_in, gone, offer_pct, prices, model_key, rank, rank_pct, "
+                "copy finds (product_id, listing_id, kind_code, condition, brand, shops, sizes, sizes_sure, for_whom, price, unit_price, unit, price_from, asked, asked_in, gone, offer_pct, prices, model_key, rank, rank_pct, cheap_for_kind, "
                 + "seen_on, offer_until, facts, words, gap_gel, gap_pct, gap_reason) from stdin (format binary)", ct);
             async Task WriteAsync<T>(T? value, NpgsqlDbType type)
             {
@@ -152,6 +159,7 @@ internal sealed class FindWriter(AppDbContext db, DateOnly today)
                 await WriteAsync(row.ModelKey, NpgsqlDbType.Text);
                 await WriteAsync(row.Rank, NpgsqlDbType.Smallint);
                 await WriteAsync(row.RankPct, NpgsqlDbType.Numeric);
+                await WriteAsync(row.CheapForKind, NpgsqlDbType.Boolean);
                 await WriteAsync(row.SeenOn, NpgsqlDbType.Date);
                 await WriteAsync(row.OfferUntil, NpgsqlDbType.Date);
                 await WriteAsync(JsonSerializer.Serialize(row.Facts, JsonDefaults.Storage), NpgsqlDbType.Jsonb);

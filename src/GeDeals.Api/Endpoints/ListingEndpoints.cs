@@ -23,7 +23,7 @@ internal static class ListingEndpoints
         api.MapGet("/listings/{id:long}", DetailAsync);
     }
 
-    private static async Task<IResult> SearchAsync([AsParameters] ListingQuery query, AppDbContext db, CancellationToken ct)
+    private static async Task<IResult> SearchAsync([AsParameters] ListingQuery query, AppDbContext db, TimeProvider clock, CancellationToken ct)
     {
         var check = new Validation();
         check.Page(query.Page, query.PageSize);
@@ -90,11 +90,12 @@ internal static class ListingEndpoints
             .Select(g => new { g.Key, Count = g.Count() }).ToDictionaryAsync(g => g.Key, g => g.Count, ct);
         // The same number as of "items", without looking for the copies of every listing again.
         var total = await found.CountAsync(l => l.DuplicateKey == null, ct) + await found.Where(l => l.DuplicateKey != null).Select(l => l.DuplicateKey).Distinct().CountAsync(ct);
+        var (stopped, now) = (await ListingStale.StoppedAsync(db, ct), clock.GetUtcNow());
         return Results.Ok(new PagedDto<ListingSummaryDto>(
-            [.. page.Select(l => l.ToSummaryDto(l.DuplicateKey is null ? 1 : copies.GetValueOrDefault(l.DuplicateKey, 1)))], total, query.Page, query.PageSize));
+            [.. page.Select(l => l.ToSummaryDto(l.DuplicateKey is null ? 1 : copies.GetValueOrDefault(l.DuplicateKey, 1), ListingStale.Since(l, stopped, now)))], total, query.Page, query.PageSize));
     }
 
-    private static async Task<IResult> DetailAsync(long id, AppDbContext db, IAdvisorService advisor, IEvidenceService evidence, CancellationToken ct)
+    private static async Task<IResult> DetailAsync(long id, AppDbContext db, IAdvisorService advisor, IEvidenceService evidence, TimeProvider clock, CancellationToken ct)
     {
         var listings = db.Listings.AsNoTracking().Include(l => l.Group).Include(l => l.Valuation);
         var listing = await listings.SingleOrDefaultAsync(l => l.Id == id, ct);
@@ -105,12 +106,13 @@ internal static class ListingEndpoints
         var market = await db.MarketPrices.AsNoTracking().Where(m => m.GroupId == listing.GroupId).OrderByDescending(m => m.Day).FirstOrDefaultAsync(ct);
         var duplicates = listing.DuplicateKey is null ? []
             : await listings.Where(l => l.DuplicateKey == listing.DuplicateKey && l.Id != id).OrderByDescending(l => l.LastSeen).ToListAsync(ct);
+        var (stopped, now) = (await ListingStale.StoppedAsync(db, ct), clock.GetUtcNow());
         var hasEstimate = listing.SiteEstimateGel is not null || listing.SiteEstimateMinGel is not null || listing.SiteEstimateMaxGel is not null;
         return Results.Ok(new ListingDetailDto(
-            listing.ToSummaryDto(1 + duplicates.Count(l => l.Status == ListingStatus.Active)), listing.Vin, listing.SiteOrderDate, listing.SitePostedDate, listing.RemovedAt,
+            listing.ToSummaryDto(1 + duplicates.Count(l => l.Status == ListingStatus.Active), ListingStale.Since(listing, stopped, now)), listing.Vin, listing.SiteOrderDate, listing.SitePostedDate, listing.RemovedAt,
             hasEstimate ? new SiteEstimateDto(listing.SiteEstimateGel, listing.SiteEstimateMinGel, listing.SiteEstimateMaxGel) : null,
             snapshots, market?.ToDto(), plan,
-            await advisor.GetComparablesAsync(id, ComparablesShown, ct), [.. duplicates.Select(l => l.ToSummaryDto())],
+            await advisor.GetComparablesAsync(id, ComparablesShown, ct), [.. duplicates.Select(l => l.ToSummaryDto(1, ListingStale.Since(l, stopped, now)))],
             await db.ListingVersions.AsNoTracking().Where(v => v.ListingId == id).OrderBy(v => v.SeenAt).ThenBy(v => v.Id)
                 .Select(v => new ListingVersionDto(v.SeenAt, v.Title, v.Category, v.CategoryCode, v.SellerType, v.City, v.AreaM2, v.Attributes)).ToListAsync(ct),
             await evidence.ForListingAsync(id, ct), await evidence.ChecklistAsync(id, null, ct),

@@ -40,11 +40,14 @@ public enum ShopFactCode
     /// <summary>Only in lists, instead of CheaperAt: the other shop does not have the chosen size.</summary>
     CheaperNotInSize,
     OfferEnded,
+    /// <summary>More than 30 times above or below the middle price of its kind (10 times for the price per unit). It may be another thing or a wrong price (docs/PLAN_0.10.md, section 5.2).</summary>
+    FarFromKind,
 }
 
 /// <summary>A reason or a fact. The web app writes the sentence.</summary>
 /// <param name="Shop">Code of another shop.</param>
-public sealed record ShopFact(ShopFactCode Code, decimal? Price = null, decimal? Percent = null, int? Count = null, DateOnly? Day = null, string? Shop = null);
+/// <param name="Unit">The price is for one litre, kilo or piece of the kind: l, kg or piece.</param>
+public sealed record ShopFact(ShopFactCode Code, decimal? Price = null, decimal? Percent = null, int? Count = null, DateOnly? Day = null, string? Shop = null, string? Unit = null);
 
 /// <param name="Name">As the shop writes it.</param>
 /// <param name="InStock">Null: the shop names its sizes and does not say which of them are there.</param>
@@ -55,7 +58,7 @@ public sealed record ShopSettings
 {
     public const int DefaultGoodPricePct = 10;
     /// <summary>In the order of a new customer. Those that are not in <see cref="FirstBlocks"/> are hidden until somebody wants them.</summary>
-    public static readonly string[] AllBlocks = ["myList", "newYear", "ideas", "worthALook", "endsSoon", "secondHand", "toSell", "cheaper", "brief"];
+    public static readonly string[] AllBlocks = ["myList", "newYear", "ideas", "worthALook", "endsSoon", "secondHand", "toSell", "cheaper", "brief", "dataToday"];
     public static readonly string[] FirstBlocks = AllBlocks[..6];
     /// <summary>Each needs a value, so they can stand there several times: the name of a saved search, or the code of a kind.</summary>
     public static readonly string[] BlocksWithValue = ["search", "kind"];

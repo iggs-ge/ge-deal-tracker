@@ -2,6 +2,7 @@ import { useState } from 'react'
 import { api } from '../api/client'
 import { useAction, useCategories, useSettings, useStatus } from '../api/hooks'
 import type { AppSettings, CategoryNodeDto, CategorySiteDto } from '../api/types'
+import { Backups, DataToday } from '../components/DataHealth'
 import { isStopped, SaveLink, useDomain } from '../components/domain'
 import { NumberField, SelectField, Switch, TextField } from '../components/forms'
 import { useToast } from '../components/toast'
@@ -16,7 +17,9 @@ export function DataPage() {
     <>
       <BackLink to="/settings">{t('nav.settings')}</BackLink>
       <Page title={t('nav.data')} lead={t('data.lead')}>
+        <DataToday />
         <Stored />
+        <Backups />
         <WholeMarket />
         <Export />
         <details>
@@ -180,7 +183,7 @@ function Export() {
   )
 }
 
-type SettingKey = Exclude<keyof AppSettings, 'rotationEnabled'>
+type SettingKey = Exclude<keyof AppSettings, 'rotationEnabled' | 'backupCopyFolder'>
 
 /** Limits are the ones the API enforces (docs/TECHNICAL.md section 8). */
 const settingGroups: { title: Key; fields: { key: SettingKey; min: number; max: number; pct?: true }[] }[] = [

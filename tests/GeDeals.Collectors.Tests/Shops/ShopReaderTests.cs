@@ -401,6 +401,7 @@ public class ShopReaderTests(TestDatabase database) : IClassFixture<TestDatabase
         Assert.Contains("/a?page=1", Paths(h));
     }
 
+    /// <summary>Since 0.10 the customer decides, and it is no error (docs/PLAN_0.10.md, section 4.2; more in ShopMoveTests).</summary>
     [Fact]
     public async Task A_web_page_is_no_list_of_rules()
     {
@@ -408,7 +409,7 @@ public class ShopReaderTests(TestDatabase database) : IClassFixture<TestDatabase
         h.Answer = _ => Html("<!doctype html><title>Shop</title>");
         await ReadAllAsync(h);
         Assert.Single(h.Sent);
-        Assert.NotNull((await SourceAsync(h, SourceCodes.Domino)).RobotsFailedAt);
+        Assert.Equal((SiteTrouble.NoRobots, null), (await SourceAsync(h, SourceCodes.Domino)) is var s ? (s.Trouble, s.RobotsFailedAt) : default);
     }
 
     [Fact]
@@ -760,6 +761,20 @@ public class ShopReaderTests(TestDatabase database) : IClassFixture<TestDatabase
         Assert.Contains("/ka/products/proteini", Paths(h));
         Assert.Null((await SourceAsync(h, SourceCodes.Topsport)).BlockedAt);
         Assert.Equal(new ShopNextLook(null, NotAllowed: true), (await TrousersAsync(h)).Look);
+    }
+
+    /// <summary>The site sends the page where robots.txt forbids: that address is not asked, the page counts as not there, and the site goes on.</summary>
+    [Fact]
+    public async Task A_page_of_a_product_sent_where_robots_txt_forbids_stops_nothing()
+    {
+        await using var h = await TrackedAsync(database);
+        Page(h, () => new HttpResponseMessage(HttpStatusCode.Found) { Headers = { Location = new Uri("/search?q=adidas", UriKind.Relative) }, Content = new StringContent("") }, "User-agent: *\nDisallow: /search");
+        await ReadAllAsync(h);
+        Assert.Contains(Trousers, Paths(h));
+        Assert.DoesNotContain(Paths(h), p => p.StartsWith("/search"));
+        Assert.Contains("/ka/products/proteini", Paths(h));
+        Assert.Null((await SourceAsync(h, SourceCodes.Topsport)).BlockedAt);
+        Assert.Equal(new DateOnly(2026, 12, 3), (await TrousersAsync(h)).Look.GoneSince);
     }
 
     [Fact]

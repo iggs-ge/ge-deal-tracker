@@ -32,6 +32,7 @@ import type {
   WarningCode,
 } from '../src/api/types'
 import { createMarket } from './mockMarket'
+import { createHealth, NO_HEALTH } from './mockHealth'
 import { createNiches, createSiteChanges } from './mockNiches'
 import { brief } from './mockBrief'
 import { createResell } from './mockResell'
@@ -278,6 +279,8 @@ function makeListings(scenario: Scenario): ListingSummaryDto[] {
         groupId: spec.id,
         groupName: spec.name,
         valuation: scenario === 'early' ? notEnough : valuation(spec, priceGel, area, spec.category === 'cars' ? CAR_COSTS : null, spec.category === 'cars' ? 1000 : 0),
+        // ss.ge stopped us, and this one was not seen for 6 days.
+        staleSince: sourceCode === 'ssge' && !today && !removed && i === 7 ? ago(6 * DAY).slice(0, 10) : null,
       }
     }),
   )
@@ -355,6 +358,7 @@ const reason = (part: Partial<Reason> & Pick<Reason, 'signal'>): Reason => ({ va
 const settings: AppSettings = {
   sweepPagesPerDay: 20, focusMaxPages: 5, focusStopAfterUnchanged: 15, heartbeatHours: 24, directChecksPerSourcePerDay: 30, directCheckAfterDays: 3, minComparables: 12,
   comparableWindowDays: 30, minHistoryDays: 14, minRemovedForResaleTime: 5, firstOfferPct: 5, suspiciousBelowPct: 30, marginPct: 10, oldAdDays: 90, rotationEnabled: true, liveCheckMaxPages: 10, telegramMaxPerRun: 10,
+  backupCopyFolder: null,
 }
 
 export const problem = (status: number, detail: string, errors?: Record<string, string[]>, code?: string): MockResponse => ({ status, body: { title: 'Problem', status, detail, code, errors } })
@@ -366,7 +370,8 @@ export function createMock(scenario: Scenario) {
   const hasListings = compared || scenario === 'early'
   const historyDays = full ? 120 : 0
   const shops = createShops(scenario)
-  let appSettings = settings
+  // The full data has a second copy on a USB stick that is not in (docs/PLAN_0.10.md, section 8.3).
+  let appSettings: AppSettings = { ...settings, backupCopyFolder: full ? 'F:\\' : null }
   let nextId = 100
 
   const listings = hasListings ? makeListings(scenario) : []
@@ -406,11 +411,12 @@ export function createMock(scenario: Scenario) {
       listingCount: listings.filter((l) => l.sourceCode === code).length, lastRun: runs.find((r) => r.sourceCode === code) ?? null,
       lastSuccessAt: today ? (limited || code === 'nbg' ? ago(8 * 60 * MINUTE) : null) : hasListings ? ago(20 * MINUTE) : null, savedAt: listings.find((l) => l.sourceCode === code && l.savedAt)?.savedAt ?? null, errorsLast24h: hasListings && health === 'error' ? 2 : 0,
       group: code === 'nbg' ? 'other' : 'secondHand', readEveryDays: 1, shopItemCount: 0, notRecognisedCount: 0, roundDays: null, roundDoneOn: null, cutLists: 0,
-      reader: null, own: false, sells: [], siteGoods: null, goods: 0, nextOn: null, needsYou: null, termsUrl: null, firstForMe: false, shopGroup: null, offBecause: null,
+      reader: null, own: false, sells: [], siteGoods: null, goods: 0, nextOn: null, needsYou: null, termsUrl: null, firstForMe: false, shopGroup: null, offBecause: null, troubleSince: null, moved: [], lastSeenOn: null, ...NO_HEALTH,
     }
   })
   sources.unshift(...shops.sources())
   const siteChanges = createSiteChanges(sources)
+  const health = createHealth(scenario, () => sources, () => appSettings, () => shops.priceCount(), () => listings.length)
   const niches = createNiches(scenario, shops.inside)
 
   const rules: RuleDto[] = [
@@ -454,6 +460,7 @@ export function createMock(scenario: Scenario) {
     listingCount: listings.length, activeListingCount: listings.filter((l) => l.status === 'active').length, snapshotCount: listings.length * 3, runningJob: scenario === 'running' ? 'livecheck:1' : compared ? null : 'focus:1', queuedJobs: 0,
     usdRate: USD, usdRateValidFrom: dayAgo(0), telegramConnected: false, blockedSources: sources.filter((s) => s.blockedAt).map((s) => s.code),
     lastNewListingAt: today ? ago(8 * 60 * MINUTE) : hasListings ? ago(14 * MINUTE) : null, newDealCount: deals.filter((d) => d.status === 'new').length, databaseBytes: 10_200_000, lastBackupAt: hasListings ? ago(9 * 60 * MINUTE) : null, extensionFolder: 'C:\\ge-deal-tracker\\extension', readsSites: true, newShopFindCount: shops.newFinds(), shopPriceCount: shops.priceCount(),
+    ...health.status(),
   })
 
   let deals: DealDto[] = !full
@@ -567,7 +574,7 @@ export function createMock(scenario: Scenario) {
     const ok = (value: unknown): MockResponse => (value == null ? problem(404, 'Not found') : { status: 200, body: value })
 
     if (method === 'GET' && resource === 'brief') return ok(brief(scenario, query.get('period') === 'week' ? 'week' : 'day'))
-    const answer = siteChanges.handle(method, resource, id, action, part, body) ?? resell.budget(method, pathname.slice('/api'.length), query, body) ?? niches.handle(method, resource, id, action, part, query, body) ?? shops.handle(method, pathname.slice('/api'.length), query, body) ?? resell.handle(method, resource, id, action, part, query, body) ?? market.handle(method, resource, id, action, query, body)
+    const answer = health.handle(method, pathname.slice('/api'.length)) ?? siteChanges.handle(method, resource, id, action, part, body) ?? resell.budget(method, pathname.slice('/api'.length), query, body) ?? niches.handle(method, resource, id, action, part, query, body) ?? shops.handle(method, pathname.slice('/api'.length), query, body) ?? resell.handle(method, resource, id, action, part, query, body) ?? market.handle(method, resource, id, action, query, body)
     if (answer) return answer
 
     if (method === 'GET') {

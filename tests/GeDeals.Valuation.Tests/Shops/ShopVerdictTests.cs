@@ -242,6 +242,8 @@ public class ShopVerdictTests
         Assert.Equal(ShopVerdict.CheckFirst, Verdicts(0, Coded("a", 50, 150), Coded("b", 100, null))[0]); // it was never sold at the price of the other one
         Assert.Equal(ShopVerdict.CheckFirst, Verdicts(0, Coded("a", 50, null), Coded("b", 100, null))[0]);
         Assert.Equal(ShopVerdict.CheckFirst, Verdicts(0, Coded("a", 50, 105, null), Coded("b", 100, null, null))[0]);
+        // An old price more than 5 times this one is not believed (docs/PLAN_0.10.md, section 5.2), so it answers nothing.
+        Assert.Equal(ShopVerdict.CheckFirst, Verdicts(0, Coded("a", 10, 60), Coded("b", 60, null))[0]);
     }
 
     [Fact]
@@ -338,5 +340,87 @@ public class ShopVerdictTests
         Assert.True(Has(At(20, 7), ShopFactCode.SawFall));
         Assert.False(Has(At(20, 8), ShopFactCode.SawFall));
         Assert.False(Has(At(60, 2), ShopFactCode.SawFall));
+    }
+
+    // ---- far from its kind (docs/PLAN_0.10.md, section 5.2) ----
+
+    private ShopOffer Priced(decimal price, string shop = "a", decimal? unitPrice = null, string? unit = null)
+    {
+        var offer = Offer(shop, Period(price, 0, 0));
+        (offer.Item.UnitPrice, offer.Item.Unit) = (unitPrice, unit);
+        return offer;
+    }
+
+    private static ShopJudgement Far(KindMiddle? middle, KindMiddle? pieces, ShopOffer offer) => ShopVerdicts.Judge([offer], First, 10, middle, pieces)[offer.Item.Id];
+
+    /// <summary>100 times, not 30: at 30 and at 50 times too many real goods were flagged on real data (docs/TECHNICAL_SHOPS.md, section 28).</summary>
+    [Fact]
+    public void A_piece_price_100_times_from_the_middle_of_its_kind_is_a_question()
+    {
+        var laptops = new KindMiddle(2412, "piece", 40);
+        var dear = Far(null, laptops, Priced(883_530));
+        Assert.Equal((ShopVerdict.CheckFirst, ShopVerdicts.QuestionRank), (dear.Verdict, dear.Rank));
+        Assert.Contains(dear.Facts, f => f is { Code: ShopFactCode.FarFromKind, Price: 2412, Count: 40, Unit: null });
+        Assert.Equal(ShopVerdict.CheckFirst, Far(null, laptops, Priced(24)).Verdict); // below 24.12
+        Assert.Equal(ShopVerdict.TooEarly, Far(null, laptops, Priced(24.12m)).Verdict);
+        Assert.Equal(ShopVerdict.TooEarly, Far(null, laptops, Priced(80)).Verdict);
+        Assert.Equal(ShopVerdict.TooEarly, Far(null, laptops, Priced(241_200)).Verdict);
+        Assert.Equal(ShopVerdict.CheckFirst, Far(null, laptops, Priced(241_201)).Verdict);
+        Assert.Equal(ShopVerdict.TooEarly, Far(null, laptops with { Count = 29 }, Priced(883_530)).Verdict);
+    }
+
+    /// <summary>The unit band was dropped: on real data its cheap side was nearly all real goods, plain flour and shampoo (docs/TECHNICAL_SHOPS.md, section 28).</summary>
+    [Fact]
+    public void A_unit_price_far_from_the_middle_of_its_kind_is_no_question()
+    {
+        var milk = new KindMiddle(5.75m, "l", 25);
+        foreach (var perLitre in new[] { 0.05m, 575m })
+            Assert.False(Has(Far(milk, null, Priced(perLitre, unitPrice: perLitre, unit: "l")), ShopFactCode.FarFromKind), perLitre.ToString());
+    }
+
+    /// <summary>It is never the cheapest, and another shop is not compared with it.</summary>
+    [Fact]
+    public void A_far_price_is_no_reference_for_another_shop()
+    {
+        var laptops = new KindMiddle(2412, "piece", 40);
+        var (far, other) = (Priced(20, "a"), Priced(2400, "b"));
+        var judged = ShopVerdicts.Judge([far, other], First, 10, null, laptops);
+        Assert.False(Has(judged[far.Item.Id], ShopFactCode.CheapestOf));
+        Assert.False(Has(judged[other.Item.Id], ShopFactCode.CheaperAt));
+        Assert.NotEqual(ShopVerdict.CheaperElsewhere, judged[other.Item.Id].Verdict);
+    }
+
+    /// <summary>The customer looked and said it is right.</summary>
+    [Fact]
+    public void A_far_price_that_the_customer_called_right_is_no_question()
+    {
+        var offer = Priced(883_530);
+        (offer.Item.CheckedPrice, offer.Item.LeftOut) = (883_530, false);
+        Assert.NotEqual(ShopVerdict.CheckFirst, Far(null, new(2412, "piece", 40), offer).Verdict);
+    }
+
+    [Fact]
+    public void An_old_price_of_the_shop_more_than_5_times_this_one_is_not_said()
+    {
+        ShopOffer Says(decimal price, decimal old)
+        {
+            var offer = Priced(price);
+            offer.Item.OldPrice = old;
+            return offer;
+        }
+        Assert.False(Has(Judge(0, Says(179, 899))[0], ShopFactCode.ShopSays));
+        Assert.True(Has(Judge(0, Says(110, 549))[0], ShopFactCode.ShopSays));
+
+        // Nor was a sale on when we began.
+        ShopOffer Reduced(decimal price, decimal old)
+        {
+            var period = Period(price, 0, 0, reduced: true);
+            period.OldPrice = old;
+            var offer = Offer("a", period);
+            offer.Item.OldPrice = old;
+            return offer;
+        }
+        Assert.False(Has(Judge(0, Reduced(179, 899))[0], ShopFactCode.AlreadyReduced));
+        Assert.True(Has(Judge(0, Reduced(110, 549))[0], ShopFactCode.AlreadyReduced));
     }
 }

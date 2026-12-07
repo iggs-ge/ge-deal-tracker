@@ -14,11 +14,11 @@ export interface Call {
 }
 
 /** They are sent with a body, but only ask something. */
-const QUESTIONS = /\/(products\/view|shops\/targets\/preview|resell\/calculate|live-checks\/estimate|listings\/\d+\/plan)$/
+const QUESTIONS = /\/(products\/view|shops\/updates\/estimate|shops\/targets\/preview|resell\/calculate|live-checks\/estimate|listings\/\d+\/plan)$/
 
 /**
  * The real app at an address, with the mock behind fetch. Returns the calls that changed something.
- * "adapt" changes an answer of the mock before the app gets it.
+ * "adapt" changes an answer of the mock before the app gets it. "client" can read an answer again at once, without waiting for its time.
  */
 export function renderApp(path: string, scenario: Scenario = 'full', adapt: (url: string, answer: unknown) => void = () => {}) {
   const mock = createMock(scenario)
@@ -42,5 +42,5 @@ export function renderApp(path: string, scenario: Scenario = 'full', adapt: (url
       </ToastProvider>
     </QueryClientProvider>,
   )
-  return { changes, unmount }
+  return { changes, unmount, client }
 }

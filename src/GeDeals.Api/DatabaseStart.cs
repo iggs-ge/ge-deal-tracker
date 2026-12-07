@@ -1,4 +1,5 @@
 using GeDeals.Api.Worker;
+using GeDeals.Core.Config;
 using GeDeals.Core.Contracts;
 using GeDeals.Core.Data;
 using GeDeals.Core.Shops;
@@ -11,6 +12,13 @@ internal static class DatabaseStart
 {
     public static async Task RunAsync(IServiceProvider services, ILogger logger)
     {
+        // Before any connection, dump, migration or repair: a copy on another port must never change ge_deals (docs/PLAN_0.10.md, section 8.4).
+        var configuration = services.GetRequiredService<IConfiguration>();
+        if (AppHost.Refusal(AppHost.ConnectionString(configuration), AppHost.Port(configuration)) is { } refusal)
+        {
+            logger.LogCritical("{Refusal}", refusal);
+            throw new InvalidOperationException(refusal);
+        }
         await using var scope = services.CreateAsyncScope();
         var db = scope.ServiceProvider.GetRequiredService<AppDbContext>();
         var clock = scope.ServiceProvider.GetRequiredService<TimeProvider>();
@@ -25,6 +33,19 @@ internal static class DatabaseStart
         if (await new ShopRepair(db).RunAsync(default) is { } repaired)
             logger.LogInformation("Goods of shops after the update: {Kinds} kinds, {Sizes} sizes, {Brands} brands and {Barcodes} barcodes corrected, {Joined} products joined",
                 repaired.Kinds, repaired.Sizes, repaired.Brands, repaired.Barcodes, repaired.Joined);
+        if (await new ShopRepair010(db).RunAsync(clock.GetUtcNow(), default) is { } right)
+        {
+            logger.LogInformation("{Repair}", right.Text);
+            if (right.ProductIds.Count > 0)
+                try
+                {
+                    await scope.ServiceProvider.GetRequiredService<IShopPriceService>().RecalculateAsync(right.ProductIds, default);
+                }
+                catch (Exception e)
+                {
+                    logger.LogError(e, "The repaired goods could not be judged again. The next reading of their sites does it");
+                }
+        }
 
         // After an update the listings have no advice. The worker can be switched off, so it is not left to it.
         if (await db.Listings.AnyAsync() && !await db.ListingValuations.AnyAsync())

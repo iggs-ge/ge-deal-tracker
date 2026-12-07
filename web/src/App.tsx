@@ -7,6 +7,7 @@ import { Icon, type IconName } from './components/icons'
 import { Preferences } from './components/Preferences'
 import { ShopSearch } from './components/SearchForm'
 import { ButtonLink, EmptyState, linkClass, Page, Tag, useErrorText } from './components/ui'
+import { UpdatesBadge } from './components/UpdateNow'
 import { useI18n, type Key } from './i18n'
 import { AddPricePage } from './pages/AddPricePage'
 import { AddShopPage } from './pages/AddShopPage'
@@ -202,6 +203,7 @@ function Shell() {
                   </Link>
                 </>
               )}
+              <UpdatesBadge />
               <NewFindsLink />
             </span>
           </div>

@@ -1,0 +1,9 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!-- Not in GeDeals.sln: a tool to measure ShopKinds on an export of real goods (docs/TECHNICAL_SHOPS.md, section 28.3). -->
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\..\src\GeDeals.Core\GeDeals.Core.csproj" />
+  </ItemGroup>
+</Project>

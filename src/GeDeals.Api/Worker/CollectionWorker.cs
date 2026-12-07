@@ -1,3 +1,5 @@
+using GeDeals.Core.Config;
+
 namespace GeDeals.Api.Worker;
 
 /// <summary>Runs due jobs one after another for as long as the app is open.</summary>
@@ -13,9 +15,10 @@ internal sealed class CollectionWorker(
         await using (lifetime.ApplicationStarted.Register(started.SetResult))
             await started.Task.WaitAsync(ct);
 
-        queue.ReadsSites = configuration.GetValue("Worker:Enabled", true);
+        // A copy beside the real app reads no site unless told to: its own budgets would double the requests to every site.
+        queue.ReadsSites = configuration.GetValue("Worker:Enabled", !AppHost.IsCopy(configuration));
         if (!queue.ReadsSites)
-            logger.LogWarning("Reading is switched off (Worker:Enabled): no site is called");
+            logger.LogWarning("Reading is switched off (Worker:Enabled, off by default for a copy on another port): no site is called");
         var cleaned = false;
         while (!ct.IsCancellationRequested)
         {

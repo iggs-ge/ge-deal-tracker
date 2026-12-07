@@ -2,7 +2,7 @@ import { useState } from 'react'
 import { Link, useNavigate, useParams } from 'react-router'
 import { api } from '../api/client'
 import { useAction, useShopProduct, useShops } from '../api/hooks'
-import type { ShopCondition, ShopFact, ShopPlace, ShopPriceDto, ShopProductDto, ShopVariantDto } from '../api/types'
+import type { ShopCondition, ShopFact, ShopPlace, ShopPriceDto, ShopProductDto, ShopVariantDto, UpdateDto } from '../api/types'
 import { Meta } from '../components/domain'
 import { LazyShopHistory } from '../components/LazyChart'
 import { Answers, PlanButton } from '../components/Resell'
@@ -10,6 +10,7 @@ import { ConditionNote, factsOf, ShopFacts, ShopLines, ShopLink, ShopVerdictTag,
 import { KindPicker } from '../components/ShopKinds'
 import { TellMeButton, TrackButton } from '../components/TellMeDialog'
 import { useToast } from '../components/toast'
+import { ItemUpdate, UpdateButton, useAskedUpdate } from '../components/UpdateNow'
 import { ActionError, BackLink, Button, ButtonLink, Card, linkClass, Loaded, Notice, Page, RowList, Section } from '../components/ui'
 import { useI18n } from '../i18n'
 import { today } from '../lib/format'
@@ -26,6 +27,7 @@ function Product({ product }: { product: ShopProductDto }) {
   const { t, f } = useI18n()
   const words = useShopWords()
   const { cheapest } = product
+  const { update, onAsked } = useAskedUpdate((x) => x.scope === 'product' && x.productId === product.id)
   // Without a current price the newest old one is shown, and said to be old.
   const price = cheapest ?? product.prices[0]
   const details: [string, string | null][] = [
@@ -62,6 +64,7 @@ function Product({ product }: { product: ShopProductDto }) {
                 <TrackButton productId={product.id} name={product.name} price={price.price} withWords />
                 {product.targetId === null && <TellMeButton about={{ productId: product.id }} kind="secondary" />}
                 <ButtonLink to={`/shops/add?product=${product.id}`}>{t('typed.another')}</ButtonLink>
+                <UpdateButton input={{ scope: 'product', productId: product.id, find: null, source: null, kind: null, tomorrow: false }} name={product.name} onAsked={onAsked} />
               </div>
             </div>
           )}
@@ -69,11 +72,11 @@ function Product({ product }: { product: ShopProductDto }) {
         </Card>
 
         {product.prices.length > 0 && (
-          <Section title={t('product.where')} hint={t('prices.branch')}>
+          <Section title={t('product.where')} hint={product.joinedByTitles ? `${t('prices.branch')} ${t('product.joinedByTitles')}` : t('prices.branch')}>
             <RowList>
               {product.prices.map((x) => (
                 <li key={x.itemId}>
-                  <Where price={x} cheapest={cheapest} condition={product.condition} onlyPriceOf={product.prices.length === 1 && x.otherSites.length === 0 ? product.kind : null} />
+                  <Where price={x} cheapest={cheapest} condition={product.condition} title={product.title} onlyPriceOf={product.prices.length === 1 && x.otherSites.length === 0 ? product.kind : null} update={update} />
                 </li>
               ))}
             </RowList>
@@ -82,7 +85,10 @@ function Product({ product }: { product: ShopProductDto }) {
 
         <Section title={t('shopHistory.title')} hint={unlike(product.history, price?.priceFor ?? 'piece') > 0 ? `${t('shopHistory.hint')} ${t('shopHistory.unlike')}` : t('shopHistory.hint')}>
           <Card>
-            <LazyShopHistory title={t('shopHistory.title')} history={product.history} priceFor={price?.priceFor ?? 'piece'} />
+            <SoldOut product={product} />
+            {(product.history.length > 0 || product.soldOutSince === null) && (
+              <LazyShopHistory title={t('shopHistory.title')} history={product.history} priceFor={price?.priceFor ?? 'piece'} />
+            )}
           </Card>
         </Section>
 
@@ -115,6 +121,18 @@ function Product({ product }: { product: ShopProductDto }) {
   )
 }
 
+/**
+ * A sold-out item has no price period on purpose, so its history can be empty. Sold out when we first saw it says nothing about a sale
+ * (docs/PLAN_0.10.md, section 5.3).
+ */
+function SoldOut({ product }: { product: ShopProductDto }) {
+  const { t, f } = useI18n()
+  const soldOut = product.prices.find((x) => x.state === 'soldOut')
+  if (product.soldOutSince === null || !soldOut) return null
+  const values = { shop: soldOut.shopName, day: f.dayMonth(product.soldOutSince), price: f.price(soldOut.price) }
+  return <p className="p-5 text-muted">{t(product.soldOutWhenFirstSeen ? 'shop.soldOutFirstSeen' : 'shop.soldOutSince', values)}</p>
+}
+
 const VOICES: Voice[] = ['saw', 'others', 'says']
 /** Another shop asks less, and somebody must look. It stands at the top, so it is not said again below. */
 const isDoubt = (x: ShopFact) => x.code === 'doubtfulOther'
@@ -133,7 +151,7 @@ function Answer({ price, shopCount }: { price: ShopPriceDto; shopCount: number }
     question: '',
     saw: t(isRead ? 'voice.saw.nothing' : 'voice.saw.notRead'),
     others: t(shopCount <= 1 ? 'voice.others.nothing' : question.length > 0 ? 'voice.others.question' : 'voice.others.same'),
-    says: t('voice.says.nothing'),
+    says: t(price.oldNotShown ? 'shop.oldNotShown' : 'voice.says.nothing'),
   }
   return (
     <section aria-labelledby="answer" className="space-y-3 border-t border-line pt-5">
@@ -191,7 +209,8 @@ function TakeBack({ itemId }: { itemId: number }) {
  * One shop. All places that name a price of it stand together.
  * onlyPriceOf: the kind of a product without any other price. Such a product is deleted together with its price.
  */
-function Where({ price, cheapest, condition, onlyPriceOf }: { price: ShopPriceDto; cheapest: ShopPriceDto | null; condition: ShopCondition; onlyPriceOf: string | null }) {
+/** @param title Of the product: a shop whose own title is another one says it (docs/PLAN_0.10.md, section 9.3). */
+function Where({ price, cheapest, condition, title, onlyPriceOf, update }: { price: ShopPriceDto; cheapest: ShopPriceDto | null; condition: ShopCondition; title: string; onlyPriceOf: string | null; update: UpdateDto | null }) {
   const { t, f } = useI18n()
   const words = useShopWords()
   const sizes = price.sizes.filter((s) => s.inStock).map((s) => s.name)
@@ -200,6 +219,8 @@ function Where({ price, cheapest, condition, onlyPriceOf }: { price: ShopPriceDt
     <div className={`grid grid-cols-[minmax(0,1fr)_auto] gap-x-5 px-4 py-3.5 sm:px-5 ${price.current ? '' : 'text-muted'}`}>
       <div className="min-w-0 space-y-0.5">
         <ShopFacts price={price} link />
+        {price.title && price.title !== title && price.place !== 'typed' && <p className="text-sm text-muted break-words">{t('product.shopTitle', { title: price.title })}</p>}
+        <ItemUpdate update={update} itemId={price.itemId} price={price.price} seenAt={price.seenAt} />
         {price.itemId !== cheapest?.itemId && (
           <p className="flex flex-wrap items-center gap-x-3 text-sm">
             <ShopVerdictTag price={price} />

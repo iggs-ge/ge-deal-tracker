@@ -98,12 +98,16 @@ public sealed record FindFactDto(string Code, string Name, string Value, string 
 /// <param name="Asked">In the money of the shop, when that is not lari.</param>
 /// <param name="StockCount">Pieces, when the shop says it.</param>
 /// <param name="Condition">Of this price. Different conditions are never compared.</param>
+/// <param name="OldNotShown">The shop names an old price that is more than 5 times this one, so it is not shown and is no discount.</param>
+/// <param name="SeenAt">When we last saw it on its page: the age of the price ("seen 3 minutes ago"). Null: not known.</param>
+/// <param name="Title">The shop's own title of this price (docs/PLAN_0.10.md, section 9.3). Null on lines that are no prices of a shop.</param>
 public sealed record ShopPriceDto(
     long ItemId, string ShopCode, string ShopName, bool PrivateUse, decimal Price, PriceFor PriceFor, decimal? UnitPrice, string? Unit, bool CheckSize,
     decimal? ShopSaysOld, decimal? EarlierOnPricechek, DateOnly? OfferFrom, DateOnly? OfferUntil, DateOnly SeenOn, DateOnly? SavedOn,
     bool Current, ShopState State, ShopPlace Place, ShopStock Stock, IReadOnlyList<ShopItemSize> Sizes, ShopVerdict? Verdict, IReadOnlyList<ShopFact> Facts,
     string? Url, ShopLinkTo LinkTo, DateOnly? GoneOn, ShopAnswer? Answer, IReadOnlyList<ShopOtherSiteDto> OtherSites,
-    bool PriceFrom = false, decimal? Asked = null, string? AskedIn = null, int? StockCount = null, ShopCondition Condition = ShopCondition.New);
+    bool PriceFrom = false, decimal? Asked = null, string? AskedIn = null, int? StockCount = null, ShopCondition Condition = ShopCondition.New, bool OldNotShown = false, DateTimeOffset? SeenAt = null,
+    string? Title = null);
 
 /// <summary>Right: I looked, it is right. Other: it is something else.</summary>
 public enum ShopAnswer { Right, Other, Undo }
@@ -132,6 +136,9 @@ public sealed record ShopCutDto(string Shop, int PagesRead, int? Total);
 /// <param name="Averages">Of the whole country, in the unit of this product. Only to compare.</param>
 /// <param name="KindChosen">The customer said the kind.</param>
 /// <param name="PerhapsSame">Other products with the same brand, model and facts that cost more than twice as much or less than half. The customer says whether they are the same.</param>
+/// <param name="SoldOutSince">No shop has a price now, and the first one of <paramref name="Prices"/> that is sold out is so since this day (docs/PLAN_0.10.md, section 5.3).</param>
+/// <param name="SoldOutWhenFirstSeen">It was never in stock when we looked: <paramref name="SoldOutSince"/> is the day we first saw it, and says nothing about a sale.</param>
+/// <param name="JoinedByTitles">Shops of it were joined by their titles (by the owner in "Same product?", or by facts and names), not by a barcode or maker code. The Careful budget does not count those (docs/PLAN_0.10.md, section 9.3).</param>
 public sealed record ShopProductDto(
     long Id, string Name, string Title, bool OwnWords, string Kind, string KindName, string? Brand, string? ModelCode, string? Colour, string? Detail, string? Barcode,
     decimal? SizeAmount, string? SizeUnit, ShopAudience? ForWhom,
@@ -139,7 +146,8 @@ public sealed record ShopProductDto(
     ShopResellDto? Resell, ShopResellState ResellState, ShopStoreDto? Store, ShopStoreState StoreState,
     IReadOnlyList<ShopVariantDto> Colours, IReadOnlyList<ShopVariantDto> OtherSizes, int? TargetId, bool PrivateUse,
     IReadOnlyList<ShopUsedDto> Used, IReadOnlyList<ShopAverageDto> Averages,
-    ShopCondition Condition, IReadOnlyList<FindFactDto> Facts, bool KindChosen, IReadOnlyList<ShopLineDto> PerhapsSame);
+    ShopCondition Condition, IReadOnlyList<FindFactDto> Facts, bool KindChosen, IReadOnlyList<ShopLineDto> PerhapsSame,
+    DateOnly? SoldOutSince, bool SoldOutWhenFirstSeen, bool JoinedByTitles = false);
 
 /// <param name="Title">With the grade of the shop: "Apple iPhone 15 128 GB, used, grade A".</param>
 public sealed record ShopUsedDto(long ProductId, string Title, decimal Price, string Shop, DateOnly SeenOn);

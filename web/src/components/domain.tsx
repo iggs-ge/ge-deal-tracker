@@ -392,7 +392,7 @@ export function Offer({
             listing.sitePostedDate ? t('listing.onlineSince', { date: f.date(listing.sitePostedDate) }) : t('listing.firstSeen', { when: f.relative(listing.firstSeen) }),
             (listing.savedAt || oldSight) && (
               <span key="seen" className={oldSight ? 'text-warn' : ''}>
-                {listing.savedAt ? t('listing.saved', { when: f.dateTime(listing.savedAt) }) : t('listing.lastSeen', { date: f.date(listing.lastSeen) })}
+                {listing.savedAt ? t('listing.saved', { when: f.dateTime(listing.savedAt) }) : listing.staleSince ? t('listing.stale', { day: f.dayMonth(listing.staleSince), site: domain.sourceName(listing.sourceCode) }) : t('listing.lastSeen', { date: f.date(listing.lastSeen) })}
               </span>
             ),
             listing.promoted && t('listing.promoted'),
@@ -513,9 +513,9 @@ export function Pager({ page, pageSize, total, onPage }: { page: number; pageSiz
 /** A compact table on a surface; scrolls sideways on narrow screens instead of breaking the page. */
 export function Table({ caption, head, rows }: { caption: string; head: string[]; rows: { key: string; cells: ReactNode[] }[] }) {
   return (
-    // Focusable, so that the keyboard can scroll it too.
+    // Focusable, so that the keyboard can scroll it too. Relative: text only for screen readers (sr-only) is placed in it, else it widens the whole page.
     // eslint-disable-next-line jsx-a11y/no-noninteractive-tabindex
-    <div role="region" aria-label={caption} tabIndex={0} className="overflow-x-auto">
+    <div role="region" aria-label={caption} tabIndex={0} className="relative overflow-x-auto">
       <table className="w-full text-left text-sm">
         <caption className="sr-only">{caption}</caption>
         <thead>

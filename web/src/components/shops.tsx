@@ -18,7 +18,7 @@ import { ExternalLink, linkClass, Notice, RowList, Tag, type Tone } from './ui'
 export type Voice = 'question' | 'saw' | 'others' | 'says'
 
 const VOICES: Record<ShopFactCode, Voice> = {
-  checkShop: 'question', checkUsual: 'question', checkEarlier: 'question',
+  checkShop: 'question', checkUsual: 'question', checkEarlier: 'question', farFromKind: 'question',
   belowUsual: 'saw', usual: 'saw', lowestSeen: 'saw', sawFall: 'saw', raisedBefore: 'saw', sinceDay: 'saw', alreadyReduced: 'saw', offerEnded: 'saw',
   cheaperAt: 'others', cheaperNotInSize: 'others', belowShops: 'others', cheapestOf: 'others', unitBelowKind: 'others', doubtfulOther: 'others',
   earlierOnPricechek: 'others', shopSays: 'says',
@@ -30,7 +30,7 @@ export const factsOf = (price: ShopPriceDto, voice: Voice) => price.facts.filter
  * Worth a line in a list. "It was already reduced" would stand in all of them. A lower price that is a question comes first: it is in no other
  * line and in no order.
  */
-const IN_LISTS: ShopFactCode[] = ['checkShop', 'checkUsual', 'checkEarlier', 'doubtfulOther', 'cheaperAt', 'cheaperNotInSize', 'belowUsual', 'belowShops', 'lowestSeen', 'sawFall', 'raisedBefore', 'earlierOnPricechek', 'cheapestOf', 'unitBelowKind', 'offerEnded']
+const IN_LISTS: ShopFactCode[] = ['farFromKind', 'checkShop', 'checkUsual', 'checkEarlier', 'doubtfulOther', 'cheaperAt', 'cheaperNotInSize', 'belowUsual', 'belowShops', 'lowestSeen', 'sawFall', 'raisedBefore', 'earlierOnPricechek', 'cheapestOf', 'unitBelowKind', 'offerEnded']
 const FACTS_IN_LISTS = 2
 
 type Titled = Pick<ShopLineDto, 'name' | 'ownWords'> & { title: string | null }
@@ -46,6 +46,18 @@ export function useShopWords() {
     return days <= 0 ? t('shop.today') : days === 1 ? t('shop.yesterday') : t('shop.daysAgo', { n: days })
   }
 
+  /** "3 minutes ago", "today at 01:12", "yesterday", "5 days ago". The time only where the app read the price itself. */
+  const age = (price: Pick<ShopPriceDto, 'seenOn' | 'seenAt'>, now = Date.now()) => {
+    if (price.seenAt !== null && daysSince(price.seenOn) <= 0) {
+      const at = Date.parse(price.seenAt)
+      const minutes = Math.floor((now - at) / 60_000)
+      if (minutes < 1) return t('shop.justNow')
+      if (minutes < 60) return t('shop.minutesAgo', { n: minutes })
+      return t('shop.todayAt', { time: f.time(at) })
+    }
+    return seen(price.seenOn)
+  }
+
   return {
     shopName,
     /** Below a name that is made of facts, when it says more. Walnuts and tomatoes are both "Fruit and vegetables". */
@@ -53,6 +65,7 @@ export function useShopWords() {
     /** "litre" */
     per,
     seen,
+    age,
     unitPrice: (price: number, unit: string | null) => t('shop.perUnit', { price: f.price(price), unit: per(unit) }),
     /** "for 1 m²". Nothing for one piece. */
     priceFor: (price: Pick<ShopPriceDto, 'priceFor'>) => (price.priceFor === 'piece' ? '' : t(`priceFor.short.${price.priceFor}`)),
@@ -65,9 +78,9 @@ export function useShopWords() {
         n: x.count ?? 0,
         day: x.day === null ? '' : f.dayMonth(x.day),
         shop: x.shop === null ? '' : shopName(x.shop),
-        unit: per(price.unit),
+        unit: per(x.unit ?? price.unit),
       }
-      return t(x.code === 'sinceDay' && price.verdict === 'tooEarly' ? 'fact.knownSince' : `fact.${x.code}`, values)
+      return t(x.code === 'sinceDay' && price.verdict === 'tooEarly' ? 'fact.knownSince' : x.code === 'farFromKind' && x.unit ? 'fact.farFromKindUnit' : `fact.${x.code}`, values)
     },
   }
 }
@@ -101,12 +114,20 @@ const languageOf = (title: string) => (/[ა-ჿ]/.test(title) ? 'ka' : undefine
 
 /** Only what the shop says. Never in red, never crossed out. */
 export function ShopSays({ price }: { price: ShopPriceDto }) {
+  const { t } = useI18n()
   const words = useShopWords()
-  return factsOf(price, 'says').map((x) => (
-    <p key={x.code} className="text-sm text-muted">
-      {words.fact(x, price)}
-    </p>
-  ))
+  return [
+    ...factsOf(price, 'says').map((x) => (
+      <p key={x.code} className="text-sm text-muted">
+        {words.fact(x, price)}
+      </p>
+    )),
+    price.oldNotShown && (
+      <p key="oldNotShown" className="text-sm text-muted">
+        {t('shop.oldNotShown')}
+      </p>
+    ),
+  ]
 }
 
 /** It says where it leads. */
@@ -136,7 +157,7 @@ export function ShopFacts({ price, link = false }: { price: ShopPriceDto; link?:
         </span>,
         price.place !== 'chainOffer' && words.place(price),
         price.offerUntil && price.state !== 'ended' && t('shop.until', { day: f.dayMonth(price.offerUntil) }),
-        !price.savedOn && t('shop.seen', { when: words.seen(price.seenOn) }),
+        !price.savedOn && t('shop.seen', { when: words.age(price) }),
         price.stock === 'low' && price.current && t('shop.low'),
         price.privateUse && t('shop.privateUse'),
         // A whole sentence, so it stands last.

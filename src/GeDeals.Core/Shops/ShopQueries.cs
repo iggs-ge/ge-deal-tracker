@@ -17,6 +17,18 @@ public static class ShopQueries
         return i => i.VariantOf != i.ExternalId && i.Stock != ShopStock.SoldOut && i.GoneOn == null && i.SeenOn >= since && (i.OfferUntil == null || i.OfferUntil >= today);
     }
 
+    /// <summary>Not <see cref="ShopItem.IsTwin"/>.</summary>
+    public static readonly Expression<Func<ShopItem, bool>> NoTwin = i => !i.LeftOut || i.CheckedPrice != null;
+
+    /// <summary>An old price of the shop that is more than so many times the price is not shown and is no discount (docs/PLAN_0.10.md, section 5.2).</summary>
+    public const int MostOldTimes = 5;
+
+    /// <summary>What the shop says that it was, when that can be believed.</summary>
+    public static decimal? BelievableOld(decimal price, decimal? old) => old is { } said && said <= MostOldTimes * price ? said : null;
+
+    /// <summary>The shop names an old price that is not believed, so it is not shown.</summary>
+    public static bool OldNotBelieved(decimal price, decimal? old) => old is not null && BelievableOld(price, old) is null;
+
     /// <summary>The same question with its reason.</summary>
     public static ShopState StateOf(ShopStock stock, DateOnly seenOn, DateOnly? offerUntil, DateOnly? goneOn, DateOnly today) =>
         stock == ShopStock.SoldOut ? ShopState.SoldOut

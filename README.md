@@ -6,9 +6,11 @@ The app runs on this PC only, at http://127.0.0.1:5080. Other devices cannot ope
 
 **New here? Read [docs/OVERVIEW.md](docs/OVERVIEW.md) first (4 minutes).**
 
+To understand the whole thing (product, business, system design, technical flow), read [the guide](docs/guide/README.md).
+
 ## Run
 
-**Version 0.8 runs since 2026-12-05.** Version 0.9 is built in this folder, but it is not running: the owner decides when, then the [upgrade to 0.9](docs/HANDOFF.md#upgrade-to-09) ([way back](docs/HANDOFF.md#way-back-to-08)). **`start.ps1` builds this folder, so it starts 0.9 and upgrades the database.** Until the upgrade, start 0.8 [like this](docs/HANDOFF.md#start-08-again-before-the-upgrade).
+**Version 0.10 runs since 2026-12-07** ([way back to 0.9](docs/HANDOFF.md#way-back-to-09)).
 
 In PowerShell, in this folder:
 
@@ -28,6 +30,8 @@ powershell -ExecutionPolicy Bypass -File scripts\stop.ps1 -KeepDatabase # stop o
 **Shops (0.7):** ten sites are read every day, 2 to 40 pages each, with at least 5 seconds between two pages. A full round takes 1 to 6 days: ekalata.gov.ge (offers of supermarkets), 2nabiji.ge, europroduct.ge, online.zgapari.ge, dressup.ge, topsport.ge, domino.com.ge, gorgia.ge, biblusi.ge and pricechek.ge. The app reads `robots.txt` first and stops when a site forbids or refuses it. Other shops forbid programs. For them, and for markets and pharmacies, use "Add a price yourself". Which sites and why: [docs/research/shops.md](docs/research/shops.md).
 
 **Shops (0.8):** also breezy.ge, babyhouse.ge and Geostat, and 252 more shop sites from `src/GeDeals.Core/Shops/shop-sites.json`, 217 of them on, 8 read side by side. alta.ge refused and starts stopped. 23 sites stay off until you have read their rules, 11 Shopify shops and one for adults until you switch them on: [decisions](docs/HANDOFF.md#decide-before-the-upgrade). Which sites and why: [docs/research/market.md](docs/research/market.md).
+
+**Shops (0.10):** a list that moved on its own site is read at its new address. A site whose robots.txt is a web page waits until you answer "Read it without a robots.txt?" after reading its rules. "Update now" reads one product, one search or one site again at once, within the pages of the day and the pause of each site. No site is switched on by the app. [What changed](docs/HANDOFF.md#what-changed-in-010).
 
 ## Save a page
 
@@ -56,6 +60,11 @@ After a new version of the app: restart the app first, then open `chrome://exten
 | Spend my budget: money, sell by, risk, kinds, large things, at most of one thing, of the money in one kind and in one shop, where you sell (0.9, shared with Niches) | Buy to resell, Budget |
 | New chances: on or off, at most a day, smallest left-over (0.9) | Buy to resell, Budget, at the end |
 | Money brief as a message: off, every morning, Monday morning (0.9) | Settings, Alerts and rules |
+| Update now: one product, the goods of a search, one site (all lists or one kind) (0.10) | The button on a product page, above the results of a search, on the card of a shop site |
+| Data health: per site, and one action for each site that needs you (0.10) | Settings, Sites, view "Data health"; the line of the whole database in Settings, Data and the Home block "Data today" |
+| Checked restore of the newest backup, second copy on another drive (0.10) | Settings, Data, Backups |
+| A site without robots.txt: read it or not (0.10) | Settings, Sites, Needs you |
+| The kind of a good when its title and its site disagree, and the same product in several shops (0.10) | Settings, Sites, Not sorted: "Title and site disagree", "Same product?" |
 | Costs, negotiation discount, minimum profit | My purchases, or "Enter costs" on any listing |
 | Messages and the rules for them | Settings, Alerts and rules |
 | Database connection, Telegram bot | `.secrets/appsettings.Local.json` (not in git, never share it). Restart the app after a change |
@@ -75,6 +84,8 @@ Telegram is optional. Add this next to `ConnectionStrings` in the secrets file. 
 | `data/raw/` | Answers of the sites without personal data |
 | `%USERPROFILE%\ge-deal-tools\pgdata` | The database with the price history |
 | `%USERPROFILE%\ge-deal-tools\backups\daily` | A copy of the database for each day the app ran: the last 14 and the first of every month |
+| `<drive>\ge-deal-tracker-backups` | The second copy of these, when a drive is chosen in Settings, Data (0.10) |
+| `%USERPROFILE%\ge-deal-tools\failed-pages` | Pages of shops that the app could not read, without phones and e-mail addresses, kept 7 days to fix the reader (0.10) |
 
 ## Restore a copy
 
@@ -87,7 +98,21 @@ createdb -h 127.0.0.1 -p 5433 -U <user> ge_deals_restored
 pg_restore --no-owner -h 127.0.0.1 -p 5433 -U <user> -d ge_deals_restored <file>.dump
 ```
 
-To use it, change the database name in the secrets file to `ge_deals_restored` and start the app. Its daily copies then go to a subfolder with that name. The present program updates an older copy when it starts. To use version 0.8 again after the upgrade: [way back](docs/HANDOFF.md#way-back-to-08). Version 0.7: [way back](docs/HANDOFF.md#way-back-to-07). Version 0.6: [way back](docs/HANDOFF.md#way-back-to-06).
+To use it, change the database name in the secrets file to `ge_deals_restored` and start the app. Its daily copies then go to a subfolder with that name. The present program updates an older copy when it starts. To use version 0.9 again after the upgrade: [way back](docs/HANDOFF.md#way-back-to-09). Version 0.8: [way back](docs/HANDOFF.md#way-back-to-08). Version 0.7: [way back](docs/HANDOFF.md#way-back-to-07). Version 0.6: [way back](docs/HANDOFF.md#way-back-to-06).
+
+## Run a copy beside the app
+
+A copy uses its own port, its own database, its own program files and its own web files, so the running app is not built over or touched. Restore a daily file into `ge_deals_copy` first (as above, with that name). Then, in Git Bash from this folder:
+
+```bash
+source /c/Users/giorg/ge-deal-tools/env.sh
+dotnet build src/GeDeals.Api/GeDeals.Api.csproj -c Release --artifacts-path .artifacts/copy
+(cd web && npx vite build --outDir ../.artifacts/copy/web --emptyOutDir)
+App__Port=5081 App__Database=ge_deals_copy Worker__Enabled=false WebDist="$PWD/.artifacts/copy/web" \
+  dotnet .artifacts/copy/bin/GeDeals.Api/release/GeDeals.Api.dll
+```
+
+Open http://127.0.0.1:5081. The copy reads no site (that is the default on any port but 5080; `Worker__Enabled=false` only says it twice), sends no Telegram message (it writes it to its log) and makes its daily copies in `backups\daily\ge_deals_copy`. It refuses to start on another port than 5080 with the database `ge_deals`. To develop the web against it: `GEDEALS_API=http://127.0.0.1:5081 npm run dev` in `web/`. `scripts/start.ps1` stays the script of the real app.
 
 ## Develop
 
@@ -102,7 +127,8 @@ cd web && npm test && npm run lint && npm run build
 - Status, upgrade, what was checked: [docs/HANDOFF.md](docs/HANDOFF.md)
 - Second-hand: [product document](docs/PRODUCT.md) and [technical design with the API](docs/TECHNICAL.md)
 - Shops: [plan](docs/PRODUCT_SHOPS.md) and [technical design](docs/TECHNICAL_SHOPS.md)
-- Version 0.9, not in the running app yet: [plan](docs/PLAN_0.9.md). How it was built: [TECHNICAL_SHOPS.md](docs/TECHNICAL_SHOPS.md), section 27
+- Version 0.10, not in the running app yet: [plan](docs/PLAN_0.10.md). How it was built: [TECHNICAL_SHOPS.md](docs/TECHNICAL_SHOPS.md), section 28
+- Version 0.9: [plan](docs/PLAN_0.9.md). How it was built: [TECHNICAL_SHOPS.md](docs/TECHNICAL_SHOPS.md), section 27
 - Version 0.8: [plan](docs/PLAN_0.8.md), the whole market: [plan](docs/PLAN_MARKET.md) and [604 sites with their verdicts](docs/research/market.md). How it was built: [TECHNICAL_SHOPS.md](docs/TECHNICAL_SHOPS.md), sections 21 to 26
 - Find your way in the code: the code graph, see [CLAUDE.md](CLAUDE.md)
 - Site research: [docs/research/](docs/research/)

@@ -66,6 +66,9 @@ function ListingDetail({ data }: { data: ListingDetailDto }) {
           </>
         }
       >
+        {listing.staleSince && listing.status === 'active' && (
+          <Notice tone="warn">{t('listing.stale', { day: f.dayMonth(listing.staleSince), site: domain.sourceName(listing.sourceCode) })} {t('listing.staleText')}</Notice>
+        )}
         {listing.status === 'removed' && (
           <Notice title={t('listing.removed')}>{data.removedAt ? t('listing.removedSince', { date: f.date(data.removedAt) }) : t('listing.removedText')}</Notice>
         )}

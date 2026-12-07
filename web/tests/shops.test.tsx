@@ -48,7 +48,7 @@ describe('home', () => {
     await user.keyboard('{Enter}')
     await waitFor(() => expect(document.activeElement).toBe(screen.getByRole('button', { name: 'Move "Ends in the next 3 days" up' })))
     const codes = () => (lastOf(changes).body as ShopSettings).blocks.map((x) => x.code)
-    expect(codes()).toEqual(['myList', 'newYear', 'ideas', 'endsSoon', 'worthALook', 'secondHand', 'toSell', 'cheaper', 'brief'])
+    expect(codes()).toEqual(['myList', 'newYear', 'ideas', 'endsSoon', 'worthALook', 'secondHand', 'toSell', 'cheaper', 'brief', 'dataToday'])
     await user.keyboard('{Enter}')
     await user.keyboard('{Enter}')
     await user.keyboard('{Enter}')
@@ -304,6 +304,36 @@ describe('prices of a kind', () => {
 })
 
 describe('a product', () => {
+  // Wrong data put right (docs/PLAN_0.10.md, section 5).
+  const DEAR_LAPTOP = 95, DRILL = 96, NEVER_IN_STOCK = 97, SOLD_OUT_MILK = 9
+
+  test('a price far from its kind is a question, with the middle of the kind', async () => {
+    renderApp(`/shops/products/${DEAR_LAPTOP}`)
+    expect(await screen.findByText('Far from others of its kind (middle price 1,849 ₾). Check it first: it may be another thing or a wrong price.')).toBeTruthy()
+    expect((await screen.findAllByText('Check it first')).length).toBeGreaterThan(0)
+    cleanup()
+    renderApp('/shops/kind/laptops')
+    expect((await screen.findAllByText(/^Far from others of its kind/, {}, { timeout: 10_000 })).length).toBe(2)
+  })
+
+  test('an old price of the shop more than 5 times this one is not shown', async () => {
+    renderApp(`/shops/products/${DRILL}`)
+    const says = (await screen.findByText('What the shop says')).closest('div')!
+    expect(says.textContent).toContain("The shop's old price is more than 5 times this one, so it is not shown.")
+    expect(screen.queryByText(/899/)).toBeNull()
+  })
+
+  test('a sold-out product says since when, and one never in stock says nothing about a sale', async () => {
+    renderApp(`/shops/products/${SOLD_OUT_MILK}`)
+    expect(await screen.findByText(/^Sold out at Kalaki Market since .+. Last price 3.49 ₾.$/)).toBeTruthy()
+    cleanup()
+    renderApp(`/shops/products/${NEVER_IN_STOCK}`)
+    // The newest price, which the shop may have set after that day.
+    const said = await screen.findByText(/^Sold out when we first saw it on .+. Last price 175 ₾.$/)
+    expect(said.textContent).not.toMatch(/since|sells|sold out at/i)
+    expect(screen.getByRole('heading', { name: 'Price history' })).toBeTruthy()
+  })
+
   test('answers with three voices that are never mixed', async () => {
     renderApp(`/shops/products/${MILK}`)
     for (const voice of ['What we saw', 'What other shops ask', 'What the shop says']) expect(await screen.findByText(voice)).toBeTruthy()
@@ -669,7 +699,7 @@ describe('settings', () => {
     await waitFor(() => expect(changes).toHaveLength(3))
     const body = changes[2].body as ShopSettings
     expect(body).toMatchObject({ audiences: ['women', 'men'], sizes: [{ audience: 'women', type: 'shoes', names: ['38'] }], hiddenWords: ['ბეწვი'] })
-    expect(body.blocks).toHaveLength(9)
+    expect(body.blocks).toHaveLength(10)
     await user.click(screen.getAllByRole('button', { name: 'Undo' }).at(-1)!)
     await waitFor(() => expect(changes).toHaveLength(4))
     expect(changes[3].body).toMatchObject({ audiences: ['women', 'men'], hiddenWords: [] })

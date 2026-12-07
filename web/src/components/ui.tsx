@@ -195,7 +195,7 @@ export function Skeleton({ rows = 3 }: { rows?: number }) {
   )
 }
 
-const CONFLICTS = ['readingOff', 'noSite', 'checkRunning', 'resultsGone', 'targetRunning', 'olderPrice'] as const
+const CONFLICTS = ['readingOff', 'noSite', 'checkRunning', 'resultsGone', 'targetRunning', 'olderPrice', 'notAPair'] as const
 
 export function useErrorText() {
   const { t } = useI18n()

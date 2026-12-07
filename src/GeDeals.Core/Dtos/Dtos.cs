@@ -28,9 +28,39 @@ public sealed record StatusDto(
     decimal? UsdRate, DateOnly? UsdRateValidFrom,
     bool TelegramConnected, IReadOnlyList<string> BlockedSources,
     DateTimeOffset? LastNewListingAt, int NewDealCount, long DatabaseBytes, DateTimeOffset? LastBackupAt, string ExtensionFolder, bool ReadsSites,
-    int NewShopFindCount, int ShopPriceCount);
+    int NewShopFindCount, int ShopPriceCount,
+    DateTimeOffset? LastRestoreCheckAt, bool? LastRestoreCheckOk, DateTimeOffset? SecondCopyAt, string? SecondCopyFolder);
 
 // Settings use Model.AppSettings as request and response.
+
+// ---- data health (docs/PLAN_0.10.md, section 8) ----
+
+/// <summary>The whole database in one line.</summary>
+/// <param name="ShopPrices">Goods of shops with a price, as on the page Data.</param>
+/// <param name="Shops">Sites with goods that are offered now.</param>
+/// <param name="SeenIn2DaysPct">Of the goods that are offered now. Null without any.</param>
+/// <param name="HistorySince">The first day of our own history of shop prices.</param>
+/// <param name="UsualFrom">From this day a usual price can be known: 14 days of history.</param>
+/// <param name="Products">Products with goods that are offered now.</param>
+/// <param name="InTwoOrMoreShops">Of these, in 2 or more shops.</param>
+/// <param name="NeedYou">Sites with something for the owner to do, as on the page Sites.</param>
+/// <param name="Errors">Sites whose health is Error.</param>
+/// <param name="RestoreCheckRunning">A restore is being checked now.</param>
+public sealed record DataHealthDto(
+    int ShopPrices, int Shops, int Listings, decimal? SeenIn2DaysPct, DateOnly? HistorySince, DateOnly? UsualFrom, int Products, int InTwoOrMoreShops,
+    int NeedYou, int Errors, RestoreCheckDto? LastRestoreCheck, bool RestoreCheckRunning, SecondCopyDto SecondCopy);
+/// <param name="File">The name of the daily backup.</param>
+/// <param name="Counts">Rows of each counted table in the restored copy.</param>
+/// <param name="Problem">Why it failed, or why it was not checked.</param>
+public sealed record RestoreCheckDto(DateTimeOffset At, bool Ok, string File, IReadOnlyDictionary<string, long> Counts, string? Problem);
+/// <param name="Folder">The drive that the owner chose. Null: none.</param>
+/// <param name="At">The last copy that was written.</param>
+/// <param name="MissingSince">Since then each copy failed, for example because the drive is not connected.</param>
+/// <param name="Problem">Of the last copy that failed.</param>
+public sealed record SecondCopyDto(string? Folder, DateTimeOffset? At, DateTimeOffset? MissingSince, string? Problem);
+/// <summary>A drive of this PC that can hold the second copy: another one than the backups, not on the network.</summary>
+/// <param name="Root">For example E:, the root of the drive.</param>
+public sealed record DriveDto(string Root, string Label, long FreeBytes, bool Removable);
 
 // ---- catalog ----
 
@@ -67,6 +97,16 @@ public sealed record OptionDto(string Value, string Label, string? ParentValue);
 /// <param name="TermsUrl">Its rules.</param>
 /// <param name="ShopGroup">Of shop-sites.json: electronics, food and so on. Null: not a shop of the file.</param>
 /// <param name="OffBecause">Off until the customer switches it on by itself: shopify, adults. The page of sites never switches it on with others.</param>
+/// <param name="TroubleSince">The first day of the trouble behind <paramref name="NeedsYou"/>, when it is one of its pages.</param>
+/// <param name="Moved">Its lists that the site sends to another address for good, and that are not left out (docs/PLAN_0.10.md, section 4.5).</param>
+/// <param name="LastSeenOn">Shops only: the last day on which a price of it was seen. Its prices are current for 7 days from then.</param>
+/// <param name="SeenIn2DaysPct">Of its goods that are offered now, seen in the last 2 days (docs/PLAN_0.10.md, section 8.2). Null without any.</param>
+/// <param name="UnknownStockPct">Of its goods that are offered now, without a word about the stock.</param>
+/// <param name="NotRecognisedPct">Of all its goods, of no kind that the app knows.</param>
+/// <param name="NewSinceYesterday">From the rows of source_days of today or yesterday and the day before. Null when they are missing.</param>
+/// <param name="GoneSinceYesterday">Net: goods that came back count against it.</param>
+/// <param name="SiteGoodsTrusted">The number that the site gives is not below what we read, so it can be used.</param>
+/// <param name="ShareOfSitePct">Our goods of the number that the site gives, only when it is trusted.</param>
 public sealed record SourceDto(
     string Code, string Name, string BaseUrl, int ConnectorLevel, IReadOnlyList<string> Categories,
     bool Enabled, decimal MinSecondsBetweenRequests,
@@ -75,7 +115,15 @@ public sealed record SourceDto(
     SourceHealth Health, int ListingCount, CollectionRunDto? LastRun, DateTimeOffset? LastSuccessAt, DateTimeOffset? SavedAt, int ErrorsLast24h,
     SourceGroup Group, int ReadEveryDays, int ShopItemCount, int NotRecognisedCount, int? RoundDays, DateOnly? RoundDoneOn, int CutLists,
     string? Reader, bool Own, IReadOnlyList<string> Sells, int? SiteGoods, int Goods, DateOnly? NextOn, SiteTrouble? NeedsYou, string? TermsUrl, bool FirstForMe,
-    string? ShopGroup, string? OffBecause);
+    string? ShopGroup, string? OffBecause, DateOnly? TroubleSince, IReadOnlyList<MovedListDto> Moved, DateOnly? LastSeenOn,
+    decimal? SeenIn2DaysPct, decimal? UnknownStockPct, decimal? NotRecognisedPct, int? NewSinceYesterday, int? GoneSinceYesterday, bool SiteGoodsTrusted, decimal? ShareOfSitePct);
+/// <summary>A list of a shop that moved for good.</summary>
+/// <param name="List">Its key, as in shop_lists.</param>
+/// <param name="To">The whole address it moved to.</param>
+/// <param name="OtherSite">On another site, or without https: it is never followed, and the list is out of the round until the customer leaves it out.</param>
+public sealed record MovedListDto(string List, string To, DateTimeOffset At, bool OtherSite);
+/// <summary>May a shop whose robots.txt is a web page be read as if it had none?</summary>
+public sealed record NoRobotsDto(bool Yes);
 /// <param name="Codes">Many at once.</param>
 /// <param name="Enabled">Null: it stays.</param>
 /// <param name="FirstForMe">These are read before the others. Null: it stays.</param>
@@ -134,12 +182,13 @@ public sealed record RunQueuedDto(bool Queued, string? Reason);
 /// <param name="SavedAt">Only when the user saw it last, on a page that they saved. The same time as LastSeen then.</param>
 /// <param name="SitePostedDate">True posting date, only where the site gives one.</param>
 /// <param name="Copies">How often the same item is listed now, with this one. Lists show the cheapest.</param>
+/// <param name="StaleSince">Its site stopped us and it was not seen for more than 3 days: the day it was seen last. It may be gone.</param>
 public sealed record ListingSummaryDto(
     long Id, string SourceCode, string Url, string Title, string Category, string? CategoryCode, DealType DealType, SellerType SellerType,
     string? City, decimal? AreaM2, ListingAttributes Attributes, ListingStatus Status,
     decimal? Price, string? Currency, decimal? PriceGel, decimal? PriceUsd, decimal? PricePerM2Gel,
     int? Views, bool Promoted, DateTimeOffset FirstSeen, DateTimeOffset LastSeen, DateTimeOffset? SavedAt, DateTimeOffset? SitePostedDate, int Copies,
-    int? GroupId, string? GroupName, ValuationDto? Valuation);
+    int? GroupId, string? GroupName, ValuationDto? Valuation, DateOnly? StaleSince = null);
 
 /// <summary>Null on a listing that was never valued. Which amounts a verdict has: TECHNICAL.md, section 7.3.</summary>
 /// <param name="MarketLowGel">Half of the similar ones ask between low and high.</param>

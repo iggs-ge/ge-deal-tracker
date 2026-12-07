@@ -75,7 +75,7 @@ internal sealed class ResellIdeas(ShopSettings settings, DateOnly today)
 
     /// <summary>To buy at: the cheapest that is sure, or the doubtful one with the question.</summary>
     internal static ShopItem? Price(ShopRow row) =>
-        (row.ResellState() == ShopResellState.Question ? row.Main.Find(i => i.Verdict == ShopVerdict.CheckFirst && i.Compares && i.Shop is { PrivateUse: false, Evidence: true }) : row.Sellable.FirstOrDefault()) is { CheckSize: false } item ? item : null;
+        (row.ResellState() == ShopResellState.Question ? row.Main.Find(i => i.Verdict == ShopVerdict.CheckFirst && i.Compares && !i.IsFarFromKind && i.Shop is { PrivateUse: false, Evidence: true }) : row.Sellable.FirstOrDefault()) is { CheckSize: false, IsFarFromKind: false } item ? item : null;
 
     private ResellIdeaDto? Idea(
         ShopRow row, ShopItem item, ILookup<long, ShopPrice> periods, Dictionary<string, CostProfile> profiles, IEnumerable<SeasonDto> seasons, UsedGoods used, bool tracked, bool perhapsElsewhere = false)
@@ -93,7 +93,7 @@ internal sealed class ResellIdeas(ShopSettings settings, DateOnly today)
                 lines.Add(new(ResellReason.Used, cheapest.Price, cheapest.Shop, cheapest.SeenOn));
             lines.AddRange(seasons.Where(s => s.Levels[today.Month - 1] - s.Levels[s.Lowest - 1] < s.Levels[s.Highest - 1] - s.Levels[today.Month - 1])
                 .Select(s => new ResellEvidence(ResellReason.Season, null, s.Name, null)));
-            if (item.ReadOn != SourceCodes.Pricechek && item.OldPrice is { } old)
+            if (item.ReadOn != SourceCodes.Pricechek && ShopQueries.BelievableOld(item.Price, item.OldPrice) is { } old)
                 lines.Add(new(ResellReason.ShopSays, old, item.Shop!.Name, item.SeenOn));
             return new(ShopViewService.ToLine(row, item), reference, reference - item.Price, ShopVerdicts.Below(item.Price, reference), breakEven, lines,
                 [.. Against(row, item, said.Limit is null, reason.Code == ResellReason.OtherShop, perhapsElsewhere).Take(MostDoubts)], category, tracked,
@@ -103,7 +103,7 @@ internal sealed class ResellIdeas(ShopSettings settings, DateOnly today)
     }
 
     /// <summary>The fall is large enough, whatever other shops ask. So the prices of all shops are worth a look.</summary>
-    public bool IsWorthALook(ShopItem item) => item.OldPrice is { } earlier && settings.IsLarge(item.Price, earlier);
+    public bool IsWorthALook(ShopItem item) => ShopQueries.BelievableOld(item.Price, item.OldPrice) is { } earlier && settings.IsLarge(item.Price, earlier);
 
     /// <param name="periods">Of the item, the oldest first.</param>
     public ResellReasons Reasons(ShopRow row, ShopItem item, IReadOnlyList<ShopPrice> periods)
@@ -151,7 +151,7 @@ internal sealed class ResellIdeas(ShopSettings settings, DateOnly today)
     {
         if (otherShop)
             yield return new(ResellDoubt.BuyerCanToo);
-        else if (item.OldPrice is not null || item.OfferUntil is not null)
+        else if (ShopQueries.BelievableOld(item.Price, item.OldPrice) is not null || item.OfferUntil is not null)
             yield return new(ResellDoubt.SaleIsOn);
         if (onlyShop)
             yield return new(perhapsElsewhere ? ResellDoubt.PerhapsElsewhere : ResellDoubt.OneShop);

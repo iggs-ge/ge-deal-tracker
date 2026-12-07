@@ -1725,3 +1725,122 @@ Built differently or decided here:
 | Empty | No chance, purchase, niche, list message, judged day or stopped site. The season does not count |
 | Link in the message | The app has no public address, so the Telegram text names no link; in the app the message links to `/brief` |
 | Not counted again on real data | The brief was not built against the running app; with today's data (0 purchases, empty My list, niches "Too early to say") it will mostly show chances, sites that stopped and "Can be judged from today" on 18 and 19 December |
+
+## 28. Version 0.10
+
+Plan: [PLAN_0.10.md](PLAN_0.10.md). Built in the working folder, not running.
+
+### 28.1 RIGHT: prices far from their kind, measured
+
+Counted on 2026-12-06 at about 20:30 (+04) with read-only `psql` against `ge_deals` (the running 0.9): the rule of `ShopPriceService.PiecesAsync` and `ShopVerdicts.FarFromKind` written in SQL, not the C# code. Judged are the current items that the verdicts judge: 179,438, of them 178,903 with a piece price and 4,311 with a price per unit of a kind that is compared by unit. 287 kinds have 30 or more things with a piece price; 41 of them are "other", "presents" or a kind with kinds below it (`ShopKinds.IsRest`). Each sample of 50 was drawn at random from the flagged lines and judged by eye: "real" is a real good in its right kind at a believable price, which the band should not flag. The plan allows at most 10 real ones in 50 (5.5).
+
+| Band | Flagged | Share of judged | Real in the sample |
+|---|---|---|---|
+| Pieces, 30 times, all kinds (as built first) | 4,767 | 2.7% | Review: 29 of 40, 25 of them in rest kinds |
+| Pieces, 30 times, without rest kinds | 1,835 | 1.0% | 16 of 50 (with 2 lines of the unit band) |
+| Pieces, 50 times, without rest kinds | 994 | 0.6% | 14 of 50 (with 5 lines of the unit band) |
+| **Pieces, 100 times, without rest kinds (built)** | **357** | **0.2%** | **8 of 50** |
+| Per unit, 10 times | 64 | 1.5% of the unit prices | About 30 of all 64 |
+| **Per unit (built)** | **dropped** | | |
+
+- **Rest kinds** have no middle to be far from: "other" (1,666 flags at 30 times, middle 36 ₾), tech (320, 129 ₾), toys (167, 24 ₾), appliances (94, 571 ₾), tools-building (91), furniture (74), home-garden (59), sport (49). The middle of a BEKO washer-dryer and of insulating tape says nothing about either. `PiecesAsync` leaves them out.
+- **30 and 50 times** still flagged real goods of kinds whose goods differ a lot: pens at 0.15 ₾ in school (middle 6 ₾), a pipe elbow at 0.24 ₾, a dowel at 0.15 ₾, a 40 cm Christmas tree at 3.99 ₾ (middle 220 ₾), a Shimano reel at 380 ₾ in fishing (middle 11 ₾), Lobmeyr glasses at 2,574 ₾, a paper cup at 0.28 ₾.
+- **At 100 times** the real ones were a Nescafe sachet at 0.49 ₾ in coffee, an M6 nut at 0.10 ₾, a BNC connector at 0.20 ₾, a 15 cm tree at 0.90 ₾, a Fox sleep system at 1,300 ₾ in fishing, an 11 kW car charger in chargers-cables, the Armani Casa floor lamp at 14,454 ₾ and the Pramac generator at 833,257 ₾ that the plan names. The rest were accessories in device kinds (notebooks for school, bags, power adapters and coolers among the 100 flags of laptops), batteries in ups (37), wrong prices (a camera at 883,234 ₾, a pump at 99,999 ₾, a "system unit" at 1 ₾) and goods in a wrong kind. Flags by kind at 100 times: laptops 100 (middle 3,319 ₾), ups 37, building-materials 18, hand-tools 13, screws 13, salon 11, security-cameras 9, chargers-cables 9, phones 8.
+- **The unit band was dropped.** Its middles are themselves pulled by the mix of a kind: shampoo 97 ₾/l, flour 19.25 ₾/kg (vanilla, yeast and cinnamon sold as flour). So its cheap side, which is the side that decides "cheapest", was nearly all real goods: 15 ordinary shampoos at 5 to 10 ₾/l, 5 ordinary flours at 1 to 2 ₾/kg, a 5 l Georgian wine at 3 ₾/l, avocado and sesame oils. Its dear side named goods in a wrong kind, which sort last by unit price anyway. Its 20 times would have been at the limit (3 real of 15). `ShopFact.Unit` stays in the contract but is no longer set; the band can be measured again after `KINDS` has moved goods out of wrong kinds.
+- Both together now flag 0.2% of the judged items, below the ceiling of 3%.
+
+### 28.2 RIGHT: fixes after the review of 2026-12-06
+
+| Finding | Change | Test |
+|---|---|---|
+| The piece band flagged real goods, mostly in rest kinds | Rest kinds out of `PiecesAsync`; 100 times; no unit band (28.1) | `ShopRightTests.A_kind_of_the_rest_has_no_middle_to_be_far_from`, `ShopVerdictTests.A_piece_price_100_times_…`, `…A_unit_price_far_from_the_middle_of_its_kind_is_no_question` |
+| Finds rows got other contents but the version stayed "1", so nothing was judged again | `FindWriter.Version` "2": the job `ShopVerdicts` judges every product once and writes the finds again on the first day of 0.10 | `ShopRightTests.The_finds_of_0_9_are_written_again` |
+| Stale ads still counted as on sale outside `/status` | Left out of the counts of products (`ValuationService.CountProductsAsync`, the "N listings" of search and Discovery), of market groups (`AdvisorService`), of the groups of the product page and the live check (`ProductService`), and of the category tree (`CategoryCoverage`). `StaleSince` is now also set in the lists of the product page, live check, Discovery (`RankedOffers.LoadAsync`) and search | `ProductServiceTests.An_ad_of_a_stopped_site_not_seen_for_3_days_is_shown_with_its_day_and_not_counted` |
+| A removed ad of a stopped site showed "stopped us" | `ListingStale.Since` only for active ads | `EndpointTests.An_ad_of_a_stopped_site_is_stale_after_3_days_…` |
+| An answer on the real item turned its twin back into a normal row | `AnswerAsync` leaves twins (`ShopQueries.NoTwin`) alone | `ShopEndpointTests.An_answer_leaves_a_twin_as_it_is` |
+| An old price that is not believed could still answer "Check it first" | `IsSurelySame` uses `ShopQueries.BelievableOld` | `ShopVerdictTests.The_same_code_and_the_same_old_price_are_the_same_thing` |
+| "Its price then" named the newest price | "Sold out when we first saw it on {day}. Last price {price}." | `web/tests/shops.test.tsx` |
+| "never a good deal" depends on the setting "check directly after" (1 to 365 days) | The notice says only "It may be gone. It is not counted as seen now." | `web/tests/screens.test.tsx` |
+
+Not changed: `MarketPrice.ActiveCount` (`Markets.Row`), the stored daily row of a group, still counts stale ads. No screen shows it (`MarketPointDto.activeCount` is read by no component); the visible "N listings" of a group comes from the counts above. The comparables (`Markets.Closest`) and a deal of a rule carry no `StaleSince`.
+
+### 28.3 KINDS: the product before its accessories
+
+Plan: [PLAN_0.10.md, section 6](PLAN_0.10.md#6-kinds-the-product-before-its-accessories); what was built differently: [6.6](PLAN_0.10.md#66-what-was-built-differently-2026-12-06-in-the-working-folder-not-running).
+
+| Part | Where | Tests |
+|---|---|---|
+| Rules A and B (no rule C, see below), the exception for a device that comes with its accessory, a hub, dock or band that a named device has (a band also with a mark), a device list that gives no device to something for it (but keeps one that a word of its kind names at the price of the device), `ShopKindAnswer` with the kind of the site that the title overruled | `ShopKinds.Judge` (and `Of`), `Excludes` (`Features`, `Band`), `Named`, `ComesWith`, `PartsOf` | `ShopKindsTests` (`A_part_is_no_device`, `A_list_of_phones_gives_no_phone_to_something_for_it`, `A_list_of_laptops_keeps_a_laptop_that_names_its_ram`, `A_device_that_comes_with_its_accessory_stays_a_device`, `A_device_keeps_its_hub_dock_or_band`, `A_used_watch_of_breezy_keeps_its_band`, `A_category_of_accessories_gives_no_device`, `The_title_says_what_it_is_within_the_category`, `One_word_of_another_group_does_not_overrule_the_category`, `A_move_names_the_kind_of_the_site`, `Parts_and_devices_fit_together`) |
+| Keys `part`, `deviceFrom`, `parts`; kind `laptop-accessories`; new words | `shop-kinds.json` (its hash is `ShopFacts.Version`, so the Facts job sorts all stored goods again) | as above |
+| The price and the overruled kind at a reading and when sorting again | `ShopIngestor.Read` (`PieceGel`), `ShopSorter.SortAsync`/`KindOf` | `ShopEndpointTests.Title_and_site_disagree_lists_what_moved_and_an_answer_ends_it` |
+| Far too cheap last, for a price of one piece or one whose unit the site does not say (`PriceFor.NotSaid`, perhaps for a metre) | `FindWriter` (`IsCheapForKind`, `Version` "3"), `ShopPriceService` passes the piece middles, `FindService.OrderOf("best")`; in memory `ShopViewService.Order` (`Line.Cheap`, read by `CheapAsync` from finds) | `FindTests.Far_too_cheap_for_its_kind_comes_last`, `ShopViewTests.Far_too_cheap_for_its_kind_comes_last_on_home_and_in_the_kind` |
+| Parts after devices without a kind; kinds counted over the words | `FindService.GetAsync` | `FindTests.Macbook_finds_the_laptops_and_names_the_rest_in_the_kinds` |
+| `GET /shops/unsorted?tab=disagree&page` → `UnsortedDisagreeDto` | `FindEndpoints.DisagreeAsync` | `ShopEndpointTests` as above |
+| Migration `Version010Kinds`: `finds.cheap_for_kind`, `shop_items.overruled_kind`, two indexes | `AppDbContext` | `ShopMigrationTests.The_kinds_of_0_10_add_two_columns_and_nothing_else` |
+| Tab "Title and site disagree" on `/settings/sites/unsorted?tab=disagree`: Right, The site was right, another kind from the list, Undo, pages of 50 | `web/src/pages/UnsortedPage.tsx`, `useDisagree`, `en.ts` (`disagree.*`, `unsorted.tab*`), mock `dev/mockShops.ts` (4 lines in "full", none otherwise) | `web/tests/market.test.tsx` "title and site disagree …" |
+
+**Measured on real data (2026-12-07, after the review of 2026-12-06).** All 221,271 stored shop goods, exported read-only with `scripts/measure-kinds/export.sql` and sorted again with `scripts/measure-kinds` (`dotnet run -c Release -- items.jsonl [changes.tsv]`) exactly as `ShopSorter.KindOf` does, against the kind they have in 0.9. Sells come from `shop-sites.json`, not from a row the owner added.
+
+- Before the fixes: 3,801 goods change kind; 1,770 of them move into another top group by rule C, with vestashop.ge 229 of 2,699 (8.5%), mireli.ge 88 of 518 (17.0%), carp.ge 58 of 652 (8.9%), myjumanji.ge 37 of 507 (7.3%), kubiki.ge 65 of 1,107 (5.9%). Largest wrong pairs: school → paint 210, baths-sinks → tables 71, cheese → guitar-accessories 32, fishing → rice 26 and blenders-mixers 27, ups → car-batteries 18, vitamins → tablets 12, hair-care → air-conditioners 12, dog-food → cheese 14. Rule C was dropped.
+- After the fixes of the first review: 1,520 goods change kind. After the second review (2026-12-07): **1,505** goods change kind, 499 of them into another top group; 3,742 keep the kind of their site as the overruled kind ("Title and site disagree" counts their products).
+- The second review found two moves that 0.9 did not make and that are wrong, and both are fixed: 8 Apple watches of technoshop.ge ("Apple Watch Series 8 (MNP13RB/A) 45mm Midnight Aluminium/Midnight Band", 599 to 1,299 ₾) went from Smart watches to Electronics, because "band" counted as an accessory word when only a mark ("apple watch") names the kind; and 5 laptops of beon.ge ("ნოუთბუქი Lenovo IdeaPad Slim 5 … 16GB RAM, 512GB SSD", 2,699 to 4,289 ₾) went from Laptops to Electronics, because the rule "a device list gives no device to something for it" also took a `not` word of the kind ("ram"). Now a band counts as the watch's own when a mark names it at the price of the device (smart-watches `deviceFrom` is 200 ₾, above the 149 ₾ of "Apple Watch Sport Band 45mm"; on the stored goods no other good moves because of it), a hub or dock still needs a word of the kind ("Insta360 X4 Fast Charge Hub" for 169 ₾ stays a hub), and a `not` word that is no accessory word does not take a device from its list when a word of the kind names it at the price of the device. Narrowed that way, the list rule changes 7 goods compared with before: the 5 laptops, and 2 Ezviz Wi-Fi cameras of alldigital.ge that stay in Cameras, as in 0.9. Without a `not` word in the rule at all, it would have kept 223 good moves from happening (watch straps, Blackview tablets and toy robots in pc.ge's and gadget.ge's phones), so that was not done. To check against 0.9 itself and not only against the stored kinds, the 0.9 program (a copy of its `GeDeals.Core.dll`) sorted the same export again: it gives the stored kind for all but 1 of 221,271 goods.
+- Sites with at least 100 goods where more than 2% move: kamerebi.ge 62 of 326 (19.0%), pc.ge 270 of 2,233 (12.1%), gadget.ge 204 of 1,848 (11.0%), alldigital.ge 160 of 2,348 (6.8%), pcshop.ge 91 of 1,643 (5.5%), chita.ge 418 of 8,000 (5.2%), gstore.ge 11 of 302 (3.6%), intellcom.ge 17 of 812 (2.1%). beon.ge is 2 of 276 now (0.7%).
+- **Looked at by eye, as 6.5 asks (2026-12-07):** 50 moves of each of these sites (all of them where there are fewer) and 50 of the top group tech, a seeded random sample of the changes file. "Wrong": the new kind does not fit the thing (counted also when the old one did not fit either). "Coarse": it fits, but a finer kind exists. kamerebi.ge 7 wrong of 50 (CCTV junction boxes, connectors and 12 V power adapters in Photo accessories), 11 coarse (Hikvision kits and cameras in Electronics, not Security cameras); pc.ge 0 wrong, 6 coarse (Blackview tablets, a kids' watch, Redmi Buds in Electronics); gadget.ge 1 wrong (Insta360 X4 Mic Adapter in Chargers and cables), 1 coarse; alldigital.ge 1 wrong (a Genius graphics tablet in Phone accessories), 5 coarse (CCTV cameras in Electronics); pcshop.ge 2 wrong (Kingston laptop RAM in Laptop accessories, a Baseus car wiper in Phone accessories); chita.ge 0 wrong; gstore.ge 2 wrong of 11 (Apple Watch Ultra 3 for 2,299 ₾ in Electronics, by rule B: its category is "აქსესუარები"); intellcom.ge 0 wrong of 17, 6 coarse (wireless microphones and intercoms in Electronics); the tech group 5 wrong of 50 (the mic adapter, 2 PlayStation games of yarmarka.ge, a junction box, and a 2013 MacBook Air for 280 ₾ that yarmarka.ge files under "Аксессуары для ноутбуков", rule B). No site and no group has more than 10 wrong, so no rule was narrowed further. Before the fix, beon.ge had 5 wrong of its 7.
+- Per top group of the kind now: tech 1,092 of 41,935 (2.6%), other 282 of 21,542 (1.3%), appliances 84 of 18,421 (0.5%), fashion 20, tools-building 14, kids 3, home-garden 3, food 3, sport 2, car 1, music 1.
+- Largest pairs: other → school 217, cameras → tech 202, phones → tech 201, tech → laptop-accessories 89, laptops → school 87, hair-dryers → school 79, phones → phone-holders 77, phones → audio 77 (earphone cases).
+- Goals of 6.5: phones with case, cover, hub, adapter or ქეისი 118 → 0 (goal at most 10); laptops under 30 ₾ 103 → 8 (goal at most 10; 5 notebook power supplies of alldigital.ge, 2 stands of yarmarka.ge, 1 mouse pad); expensive monitors that leave Monitors 47 → 22, all into Electronics: 18 Dahua monitors of innotech.ge and absecurity.ge whose site category says accessories (rule B: innotech.ge "Accessories", absecurity.ge "cctv-accessories"), and 4 floor mounts and stands of pc.ge.
+- Of the 23 Apple watches and AirPods over 300 ₾ with case, band or strap, 18 are in Smart watches (14) or Headphones (4). Not met for 5: 2 gstore.ge Ultra 3 stand in its "აქსესუარები" (rule B), 2 AirPods "with … Charging Case" go to Chargers and cables, 1 to Audio. The owner can choose their kind on the product page. Breezy's used watches ("… Black Sport Band, S/M", category smartwatch) are not in the export (82 goods of breezy.ge, no watch among them); `ShopKindsTests.A_used_watch_of_breezy_keeps_its_band` covers their kind of title.
+- Far too cheap last (rule D) also takes a price whose unit the site does not say (`NotSaid`: a size in mm or m, perhaps for a metre). Counted read-only with SQL on `ge_deals` (2026-12-07, kinds of 0.9, the piece middle as in `ShopPriceService.PiecesAsync`): in Bicycles all 45 lines under 10 ₾ now go last (42 for one piece, 3 not said, such as "Brakes inner cable end cap 1,6mm" for 0.50 ₾); before, the 3 stood first. Over all kinds (each product once, with its cheapest line, rest kinds left out) 191 products go last for a not-said price, beside 6,167 for a price of one piece; 147 of the 191 are cables sold by the metre in Chargers and cables (113) and Smart home (34), whose price is not that of one thing. In Bicycle parts (middle 55 ₾) 17 lines between 5.50 and 10 ₾ stay where they are, so a search that shows bicycle parts can still have lines under 10 ₾ on its first page (not measured with the finished search).
+- Seen and left for later: 19 PlayStation games of yarmarka.ge ("Игра для Playstation 5 - Deathloop", category "Консольные игры") go from Video games to Console accessories.
+
+### 28.4 NOW: update now
+
+Plan: [PLAN_0.10.md, section 7](PLAN_0.10.md#7-now-update-now); what was built differently: [7.7](PLAN_0.10.md#77-what-was-built-differently-2026-12-07-in-the-working-folder-not-running).
+
+| Part | Where | Tests |
+|---|---|---|
+| The estimate and the plan of an update, which ask no site | `ShopReader.PlanUpdateAsync` (`ShopReader.Updates.cs`) | `ShopUpdateTests` 1, 5, 6, 10 |
+| Reading it in the shop lanes, before the round; stored through `ShopIngestor.ApplyAsync` only | `ShopReader.NextUpdateAsync`, `ReadUpdateAsync`, `ReadStepAsync` | `ShopUpdateTests` 2, 3, 7, 8, 11, 12 |
+| The round's own sightings | `shop_items.round_seen_at`, set by `ShopReader.StoreAsync` (`round: true`); used by `WasSeenAsync` and the whole check | `ShopUpdateTests` 13, 13b |
+| The reserve for updates until 20:00 Tbilisi | `DailyPages.Reserved`, `DailyPages.Free` | `ShopUpdateTests.The_round_leaves_pages_for_updates_until_eight_in_the_evening`, 4 |
+| At most 5 open, the same not again within 10 minutes, stop, kept 30 days | `ShopUpdates` (`IShopUpdateService`) | `ShopUpdateTests` 9, 12; `UpdateEndpointTests` |
+| `POST /shops/updates/estimate`, `POST /shops/updates` (202, or 409 `UpdateRefusedDto`: same, full, nothing, off), `GET /shops/updates`, `GET /shops/updates/{id}`, `POST /shops/updates/{id}/stop` | `UpdateEndpoints` | `UpdateEndpointTests` |
+| Migration `Version010Now` | `AppDbContext` | the whole suite runs on it |
+| Update now on the product page (each shop says Reading…, Read again. or why not), above the results of a search, on the card of a shop site (all lists or one kind, chosen from a list); the badge of open updates in the top bar; the age of every price | `web/src/components/UpdateNow.tsx`, `useShopWords().age` | `web/tests/update-now.test.tsx` |
+| Made-up updates for `npm run dev:mock` | `web/dev/mockUpdates.ts` | as above |
+
+### 28.5 HEALTH: how complete, fresh and safe the data is
+
+Plan: [PLAN_0.10.md, section 8](PLAN_0.10.md#8-health-how-complete-fresh-and-safe-the-data-is); what was built differently: [8.7](PLAN_0.10.md#87-what-was-built-differently-2026-12-07-in-the-working-folder-not-running).
+
+| Part | Where | Tests |
+|---|---|---|
+| `App:Port` (default 5080) for Kestrel and the allowed origins; `App:Database` replaces only the database name of the connection string | `AppHost` (`GeDeals.Core/Config`), `LocalOnly`, `Program` | `CopyTests` |
+| Start guard: `ge_deals` on another port than 5080 stops before any connection, dump or migration | `AppHost.Refusal`, first line of `DatabaseStart` | `CopyTests.Ge_deals_belongs_to_port_5080`, `A_copy_on_ge_deals_does_not_start_and_touches_nothing` |
+| A copy sends no Telegram message, it writes it to the log | `CopyTelegram` (`TelegramSender.cs`), `ValuationRegistration` | `AlertServiceTests.A_copy_on_another_port_sends_nothing_to_Telegram` |
+| The line of the whole database; `GET /data/health` | `DataEndpoints` | `DataHealthTests`; web `data-health.test.tsx` |
+| Shares of each site (seen in 2 days, stock unknown, not recognised, share of the site's own number when it is trusted); new and gone since yesterday | `SourceEndpoints.ToDtosAsync`, `SourceDays` | `DataHealthTests` 1 to 6 |
+| `source_days`, one row a site and day from 06:00 Tbilisi | `SourceDays.WriteAsync`, job `SourceDays` of `JobRunner` | `DataHealthTests.Source_days_…`, `The_worker_writes_the_day_after_six_and_not_before` |
+| Counts before and after each daily dump (`<dump>.counts.json`); the checked restore into `<database>_restorecheck`, Sundays from 05:00 and on `POST /data/restore-check` (202, 409 while one runs) | `Backup`, `BackupChecker` | `DataHealthTests` 7 to 11; `StartTests` |
+| The second copy to `<drive>\ge-deal-tracker-backups`, the last 14 and the first of each month; `GET /data/drives`; `backupCopyFolder` in `PUT /settings`, only from that list | `Backup.CopyTo`, `BackupChecker.CopyAsync`, `IDisks`, `SystemEndpoints` | `DataHealthTests` 12 to 14 |
+| Migration `Version010Health` (`source_days`, `backup_checks`; adds only) | `AppDbContext` | `ShopMigrationTests.The_health_of_0_10_adds_two_tables_and_nothing_else` |
+| Settings, Data: the line, Backups (the button, the drive list); Home block "Data today"; Settings, Sites: the view Data health with its filter and one action a row | `web/src/components/DataHealth.tsx`, `DataPage`, `SitesPage`, `HomePage` | `web/tests/data-health.test.tsx` |
+| Made-up health for `npm run dev:mock` | `web/dev/mockHealth.ts` | as above |
+| A copy beside the app: README, `GEDEALS_API` for the web proxy | `README.md`, `web/vite.config.ts` | — |
+
+### 28.6 SAME: the same product in several shops
+
+Plan: [PLAN_0.10.md, section 9](PLAN_0.10.md#9-same-the-same-product-in-several-shops); what was built differently: [9.6](PLAN_0.10.md#96-what-was-built-differently-2026-12-07-in-the-working-folder-not-running).
+
+| Part | Where | Tests |
+|---|---|---|
+| Device model keys of new phones, tablets, smart-watches and consoles from the facts `model` and `memory` (`watch-case`); marks, synonyms and words that give no key in `shop-models.json` | `ShopModels.Of` (`GeDeals.Core/Shops`), `shop-models.json` | `ShopModelTests` |
+| `shop_products.device_key`, written for every product that is described (reading, sorting, joins); not `model_key`, so finds keep their lines | `ShopIngestor.Describe`; `ShopFacts.Version` includes `shop-models.json`, so the job "Facts" writes all keys once | `ShopSameTests.Three_shops_of_one_phone_…` |
+| The pairs: same kind, both new with a current price, other shops, not apart, not said, at most 1.5 times apart; by model key, then split barcode (doubt `otherSize`), then words (75%, same brand and size); the kinds of "What I want to see" and dearer pairs first | `ShopSame.PairsAsync`, `JudgeAsync` | `ShopSameTests` |
+| Not the same (never again) and Skip (again after 7 days) | `ShopSame.SayAsync`, table `shop_not_same` | `ShopSameTests.Not_the_same_never_comes_again_…` |
+| Same: joins a pair only when it passes the rules now, without the condition of one `fact_key`; the answers of the product that goes stay with the one that stays | `ShopSorter.JoinAsync` (shares `JoinTwoAsync` with `AnswerAsync`) | `ShopSameTests.A_pair_joins_without_a_common_fact_key_…`, `Another_kind_a_used_one_…`, `What_the_owner_said_…` |
+| `GET /shops/same?page` (30 a page), `POST /shops/same/join` (200 `SameJoinedDto`, 404, 409 `notAPair`), `POST /shops/same/not`, `POST /shops/same/skip` | `FindEndpoints` | `ShopEndpointTests.Same_product_…` |
+| Each shop's own title on the product page, and "the Careful budget does not count them" when a shop is there by its title | `ShopPriceDto.Title`, `ShopProductDto.JoinedByTitles` (`ShopViewService`) | `ShopEndpointTests.Same_product_offers_pairs_…`; web `market.test.tsx` |
+| Migration `Version010Same` (adds a column and a table) | `AppDbContext` | `ShopMigrationTests.The_same_product_of_0_10_adds_a_column_and_a_table_and_nothing_else` |
+| Sorting, third tab "Same product?" (`?tab=same`): both titles, shops, prices and sizes side by side, Same, Not the same, Skip | `web/src/pages/UnsortedPage.tsx` | web `market.test.tsx` |
+| Made-up pairs for `npm run dev:mock` | `web/dev/mockShops.ts` | as above |

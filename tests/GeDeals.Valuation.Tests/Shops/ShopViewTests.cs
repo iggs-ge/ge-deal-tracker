@@ -80,7 +80,7 @@ public class ShopViewTests(TestDatabase database) : ShopTest(database)
     [Fact]
     public async Task Best_first_is_never_decided_by_what_a_shop_says()
     {
-        await ReadAsync("gorgia", Goods("fell", "Vase", 100, shop: "gorgia"), Goods("claims", "Mirror", 50, 500, "gorgia"), Goods("plain", "Candle", 10, shop: "gorgia"));
+        await ReadAsync("gorgia", Goods("fell", "Vase", 100, shop: "gorgia"), Goods("claims", "Mirror", 50, 200, "gorgia"), Goods("plain", "Candle", 10, shop: "gorgia"));
         GoTo(Dec4.AddDays(1));
         await ReadAsync("gorgia", Goods("fell", "Vase", 95, shop: "gorgia"));
         Assert.Equal(await IdsAsync("fell", "plain", "claims"), Ids(await PricesAsync(new(Kind: "decor"))));
@@ -403,6 +403,24 @@ public class ShopViewTests(TestDatabase database) : ShopTest(database)
         Assert.Equal(["endsSoon", "worthALook"], (await ViewAsync(v => v.GetHomeAsync(false, default))).Blocks.Select(b => b.Code));
         GoTo(Dec4.AddDays(31));
         Assert.False((await ViewAsync(v => v.GetHomeAsync(false, default))).Reading.ShowDates);
+    }
+
+    /// <summary>"Best first" on the home page and in the list of a kind: a line below a tenth of the middle price of its kind comes last, as in /finds.</summary>
+    [Fact]
+    public async Task Far_too_cheap_for_its_kind_comes_last_on_home_and_in_the_kind()
+    {
+        ShopDraft Monitor(string shop, string id, string title, decimal price) => new(id, title, price) { ShopCode = shop, KindCode = "monitors", Url = $"https://{shop}.ge/{id}" };
+        await ReadAsync("gorgia", [.. Enumerable.Range(1, 30).Select(n => Monitor("gorgia", $"m{n}", $"Monitor model {n}", 985 + n))]);
+        await ReadAsync("alta", Monitor("alta", "cheap", "Monitor arm cable 50", 50), Monitor("alta", "dear", "Monitor model 1200", 1200), Monitor("alta", "near", "Monitor model 900", 900));
+        await JudgeAllAsync();
+        await ShopSettingsAsync(new() { Blocks = [new("kind", true, 40, "monitors")] });
+
+        var block = (await ViewAsync(v => v.GetHomeAsync(true, default))).Blocks.Single(b => b.Code == "kind");
+        Assert.Equal((33, "Monitor model 900", "Monitor model 1200"), (block.Lines.Count, block.Lines[0].Title, block.Lines[^2].Title));
+        Assert.Equal("Monitor arm cable 50", block.Lines[^1].Title);
+        var list = await PricesAsync(new(Kind: "monitors"));
+        Assert.Equal(("Monitor model 900", "Monitor arm cable 50"), (list.Lines[0].Title, list.Lines[^1].Title));
+        Assert.Equal("Monitor arm cable 50", (await PricesAsync(new(Kind: "monitors", Order: "price"))).Lines[0].Title); // the order by price stays the price
     }
 
     // ---- search ----

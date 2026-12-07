@@ -8,7 +8,7 @@ using GeDeals.Core.Shops;
 namespace GeDeals.Collectors;
 
 /// <param name="Used">Requests of today.</param>
-/// <param name="LastAsked">The last day before today with a request.</param>
+/// <param name="LastAsked">The last day before today with a request of the round. "Update now" moves no day of the round.</param>
 /// <param name="FailedRuns">So many of the last runs of today have failed, one after the other.</param>
 /// <param name="Watched">Keys of the lists with goods that the customer chose or watches, and that have no page of their own.</param>
 internal sealed record ShopSite(
@@ -21,11 +21,14 @@ internal sealed record ShopSite(
     /// <summary>The part of <see cref="Watched"/> with single goods of "My list".</summary>
     public IReadOnlySet<string> Tracked { get; init; } = new HashSet<string>();
 
+    /// <summary>The round asked a page today. "Update now" does not count: it moves no day of the round.</summary>
+    public bool AskedToday { get; init; }
+
     public required IShopConnector Connector { get; init; }
 
     public ShopRow? Row => Connector.Row;
 
-    public bool Usable => Source is { Enabled: true, BlockedAt: null };
+    public bool Usable => Source is { Enabled: true, BlockedAt: null, WaitsForRobots: false };
 }
 
 /// <summary>The page of one product: one that the customer tracks, or one whose price has fallen so far that other shops are worth a look.</summary>
@@ -97,7 +100,7 @@ internal static class ShopPlan
         if ((source.RobotsText is null || !(now < source.RobotsReadAt + SiteClient.RobotsLast))
             && (now < source.RobotsFailedAt + Wait || DailyPages.Free(source.Code, source.DailyPageLimit, site.Used, RunKind.Robots, now) == 0))
             return null;
-        if (site.Used.GetValueOrDefault(RunKind.Shop) == 0 && site.LastAsked > today.AddDays(-source.ReadEveryDays))
+        if (!site.AskedToday && site.LastAsked > today.AddDays(-source.ReadEveryDays))
             return null;
         var list = Ordered(site, today).FirstOrDefault(l => IsDue(site, l, now, today));
         var tracked = Tracked(site, now).Take(TrackedADay(site) - Touched(site, today, tracked: true)).FirstOrDefault()?.List;
@@ -252,7 +255,7 @@ internal static class ShopPlan
         var (rest, left) = (PagesOf(site, l => !Daily(l)), site.Source.DailyPageLimit - TrackedADay(site) - PagesOf(site, Daily));
         int? days = left < 0 || (rest > 0 && left == 0) ? null : rest == 0 ? 1 : Days(rest, left);
         var done = site.Lists.Select(l => site.States.GetValueOrDefault(l.Key)?.RoundDoneOn).ToList();
-        if (days is not null && site.Row is not null)
+        if (days is not null && site.Row is not null && site.Lists.Count > 0) // all of its lists can be closed
             days = Math.Max(days.Value, site.Lists.Min(l => EveryDays(site, l))); // the next round does not begin earlier
         return new(days * site.Source.ReadEveryDays, done.Contains(null) ? null : done.Min(), site.States.Values.Count(s => s.Cut));
     }
@@ -265,8 +268,17 @@ internal static class ShopPlan
         if (NextOf(site, now) is not null)
             return today;
         var due = site.Lists.Min(l => site.States.GetValueOrDefault(l.Key)?.RoundDoneOn?.AddDays(EveryDays(site, l)) ?? today);
-        var asked = site.Used.GetValueOrDefault(RunKind.Shop) > 0 ? today : site.LastAsked;
+        var asked = site.AskedToday ? today : site.LastAsked;
         return new[] { due, today.AddDays(1), asked?.AddDays(site.Source.ReadEveryDays) ?? due }.Max();
+    }
+
+    /// <summary>When the round reads this list again, roughly: when it is due, and not before the next day with a request. Null: never.</summary>
+    public static DateOnly? ListDueOn(ShopSite site, ShopList list, DateTimeOffset now)
+    {
+        if (NextOn(site, now) is not { } next)
+            return null;
+        var due = site.States.GetValueOrDefault(list.Key)?.RoundDoneOn?.AddDays(EveryDays(site, list) * site.Source.ReadEveryDays);
+        return due > next ? due : next;
     }
 
     /// <summary>The first day on which a list of these is finished, roughly: the place in the order by the pages of a day.</summary>

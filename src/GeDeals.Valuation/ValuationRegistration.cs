@@ -1,6 +1,8 @@
+using GeDeals.Core.Config;
 using GeDeals.Core.Contracts;
 using GeDeals.Core.Shops;
 using GeDeals.Valuation.Shops;
+using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
 
 namespace GeDeals.Valuation;
@@ -29,7 +31,10 @@ public static class ValuationRegistration
         services.AddScoped<IBriefService, BriefService>();
         services.AddSingleton<ShopWords>();
         // The bot token is part of the URL, so requests to Telegram must not be logged.
-        services.AddHttpClient<ITelegramSender, TelegramSender>(http => http.Timeout = TimeSpan.FromSeconds(15)).RemoveAllLoggers();
+        services.AddHttpClient<TelegramSender>(nameof(ITelegramSender), http => http.Timeout = TimeSpan.FromSeconds(15)).RemoveAllLoggers();
+        services.AddTransient<CopyTelegram>();
+        // A copy beside the real app writes its messages to the log (docs/PLAN_0.10.md, section 8.4).
+        services.AddTransient<ITelegramSender>(s => AppHost.IsCopy(s.GetRequiredService<IConfiguration>()) ? s.GetRequiredService<CopyTelegram>() : s.GetRequiredService<TelegramSender>());
         return services;
     }
 }

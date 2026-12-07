@@ -14,8 +14,9 @@ import { isAddress } from '../components/SecondHandSearch'
 import { TellMeButton } from '../components/TellMeDialog'
 import { BackLink, Button, ButtonLink, EmptyState, linkClass, Loaded, Page } from '../components/ui'
 import { UnknownLink } from '../components/UnknownLink'
+import { FindUpdateLine } from '../components/UpdateNow'
 import { useI18n } from '../i18n'
-import { CONDITIONS, conditionsOf, FACT, FIND_ORDERS, findQuery, MAIN_FACTS, NOT_SAID, OFFER_FILTERS, rangeOf, toggleCondition, toRange, withNotSaid, withoutUnderstood } from '../lib/finds'
+import { CONDITIONS, conditionsOf, FACT, FIND_ORDERS, findQuery, findText, MAIN_FACTS, NOT_SAID, OFFER_FILTERS, rangeOf, toggleCondition, toRange, withNotSaid, withoutUnderstood } from '../lib/finds'
 import { groupOf, MAX_PRICE, OR, several } from '../lib/priceFilters'
 import { childrenOf, kindPath, parseSize, pathOf, PRICES, WHOM } from '../lib/shops'
 import { useDraft, useFilterParams } from '../lib/useParams'
@@ -46,6 +47,9 @@ export function ShopKindPage() {
   )
 }
 
+/** Fewer lines than this: "Who sells such things" comes before them. */
+const FEW_FOUND = 5
+
 /** Words, a kind, or both: one page for finding anything. */
 export function FindPage() {
   const shops = useShops()
@@ -70,6 +74,10 @@ function Find({ kind, kinds }: { kind?: ShopKindDto; kinds: ShopKindDto[] }) {
   const children = kind ? childrenOf(kinds, kind.code) : []
   const title = kind ? kind.name : q ? t('find.words', { q }) : chosen ? chosen.name : t('find.title')
   const measured = chosen && !chosen.sized ? parseSize(get('size')) : null
+  // A link is no kind of thing: who sells "such things" says nothing about it.
+  const coverage = ((q && !isAddress(q)) || chosen) && <Coverage q={q || null} kind={chosen?.code ?? null} />
+  // With a few lines the answer is how little of the market we read: it comes first, with its buttons.
+  const few = finds.data !== undefined && finds.data.total < FEW_FOUND
   return (
     <>
       <BackLink to={above ? kindPath(above.code) : '/shops'}>{above ? above.name : t('nav.shops')}</BackLink>
@@ -99,17 +107,17 @@ function Find({ kind, kinds }: { kind?: ShopKindDto; kinds: ShopKindDto[] }) {
             ))}
           </nav>
         )}
+        {few && coverage}
         <Loaded query={finds}>
           {(data) => (
             <div className="space-y-6">
               {/* Filters with nothing to filter are noise; a chosen one stays, so that it can be taken away. */}
               {(data.total > 0 || data.oldCount > 0 || data.understood.some((x) => x.filter !== 'kind') || [...params.keys()].some((x) => x !== 'q' && x !== 'kind')) && <Filters data={data} fixedKind={kind} own={own} order={String(query.order ?? '')} group={group} />}
-              <Found data={data} kind={chosen} mySizes={query.size === 'my' ? [...new Set(own)].join(', ') : ''} />
+              <Found data={data} kind={chosen} mySizes={query.size === 'my' ? [...new Set(own)].join(', ') : ''} find={findText(query)} name={title} />
             </div>
           )}
         </Loaded>
-        {/* A link is no kind of thing: who sells "such things" says nothing about it. */}
-        {((q && !isAddress(q)) || chosen) && <Coverage q={q || null} kind={chosen?.code ?? null} />}
+        {!few && coverage}
       </Page>
     </>
   )
@@ -250,7 +258,7 @@ function FactFilter({ filter }: { filter: FindFilterDto }) {
   )
 }
 
-function Found({ data, kind, mySizes }: { data: FindsDto; kind?: ShopKindDto; mySizes: string }) {
+function Found({ data, kind, mySizes, find, name }: { data: FindsDto; kind?: ShopKindDto; mySizes: string; find: string; name: string }) {
   const { t, f } = useI18n()
   const [params] = useSearchParams()
   const { get, set } = useFilterParams()
@@ -294,6 +302,7 @@ function Found({ data, kind, mySizes }: { data: FindsDto; kind?: ShopKindDto; my
       </div>
       {data.lines.length > 0 ? (
         <>
+          <FindUpdateLine find={find} name={name} />
           <ShopLines lines={data.lines} byUnit={get('order') === 'unit' || (!get('order') && Boolean(data.kind?.unit))} />
           <Pager
             page={data.page}

@@ -115,13 +115,13 @@ public class AlertServiceTests(TestDatabase database) : DatabaseTest(database)
     }
 
     /// <summary>The real registration with a fake network.</summary>
-    private static (ITelegramSender Sender, LogCollector Log) Sender(HttpMessageHandler handler)
+    private static (ITelegramSender Sender, LogCollector Log) Sender(HttpMessageHandler handler, string? port = null)
     {
         var log = new LogCollector();
         var services = new ServiceCollection()
             .AddLogging(b => b.SetMinimumLevel(LogLevel.Trace).AddProvider(log))
             .AddSingleton<IConfiguration>(new ConfigurationBuilder().AddInMemoryCollection(
-                new Dictionary<string, string?> { ["Telegram:BotToken"] = Token, ["Telegram:ChatId"] = "42" }).Build());
+                new Dictionary<string, string?> { ["Telegram:BotToken"] = Token, ["Telegram:ChatId"] = "42", ["App:Port"] = port }).Build());
         services.AddGeDealsValuation();
         services.AddHttpClient(nameof(ITelegramSender)).ConfigurePrimaryHttpMessageHandler(() => handler);
         return (services.BuildServiceProvider().GetRequiredService<ITelegramSender>(), log);
@@ -149,5 +149,21 @@ public class AlertServiceTests(TestDatabase database) : DatabaseTest(database)
         using var stopped = new CancellationTokenSource();
         await stopped.CancelAsync();
         await Assert.ThrowsAnyAsync<OperationCanceledException>(() => Sender(new FakeHandler(_ => throw new TaskCanceledException())).Sender.SendAsync("x", stopped.Token));
+    }
+
+    /// <summary>A copy of the app beside the real one writes its messages to the log (docs/PLAN_0.10.md, section 8.6, test 9).</summary>
+    [Fact]
+    public async Task A_copy_on_another_port_sends_nothing_to_Telegram()
+    {
+        var handler = new FakeHandler(_ => new HttpResponseMessage(HttpStatusCode.OK));
+        var (sender, log) = Sender(handler, port: "5081");
+        Assert.Equal("Not sent: this is a copy of the app on port 5081", await sender.SendAsync("Milk is cheaper at 2nabiji", default));
+        Assert.Empty(handler.Requests);
+        Assert.Contains(log.Lines, l => l.Contains("Milk is cheaper at 2nabiji") && l.Contains("5081"));
+        Assert.DoesNotContain(log.Lines, l => l.Contains(Token));
+
+        var (real, _) = Sender(handler, port: "5080");
+        Assert.Null(await real.SendAsync("x", default));
+        Assert.Single(handler.Requests);
     }
 }

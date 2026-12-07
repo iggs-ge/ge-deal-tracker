@@ -286,7 +286,7 @@ internal sealed class CategoryCalculation(
         var read = new HashSet<long>();
         foreach (var source in sources)
         {
-            var rows = await source.AsNoTracking().Where(x => x.Status == ListingStatus.Active && x.DealType == DealType.Sale).Select(x => new
+            var rows = await source.AsNoTracking().Where(x => x.Status == ListingStatus.Active && x.DealType == DealType.Sale).Where(ListingStale.NotStale(db, now)).Select(x => new
             {
                 x.Id, x.CategoryCode, x.City, x.Attributes, x.PriceGel, x.LastSeen, x.DuplicateKey, Verdict = (Verdict?)x.Valuation!.Verdict,
             }).ToListAsync(ct);

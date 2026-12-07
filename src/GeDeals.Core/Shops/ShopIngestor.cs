@@ -39,11 +39,15 @@ public sealed class ShopIngestor(AppDbContext db)
     /// <param name="readOn">Code of the source, or <see cref="ShopItem.Saved"/>.</param>
     /// <param name="listKey">Null: not a list, so the things stay in the one where they were found.</param>
     /// <param name="listKind">What the list mostly brings.</param>
+    /// <param name="listPage">The page of the list, kept with each thing so that "Update now" can ask it again.</param>
+    /// <param name="round">The round of the list stores the page (<see cref="ShopItem.RoundSeenAt"/>). False for every other reading: updates, imports, the extension.</param>
     public async Task<ShopStored> ApplyAsync(
-        string readOn, string? listKey, IReadOnlyList<ShopDraft> drafts, DateTimeOffset now, CancellationToken ct, string? listKind = null)
+        string readOn, string? listKey, IReadOnlyList<ShopDraft> drafts, DateTimeOffset now, CancellationToken ct, string? listKind = null, int? listPage = null, bool round = false)
     {
         await using var transaction = await BeginAsync(db, ct);
         var page = await PageAsync(readOn, listKey, [.. drafts.Select(d => d.ExternalId).Concat(drafts.Select(d => d.VariantOf).OfType<string>()).Distinct()], now, ct, listKind);
+        page.ListPage = listKey is not null && listPage is { } number ? (short)Math.Clamp(number, 0, short.MaxValue) : null;
+        page.Round = round;
         if (drafts.Any(d => d.Currency != ShopMoney.Gel))
             page.Rates = await RatesAsync(page.Today, ct);
         if (ShopBrands.SitesWithMarks.Contains(readOn))
@@ -192,6 +196,10 @@ public sealed class ShopIngestor(AppDbContext db)
         public HashSet<ShopItem> NewStock { get; } = [];
         /// <summary>GEL for one, of the day.</summary>
         public Dictionary<string, decimal> Rates { get; set; } = [];
+        /// <summary>Of the list, see <see cref="ShopItem.ListPage"/>.</summary>
+        public short? ListPage { get; set; }
+        /// <summary>The round of the list reads it, see <see cref="ShopItem.RoundSeenAt"/>.</summary>
+        public bool Round { get; set; }
         /// <summary>A row of the data file reads it, and a round can be longer than a price is current.</summary>
         public bool ByRow { get; set; }
         /// <summary>Only of a shop that the customer added.</summary>
@@ -256,16 +264,26 @@ public sealed class ShopIngestor(AppDbContext db)
             throw new SiteTroubleException(SiteTrouble.WrongPrices, "Its prices changed by the same factor of 10 or 100.");
     }
 
-    private sealed record Facts(string Title, string? Barcode, ShopKind Kind, ShopAmount? Size, string? Brand, PriceFor PriceFor, string? FactKey);
+    /// <summary>Where a list page saw it, and whether that was its round.</summary>
+    private static void Saw(Page page, ShopItem item)
+    {
+        if (page.ListPage is { } number)
+            item.ListPage = number;
+        if (page.Round)
+            item.RoundSeenAt = page.Now;
+    }
+
+    /// <param name="Overruled">The kind of the site's category, when the title took the thing away from it (docs/PLAN_0.10.md, section 6.3).</param>
+    private sealed record Facts(string Title, string? Barcode, ShopKind Kind, ShopAmount? Size, string? Brand, PriceFor PriceFor, string? FactKey, string? Overruled = null);
 
     /// <summary>What the page says about one thing, without a question to the database.</summary>
     private static Facts Read(Page page, ShopDraft draft)
     {
         var barcode = Barcode.Parse(draft.Barcode) ?? Barcode.OfMaker(draft.MakerCode);
         var title = CleanTitle(page.ReadOn, draft, barcode);
-        var kind = draft.KindCode is { } code ? ShopKinds.Get(code)
-            : page.Items.GetValueOrDefault(draft.ExternalId)?.Product is { KindChosen: true } chosen ? ShopKinds.Get(chosen.KindCode)
-            : ShopKinds.Of(page.ReadOn, draft.SiteKind, title, page.ListKind, page.Sells, draft.SiteKind is null ? null : page.Kinds.GetValueOrDefault(draft.SiteKind));
+        var (kind, overruled) = draft.KindCode is { } code ? new ShopKindAnswer(ShopKinds.Get(code), null)
+            : page.Items.GetValueOrDefault(draft.ExternalId)?.Product is { KindChosen: true } chosen ? new ShopKindAnswer(ShopKinds.Get(chosen.KindCode), null)
+            : ShopKinds.Judge(page.ReadOn, draft.SiteKind, title, page.ListKind, page.Sells, draft.SiteKind is null ? null : page.Kinds.GetValueOrDefault(draft.SiteKind), PieceGel(draft));
         var size = ShopSize.Of(title, draft.SizeAmount, draft.SizeUnit, kind);
         var brand = ShopBrands.Of(draft.Brand, title, kind);
         if (brand is null && page.Brands is not null)
@@ -273,8 +291,11 @@ public sealed class ShopIngestor(AppDbContext db)
         var priceFor = draft is { KindCode: null, PriceFor: PriceFor.Piece } && kind.ByWeight == true && size == new ShopAmount(1, ShopSize.Kilo) && barcode is null ? PriceFor.Kg : draft.PriceFor;
         // The titles of pricechek.ge are put together by the site, and it has put its shops together already.
         return new(title, barcode, kind, size, brand, priceFor, page.ReadOn == SourceCodes.Pricechek || !Joins(draft) ? null
-            : ShopIdentity.FactKey(kind, brand, ShopFacts.Read(kind.Code, title, AttributesOf(draft), brand, page.ReadOn, draft.SiteKind), priceFor, title));
+            : ShopIdentity.FactKey(kind, brand, ShopFacts.Read(kind.Code, title, AttributesOf(draft), brand, page.ReadOn, draft.SiteKind), priceFor, title), overruled?.Code);
     }
+
+    /// <summary>A device costs at least so much (docs/PLAN_0.10.md, section 6.1): only a price in lari for one piece says it.</summary>
+    private static decimal? PieceGel(ShopDraft draft) => draft is { Currency: ShopMoney.Gel, PriceFor: PriceFor.Piece, PriceFrom: false } && draft.Price > 0 ? draft.Price : null;
 
     /// <summary>Each doubt means: it stays alone. At one shop the code of a copy is the barcode of the original.</summary>
     private static bool Joins(ShopDraft draft) => draft is { Condition: ShopCondition.New, PriceFrom: false, Currency: ShopMoney.Gel } && draft.PriceFor != PriceFor.NotSaid;
@@ -365,7 +386,7 @@ public sealed class ShopIngestor(AppDbContext db)
     /// <summary>Null: skipped.</summary>
     private async Task<ShopItem?> StoreAsync(Page page, ShopDraft draft, long? productId, CancellationToken ct)
     {
-        var (title, barcode, kind, size, brand, priceFor, factKey) = Read(page, draft);
+        var (title, barcode, kind, size, brand, priceFor, factKey, overruled) = Read(page, draft);
         var price = Math.Round(draft.Price, 2, MidpointRounding.AwayFromZero);
         (decimal Price, string Currency)? asked = draft.Currency == ShopMoney.Gel ? null : (price, draft.Currency);
         if (asked is not null)
@@ -377,6 +398,7 @@ public sealed class ShopIngestor(AppDbContext db)
             if (item is not null)
             {
                 item.SeenAt = page.Now; // it is in the list, so it is not gone. But nobody saw a price of today
+                Saw(page, item);
                 if (draft.Stock == ShopStock.SoldOut && item.Stock != ShopStock.SoldOut)
                 {
                     SetStock(page, item, ShopStock.SoldOut, draft.StockCount, isNew: false);
@@ -428,8 +450,9 @@ public sealed class ShopIngestor(AppDbContext db)
         item.VariantOf = draft.VariantOf ?? (draft.PriceFrom ? item.VariantOf : null);
         if (AttributesOf(draft) is var attributes && (attributes.Count != item.Attributes.Count || attributes.Except(item.Attributes).Any())) // the database has its own order
             item.Attributes = attributes;
-        (item.SiteKind, item.ShopRef) = (draft.SiteKind ?? item.SiteKind, draft.ShopRef ?? item.ShopRef);
+        (item.SiteKind, item.ShopRef, item.OverruledKind) = (draft.SiteKind ?? item.SiteKind, draft.ShopRef ?? item.ShopRef, overruled);
         item.ListKey = page.ListKey ?? item.ListKey;
+        Saw(page, item);
         if (draft.Sizes.Count > 0)
             item.Sizes = [.. draft.Sizes];
         else if (kind.Sized is not null && SizesIn(item.Attributes) is { Count: > 0 } named)
@@ -680,6 +703,9 @@ public sealed class ShopIngestor(AppDbContext db)
         (product.ModelKey, product.Colour, product.Detail) =
             (ShopIdentity.ModelKey(best.Brand, best.MakerCode), ShopIdentity.Colour(best.MakerCode), ShopNames.DetailOf(kind, best.Title));
         product.Facts = ShopFacts.Merge((read.Count > 0 ? read : items).Select(i => ShopFacts.Read(i, kind.Code).Facts));
+        // Only of new goods, and only to propose a pair (docs/PLAN_0.10.md, section 9.1).
+        product.DeviceKey = product.Condition != ShopCondition.New ? null
+            : read.Where(i => i.Compares && i.Condition == ShopCondition.New).Select(i => ShopModels.Of(kind.Code, i.Brand, i.Title, i.Attributes)?.Key).FirstOrDefault(k => k is not null);
         product.SearchText = ShopText.Join(items.Select(i => i.Title).Append(best.Brand).Append(best.MakerCode).Append(best.Barcode).SelectMany(ShopText.Words)
             .Concat(ShopKinds.SearchWords(kind)).Distinct());
     }

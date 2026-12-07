@@ -1,5 +1,5 @@
 // Niches of "Buy to resell" and the sites of the shops page that the customer changes: made up, for `npm run dev:mock` and the tests.
-import type { LookDto, NicheChoices, NicheDto, NicheSign, NichesDto, RulesAnswer, SourceDto, SourceStateDto, SourcesUpdateDto } from '../src/api/types'
+import type { LookDto, NicheChoices, NicheDto, NicheSign, NichesDto, NoRobotsDto, RulesAnswer, SourceDto, SourceStateDto, SourcesUpdateDto } from '../src/api/types'
 import type { MockResponse, Scenario } from './mock'
 import { dayIn, type createShops } from './mockShops'
 
@@ -154,7 +154,28 @@ export function createSiteChanges(sources: SourceDto[]) {
       return ok(method === 'GET' ? looks.get(action ?? '') : null)
     }
     if (method === 'POST' && action === 'rules') return ok(rules(id ?? '', (body as { answer: RulesAnswer }).answer))
+    if (method === 'POST' && action === 'no-robots') return noRobots(id ?? '', (body as NoRobotsDto).yes)
+    // leave-out and read-again: both take the list out of the question
+    if (method === 'POST' && action === 'lists' && part) return leaveOut(id ?? '', decodeURIComponent(part))
     return null
+  }
+
+  /** As the server: only a site that waits for the answer, else 409. */
+  function noRobots(code: string, yes: boolean): MockResponse {
+    const x = sources.find((s) => s.code === code)
+    if (!x) return { status: 404, body: { title: 'Not found', status: 404 } }
+    if (x.needsYou !== 'noRobots') return { status: 409, body: { title: 'This site has a robots.txt, or you answered already.', status: 409, code: 'noRobots' } }
+    Object.assign(x, yes ? { needsYou: null, troubleSince: null } : { needsYou: null, troubleSince: null, enabled: false, offBecause: 'noRobots' })
+    return { status: 200, body: x }
+  }
+
+  function leaveOut(code: string, list: string): MockResponse {
+    const x = sources.find((s) => s.code === code)
+    if (!x) return { status: 404, body: { title: 'Not found', status: 404 } }
+    if (!x.moved.some((m) => m.list === list && m.otherSite)) return { status: 409, body: { title: 'This list does not send us to another site.', status: 409, code: 'notMoved' } }
+    x.moved = x.moved.filter((m) => m.list !== list)
+    if (x.needsYou === 'moved' && !x.moved.some((m) => m.otherSite)) x.needsYou = null
+    return { status: 200, body: x }
   }
 
   /** The answer about its rules, or saving it as a site. */

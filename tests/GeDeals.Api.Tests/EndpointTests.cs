@@ -387,6 +387,28 @@ public class EndpointTests : IAsyncLifetime
         Assert.Equal(40, all.Items[0].Valuation!.Score!.Value);
     }
 
+    /// <summary>An ad of a site that stopped us, not seen for more than 3 days (docs/PLAN_0.10.md, section 5.3). Its status stays.</summary>
+    [Fact]
+    public async Task An_ad_of_a_stopped_site_is_stale_after_3_days_and_not_counted_as_seen_now()
+    {
+        var (old, recent, removed) = (Car(10000), Car(11000), Car(12000));
+        (old.LastSeen, recent.LastSeen, removed.LastSeen) = (ApiFactory.Start.AddDays(-4), ApiFactory.Start.AddDays(-3), ApiFactory.Start.AddDays(-4));
+        (removed.Status, removed.RemovedAt) = (ListingStatus.Removed, ApiFactory.Start.AddDays(-4));
+        await _app.SaveAsync(old, recent, removed);
+        await using (var db = _app.Db())
+            await db.Sources.Where(s => s.Code == SourceCodes.MyAuto).ExecuteUpdateAsync(s => s.SetProperty(x => x.BlockedAt, ApiFactory.Start.AddDays(-5)));
+
+        var shown = (await _app.GetAsync<PagedDto<ListingSummaryDto>>("/listings")).Items.ToDictionary(l => l.Id, l => l.StaleSince);
+        Assert.Equal((new DateOnly(2026, 11, 28), null), (shown[old.Id], shown[recent.Id]));
+        Assert.Null((await _app.GetAsync<ListingDetailDto>($"/listings/{removed.Id}")).Listing.StaleSince); // it is gone, not stale
+        Assert.Equal(new DateOnly(2026, 11, 28), (await _app.GetAsync<ListingDetailDto>($"/listings/{old.Id}")).Listing.StaleSince);
+        Assert.Equal(1, (await _app.GetAsync<StatusDto>("/status")).ActiveListingCount);
+
+        await _app.SendAsync<SourceDto>(Post, "/sources/myauto/resume", new { });
+        Assert.Null((await _app.GetAsync<PagedDto<ListingSummaryDto>>("/listings")).Items.Single(l => l.Id == old.Id).StaleSince);
+        Assert.Equal(2, (await _app.GetAsync<StatusDto>("/status")).ActiveListingCount);
+    }
+
     [Fact]
     public async Task An_item_that_is_listed_several_times_is_one_row()
     {

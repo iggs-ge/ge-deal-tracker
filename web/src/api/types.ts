@@ -74,7 +74,7 @@ export type AlertStatus = 'sent' | 'notSent' | 'failed'
 export type SourceHealth = 'ok' | 'warning' | 'error' | 'blocked' | 'off' | 'neverRun'
 export type SourceGroup = 'shop' | 'secondHand' | 'other'
 export type StopKind = 'refused' | 'rateLimited' | 'forbidden'
-export type SiteTrouble = 'wrongPrices' | 'noPrices' | 'otherThings' | 'fewCards' | 'soldOut' | 'pageChanged' | 'noAnswer' | 'stopped' | 'readRules'
+export type SiteTrouble = 'wrongPrices' | 'noPrices' | 'otherThings' | 'fewCards' | 'soldOut' | 'pageChanged' | 'noAnswer' | 'stopped' | 'readRules' | 'noRobots' | 'moved'
 export type RulesAnswer = 'read' | 'forbidden' | 'notSure'
 export type LookStep = 'begun' | 'rules' | 'goods' | 'ready' | 'refused' | 'byHand' | 'failed'
 export type ShopCodeKind = 'own' | 'maker' | 'barcode' | 'isbn'
@@ -192,6 +192,8 @@ export interface AppSettings {
   rotationEnabled: boolean
   liveCheckMaxPages: number
   telegramMaxPerRun: number
+  /** The root of another drive for a second copy of each daily backup, from GET /data/drives. Null: none. */
+  backupCopyFolder: string | null
 }
 
 // ---- status ----
@@ -225,6 +227,63 @@ export interface StatusDto {
   newShopFindCount: number
   /** Prices of shops that we know, also old ones. */
   shopPriceCount: number
+  lastRestoreCheckAt: DateTime | null
+  lastRestoreCheckOk: boolean | null
+  /** The last second copy of a daily backup that was written. */
+  secondCopyAt: DateTime | null
+  secondCopyFolder: string | null
+}
+
+// ---- data health (docs/PLAN_0.10.md, section 8) ----
+
+/** The whole database in one line. */
+export interface DataHealthDto {
+  /** Goods of shops with a price. */
+  shopPrices: number
+  /** Sites with goods that are offered now. */
+  shops: number
+  listings: number
+  /** Of the goods offered now, seen in the last 2 days. Null without any. */
+  seenIn2DaysPct: number | null
+  /** The first day of our own history of shop prices. */
+  historySince: DateOnly | null
+  /** From this day a usual price can be known. */
+  usualFrom: DateOnly | null
+  products: number
+  inTwoOrMoreShops: number
+  needYou: number
+  errors: number
+  lastRestoreCheck: RestoreCheckDto | null
+  restoreCheckRunning: boolean
+  secondCopy: SecondCopyDto
+}
+
+export interface RestoreCheckDto {
+  at: DateTime
+  ok: boolean
+  /** The name of the daily backup. */
+  file: string
+  /** Rows of each counted table in the restored copy. */
+  counts: Record<string, number>
+  /** Why it failed, or why it was not checked. */
+  problem: string | null
+}
+
+export interface SecondCopyDto {
+  /** The chosen drive. Null: none. */
+  folder: string | null
+  at: DateTime | null
+  /** Since then each copy failed. */
+  missingSince: DateTime | null
+  problem: string | null
+}
+
+/** A drive that can hold the second copy. */
+export interface DriveDto {
+  root: string
+  label: string
+  freeBytes: number
+  removable: boolean
 }
 
 // ---- catalog ----
@@ -317,8 +376,42 @@ export interface SourceDto {
   firstForMe: boolean
   /** Of shop-sites.json: electronics, food and so on. Null: not a shop of the file. */
   shopGroup: string | null
-  /** Off until the customer switches it on by itself: shopify (a decision of the owner), adults. */
+  /** Off until the customer switches it on by itself: shopify (a decision of the owner), adults, noRobots (the customer said no). */
   offBecause: string | null
+  /** The first day of the trouble in needsYou, when it is one of its pages. */
+  troubleSince: DateOnly | null
+  /** Its lists that the site sends to another address for good, and that are not left out. */
+  moved: MovedListDto[]
+  /** Shops only: the last day on which a price of it was seen. Its prices are current for 7 days from then. */
+  lastSeenOn: DateOnly | null
+  /** Of its goods offered now, seen in the last 2 days. Null without any. */
+  seenIn2DaysPct: number | null
+  unknownStockPct: number | null
+  notRecognisedPct: number | null
+  /** From the rows of the last two days. Null when they are missing. */
+  newSinceYesterday: number | null
+  /** Net: goods that came back count against it. */
+  goneSinceYesterday: number | null
+  /** The number that the site gives is not below what we read. */
+  siteGoodsTrusted: boolean
+  /** Our goods of the number that the site gives, only when it is trusted. */
+  shareOfSitePct: number | null
+}
+
+/** A list of a shop that moved for good. */
+export interface MovedListDto {
+  /** Its key. */
+  list: string
+  /** The whole address it moved to. */
+  to: string
+  at: DateTime
+  /** On another site, or without https: never followed, and the list is not read until it is left out. */
+  otherSite: boolean
+}
+
+/** May a shop whose robots.txt is a web page be read as if it had none? */
+export interface NoRobotsDto {
+  yes: boolean
 }
 
 /** Many sites at once. Null: it stays. */
@@ -499,6 +592,8 @@ export interface ListingSummaryDto {
   groupId: number | null
   groupName: string | null
   valuation: ValuationDto | null
+  /** Its site stopped us and it was not seen for more than 3 days: the day it was seen last. It may be gone. */
+  staleSince: DateOnly | null
 }
 
 export interface ValuationDto {
@@ -1829,6 +1924,7 @@ export type ShopFactCode =
   | 'doubtfulOther'
   | 'cheaperNotInSize'
   | 'offerEnded'
+  | 'farFromKind'
 /** Where a line stands in a list. Only the first two have a price that can be compared. */
 export type ShopSection = 'current' | 'otherUnit' | 'noSize' | 'old' | 'soldOut'
 export type ShopLinkTo = 'shop' | 'ekalata' | 'pricechek' | 'none'
@@ -2056,6 +2152,8 @@ export interface ShopFact {
   day: DateOnly | null
   /** Code of another shop. */
   shop: string | null
+  /** The price is for one litre, kilo or piece of the kind: l, kg or piece. */
+  unit?: string | null
 }
 
 export interface ShopItemSize {
@@ -2344,6 +2442,32 @@ export interface CoverageSiteDto {
 }
 
 /** A category of a shop whose goods are in no kind, or only in a group. */
+/** A product that the title took away from the kind of its site category: a hub is no laptop. */
+export interface DisagreeLineDto {
+  productId: number
+  title: string
+  /** The site that read it. */
+  source: string
+  sourceName: string
+  /** As the site names it. */
+  siteCategory: string
+  /** What the category of the site would have said. */
+  siteKind: string
+  siteKindName: string
+  /** Where it is now. */
+  kind: string
+  kindName: string
+  price: number
+}
+
+/** "Title and site disagree": the largest site first, 50 at a time. */
+export interface UnsortedDisagreeDto {
+  lines: DisagreeLineDto[]
+  total: number
+  page: number
+  pageSize: number
+}
+
 export interface UnsortedDto {
   source: string
   sourceName: string
@@ -2364,6 +2488,59 @@ export interface SiteKindInputDto {
 
 export interface ProductKindInputDto {
   kind: string | null
+}
+
+/** Why two products may be one: the same model by their titles, a barcode that is split today, or nearly the same words. */
+export type SameReason = 'model' | 'barcode' | 'words'
+
+/** What speaks against a pair. otherSize: the same barcode, but the titles name other sizes. */
+export type SameDoubt = 'otherSize'
+
+/** One product of a pair of "Same product?". */
+export interface SameSideDto {
+  productId: number
+  /** The shop's own title of its cheapest current price. */
+  title: string
+  /** The shop of that price. */
+  shopName: string
+  /** Shops with a current new price. */
+  shopCount: number
+  price: number
+  /** "6.2 l". Null: none is known. */
+  size: string | null
+}
+
+/** Two products that may be one, for the owner to join with one click. Nothing is joined before. */
+export interface SameCandidateDto {
+  a: SameSideDto
+  b: SameSideDto
+  reason: SameReason
+  /** Of the words of both titles without brand, colour, kind and size, the share that both have, in percent. */
+  score: number
+  /** With reason model: what the model key is built from, "Apple iPhone 15, 128 GB". */
+  model: string | null
+  doubt: SameDoubt | null
+  kind: string
+  kindName: string
+}
+
+/** "Same product?": models first, then split barcodes, then the kinds of "What I want to see", then the dearer pairs; 30 at a time. */
+export interface SameCandidatesDto {
+  lines: SameCandidateDto[]
+  total: number
+  page: number
+  pageSize: number
+}
+
+/** A pair of "Same product?". The order does not matter. */
+export interface SamePairInputDto {
+  a: number
+  b: number
+}
+
+export interface SameJoinedDto {
+  /** The product that has both now. */
+  id: number
 }
 
 export interface SameInputDto {
@@ -2417,6 +2594,12 @@ export interface ShopPriceDto {
   stockCount: number | null
   /** Of this price. Different conditions are never compared. */
   condition: ShopCondition
+  /** The shop names an old price that is more than 5 times this one, so it is not shown and is no discount. */
+  oldNotShown: boolean
+  /** When the price was last seen on its page. Null: typed, saved or of a board. */
+  seenAt: DateTime | null
+  /** The shop's own title of this price. Null on lines that are no prices of a shop. */
+  title?: string | null
 }
 
 export interface ShopOtherSiteDto {
@@ -2493,6 +2676,12 @@ export interface ShopProductDto {
   kindChosen: boolean
   /** The same brand, model and facts, and more than twice as dear or less than half. The customer says whether they are the same. */
   perhapsSame: ShopLineDto[]
+  /** No shop has a price now, and the first sold-out one of prices is so since this day. */
+  soldOutSince: DateOnly | null
+  /** It was never in stock when we looked: soldOutSince is the day we first saw it, and says nothing about a sale. */
+  soldOutWhenFirstSeen: boolean
+  /** Shops of it were joined by their titles, not by a barcode or maker code. The Careful budget does not count those. */
+  joinedByTitles?: boolean
 }
 
 export interface ShopUsedDto {
@@ -2767,4 +2956,114 @@ export interface ShopTargetPreviewDto {
   lowest: number | null
   middle: number | null
   highest: number | null
+}
+
+// ---- update now (docs/PLAN_0.10.md, section 7) ----
+
+export type UpdateScope = 'product' | 'search' | 'site'
+export type UpdateState = 'waiting' | 'reading' | 'done' | 'partly' | 'nothing'
+export type UpdateReason =
+  | 'off'
+  | 'rules'
+  | 'robots'
+  | 'refused'
+  | 'forbidden'
+  | 'pageChanged'
+  | 'noPages'
+  | 'notAllowed'
+  | 'notRead'
+  | 'notLearned'
+  | 'broken'
+  | 'closed'
+  | 'notThere'
+  | 'failed'
+  | 'stopped'
+  | 'limit'
+  | 'interrupted'
+export type UpdateRefusal = 'same' | 'full' | 'nothing' | 'off'
+
+export interface UpdateInputDto {
+  scope: UpdateScope
+  productId: number | null
+  /** The address of the find page after "?": "q=iphone&kind=phones". */
+  find: string | null
+  source: string | null
+  kind: string | null
+  /** Read it first after midnight, when nothing can be read now. */
+  tomorrow: boolean
+}
+
+/** A site that would be read now. */
+export interface UpdateSiteDto {
+  source: string
+  name: string
+  pages: number
+  /** Pages left today for an update. */
+  free: number
+  /** Of them, kept for updates: the round does not take them before 20:00. */
+  reserved: number
+  limit: number
+  seconds: number
+  items: number[]
+}
+
+/** What is not read now, and why. */
+export interface UpdateNotNowDto {
+  /** Null: a price that a person typed or saved. */
+  source: string | null
+  name: string
+  reason: UpdateReason
+  /** Since when, or from when it can be read. */
+  day: DateOnly | null
+  items: number[]
+}
+
+export interface UpdatePlanDto {
+  sites: UpdateSiteDto[]
+  notNow: UpdateNotNowDto[]
+  pages: number
+  seconds: number
+  goods: number
+  /** Of the lists of a site, to read only one kind. */
+  kinds: ShopOptionDto[]
+}
+
+export interface UpdateSiteStateDto {
+  source: string
+  name: string
+  state: UpdateState
+  pages: number
+  read: number
+  reason: UpdateReason | null
+  day: DateOnly | null
+  items: number[]
+  /** Of the items, those that a page had: read again. The reason is about the others. */
+  found: number[]
+}
+
+export interface UpdateDto {
+  id: number
+  scope: UpdateScope
+  state: UpdateState
+  sites: UpdateSiteStateDto[]
+  notNow: UpdateNotNowDto[]
+  askedAt: DateTime
+  finishedAt: DateTime | null
+  /** Not read before this time: "first tomorrow". */
+  notBefore: DateTime | null
+  productId: number | null
+  find: string | null
+  source: string | null
+  kind: string | null
+  name: string
+  goods: number
+  seconds: number
+}
+
+/** 409: why an update was not taken. */
+export interface UpdateRefusedDto {
+  problem: UpdateRefusal
+  /** Same: the update asked a moment ago. */
+  id: number | null
+  askedAt: DateTime | null
 }

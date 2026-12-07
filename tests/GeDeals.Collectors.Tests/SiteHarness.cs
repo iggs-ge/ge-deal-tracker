@@ -55,7 +55,7 @@ internal sealed class SiteHarness : HttpMessageHandler, IAsyncDisposable
         await db.Database.ExecuteSqlRawAsync("""
             truncate listings, listing_snapshots, collection_runs, sweep_states, catalog_options, exchange_rates,
                 focus_targets, rules, sources, settings, cost_profiles, flips, source_usage, source_categories, category_nodes,
-                live_checks, live_check_listings, external_facts, deal_checks, shop_products, shops restart identity cascade
+                live_checks, live_check_listings, external_facts, deal_checks, shop_products, shops, shop_updates restart identity cascade
             """);
         await DatabaseSeeder.EnsureAsync(db, harness.Clock);
         // As after Resume, and with more pages a day than any test reads. The tests of the limits set their own. NewSourceTests switches

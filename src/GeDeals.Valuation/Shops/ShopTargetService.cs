@@ -138,7 +138,8 @@ internal readonly record struct ShopFit(List<ShopItem> Items, (ShopItem Item, de
             // For one product only its price per unit is wrong, not its price.
             // A whole kind means new goods. Those that are used are followed one by one.
             (target.ProductId is not null || (i.Compares && i.Shop!.Evidence && i.Condition == ShopCondition.New))
-            && (!i.CheckSize || (target.ProductId is not null && !target.PerUnit)) && (target.ShopCode is null || i.ShopCode == target.ShopCode)
+            // Far from its kind it may be another thing or a wrong price, until the customer says it is right (docs/PLAN_0.10.md, section 5.2).
+            && (!i.CheckSize || (target.ProductId is not null && !target.PerUnit)) && !i.IsFarFromKind && (target.ShopCode is null || i.ShopCode == target.ShopCode)
             && (target.SizeName is not { } size || i.Sizes.Any(s => s.InStock == true && s.Name.Equals(size, StringComparison.OrdinalIgnoreCase)))).ToList();
         var each = target.ProductId is not null && items.Select(i => i.PriceFor).Distinct().ToList() is [var only] ? only
             : kind.ByWeight == true ? PriceFor.Kg : PriceFor.Piece;

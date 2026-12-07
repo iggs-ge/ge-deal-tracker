@@ -5,6 +5,7 @@ import { useBrief, useDiscover, useResellIdeas, useSaveShopSettings, useSearch, 
 import type { FlipDto, SearchDto, ShopHomeBlockDto, ShopHomeDto, ShopSettings } from '../api/types'
 import { BlockEditor } from '../components/BlockEditor'
 import { Brief } from '../components/Brief'
+import { DataToday } from '../components/DataHealth'
 import { Meta, Offers } from '../components/domain'
 import { IdeaRow } from '../components/Resell'
 import { ShopSearch } from '../components/SearchForm'
@@ -189,6 +190,8 @@ function Block({ block, home }: { block: ShopHomeBlockDto; home: ShopHomeDto }) 
       return <SecondHand rows={block.rows} />
     case 'brief':
       return <BriefBlock />
+    case 'dataToday':
+      return <DataToday home />
     case 'ideas': {
       const resell = block.value ? `/resell?money=${block.value}` : '/resell'
       return (

@@ -14,7 +14,8 @@ namespace GeDeals.Api.Tests;
 public class ShopMigrationTests(TestDatabase database) : IClassFixture<TestDatabase>
 {
     private const string Before = "20261203082144_SavedPagesTakeBack", Shops = "20261203212739_Shops", Version08 = "20261204134536_Version08",
-        AllShops = "20261204204734_AllShops", Version09 = "20261205234402_Version09";
+        AllShops = "20261204204734_AllShops", Version09 = "20261205234402_Version09", Version09Brief = "20261206030254_Brief", Version010Sites = "20261206115645_Version010Sites", Version010Right = "20261206183000_Version010Right",
+        Version010Now = "20261206214401_Version010Now", Version010Health = "20261207002153_Version010Health";
 
     [Fact]
     public async Task Every_old_row_is_the_same_after_the_upgrade_and_after_the_way_back()
@@ -196,6 +197,152 @@ public class ShopMigrationTests(TestDatabase database) : IClassFixture<TestDatab
             await db.SaveChangesAsync();
         }
         await MigrateAsync(Version09);
+        Assert.Equal(old, await HashesAsync(null));
+        await MigrateAsync(null);
+    }
+
+    /// <summary>Broken sites back (docs/PLAN_0.10.md, section 10): four columns that may be empty, and the way back takes only them away.</summary>
+    [Fact]
+    public async Task The_sites_of_0_10_add_four_columns_and_nothing_else()
+    {
+        await MigrateAsync(Before);
+        await MigrateAsync(null);
+        await using (var db = database.NewContext())
+        {
+            await DatabaseSeeder.EnsureAsync(db, TimeProvider.System);
+            await ShopData.ReadAsync(db, SourceCodes.Nabiji, new(2026, 12, 4), ShopData.Milk("2nabiji", 3));
+            db.Add(new ShopListState { SourceCode = SourceCodes.Nabiji, Key = "test-list", NextPage = 2, RoundDoneOn = new(2026, 12, 4) });
+            await db.SaveChangesAsync();
+        }
+        await MigrateAsync(Version09Brief);
+        var old = await HashesAsync(null);
+        Assert.True(old["shop_lists"].Rows >= 1);
+
+        await MigrateAsync(null);
+        Assert.Equal(old, await HashesAsync(old));
+        await using (var db = database.NewContext())
+        {
+            Assert.All(await db.ShopLists.ToListAsync(), l => Assert.Equal((null, null, null), (l.MovedTo, l.MovedAt, l.ClosedOn)));
+            Assert.All(await db.Sources.ToListAsync(), s => Assert.Null(s.NoRobotsAnswer));
+            await db.ShopLists.ExecuteUpdateAsync(s => s.SetProperty(l => l.MovedTo, "https://other.ge/x").SetProperty(l => l.ClosedOn, new DateOnly(2026, 12, 7)));
+            await db.Sources.Where(s => s.Code == SourceCodes.Nabiji).ExecuteUpdateAsync(s => s.SetProperty(x => x.NoRobotsAnswer, NoRobotsAnswer.Yes));
+        }
+        await MigrateAsync(Version09Brief);
+        Assert.Equal(old, await HashesAsync(null));
+        await MigrateAsync(null);
+    }
+
+    /// <summary>Wrong data put right (docs/PLAN_0.10.md, section 10): one flag that the start sets, and the way back takes only it away.</summary>
+    [Fact]
+    public async Task The_repair_of_0_10_adds_one_flag_and_nothing_else()
+    {
+        await MigrateAsync(Before);
+        await MigrateAsync(null);
+        await using (var db = database.NewContext())
+        {
+            await DatabaseSeeder.EnsureAsync(db, TimeProvider.System);
+            await ShopData.ReadAsync(db, SourceCodes.Nabiji, new(2026, 12, 4), ShopData.Milk("2nabiji", 3));
+        }
+        await MigrateAsync(Version010Sites);
+        var old = await HashesAsync(null);
+        Assert.True(old["settings"].Rows == 1);
+
+        await MigrateAsync(null);
+        Assert.Equal(old, await HashesAsync(old));
+        await using (var db = database.NewContext())
+        {
+            Assert.False((await db.Settings.SingleAsync()).Repaired010); // the start of the app does it
+            await db.Settings.ExecuteUpdateAsync(s => s.SetProperty(x => x.Repaired010, true));
+        }
+        await MigrateAsync(Version010Sites);
+        Assert.Equal(old, await HashesAsync(null));
+        await MigrateAsync(null);
+    }
+
+    /// <summary>The product before its accessories (docs/PLAN_0.10.md, section 10): two columns with two indexes, and the way back takes only them away.</summary>
+    [Fact]
+    public async Task The_kinds_of_0_10_add_two_columns_and_nothing_else()
+    {
+        await MigrateAsync(Before);
+        await MigrateAsync(null);
+        await using (var db = database.NewContext())
+        {
+            await DatabaseSeeder.EnsureAsync(db, TimeProvider.System);
+            await ShopData.ReadAsync(db, SourceCodes.Nabiji, new(2026, 12, 4), ShopData.Milk("2nabiji", 3));
+        }
+        await MigrateAsync(Version010Right);
+        var old = await HashesAsync(null);
+        Assert.True(old["shop_items"].Rows >= 1);
+
+        await MigrateAsync(null);
+        Assert.Equal(old, await HashesAsync(old));
+        await using (var db = database.NewContext())
+        {
+            Assert.All(await db.ShopItems.ToListAsync(), i => Assert.Null(i.OverruledKind));
+            Assert.All(await db.Finds.ToListAsync(), f => Assert.False(f.CheapForKind));
+            await db.ShopItems.ExecuteUpdateAsync(s => s.SetProperty(i => i.OverruledKind, "laptops"));
+            await db.Finds.ExecuteUpdateAsync(s => s.SetProperty(f => f.CheapForKind, true));
+        }
+        await MigrateAsync(Version010Right);
+        Assert.Equal(old, await HashesAsync(null));
+        await MigrateAsync(null);
+    }
+
+    /// <summary>Data health (docs/PLAN_0.10.md, section 10): two new tables, and the way back takes only them away.</summary>
+    [Fact]
+    public async Task The_health_of_0_10_adds_two_tables_and_nothing_else()
+    {
+        await MigrateAsync(Before);
+        await MigrateAsync(null);
+        await using (var db = database.NewContext())
+        {
+            await DatabaseSeeder.EnsureAsync(db, TimeProvider.System);
+            await ShopData.ReadAsync(db, SourceCodes.Nabiji, new(2026, 12, 4), ShopData.Milk("2nabiji", 3));
+        }
+        await MigrateAsync(Version010Now);
+        var old = await HashesAsync(null);
+        Assert.DoesNotContain("source_days", old.Keys);
+        Assert.DoesNotContain("backup_checks", old.Keys);
+
+        await MigrateAsync(null);
+        Assert.Equal(old, await HashesAsync(old));
+        await using (var db = database.NewContext())
+        {
+            db.AddRange(new SourceDay { SourceCode = SourceCodes.Nabiji, Day = new(2026, 12, 7), At = DateTimeOffset.UtcNow, Goods = 1, AllGoods = 1 },
+                new BackupCheck { Kind = BackupCheckKind.Restore, At = DateTimeOffset.UtcNow, File = "ge_deals-2026-12-07.dump", Ok = true, Counts = new() { ["shop_prices"] = 1 } });
+            await db.SaveChangesAsync();
+        }
+        await MigrateAsync(Version010Now);
+        Assert.Equal(old, await HashesAsync(null));
+        await MigrateAsync(null);
+    }
+
+    /// <summary>The same product in several shops (docs/PLAN_0.10.md, section 9.4): a column and a table, and the way back takes only them away.</summary>
+    [Fact]
+    public async Task The_same_product_of_0_10_adds_a_column_and_a_table_and_nothing_else()
+    {
+        await MigrateAsync(Before);
+        await MigrateAsync(null);
+        await using (var db = database.NewContext())
+        {
+            await DatabaseSeeder.EnsureAsync(db, TimeProvider.System);
+            await ShopData.ReadAsync(db, SourceCodes.Nabiji, new(2026, 12, 4), ShopData.Milk("2nabiji", 3), ShopData.Milk("2nabiji", 4, number: 2));
+        }
+        await MigrateAsync(Version010Health);
+        var old = await HashesAsync(null);
+        Assert.DoesNotContain("shop_not_same", old.Keys);
+        Assert.DoesNotContain("device_key", old["shop_products"].Columns);
+
+        await MigrateAsync(null);
+        Assert.Equal(old, await HashesAsync(old));
+        await using (var db = database.NewContext())
+        {
+            var ids = await db.ShopProducts.OrderBy(p => p.Id).Select(p => p.Id).ToListAsync();
+            db.Add(new ShopNotSame { ProductA = ids[0], ProductB = ids[1], SaidAt = DateTimeOffset.UtcNow });
+            await db.ShopProducts.ExecuteUpdateAsync(s => s.SetProperty(p => p.DeviceKey, "apple|phones|15|memory=128"));
+            await db.SaveChangesAsync();
+        }
+        await MigrateAsync(Version010Health);
         Assert.Equal(old, await HashesAsync(null));
         await MigrateAsync(null);
     }

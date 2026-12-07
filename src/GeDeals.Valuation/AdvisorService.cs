@@ -79,7 +79,7 @@ internal sealed class AdvisorService(AppDbContext db, TimeProvider clock) : IAdv
     private Task<Dictionary<int, int>> ItemCountsAsync(IEnumerable<ProductGroup> groups, CancellationToken ct)
     {
         var ids = groups.Select(g => (int?)g.Id).ToList();
-        return db.Listings.Where(x => ids.Contains(x.GroupId) && x.Status == ListingStatus.Active).GroupBy(x => x.GroupId!.Value)
+        return db.Listings.Where(x => ids.Contains(x.GroupId) && x.Status == ListingStatus.Active).Where(ListingStale.NotStale(db, clock.GetUtcNow())).GroupBy(x => x.GroupId!.Value)
             .Select(g => new { g.Key, Count = g.Select(x => x.DuplicateKey ?? x.Id.ToString()).Distinct().Count() })
             .ToDictionaryAsync(g => g.Key, g => g.Count, ct);
     }

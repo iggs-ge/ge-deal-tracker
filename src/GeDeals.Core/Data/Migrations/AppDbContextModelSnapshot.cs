@@ -188,6 +188,53 @@ namespace GeDeals.Core.Data.Migrations
                     b.ToTable("alerts", (string)null);
                 });
 
+            modelBuilder.Entity("GeDeals.Core.Entities.BackupCheck", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("integer")
+                        .HasColumnName("id");
+
+                    NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b.Property<int>("Id"));
+
+                    b.Property<DateTimeOffset>("At")
+                        .HasColumnType("timestamp with time zone")
+                        .HasColumnName("at");
+
+                    b.Property<string>("Counts")
+                        .IsRequired()
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("jsonb")
+                        .HasColumnName("counts")
+                        .HasDefaultValueSql("'{}'");
+
+                    b.Property<string>("File")
+                        .IsRequired()
+                        .HasColumnType("text")
+                        .HasColumnName("file");
+
+                    b.Property<string>("Kind")
+                        .IsRequired()
+                        .HasColumnType("text")
+                        .HasColumnName("kind");
+
+                    b.Property<bool>("Ok")
+                        .HasColumnType("boolean")
+                        .HasColumnName("ok");
+
+                    b.Property<string>("Problem")
+                        .HasColumnType("text")
+                        .HasColumnName("problem");
+
+                    b.HasKey("Id")
+                        .HasName("pk_backup_checks");
+
+                    b.HasIndex("Kind", "At")
+                        .HasDatabaseName("ix_backup_checks_kind_at");
+
+                    b.ToTable("backup_checks", (string)null);
+                });
+
             modelBuilder.Entity("GeDeals.Core.Entities.Brief", b =>
                 {
                     b.Property<DateOnly>("Day")
@@ -453,11 +500,18 @@ namespace GeDeals.Core.Data.Migrations
                         .HasColumnType("integer")
                         .HasColumnName("total_pages");
 
+                    b.Property<int?>("UpdateId")
+                        .HasColumnType("integer")
+                        .HasColumnName("update_id");
+
                     b.HasKey("Id")
                         .HasName("pk_collection_runs");
 
                     b.HasIndex("FocusTargetId")
                         .HasDatabaseName("ix_collection_runs_focus_target_id");
+
+                    b.HasIndex("UpdateId")
+                        .HasDatabaseName("ix_collection_runs_update_id");
 
                     b.HasIndex("SourceCode", "StartedAt")
                         .HasDatabaseName("ix_collection_runs_source_code_started_at");
@@ -690,6 +744,10 @@ namespace GeDeals.Core.Data.Migrations
                         .HasColumnType("text")
                         .HasColumnName("brand");
 
+                    b.Property<bool>("CheapForKind")
+                        .HasColumnType("boolean")
+                        .HasColumnName("cheap_for_kind");
+
                     b.Property<string>("Condition")
                         .IsRequired()
                         .HasColumnType("text")
@@ -846,6 +904,10 @@ namespace GeDeals.Core.Data.Migrations
                     b.HasIndex("Rank", "RankPct", "Price", "Id")
                         .IsDescending(false, true, false, false)
                         .HasDatabaseName("ix_finds_rank_rank_pct_price_id");
+
+                    b.HasIndex("CheapForKind", "Rank", "RankPct", "Price", "Id")
+                        .IsDescending(false, false, true, false, false)
+                        .HasDatabaseName("ix_finds_cheap_for_kind_rank_rank_pct_price_id");
 
                     b.ToTable("finds", null, t =>
                         {
@@ -2171,6 +2233,10 @@ namespace GeDeals.Core.Data.Migrations
                         .HasColumnType("text")
                         .HasColumnName("finds_version");
 
+                    b.Property<bool>("Repaired010")
+                        .HasColumnType("boolean")
+                        .HasColumnName("repaired_010");
+
                     b.Property<string>("Shops")
                         .IsRequired()
                         .ValueGeneratedOnAdd()
@@ -2314,6 +2380,10 @@ namespace GeDeals.Core.Data.Migrations
                         .HasColumnType("text")
                         .HasColumnName("list_key");
 
+                    b.Property<short?>("ListPage")
+                        .HasColumnType("smallint")
+                        .HasColumnName("list_page");
+
                     b.Property<string>("MakerCode")
                         .HasColumnType("text")
                         .HasColumnName("maker_code");
@@ -2330,6 +2400,10 @@ namespace GeDeals.Core.Data.Migrations
                         .HasPrecision(14, 2)
                         .HasColumnType("numeric(14,2)")
                         .HasColumnName("old_price");
+
+                    b.Property<string>("OverruledKind")
+                        .HasColumnType("text")
+                        .HasColumnName("overruled_kind");
 
                     b.Property<string>("Place")
                         .IsRequired()
@@ -2371,6 +2445,10 @@ namespace GeDeals.Core.Data.Migrations
                         .IsRequired()
                         .HasColumnType("text")
                         .HasColumnName("read_on");
+
+                    b.Property<DateTimeOffset?>("RoundSeenAt")
+                        .HasColumnType("timestamp with time zone")
+                        .HasColumnName("round_seen_at");
 
                     b.Property<DateTimeOffset>("SeenAt")
                         .HasColumnType("timestamp with time zone")
@@ -2449,6 +2527,10 @@ namespace GeDeals.Core.Data.Migrations
                     b.HasIndex("FirstSeenAt")
                         .HasDatabaseName("ix_shop_items_first_seen_at");
 
+                    b.HasIndex("OverruledKind")
+                        .HasDatabaseName("ix_shop_items_overruled_kind")
+                        .HasFilter("overruled_kind is not null");
+
                     b.HasIndex("ProductId")
                         .HasDatabaseName("ix_shop_items_product_id");
 
@@ -2478,6 +2560,10 @@ namespace GeDeals.Core.Data.Migrations
                         .HasColumnType("text")
                         .HasColumnName("key");
 
+                    b.Property<DateOnly?>("ClosedOn")
+                        .HasColumnType("date")
+                        .HasColumnName("closed_on");
+
                     b.Property<bool>("Cut")
                         .HasColumnType("boolean")
                         .HasColumnName("cut");
@@ -2493,6 +2579,14 @@ namespace GeDeals.Core.Data.Migrations
                     b.Property<int>("LeftOut")
                         .HasColumnType("integer")
                         .HasColumnName("left_out");
+
+                    b.Property<DateTimeOffset?>("MovedAt")
+                        .HasColumnType("timestamp with time zone")
+                        .HasColumnName("moved_at");
+
+                    b.Property<string>("MovedTo")
+                        .HasColumnType("text")
+                        .HasColumnName("moved_to");
 
                     b.Property<int>("NextPage")
                         .HasColumnType("integer")
@@ -2530,6 +2624,33 @@ namespace GeDeals.Core.Data.Migrations
                         .HasName("pk_shop_lists");
 
                     b.ToTable("shop_lists", (string)null);
+                });
+
+            modelBuilder.Entity("GeDeals.Core.Entities.ShopNotSame", b =>
+                {
+                    b.Property<long>("ProductA")
+                        .HasColumnType("bigint")
+                        .HasColumnName("product_a");
+
+                    b.Property<long>("ProductB")
+                        .HasColumnType("bigint")
+                        .HasColumnName("product_b");
+
+                    b.Property<DateTimeOffset>("SaidAt")
+                        .HasColumnType("timestamp with time zone")
+                        .HasColumnName("said_at");
+
+                    b.Property<DateOnly?>("SkipUntil")
+                        .HasColumnType("date")
+                        .HasColumnName("skip_until");
+
+                    b.HasKey("ProductA", "ProductB")
+                        .HasName("pk_shop_not_same");
+
+                    b.HasIndex("ProductB")
+                        .HasDatabaseName("ix_shop_not_same_product_b");
+
+                    b.ToTable("shop_not_same", (string)null);
                 });
 
             modelBuilder.Entity("GeDeals.Core.Entities.ShopPrice", b =>
@@ -2666,6 +2787,10 @@ namespace GeDeals.Core.Data.Migrations
                         .HasColumnType("text")
                         .HasColumnName("detail");
 
+                    b.Property<string>("DeviceKey")
+                        .HasColumnType("text")
+                        .HasColumnName("device_key");
+
                     b.Property<string>("FactKey")
                         .HasColumnType("text")
                         .HasColumnName("fact_key");
@@ -2726,6 +2851,9 @@ namespace GeDeals.Core.Data.Migrations
                     b.HasIndex("CodeKey")
                         .IsUnique()
                         .HasDatabaseName("ix_shop_products_code_key");
+
+                    b.HasIndex("DeviceKey")
+                        .HasDatabaseName("ix_shop_products_device_key");
 
                     b.HasIndex("FactKey")
                         .HasDatabaseName("ix_shop_products_fact_key");
@@ -2877,6 +3005,67 @@ namespace GeDeals.Core.Data.Migrations
                         });
                 });
 
+            modelBuilder.Entity("GeDeals.Core.Entities.ShopUpdate", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("integer")
+                        .HasColumnName("id");
+
+                    NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b.Property<int>("Id"));
+
+                    b.Property<DateTimeOffset>("AskedAt")
+                        .HasColumnType("timestamp with time zone")
+                        .HasColumnName("asked_at");
+
+                    b.Property<string>("Find")
+                        .HasColumnType("jsonb")
+                        .HasColumnName("find");
+
+                    b.Property<DateTimeOffset?>("FinishedAt")
+                        .HasColumnType("timestamp with time zone")
+                        .HasColumnName("finished_at");
+
+                    b.Property<string>("KindCode")
+                        .HasColumnType("text")
+                        .HasColumnName("kind_code");
+
+                    b.Property<DateTimeOffset?>("NotBefore")
+                        .HasColumnType("timestamp with time zone")
+                        .HasColumnName("not_before");
+
+                    b.Property<string>("Plan")
+                        .IsRequired()
+                        .HasColumnType("jsonb")
+                        .HasColumnName("plan");
+
+                    b.Property<long?>("ProductId")
+                        .HasColumnType("bigint")
+                        .HasColumnName("product_id");
+
+                    b.Property<string>("Scope")
+                        .IsRequired()
+                        .HasColumnType("text")
+                        .HasColumnName("scope");
+
+                    b.Property<string>("SourceCode")
+                        .HasColumnType("text")
+                        .HasColumnName("source_code");
+
+                    b.Property<string>("State")
+                        .IsRequired()
+                        .HasColumnType("text")
+                        .HasColumnName("state");
+
+                    b.HasKey("Id")
+                        .HasName("pk_shop_updates");
+
+                    b.HasIndex("AskedAt")
+                        .HasDatabaseName("ix_shop_updates_asked_at");
+
+                    b.ToTable("shop_updates", (string)null);
+                });
+
             modelBuilder.Entity("GeDeals.Core.Entities.SiteKindChoice", b =>
                 {
                     b.Property<string>("SourceCode")
@@ -2954,6 +3143,10 @@ namespace GeDeals.Core.Data.Migrations
                         .IsRequired()
                         .HasColumnType("text")
                         .HasColumnName("name");
+
+                    b.Property<string>("NoRobotsAnswer")
+                        .HasColumnType("text")
+                        .HasColumnName("no_robots_answer");
 
                     b.Property<int>("ReadEveryDays")
                         .ValueGeneratedOnAdd()
@@ -3086,6 +3279,57 @@ namespace GeDeals.Core.Data.Migrations
                         .HasDatabaseName("ix_source_categories_category_code");
 
                     b.ToTable("source_categories", (string)null);
+                });
+
+            modelBuilder.Entity("GeDeals.Core.Entities.SourceDay", b =>
+                {
+                    b.Property<string>("SourceCode")
+                        .HasColumnType("text")
+                        .HasColumnName("source_code");
+
+                    b.Property<DateOnly>("Day")
+                        .HasColumnType("date")
+                        .HasColumnName("day");
+
+                    b.Property<int>("AllGoods")
+                        .HasColumnType("integer")
+                        .HasColumnName("all_goods");
+
+                    b.Property<DateTimeOffset>("At")
+                        .HasColumnType("timestamp with time zone")
+                        .HasColumnName("at");
+
+                    b.Property<int>("FailedRuns")
+                        .HasColumnType("integer")
+                        .HasColumnName("failed_runs");
+
+                    b.Property<int>("Goods")
+                        .HasColumnType("integer")
+                        .HasColumnName("goods");
+
+                    b.Property<int>("NotRecognised")
+                        .HasColumnType("integer")
+                        .HasColumnName("not_recognised");
+
+                    b.Property<int>("Pages")
+                        .HasColumnType("integer")
+                        .HasColumnName("pages");
+
+                    b.Property<int>("Seen2d")
+                        .HasColumnType("integer")
+                        .HasColumnName("seen_2d");
+
+                    b.Property<int>("UnknownStock")
+                        .HasColumnType("integer")
+                        .HasColumnName("unknown_stock");
+
+                    b.HasKey("SourceCode", "Day")
+                        .HasName("pk_source_days");
+
+                    b.HasIndex("Day")
+                        .HasDatabaseName("ix_source_days_day");
+
+                    b.ToTable("source_days", (string)null);
                 });
 
             modelBuilder.Entity("GeDeals.Core.Entities.SourceUsage", b =>
@@ -3260,6 +3504,12 @@ namespace GeDeals.Core.Data.Migrations
                         .HasForeignKey("FocusTargetId")
                         .OnDelete(DeleteBehavior.SetNull)
                         .HasConstraintName("fk_collection_runs_focus_targets_focus_target_id");
+
+                    b.HasOne("GeDeals.Core.Entities.ShopUpdate", null)
+                        .WithMany()
+                        .HasForeignKey("UpdateId")
+                        .OnDelete(DeleteBehavior.SetNull)
+                        .HasConstraintName("fk_collection_runs_shop_updates_update_id");
 
                     b.Navigation("FocusTarget");
                 });
@@ -3552,6 +3802,23 @@ namespace GeDeals.Core.Data.Migrations
                         .HasConstraintName("fk_shop_lists_sources_source_code");
                 });
 
+            modelBuilder.Entity("GeDeals.Core.Entities.ShopNotSame", b =>
+                {
+                    b.HasOne("GeDeals.Core.Entities.ShopProduct", null)
+                        .WithMany()
+                        .HasForeignKey("ProductA")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired()
+                        .HasConstraintName("fk_shop_not_same_shop_products_product_a");
+
+                    b.HasOne("GeDeals.Core.Entities.ShopProduct", null)
+                        .WithMany()
+                        .HasForeignKey("ProductB")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired()
+                        .HasConstraintName("fk_shop_not_same_shop_products_product_b");
+                });
+
             modelBuilder.Entity("GeDeals.Core.Entities.ShopPrice", b =>
                 {
                     b.HasOne("GeDeals.Core.Entities.ShopItem", "Item")
@@ -3603,6 +3870,16 @@ namespace GeDeals.Core.Data.Migrations
                         .HasConstraintName("fk_source_categories_category_nodes_category_code");
 
                     b.Navigation("Category");
+                });
+
+            modelBuilder.Entity("GeDeals.Core.Entities.SourceDay", b =>
+                {
+                    b.HasOne("GeDeals.Core.Entities.Source", null)
+                        .WithMany()
+                        .HasForeignKey("SourceCode")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired()
+                        .HasConstraintName("fk_source_days_sources_source_code");
                 });
 
             modelBuilder.Entity("GeDeals.Core.Entities.SweepState", b =>

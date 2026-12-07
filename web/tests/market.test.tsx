@@ -2,7 +2,7 @@ import { screen, waitFor, within } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { describe, expect, test } from 'vitest'
 import shopSites from '../../src/GeDeals.Core/Shops/shop-sites.json' with { type: 'json' }
-import type { FindCoverageDto, FindsDto, NicheDoubt, NicheDto, NicheSign, NichesDto, ShopProductDto, SourcesUpdateDto } from '../src/api/types'
+import type { CollectionRunDto, FindCoverageDto, FindsDto, NicheDoubt, NicheDto, NicheSign, NichesDto, SameCandidateDto, SameCandidatesDto, ShopProductDto, SourceDto, SourcesUpdateDto } from '../src/api/types'
 import { LATER, OUTSIDE } from '../src/components/Coverage'
 import { isFor, nicheFindPath, SIGN } from '../src/components/Niches'
 import type { Key } from '../src/i18n/dictionary'
@@ -173,6 +173,23 @@ describe('who is in a list', () => {
     expect(await screen.findByText('Who sells such things')).toBeTruthy()
   })
 
+  // With a few lines the answer is how little of the market we read, so it comes first, with its buttons.
+  test.each([
+    [2, true],
+    [5, false],
+  ])('%i lines: who sells such things stands above them: %s', async (count, first) => {
+    let id = 0
+    renderApp('/shops/kind/phones', 'full', (url, answer) => {
+      if (!url.startsWith('/api/finds?')) return
+      const found = answer as FindsDto
+      Object.assign(found, { lines: found.lines.slice(0, count), total: count })
+      id = found.lines[0].productId
+    })
+    const cover = await screen.findByRole('heading', { name: 'Who sells such things' })
+    const line = (await screen.findAllByRole('link')).find((x) => x.getAttribute('href') === `/shops/products/${id}`)!
+    expect(Boolean(cover.compareDocumentPosition(line) & Node.DOCUMENT_POSITION_FOLLOWING)).toBe(first)
+  })
+
   test('a link that we do not know shows what can be done, and no sellers of "such things"', async () => {
     const link = 'https://www.zoommer.ge/en/made-up-product-p99999'
     renderApp(`/shops/find?q=${encodeURIComponent(link)}`, 'full', (url, answer) => {
@@ -295,12 +312,18 @@ describe('the shop sites', () => {
     await waitFor(() => expect(changes.some((x) => (x.body as { firstGroups?: string[] }).firstGroups?.includes('toys'))).toBe(true))
   })
 
-  test('the summary counts as the filter of states does', async () => {
+  test('the summary counts as the filter of states does, and "need you" counts as Data health does', async () => {
     renderApp('/settings/sites')
-    const summary = (await screen.findByText(/ need you · /)).textContent!
+    const summary = (await screen.findByText(/ need you: /)).textContent!
     const options = [...(await screen.findByLabelText<HTMLSelectElement>('State')).options].map((x) => x.textContent!)
-    const of = (label: string) => options.find((x) => x.startsWith(label))!.match(/\((\d+)\)$/)![1]
-    expect(summary).toContain(`${of('Needs you')} need you · ${of('Stopped')} stopped · `)
+    const of = (label: string) => Number(options.find((x) => x.startsWith(label))!.match(/\((\d+)\)$/)![1])
+    expect(summary).toMatch(/^Shops: /)
+    expect(summary).toContain(` · ${of('Not read yet')} wait for their first reading · `)
+    // "Need you" with the rule of Data health and of "Data today" (a trouble in needsYou), for the shops of this part.
+    const shops = (createMock('full').handle('GET', '/api/sources').body as SourceDto[]).filter((x) => x.group === 'shop')
+    const by = (trouble?: string) => shops.filter((x) => (trouble ? x.needsYou === trouble : x.needsYou !== null)).length
+    const rules = by('readRules'), stopped = by('stopped')
+    expect(summary).toContain(` · ${by()} need you: ${rules} for their rules, ${stopped} stopped, ${by() - rules - stopped} for another trouble.`)
   })
 
   test('rules are answered by the customer, with a link to them', async () => {
@@ -313,6 +336,75 @@ describe('the shop sites', () => {
     expect(part.getAllByRole('link', { name: /^Open its rules/ })[0].getAttribute('rel')).toContain('noreferrer')
     await user.click(part.getAllByRole('button', { name: 'They forbid it' })[0])
     await waitFor(() => expect(changes).toEqual([{ method: 'POST', url: expect.stringMatching(/^\/api\/sources\/site-\d+\/rules$/), body: { answer: 'forbidden' } }]))
+  })
+
+  // Broken sites back (docs/PLAN_0.10.md, section 4).
+  test('a robots.txt that is a web page is answered with Yes or No, after a look at the rules', async () => {
+    const user = userEvent.setup()
+    const { changes } = renderApp('/settings/sites')
+    const title = await screen.findByRole('heading', { name: /^No robots\.txt \(\d+\)$/ })
+    const part = within(title.closest('section')!)
+    expect(part.getAllByText(/has no robots\.txt: its address shows a page of the shop\. Read its rules first\. Read it without a robots\.txt\?$/).length).toBeGreaterThan(0)
+    expect(part.getAllByRole('link', { name: /^Open its rules/ }).length).toBeGreaterThan(0)
+    expect(part.getAllByRole('link', { name: /^Open the shop/ }).length).toBeGreaterThan(0)
+    await user.click(part.getAllByRole('button', { name: 'Yes, read it' })[0])
+    await waitFor(() => expect(changes).toEqual([{ method: 'POST', url: expect.stringMatching(/^\/api\/sources\/site-\d+\/no-robots$/), body: { yes: true } }]))
+    expect(await screen.findByText(/ is read without a robots\.txt\.$/)).toBeTruthy()
+    await user.click(part.getAllByRole('button', { name: 'No' })[0])
+    await waitFor(() => expect(changes.at(-1)?.body).toEqual({ yes: false }))
+  })
+
+  test('a list sent to another site is left out with one click', async () => {
+    const user = userEvent.setup()
+    const { changes } = renderApp('/settings/sites')
+    const title = await screen.findByRole('heading', { name: 'Lists sent to another site (1)' })
+    const part = within(title.closest('section')!)
+    expect(part.getByText('Its list sachuqrebi sends us to gifts.example. Leave it out, or read it again?')).toBeTruthy()
+    await user.click(part.getByRole('button', { name: 'Leave it out' }))
+    await waitFor(() => expect(changes).toEqual([{ method: 'POST', url: '/api/sources/mtkvari/lists/sachuqrebi/leave-out', body: {} }]))
+    expect(await screen.findByText('sachuqrebi of mtkvari.example is left out. Its prices keep their history.')).toBeTruthy()
+    await waitFor(() => expect(screen.queryByRole('heading', { name: /^Lists sent to another site/ })).toBeNull())
+  })
+
+  test('a list sent to another site can be read again, for a site that was away only for a while', async () => {
+    const user = userEvent.setup()
+    const { changes } = renderApp('/settings/sites')
+    const title = await screen.findByRole('heading', { name: 'Lists sent to another site (1)' })
+    await user.click(within(title.closest('section')!).getByRole('button', { name: 'Read it again' }))
+    await waitFor(() => expect(changes).toEqual([{ method: 'POST', url: '/api/sources/mtkvari/lists/sachuqrebi/read-again', body: {} }]))
+    expect(await screen.findByText('sachuqrebi of mtkvari.example is asked again in its next round.')).toBeTruthy()
+  })
+
+  test('changed pages promise a day only for prices that exist and that nothing else keeps fresh', async () => {
+    const user = userEvent.setup()
+    const run: CollectionRunDto = {
+      id: 1, kind: 'shop', sourceCode: 'modis', focusTargetId: null, focusTargetName: null, categoryCode: null, startedAt: '2026-12-06T08:00:00Z', finishedAt: '2026-12-06T08:05:00Z',
+      status: 'ok', stopReason: null, firstPage: 1, lastPage: 1, pagesFetched: 1, totalPages: null, itemsSeen: 24, newCount: 0, changedCount: 0, removedCount: 0, complete: true, error: null,
+    }
+    const look = async (change: Partial<SourceDto>) => {
+      const { unmount } = renderApp('/settings/sites?site=modis', 'full', (url, answer) => {
+        if (url.startsWith('/api/sources') && Array.isArray(answer)) Object.assign((answer as SourceDto[]).find((x) => x.code === 'modis') ?? {}, change)
+      })
+      await user.click(await screen.findByRole('button', { name: 'modis.example' }))
+      const line = (await screen.findByText(/^Its pages changed on \d+ \w+\./)).textContent
+      unmount()
+      return line?.replace(/^Its pages changed on \d+ \w+\. /, '')
+    }
+    expect(await look({ shopItemCount: 0, goods: 0, lastSeenOn: null })).toBe('No prices from this site yet.')
+    expect(await look({ lastRun: run })).toBe('Its other lists are still read.')
+    expect(await look({ lastSeenOn: '2026-11-01' })).toBe('Its prices were current until 8 November and are grey now.')
+  })
+
+  test('a site says where its list moved, and how long the prices of changed pages count', async () => {
+    const user = userEvent.setup()
+    renderApp('/settings/sites?site=mtkvari')
+    await user.click(await screen.findByRole('button', { name: 'mtkvari.example' }))
+    expect(await screen.findByText(/^Moved on \d+ \w{3}: \/ka\/mobiluri-telefonebi-c855\. Read there since\.$/)).toBeTruthy()
+    expect(screen.getByText(/^Its list sachuqrebi sends us to gifts\.example since \d+ \w{3}\. It is not read until you decide\.$/)).toBeTruthy()
+
+    renderApp('/settings/sites?site=modis')
+    await user.click(await screen.findByRole('button', { name: 'modis.example' }))
+    expect(await screen.findByText(/^Its pages changed on \d+ \w+\. Its prices stay current until \d+ \w+, then turn grey\.$/)).toBeTruthy()
   })
 
   test('a shop is added only after the customer answered about its rules', async () => {
@@ -348,6 +440,95 @@ describe('the shop sites', () => {
     unmount()
     renderApp('/settings/sites/unsorted', 'empty')
     expect(await screen.findByText('Everything has a kind')).toBeTruthy()
+  })
+
+  // The product before its accessories (docs/PLAN_0.10.md, section 6.3).
+  test('title and site disagree: one click says who was right, and the line goes', async () => {
+    const user = userEvent.setup()
+    const { changes, unmount } = renderApp('/settings/sites/unsorted?tab=disagree')
+    expect(await screen.findByText('4 products to check')).toBeTruthy()
+    expect((screen.getByRole('radio', { name: 'Title and site disagree' }) as HTMLInputElement).checked).toBe(true)
+    const hub = within((await screen.findByText('Qari USB-C hub 6 in 1, HDMI, docking station')).closest('li')!)
+    expect(hub.getByText('Teqnopolisi files it under ლეპტოპები, which is Laptops')).toBeTruthy()
+    expect(hub.getByText('Now in Laptop accessories')).toBeTruthy()
+
+    const strap = within(screen.getByText('Silicone strap for Saati Fit 3').closest('li')!)
+    expect(strap.getByText('Now in Electronics')).toBeTruthy()
+    await user.click(strap.getByRole('button', { name: 'The site was right' }))
+    await waitFor(() => expect(changes).toEqual([{ method: 'PUT', url: '/api/shops/products/9104/kind', body: { kind: 'phones' } }]))
+    expect(await screen.findByText('Moved to Mobile phones.')).toBeTruthy()
+    expect(await screen.findByText('3 products to check')).toBeTruthy()
+    expect(screen.queryByText('Silicone strap for Saati Fit 3')).toBeNull()
+
+    await user.click(hub.getByRole('button', { name: 'Right' }))
+    await waitFor(() => expect(changes.at(-1)).toEqual({ method: 'PUT', url: '/api/shops/products/9101/kind', body: { kind: 'laptop-accessories' } }))
+    expect(await screen.findByText('It stays in Laptop accessories.')).toBeTruthy()
+    await user.click(screen.getByRole('button', { name: 'Undo' }))
+    await waitFor(() => expect(changes.at(-1)).toEqual({ method: 'PUT', url: '/api/shops/products/9101/kind', body: { kind: null } }))
+    expect(await screen.findByText('3 products to check')).toBeTruthy()
+
+    await user.click(screen.getByRole('radio', { name: 'Categories' }))
+    expect(await screen.findByText('Garden — misc.')).toBeTruthy()
+    unmount()
+    renderApp('/settings/sites/unsorted?tab=disagree', 'empty')
+    expect(await screen.findByText('Nothing to check')).toBeTruthy()
+  })
+
+  // The same product in several shops (docs/PLAN_0.10.md, sections 9.2 and 9.3).
+  test('same product: a pair shows both shops, and Same, Not the same and Skip each end it', async () => {
+    const user = userEvent.setup()
+    const { changes, unmount } = renderApp('/settings/sites/unsorted?tab=same')
+    expect(await screen.findByText('3 pairs to check')).toBeTruthy()
+    expect((screen.getByRole('radio', { name: 'Same product?' }) as HTMLInputElement).checked).toBe(true)
+    const phone = within(screen.getByText(/^Same model by the titles: Qari X12, 128 GB\. Same product\?/).closest('li')!)
+    expect(phone.getByRole('link', { name: 'Qari X12 128 GB Midnight Dual SIM' })).toBeTruthy()
+    expect(phone.getByText('and 2 more shops')).toBeTruthy()
+    const barcode = within(screen.getByText(/^Same barcode, other size in the title/).closest('li')!)
+    expect(barcode.getByText('Size 200 ml')).toBeTruthy()
+    expect(barcode.getByText('Size 200 g')).toBeTruthy()
+    expect(barcode.getByText('3.50 ₾')).toBeTruthy() // a shop price keeps its tetri, as on the other pages
+
+    await user.click(phone.getByRole('button', { name: 'Same' }))
+    await waitFor(() => expect(changes).toEqual([{ method: 'POST', url: '/api/shops/same/join', body: { a: expect.any(Number), b: expect.any(Number) } }]))
+    expect(await screen.findByText('Joined. It cannot be taken apart again.')).toBeTruthy()
+    expect(await screen.findByText('2 pairs to check')).toBeTruthy()
+
+    const game = within(screen.getByText(/^Same model by the titles: Tamashi One, 1 TB. /).closest('li')!)
+    await user.click(game.getByRole('button', { name: 'Not the same' }))
+    await waitFor(() => expect(changes.at(-1)?.url).toBe('/api/shops/same/not'))
+    expect(await screen.findByText('This pair is not asked again.')).toBeTruthy()
+    await user.click(within(screen.getByText(/^Same barcode/).closest('li')!).getByRole('button', { name: 'Skip' }))
+    await waitFor(() => expect(changes.at(-1)?.url).toBe('/api/shops/same/skip'))
+    expect(await screen.findByText('Nothing to check')).toBeTruthy()
+    unmount()
+    renderApp('/settings/sites/unsorted?tab=same', 'empty')
+    expect(await screen.findByText('When two shops seem to sell the same new product, the pair stands here.')).toBeTruthy()
+  })
+
+  test('same product: answering the only pair of the last page goes back to the pairs that wait', async () => {
+    const user = userEvent.setup()
+    // Two pairs a page, so that the third stands alone on page 2. Page 1 of the mock holds all open pairs; the answered one is the last of them.
+    let open: SameCandidateDto[] = []
+    renderApp('/settings/sites/unsorted?tab=same', 'full', (url, answer) => {
+      if (!url.startsWith('/api/shops/same?')) return
+      const list = answer as SameCandidatesDto
+      if (list.page === 1) open = list.lines
+      list.pageSize = 2
+      list.lines = open.slice((list.page - 1) * 2, Math.min(list.page * 2, list.total))
+    })
+    expect(await screen.findByText('3 pairs to check')).toBeTruthy()
+    await user.click(screen.getByRole('button', { name: 'Next' }))
+    await user.click(await screen.findByRole('button', { name: 'Skip' }))
+    expect(await screen.findByText('2 pairs to check')).toBeTruthy()
+    expect(await screen.findByText(/^Same model by the titles: Qari X12/)).toBeTruthy()
+    expect(screen.getByText(/^Same model by the titles: Tamashi One/)).toBeTruthy()
+  })
+
+  test('a product joined by titles shows each shop title and says that the careful budget leaves it out', async () => {
+    const id = await find('Dila Barista')()
+    renderApp(`/shops/products/${id}`)
+    expect(await screen.findByText('Its title there: Coffee machine Dila Barista 20 bar')).toBeTruthy()
+    expect(screen.getByText(/the Careful budget does not count them\.$/)).toBeTruthy()
   })
 })
 

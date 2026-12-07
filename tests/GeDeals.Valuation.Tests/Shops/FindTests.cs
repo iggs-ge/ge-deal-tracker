@@ -97,6 +97,41 @@ public class FindTests(TestDatabase database) : ShopTest(database)
         Assert.Equal(["Chanel Coco Mademoiselle EDP 50ml"], Titles(await FindAsync("chanel")));
     }
 
+    // ---- the product before its accessories (docs/PLAN_0.10.md, section 6) ----
+
+    /// <summary>The kinds come from the titles here, as at a real reading.</summary>
+    private Task ReadMacBooksAsync() => SellAsync("gorgia",
+        Thing("mb-old", "Apple MacBook Pro 2017 13 inch", 850), Thing("mb-air", "Apple MacBook Air 13 M3 16GB 512GB", 2900),
+        Thing("hub", "MacBook 6-in-2 USB-C Hub Adapter | Docking station", 92), Thing("ssd", "NVMe M.2 2280 512GB NVME-512 macbook", 280));
+
+    [Fact]
+    public async Task Macbook_finds_the_laptops_and_names_the_rest_in_the_kinds()
+    {
+        await ReadMacBooksAsync();
+        var found = await FindAsync("macbook", order: null);
+        Assert.Equal(("laptops", 2), (found.Kind?.Code, found.Total));
+        Assert.Equal(["Apple MacBook Pro 2017 13 inch", "Apple MacBook Air 13 M3 16GB 512GB"], Titles(found));
+        Assert.Equal([("drives", 1), ("laptop-accessories", 1), ("laptops", 2)], found.Kinds.Select(k => (k.Value, k.Count)).OrderBy(k => k.Value));
+        Assert.Equal(["MacBook 6-in-2 USB-C Hub Adapter | Docking station"], Titles(await FindAsync("macbook", kind: "laptop-accessories", order: null)));
+    }
+
+    /// <summary>"Best first": a line below a tenth of the middle price of its kind comes after all others, also one whose unit the site does not say.</summary>
+    [Fact]
+    public async Task Far_too_cheap_for_its_kind_comes_last()
+    {
+        await SellAsync("gorgia", [.. Enumerable.Range(1, 30).Select(n => Thing($"m{n}", $"Monitor model {n}", 985 + n) with { KindCode = "monitors" })]);
+        await SellAsync("alta", Thing("cheap", "Monitor arm cable 50", 50) with { KindCode = "monitors" }, Thing("dear", "Monitor model 1200", 1200) with { KindCode = "monitors" },
+            Thing("near", "Monitor model 900", 900) with { KindCode = "monitors" },
+            Thing("cap", "Monitor cable end cap 1,2mm", 0.5m) with { KindCode = "monitors", PriceFor = PriceFor.NotSaid }); // perhaps for a metre
+        await JudgeAllAsync();
+        var titles = Titles(await FindAsync(kind: "monitors", order: "best"));
+        Assert.Equal(34, titles.Length);
+        Assert.Equal(["Monitor arm cable 50", "Monitor cable end cap 1,2mm"], titles[^2..].Order());
+        Assert.True(Array.IndexOf(titles, "Monitor model 900") < Array.IndexOf(titles, "Monitor model 1200"));
+        Assert.Equal("Monitor model 900", titles[0]); // the cheapest of the others
+        Assert.Equal("Monitor cable end cap 1,2mm", Titles(await FindAsync(kind: "monitors", order: "price"))[0]); // the order by price stays the price
+    }
+
     [Fact]
     public async Task A_named_thing_comes_before_what_is_for_it()
     {

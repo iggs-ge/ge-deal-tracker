@@ -53,14 +53,21 @@ public class Source
     public DateOnly? TroubleSince { get; set; }
     /// <summary>The customer looks at a shop that is not in the app yet. As long as this is here nothing else reads it.</summary>
     public SiteLook? Look { get; set; }
+    /// <summary>Its robots.txt was a web page, and the customer said this. Forgotten when it is a list of rules again.</summary>
+    public NoRobotsAnswer? NoRobotsAnswer { get; set; }
 
     public bool IsShop => Reader is not null || Look is not null || SourceCodes.Shops.Contains(Code);
+
+    /// <summary>Its robots.txt is a web page, and the customer has not said yet if it may be read without one. Nothing is asked there until then.</summary>
+    public bool WaitsForRobots => Trouble == SiteTrouble.NoRobots;
 
     /// <summary>A page of its rules was not read yet, or the customer is not sure of them. Nothing is asked before that.</summary>
     public bool WaitsForRules => RulesAnswer != Model.RulesAnswer.Read && (Look is not null || ShopSites.Find(Code)?.Off == "rules");
 
-    /// <summary>Off for another reason than its rules, until the customer switches it on by itself: shopify (decision D1), adults.</summary>
-    public string? OffBecause => ShopSites.Find(Code)?.Off is { } off and not "rules" ? off : null;
+    /// <summary>Off for another reason than its rules, until the customer switches it on by itself: shopify (decision D1), adults, noRobots (the customer said no).</summary>
+    public string? OffBecause => ShopSites.Find(Code)?.Off is { } off and not "rules" ? off : !Enabled && NoRobotsAnswer == Model.NoRobotsAnswer.No ? NoRobotsOff : null;
+
+    public const string NoRobotsOff = "noRobots";
 }
 
 /// <summary>
@@ -293,6 +300,8 @@ public class CollectionRun
     public required string SourceCode { get; set; }
     public int? FocusTargetId { get; set; }
     public FocusTarget? FocusTarget { get; set; }
+    /// <summary>The "Update now" that asked for it. Such a run is no part of the round.</summary>
+    public int? UpdateId { get; set; }
     /// <summary>The place in the common tree of the site category that was read, or which numbers of Geostat. Null for other runs that read no lists, and for old ones.</summary>
     public string? CategoryCode { get; set; }
     public DateTimeOffset StartedAt { get; set; }
@@ -350,6 +359,8 @@ public class SettingsRow
     public ShopSettings Shops { get; set; } = new();
     /// <summary>What the rules of version 0.8 change in stored goods was done once, see <see cref="Core.Shops.ShopRepair"/>.</summary>
     public bool ShopsRepaired { get; set; }
+    /// <summary>Used goods stored as new and twins of version 0.10 were put right once, see <see cref="Core.Shops.ShopRepair010"/>.</summary>
+    public bool Repaired010 { get; set; }
     // Versions of the files behind stored facts and the table of finds. Another one: they are built again (docs/PLAN_MARKET.md, sections 5.1 and 6.2).
     public string? FindsVersion { get; set; }
     public string? FactsVersion { get; set; }

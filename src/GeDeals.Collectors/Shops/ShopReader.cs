@@ -12,7 +12,7 @@ using Microsoft.EntityFrameworkCore;
 namespace GeDeals.Collectors;
 
 /// <summary>Reads the shops in slices of a few pages of one site (docs/TECHNICAL_SHOPS.md, section 8).</summary>
-internal sealed class ShopReader(AppDbContext db, SiteClient client, PageReader reader, IEnumerable<IShopConnector> connectors, TimeProvider clock) : IShopReader
+internal sealed partial class ShopReader(AppDbContext db, SiteClient client, PageReader reader, IEnumerable<IShopConnector> connectors, RawStore raw, TimeProvider clock) : IShopReader
 {
     /// <summary>In a key of shop_lists: the filter for lower prices is not there.</summary>
     public const string WithoutFilter = ":all";
@@ -36,7 +36,10 @@ internal sealed class ShopReader(AppDbContext db, SiteClient client, PageReader 
     public async Task<string?> NextAsync(IReadOnlyCollection<string> busy, CancellationToken ct)
     {
         var settings = await SettingsAsync(ct);
-        return busy.Count >= settings.Lanes ? null : ShopPlan.Next(await LoadAsync(ct), busy, settings.FirstGroups, clock.GetUtcNow())?.Source.Code;
+        if (busy.Count >= settings.Lanes)
+            return null;
+        // "Update now" comes before everything else (docs/PLAN_0.10.md, section 7.2).
+        return await NextUpdateAsync(busy, ct) ?? ShopPlan.Next(await LoadAsync(ct), busy, settings.FirstGroups, clock.GetUtcNow())?.Source.Code;
     }
 
     private async Task<ShopSettings> SettingsAsync(CancellationToken ct) => (await db.Settings.AsNoTracking().SingleOrDefaultAsync(ct))?.Shops ?? new();
@@ -71,10 +74,13 @@ internal sealed class ShopReader(AppDbContext db, SiteClient client, PageReader 
 
     public async Task<int?> ReadAsync(string code, ICollection<long> products, CancellationToken ct)
     {
+        if (await ReadUpdateAsync(code, products, ct) is { } update)
+            return update;
         async Task<(ShopSite Site, ShopList List, int Page)?> NextAsync() =>
             (await LoadAsync(ct, code)).SingleOrDefault() is { } site && ShopPlan.NextOf(site, clock.GetUtcNow()) is var (list, page) ? (site, list, page) : null;
         if (await NextAsync() is not { } first)
             return null;
+        SweepFailed();
         var run = new CollectionRun { Kind = RunKind.Shop, SourceCode = code };
         await reader.RunAsync(run, async () =>
         {
@@ -141,7 +147,10 @@ internal sealed class ShopReader(AppDbContext db, SiteClient client, PageReader 
         int? words = null;
         try
         {
-            words = RulesPage.Read((await client.SendAsync(source.Code, RunKind.Shop, () => SiteValues.GetAsReader(page.AbsoluteUri), ct)).Page).Words;
+            var answer = await client.SendAsync(source.Code, RunKind.Shop, () => SiteValues.GetAsReader(page.AbsoluteUri), ct);
+            // Sent home, or elsewhere only for a while: that page is not the rules (docs/PLAN_0.10.md, section 4.1).
+            if (answer.ReadAt is not { } at || (!ShopMoves.IsHome(at) && answer.ForGood))
+                words = RulesPage.Read(answer.Page).Words;
         }
         catch (SiteErrorException)
         {
@@ -159,16 +168,20 @@ internal sealed class ShopReader(AppDbContext db, SiteClient client, PageReader 
         var connector = site.Connector;
         var asked = clock.GetUtcNow();
         var path = list.OnlyPrice ? ProductPage.PathOf(list) : connector.PathOf(list, page);
+        var address = AddressOf(site, list, path);
         ShopPage? read = null;
         SiteAnswer? answer = null;
         try
         {
             if (list.OfProduct && !await client.AllowsAsync(run.SourceCode, path, ct))
                 return; // the rules are new, and from now on the plan knows it
-            answer = await client.SendAsync(run.SourceCode, RunKind.Shop, () => SiteValues.GetAsReader(site.Source.BaseUrl + path), ct);
+            answer = await client.SendAsync(run.SourceCode, RunKind.Shop, () => SiteValues.GetAsReader(address), ct);
             run.PagesFetched++;
-            // A category that the shop has closed. It is asked again in the next round.
-            var gone = answer.Status is HttpStatusCode.NotFound or HttpStatusCode.Gone;
+            var move = await MoveAsync(run, site, list, page, answer, ct);
+            if (move == Move.Out)
+                return;
+            // A category that the shop has closed, or that it sends to its home page or to another list. It is asked again in the next round.
+            var gone = move == Move.Empty || answer.Status is HttpStatusCode.NotFound or HttpStatusCode.Gone;
             read = gone ? new ShopPage([]) : await ReadPageAsync(connector, list, page, answer, ct);
             if (read.Skipped > read.Seen - read.Skipped)
                 throw new FormatException("Most cards cannot be read.");
@@ -177,13 +190,13 @@ internal sealed class ShopReader(AppDbContext db, SiteClient client, PageReader 
             else
                 await StoreAsync(run, connector, list, page, read, asked, gone, products, ct);
             if (gone)
-                Note(run, $"{list.Key}, page {page}: HTTP {(int)answer.Status}.");
+                Note(run, $"{list.Key}, page {page}: {(move == Move.Empty ? $"sent to {Shown(answer.ReadAt ?? answer.MovedTo!)}{(answer.NotAllowed ? ", which robots.txt does not allow" : "")}" : $"HTTP {(int)answer.Status}")}.");
             if (read.NoFilter)
                 Note(run, $"{list.Key} has no filter for lower prices.");
             if (read.Skipped > 0)
                 Note(run, $"{list.Key}, page {page}: {read.Skipped} cards could not be read.");
         }
-        catch (Exception e) when (e is not (SiteBlockedException or SourceOffException or DailyLimitException or RobotsErrorException) && !ct.IsCancellationRequested)
+        catch (Exception e) when (e is not (SiteBlockedException or SourceOffException or DailyLimitException or RobotsErrorException or SiteWaitsException) && !ct.IsCancellationRequested)
         {
             db.ChangeTracker.Clear();
             var leftOut = await FailedAsync(run.SourceCode, list, page, ct);
@@ -191,13 +204,116 @@ internal sealed class ShopReader(AppDbContext db, SiteClient client, PageReader 
             if (list.OfProduct && answer is not null && e is FormatException or SiteErrorException)
                 Note(run, e.Message); // one page that we do not understand says nothing about the lists of the site
             else
+            {
+                if (answer is not null && TroubleOf(e) == SiteTrouble.PageChanged && !SellsAds(connector))
+                    await KeepFailedAsync(run.SourceCode, answer.Body);
                 throw;
+            }
         }
         finally
         {
             db.ChangeTracker.Clear();
         }
     }
+
+    /// <summary>A list that moved for good on its own site is asked there at once (docs/PLAN_0.10.md, section 4.1).</summary>
+    private static string AddressOf(ShopSite site, ShopList list, string path) =>
+        !list.OfProduct && site.States.GetValueOrDefault(list.Key)?.MovedTo is { } movedTo && !ShopMoves.OnOtherSite(site.Source.BaseUrl, movedTo)
+            ? ShopMoves.Direct(site.Connector.PathOf(list, list.FirstPage), path, movedTo) ?? site.Source.BaseUrl + path : site.Source.BaseUrl + path;
+
+    /// <summary>A failed answer that cannot be kept is no reason to lose the error of the page.</summary>
+    private async Task KeepFailedAsync(string source, string body)
+    {
+        try
+        {
+            await raw.SaveFailedAsync(source, body, clock.GetUtcNow(), CancellationToken.None);
+        }
+        catch (Exception e) when (e is IOException or UnauthorizedAccessException)
+        {
+            // nothing: the page is asked again in the next round
+        }
+    }
+
+    /// <summary>At every run, so that no kept answer stays longer than 7 days, of whichever site.</summary>
+    private void SweepFailed()
+    {
+        try
+        {
+            raw.SweepFailed(clock.GetUtcNow());
+        }
+        catch (Exception e) when (e is IOException or UnauthorizedAccessException)
+        {
+            // nothing: the next run tries again
+        }
+    }
+
+    /// <summary>A board of ads has pages of private sellers, whose answers are never kept.</summary>
+    private static bool SellsAds(IShopConnector connector) => connector.Row is { } row
+        && (row.Condition is ShopRowCondition.Ad or ShopRowCondition.Auction || Array.Exists(row.Lists ?? [], l => l.Condition is ShopRowCondition.Ad or ShopRowCondition.Auction));
+
+    private enum Move { None, Empty, Out }
+
+    /// <summary>
+    /// What a redirect of the site means for the list (docs/PLAN_0.10.md, section 4.1). Only the first page of a list moves it, and only for good (301, 308):
+    /// a new address on the same site is kept and asked from then on, the home page or another list closes it, another site leaves it out until the customer
+    /// decides. A later page or a redirect for a while that ends on the home page or another list is no page of this list.
+    /// </summary>
+    private async Task<Move> MoveAsync(CollectionRun run, ShopSite site, ShopList list, int page, SiteAnswer answer, CancellationToken ct)
+    {
+        var first = page == list.FirstPage && !list.OfProduct;
+        if (answer.NotAllowed)
+        {
+            if (first) // a list that we chose: a person should look at what has changed there
+                await client.BlockAsync(run.SourceCode, StopKind.Forbidden, $"robots.txt does not allow {Uri.UnescapeDataString(answer.ReadAt!.PathAndQuery)}", ct);
+            return Move.Empty;
+        }
+        if (answer.ReadAt is null && answer.MovedTo is { } elsewhere && (int)answer.Status is >= 300 and < 400) // another site, or http: never followed
+        {
+            if (!first || answer.Status is not (HttpStatusCode.MovedPermanently or HttpStatusCode.PermanentRedirect))
+                return list.OfProduct ? Move.None : Move.Empty;
+            var state = await StateAsync(run.SourceCode, list, ct);
+            if (state.MovedTo != elsewhere.AbsoluteUri)
+                (state.MovedTo, state.MovedAt) = (elsewhere.AbsoluteUri, clock.GetUtcNow());
+            await db.SaveChangesAsync(ct);
+            Note(run, $"{list.Key} sends us to {Shown(elsewhere)}, so it is left out until you decide.");
+            return Move.Out;
+        }
+        if (answer.ReadAt is not { } target)
+        {
+            if (first && site.States.GetValueOrDefault(list.Key) is { MovedTo: null, MovedAt: not null })
+            {
+                (await StateAsync(run.SourceCode, list, ct)).MovedAt = null; // it is back: that day it was sent home, the site was in maintenance
+                await db.SaveChangesAsync(ct);
+            }
+            return Move.None;
+        }
+        var ends = ShopMoves.IsHome(target) || (!list.OfProduct && ShopMoves.IsOther(target, OtherLists(site, list)));
+        if (!first || !answer.ForGood)
+            return ends ? Move.Empty : Move.None;
+        var row = await StateAsync(run.SourceCode, list, ct);
+        var today = TbilisiTime.Today(clock);
+        // A site in maintenance can send every page home for good for some hours, so one day of it closes nothing: that page is empty, and the day is kept
+        // in MovedAt without MovedTo. Sent there again on a later day, the list is closed.
+        var closes = ends && row is { MovedTo: null, MovedAt: { } seen } && TbilisiTime.DayOf(seen) < today;
+        if (closes)
+        {
+            row.ClosedOn = today;
+            Note(run, $"{list.Key} is closed: the site sends it to {Shown(target)}.");
+        }
+        else if (ends)
+            (row.MovedTo, row.MovedAt) = (null, row is { MovedTo: null, MovedAt: { } before } ? before : clock.GetUtcNow());
+        else if (row.MovedTo != target.AbsoluteUri)
+            (row.MovedTo, row.MovedAt) = (target.AbsoluteUri, clock.GetUtcNow());
+        await db.SaveChangesAsync(ct);
+        return closes ? Move.Out : ends ? Move.Empty : Move.None;
+    }
+
+    /// <summary>The first pages of the other lists of the round: a page sent to one of them is no page of this list.</summary>
+    private static List<string> OtherLists(ShopSite site, ShopList list) =>
+        [.. site.Lists.Where(l => l.Key != list.Key && !l.OfProduct).Select(l => site.Connector.PathOf(l, l.FirstPage))];
+
+    /// <summary>An address in a note: the path on the same site, else the whole one.</summary>
+    private static string Shown(Uri address) => Uri.UnescapeDataString(address.Scheme == "https" ? address.IdnHost + address.PathAndQuery : address.AbsoluteUri);
 
     /// <summary>A captcha in place of the page comes with HTTP 200 too. A page that can be read is none, whatever else is on it.</summary>
     private async Task<ShopPage> ReadPageAsync(IShopConnector connector, ShopList list, int page, SiteAnswer answer, CancellationToken ct)
@@ -250,7 +366,7 @@ internal sealed class ShopReader(AppDbContext db, SiteClient client, PageReader 
         var drafts = read.Drafts;
         var state = await StateAsync(run.SourceCode, list with { Key = key }, ct);
         var repeats = connector.Row is not null && read.TotalPages is null && page > list.FirstPage && await WasSeenAsync(run.SourceCode, key, drafts, state.RoundBeganAt ?? TbilisiTime.StartOfDayUtc(TbilisiTime.DayOf(now)), ct);
-        var stored = await new ShopIngestor(db).ApplyAsync(run.SourceCode, key, drafts, now, ct, list.Kind);
+        var stored = await new ShopIngestor(db).ApplyAsync(run.SourceCode, key, drafts, now, ct, list.Kind, page, round: true);
 
         var ended = !read.HasNext || page >= list.LastPage || repeats;
         var firstRound = state.RoundDoneOn is null;
@@ -268,7 +384,7 @@ internal sealed class ShopReader(AppDbContext db, SiteClient client, PageReader 
         {
             state.RoundDoneOn = TbilisiTime.DayOf(now);
             var whole = !state.Cut && !list.Partial && state.RoundBeganAt is { } began
-                && (read.Seen > 0 || await db.ShopItems.AnyAsync(i => i.ReadOn == run.SourceCode && i.ListKey == key && i.SeenAt >= began, ct));
+                && (read.Seen > 0 || await db.ShopItems.AnyAsync(i => i.ReadOn == run.SourceCode && i.ListKey == key && i.RoundSeenAt >= began, ct));
             var few = whole && state.WholeCards >= FewestToCompare && state.RoundCards * 2 < state.WholeCards;
             if (whole)
             {
@@ -310,11 +426,14 @@ internal sealed class ShopReader(AppDbContext db, SiteClient client, PageReader 
             products.Add(id);
     }
 
-    /// <summary>Some sites answer with the last page, or the first one, when there are no more.</summary>
+    /// <summary>
+    /// Some sites answer with the last page, or the first one, when there are no more. Only what the round itself saw counts: a page that "Update now" read ahead
+    /// of it is no repeat (docs/PLAN_0.10.md, section 7.2).
+    /// </summary>
     private async Task<bool> WasSeenAsync(string source, string key, IReadOnlyList<ShopDraft> drafts, DateTimeOffset since, CancellationToken ct)
     {
         var ids = drafts.Where(d => d.Price > 0).Select(d => d.ExternalId).Distinct().ToList();
-        return ids.Count > 0 && await db.ShopItems.CountAsync(i => i.ReadOn == source && i.ListKey == key && i.SeenAt >= since && ids.Contains(i.ExternalId), ct) == ids.Count;
+        return ids.Count > 0 && await db.ShopItems.CountAsync(i => i.ReadOn == source && i.ListKey == key && i.RoundSeenAt >= since && ids.Contains(i.ExternalId), ct) == ids.Count;
     }
 
     private async Task SaveFewAsync(string code, bool few, CancellationToken ct)
@@ -435,7 +554,7 @@ internal sealed class ShopReader(AppDbContext db, SiteClient client, PageReader 
 
     // ---- what the plan needs ----
 
-    private IShopConnector? ConnectorOf(Source source)
+    internal IShopConnector? ConnectorOf(Source source)
     {
         if (source.ReaderRow is null)
             return connectors.FirstOrDefault(c => c.SourceCode == source.Code);
@@ -450,16 +569,18 @@ internal sealed class ShopReader(AppDbContext db, SiteClient client, PageReader 
     }
 
     /// <param name="only">A single site.</param>
-    private async Task<List<ShopSite>> LoadAsync(CancellationToken ct, string? only = null)
+    internal async Task<List<ShopSite>> LoadAsync(CancellationToken ct, string? only = null)
     {
         var today = TbilisiTime.Today(clock);
         var start = TbilisiTime.StartOfDayUtc(today);
         var sources = await db.Sources.AsNoTracking().Where(s => (only == null || s.Code == only) && s.Look == null && (s.Reader != null || SourceCodes.Shops.Contains(s.Code))).ToListAsync(ct);
         var states = (await db.ShopLists.AsNoTracking().Where(l => only == null || l.SourceCode == only).ToListAsync(ct)).ToLookup(s => s.SourceCode);
         var used = (await db.SourceUsage.AsNoTracking().Where(u => u.Day == today && (only == null || u.SourceCode == only)).ToListAsync(ct)).ToLookup(u => u.SourceCode);
-        var asked = await db.SourceUsage.Where(u => u.Day < today && u.Kind == RunKind.Shop && (only == null || u.SourceCode == only)).GroupBy(u => u.SourceCode)
-            .Select(g => new { g.Key, Day = g.Max(u => u.Day) }).ToDictionaryAsync(x => x.Key, x => x.Day, ct);
-        var runs = db.CollectionRuns.Where(r => r.Kind == RunKind.Shop && (only == null || r.SourceCode == only));
+        // The runs of "Update now" are no part of the round. Their pages count in the pages of the day, but they move no day of the round (ReadEveryDays).
+        var runs = db.CollectionRuns.Where(r => r.Kind == RunKind.Shop && r.UpdateId == null && (only == null || r.SourceCode == only));
+        var asked = (await runs.Where(r => r.PagesFetched > 0 && r.StartedAt < start).GroupBy(r => r.SourceCode).Select(g => new { g.Key, At = g.Max(r => r.StartedAt) })
+            .ToListAsync(ct)).ToDictionary(x => x.Key, x => TbilisiTime.DayOf(x.At));
+        var askedToday = (await runs.Where(r => r.PagesFetched > 0 && r.StartedAt >= start).Select(r => r.SourceCode).Distinct().ToListAsync(ct)).ToHashSet();
         var lastRuns = await runs.GroupBy(r => r.SourceCode).Select(g => new { g.Key, At = g.Max(r => r.StartedAt) }).ToDictionaryAsync(x => x.Key, x => x.At, ct);
         var ofToday = (await runs.Where(r => r.StartedAt >= start).OrderByDescending(r => r.Id).Select(r => new { r.SourceCode, r.Status }).ToListAsync(ct)).ToLookup(r => r.SourceCode, r => r.Status);
 
@@ -475,14 +596,15 @@ internal sealed class ShopReader(AppDbContext db, SiteClient client, PageReader 
         {
             var (source, connector) = x;
             var rows = states[source.Code].ToDictionary(s => s.Key);
-            var lists = ListsOf(connector, rows, l => l.Kind is not null && kinds.Exists(k => Touches(l.Kind, k))).ToList();
+            // A closed list, or one that the site sends elsewhere, is no part of the round: its address is not asked, and it holds back nothing that is gone.
+            var lists = ListsOf(connector, rows, l => l.Kind is not null && kinds.Exists(k => Touches(l.Kind, k))).Where(l => rows.GetValueOrDefault(l.Key)?.IsOut(source.BaseUrl) != true).ToList();
             var looks = LooksOf(connector, source, rows, [.. items[source.Code]], source.Code == SourceCodes.Pricechek ? fallen : []);
             var withPage = looks.Where(l => l is { Tracked: true, Allowed: true }).SelectMany(l => l.Items).ToHashSet();
             var tracked = items[source.Code].Where(i => !withPage.Contains(i.Id)).Select(i => i.ListKey).OfType<string>().ToHashSet();
             var keys = lists.Where(l => l.Kind is not null && kinds.Exists(k => Touches(l.Kind, k))).Select(l => l.Key).Concat(tracked).ToHashSet();
             return new ShopSite(source, lists, rows, used[source.Code].ToDictionary(u => u.Kind, u => u.Pages),
                 asked.TryGetValue(source.Code, out var day) ? day : null, lastRuns.TryGetValue(source.Code, out var at) ? at : null,
-                ofToday[source.Code].TakeWhile(s => s == RunStatus.Failed).Count(), keys) { Looks = looks, Tracked = tracked, Connector = connector };
+                ofToday[source.Code].TakeWhile(s => s == RunStatus.Failed).Count(), keys) { Looks = looks, Tracked = tracked, AskedToday = askedToday.Contains(source.Code), Connector = connector };
         })];
     }
 
@@ -543,5 +665,5 @@ internal sealed class ShopReader(AppDbContext db, SiteClient client, PageReader 
     }
 
     /// <summary>One of the two is the other or below it. But a list of kind "other" has what nobody could name, and that is no promise of tyres.</summary>
-    private static bool Touches(string list, string kind) => list == kind || (list != ShopKinds.Other && ShopKinds.WithDescendants(list).Contains(kind)) || ShopKinds.WithDescendants(kind).Contains(list);
+    internal static bool Touches(string list, string kind) => list == kind || (list != ShopKinds.Other && ShopKinds.WithDescendants(list).Contains(kind)) || ShopKinds.WithDescendants(kind).Contains(list);
 }

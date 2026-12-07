@@ -55,6 +55,10 @@ export function findQuery(params: URLSearchParams, kind: string | null, mySizes:
   return query
 }
 
+/** The same search as the address that the server reads ("q=iphone&kind=phones&page=1"), for "Update now". */
+export const findText = (query: ReturnType<typeof findQuery>) =>
+  new URLSearchParams(Object.entries(query).flatMap(([key, value]) => (value === null || value === '' ? [] : [[key, String(value)]]))).toString()
+
 /** "128-512", "128-", or one value. From and to are values that exist. */
 export const rangeOf = (value: string) => {
   const [from = '', to = ''] = value.includes('-') && !value.startsWith('-') ? value.split('-') : [value, value]

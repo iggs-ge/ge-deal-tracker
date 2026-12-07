@@ -24,6 +24,9 @@ internal static class RunResult
             case DailyLimitException limit:
                 run.Finish(limit.PageMissing ? RunStatus.Partial : RunStatus.Ok, StopReason.DailyLimit);
                 break;
+            case SiteWaitsException:
+                run.Finish(RunStatus.Ok, StopReason.Blocked, e.Message);
+                break;
             case SourceOffException:
                 run.Finish(RunStatus.Interrupted, StopReason.Interrupted, e.Message);
                 break;

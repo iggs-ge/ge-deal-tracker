@@ -27,6 +27,9 @@ internal class SiteErrorException(string message) : Exception(message);
 /// <summary>Without the rules of a shop nothing is read there. It says nothing about the page that was wanted.</summary>
 internal sealed class RobotsErrorException(string message) : SiteErrorException("robots.txt: " + message);
 
+/// <summary>Nothing is read until the customer has answered a question about the site. No error: the site did nothing wrong.</summary>
+internal sealed class SiteWaitsException(string message) : Exception(message);
+
 /// <param name="File">Only for a spreadsheet: its bytes.</param>
 internal sealed record SiteAnswer(HttpStatusCode Status, string Body, byte[]? File = null)
 {
@@ -35,6 +38,12 @@ internal sealed record SiteAnswer(HttpStatusCode Status, string Body, byte[]? Fi
     public int? Pages { get; init; }
     /// <summary>The site sends us to another address.</summary>
     public Uri? MovedTo { get; init; }
+    /// <summary>The address of this answer, when the site sent us there. Null: the one that was asked.</summary>
+    public Uri? ReadAt { get; init; }
+    /// <summary>Every redirect on the way said 301 or 308.</summary>
+    public bool ForGood { get; init; }
+    /// <summary>The site sent us to <see cref="ReadAt"/>, which robots.txt forbids. It was not asked: the body is that of the redirect.</summary>
+    public bool NotAllowed { get; init; }
 
     /// <summary>The body of a normal answer.</summary>
     public string Page => Status == HttpStatusCode.OK ? Body : throw new SiteErrorException($"HTTP {(int)Status}.");
@@ -55,6 +64,9 @@ internal sealed class SiteClient(IHttpClientFactory factory, SiteLimiter limiter
     /// <summary>Seconds. A site that wants more between two requests does not want this reading.</summary>
     private const decimal SlowestPause = 600;
 
+    /// <summary>Redirects one after the other. robots.txt may have more (RFC 9309).</summary>
+    private const int MostRedirects = 3, MostRobotsRedirects = 5;
+
     private static readonly TimeSpan RetryDelay = TimeSpan.FromSeconds(10);
     /// <summary>So long what a robots.txt said is taken as true.</summary>
     public static readonly TimeSpan RobotsLast = TimeSpan.FromHours(24);
@@ -66,6 +78,8 @@ internal sealed class SiteClient(IHttpClientFactory factory, SiteLimiter limiter
         if (kind == RunKind.Shop)
             await CheckRobotsAsync(sourceCode, newRequest, ct);
         var moved = false;
+        var (hops, forGood) = (0, true);
+        Uri? readAt = null;
         for (var attempt = 1; ; attempt++)
         {
             var now = await CheckUsableAsync(sourceCode, ct);
@@ -74,7 +88,7 @@ internal sealed class SiteClient(IHttpClientFactory factory, SiteLimiter limiter
             {
                 var source = await CheckUsableAsync(sourceCode, ct); // again: the wait can be long
                 if (await FreeAsync(source, kind, atOnce, ct) == 0)
-                    throw new DailyLimitException(pageMissing: attempt > 1);
+                    throw new DailyLimitException(pageMissing: attempt > 1 || hops > 0);
                 await CountAsync(sourceCode, kind, ct);
                 if (source.Look is not null)
                     await CountLookAsync(sourceCode, ct);
@@ -90,8 +104,22 @@ internal sealed class SiteClient(IHttpClientFactory factory, SiteLimiter limiter
                     await CheckRobotsAsync(sourceCode, newRequest, ct);
                 continue;
             }
+            // A shop that moved a page, or its rules, on its own site: the new address is asked as any other, robots.txt first (docs/PLAN_0.10.md, section 4.1).
+            if (now.Look is null && kind is RunKind.Shop or RunKind.Robots && answer?.MovedTo is { } next && ShopMoves.OnSameSite(now.BaseUrl, next))
+            {
+                if (++hops > (kind == RunKind.Robots ? MostRobotsRedirects : MostRedirects))
+                    throw new SiteErrorException("Too many redirects.");
+                forGood &= answer.Status is HttpStatusCode.MovedPermanently or HttpStatusCode.PermanentRedirect;
+                readAt = next;
+                // Not asked. Whether that stops the site is for the reader to say: a product page sent there is no change of the site.
+                if (kind == RunKind.Shop && !await AllowsAsync(sourceCode, next.PathAndQuery, ct))
+                    return answer with { ReadAt = next, ForGood = forGood, NotAllowed = true };
+                newRequest = () => SiteValues.GetAsReader(next.AbsoluteUri);
+                attempt = 0;
+                continue;
+            }
             if (answer is not null)
-                return answer;
+                return readAt is null ? answer : answer with { ReadAt = readAt, ForGood = forGood };
             if (attempt == 2 || now.Look is not null)
                 throw new SiteErrorException(error!);
             await Task.Delay(RetryDelay, clock, ct);
@@ -165,14 +193,20 @@ internal sealed class SiteClient(IHttpClientFactory factory, SiteLimiter limiter
         try
         {
             var answer = await SendAsync(source.Code, RunKind.Robots, () => SiteValues.GetAsReader(source.BaseUrl + "/robots.txt"), ct);
-            if (answer.Status == HttpStatusCode.OK && answer.Body.TrimStart().StartsWith('<') && IsChallenge(answer.Body))
+            var page = answer.Status == HttpStatusCode.OK && answer.Body.TrimStart().StartsWith('<');
+            if (page && IsChallenge(answer.Body))
                 await BlockAsync(source.Code, StopKind.Refused, "robots.txt: challenge page (HTTP 200).", ct);
-            var text = answer.Status is HttpStatusCode.NotFound or HttpStatusCode.Gone ? "" // no rules
-                : answer.Page is { Length: <= LongestRobots } page && !page.TrimStart().StartsWith('<') ? page.Replace("\0", "")
+            // A page of the shop in place of the rules: the customer decides (docs/PLAN_0.10.md, section 4.2).
+            if (page && source.Look is null && source.NoRobotsAnswer != NoRobotsAnswer.Yes)
+                await WaitForRobotsAnswerAsync(source.Code, ct);
+            var text = answer.Status is HttpStatusCode.NotFound or HttpStatusCode.Gone || (page && source.Look is null) ? "" // no rules
+                : answer.Page is { Length: <= LongestRobots } rules && !rules.TrimStart().StartsWith('<') ? rules.Replace("\0", "")
                 : throw new SiteErrorException("It is no list of rules.");
             now = clock.GetUtcNow();
             await db.Sources.Where(s => s.Code == source.Code).ExecuteUpdateAsync(
                 s => s.SetProperty(x => x.RobotsText, text).SetProperty(x => x.RobotsReadAt, now).SetProperty(x => x.RobotsFailedAt, (DateTimeOffset?)null), ct);
+            if (!page) // its rules count from now on, and the answer about the page is forgotten
+                await db.Sources.Where(s => s.Code == source.Code && s.NoRobotsAnswer != null).ExecuteUpdateAsync(s => s.SetProperty(x => x.NoRobotsAnswer, (NoRobotsAnswer?)null), ct);
             return text;
         }
         catch (SiteErrorException e)
@@ -181,6 +215,15 @@ internal sealed class SiteClient(IHttpClientFactory factory, SiteLimiter limiter
             await db.Sources.Where(s => s.Code == source.Code).ExecuteUpdateAsync(s => s.SetProperty(x => x.RobotsFailedAt, now), ct);
             throw new RobotsErrorException(e.Message);
         }
+    }
+
+    /// <summary>Nothing is read until the customer has answered. No error: the run ends, and the plan leaves the site out.</summary>
+    private async Task WaitForRobotsAnswerAsync(string sourceCode, CancellationToken ct)
+    {
+        DateOnly? today = TbilisiTime.Today(clock);
+        await db.Sources.Where(s => s.Code == sourceCode && s.Trouble != SiteTrouble.NoRobots)
+            .ExecuteUpdateAsync(s => s.SetProperty(x => x.Trouble, SiteTrouble.NoRobots).SetProperty(x => x.TroubleSince, today).SetProperty(x => x.NoRobotsAnswer, (NoRobotsAnswer?)null), ct);
+        throw new SiteWaitsException("robots.txt is a page of the shop. Nothing is read until you say if it may be read without one.");
     }
 
     /// <summary>How many requests of this kind the source may get now.</summary>

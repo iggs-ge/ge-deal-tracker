@@ -130,6 +130,12 @@ public sealed record AppSettings
     public int LiveCheckMaxPages { get; init; } = 10;
 
     public int TelegramMaxPerRun { get; init; } = 10;
+
+    /// <summary>
+    /// The root of another drive of this PC, chosen from GET /data/drives, for a second copy of each daily backup (docs/PLAN_0.10.md, section 8.3). Null: none.
+    /// Old JSON reads as none.
+    /// </summary>
+    public string? BackupCopyFolder { get; init; }
 }
 
 /// <summary>What the customer looks for: a category of the common tree and optional filters (keys of CategoryCatalog).</summary>

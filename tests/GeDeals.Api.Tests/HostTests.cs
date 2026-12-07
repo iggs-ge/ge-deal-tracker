@@ -23,7 +23,7 @@ public class HostTests(ApiFactory factory) : IClassFixture<ApiFactory>
         {
             ["Kestrel:Endpoints:Extra:Url"] = "http://127.0.0.1:0", ["urls"] = "http://127.0.0.1:0;http://127.0.0.1:0",
         });
-        builder.WebHost.ConfigureKestrel(kestrel => LocalOnly.Listen(kestrel, port: 0));
+        builder.WebHost.ConfigureKestrel(kestrel => LocalOnly.Listen(kestrel, 0));
         await using var app = builder.Build();
         await app.StartAsync();
         Assert.StartsWith("http://127.0.0.1:", Assert.Single(app.Urls));

@@ -152,6 +152,88 @@ public class ShopEndpointTests : IAsyncLifetime
         Assert.Equal(HttpStatusCode.NotFound, (await _app.SendAsync(Put, "/shops/products/1/same/2", new SameInputDto(true))).StatusCode); // two milks, and no question
     }
 
+    /// <summary>"Title and site disagree" (docs/PLAN_0.10.md, section 6.3): what the title took away from the kind of its category, and one click to answer.</summary>
+    [Fact]
+    public async Task Title_and_site_disagree_lists_what_moved_and_an_answer_ends_it()
+    {
+        ShopDraft Thing(string shop, string id, string category, string title, decimal price) => new(id, title, price) { ShopCode = shop, SiteKind = category };
+        ShopDraft[] terracom = [Thing("terracom.ge", "hub", "ნოუთბუქები", "MacBook 6-in-2 USB-C Hub Adapter | Docking station", 92),
+            Thing("terracom.ge", "mba", "ნოუთბუქები", "Apple MacBook Air 13 M2 8/256GB", 2900),
+            Thing("terracom.ge", "case", "ყურსასმენები", "For Apple AirPods 2nd gen. Silicone Earphone Case", 15)];
+        await ReadAsync("terracom.ge", terracom);
+        await ReadAsync("lovelyroses.ge", Thing("lovelyroses.ge", "cake", "თაიგულები", "ტორტი ნუტელა", 45), Thing("lovelyroses.ge", "roses", "თაიგულები", "ვარდების თაიგული", 120));
+
+        var moved = await _app.GetAsync<UnsortedDisagreeDto>("/shops/unsorted?tab=disagree");
+        Assert.Equal((2, 1, 50), (moved.Total, moved.Page, moved.PageSize)); // the cake stays in bouquets: no rule C
+        Assert.Equal(["terracom.ge", "terracom.ge"], moved.Lines.Select(l => l.Source));
+        var hub = moved.Lines.Single(l => l.Title.StartsWith("MacBook", StringComparison.Ordinal));
+        Assert.Equal(("ნოუთბუქები", "laptops", "Laptops", "laptop-accessories", 92m), (hub.SiteCategory, hub.SiteKind, hub.SiteKindName, hub.Kind, hub.Price));
+        var earphones = moved.Lines.Single(l => l.Title.StartsWith("For", StringComparison.Ordinal));
+        Assert.Equal("headphones", earphones.SiteKind);
+        Assert.NotEqual("headphones", earphones.Kind);
+
+        // "The site was right" and another kind from the list: each chooses a kind, and the line goes.
+        Assert.Equal("headphones", (await _app.SendAsync<ShopProductDto>(Put, $"/shops/products/{earphones.ProductId}/kind", new ProductKindInputDto(earphones.SiteKind))).Kind);
+        Assert.Equal(1, (await _app.GetAsync<UnsortedDisagreeDto>("/shops/unsorted?tab=disagree")).Total);
+        Assert.Equal("laptops", (await _app.SendAsync<ShopProductDto>(Put, $"/shops/products/{hub.ProductId}/kind", new ProductKindInputDto("laptops"))).Kind);
+        Assert.Equal(0, (await _app.GetAsync<UnsortedDisagreeDto>("/shops/unsorted?tab=disagree")).Total);
+
+        // What the customer chose stays, whatever the title says at the next reading.
+        await ReadAsync("terracom.ge", terracom);
+        Assert.Equal("laptops", (await _app.GetAsync<ShopProductDto>($"/shops/products/{hub.ProductId}")).Kind);
+        Assert.Equal(0, (await _app.GetAsync<UnsortedDisagreeDto>("/shops/unsorted?tab=disagree")).Total);
+        Assert.Equal(["tab"], await _app.RefusedAsync(Get, "/shops/unsorted?tab=nothing", new { }));
+        Assert.Equal(["page"], await _app.RefusedAsync(Get, "/shops/unsorted?tab=disagree&page=0", new { }));
+    }
+
+    /// <summary>"Same product?" (docs/PLAN_0.10.md, sections 9.2 to 9.5): the same phone in three shops, one click joins a pair, "Not the same" ends one.</summary>
+    [Fact]
+    public async Task Same_product_offers_pairs_and_the_owner_joins_them()
+    {
+        ShopDraft Phone(string shop, string title, decimal price) => new(shop + "-15", title, price) { ShopCode = shop, Stock = ShopStock.InStock };
+        await ReadAsync("skhivistore.ge", Phone("skhivistore.ge", "Apple iPhone 15 128GB Black", 2400));
+        await ReadAsync("gstore.ge", Phone("gstore.ge", "iPhone 15 128 GB (Blue)", 2350));
+        await ReadAsync("usmobi.ge", Phone("usmobi.ge", "Smartphone Apple iPhone 15 128GB Dual SIM", 2450));
+
+        var list = await _app.GetAsync<SameCandidatesDto>("/shops/same");
+        Assert.Equal((2, 1, 30), (list.Total, list.Page, list.PageSize));
+        var first = list.Lines[0];
+        Assert.Equal((SameReason.Model, "Apple iPhone 15, 128 GB", null, "phones"), (first.Reason, first.Model, first.Doubt, first.Kind));
+        Assert.NotEqual(first.A.ShopName, first.B.ShopName);
+        Assert.Equal(1, first.A.ShopCount);
+
+        var joined = await _app.SendAsync<SameJoinedDto>(Post, "/shops/same/join", new SamePairInputDto(first.B.ProductId, first.A.ProductId));
+        Assert.Equal(Math.Min(first.A.ProductId, first.B.ProductId), joined.Id);
+        var product = await _app.GetAsync<ShopProductDto>($"/shops/products/{joined.Id}");
+        Assert.Equal(2, product.ShopCount);
+        Assert.True(product.JoinedByTitles); // a join by titles counts as Normal in the budget, and the page says so
+        Assert.Equal(new[] { first.A.Title, first.B.Title }.Order(StringComparer.Ordinal), product.Prices.Select(p => p.Title!).Order(StringComparer.Ordinal)); // each shop's own title
+
+        var last = Assert.Single((await _app.GetAsync<SameCandidatesDto>("/shops/same")).Lines);
+        Assert.Equal(HttpStatusCode.OK, (await _app.SendAsync(Post, "/shops/same/not", new SamePairInputDto(last.A.ProductId, last.B.ProductId))).StatusCode);
+        Assert.Equal(0, (await _app.GetAsync<SameCandidatesDto>("/shops/same")).Total);
+        Assert.Equal(HttpStatusCode.Conflict, (await _app.SendAsync(Post, "/shops/same/join", new SamePairInputDto(last.A.ProductId, last.B.ProductId))).StatusCode);
+        Assert.Equal(HttpStatusCode.NotFound, (await _app.SendAsync(Post, "/shops/same/join", new SamePairInputDto(last.A.ProductId, 999_999))).StatusCode);
+        Assert.Equal(HttpStatusCode.NotFound, (await _app.SendAsync(Post, "/shops/same/skip", new SamePairInputDto(last.A.ProductId, 999_999))).StatusCode);
+        Assert.Equal(HttpStatusCode.OK, (await _app.SendAsync(Post, "/shops/same/skip", new SamePairInputDto(last.A.ProductId, last.B.ProductId))).StatusCode);
+        Assert.Equal(["a"], await _app.RefusedAsync(Post, "/shops/same/join", new SamePairInputDto(0, 1)));
+        Assert.Equal(["page"], await _app.RefusedAsync(Get, "/shops/same?page=0", new { }));
+        // The answer of "Perhaps the same" still needs one fact key.
+        Assert.Equal(HttpStatusCode.NotFound, (await _app.SendAsync(Put, $"/shops/products/{last.A.ProductId}/same/{last.B.ProductId}", new SameInputDto(true))).StatusCode);
+    }
+
+    [Fact]
+    public async Task Same_product_shows_30_pairs_at_a_time()
+    {
+        ShopDraft Phone(string shop, int model, string colour) => new($"{shop}-a{model}", $"Samsung Galaxy A{model} 128GB {colour}", 900 + model) { ShopCode = shop, Stock = ShopStock.InStock };
+        await ReadAsync("gstore.ge", [.. Enumerable.Range(10, 31).Select(m => Phone("gstore.ge", m, "Black"))]);
+        await ReadAsync("usmobi.ge", [.. Enumerable.Range(10, 31).Select(m => Phone("usmobi.ge", m, "Blue"))]);
+        var first = await _app.GetAsync<SameCandidatesDto>("/shops/same");
+        Assert.Equal((31, 30), (first.Total, first.Lines.Count));
+        Assert.Equal("Samsung Galaxy A40, 128 GB", first.Lines[0].Model); // the dearer pairs first
+        Assert.Single((await _app.GetAsync<SameCandidatesDto>("/shops/same?page=2")).Lines);
+    }
+
     [Fact]
     public async Task The_search_can_be_built_again()
     {
@@ -460,13 +542,36 @@ public class ShopEndpointTests : IAsyncLifetime
         Assert.Equal(HttpStatusCode.NotFound, (await _app.SendAsync(Post, "/shops/items/999/answer", new ShopAnswerInputDto(ShopAnswer.Right))).StatusCode);
     }
 
+    /// <summary>The repair of 0.10 left the twin out (docs/PLAN_0.10.md, section 5.6). An answer about the same price of the real one keeps it out.</summary>
+    [Fact]
+    public async Task An_answer_leaves_a_twin_as_it_is()
+    {
+        await ReadAsync("2nabiji", ShopData.Milk("2nabiji", 2));
+        await ReadAsync(SourceCodes.Ekalata, ShopData.Milk("2nabiji", 2) with { ExternalId = "ori nabiji|atena|rdze 1l|1|l" });
+        long twinId, realId;
+        await using (var db = _app.Db())
+        {
+            var items = await db.ShopItems.ToListAsync();
+            Assert.Equal((2, 1, "2nabiji"), (items.Count, items.Select(i => i.ProductId).Distinct().Count(), items.Select(i => i.ShopCode).Distinct().Single()));
+            (twinId, realId) = (items.Single(i => i.ReadOn == SourceCodes.Ekalata).Id, items.Single(i => i.ReadOn != SourceCodes.Ekalata).Id);
+            await db.ShopItems.Where(i => i.Id == twinId).ExecuteUpdateAsync(s => s.SetProperty(i => i.LeftOut, true));
+        }
+
+        foreach (var answer in new[] { ShopAnswer.Right, ShopAnswer.Undo })
+        {
+            await _app.SendAsync<ShopProductDto>(Post, $"/shops/items/{realId}/answer", new ShopAnswerInputDto(answer));
+            await using var db = _app.Db();
+            Assert.True((await db.ShopItems.SingleAsync(i => i.Id == twinId)).IsTwin, answer.ToString());
+        }
+    }
+
     // ---- settings ----
 
     [Fact]
     public async Task What_I_want_to_see_is_kept_apart_from_the_other_settings()
     {
         var settings = await _app.GetAsync<ShopSettings>("/shops/settings");
-        Assert.Equal((10, 9, 3), (settings.GoodPricePct, settings.Blocks.Length, settings.Audiences.Length));
+        Assert.Equal((10, 10, 3), (settings.GoodPricePct, settings.Blocks.Length, settings.Audiences.Length));
         Assert.Equal(["myList", "newYear", "ideas", "worthALook", "endsSoon", "secondHand"], settings.Blocks.Where(b => b.Shown).Select(b => b.Code));
         var mine = settings with
         {
@@ -475,7 +580,7 @@ public class ShopEndpointTests : IAsyncLifetime
         };
         var saved = await _app.SendAsync<ShopSettings>(Put, "/shops/settings", mine);
         Assert.Equal(["food", "fur"], saved.Kinds.Concat(saved.HiddenWords));
-        Assert.Equal(["endsSoon", "myList", "newYear", "ideas", "worthALook", "secondHand", "toSell", "cheaper", "brief"], saved.Blocks.Select(b => b.Code));
+        Assert.Equal(["endsSoon", "myList", "newYear", "ideas", "worthALook", "secondHand", "toSell", "cheaper", "brief", "dataToday"], saved.Blocks.Select(b => b.Code));
         Assert.DoesNotContain(saved.Blocks, b => b.Shown);
         Assert.Equal(1, _app.Queue.WaitingCount); // another limit judges everything again
         await _app.SendAsync<ShopSettings>(Put, "/shops/settings", saved with { HintClosed = false });
@@ -551,6 +656,7 @@ public class ShopEndpointTests : IAsyncLifetime
         Assert.Equal((7, 3), (sources.Count(s => s.Group == SourceGroup.SecondHand), sources.Count(s => s.Group == SourceGroup.Other)));
         Assert.Equal((40, 5m, 1, 3, 1), sources.Single(s => s.Code == "2nabiji") is var n ? (n.DailyPageLimit, n.MinSecondsBetweenRequests, n.ReadEveryDays, n.ShopItemCount, n.NotRecognisedCount) : default);
         Assert.Equal(2, sources.Single(s => s.Code == "ekalata").DailyPageLimit); // one page, and one for an error
+        Assert.Equal(((DateOnly?)Today, (DateOnly?)null), (sources.Single(s => s.Code == "2nabiji").LastSeenOn, sources.First(s => s.Group == SourceGroup.Shop && s.ShopItemCount == 0).LastSeenOn));
 
         Assert.Equal(7, (await _app.SendAsync<SourceDto>(Put, "/sources/2nabiji", new SourceUpdateDto(true, 5, 40, 7))).ReadEveryDays);
         Assert.Equal(7, (await _app.SendAsync<SourceDto>(Put, "/sources/2nabiji", new SourceUpdateDto(true, 6, 40))).ReadEveryDays);
@@ -700,5 +806,95 @@ public class ShopEndpointTests : IAsyncLifetime
         Assert.Empty(await _app.SendAsync<SourceStateDto[]>(Put, "/sources", new SourcesUpdateDto(["smallshop.ge"], Enabled: true)));
         Assert.Equal((HttpStatusCode.Conflict, "kept"), await ProblemAsync(Delete, "/sources/smallshop.ge"));
         Assert.Equal(LookStep.Refused, (await _app.SendAsync<LookDto>(Post, "/sources/looks", new LookStartDto("https://smallshop.ge"))).Step);
+    }
+
+    // ---- broken sites back (docs/PLAN_0.10.md, section 4.5) ----
+
+    private async Task<SourceDto> SourceAsync(string code) => (await _app.GetAsync<SourceDto[]>("/sources")).Single(s => s.Code == code);
+
+    [Fact]
+    public async Task A_list_sent_to_another_site_needs_you_until_it_is_left_out()
+    {
+        await using (var db = _app.Db())
+        {
+            db.AddRange(
+                new ShopListState { SourceCode = "gorgia", Key = "ka/გაყიდვა", MovedTo = "https://other.ge/x", MovedAt = ApiFactory.Start },
+                new ShopListState { SourceCode = "gorgia", Key = "a", MovedTo = "https://gorgia.ge/ka/a", MovedAt = ApiFactory.Start },
+                new ShopListState { SourceCode = "gorgia", Key = "old", MovedTo = "https://other.ge/old", MovedAt = ApiFactory.Start, ClosedOn = Today });
+            await db.SaveChangesAsync();
+        }
+        var gorgia = await SourceAsync("gorgia");
+        Assert.Equal(SiteTrouble.Moved, gorgia.NeedsYou);
+        Assert.Equal([new("a", "https://gorgia.ge/ka/a", ApiFactory.Start, false), new MovedListDto("ka/გაყიდვა", "https://other.ge/x", ApiFactory.Start, true)], gorgia.Moved);
+
+        // A trouble of its pages comes first, and the list stays in the answer.
+        await using (var db = _app.Db())
+            await db.Sources.Where(s => s.Code == "gorgia").ExecuteUpdateAsync(s => s.SetProperty(x => x.Trouble, SiteTrouble.PageChanged).SetProperty(x => x.TroubleSince, Today.AddDays(-1)));
+        gorgia = await SourceAsync("gorgia");
+        Assert.Equal((SiteTrouble.PageChanged, Today.AddDays(-1), 2), (gorgia.NeedsYou, gorgia.TroubleSince, gorgia.Moved.Count));
+
+        Assert.Equal((HttpStatusCode.Conflict, "notMoved"), await ProblemAsync(Post, "/sources/gorgia/lists/a/leave-out"));
+        Assert.Equal((HttpStatusCode.Conflict, "notMoved"), await ProblemAsync(Post, "/sources/gorgia/lists/nothing/leave-out"));
+        Assert.Equal(HttpStatusCode.NotFound, (await _app.SendAsync(Post, "/sources/ebay/lists/a/leave-out")).StatusCode);
+        var left = await _app.SendAsync<SourceDto>(Post, $"/sources/gorgia/lists/{Uri.EscapeDataString("ka/გაყიდვა")}/leave-out", new { });
+        Assert.Equal(["a"], left.Moved.Select(m => m.List));
+        await using (var db = _app.Db())
+            Assert.Equal(Today, (await db.ShopLists.SingleAsync(l => l.Key == "ka/გაყიდვა")).ClosedOn);
+        await using (var db = _app.Db())
+            await db.Sources.Where(s => s.Code == "gorgia").ExecuteUpdateAsync(s => s.SetProperty(x => x.Trouble, (SiteTrouble?)null));
+        Assert.Null((await SourceAsync("gorgia")).NeedsYou); // a list on its own site needs nobody
+    }
+
+    /// <summary>The other answer to "Leave it out?": the list is asked again in the next round, and stored again if the site still sends it away.</summary>
+    [Fact]
+    public async Task A_list_sent_to_another_site_can_be_read_again()
+    {
+        await using (var db = _app.Db())
+        {
+            db.AddRange(
+                new ShopListState { SourceCode = "gorgia", Key = "b", MovedTo = "https://other.ge/b", MovedAt = ApiFactory.Start },
+                new ShopListState { SourceCode = "gorgia", Key = "a", MovedTo = "https://gorgia.ge/ka/a", MovedAt = ApiFactory.Start });
+            await db.SaveChangesAsync();
+        }
+        Assert.Equal((HttpStatusCode.Conflict, "notMoved"), await ProblemAsync(Post, "/sources/gorgia/lists/a/read-again"));
+        Assert.Equal(HttpStatusCode.NotFound, (await _app.SendAsync(Post, "/sources/ebay/lists/b/read-again")).StatusCode);
+        var again = await _app.SendAsync<SourceDto>(Post, "/sources/gorgia/lists/b/read-again", new { });
+        Assert.Equal(["a"], again.Moved.Select(m => m.List));
+        Assert.Null(again.NeedsYou);
+        await using (var db = _app.Db())
+        {
+            var list = await db.ShopLists.SingleAsync(l => l.Key == "b");
+            Assert.Equal((null, null, null), (list.MovedTo, list.MovedAt, list.ClosedOn));
+        }
+    }
+
+    [Fact]
+    public async Task A_robots_txt_that_is_a_web_page_is_answered_with_yes_or_no()
+    {
+        Assert.Equal((HttpStatusCode.Conflict, "noRobots"), await ProblemAsync(Post, "/sources/gorgia/no-robots", new NoRobotsDto(true)));
+        Assert.Equal(HttpStatusCode.NotFound, (await _app.SendAsync(Post, "/sources/ebay/no-robots", new NoRobotsDto(true))).StatusCode);
+        async Task WaitsAsync(string code)
+        {
+            await using var db = _app.Db();
+            await db.Sources.Where(s => s.Code == code).ExecuteUpdateAsync(s => s.SetProperty(x => x.Trouble, SiteTrouble.NoRobots).SetProperty(x => x.TroubleSince, Today)
+                .SetProperty(x => x.RobotsText, "").SetProperty(x => x.RobotsFailedAt, ApiFactory.Start));
+        }
+        await WaitsAsync("gorgia");
+        Assert.Equal((SiteTrouble.NoRobots, Today), await SourceAsync("gorgia") is var w ? (w.NeedsYou, w.TroubleSince) : default);
+
+        var yes = await _app.SendAsync<SourceDto>(Post, "/sources/gorgia/no-robots", new NoRobotsDto(true));
+        Assert.Equal((true, null), (yes.Enabled, yes.NeedsYou));
+        await using (var db = _app.Db())
+            Assert.Equal((NoRobotsAnswer.Yes, null, null, null), await db.Sources.SingleAsync(s => s.Code == "gorgia") is var s ? (s.NoRobotsAnswer, s.Trouble, s.RobotsText, s.RobotsFailedAt) : default);
+        Assert.Equal((HttpStatusCode.Conflict, "noRobots"), await ProblemAsync(Post, "/sources/gorgia/no-robots", new NoRobotsDto(true)));
+
+        await WaitsAsync("domino");
+        var no = await _app.SendAsync<SourceDto>(Post, "/sources/domino/no-robots", new NoRobotsDto(false));
+        Assert.Equal((false, null, "noRobots"), (no.Enabled, no.NeedsYou, no.OffBecause));
+        // Switched on again by itself: it is asked again, and so are you when it still is a page.
+        var again = await _app.SendAsync<SourceDto>(Put, "/sources/domino", new SourceUpdateDto(true, 5, 40));
+        Assert.Equal((true, null, null), (again.Enabled, again.NeedsYou, again.OffBecause));
+        await using (var db = _app.Db())
+            Assert.Equal((null, null), await db.Sources.SingleAsync(s => s.Code == "domino") is var s ? (s.NoRobotsAnswer, s.RobotsText) : default);
     }
 }

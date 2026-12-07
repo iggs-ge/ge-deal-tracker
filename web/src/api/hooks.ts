@@ -11,9 +11,11 @@ import type {
   CategoryTreeDto,
   CollectionRunDto,
   CostProfileDto,
+  DataHealthDto,
   DealCheckDto,
   DealDto,
   DiscoverDto,
+  DriveDto,
   FindCoverageDto,
   FindsDto,
   FlipsDto,
@@ -53,7 +55,12 @@ import type {
   ShopTargetPreviewDto,
   SourceDto,
   StatusDto,
+  SameCandidatesDto,
+  UnsortedDisagreeDto,
   UnsortedDto,
+  UpdateDto,
+  UpdateInputDto,
+  UpdatePlanDto,
 } from './types'
 
 type Query = Parameters<typeof api.get>[1]
@@ -73,6 +80,10 @@ export const useStatus = () =>
 export const useCatalog = () => useGet<CatalogDto>('/catalog')
 export const useSettings = () => useGet<AppSettings>('/settings')
 export const useSources = () => useGet<SourceDto[]>('/sources')
+/** How complete, fresh and safe the data is. Asked again every 30 seconds while a backup is being checked: it counts whole tables, and the check loads a copy of the database at the same time. */
+export const useDataHealth = () =>
+  useQuery({ queryKey: ['/data/health'], queryFn: () => api.get<DataHealthDto>('/data/health'), refetchInterval: (query) => (query.state.data?.restoreCheckRunning ? 30_000 : false) })
+export const useDrives = () => useGet<DriveDto[]>('/data/drives')
 export const useRuns = (limit: number, source?: string) => useGet<CollectionRunDto[]>('/runs', { source, limit })
 export const useFocusTargets = () => useGet<FocusTargetDto[]>('/focus-targets')
 export const useFocusTarget = (id: string) => useGetOne<FocusTargetDto>(`/focus-targets/${id}`)
@@ -161,6 +172,10 @@ export const useFindCoverage = (q: string | null, kind: string | null) =>
 export const useNiches = (hidden: boolean) => useGet<NichesDto>('/resell/niches', { hidden: hidden || null })
 export const useNiche = (key: string) => useGetOne<NicheDto>('/resell/niches/' + encodeURIComponent(key), key !== '')
 export const useUnsorted = () => useGet<UnsortedDto[]>('/shops/unsorted')
+/** What the title took away from the kind of its site category (docs/PLAN_0.10.md, section 6.3). */
+export const useDisagree = (page: number) => useGet<UnsortedDisagreeDto>('/shops/unsorted', { tab: 'disagree', page })
+/** Pairs that may be one product in several shops (docs/PLAN_0.10.md, section 9.2). */
+export const useSamePairs = (page: number) => useGet<SameCandidatesDto>('/shops/same', { page })
 /** A look runs in the background: asked again while it is busy. */
 export const useLook = (code: string | null) =>
   useQuery({
@@ -208,3 +223,20 @@ export function useAction<TIn = void, TOut = unknown>(run: (input: TIn) => Promi
     },
   })
 }
+
+// ---- update now (docs/PLAN_0.10.md, section 7) ----
+
+/** Asks no site: it says what an update would read. Some work for the server, and only a hint: not again on every look at the page. */
+export const useUpdateEstimate = (input: UpdateInputDto | null) =>
+  useQuery({ queryKey: ['/shops/updates/estimate', input], queryFn: () => api.post<UpdatePlanDto>('/shops/updates/estimate', input), enabled: input !== null, staleTime: 60_000, refetchOnWindowFocus: false })
+export const isOpenUpdate = (update: UpdateDto) => update.state === 'waiting' || update.state === 'reading'
+/** The updates that wait or are read now. */
+export const useUpdates = () =>
+  useQuery({ queryKey: ['/shops/updates'], queryFn: () => api.get<UpdateDto[]>('/shops/updates'), refetchInterval: (query) => (query.state.data?.length ? 3000 : 30_000) })
+export const useUpdate = (id: number | null) =>
+  useQuery({
+    queryKey: ['/shops/updates', id],
+    queryFn: () => api.get<UpdateDto>(`/shops/updates/${id}`),
+    enabled: id !== null,
+    refetchInterval: (query) => (query.state.data && isOpenUpdate(query.state.data) ? 3000 : false),
+  })

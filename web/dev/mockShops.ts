@@ -41,7 +41,11 @@ import type {
   FindCoverageDto,
   CoverageSiteDto,
   ShopOptionDto,
+  SameCandidateDto,
+  SameCandidatesDto,
+  SamePairInputDto,
   SiteKindInputDto,
+  UnsortedDisagreeDto,
   UnsortedDto,
   TrackState,
 } from '../src/api/types'
@@ -50,7 +54,9 @@ import { conditionsOf, FACT, NOT_SAID } from '../src/lib/finds'
 import { several } from '../src/lib/priceFilters'
 import { kindPath, SHOP_GROUPS, sizeText } from '../src/lib/shops'
 import type { MockResponse, Scenario } from './mock'
+import { withHealth } from './mockHealth'
 import { labelOf } from './mockTree'
+import { createUpdates } from './mockUpdates'
 
 interface KindSeed { code: string; parent?: string; en?: string; words?: string[]; unit?: string; sized?: string; newYear?: string; noReader?: boolean; keeps?: boolean }
 
@@ -85,10 +91,12 @@ const FACT_NAMES: Record<string, [string, string]> = {
   'perfume-ml': ['Volume', ' ml'], 'guitar-type': ['Type', ''], strings: ['Strings', ''], details: ['Pieces', ''], age: ['Age from', ' years'],
 }
 const SITES: Record<string, [string, number, Partial<SourceDto>]> = {
-  ekalata: ['ekalata.gov.ge', 2, { roundDays: 1 }],
+  // The site says 1 good: its own number cannot be used (docs/PLAN_0.10.md, section 8.2).
+  ekalata: ['ekalata.gov.ge', 2, { roundDays: 1, siteGoods: 1 }],
   kalaki: ['kalaki.example', 40, { roundDays: 3, notRecognisedCount: 41, cutLists: 4 }],
-  mtkvari: ['mtkvari.example', 30, { roundDays: 5, notRecognisedCount: 12 }],
-  modis: ['modis.example', 30, { roundDays: 6 }],
+  // Broken sites back (docs/PLAN_0.10.md, section 4): one list moved on its own site, one to another site.
+  mtkvari: ['mtkvari.example', 30, { roundDays: 5, notRecognisedCount: 12, needsYou: 'moved', moved: [{ list: 'telefonebi', to: 'https://mtkvari.example/ka/mobiluri-telefonebi-c855?page=1', at: ago(2 * DAY), otherSite: false }, { list: 'sachuqrebi', to: 'https://gifts.example/sale', at: ago(9 * 3_600_000), otherSite: true }] }],
+  modis: ['modis.example', 30, { roundDays: 6, needsYou: 'pageChanged', troubleSince: dayIn(-1), lastSeenOn: dayIn(-2) }],
   fexi: ['fexi.example', 10, { roundDays: 10, notRecognisedCount: 3 }],
   ostati: ['ostati.example', 20, { roundDays: 4, cutLists: 1 }],
   pricechek: ['pricechek.ge', 20, { roundDays: 2 }],
@@ -128,6 +136,14 @@ export interface Offer {
   stock?: number
   /** The shop lists its sizes but does not say which are there. */
   sizesUnsure?: boolean
+  /** Far from the middle price of its kind: that middle, and its unit when it is a price per unit (docs/PLAN_0.10.md, section 5.2). */
+  far?: [number, string?]
+  /** Sold out since so many days. Without it: since the first day. */
+  soldOutFor?: number
+  /** Never in stock when we looked. */
+  neverInStock?: boolean
+  /** The shop's own title, when the owner joined it by "Same product?" (docs/PLAN_0.10.md, section 9.3). */
+  title?: string
 }
 export interface Spec {
   kind: string
@@ -160,7 +176,7 @@ const GOODS: Spec[] = [
   g('milk', 'Kaxuri', 'რძე კახური უცხიმო 1ლ', [1, 'l'], [{ shop: 'bazari', price: 3.2, until: -1 }]),
   g('milk', 'Mtis Dila', 'რძე მთის დილა 3.2% 1ლ', [1, 'l'], [{ shop: 'mtkvari', price: 3.85, seen: 11 }], { detail: '3.2%' }),
   g('milk', 'Soflis Ezo', 'რძე სოფლის ეზო', null, [{ shop: 'kutxe', price: 3.4, until: 6 }]),
-  g('milk', 'Zghapari', 'რძე ზღაპარი 3.2% 900მლ', [0.9, 'l'], [{ shop: 'kalaki', price: 3.49, soldOut: true }], { detail: '3.2%' }),
+  g('milk', 'Zghapari', 'რძე ზღაპარი 3.2% 900მლ', [0.9, 'l'], [{ shop: 'kalaki', price: 3.49, soldOut: true, soldOutFor: 2 }], { detail: '3.2%' }),
   g('bread', 'Tone', 'პური თონე თეთრი 400გ', [0.4, 'kg'], [{ shop: 'mtkvari', price: 1.2, usual: 1.2 }, { shop: 'bazari', price: 1.35, until: 2 }]),
   g('bread', 'Puris Saxli', 'პური ჭვავის დაჭრილი 350გ', [0.35, 'kg'], [{ shop: 'kalaki', price: 2.1, old: 2.6, until: 3 }]),
   g('bread', 'Tone', 'ტოსტის პური 500გ', [0.5, 'kg'], [{ shop: 'kalaki', price: 2.95, usual: 2.9 }]),
@@ -228,7 +244,7 @@ const GOODS: Spec[] = [
   g('phones', 'Qari', 'Qari X12 128GB, used, grade A', null, [{ shop: 'meore', price: 640 }], { used: true, code: 'QX12-128', detail: '128 GB, grade A' }),
   g('phones', 'Qari', 'Qari X12 128GB, used, grade B', null, [{ shop: 'meore', price: 575 }], { used: true, code: 'QX12-128', detail: '128 GB, grade B' }),
   g('game-consoles', 'Tamashi', 'სათამაშო კონსოლი Tamashi One 1TB', null, [{ shop: 'ekrani', price: 1290, old: 1490, place: 'seenOnPricechek', path: [[155, 1490], [30, 1390], [6, 1290]] }, { shop: 'teqno', price: 1449, place: 'seenOnPricechek', path: [[155, 1499], [50, 1449]] }], { code: 'TM-1000' }),
-  g('small-appliances', 'Dila', 'ყავის აპარატი Dila Barista', null, [{ shop: 'kalaki', price: 389, old: 529, path: [[150, 499], [90, 479], [11, 389]] }, { shop: 'ekrani', price: 519, place: 'seenOnPricechek', path: [[150, 529], [40, 519]] }], { code: 'DB-20' }),
+  g('small-appliances', 'Dila', 'ყავის აპარატი Dila Barista', null, [{ shop: 'kalaki', price: 389, old: 529, path: [[150, 499], [90, 479], [11, 389]] }, { shop: 'ekrani', price: 519, place: 'seenOnPricechek', path: [[150, 529], [40, 519]], title: 'Coffee machine Dila Barista 20 bar' }], { code: 'DB-20' }),
   g('heaters', 'Kinuli', 'ელექტრო გამათბობელი 2000W', null, [{ shop: 'ostati', price: 119, old: 165, path: [[145, 129], [85, 165], [5, 119]] }, { shop: 'kalaki', price: 155, path: [[60, 149], [33, 155]] }], { code: 'KH-2000' }),
   g('power-tools', 'Ostati', 'კუთხსახეხი 125მმ 900W', null, [{ shop: 'ostati', price: 95, usual: 129, path: [[150, 129], [7, 95]] }], { code: 'OG-125' }),
   g('hand-tools', 'Ostati', 'ხელსაწყოების ნაკრები 108 ც', null, [{ shop: 'ostati', price: 129, old: 189, path: [[150, 179], [14, 129]] }, { shop: 'sporti', price: 175, place: 'seenOnPricechek' }], { code: 'OT-108' }),
@@ -253,6 +269,16 @@ const GOODS: Spec[] = [
   g('construction-sets', 'Kubi', 'Kubi City 512, used, complete', null, [{ shop: 'meore', price: 110 }], { used: true, code: 'KC-512', facts: { details: '512' } }),
   g('boots', 'Fexi', 'ზამთრის ფეხსაცმელი Fexi Trek', null, [{ shop: 'fexi', price: 189, sizes: ['40', '41', '42', '43'], sizesUnsure: true }], { forWhom: 'men' }),
   g('tvs', 'Ekrani', 'Ekrani EK55 UHD Smart TV', null, [{ shop: 'kalaki', price: 1890 }]),
+  // wrong data put right: far from its kind, an old price that nobody believes, sold out since a day or since the first look
+  g('laptops', 'Qari', 'Qari laptop sleeve 15.6', null, [{ shop: 'teqno', price: 39, far: [1849] }], { code: 'QS-156' }),
+  g('laptops', 'Ekrani', 'ლეპტოპი Ekrani Pro 16', null, [{ shop: 'ekrani', price: 88353, far: [1849] }], { code: 'EP-16' }),
+  g('hand-tools', 'Ostati', 'ბურღი Ostati 18V', null, [{ shop: 'ostati', price: 179, old: 899 }], { code: 'OT-18V' }),
+  g('construction-sets', 'Kubi', 'კონსტრუქტორი Kubi Space 300', null, [{ shop: 'kalaki', price: 175, soldOut: true, neverInStock: true }], { code: 'KS-300' }),
+  // the same product in several shops (docs/PLAN_0.10.md, section 9): other products until the owner says Same
+  g('phones', 'Qari', 'Qari X12 128 GB Midnight Dual SIM', null, [{ shop: 'bazari', price: 949 }], { facts: { memory: '128', colour: 'black' } }),
+  g('game-consoles', 'Tamashi', 'Tamashi One 1TB Edition', null, [{ shop: 'teqno', price: 1340 }]),
+  g('sauces', 'Sloboda', 'მაიონეზი Sloboda 200 მლ', [0.2, 'l'], [{ shop: 'kalaki', price: 3.5 }]),
+  g('sauces', 'Sloboda', 'მაიონეზი Sloboda 200 გ', [0.2, 'kg'], [{ shop: 'mtkvari', price: 3.7 }]),
 ]
 
 // ---- the mock ----
@@ -276,7 +302,7 @@ export function createShops(scenario: Scenario) {
   let settings: ShopSettings = {
     kinds: [], shops: [], hiddenWords: [], audiences: ['women', 'men', 'children'], sizes: [], goodPricePct: 10,
     // The money brief is hidden at first, as on the server; the full scenario shows it.
-    blocks: ['myList', 'newYear', 'ideas', 'worthALook', 'endsSoon', 'secondHand', 'toSell', 'cheaper', 'brief'].map((code) => ({ code, shown: !['toSell', 'cheaper'].includes(code) && (code !== 'brief' || scenario === 'full'), rows: 5, value: null })), hintClosed: scenario === 'today',
+    blocks: ['myList', 'newYear', 'ideas', 'worthALook', 'endsSoon', 'secondHand', 'toSell', 'cheaper', 'brief', 'dataToday'].map((code) => ({ code, shown: !['toSell', 'cheaper'].includes(code) && (!['brief', 'dataToday'].includes(code) || scenario === 'full'), rows: 5, value: null })), hintClosed: scenario === 'today',
     savedSearches: scenario === 'full' ? [{ name: 'Winter boots in 42', path: '/shops/kind/boots?size=42&order=price' }, { name: 'Milk up to 3 ₾', path: '/shops/kind/milk?max=3' }] : [], orders: [], smallestDifferenceGel: 10, lanes: 8, firstGroups: [],
     // The money brief as a message (docs/PLAN_0.9.md, section 8): every morning, as for a new customer.
     brief: 'day',
@@ -284,7 +310,8 @@ export function createShops(scenario: Scenario) {
     chances: { on: scenario === 'full', mostADay: 3, smallestLeftGel: 30, checkedAt: scenario === 'full' ? ago(20 * 60_000) : null, onSince: scenario === 'full' ? ago(3 * 86_400_000) : null },
   }
   let finds = scenario === 'full' ? 2 : 0
-  let nextId = 1000
+  // After the numbers of the made-up goods and their items, which reach 1000 with 100 goods.
+  let nextId = 5000
 
   const items: Item[] = goods.flatMap((spec, i) => spec.offers.map((offer, j) => ({ spec, offer, id: (i + 1) * 10 + j, productId: i + 1, until: offer.until === undefined ? null : dayIn(offer.until) })))
   // Something that the customer typed, and nobody has looked at since.
@@ -292,6 +319,8 @@ export function createShops(scenario: Scenario) {
     items.push({ spec: { kind: 'winter-sport', brand: 'Gudauri', title: 'Skates, size 38, in the window of the shop at the station', offers: [] }, offer: { shop: 'sporti', price: 85, seen: 12, path: [[34, 99], [12, 85]] }, id: 900, productId: 900, until: null, typed: dayIn(-12) })
   /** What the customer said to "Check it first". */
   const answers = new Map<number, ShopPriceDto['answer']>()
+  /** When an update read an item (docs/PLAN_0.10.md, section 7). */
+  const readAt = new Map<number, string>()
 
   // ---- kinds and shops ----
 
@@ -345,8 +374,9 @@ export function createShops(scenario: Scenario) {
     const facts: ShopFact[] = []
     let verdict: ShopVerdict
     const reliable = rest.filter((o) => !(others(o).length > 0 && o.offer.price < 0.6 * others(o)[0].offer.price))
-    const question = doubt ? fact('checkShop', { price: rest[0].offer.price, percent: below(price, rest[0].offer.price), shop: rest[0].offer.shop })
-      : answers.get(x.id) !== 'right' && place === 'seenOnPricechek' && old && price < 0.6 * old ? fact('checkEarlier', { price: old, percent: below(price, old) }) : null
+    const far = x.offer.far && answers.get(x.id) !== 'right' ? fact('farFromKind', { price: x.offer.far[0], count: 40, unit: x.offer.far[1] ?? null }) : null
+    const question = far ?? (doubt ? fact('checkShop', { price: rest[0].offer.price, percent: below(price, rest[0].offer.price), shop: rest[0].offer.shop })
+      : answers.get(x.id) !== 'right' && place === 'seenOnPricechek' && old && price < 0.6 * old ? fact('checkEarlier', { price: old, percent: below(price, old) }) : null)
     if (question) {
       verdict = 'checkFirst'
       facts.push(question)
@@ -367,11 +397,20 @@ export function createShops(scenario: Scenario) {
     if (!question && reliable.length > 0 && reliable[0].offer.price > price) facts.push(fact('cheapestOf', { price: reliable[0].offer.price, percent: below(price, reliable[0].offer.price), count: reliable.length + 1, shop: reliable[0].offer.shop }))
     if (x.spec.kind === 'milk' && unitPrice(x) !== null && unitPrice(x)! < 3.1) facts.push(fact('unitBelowKind', { price: 3.75, percent: below(unitPrice(x)!, 3.75), count: 9 }))
     if (fell && !early) facts.push(fact('sawFall', { price: fell[0], percent: Math.max(0, below(price, fell[0])), day: dayIn(-fell[1]) }))
-    if (old && question?.code !== 'checkEarlier') facts.push(fact(place === 'seenOnPricechek' ? 'earlierOnPricechek' : 'shopSays', { price: old, percent: below(price, old) }))
+    if (old && question?.code !== 'checkEarlier' && (place === 'seenOnPricechek' || old <= 5 * price)) facts.push(fact(place === 'seenOnPricechek' ? 'earlierOnPricechek' : 'shopSays', { price: old, percent: below(price, old) }))
     return { verdict, facts: facts.filter((f) => f.code !== 'sawFall' || f.percent! > 0) }
   }
 
   const placeOf = (x: Item): ShopPlace => x.offer.place ?? (x.typed ? 'typed' : x.offer.online ?? (SHOPS.find((s) => s[0] === x.offer.shop)?.[2] ? 'online' : 'chainOffer'))
+  /** When the app read it: today some minutes or hours ago, on other days at some time of that day. A typed or saved price has no time. */
+  function seenAtOf(x: Item, place: ShopPlace, seenOn: string) {
+    if (x.typed || place === 'typed' || place === 'saved') return null
+    const read = readAt.get(x.id)
+    if (read) return read
+    const midnight = Date.parse(`${seenOn}T00:00:00+04:00`)
+    return new Date(Math.max(midnight, Math.min(midnight + ((x.id * 37) % 1200) * 60_000, Date.now() - (3 + (x.id % 50)) * 60_000))).toISOString()
+  }
+
   function priceDto(x: Item): ShopPriceDto {
     const { offer, spec } = x
     const place = placeOf(x)
@@ -379,10 +418,11 @@ export function createShops(scenario: Scenario) {
     const seenOn = x.typed ?? dayIn(-(offer.seen ?? 0))
     return {
       itemId: x.id, shopCode: offer.shop, shopName: nameOf(offer.shop), privateUse: offer.shop === PRIVATE, price: offer.price, priceFor: offer.priceFor ?? 'piece', unitPrice: unitPrice(x), unit: unitOf(spec, offer), checkSize: spec.checkSize ?? false,
-      shopSaysOld: onPricechek ? null : (offer.old ?? null), earlierOnPricechek: onPricechek ? (offer.old ?? null) : null, offerFrom: null, offerUntil: x.until, seenOn, savedOn: place === 'saved' ? seenOn : null, current: isCurrent(x), state: stateOf(x), place,
+      shopSaysOld: onPricechek || (offer.old ?? 0) > 5 * offer.price ? null : (offer.old ?? null), earlierOnPricechek: onPricechek ? (offer.old ?? null) : null, offerFrom: null, offerUntil: x.until, seenOn, savedOn: place === 'saved' ? seenOn : null, current: isCurrent(x), state: stateOf(x), place,
       stock: offer.soldOut ? 'soldOut' : offer.low ? 'low' : place === 'chainOffer' ? 'unknown' : 'inStock', sizes: (offer.sizes ?? []).map((name): ShopItemSize => ({ name, inStock: offer.sizesUnsure ? null : true })), ...judge(x),
-      priceFrom: offer.from ?? false, asked: offer.asked?.[0] ?? null, askedIn: offer.asked?.[1] ?? null, stockCount: offer.stock ?? null, condition: conditionOf(spec),
+      priceFrom: offer.from ?? false, asked: offer.asked?.[0] ?? null, askedIn: offer.asked?.[1] ?? null, stockCount: offer.stock ?? null, condition: conditionOf(spec), oldNotShown: !onPricechek && (offer.old ?? 0) > 5 * offer.price,
       url: place === 'typed' ? null : place === 'chainOffer' ? 'https://ekalata.gov.ge' : onPricechek ? 'https://pricechek.ge' : `https://${offer.shop}.example/${x.id}`, linkTo: place === 'typed' ? 'none' : place === 'chainOffer' ? 'ekalata' : onPricechek ? 'pricechek' : 'shop',
+      seenAt: seenAtOf(x, place, seenOn), title: offer.title ?? spec.title,
       goneOn: offer.gone === undefined ? null : dayIn(-offer.gone), answer: answers.get(x.id) ?? null, otherSites: x.id === 160 ? [{ itemId: 9000, price: 2.1, priceFor: 'piece', place: 'chainOffer', state: 'current', seenOn: dayIn(-1), offerUntil: dayIn(2), url: 'https://ekalata.gov.ge', linkTo: 'ekalata' }] : [],
     }
   }
@@ -514,13 +554,20 @@ export function createShops(scenario: Scenario) {
   function periods(x: Item): ShopPeriodDto[] {
     const { price, old, fell, seen = 0, usual } = x.offer
     const priceFor = x.offer.priceFor ?? 'piece'
-    const period = (value: number, first: number, last: number, reduced = false): ShopPeriodDto => ({ price: value, priceFor, firstDay: dayIn(-first), lastDay: dayIn(-last), reduced, shopSaysOld: reduced ? (old ?? null) : null, lookDays: Math.max(1, Math.round((first - last) / 2)), priceFrom: x.offer.from ?? false, condition: conditionOf(x.spec) })
+    const period = (value: number, first: number, last: number, reduced = false): ShopPeriodDto => ({ price: value, priceFor, firstDay: dayIn(-first), lastDay: dayIn(-last), reduced, shopSaysOld: reduced && old !== undefined && old <= 5 * value ? old : null, lookDays: Math.max(1, Math.round((first - last) / 2)), priceFrom: x.offer.from ?? false, condition: conditionOf(x.spec) })
     if (x.typed) return x.offer.path?.map(([since, value]) => period(value, since, since)) ?? [{ ...period(price, 0, 0), firstDay: x.typed, lastDay: x.typed }]
     if (early) return [period(price, 0, 0, old !== undefined)]
     if (x.offer.path) return x.offer.path.filter(([since], i, all) => since <= days || all[i + 1]?.[0] < days).map(([since, value], i, all) => period(value, Math.min(days, since), i + 1 < all.length ? all[i + 1][0] + 1 : seen, i + 1 === all.length && old !== undefined))
     if (fell) return [period(fell[0], days, fell[1]), period(price, fell[1] - 1, seen, old !== undefined)]
     if (usual && usual !== price) return [period(usual, days, 27), period(usual, 21, 8), period(price, 7, seen, old !== undefined)]
     return [period(price, days, seen, old !== undefined)]
+  }
+
+  /** No shop has a price now: since when the first sold-out one is so (docs/PLAN_0.10.md, section 5.3). */
+  function soldOut(sorted: Item[]): Pick<ShopProductDto, 'soldOutSince' | 'soldOutWhenFirstSeen'> {
+    const first = sorted.find((x) => stateOf(x) === 'soldOut')
+    if (sorted.some(isCurrent) || !first) return { soldOutSince: null, soldOutWhenFirstSeen: false }
+    return first.offer.neverInStock ? { soldOutSince: dayIn(-days), soldOutWhenFirstSeen: true } : { soldOutSince: dayIn(-(first.offer.soldOutFor ?? days)), soldOutWhenFirstSeen: false }
   }
 
   function product(id: number): ShopProductDto | null {
@@ -550,7 +597,8 @@ export function createShops(scenario: Scenario) {
       targetId: targets.find((x) => x.productId === id)?.id ?? null, privateUse: sorted.some((x) => x.offer.shop === PRIVATE),
       used: spec.used || !spec.code ? [] : items.filter((x) => x.spec.code === spec.code && x.spec.used && isCurrent(x)).toSorted((a, b) => a.offer.price - b.offer.price).map((x) => ({ productId: x.productId, title: x.spec.title, price: x.offer.price, shop: nameOf(x.offer.shop), seenOn: dayIn(0) })),
       averages: spec.kind === 'milk' ? [{ name: 'Manufactured milk', price: 5, unit: 'l', month: dayIn(-30).slice(0, 7) }] : [],
-      condition: conditionOf(spec), facts: factsOf(spec), kindChosen: chosenKinds.has(id), perhapsSame: perhapsSameOf(id),
+      condition: conditionOf(spec), facts: factsOf(spec), kindChosen: chosenKinds.has(id), perhapsSame: perhapsSameOf(id), joinedByTitles: own.some((x) => x.offer.title !== undefined),
+      ...soldOut(sorted),
     }
   }
 
@@ -797,12 +845,12 @@ export function createShops(scenario: Scenario) {
     Object.entries(SITES).map(([code, [name, limit, part]], i): SourceDto => {
       const stopped = scenario === 'full' && code === 'fexi'
       const own = items.filter((x) => x.offer.shop === code || (code === 'ekalata' && placeOf(x) === 'chainOffer') || (code === 'pricechek' && placeOf(x) === 'seenOnPricechek')).length
-      return {
+      return withHealth({
         code, name, baseUrl: `https://${name}`, connectorLevel: 1, categories: [], enabled: true, minSecondsBetweenRequests: 5, blockedAt: stopped ? ago(DAY) : null, blockedReason: stopped ? 'HTTP 403' : null,
         blockedKind: stopped ? 'refused' : null, retryAfter: null, dailyPageLimit: limit, pagesToday: hasPrices ? Math.min(limit, 4 + i * 3) : 0, watchedPagesPerDay: 0, health: stopped ? 'blocked' : hasPrices ? 'ok' : 'neverRun', listingCount: 0, lastRun: null,
         lastSuccessAt: hasPrices ? ago((i + 1) * 3_600_000) : null, savedAt: null, errorsLast24h: 0, group: 'shop', readEveryDays: 1, shopItemCount: own * 60, notRecognisedCount: 0, roundDays: null, roundDoneOn: hasPrices && !early ? dayIn(-i) : null, cutLists: 0,
-        reader: null, own: false, sells: [], siteGoods: null, goods: own * 60, nextOn: hasPrices ? dayIn(1) : null, needsYou: null, termsUrl: null, firstForMe: false, shopGroup: GROUP_OF[code] ?? null, offBecause: null, ...(hasPrices ? part : {}),
-      }
+        reader: null, own: false, sells: [], siteGoods: null, goods: own * 60, nextOn: hasPrices ? dayIn(1) : null, needsYou: null, termsUrl: null, firstForMe: false, shopGroup: GROUP_OF[code] ?? null, offBecause: null, troubleSince: null, moved: [], lastSeenOn: own > 0 ? dayIn(0) : null, ...(hasPrices ? part : {}),
+      })
     })
   /** The many shops of shop-sites.json, made up: most wait for their first reading, some for their rules. */
   const census = (): SourceDto[] =>
@@ -812,14 +860,17 @@ export function createShops(scenario: Scenario) {
       const rules = i % 9 === 4
       const isRead = hasPrices && !early && i % 5 === 0
       const off = i % 23 === 7
+      // Its robots.txt is a page of the shop: it waits for the owner (docs/PLAN_0.10.md, section 4.2).
+      const noRobots = hasPrices && !rules && !off && i % 37 === 11
       const siteGoods = 200 + ((i * 337) % 9000)
-      return {
+      return withHealth({
         code: `site-${i}`, name, baseUrl: `https://${name}`, connectorLevel: 1, categories: [], enabled: !rules && !off, minSecondsBetweenRequests: 5, blockedAt: null, blockedReason: null, blockedKind: null, retryAfter: null,
         dailyPageLimit: 20, pagesToday: isRead ? 6 : 0, watchedPagesPerDay: 0, health: isRead ? 'ok' : 'neverRun', listingCount: 0, lastRun: null, lastSuccessAt: isRead ? ago((i % 20) * 3_600_000) : null, savedAt: null, errorsLast24h: 0,
         group: 'shop', readEveryDays: 1, shopItemCount: isRead ? Math.round(siteGoods * 0.8) : 0, notRecognisedCount: 0, roundDays: isRead ? 3 + (i % 9) : null, roundDoneOn: isRead ? dayIn(-(i % 4)) : null, cutLists: 0,
-        reader: 'shopify', own: false, sells: [], siteGoods, goods: isRead ? Math.round(siteGoods * 0.8) : 0, nextOn: rules || off ? null : dayIn(1 + (i % 6)), needsYou: rules ? 'readRules' : null,
-        termsUrl: rules ? `https://${name}/pages/terms` : null, firstForMe: false, shopGroup: group, offBecause: off ? (i % 2 === 0 ? 'adults' : 'shopify') : null,
-      }
+        reader: 'shopify', own: false, sells: [], siteGoods, goods: isRead ? Math.round(siteGoods * 0.8) : 0, nextOn: rules || off || noRobots ? null : dayIn(1 + (i % 6)), needsYou: rules ? 'readRules' : noRobots ? 'noRobots' : null,
+        termsUrl: rules || noRobots ? `https://${name}/pages/terms` : null, firstForMe: false, shopGroup: group, offBecause: off ? (i % 2 === 0 ? 'adults' : 'shopify') : null,
+        troubleSince: noRobots ? dayIn(0) : null, moved: [], lastSeenOn: isRead ? dayIn(-(i % 4)) : null,
+      })
     })
   const message = (id: number, hours: number, productId: number, status: AlertDto['status']): AlertDto => {
     const x = items.filter((i) => i.productId === productId).toSorted((a, b) => a.offer.price - b.offer.price)[0]
@@ -899,7 +950,9 @@ export function createShops(scenario: Scenario) {
     const chosen = (old ? base.filter((x) => !isCurrent(x)) : current).filter((x) => conditions.includes(conditionOf(x.spec)) && fits(x))
     const cheapest = [...new Map(chosen.toSorted((a, b) => b.offer.price - a.offer.price).map((x) => [x.productId, x])).values()]
     const order = get('order')
-    const sorted = cheapest.toSorted((a, b) => (order === 'ends' ? (a.until ?? '9').localeCompare(b.until ?? '9') : a.offer.price - b.offer.price))
+    // As FindService.OrderOf: best first puts a price far below its kind last.
+    const farBelow = (x: Item) => Number((order === '' || order === 'best') && x.offer.far !== undefined && x.offer.price < x.offer.far[0] && answers.get(x.id) !== 'right')
+    const sorted = cheapest.toSorted((a, b) => farBelow(a) - farBelow(b) || (order === 'ends' ? (a.until ?? '9').localeCompare(b.until ?? '9') : a.offer.price - b.offer.price))
     const page = Math.max(1, Number(get('page')) || 1)
     const pageSize = 24
     const codes = [...new Set(base.flatMap((x) => Object.keys(x.spec.facts ?? {})))]
@@ -947,14 +1000,72 @@ export function createShops(scenario: Scenario) {
         { source: 'mtkvari', sourceName: 'Mtkvari Foods', siteKind: 'აქცია', goods: 7, titles: ['ზეთი 1ლ', 'შაქარი 1კგ'], kind: 'groceries', kindName: 'Groceries', chosen: 'groceries' },
       ]
     : []
+  // Title and site disagree (docs/PLAN_0.10.md, section 6.3): what the rules took away from the kind of its site category. An answer chooses a kind.
+  const moved = (productId: number, title: string, source: string, siteCategory: string, siteKind: string, kind: string, price: number) =>
+    ({ productId, title, source, sourceName: SHOPS.find((x) => x[0] === source)?.[1] ?? source, siteCategory, siteKind, siteKindName: kindName(siteKind), kind, kindName: kindName(kind), price })
+  const disagree = scenario === 'full'
+    ? [
+        moved(9101, 'Qari USB-C hub 6 in 1, HDMI, docking station', 'teqno', 'ლეპტოპები', 'laptops', 'laptop-accessories', 92),
+        moved(9102, 'NVMe M.2 SSD 512 GB for Qari Air', 'teqno', 'ლეპტოპები', 'laptops', 'drives', 280),
+        moved(9103, 'Silicone case for Ekrani Buds', 'teqno', 'ყურსასმენები', 'headphones', 'audio', 15),
+        moved(9104, 'Silicone strap for Saati Fit 3', 'kalaki', 'მობილურები', 'phones', 'tech', 12),
+      ]
+    : []
+  const answered = new Set<number>()
+  const disagreeDto = (page: number): UnsortedDisagreeDto => {
+    const open = disagree.filter((x) => !answered.has(x.productId))
+    return { lines: open.slice((page - 1) * 50, page * 50), total: open.length, page, pageSize: 50 }
+  }
+
+  // The same product in several shops (docs/PLAN_0.10.md, section 9.2): pairs of other products, models first, then split barcodes, then words.
+  const side = (title: string) => {
+    const own = items.filter((x) => x.spec.title === title && isCurrent(x)).toSorted((a, b) => a.offer.price - b.offer.price)
+    const spec = own[0].spec
+    return { productId: own[0].productId, title, shopName: nameOf(own[0].offer.shop), shopCount: new Set(own.map((x) => x.offer.shop)).size, price: own[0].offer.price, size: spec.size ? sizeText(spec.size[0], spec.size[1]) : null }
+  }
+  const samePairs: SameCandidateDto[] = scenario === 'full'
+    ? [
+        { a: side('სმარტფონი Qari X12 128GB'), b: side('Qari X12 128 GB Midnight Dual SIM'), reason: 'model', score: 50, model: 'Qari X12, 128 GB', doubt: null, kind: 'phones', kindName: kindName('phones') },
+        { a: side('სათამაშო კონსოლი Tamashi One 1TB'), b: side('Tamashi One 1TB Edition'), reason: 'model', score: 60, model: 'Tamashi One, 1 TB', doubt: null, kind: 'game-consoles', kindName: kindName('game-consoles') },
+        { a: side('მაიონეზი Sloboda 200 მლ'), b: side('მაიონეზი Sloboda 200 გ'), reason: 'barcode', score: 100, model: null, doubt: 'otherSize', kind: 'sauces', kindName: kindName('sauces') },
+      ]
+    : []
+  const sameAnswered = new Set<string>()
+  const pairKey = (input: SamePairInputDto) => [input.a, input.b].toSorted((x, y) => x - y).join('-')
+  const sameDto = (page: number): SameCandidatesDto => {
+    const open = samePairs.filter((x) => !sameAnswered.has(pairKey({ a: x.a.productId, b: x.b.productId })))
+    return { lines: open.slice((page - 1) * 30, page * 30), total: open.length, page, pageSize: 30 }
+  }
 
   // ---- routes ----
 
+  const updates = createUpdates(scenario, { items, sources, placeOf, nameOf, kindName, find: findPrices, readAt })
+
   function handle(method: string, path: string, query: URLSearchParams, body: unknown): MockResponse | null {
+    const update = updates.handle(method, path, body)
+    if (update) return update
     const [, resource, part, id, part2, other] = path.split('/')
     const ok = (value: unknown): MockResponse => (value === null || value === undefined ? { status: 404, body: { title: 'Not found', status: 404 } } : { status: 200, body: value })
     if (resource === 'finds' && method === 'GET') return part === 'coverage' ? ok(coverage(query.get('q') ?? '', query.get('kind') ?? '')) : ok(findPrices(query))
     if (resource !== 'shops') return null
+    if (part === 'unsorted' && method === 'GET' && query.get('tab') === 'disagree') return ok(disagreeDto(Number(query.get('page') ?? 1)))
+    if (part === 'same' && method === 'GET') return ok(sameDto(Number(query.get('page') ?? 1)))
+    if (part === 'same' && method === 'POST') {
+      const input = body as SamePairInputDto
+      const pair = samePairs.find((x) => pairKey({ a: x.a.productId, b: x.b.productId }) === pairKey(input))
+      if (!pair) return ok(null)
+      if (sameAnswered.has(pairKey(input))) return { status: 409, body: { title: 'These two are no pair of the list now.', status: 409, code: 'notAPair' } }
+      sameAnswered.add(pairKey(input))
+      // The mock keeps both products: joining them is the server's work.
+      return id === 'join' ? ok({ id: Math.min(input.a, input.b) }) : { status: 200 }
+    }
+    if (part === 'products' && part2 === 'kind' && method === 'PUT' && disagree.some((x) => x.productId === Number(id))) {
+      const line = disagree.find((x) => x.productId === Number(id))!
+      const kind = (body as { kind: string | null }).kind
+      if (kind) answered.add(line.productId)
+      else answered.delete(line.productId)
+      return ok({ productId: line.productId, kind: kind ?? line.kind, kindChosen: kind !== null })
+    }
     if (part === 'unsorted' && method === 'GET') return ok(unsorted.filter((x) => x.chosen === null || x.chosen !== x.kind))
     if (part === 'unsorted' && method === 'PUT') {
       const input = body as SiteKindInputDto

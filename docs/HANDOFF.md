@@ -1,17 +1,140 @@
-# Handoff — 2026-12-06
+# Handoff — 2026-12-07
 
-Read [OVERVIEW.md](OVERVIEW.md) first. Version 0.9: [PLAN_0.9.md](PLAN_0.9.md) (what and why), [TECHNICAL_SHOPS.md](TECHNICAL_SHOPS.md), section 27 (how, and what was built differently). Version 0.8: [PLAN_0.8.md](PLAN_0.8.md) and [PLAN_MARKET.md](PLAN_MARKET.md), [TECHNICAL_SHOPS.md](TECHNICAL_SHOPS.md), sections 21 to 26, sites: [research/market.md](research/market.md) and [research/shops.md](research/shops.md). Shops of 0.7: [PRODUCT_SHOPS.md](PRODUCT_SHOPS.md). Second-hand: [PRODUCT.md](PRODUCT.md), [TECHNICAL.md](TECHNICAL.md), [PRODUCT_REVIEW.md](PRODUCT_REVIEW.md). How to run: [README](../README.md).
+Read [OVERVIEW.md](OVERVIEW.md) first. Version 0.10: [PLAN_0.10.md](PLAN_0.10.md) (what and why, and what was built differently in sections 4.7, 5.6, 6.6, 7.7, 8.7, 9.6, 17 and 18), [TECHNICAL_SHOPS.md](TECHNICAL_SHOPS.md), section 28 (how). Version 0.9: [PLAN_0.9.md](PLAN_0.9.md) (what and why), [TECHNICAL_SHOPS.md](TECHNICAL_SHOPS.md), section 27 (how, and what was built differently). Version 0.8: [PLAN_0.8.md](PLAN_0.8.md) and [PLAN_MARKET.md](PLAN_MARKET.md), [TECHNICAL_SHOPS.md](TECHNICAL_SHOPS.md), sections 21 to 26, sites: [research/market.md](research/market.md) and [research/shops.md](research/shops.md). Shops of 0.7: [PRODUCT_SHOPS.md](PRODUCT_SHOPS.md). Second-hand: [PRODUCT.md](PRODUCT.md), [TECHNICAL.md](TECHNICAL.md), [PRODUCT_REVIEW.md](PRODUCT_REVIEW.md). How to run: [README](../README.md).
 
-Contents: [Current state](#current-state) · [What changed in 0.9](#what-changed-in-09) · [What was checked in 0.9](#what-was-checked-in-09) · [Not proven in 0.9](#not-proven-in-09) · [Upgrade to 0.9](#upgrade-to-09) · [Start 0.8 again](#start-08-again-before-the-upgrade) · [Way back to 0.8](#way-back-to-08) · [Decide before the upgrade (0.8)](#decide-before-the-upgrade) · [What changed in 0.8](#what-changed-in-08) · [What was checked in 0.8](#what-was-checked-in-08) · [Not proven in 0.8](#not-proven-in-08) · [Upgrade to 0.8](#upgrade-to-08) · [Start 0.7 again](#start-07-again-before-the-upgrade) · [Way back to 0.7](#way-back-to-07) · [What changed in 0.7](#what-changed-in-07) · [What was checked in 0.7](#what-was-checked-in-07) · [Not proven in 0.7](#not-proven-in-07) · [Upgrade to 0.7](#upgrade-to-07) · [Way back to 0.6](#way-back-to-06) · [Next steps](#next-steps) · [Rules that stay](#rules-that-stay) · [Try "Save this page"](#try-save-this-page-on-one-real-page) · [User decisions](#user-decisions-2026-12-03) · [History](#history)
+Contents: [Current state](#current-state) · [What changed in 0.10](#what-changed-in-010) · [What was checked in 0.10](#what-was-checked-in-010) · [Not proven in 0.10](#not-proven-in-010) · [Upgrade to 0.10](#upgrade-to-010) · [Start 0.9 again](#start-09-again-before-the-upgrade) · [Way back to 0.9](#way-back-to-09) · [What changed in 0.9](#what-changed-in-09) · [What was checked in 0.9](#what-was-checked-in-09) · [Not proven in 0.9](#not-proven-in-09) · [Upgrade to 0.9](#upgrade-to-09) · [Start 0.8 again](#start-08-again-before-the-upgrade) · [Way back to 0.8](#way-back-to-08) · [Decide before the upgrade (0.8)](#decide-before-the-upgrade) · [What changed in 0.8](#what-changed-in-08) · [What was checked in 0.8](#what-was-checked-in-08) · [Not proven in 0.8](#not-proven-in-08) · [Upgrade to 0.8](#upgrade-to-08) · [Start 0.7 again](#start-07-again-before-the-upgrade) · [Way back to 0.7](#way-back-to-07) · [What changed in 0.7](#what-changed-in-07) · [What was checked in 0.7](#what-was-checked-in-07) · [Not proven in 0.7](#not-proven-in-07) · [Upgrade to 0.7](#upgrade-to-07) · [Way back to 0.6](#way-back-to-06) · [Next steps](#next-steps) · [Rules that stay](#rules-that-stay) · [Try "Save this page"](#try-save-this-page-on-one-real-page) · [User decisions](#user-decisions-2026-12-03) · [History](#history)
 
 ## Current state
 
-- **Port 5080 runs version 0.8**, upgraded on 2026-12-05 at 22:30 (`backups\daily\before-update-2026-12-05-223011.dump`) and started again at 23:17, with reading on. Database `ge_deals`, last migration `20261204204734_AllShops`. On 2026-12-06 it answered with 275 sources, 240 of them on (200 "ok", 6 "warning", 22 "error", 11 "blocked", 35 "off"), 221,271 shop prices and 771 listings. The sites of D1 and D2 are still off. No purchase and no plan yet. Costs are not set.
-- **Version 0.9 is built in the working folder and is not running.** [What changed](#what-changed-in-09).
-- **`scripts\start.ps1` now starts 0.9.** It builds what is in this folder and upgrades `ge_deals` at the start. Do not run it before the [upgrade steps](#upgrade-to-09). If 0.8 must start again before that, for example after a restart of the PC: [start 0.8 again](#start-08-again-before-the-upgrade). `src\GeDeals.Api\bin\Release` and `web\dist` still hold the program of 0.8 (built on 2026-12-05 at 23:15).
-- **Nothing since 0.5 is committed** (119336d). 0.6 to 0.9 are only in the working folder. There is no copy of the code of 0.8 anywhere else. The code of 0.7 is in `%USERPROFILE%\ge-deal-tools\backups\before-0.8`, its program in `backups\program-0.7`. Leave both as they are. Commit when the owner asks.
+- **Port 5080 runs version 0.9**, upgraded on 2026-12-06 at 10:54 (`backups\daily\before-update-2026-12-06-105435.dump`) and running since 12:04 that day, with reading on. Database `ge_deals`; its last migration should be `20261206030254_Brief`, the last of 0.9 (not read from the database). `backups\program-0.8` was made at 10:53 (program, secrets and `ge_deals.dump` of 0.8). On 2026-12-07 at about 09:10 it answered with 275 sources, 240 of them on (199 "ok", 4 "warning", 25 "error", 11 "blocked", 1 never run, 35 "off"), 248,597 shop prices, 890 listings and a database of 0.58 GB. needsYou: 23 read their rules, 12 pages changed, 11 stopped, 6 sold out, 1 no prices. No plan and no purchase; costs are not set (`/api/flips`, `/api/cost-profiles`).
+- **Version 0.10 runs since 2026-12-07 09:37** on the real database ([what changed](#what-changed-in-010)). Copy of 0.9 for the way back: `backupsprogram-0.9` (program and `ge_deals.dump`); the app saved `backupsdailyefore-update-2026-12-07-093726.dump`. Row counts of alerts, costs, focus, listings, rules, settings, shop prices and briefs were equal before and after. The web build first failed because `@tanstack/react-query` in `web/node_modules` had lost its files; after a fresh `npm ci`, `web/vite.config.ts` now uses `preserveSymlinks` for the build too (OneDrive).
+- **`scripts\start.ps1` now starts 0.10.** It builds what is in this folder and upgrades `ge_deals` at the start. Do not run it before the [upgrade steps](#upgrade-to-010). If 0.9 must start again before that, for example after a restart of the PC: [start 0.9 again](#start-09-again-before-the-upgrade). `src\GeDeals.Api\bin\Release` and `web\dist` still hold the program of 0.9 (built on 2026-12-06 at 12:03; no file there is newer, checked on 2026-12-07).
+- **`backups\program-0.9` does not exist yet.** Make it in step 2 of the upgrade, before `start.ps1`: there is no other copy of 0.9.
+- **Nothing since 0.5 is committed** (119336d). 0.6 to 0.10 are only in the working folder. The code of 0.8 and 0.9 exists nowhere else; their built programs are in `%USERPROFILE%\ge-deal-tools\backups\program-0.8` and, after step 2, `program-0.9`. The code of 0.7 is in `backups\before-0.8`, its program in `backups\program-0.7`. Leave them as they are. Commit when the owner asks.
 - **Six second-hand sites are stopped** (myauto, mymarket, myparts, myhome and autopapa refused, ss.ge limited us). Only gancxadebebi.ge is read.
 - Price history of shops began on 2026-12-04. Our own history can show the first good price from 18 December, stock falls from 19 December. Until then most things say "Too early to say", and ideas to resell come from other shops and from pricechek.ge.
+
+## What changed in 0.10
+
+The owner asked: "lets stay in georgia for now and focus on data gathering, source of our app will be our own db but with flexibility for real update. for now it is in this pc but dont worry we will move on next stage later not right now". So 0.10 adds no site abroad, no import cost, no cloud, no server and no account. It makes our own database more complete, more correct and fresher, keeps its history safe, and lets the owner ask for a fresh read now. Every screen still answers from the database, with the age of its data. Plan: [PLAN_0.10.md](PLAN_0.10.md).
+
+| Part | What is new |
+|---|---|
+| Broken sites back (`SITES`) | A list that moved for good (301 or 308) on the same site is read at its new address, and the address is kept; a list sent to the home page or to another list closes only when it happens again on a later day. A list sent to another site waits with "Leave it out" or "Read it again". A temporary redirect (302, 307) is read as an empty page and closes nothing. A robots.txt that is a web page asks the owner "Read it without a robots.txt?" (littentree, ebuy, momitane). The page that failed is kept for 7 days, without phones and e-mail addresses, in `%USERPROFILE%\ge-deal-tools\failed-pages`, so a reader can be fixed without asking the site again. A site whose pages changed says how long its prices stay current. Reader fixed: protools.ge only |
+| Wrong data put right (`RIGHT`) | A title with a battery share and a cycle count above 0 is used. Once at the first start (`ShopRepair010`): items that the rules read as used but that are stored as new become used, with their price periods (breezy.ge, the "Battery … Cycle" iPhones of gadget.ge; about 100 on 2026-12-06), and twins from two reading paths are left out (about 26). A price 100 times above or below the middle of its kind says "Check it first" and is never the cheapest or an idea (not in rest kinds such as "other"). A shop's old price that cannot be believed is shown nowhere. A sold-out product says since when, or "Sold out when we first saw it on …". An ad of a stopped site not seen for 3 days says so and is not counted |
+| The product before its accessories (`KINDS`) | Hubs, cases, drives and earbuds leave the kinds of laptops, phones and consoles, with a price limit per device kind so that a real laptop with "SSD" in its title stays a laptop. A device list gives no device to something for it. In "Best first", a price far too cheap for its kind goes last. New tab "Title and site disagree" in Settings, Sites, Not sorted, with Right, The site was right, another kind, and Undo. "car tyres" and "პლეისთეიშენი" find their kinds. No rule "the title beats the category" for other groups: it moved too many real goods, so the Nutella cake stays in Plants until the owner chooses its kind |
+| Update now (`NOW`) | One button on a product, above a search, and on the card of a shop site (all lists or one kind). First an estimate per shop (pages, time, or why not now), then each shop says "Reading…", "Same price." or "New price: …". It uses only the pages of the site's day and its pause; until 20:00 the round leaves 1/20 of each site's pages for updates (none for a site with fewer than 20 pages a day). Every price says its age ("seen 3 minutes ago", "seen today at 01:12", "seen 5 days ago") |
+| Data health (`HEALTH`) | One line for the whole database on Settings, Data and in a Home block "Data today" (hidden at first). A view Data health in Settings, Sites: per site goods, seen in 2 days, round days, stock unknown, new and gone since yesterday (from 06:00), and one action. A checked restore of the newest daily dump into a scratch database, every Sunday at 05:00 and on a button. An optional second copy of the dumps on another drive chosen from a list |
+| A copy beside the app | Settings `App:Port` and `App:Database`. A copy on port 5081 with its own database, program and web files ([README](../README.md#run-a-copy-beside-the-app)). It reads no site and sends no Telegram message. The app refuses to start with `ge_deals` on any port but 5080. The real app stays on 5080 |
+| Same product? (`SAME`) | Model keys for new phones, tablets, smart watches and consoles ("Apple iPhone 15, 128 GB"). A third tab of Not sorted, "Same product?", 30 pairs a page: both titles, shops, prices and sizes, with Same, Not the same (never again) and Skip (7 days). Nothing is joined by a guess. A product page shows each shop's own title and says when the Careful budget does not count a shop |
+| Extension 1.3 | It knows the words for a price far from its kind. Still port 5080. No copy of 1.2 was kept, so no other change can be ruled out by comparing |
+| Database | Six migrations, each only adds: `20261206115645_Version010Sites`, `20261206183000_Version010Right`, `20261206183530_Version010Kinds`, `20261206214401_Version010Now`, `20261207002153_Version010Health`, `20261207021700_Version010Same` |
+| Not changed | No site is switched on by the app: the 23 sites that wait for their rules (the tyre sites moedani and autospot among them), the 11 Shopify sites of D1 and the stopped ones stay as they are. Nothing is read abroad. `scripts\start.ps1`, `stop.ps1` and the list of shop sites (`shop-sites.json`, only the row of protools.ge changed) |
+
+What was built differently from the plan: [PLAN_0.10.md, section 18](PLAN_0.10.md#18-what-was-built-differently) in short, with the details in each part (4.7, 5.6, 6.6, 7.7, 8.7, 9.6, 17), and [TECHNICAL_SHOPS.md, section 28](TECHNICAL_SHOPS.md#28-version-010) with the files, tests and counts.
+
+## What was checked in 0.10
+
+| Check | Result |
+|---|---|
+| All tests of the working folder, 2026-12-07, while these documents were written | One full Release run (`dotnet test GeDeals.sln -c Release -m:1`, 09:10 to 09:27): 3,310 of 3,311 .NET tests pass (799 valuation, 1,693 collectors, 818 of 819 API). The one that failed, `StartTests.A_copy_on_another_port_reads_no_site_unless_it_is_told_to`, found the daily dump still being written (`.dump.tmp`): it waits only until two files exist, and the counts file comes first. Run alone 3 times afterwards, it passed each time: a race of the test under load, not fixed (no code was changed in this step). Web: all 3,857 tests pass (`npm test`, 10 files), `npm run lint` and `npx tsc -b` pass. 0.9 had 3,020 .NET and 3,578 web tests |
+| Migrations of 0.10 | `ShopMigrationTests` on a made-up database: for `Version010Sites`, `Right`, `Kinds`, `Health` and `Same`, all old tables have the same content after the upgrade and after the way back (`Down`). `Version010Now` has no test of its own; the whole suite runs on it |
+| Kinds on real data, 2026-12-07 | All 221,271 stored goods, exported read-only and sorted again with the rules of 0.10 (`scripts/measure-kinds`, not the running app): 1,505 goods change kind, 499 of them into another top group. Looked at by eye, 50 moves per site with more than 2% moving: at most 7 of 50 wrong (kamerebi.ge). Phones with case, cover, hub or adapter in the title: 118 → 0. Laptops under 30 ₾: 103 → 8. [TECHNICAL_SHOPS.md, 28.3](TECHNICAL_SHOPS.md#283-kinds-the-product-before-its-accessories) |
+| Prices far from their kind, 2026-12-06 | The rule written in SQL (not the C# code), read-only on `ge_deals`: 357 of 179,438 judged items (0.2%) are flagged; in 50 looked at, 8 were real goods at real prices. [TECHNICAL_SHOPS.md, 28.1](TECHNICAL_SHOPS.md#281-right-prices-far-from-their-kind-measured) |
+| Used stored as new, 2026-12-06 | Read-only `psql`: 100 items (breezy 82, gadget.ge 18), none sharing a product with another item |
+| Built program of 0.9, 2026-12-07 | `src\GeDeals.Api\bin\Release` and `web\dist` are of 2026-12-06 12:03, no file in them is newer. So step 2 of the upgrade copies 0.9 |
+| Live state, 2026-12-07 | GET `/api/sources`: the errors that 0.10 is for are still there: 7 redirects (zoommer, ispace, gn, mydepo, cosmetics, shop.glimtrex, iptech), 3 "robots.txt: It is no list of rules" (littentree, ebuy, momitane), 12 pages changed, and 3 HTTP 302 (happyday, safesept, pmcgroup) |
+
+## Not proven in 0.10
+
+- **Nothing of 0.10 ran against the real database or the real server, and not on a copy either.** The look at real data on a copy on port 5081 (PLAN_0.10.md, section 12, Part 4) was not done: there is no `backups\daily\ge_deals_copy`. No record says that the migrations or the repair ran on a copy of `ge_deals`. The copy beside the app was only started in tests.
+- **The first start was not timed.** Besides the migrations and the repair, the first day sorts every stored good again and writes its device key (`shop-kinds.json` and `shop-models.json` changed, so the job "Facts" runs over all goods), and judges every product again and writes all finds again (finds version 3). With about 250,000 goods this may take long and use much memory. `ShopSpeedTests` (also for "Same product?") was not run.
+- **No reader of 0.10 asked a real site.** That zoommer, ispace, mydepo, iptech and gn come back with the redirects is expected, not seen. Whether happyday, safesept and pmcgroup send their 302 to their own site is unknown. Of the 13 sites whose pages changed, only protools.ge is fixed, from a saved page.
+- **Update now never read a real page.** It reads the list page where an item was last seen, and 0.10 learns that page only when its round reads it. So most goods can be updated only after the next round of their list: about 5 to 6 days for most sites, more than 10 days for 18 slow sites (a projection from `/api/sources` on 2026-12-07). The 5 readers with product pages (own CS-Cart, Dressup, Topsport, Pricechek, Europroduct) can update at once.
+- **Same product? was not counted on real data**: how many pairs it offers, how many of 30 are really one product, and how long the list takes to make.
+- **The checked restore ran only in tests.** It needs free disk of twice the database (about 1.2 GB on 2026-12-07). Dumps made by 0.9 have no counts, so the first checks say "restored, nothing to compare with yet". The second copy was never made on a real drive.
+- **Kinds can still be wrong**: up to 7 of 50 moves at kamerebi.ge, 5 of 50 in tech; 19 PlayStation games of yarmarka.ge go to Console accessories; the Nutella cake stays in Plants. "Title and site disagree" lists every move, and one click puts it back.
+- **The price band can put a real price behind "Check it first"** (8 of 50 in the sample). The unit band (per litre or kilo) was dropped: it flagged too many real goods.
+- The extension 1.3 was never clicked on a real page. No Telegram message was ever sent. No screen of 0.10 was looked at with real data; the web tests use made-up data.
+- All of [Not proven in 0.9](#not-proven-in-09) that is still open: 0.9 runs now, but no record says that its budget, second-hand price or brief were looked at on real data.
+
+## Upgrade to 0.10
+
+**Done on 2026-12-07** (see [Current state](#current-state)). The steps as written: `<user>` and the password, which the programs ask for, are in `.secrets\appsettings.Local.json`. **These steps were not run as a whole.**
+
+**1. Stop the app, keep the database running**
+```powershell
+cd "$env:USERPROFILE\OneDrive\Desktop\Personal\ge-deal-tracker"
+powershell -ExecutionPolicy Bypass -File scripts\stop.ps1 -KeepDatabase
+```
+
+**2. Copy the database and the program of 0.9**, before `start.ps1`, because it builds over `src\GeDeals.Api\bin` and `web\dist`. There is no other copy of 0.9. The same as `backups\program-0.8`.
+```powershell
+$old = "$env:USERPROFILE\ge-deal-tools\backups\program-0.9"
+$pg  = "$env:USERPROFILE\ge-deal-tools\postgres\pgsql\bin"
+New-Item -ItemType Directory "$old\.secrets", "$old\src\GeDeals.Api", "$old\web"
+Copy-Item GeDeals.sln $old
+Copy-Item .secrets\appsettings.Local.json "$old\.secrets"
+Copy-Item src\GeDeals.Api\bin "$old\src\GeDeals.Api" -Recurse
+Copy-Item web\dist "$old\web" -Recurse
+& "$pg\pg_dump.exe" -Fc -h 127.0.0.1 -p 5433 -U <user> -f "$old\ge_deals.dump" ge_deals
+& "$pg\pg_restore.exe" --list "$old\ge_deals.dump" | Select-Object -First 12
+dir $old, "$old\src\GeDeals.Api\bin\Release\net10.0\GeDeals.Api.dll", "$old\web\dist\index.html"
+```
+Go on only when the list of the dump is shown and the files are there, and `GeDeals.Api.dll` is of 2026-12-06. The database was 0.58 GB on 2026-12-07 (the daily dump 34 MB), so it takes some minutes. The copy has the password of the database, so do not share this folder. Optional: copy the whole project folder too (without `node_modules` and `.artifacts`), since 0.9 is not committed.
+
+**3. Start 0.10**: `powershell -ExecutionPolicy Bypass -File scripts\start.ps1`. It builds the web app and the backend. Before the app changes the tables it saves `backups\daily\before-update-<time>.dump`; if that fails, it changes nothing and does not start. Then the six migrations of 0.10 and the repair of 0.10 (once; its line in the log begins with "Repair of 0.10:"), and the products it changed are judged again. Reading goes on where it stopped. On the first day the worker sorts all goods again, writes their device keys and all finds: expect the app to be slow and busy for a while (not measured).
+
+**4. The extension** is 1.3: `chrome://extensions`, reload GE Deal Tracker.
+
+**5. Look at**
+- the newest `logs\app-*.log`: no error after "The database is saved before it is updated", and the line "Repair of 0.10: N used items (…), N used periods, N twins left out."
+- Settings, Sites, Needs you: zoommer, ispace, mydepo, iptech and gn have no "HTTP 301/302/308" error after their next round; a moved list says where it went. littentree, ebuy and momitane ask "Read it without a robots.txt?": read their rules first, then Yes or No.
+- 'iphone 15': the gadget.ge "Battery … Cycle" ones and the Breezy phones say Used. 'macbook': the first page has laptops. The camera of pronet.ge for 883,530 ₾ says "Check it first".
+- A product in some shops: Update now. Most say "Its page is learned at the next round, on …" in the first days.
+- Settings, Data: the line of the database; "Check the newest backup now" (with 0.9 dumps: "restored, nothing to compare with yet"); choose a second drive if there is one.
+- Settings, Sites, Not sorted: "Title and site disagree" and "Same product?".
+- From 06:00 of the next day: "since yesterday" in Data health.
+
+**If `start.ps1` stops while it builds**, the database is not changed. As long as `backups\daily` has no new `before-update-*.dump`, the program of 0.9 can use `ge_deals` itself: [start 0.9 again](#start-09-again-before-the-upgrade).
+
+## Start 0.9 again before the upgrade
+
+Only while the owner has not upgraded. **Not tried.** In PowerShell, in the project folder:
+```powershell
+$tools = "$env:USERPROFILE\ge-deal-tools"
+& "$tools\postgres\pgsql\bin\pg_isready.exe" -h 127.0.0.1 -p 5433      # if it does not say "accepting connections":
+& "$tools\postgres\pgsql\bin\pg_ctl.exe" -D "$tools\pgdata" -l "$tools\postgres.log" -w start
+```
+Then step 2 of the upgrade, if `backups\program-0.9` does not exist yet. `src\GeDeals.Api\bin\Release` and `web\dist` hold 0.9 as long as nobody ran `start.ps1` or `npm run build`. Then:
+```powershell
+$env:DOTNET_ROOT = "$tools\dotnet"
+& "$env:DOTNET_ROOT\dotnet.exe" "$tools\backups\program-0.9\src\GeDeals.Api\bin\Release\net10.0\GeDeals.Api.dll"
+```
+The secrets file there still names `ge_deals`, so this is the same database, with reading on. The app runs as long as the window is open. `scripts\stop.ps1` does not find it: Ctrl+C stops it.
+
+## Way back to 0.9
+
+The program of 0.9 never runs on the upgraded database. Its copy goes into a **new** database, and `ge_deals` stays as it is. What was read after the upgrade is not in the copy. Prices can be saved by hand before: `http://127.0.0.1:5080/api/export/shop_prices.csv?from=<first day>&to=<today>`. Plans, purchases, the answers of "Same product?" and "Title and site disagree" have no export: write down those made after the upgrade. **Not tried.**
+
+```powershell
+cd "$env:USERPROFILE\OneDrive\Desktop\Personal\ge-deal-tracker"
+powershell -ExecutionPolicy Bypass -File scripts\stop.ps1 -KeepDatabase
+$old = "$env:USERPROFILE\ge-deal-tools\backups\program-0.9"
+$pg  = "$env:USERPROFILE\ge-deal-tools\postgres\pgsql\bin"
+& "$pg\createdb.exe" -h 127.0.0.1 -p 5433 -U <user> ge_deals_09
+& "$pg\pg_restore.exe" --no-owner -h 127.0.0.1 -p 5433 -U <user> -d ge_deals_09 "$old\ge_deals.dump"
+notepad "$old\.secrets\appsettings.Local.json"      # change the name of the database from ge_deals to ge_deals_09, save
+$env:DOTNET_ROOT = "$env:USERPROFILE\ge-deal-tools\dotnet"
+& "$env:DOTNET_ROOT\dotnet.exe" "$old\src\GeDeals.Api\bin\Release\net10.0\GeDeals.Api.dll"
+```
+
+- The app runs as long as this window is open. Ctrl+C stops it. `scripts\stop.ps1` does not find it, and `scripts\start.ps1` builds and starts 0.10, so do not use it for 0.9.
+- To read nothing, run `$env:Worker__Enabled = 'false'` before the last line. Its daily copies go to `backups\daily\ge_deals_09`.
+- If step 2 of the upgrade was not done: use `backups\daily\before-update-<time>.dump` of the upgrade. The code of 0.9 then exists only in this folder, mixed with 0.10: there is no clean way to build 0.9 again. So do step 2.
+- The extension: the folder holds only 1.3 now; 1.2 was not kept. 1.3 was not tried with 0.9.
+- `%USERPROFILE%\ge-deal-tools\failed-pages` and a second copy folder on another drive stay; 0.9 does not use them. Delete them by hand if wanted.
+- Without going back: the new things of 0.10 are off or hidden until used (Update now, the Home block "Data today", the second copy). The repair of 0.10, the new kinds and the price band cannot be switched off.
 
 ## What changed in 0.9
 
@@ -42,7 +165,7 @@ What was built differently from the plan: [PLAN_0.9.md, section 16](PLAN_0.9.md#
 
 ## Not proven in 0.9
 
-- **Nothing of 0.9 ran against the real database or the real server.** The budget, the second-hand price and the brief were not looked at through the finished pages on real data (PLAN_0.9.md, section 11, Part 3). No record says that the migrations ran on a copy of `ge_deals`.
+- **Written before the upgrade of 2026-12-06**: 0.9 runs on the real database since then, and its migrations ran there. The rest of this list was not checked again. The budget, the second-hand price and the brief were not looked at through the finished pages on real data (PLAN_0.9.md, section 11, Part 3). No record says that the migrations ran on a copy of `ge_deals`.
 - **The default Careful may place little or nothing at first.** Of 540 ideas counted on 2026-12-06, 359 have no barcode or maker code, so they can never pass Careful. The page then says "With Normal: N more". Not counted with the finished budget.
 - **Second-hand prices exist for a few iPhones at most.** The ads are asked prices from one board, not sales. Some may be old, broken or false offers.
 - **The speed of the budget** at 500,000 goods was not measured: `ShopSpeedTests` times it, but it is started by hand and was not run.
@@ -52,7 +175,7 @@ What was built differently from the plan: [PLAN_0.9.md, section 16](PLAN_0.9.md#
 
 ## Upgrade to 0.9
 
-**Not done.** Done by a person, in one PowerShell window, when the owner decides. `<user>` and the password, which the programs ask for, are in `.secrets\appsettings.Local.json`. **These steps were not run as a whole.**
+**Done on 2026-12-06 at 10:54** (`backups\program-0.8` made at 10:53; the app runs since 12:04). The steps stay here for a second PC. No record says which checks of step 5 were made. Done by a person, in one PowerShell window. `<user>` and the password, which the programs ask for, are in `.secrets\appsettings.Local.json`. **These steps were not run as a whole.**
 
 **1. Stop the app, keep the database running**
 ```powershell
@@ -91,7 +214,7 @@ Go on only when the list of the dump is shown and the files are there. The dump 
 
 ## Start 0.8 again before the upgrade
 
-Only while the owner has not upgraded. **Not tried.** In PowerShell, in the project folder:
+The upgrade to 0.9 was done on 2026-12-06, so this is only for a second PC. Only while the owner has not upgraded. **Not tried.** In PowerShell, in the project folder:
 ```powershell
 $tools = "$env:USERPROFILE\ge-deal-tools"
 & "$tools\postgres\pgsql\bin\pg_isready.exe" -h 127.0.0.1 -p 5433      # if it does not say "accepting connections":
@@ -120,7 +243,7 @@ $env:DOTNET_ROOT = "$env:USERPROFILE\ge-deal-tools\dotnet"
 & "$env:DOTNET_ROOT\dotnet.exe" "$old\src\GeDeals.Api\bin\Release\net10.0\GeDeals.Api.dll"
 ```
 
-- The app runs as long as this window is open. Ctrl+C stops it. `scripts\stop.ps1` does not find it, and `scripts\start.ps1` builds and starts 0.9, so do not use it for 0.8.
+- The app runs as long as this window is open. Ctrl+C stops it. `scripts\stop.ps1` does not find it, and `scripts\start.ps1` builds and starts the version of this folder (now 0.10), so do not use it for 0.8.
 - To read nothing, run `$env:Worker__Enabled = 'false'` before the last line. Its daily copies go to `backups\daily\ge_deals_08`.
 - If step 2 of the upgrade was not done: use `backups\daily\before-update-<time>.dump` of the upgrade. The code of 0.8 then exists only in this folder, mixed with 0.9: there is no clean way to build 0.8 again. So do step 2.
 - Without going back: the new things of 0.9 are all off or hidden until used (the chances switch, the Home block), and the brief message can be set to Off in Settings, Alerts.
@@ -429,15 +552,18 @@ To keep second-hand data that came after the upgrade, the migration can be taken
 
 ## Next steps
 
-1. The owner decides when to [upgrade to 0.9](#upgrade-to-09). D1 to D3 of 0.8 are still open ([above](#decide-before-the-upgrade)).
-2. Commit the work when the owner asks. Without it there is no other complete copy of the code of 0.6 to 0.9.
-3. After the upgrade to 0.9: set costs, then Budget with 2,000 ₾, Careful and Normal; compare it with the Ideas of the same day by hand, and count the iPhones with "Private ads ask …" (PLAN_0.9.md, section 11, Part 3). Look again after 18 December, when the own history can judge, and in January.
+1. 0.10 runs since 2026-12-07. Still to do: the look at real data (PLAN_0.10.md, section 12, Part 4; [README](../README.md#run-a-copy-beside-the-app)), which counts the repair, the kinds and the pairs of "Same product?" and times the first start. D1 to D3 of 0.8 are still open ([above](#decide-before-the-upgrade)).
+2. Commit the work when the owner asks. Without it there is no other complete copy of the code of 0.6 to 0.10.
+3. 0.9 runs since 2026-12-06: set costs, then Budget with 2,000 ₾, Careful and Normal; compare it with the Ideas of the same day by hand, and count the iPhones with "Private ads ask …" (PLAN_0.9.md, section 11, Part 3). Look again after 18 December, when the own history can judge, and in January.
 4. On the first days of 0.8: Settings, Sites (refusals, "Needs you", "Not sorted"), and the prices of ten shops of different systems by hand.
 5. Save one product page of a shop and one page of flats on ss.ge with the extension ([below](#try-save-this-page-on-one-real-page)).
 6. The owner enters costs and minimum profit (My purchases). Until then second-hand names what to pay, but no profit.
 7. **The owner decides about the stopped sites** (Settings, Sites, "Continue reading"). If a site refuses again, it stops again. Do not work around a refusal. The owner decided not to write to these companies, so "Save this page" is the way to their listings.
 8. From 18 December: the first good prices from our own history. In January: the next quarter of Geostat, and the limits of the verdicts with real numbers.
 9. Optional: Telegram keys in the secrets file ([README](../README.md#settings)).
+10. **Open since 2026-12-06: 12 shop sites whose pages changed are not fixed** (PLAN_0.10.md, 4.3 and 4.7): liloshop.ge, asbshop.ge, megamart.ge, provider.ge, bellemaison.ge, biblusi.ge, nido.ge, mobilecorner.ge, gamatech.ge, usmobi.ge, itworks.ge, gtlpalace.ge. Once 0.10 runs, it keeps the page that failed for 7 days in `%USERPROFILE%\ge-deal-tools\failed-pages`; fix each reader from that page, with a test, without asking the site. Only where that page is not enough: robots.txt first, at most 20 GET requests, 5 seconds apart.
+11. **0.10 is built in the working folder and has not run**, not on a copy of `ge_deals` either ([Not proven in 0.10](#not-proven-in-010)). Of part RIGHT: the repair at the start, the far prices (piece band only, 100 times, not in rest kinds; numbers in [TECHNICAL_SHOPS.md, 28.1](TECHNICAL_SHOPS.md#281-right-prices-far-from-their-kind-measured), counted with SQL, not with the C# code), sold out since, stale ads. On its first day every product is judged again once (finds version 2).
+12. **Update now after the upgrade to 0.10** (PLAN_0.10.md, section 17): it reads the list page where an item was last seen, and 0.10 learns that page only when its round reads it. So for most goods the product page says "Its page is learned at the next round, on …" for some days: about 5 to 6 days for most sites, more than 10 days for 18 slow sites (counted from `/api/sources` on 2026-12-07, a projection, not run). The 5 readers with product pages (own CS-Cart, Dressup, Topsport, Pricechek, Europroduct) can update at once.
 
 ## Rules that stay
 

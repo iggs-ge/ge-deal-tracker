@@ -131,7 +131,9 @@ internal static class ShopEndpoints
     {
         if (await db.ShopItems.SingleOrDefaultAsync(i => i.Id == id, ct) is not { } item)
             return Results.NotFound();
-        foreach (var same in await db.ShopItems.Where(i => i.ProductId == item.ProductId && i.ShopCode == item.ShopCode && i.Price == item.Price && i.PriceFor == item.PriceFor).ToListAsync(ct))
+        // A twin that the repair of 0.10 left out stays out: its state shares the columns of the answer.
+        foreach (var same in await db.ShopItems.Where(ShopQueries.NoTwin)
+                     .Where(i => i.ProductId == item.ProductId && i.ShopCode == item.ShopCode && i.Price == item.Price && i.PriceFor == item.PriceFor).ToListAsync(ct))
             (same.CheckedPrice, same.LeftOut) = (input.Answer == ShopAnswer.Undo ? null : item.Price, input.Answer == ShopAnswer.Other);
         await db.SaveChangesAsync(ct);
         await prices.RecalculateAsync([item.ProductId], ct);

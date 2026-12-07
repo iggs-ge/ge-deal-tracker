@@ -17,6 +17,15 @@ public static class DailyPages
     /// <summary>robots.txt of a shop has its own few requests: the limit of the customer must not keep us from looking at it.</summary>
     public const int RobotsADay = 4;
 
+    /// <summary>Until this hour the round of the shops leaves the last pages of the day for "Update now" (docs/PLAN_0.10.md, section 7.2).</summary>
+    public const int ReservedUntilHour = 20;
+
+    /// <summary>
+    /// Pages of a shop that the round leaves free for "Update now" until 20:00 Tbilisi: a twentieth of the day, 2 of 40. A site with fewer than 20 pages a day
+    /// keeps none: one page would be too large a part of its day, and its round is long already.
+    /// </summary>
+    public static int Reserved(int dailyLimit, DateTimeOffset now) => now.ToOffset(TbilisiTime.Offset).Hour >= ReservedUntilHour ? 0 : Math.Max(0, dailyLimit) / 20;
+
     /// <summary>Most requests of one kind on one day.</summary>
     public static int Quota(string source, int dailyLimit, RunKind kind)
     {
@@ -35,7 +44,8 @@ public static class DailyPages
 
     /// <summary>How many requests of this kind may be sent now.</summary>
     /// <param name="used">Requests already sent today, from source_usage.</param>
-    /// <param name="atOnce">The customer pressed "run now": the pages of watched products are not spread over the day.</param>
+    /// <param name="atOnce">The customer pressed "run now": the pages of watched products are not spread over the day. For a shop: "Update now", which may use the
+    /// pages that the round leaves free (<see cref="Reserved"/>).</param>
     public static int Free(
         string source, int dailyLimit, IReadOnlyDictionary<RunKind, int> used, RunKind kind, DateTimeOffset now, bool atOnce = false)
     {
@@ -51,6 +61,8 @@ public static class DailyPages
         var sent = kind is RunKind.Rotation or RunKind.Catalog
             ? used.GetValueOrDefault(RunKind.Rotation) + used.GetValueOrDefault(RunKind.Catalog)
             : used.GetValueOrDefault(kind);
+        if (kind == RunKind.Shop && !atOnce)
+            left = Math.Max(0, left - Reserved(dailyLimit, now));
         return Math.Clamp(quota - sent, 0, left);
     }
 

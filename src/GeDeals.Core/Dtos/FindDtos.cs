@@ -56,9 +56,46 @@ public sealed record CoverageSiteDto(
 /// <param name="Chosen">What the customer said. It counts for all of them, also later ones.</param>
 public sealed record UnsortedDto(string Source, string SourceName, string SiteKind, int Goods, IReadOnlyList<string> Titles, string Kind, string KindName, string? Chosen);
 
+/// <summary>A product that the title took away from the kind of its site category: a hub is no laptop (docs/PLAN_0.10.md, section 6.3).</summary>
+/// <param name="Source">The site that read it.</param>
+/// <param name="SiteCategory">As the site names it.</param>
+/// <param name="SiteKind">What the category of the site would have said.</param>
+/// <param name="Kind">Where it is now.</param>
+public sealed record DisagreeLineDto(long ProductId, string Title, string Source, string SourceName, string SiteCategory, string SiteKind, string SiteKindName, string Kind, string KindName, decimal Price);
+
+/// <summary>"Title and site disagree": the largest site first, 50 at a time.</summary>
+public sealed record UnsortedDisagreeDto(IReadOnlyList<DisagreeLineDto> Lines, int Total, int Page, int PageSize);
+
 public sealed record SiteKindInputDto(string SiteKind, string? Kind);
 
 public sealed record ProductKindInputDto(string? Kind);
 
 /// <param name="Same">True: they are one product. False: never ask again.</param>
 public sealed record SameInputDto(bool Same);
+
+/// <summary>Why two products may be one (docs/PLAN_0.10.md, section 9.2): the same model by their titles, a barcode that is split today, or nearly the same words.</summary>
+public enum SameReason { Model, Barcode, Words }
+
+/// <summary>What speaks against a pair. OtherSize: the same barcode, but the titles name other sizes.</summary>
+public enum SameDoubt { OtherSize }
+
+/// <summary>One product of a pair of "Same product?".</summary>
+/// <param name="Title">The shop's own title of its cheapest current price.</param>
+/// <param name="ShopName">The shop of that price.</param>
+/// <param name="ShopCount">Shops with a current new price.</param>
+/// <param name="Size">"6.2 l". Null: none is known.</param>
+public sealed record SameSideDto(long ProductId, string Title, string ShopName, int ShopCount, decimal Price, string? Size);
+
+/// <summary>Two products that may be one, for the owner to join with one click. Nothing is joined before.</summary>
+/// <param name="Score">Of the words of both titles without brand, colour, kind and size, the share that both have, in percent.</param>
+/// <param name="Model">With <see cref="SameReason.Model"/>: what the model key is built from, "Apple iPhone 15, 128 GB".</param>
+public sealed record SameCandidateDto(SameSideDto A, SameSideDto B, SameReason Reason, int Score, string? Model, SameDoubt? Doubt, string Kind, string KindName);
+
+/// <summary>"Same product?": models first, then split barcodes, then the kinds of "What I want to see", then the dearer pairs; 30 at a time.</summary>
+public sealed record SameCandidatesDto(IReadOnlyList<SameCandidateDto> Lines, int Total, int Page, int PageSize);
+
+/// <summary>A pair of "Same product?". The order does not matter.</summary>
+public sealed record SamePairInputDto(long A, long B);
+
+/// <param name="Id">The product that has both now.</param>
+public sealed record SameJoinedDto(long Id);

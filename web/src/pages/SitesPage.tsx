@@ -1,16 +1,20 @@
 import { useState } from 'react'
-import { Link } from 'react-router'
+import { Link, useSearchParams } from 'react-router'
 import shopRules from '../../../extension/shop-rules.json' with { type: 'json' }
 import { api } from '../api/client'
 import { useAction, useRuns, useSources, useStatus } from '../api/hooks'
 import type { CollectionRunDto, SourceDto, SourceGroup, SourceHealth, SourceUpdateDto } from '../api/types'
+import { SiteHealthTable } from '../components/DataHealth'
 import { Meta, SaveLink, Table, useDomain } from '../components/domain'
 import { NumberField, SelectField, Switch } from '../components/forms'
 import { AddShopLink, ShopSites } from '../components/ShopSites'
 import { TypePriceLink } from '../components/shops'
 import { useToast } from '../components/toast'
+import { SiteUpdate } from '../components/UpdateNow'
 import { ActionError, BackLink, Button, Card, ConfirmDialog, EmptyState, ExternalLink, linkClass, Loaded, Notice, Page, Section, Tag, type Tone } from '../components/ui'
 import { useI18n } from '../i18n'
+import { today } from '../lib/format'
+import { addressPath, currentUntil, hostOf } from '../lib/shops'
 
 const GROUPS: SourceGroup[] = ['shop', 'secondHand', 'other']
 const READ_EVERY = [1, 2, 7]
@@ -24,12 +28,19 @@ export function SitesPage() {
   const { t, f } = useI18n()
   const sources = useSources()
   const status = useStatus().data
+  const [params, setParams] = useSearchParams()
+  const view = params.get('view') === 'health' ? 'health' : 'cards'
+  const choose = (value: 'cards' | 'health') =>
+    setParams(value === 'health' ? { view: value } : {}, { replace: true }) // the filters of the other view do not fit this one
   return (
     <>
       <BackLink to="/settings">{t('nav.settings')}</BackLink>
       <Page title={t('nav.sites')} lead={t('sites.lead')}>
+        <div className="w-56">
+          <SelectField label={t('sites.view')} value={view} onChange={choose} options={(['cards', 'health'] as const).map((x) => ({ value: x, label: t(`sites.view.${x}`) }))} />
+        </div>
         <Loaded query={sources}>
-          {(items) => (
+          {(items) => view === 'health' ? <SiteHealthTable sites={items} /> : (
             <div className="space-y-10">
               {GROUPS.filter((group) => items.some((x) => x.group === group)).map((group) => (
                 <Section key={group} title={t(`sites.group.${group}`)} actions={group === 'shop' && <AddShopLink />}>
@@ -150,6 +161,8 @@ function SourceCard({ source }: { source: SourceDto }) {
         </p>
       </div>
 
+      {shop && <SiteUpdate source={source} />}
+
       {(shop || market) && (
         <form
           className="space-y-3"
@@ -214,8 +227,29 @@ function ShopFacts({ source }: { source: SourceDto }) {
       )}
       {roundDays !== null && roundDays > CURRENT_DAYS && <p className="text-warn">{t('sites.roundLong', { n: roundDays })}</p>}
       {source.cutLists > 0 && <p className="text-muted">{t('sites.cutLists', { n: source.cutLists })}</p>}
+      {source.needsYou === 'pageChanged' && source.troubleSince && (
+        <p className="text-warn">
+          {t('sites.pageChanged', { day: f.dayMonth(source.troubleSince) })} <PricesAfterChange source={source} />
+        </p>
+      )}
+      {source.moved.map((x) => (
+        <p key={x.list} className={x.otherSite ? 'text-warn' : 'text-muted'}>
+          {x.otherSite
+            ? t('sites.moved.other', { list: x.list, host: hostOf(x.to), day: f.shortDay(Date.parse(x.at)) })
+            : t('sites.moved.same', { day: f.shortDay(Date.parse(x.at)), path: addressPath(x.to) })}
+        </p>
+      ))}
     </>
   )
+}
+
+/** What the changed pages mean for its prices: they count 7 days from the last day one was seen, unless its other lists still bring new ones. */
+function PricesAfterChange({ source }: { source: SourceDto }) {
+  const { t, f } = useI18n()
+  if (source.lastSeenOn === null) return t('sites.pageChanged.noPrices')
+  if (source.lastRun?.status === 'ok') return t('sites.pageChanged.othersRead')
+  const until = currentUntil(source.lastSeenOn)
+  return t(until < today() ? 'sites.pageChanged.grey' : 'sites.pageChanged.until', { until: f.dayMonth(until) })
 }
 
 function Runs() {

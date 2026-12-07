@@ -1,3 +1,4 @@
+using GeDeals.Core.Catalog;
 using GeDeals.Core.Contracts;
 using GeDeals.Core.Dtos;
 using GeDeals.Core.Entities;
@@ -110,6 +111,27 @@ public class ProductServiceTests(TestDatabase database) : DatabaseTest(database)
         var view = await ViewAsync(Query("flats"));
         Assert.Equal([best.Id, fair.Id, notFresh.Id, suspicious.Id], view.CheckFirst.Select(x => x.Id));
         Assert.Equal((4, 0), (view.CheckFirstTotal, view.GoodDealsTotal));
+    }
+
+    /// <summary>An ad of a site that stopped us, not seen for more than 3 days (docs/PLAN_0.10.md, section 5.3): shown with its day, counted in no "seen now" number.</summary>
+    [Fact]
+    public async Task An_ad_of_a_stopped_site_not_seen_for_3_days_is_shown_with_its_day_and_not_counted()
+    {
+        var (stale, seen) = (Car(18000, change: x => (x.FirstSeen, x.LastSeen) = (Now.AddDays(-5), Now.AddDays(-4))), Car(18500, change: x => x.LastSeen = Now.AddDays(-3)));
+        await SaveAsync([.. Market(), stale, seen, Site("myauto", s => s.BlockedAt = Now.AddDays(-5))]);
+        await RecomputeAsync();
+
+        var view = await ViewAsync(Prius());
+        var shown = view.GoodDeals.Concat(view.CheckFirst).Concat(view.Others).ToDictionary(x => x.Id, x => x.StaleSince);
+        Assert.Equal((new DateOnly(2027, 3, 6), null), (shown[stale.Id], shown[seen.Id]));
+        Assert.Equal(17, view.Groups[0].ListingCount);
+        Assert.Equal(17, view.Product!.ActiveCount);
+        var found = await SearchAsync("prius");
+        Assert.Equal(17, Assert.Single(found.Products).ActiveCount);
+        Assert.Equal(new DateOnly(2027, 3, 6), found.Listings.Single(x => x.Id == stale.Id).StaleSince);
+        Assert.Equal(17, (await AdviseAsync(a => a.GetMarketGroupsAsync("cars", null, 1, 10, default))).Items[0].ListingCount);
+        var cars = await ReadAsync(async db => (await CategoryCoverage.LoadAsync(db, await CategoryTree.LoadAsync(db, default), Now, default)).Single(n => n.Code == "cars"));
+        Assert.Equal(17, cars.ListingCount);
     }
 
     [Theory]

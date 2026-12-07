@@ -10,6 +10,7 @@ using Microsoft.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore.Infrastructure;
 using Microsoft.EntityFrameworkCore.Migrations;
 using Microsoft.Extensions.Configuration;
+using Microsoft.Extensions.DependencyInjection;
 using static GeDeals.Api.Tests.FakeSites;
 
 namespace GeDeals.Api.Tests;
@@ -32,7 +33,7 @@ public class StartTests : IAsyncLifetime
     public async Task A_backup_is_a_whole_file_or_none()
     {
         await new Backup(_app.Backups, Backup.PgDump, _app.Database.ConnectionString).DailyAsync(new(2026, 12, 2), default);
-        Assert.Equal(["ge_deals-2026-12-02.dump"], Files());
+        Assert.Equal(["ge_deals-2026-12-02.dump", "ge_deals-2026-12-02.dump.counts.json"], Files());
         await using (var file = File.OpenRead(Path.Combine(_app.Backups, "ge_deals-2026-12-02.dump")))
         {
             var start = new byte[5];
@@ -42,11 +43,34 @@ public class StartTests : IAsyncLifetime
 
         var broken = new Backup(_app.Backups, Backup.PgDump, _app.Database.ConnectionString.Replace(_app.Database.Name, "ge_deals_test_none"));
         await Assert.ThrowsAsync<InvalidOperationException>(() => broken.DailyAsync(new(2026, 12, 2), default)); // the good file of that day stays
-        Assert.Equal(["ge_deals-2026-12-02.dump"], Files());
+        Assert.Equal(["ge_deals-2026-12-02.dump", "ge_deals-2026-12-02.dump.counts.json"], Files());
         var error = await Assert.ThrowsAsync<InvalidOperationException>(() => broken.DailyAsync(new(2026, 12, 3), default));
         Assert.Contains("ge_deals_test_none", error.Message);
         Assert.DoesNotContain(new Npgsql.NpgsqlConnectionStringBuilder(_app.Database.ConnectionString).Password!, error.ToString());
-        Assert.Equal(["ge_deals-2026-12-02.dump"], Files());
+        Assert.Equal(["ge_deals-2026-12-02.dump", "ge_deals-2026-12-02.dump.counts.json"], Files());
+    }
+
+    [Fact]
+    public async Task A_daily_dump_has_its_counts_as_soon_as_it_has_its_name()
+    {
+        var backup = new Backup(_app.Backups, Backup.PgDump, _app.Database.ConnectionString);
+        var dump = backup.FileOf(new(2026, 12, 2));
+        var withoutCounts = false;
+        using var done = new CancellationTokenSource();
+        // A check of the newest backup that starts in between would find no counts.
+        var watch = Task.Run(async () =>
+        {
+            while (!done.IsCancellationRequested)
+            {
+                withoutCounts |= File.Exists(dump) && !File.Exists(Backup.CountsOf(dump));
+                await Task.Yield();
+            }
+        });
+        await backup.DailyAsync(new(2026, 12, 2), default);
+        await done.CancelAsync();
+        await watch;
+        Assert.False(withoutCounts);
+        Assert.Equal(["ge_deals-2026-12-02.dump", "ge_deals-2026-12-02.dump.counts.json"], Files());
     }
 
     [Fact]
@@ -61,7 +85,7 @@ public class StartTests : IAsyncLifetime
 
         await new Backup(_app.Backups, Backup.PgDump, _app.Database.ConnectionString).DailyAsync(new(2026, 12, 2), default);
         var last = Enumerable.Range(0, 14).Select(i => $"ge_deals-{new DateOnly(2026, 12, 2).AddDays(-i):yyyy-MM-dd}.dump"); // 19 November to 2 December
-        Assert.Equal([.. others.Concat(last).Append("ge_deals-2026-10-20.dump").Append("ge_deals-2026-11-01.dump").Order(StringComparer.Ordinal)], Files());
+        Assert.Equal([.. others.Concat(last).Append("ge_deals-2026-10-20.dump").Append("ge_deals-2026-11-01.dump").Append("ge_deals-2026-12-02.dump.counts.json").Order(StringComparer.Ordinal)], Files());
     }
 
     // ---- start ----
@@ -140,7 +164,7 @@ public class StartTests : IAsyncLifetime
         for (var i = 0; i < 300 && !await db.CollectionRuns.AnyAsync(r => r.Kind == RunKind.Rates && r.Status == RunStatus.Ok); i++)
             await Task.Delay(100);
         Assert.True(await db.ExchangeRates.AnyAsync(r => r.Currency == "USD"));
-        Assert.Equal(["ge_deals-2026-12-02.dump"], Files()); // the first thing it does
+        Assert.Equal(["ge_deals-2026-12-02.dump", "ge_deals-2026-12-02.dump.counts.json"], Files()); // the first thing it does
     }
 
     [Fact]
@@ -156,9 +180,22 @@ public class StartTests : IAsyncLifetime
         for (var i = 0; i < 300 && await db.ListingValuations.AnyAsync(v => !v.CostsSet); i++)
             await Task.Delay(100);
         Assert.Equal(13, await db.ListingValuations.CountAsync(v => v.CostsSet));
-        for (var i = 0; i < 300 && Files().Length == 0; i++)
+        for (var i = 0; i < 300 && Files().Length < 2; i++)
             await Task.Delay(100);
-        Assert.Equal(["ge_deals-2026-12-02.dump"], Files());
+        Assert.Equal(["ge_deals-2026-12-02.dump", "ge_deals-2026-12-02.dump.counts.json"], Files());
+        Assert.Empty(_app.Sites.Requests);
+    }
+
+    [Fact]
+    public async Task A_copy_on_another_port_reads_no_site_unless_it_is_told_to()
+    {
+        _app.WithWorker = true;
+        await using var copy = _app.WithWebHostBuilder(b => b.ConfigureAppConfiguration(c => c.AddInMemoryCollection(new Dictionary<string, string?> { ["App:Port"] = "5081" })));
+        using var client = copy.CreateClient();
+        for (var i = 0; i < 300 && Files().Length < 2; i++) // the backup comes after the worker has decided
+            await Task.Delay(100);
+        Assert.Equal(["ge_deals-2026-12-02.dump", "ge_deals-2026-12-02.dump.counts.json"], Files());
+        Assert.False(copy.Services.GetRequiredService<JobQueue>().ReadsSites);
         Assert.Empty(_app.Sites.Requests);
     }
 

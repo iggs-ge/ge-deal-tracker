@@ -1,7 +1,7 @@
 import { describe, expect, test } from 'vitest'
 import { readFileSync } from 'node:fs'
 import { createMock } from '../dev/mock'
-import type { CatalogDto, CategoryTreeDto, ListingSummaryDto, SnapshotDto } from '../src/api/types'
+import type { CatalogDto, CategoryTreeDto, FindsDto, ListingSummaryDto, SnapshotDto } from '../src/api/types'
 import { translate, type Key } from '../src/i18n/dictionary'
 import { en } from '../src/i18n/en'
 import { describeFilters, isReversed, setFilter } from '../src/lib/filters'
@@ -302,5 +302,20 @@ describe('products', () => {
     expect(draft).toMatchObject({ attributes: { make: 'Toyota', year: null }, price: null, currency: 'USD' })
     expect(toQuery(draft, category('cars'))).toEqual({ categoryCode: 'cars', filters: { make: { in: ['Toyota'] } } })
     expect(fromQuery({ categoryCode: 'flats', filters: {} }, node('flats'), category('flats')).attributes.propertyType).toBe('flat')
+  })
+})
+
+describe('the mock finds as the server does', () => {
+  // FindService.OrderOf: "best" puts a price far below its kind last, so a sleeve never stands first among laptops (docs/PLAN_0.10.md, section 6.2).
+  test.each(['', 'best'])('order "%s": a price far below its kind comes last', (order) => {
+    const { lines } = createMock('full').handle('GET', `/api/finds?q=laptop${order ? `&order=${order}` : ''}`).body as FindsDto
+    expect(lines.length).toBeGreaterThan(1)
+    expect(lines[0].title).not.toMatch(/sleeve/)
+    expect(lines.at(-1)!.title).toMatch(/sleeve/)
+  })
+
+  test('cheapest first still puts it first', () => {
+    const { lines } = createMock('full').handle('GET', '/api/finds?q=laptop&order=price').body as FindsDto
+    expect(lines[0].title).toMatch(/sleeve/)
   })
 })

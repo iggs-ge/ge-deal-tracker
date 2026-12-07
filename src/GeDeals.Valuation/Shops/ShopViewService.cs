@@ -79,7 +79,8 @@ internal sealed class ShopViewService(AppDbContext db, ShopWords words, TimeProv
         async Task<ShopHomeBlockDto> LinesAsync(ShopBlock block, string where, Func<ShopItem, bool> takes, string order)
         {
             var rows = await LoadAsync(sql, where, FindService.OrderOf(order), MostOfHome, ct);
-            var found = Order(Collapse(rows.Select(r => Found(r, r.Best(i => Fits(r, i) && takes(i)), null)), order), order).ToList();
+            var cheap = await CheapAsync(order, rows, ct);
+            var found = Order(Collapse(rows.Select(r => Found(r, r.Best(i => Fits(r, i) && takes(i)), null, cheap)), order), order).ToList();
             // As in the list: above so many goods a product is counted for each line.
             var total = rows.Count < MostOfHome ? found.Count : (int)await sql.CountAsync(db,
                 await sql.CountUpToAsync(db, where, FindService.MostCounted + 1, ct) > FindService.MostCounted ? "count(*)" : "count(distinct coalesce(model_key, id::text))", where, ct);
@@ -119,7 +120,7 @@ internal sealed class ShopViewService(AppDbContext db, ShopWords words, TimeProv
                     break;
                 case "endsSoon":
                     blocks.Add(await LinesAsync(block, FindSql.And([wanted, "offer_pct is not null", $"offer_until <= {sql.Add(Today.AddDays(EndsSoonDays))}"]),
-                        i => i.OldPrice is not null && i.OfferUntil <= Today.AddDays(EndsSoonDays) && i.Verdict != ShopVerdict.CheckFirst, "ends"));
+                        i => ShopQueries.BelievableOld(i.Price, i.OldPrice) is not null && i.OfferUntil <= Today.AddDays(EndsSoonDays) && i.Verdict != ShopVerdict.CheckFirst, "ends"));
                     break;
                 case "kind" when ShopKinds.Find(block.Value) is { } kind:
                     // The customer chose it, so "What I want to see" hides nothing here but shops and sizes.
@@ -128,6 +129,7 @@ internal sealed class ShopViewService(AppDbContext db, ShopWords words, TimeProv
                 case "search" when settings.SavedSearches.Any(s => s.Name == block.Value):
                 case "secondHand":
                 case "brief":
+                case "dataToday":
                     blocks.Add(Block(block, 0)); // the web app asks for these
                     break;
             }
@@ -170,17 +172,28 @@ internal sealed class ShopViewService(AppDbContext db, ShopWords words, TimeProv
     // ---- one list for all screens ----
 
     /// <param name="Products">With other colours of the same model.</param>
-    private sealed record Line(ShopRow Row, ShopItem Item, ShopSection Section, int Products);
+    /// <param name="Cheap">Far below the middle of its kind (<c>finds.cheap_for_kind</c>): last in "Best first", as in the table finds.</param>
+    private sealed record Line(ShopRow Row, ShopItem Item, ShopSection Section, int Products, bool Cheap = false);
 
     /// <param name="unit">In which the list is compared. Null: in none.</param>
-    private Line? Found(ShopRow row, ShopItem? item, string? unit) => item is null ? null : new(row, item, item.StateOf(Today) switch
+    /// <param name="cheap">Products far too cheap for their kind, see <see cref="CheapAsync"/>.</param>
+    private Line? Found(ShopRow row, ShopItem? item, string? unit, IReadOnlySet<long>? cheap = null) => item is null ? null : new(row, item, item.StateOf(Today) switch
     {
         ShopState.Current => unit is null ? ShopSection.Current
             : item.UnitPrice is null || item.CheckSize ? ShopSection.NoSize
             : item.Unit == unit ? ShopSection.Current : ShopSection.OtherUnit,
         ShopState.SoldOut => ShopSection.SoldOut,
         _ => ShopSection.Old,
-    }, 1);
+    }, 1, cheap?.Contains(row.Product.Id) == true);
+
+    /// <summary>Only "Best first" asks it.</summary>
+    private async Task<IReadOnlySet<long>?> CheapAsync(string order, List<ShopRow> rows, CancellationToken ct)
+    {
+        if (order != "best" || rows.Count == 0)
+            return null;
+        var ids = rows.ConvertAll(r => r.Product.Id);
+        return (await db.Finds.Where(f => f.CheapForKind && ids.Contains(f.ProductId!.Value)).Select(f => f.ProductId!.Value).ToListAsync(ct)).ToHashSet();
+    }
 
     /// <summary>A jacket in 12 colours is one line. Food has no models.</summary>
     private static IEnumerable<Line> Collapse(IEnumerable<Line?> lines, string order) => lines.OfType<Line>()
@@ -192,11 +205,11 @@ internal sealed class ShopViewService(AppDbContext db, ShopWords words, TimeProv
         var sections = lines.OrderBy(l => l.Section);
         return (order switch
         {
-            "unit" => sections.ThenBy(l => l.Item.UnitPrice ?? decimal.MaxValue),
+            "unit" => sections.ThenBy(l => l.Item.IsFarFromKind ? decimal.MaxValue : l.Item.UnitPrice ?? decimal.MaxValue),
             "ends" => sections.ThenBy(l => l.Item.OfferUntil ?? DateOnly.MaxValue).ThenBy(l => l.Item.Rank),
             "difference" => sections.ThenByDescending(l => Difference(l.Row) ?? -1),
-            "discount" => sections.ThenByDescending(l => l.Item is { OldPrice: { } old } && l.Item.ReadOn != SourceCodes.Pricechek ? ShopVerdicts.Below(l.Item.Price, old) : -1),
-            "best" => sections.ThenBy(l => l.Item.Rank).ThenByDescending(l => l.Item.RankPct),
+            "discount" => sections.ThenByDescending(l => ShopQueries.BelievableOld(l.Item.Price, l.Item.OldPrice) is { } old && l.Item.ReadOn != SourceCodes.Pricechek ? ShopVerdicts.Below(l.Item.Price, old) : -1),
+            "best" => sections.ThenBy(l => l.Cheap).ThenBy(l => l.Item.Rank).ThenByDescending(l => l.Item.RankPct),
             _ => sections,
         }).ThenBy(l => l.Item.Price).ThenBy(l => l.Row.Product.Id);
     }
@@ -236,7 +249,7 @@ internal sealed class ShopViewService(AppDbContext db, ShopWords words, TimeProv
             }
 
         var ofShops = query.Shop?.Split(ShopPriceQuery.Or);
-        bool Offer(ShopItem i) => i.OldPrice is not null && i.StateOf(Today) == ShopState.Current;
+        bool Offer(ShopItem i) => ShopQueries.BelievableOld(i.Price, i.OldPrice) is not null && i.StateOf(Today) == ShopState.Current;
         bool Fits(ShopItem i) =>
             (ofShops is null || ofShops.Contains(i.ShopCode)) && (query.PriceFor is null || i.PriceFor == query.PriceFor)
             && (query.Min is null || i.Price >= query.Min) && (query.Max is null || i.Price <= query.Max)
@@ -272,7 +285,8 @@ internal sealed class ShopViewService(AppDbContext db, ShopWords words, TimeProv
         var order = query.Order ?? (kind?.Unit is null ? "best" : "unit");
         // Dates, discounts and differences have nothing to do with a size.
         var unit = order is "unit" ? kind?.Unit : null;
-        var found = shown.Select(s => Found(s.Row, s.Row.Best(i => s.Takes(i) && (query.ValidOn is null || (Offer(i) && i.OfferUntil >= query.ValidOn))), unit));
+        var cheap = await CheapAsync(order, rows, ct);
+        var found = shown.Select(s => Found(s.Row, s.Row.Best(i => s.Takes(i) && (query.ValidOn is null || (Offer(i) && i.OfferUntil >= query.ValidOn))), unit, cheap));
         var lines = Order(query.Model is null ? Collapse(found, order) : found.OfType<Line>(), order).ToList();
         ShopLineDto InSize(Line line)
         {
@@ -388,10 +402,10 @@ internal sealed class ShopViewService(AppDbContext db, ShopWords words, TimeProv
         var state = i.StateOf(row.Today);
         var fromPricechek = i.ReadOn == SourceCodes.Pricechek;
         return new(i.Id, i.ShopCode, i.Shop!.Name, i.Shop.PrivateUse, i.Price, i.PriceFor, i.UnitPrice, i.Unit, i.CheckSize,
-            fromPricechek ? null : i.OldPrice, ShopVerdicts.Earlier(i, row.Items), i.OfferFrom, i.OfferUntil, i.SeenOn, i.ReadOn == ShopItem.Saved ? i.SeenOn : null,
+            fromPricechek ? null : ShopQueries.BelievableOld(i.Price, i.OldPrice), ShopVerdicts.Earlier(i, row.Items), i.OfferFrom, i.OfferUntil, i.SeenOn, i.ReadOn == ShopItem.Saved ? i.SeenOn : null,
             state == ShopState.Current, state, i.Place, i.Stock, i.Sizes, state == ShopState.Current ? i.Verdict : null, i.Facts, i.Url, LinkOf(i), i.GoneOn,
             ShopVerdicts.IsOther(i, row.Items) ? ShopAnswer.Other : ShopVerdicts.IsRight(i, row.Items) ? ShopAnswer.Right : null, others,
-            i.PriceFrom, i.Asked, i.AskedIn, i.StockCount, i.Condition);
+            i.PriceFrom, i.Asked, i.AskedIn, i.StockCount, i.Condition, !fromPricechek && ShopQueries.OldNotBelieved(i.Price, i.OldPrice), i.SeenAt, i.Title);
     }
 
     private static ShopLinkTo LinkOf(ShopItem i) =>
@@ -419,7 +433,7 @@ internal sealed class ShopViewService(AppDbContext db, ShopWords words, TimeProv
         var periods = (await db.ShopPrices.AsNoTracking().Where(p => ids.Contains(p.ItemId) && p.Currency == ShopMoney.Gel).OrderBy(p => p.FirstSeenAt).ThenBy(p => p.Id).ToListAsync(ct)).ToLookup(p => p.ItemId);
         var history = row.Items.Where(i => periods[i.Id].Any()).OrderBy(i => i.Shop!.Name, StringComparer.Ordinal).ThenBy(i => i.Id).Select(i => new ShopHistoryDto(
             i.Id, i.ShopCode, i.Shop!.Name, i.Place, [.. periods[i.Id].Select(p => new ShopPeriodDto(
-                p.Price, p.PriceFor, UsualPrice.First(p), UsualPrice.Last(p), p.Reduced, i.ReadOn == SourceCodes.Pricechek ? null : p.OldPrice, p.LookDays, p.PriceFrom, p.Condition))]));
+                p.Price, p.PriceFor, UsualPrice.First(p), UsualPrice.Last(p), p.Reduced, i.ReadOn == SourceCodes.Pricechek ? null : ShopQueries.BelievableOld(p.Price, p.OldPrice), p.LookDays, p.PriceFrom, p.Condition))]));
         var usual = cheapest is null ? null : UsualPrice.Of([.. periods[cheapest.Id]]);
 
         var resell = row.Resell() is { } r
@@ -432,13 +446,34 @@ internal sealed class ShopViewService(AppDbContext db, ShopWords words, TimeProv
             : row.Main.Exists(i => i.Verdict == ShopVerdict.CheckFirst && i.PriceFor == cheapest.PriceFor && i.Price < usual.Price) ? ShopStoreState.NoPrice
             : ShopStoreState.NotCheaper;
 
+        var (soldOutSince, soldOutWhenFirstSeen) = cheapest is null && prices.Find(p => p.State == ShopState.SoldOut) is { } soldOut ? await SoldOutAsync(row.Items.Find(i => i.Id == soldOut.ItemId)!, ct) : (null, false);
+
         return new(product.Id, ShopNames.Of(product, best.Title), best.Title, row.IsOwnWords(best), product.KindCode, row.Kind.Name, product.Brand, product.ModelCode, product.Colour, product.Detail, product.Barcode,
             product.SizeAmount, product.SizeUnit, product.ForWhom, cheapest is null ? null : ToPrice(row, cheapest, []), ShopsOf(row), prices, [.. history],
             usual is null ? null : new(usual.Price, usual.Days), resell, row.ResellState(), store == ShopStoreState.Ok ? new(usual!.Price - cheapest!.Price, cheapest.OfferUntil) : null, store,
             await ColoursAsync(product, ct), await OtherSizesAsync(product, ct),
             await db.ShopTargets.Where(t => t.ProductId == id).OrderBy(t => t.Id).Select(t => (int?)t.Id).FirstOrDefaultAsync(ct), row.Items.TrueForAll(i => i.Shop!.PrivateUse),
             (await UsedGoods.LoadAsync(db, Today, ct)).Of(product, best.Title), await CountryPrices.OfAsync(db, row.Kind, best.Unit, ct),
-            product.Condition, FactsOf(row.Kind, product.Facts), product.KindChosen, await PerhapsSameAsync(product, ct));
+            product.Condition, FactsOf(row.Kind, product.Facts), product.KindChosen, await PerhapsSameAsync(product, ct), soldOutSince, soldOutWhenFirstSeen, JoinedByTitles(row));
+    }
+
+    /// <summary>Two shops or more, and one of them is there by its title only (docs/PLAN_0.10.md, section 9.3).</summary>
+    private static bool JoinedByTitles(ShopRow row)
+    {
+        var read = row.Items.Where(i => i.ReadOn is not (ShopItem.Typed or ShopItem.Saved)).ToList();
+        return read.Select(i => i.ShopCode).Distinct().Count() > 1 && read.Exists(i => !ShopRow.Sure(row.Product, i));
+    }
+
+    /// <summary>
+    /// A sold-out item has no price period on purpose. Since the first sold-out day after its last day in stock; never in stock: since the day we first saw it,
+    /// which says nothing about a sale (docs/PLAN_0.10.md, section 5.3).
+    /// </summary>
+    private async Task<(DateOnly? Since, bool WhenFirstSeen)> SoldOutAsync(ShopItem item, CancellationToken ct)
+    {
+        var days = await db.ShopStock.AsNoTracking().Where(s => s.ItemId == item.Id).OrderBy(s => s.Day).Select(s => new { s.Day, s.Stock }).ToListAsync(ct);
+        if (days.FindLast(d => d.Stock != ShopStock.SoldOut) is not { } inStock)
+            return (TbilisiTime.DayOf(item.FirstSeenAt), true);
+        return (days.Find(d => d.Stock == ShopStock.SoldOut && d.Day > inStock.Day)?.Day ?? item.SeenOn, false);
     }
 
     private async Task<IReadOnlyList<ShopLineDto>> PerhapsSameAsync(ShopProduct product, CancellationToken ct) => product.FactKey is not { } key ? []
@@ -533,7 +568,8 @@ internal sealed class ShopViewService(AppDbContext db, ShopWords words, TimeProv
         if (kinds.Count == 0)
             kinds = [.. ShopKinds.Search(said).Select(k => Hit(k, null))];
 
-        var products = Order(Collapse(named.Select(r => Found(r, r.Best(_ => true), null)), "best"), "best")
+        var cheap = await CheapAsync("best", named, ct);
+        var products = Order(Collapse(named.Select(r => Found(r, r.Best(_ => true), null, cheap)), "best"), "best")
             .Take(ProductsFound).Select(ToLine).ToList();
 
         return new([.. kinds.Take(KindsFound)], products, null);

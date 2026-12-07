@@ -50,11 +50,39 @@ internal static class SourceEndpoints
                 return check.Problem();
             return await UpdateAsync(code, s =>
             {
+                // Switched on again after "No" about a robots.txt that is a web page: it is asked again, and so is the customer when it still is one.
+                if (input.Enabled && !s.Enabled && s.NoRobotsAnswer == NoRobotsAnswer.No)
+                    (s.NoRobotsAnswer, s.Trouble, s.TroubleSince, s.RobotsText, s.RobotsReadAt) = (null, null, null, null, null);
                 (s.Enabled, s.MinSecondsBetweenRequests, s.DailyPageLimit) = (input.Enabled, input.MinSecondsBetweenRequests, input.DailyPageLimit);
                 if (isShop && input.ReadEveryDays is { } days)
                     s.ReadEveryDays = days;
             }, db, shops, queue, clock, ct);
         });
+
+        // A robots.txt that is a web page (docs/PLAN_0.10.md, section 4.2). Yes: read as if it had none, with its pause and its pages of the day. No: switched off.
+        api.MapPost("/sources/{code}/no-robots", async (string code, NoRobotsDto input, AppDbContext db, IShopReader shops, JobQueue queue, TimeProvider clock, CancellationToken ct) =>
+        {
+            if (await db.Sources.AsNoTracking().SingleOrDefaultAsync(s => s.Code == code, ct) is not { } known)
+                return Results.NotFound();
+            if (known.Trouble != SiteTrouble.NoRobots)
+                return Validation.Conflict("noRobots", "This site has a robots.txt, or you answered already.");
+            return await UpdateAsync(code, s =>
+            {
+                s.NoRobotsAnswer = input.Yes ? NoRobotsAnswer.Yes : NoRobotsAnswer.No;
+                if (input.Yes)
+                    (s.Trouble, s.TroubleSince, s.RobotsText, s.RobotsReadAt, s.RobotsFailedAt) = (null, null, null, null, null);
+                else
+                    s.Enabled = false;
+            }, db, shops, queue, clock, ct);
+        });
+
+        // A list that the site sends to another site: it stays out of the round, and the question goes (section 4.5).
+        api.MapPost("/sources/{code}/lists/{list}/leave-out", (string code, string list, AppDbContext db, IShopReader shops, TimeProvider clock, CancellationToken ct) =>
+            MovedAwayAsync(code, list, row => row.ClosedOn = TbilisiTime.Today(clock), db, shops, clock, ct));
+
+        // Or it is asked again in the next round, and kept out again if the site still sends it away for good.
+        api.MapPost("/sources/{code}/lists/{list}/read-again", (string code, string list, AppDbContext db, IShopReader shops, TimeProvider clock, CancellationToken ct) =>
+            MovedAwayAsync(code, list, row => (row.MovedTo, row.MovedAt) = (null, null), db, shops, clock, ct));
 
         api.MapPut("/sources", async (SourcesUpdateDto input, AppDbContext db, JobQueue queue, CancellationToken ct) =>
         {
@@ -173,6 +201,21 @@ internal static class SourceEndpoints
         return await OneAsync(db, code, shops, clock, ct);
     }
 
+    /// <summary>The answer to a list that the site sends to another site.</summary>
+    private static async Task<IResult> MovedAwayAsync(
+        string code, string list, Action<ShopListState> change, AppDbContext db, IShopReader shops, TimeProvider clock, CancellationToken ct)
+    {
+        if (await db.Sources.AsNoTracking().SingleOrDefaultAsync(s => s.Code == code, ct) is not { } source)
+            return Results.NotFound();
+        var key = Uri.UnescapeDataString(list); // a key can have "/" in it
+        var row = await db.ShopLists.SingleOrDefaultAsync(l => l.SourceCode == code && (l.Key == list || l.Key == key), ct);
+        if (row is not { MovedTo: { } to, ClosedOn: null } || !ShopMoves.OnOtherSite(source.BaseUrl, to))
+            return Validation.Conflict("notMoved", "This list does not send us to another site.");
+        change(row);
+        await db.SaveChangesAsync(ct);
+        return await OneAsync(db, code, shops, clock, ct);
+    }
+
     private static IResult NothingToAnswer() => Validation.Conflict("answered", "There is nothing to answer here, or the answer was no.");
 
     private static async Task<IResult> LookAsync(AppDbContext db, string code, CancellationToken ct) =>
@@ -184,18 +227,26 @@ internal static class SourceEndpoints
     private static async Task<IResult> OneAsync(AppDbContext db, string code, IShopReader shops, TimeProvider clock, CancellationToken ct) =>
         Results.Ok((await ToDtosAsync(db, await db.Sources.AsNoTracking().Where(s => s.Code == code).ToListAsync(ct), shops, clock, ct)).Single());
 
-    private static SiteTrouble? NeedsYou(Source source, DateOnly today) =>
+    /// <summary>What counts as fresh in the data health (docs/PLAN_0.10.md, section 8.2).</summary>
+    public static readonly TimeSpan SeenRecently = TimeSpan.FromDays(2);
+
+    /// <summary>A share in percent with one decimal. Null without a whole.</summary>
+    public static decimal? Pct(int part, int whole) => whole > 0 ? Math.Round(100m * part / whole, 1) : null;
+
+    /// <param name="moved">A list of it goes to another site. It is no trouble of the site, so a trouble of its pages comes first, and the list stays in <see cref="SourceDto.Moved"/>.</param>
+    private static SiteTrouble? NeedsYou(Source source, DateOnly today, bool moved) =>
         source.WaitsForRules ? source.RulesAnswer is null && source.Look is null or { Step: LookStep.Rules } ? SiteTrouble.ReadRules : null
         : !source.Enabled ? null
         : source.BlockedAt is not null ? SiteTrouble.Stopped
         // A day without an answer is nothing. After two weeks it is probably closed.
-        : source.Trouble == SiteTrouble.NoAnswer && source.TroubleSince > today.AddDays(-Source.ClosedAfterDays) ? null : source.Trouble;
+        : (source.Trouble == SiteTrouble.NoAnswer && source.TroubleSince > today.AddDays(-Source.ClosedAfterDays) ? null : source.Trouble) ?? (moved ? SiteTrouble.Moved : null);
 
     /// <summary>A few questions for all of them together: there are nearly 200 sites.</summary>
-    private static async Task<List<SourceDto>> ToDtosAsync(AppDbContext db, List<Source> sources, IShopReader shops, TimeProvider clock, CancellationToken ct)
+    internal static async Task<List<SourceDto>> ToDtosAsync(AppDbContext db, List<Source> sources, IShopReader shops, TimeProvider clock, CancellationToken ct)
     {
         var codes = sources.ConvertAll(s => s.Code);
         var today = TbilisiTime.Today(clock);
+        var fresh = clock.GetUtcNow() - SeenRecently;
         var (health, rounds) = (await db.SourceHealthAsync(clock.GetUtcNow(), ct), await shops.RoundsAsync(ct));
         var runs = db.CollectionRuns.Where(r => codes.Contains(r.SourceCode) && r.Kind != RunKind.Import);
         var last = await runs.GroupBy(r => r.SourceCode).Select(g => g.Max(r => r.Id)).ToListAsync(ct);
@@ -204,10 +255,22 @@ internal static class SourceEndpoints
         var pages = await db.SourceUsage.Where(u => u.Day == today && u.Kind != RunKind.Robots).GroupBy(u => u.SourceCode).Select(g => new { g.Key, Pages = g.Sum(u => u.Pages) }).ToDictionaryAsync(x => x.Key, x => x.Pages, ct);
         var listings = await db.Listings.GroupBy(l => l.SourceCode).Select(g => new { g.Key, Count = g.Count(), SavedAt = g.Max(l => l.SavedAt) }).ToDictionaryAsync(x => x.Key, ct);
         var goods = (await db.ShopItems.Where(i => codes.Contains(i.ReadOn)).GroupBy(i => new { i.ReadOn, i.KindCode })
-            .Select(g => new { g.Key.ReadOn, g.Key.KindCode, Count = g.Count(), Here = g.Count(i => i.GoneOn == null) }).ToListAsync(ct)).ToLookup(g => g.ReadOn);
+            .Select(g => new
+            {
+                g.Key.ReadOn, g.Key.KindCode, Count = g.Count(), Here = g.Count(i => i.GoneOn == null), Seen = g.Max(i => i.SeenOn),
+                Fresh = g.Count(i => i.GoneOn == null && i.SeenAt >= fresh), Unknown = g.Count(i => i.GoneOn == null && i.Stock == ShopStock.Unknown),
+            }).ToListAsync(ct)).ToLookup(g => g.ReadOn);
+        var sinceYesterday = await SourceDays.SinceYesterdayAsync(db, today, ct);
+        var lists = (await db.ShopLists.AsNoTracking().Where(l => codes.Contains(l.SourceCode) && l.MovedTo != null && l.ClosedOn == null).OrderBy(l => l.Key).ToListAsync(ct))
+            .ToLookup(l => l.SourceCode);
         return sources.ConvertAll(source =>
         {
             var (isShop, round, kinds, row) = (source.IsShop, rounds.GetValueOrDefault(source.Code), goods[source.Code].ToList(), source.ReaderRow ?? ShopSites.Find(source.Code));
+            List<MovedListDto> moved = [.. lists[source.Code].Select(l => new MovedListDto(l.Key, l.MovedTo!, l.MovedAt!.Value, ShopMoves.OnOtherSite(source.BaseUrl, l.MovedTo!)))];
+            var needsYou = NeedsYou(source, today, moved.Exists(m => m.OtherSite));
+            var (all, here, notRecognised) = (kinds.Sum(k => k.Count), kinds.Sum(k => k.Here), kinds.Where(k => ShopKinds.IsRest(k.KindCode)).Sum(k => k.Count));
+            var trusted = source.SiteGoods is { } siteGoods && siteGoods >= here && siteGoods > 0;
+            var change = sinceYesterday.TryGetValue(source.Code, out var day) ? day : ((int New, int Gone)?)null;
             return new SourceDto(
                 source.Code, source.Name, source.BaseUrl, source.ConnectorLevel,
                 [.. CategoryCatalog.All.Where(c => c.SourceCodes.Contains(source.Code)).Select(c => c.Code)],
@@ -217,9 +280,12 @@ internal static class SourceEndpoints
                 health[source.Code].Health, listings.GetValueOrDefault(source.Code)?.Count ?? 0, lastRuns.GetValueOrDefault(source.Code),
                 successes.GetValueOrDefault(source.Code), listings.GetValueOrDefault(source.Code)?.SavedAt, health[source.Code].Errors,
                 isShop ? SourceGroup.Shop : CategoryCatalog.All.Any(c => c.SourceCodes.Contains(source.Code)) ? SourceGroup.SecondHand : SourceGroup.Other,
-                source.ReadEveryDays, kinds.Sum(k => k.Count), kinds.Where(k => ShopKinds.IsRest(k.KindCode)).Sum(k => k.Count),
+                source.ReadEveryDays, all, notRecognised,
                 round?.Days, round?.DoneOn, round?.CutLists ?? 0,
-                source.Reader, source.ReaderRow is not null, row?.Sells ?? [], source.SiteGoods, kinds.Sum(k => k.Here), round?.NextOn, NeedsYou(source, today), source.TermsUrl, source.FirstForMe, row?.Group, source.OffBecause);
+                source.Reader, source.ReaderRow is not null, row?.Sells ?? [], source.SiteGoods, here, round?.NextOn, needsYou, source.TermsUrl, source.FirstForMe, row?.Group, source.OffBecause,
+                needsYou == source.Trouble ? source.TroubleSince : null, moved, kinds.Select(k => (DateOnly?)k.Seen).Max(),
+                Pct(kinds.Sum(k => k.Fresh), here), Pct(kinds.Sum(k => k.Unknown), here), Pct(notRecognised, all), change?.New, change?.Gone,
+                trusted, trusted ? Pct(here, source.SiteGoods!.Value) : null);
         });
     }
 }

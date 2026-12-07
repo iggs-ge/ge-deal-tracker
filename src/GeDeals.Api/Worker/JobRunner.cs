@@ -1,6 +1,7 @@
 using GeDeals.Core.Config;
 using GeDeals.Core.Contracts;
 using GeDeals.Core.Data;
+using GeDeals.Core.Dtos;
 using GeDeals.Core.Entities;
 using GeDeals.Core.Model;
 using GeDeals.Core.Shops;
@@ -9,7 +10,8 @@ using Microsoft.EntityFrameworkCore;
 namespace GeDeals.Api.Worker;
 
 /// <summary>Decides what is due and runs it, one job at a time (docs/TECHNICAL.md, section 5).</summary>
-internal sealed class JobRunner(IServiceScopeFactory scopes, JobQueue queue, ShopBoard shops, Backup backup, TimeProvider clock, ILogger<JobRunner> logger)
+internal sealed class JobRunner(
+    IServiceScopeFactory scopes, JobQueue queue, ShopBoard shops, Backup backup, BackupChecker checker, TimeProvider clock, ILogger<JobRunner> logger)
 {
     private static readonly TimeSpan RatesEvery = TimeSpan.FromHours(6), RatesRetry = TimeSpan.FromMinutes(15),
         RotationEvery = TimeSpan.FromMinutes(15), RotationRecomputeEvery = TimeSpan.FromHours(1), ExpiredEvery = TimeSpan.FromHours(1),
@@ -17,10 +19,12 @@ internal sealed class JobRunner(IServiceScopeFactory scopes, JobQueue queue, Sho
         NichesEvery = TimeSpan.FromHours(4), NichesWhileNone = TimeSpan.FromMinutes(15),
         BackupRetry = TimeSpan.FromHours(1), LiveCheckWaitsAtMost = TimeSpan.FromHours(1);
     private const int CatalogEveryDays = 7, TriesADay = 3;
+    /// <summary>The checked restore of every Sunday, after the daily backup of midnight (docs/PLAN_0.10.md, section 8.3).</summary>
+    private const int RestoreCheckHour = 5;
     private static readonly TimeSpan DailyRetry = TimeSpan.FromHours(1);
 
     // Doing these again after a restart is harmless: the limits for requests are counted in the database.
-    private DateOnly? _catalogDay;
+    private DateOnly? _catalogDay, _restoreCheckedOn;
     /// <summary>The last day on which a daily job was finished. One that failed is tried again, see <see cref="DueToday"/>.</summary>
     private readonly Dictionary<JobKind, DateOnly> _doneOn = [];
     private readonly Dictionary<JobKind, (DateOnly Day, int Times, DateTimeOffset At)> _failed = [];
@@ -38,6 +42,13 @@ internal sealed class JobRunner(IServiceScopeFactory scopes, JobQueue queue, Sho
         await db.CollectionRuns.Where(r => r.Status == RunStatus.Running)
             .ExecuteUpdateAsync(s => s.SetProperty(r => r.Status, RunStatus.Interrupted)
                 .SetProperty(r => r.StopReason, StopReason.Interrupted).SetProperty(r => r.FinishedAt, now), ct);
+        // "Update now": a site that was read is read again when it read nothing, else it keeps what it read.
+        foreach (var update in (await db.ShopUpdates.ToListAsync(ct)).Where(u => u.Plan.Sites.Exists(s => s.State == UpdateState.Reading)))
+        {
+            update.Plan.Sites.ForEach(update.CutOff);
+            update.Settle(now.Value);
+        }
+        await db.SaveChangesAsync(ct);
         // Somebody may still wait for a check from a moment ago. An older one would only use up pages.
         var (reads, since, expires) = (queue.ReadsSites, now - LiveCheckWaitsAtMost, now + Endpoints.CollectingEndpoints.ResultsLive);
         if (reads)
@@ -113,6 +124,21 @@ internal sealed class JobRunner(IServiceScopeFactory scopes, JobQueue queue, Sho
         {
             _backupTriedAt = now;
             return new Job(JobKind.Backup);
+        }
+        // Data health: one row a day for every site, after the night round.
+        if (DueToday(JobKind.SourceDays, today, now) && SourceDays.IsTime(now))
+        {
+            if (!await db.SourceDays.AnyAsync(d => d.Day == today, ct))
+                return new Job(JobKind.SourceDays);
+            _doneOn[JobKind.SourceDays] = today;
+        }
+        // Beside the other work, so that the reading goes on. A check of today, for example by the button, is enough.
+        if (_restoreCheckedOn != today && now.ToOffset(TbilisiTime.Offset) is { DayOfWeek: DayOfWeek.Sunday, Hour: >= RestoreCheckHour } && backup.HasDay(today) && !checker.Running)
+        {
+            _restoreCheckedOn = today;
+            var midnight = TbilisiTime.StartOfDayUtc(today);
+            if (!await db.BackupChecks.AnyAsync(c => c.Kind == BackupCheckKind.Restore && c.At >= midnight, ct))
+                checker.TryStart(ct);
         }
         var reads = queue.ReadsSites;
         if (reads && plan.Usable(SourceCodes.Nbg) && await RatesDueAsync(db, now, ct))
@@ -218,7 +244,14 @@ internal sealed class JobRunner(IServiceScopeFactory scopes, JobQueue queue, Sho
         switch (job.Kind)
         {
             case JobKind.Backup:
-                await shops.WhileClosedAsync(() => BackupAsync(db, ct), ct);
+                var day = TbilisiTime.Today(clock);
+                await shops.WhileClosedAsync(() => BackupAsync(db, day, ct), ct);
+                // After the lanes opened again: a USB stick can be slow.
+                if (backup.HasDay(day))
+                    await checker.CopyAsync(day, ct);
+                break;
+            case JobKind.SourceDays:
+                logger.LogInformation("Data health of the day written for {Sites} sites", await SourceDays.WriteAsync(db, clock.GetUtcNow(), ct));
                 break;
             case JobKind.Rates:
                 await services.GetRequiredService<IRateService>().RefreshAsync(ct);
@@ -365,11 +398,11 @@ internal sealed class JobRunner(IServiceScopeFactory scopes, JobQueue queue, Sho
         }
     }
 
-    private async Task BackupAsync(AppDbContext db, CancellationToken ct)
+    private async Task BackupAsync(AppDbContext db, DateOnly day, CancellationToken ct)
     {
         try
         {
-            await backup.DailyAsync(TbilisiTime.Today(clock), ct);
+            await backup.DailyAsync(day, ct);
         }
         catch (Exception e) when (!ct.IsCancellationRequested)
         {

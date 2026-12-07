@@ -1,5 +1,6 @@
 using System.Text.Json;
 using GeDeals.Core.Model;
+using GeDeals.Core.Shops;
 using NpgsqlTypes;
 
 namespace GeDeals.Core.Entities;
@@ -54,6 +55,11 @@ public class ShopProduct
     public string? FactKey { get; set; }
     /// <summary>Products with the same <see cref="FactKey"/> that the customer said are something else.</summary>
     public long[] Apart { get; set; } = [];
+    /// <summary>
+    /// Brand, kind, model and memory of a new phone, tablet, smart-watch or console, from a title (<see cref="Core.Shops.ShopModels"/>). A guess: it only
+    /// proposes a pair in "Same product?" and joins nothing. Not <see cref="ModelKey"/>, which folds lines of finds into one.
+    /// </summary>
+    public string? DeviceKey { get; set; }
     /// <summary>The customer said what it is, so no reading changes the kind.</summary>
     public bool KindChosen { get; set; }
     /// <summary>Titles, brand, code and the words of its kind, see <see cref="Core.Shops.ShopText"/>.</summary>
@@ -78,6 +84,8 @@ public class ShopItem
     public required string ExternalId { get; set; }
     /// <summary>The list of pages it was found in.</summary>
     public string? ListKey { get; set; }
+    /// <summary>The page of <see cref="ListKey"/> where it was seen last. "Update now" asks that page (docs/PLAN_0.10.md, section 7.2). Null: not known yet.</summary>
+    public short? ListPage { get; set; }
     /// <summary>As on the site, without phone numbers.</summary>
     public required string Title { get; set; }
     public string? Url { get; set; }
@@ -91,6 +99,11 @@ public class ShopItem
     public required string KindCode { get; set; }
     /// <summary>The category of the site, which decided the kind. Null also for what was read before version 0.8.</summary>
     public string? SiteKind { get; set; }
+    /// <summary>
+    /// The kind that <see cref="SiteKind"/> gave, when the title took the thing away from it: a hub is no laptop, a cake no bouquet. "Title and site disagree"
+    /// lists these (docs/PLAN_0.10.md, section 6.3).
+    /// </summary>
+    public string? OverruledKind { get; set; }
     /// <summary>On pricechek.ge: the same thing in the shop itself, "alta:49161".</summary>
     public string? ShopRef { get; set; }
 
@@ -119,6 +132,11 @@ public class ShopItem
     public DateTimeOffset FirstSeenAt { get; set; }
     /// <summary>When it was last on a page, also without a price that is valid now.</summary>
     public DateTimeOffset SeenAt { get; set; }
+    /// <summary>
+    /// When the round of its list last stored it. What the round proves (a repeated page, a whole round) is judged by this and never by <see cref="SeenAt"/>,
+    /// which "Update now" sets too (docs/PLAN_0.10.md, section 7.2).
+    /// </summary>
+    public DateTimeOffset? RoundSeenAt { get; set; }
     /// <summary>The Tbilisi day of the last look at its price.</summary>
     public DateOnly SeenOn { get; set; }
     /// <summary>Since this day we know that the site does not offer it any more. Every new look takes it away.</summary>
@@ -135,8 +153,17 @@ public class ShopItem
 
     // The answer of the customer to "Check it first". It is about one price: another price asks again.
     public decimal? CheckedPrice { get; set; }
-    /// <summary>With <see cref="CheckedPrice"/>: it is something else. Otherwise: it is right.</summary>
+    /// <summary>With <see cref="CheckedPrice"/>: it is something else. Otherwise: it is right. Without it: <see cref="IsTwin"/>.</summary>
     public bool LeftOut { get; set; }
+
+    /// <summary>
+    /// The repair of version 0.10 left it out: a made-up number of a second way of reading, beside an item of the same shop and title with a real one
+    /// (docs/PLAN_0.10.md, section 5.1). Its history stays; it is no line of its own. <see cref="Core.Shops.ShopQueries.NoTwin"/> is the same for the database.
+    /// </summary>
+    public bool IsTwin => LeftOut && CheckedPrice is null;
+
+    /// <summary>So far from the middle price of its kind that it may be another thing or a wrong price.</summary>
+    public bool IsFarFromKind => Facts.Exists(f => f.Code == ShopFactCode.FarFromKind);
 
     // Calculated.
     /// <summary>For one <see cref="Unit"/>, from the size.</summary>
@@ -195,6 +222,19 @@ public class ShopStockDay
     public int? StockCount { get; set; }
 }
 
+/// <summary>
+/// The owner's answer to a pair of "Same product?" (docs/PLAN_0.10.md, section 9.2): not the same, never asked again; or skipped, asked again after
+/// <see cref="SkipUntil"/>. The smaller number is always <see cref="ProductA"/>.
+/// </summary>
+public class ShopNotSame
+{
+    public long ProductA { get; set; }
+    public long ProductB { get; set; }
+    public DateTimeOffset SaidAt { get; set; }
+    /// <summary>Null: not the same. Else skipped: the pair comes again on this day.</summary>
+    public DateOnly? SkipUntil { get; set; }
+}
+
 /// <summary>The customer said where this category of a shop belongs (docs/PLAN_MARKET.md, section 5.2).</summary>
 public class SiteKindChoice
 {
@@ -235,6 +275,8 @@ public class Find
     public string? ModelKey { get; set; }
     public short Rank { get; set; }
     public decimal RankPct { get; set; }
+    /// <summary>Below a tenth of the middle price of its kind: probably something for it, so it comes last in "Best first" (docs/PLAN_0.10.md, section 6.2).</summary>
+    public bool CheapForKind { get; set; }
     public DateOnly SeenOn { get; set; }
     public DateOnly? OfferUntil { get; set; }
     public Dictionary<string, object> Facts { get; set; } = [];
@@ -324,6 +366,17 @@ public class ShopListState
     public int RoundCards { get; set; }
     /// <summary>Of the last whole round. With fewer than half of them the next one proves nothing.</summary>
     public int? WholeCards { get; set; }
+
+    // Where the site sends the list (docs/PLAN_0.10.md, section 4.1).
+    /// <summary>The address that its first page moved to for good. On the same site it is asked there; on another one the list is out of the round.</summary>
+    public string? MovedTo { get; set; }
+    /// <summary>Without <see cref="MovedTo"/>: its first page was sent home or to another list for good on that day, once. A second day closes it.</summary>
+    public DateTimeOffset? MovedAt { get; set; }
+    /// <summary>It moved to the home page or to another list, or the customer left it out. Never asked again; its goods keep their history.</summary>
+    public DateOnly? ClosedOn { get; set; }
+
+    /// <summary>Not read in the rounds: closed, or sent to another site.</summary>
+    public bool IsOut(string baseUrl) => ClosedOn is not null || (MovedTo is not null && ShopMoves.OnOtherSite(baseUrl, MovedTo));
 }
 
 /// <summary>A line of "My list": follow it, and tell me when it costs this, when it is a good price, or at any fall.</summary>

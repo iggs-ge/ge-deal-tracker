@@ -30,6 +30,13 @@ internal static class ShopVerdicts
     /// <summary>A second look on a later day shows that a half price is no error.</summary>
     private const int LooksAgainstQuestion = 2;
     private const int FallDays = 30, LimitDays = 21;
+    /// <summary>
+    /// A piece price so many times above or below the middle of its kind may be another thing or a wrong price (docs/PLAN_0.10.md, section 5.2). Not 30 or 50:
+    /// those flagged too many real goods on real data, and a band for the price per unit was dropped for the same reason (docs/TECHNICAL_SHOPS.md, section 28).
+    /// </summary>
+    internal const decimal FarTimes = 100;
+    /// <summary>With fewer things of the kind its middle says too little.</summary>
+    internal const int FewestForFar = 30;
     internal const short RestRank = 5, QuestionRank = 6;
 
     /// <summary>One price for each shop: that of its own site, else the cheapest that another site names. Only current ones that the app did not get typed, and not what the customer called something else.</summary>
@@ -61,7 +68,8 @@ internal static class ShopVerdicts
     /// <param name="offers">All of one product.</param>
     /// <param name="goodPct">So many percent below is a good price.</param>
     /// <param name="middle">Null when the things of the kind cannot be compared by unit.</param>
-    public static Dictionary<long, ShopJudgement> Judge(IReadOnlyList<ShopOffer> offers, DateOnly today, int goodPct, KindMiddle? middle)
+    /// <param name="pieces">The middle price of one piece of the kind. Null: not known.</param>
+    public static Dictionary<long, ShopJudgement> Judge(IReadOnlyList<ShopOffer> offers, DateOnly today, int goodPct, KindMiddle? middle, KindMiddle? pieces = null)
     {
         var main = OnePerShop(offers, o => o.Item, o => o.OwnSite, today);
         var result = new Dictionary<long, ShopJudgement>();
@@ -70,12 +78,12 @@ internal static class ShopVerdicts
         // A price for 1 m² is never compared with one for a box.
         foreach (var unit in offers.Where(o => !result.ContainsKey(o.Item.Id)).GroupBy(o => o.Item.PriceFor))
             JudgeUnit([.. unit], [.. main.Where(o => o.Item.PriceFor == unit.Key)], [.. offers.Select(o => o.Item).Where(i => i.PriceFor == unit.Key && ProbablyStillAsks(i, today))],
-                goodPct, today, middle, result);
+                goodPct, today, middle, pieces, result);
         return result;
     }
 
     private static void JudgeUnit(
-        List<ShopOffer> offers, List<ShopOffer> main, List<ShopItem> asked, int goodPct, DateOnly today, KindMiddle? middle, Dictionary<long, ShopJudgement> result)
+        List<ShopOffer> offers, List<ShopOffer> main, List<ShopItem> asked, int goodPct, DateOnly today, KindMiddle? middle, KindMiddle? pieces, Dictionary<long, ShopJudgement> result)
     {
         var usual = offers.ToDictionary(o => o.Item.Id, o => UsualPrice.Of(o.Periods));
         var questions = new Dictionary<long, ShopFact>();
@@ -83,7 +91,7 @@ internal static class ShopVerdicts
         var items = offers.ConvertAll(o => o.Item);
         var right = items.Where(i => IsRight(i, items)).Select(i => i.Id).ToHashSet();
         foreach (var offer in offers.Where(o => !right.Contains(o.Item.Id)))
-            if (AgainstItself(offer, usual[offer.Item.Id], items, asked) is { } question)
+            if ((FarFromKind(offer.Item, pieces) ?? AgainstItself(offer, usual[offer.Item.Id], items, asked)) is { } question)
                 questions.Add(offer.Item.Id, question);
         main.RemoveAll(o => questions.ContainsKey(o.Item.Id));
         bool MustLook(ShopItem item, ShopItem next) => item.Price < Question * next.Price && !right.Contains(item.Id) && !IsSurelySame(item, next);
@@ -145,7 +153,12 @@ internal static class ShopVerdicts
     private static bool IsSurelySame(ShopItem item, ShopItem next) =>
         ((item.Barcode is not null && item.Barcode == next.Barcode)
             || (ShopIdentity.CodeKey(item.Brand, item.MakerCode) is { } code && code == ShopIdentity.CodeKey(next.Brand, next.MakerCode)))
-        && item.OldPrice is { } old && Math.Abs(old - next.Price) <= Near * next.Price;
+        && ShopQueries.BelievableOld(item.Price, item.OldPrice) is { } old && Math.Abs(old - next.Price) <= Near * next.Price;
+
+    /// <summary>"Far from other laptops (middle price 2,412 ₾)": 883,530 ₾ is no bargain. It stays visible, and is never the cheapest or a reference.</summary>
+    internal static ShopFact? FarFromKind(ShopItem item, KindMiddle? pieces) =>
+        item.PriceFor == PriceFor.Piece && pieces is { Count: >= FewestForFar } p && (item.Price > FarTimes * p.Price || item.Price * FarTimes < p.Price)
+            ? new(ShopFactCode.FarFromKind, p.Price, Count: p.Count) : null;
 
     private static ShopFact? AgainstItself(ShopOffer offer, UsualPrice? usual, List<ShopItem> all, List<ShopItem> asked)
     {
@@ -183,7 +196,7 @@ internal static class ShopVerdicts
         var present = offer.Periods[^1];
         if (usual is not null && !facts.Exists(f => f.Code == ShopFactCode.BelowUsual))
             facts.Add(new(ShopFactCode.Usual, usual.Price, Count: usual.Days));
-        if (usual is null && offer.Periods.Count == 1 && present.Reduced)
+        if (usual is null && offer.Periods.Count == 1 && present.Reduced && !ShopQueries.OldNotBelieved(present.Price, present.OldPrice))
             facts.Add(new(ShopFactCode.AlreadyReduced, Day: UsualPrice.First(present)));
         else if (usual is { IsPresent: true } || verdict == ShopVerdict.TooEarly)
             facts.Add(new(ShopFactCode.SinceDay, Day: UsualPrice.First(present)));
@@ -206,7 +219,7 @@ internal static class ShopVerdicts
     {
         if (Earlier(item, all) is { } earlier && !facts.Exists(f => f.Code == ShopFactCode.CheckEarlier))
             facts.Add(new(ShopFactCode.EarlierOnPricechek, earlier, Below(item.Price, earlier)));
-        if (item.ReadOn != SourceCodes.Pricechek && item.OldPrice is { } old)
+        if (item.ReadOn != SourceCodes.Pricechek && ShopQueries.BelievableOld(item.Price, item.OldPrice) is { } old)
             facts.Add(new(ShopFactCode.ShopSays, old, Below(item.Price, old)));
     }
 

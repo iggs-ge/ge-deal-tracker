@@ -30,7 +30,7 @@ public static class CollectorsRegistration
 
         services.AddSingleton(_ => new SafeAddresses());
         services.AddSingleton<SiteLimiter>();
-        services.AddSingleton(_ => new RawStore(ProjectPaths.RawData));
+        services.AddSingleton(_ => new RawStore(ProjectPaths.RawData, ProjectPaths.FailedPages));
         services.AddSingleton<ISiteConnector, MyAutoConnector>();
         services.AddSingleton<ISiteConnector, MyMarketConnector>();
         services.AddSingleton<ISiteConnector, MyPartsConnector>();
@@ -48,7 +48,9 @@ public static class CollectorsRegistration
         services.AddScoped<ICollectionService, CollectionService>();
         services.AddScoped<ILiveCheckService, LiveCheckService>();
         services.AddScoped<IPageImportService, PageImporter>();
-        services.AddScoped<IShopReader, ShopReader>();
+        services.AddScoped<ShopReader>();
+        services.AddScoped<IShopReader>(services => services.GetRequiredService<ShopReader>());
+        services.AddScoped<IShopUpdateService, ShopUpdates>();
         services.AddScoped<IShopLookService, ShopLooker>();
         services.AddScoped<IShopPageImportService, ShopPageImporter>();
         services.AddScoped<IEvidenceCollector, EvidenceCollector>();

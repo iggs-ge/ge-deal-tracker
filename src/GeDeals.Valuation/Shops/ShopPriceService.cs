@@ -36,8 +36,9 @@ internal sealed class ShopPriceService(AppDbContext db, TimeProvider clock) : IS
         var ids = productIds ?? await db.ShopProducts.Where(p => p.Items.Any()).Select(p => p.Id).ToListAsync(ct);
         var kinds = productIds is null ? null : await db.ShopProducts.Where(p => productIds.Contains(p.Id)).Select(p => p.KindCode).Distinct().ToListAsync(ct);
         var middles = await MiddlesAsync(kinds, today, ct);
+        var pieces = await PiecesAsync(kinds, today, ct);
         var shops = await db.Shops.AsNoTracking().ToDictionaryAsync(s => s.Code, ct);
-        var finds = new FindWriter(db, today);
+        var finds = new FindWriter(db, today, pieces);
 
         foreach (var part in ids.Distinct().Order().Chunk(AtOnce))
         {
@@ -49,15 +50,15 @@ internal sealed class ShopPriceService(AppDbContext db, TimeProvider clock) : IS
             foreach (var product in items.GroupBy(i => i.ProductId))
             {
                 // Sold out from the first look on: there was never a price to buy it for.
-                var offers = product.Where(i => periods[i.Id].Any() && i.Compares && shops[i.ShopCode].Evidence)
+                var offers = product.Where(i => periods[i.Id].Any() && i.Compares && shops[i.ShopCode].Evidence && !i.IsTwin)
                     .Select(i => new ShopOffer(i, shops[i.ShopCode].OwnSourceCode == i.ReadOn, [.. periods[i.Id].OrderBy(p => p.FirstSeenAt).ThenBy(p => p.Id)])).ToList();
-                foreach (var (id, judged) in ShopVerdicts.Judge(offers, today, goodPct, middles.GetValueOrDefault(product.First().Product!.KindCode)))
+                foreach (var (id, judged) in ShopVerdicts.Judge(offers, today, goodPct, middles.GetValueOrDefault(product.First().Product!.KindCode), pieces.GetValueOrDefault(product.First().Product!.KindCode)))
                 {
                     var item = offers.Find(o => o.Item.Id == id)!.Item;
                     (item.Verdict, item.Facts, item.CheckSize, item.Rank, item.RankPct) = (judged.Verdict, judged.Facts, judged.CheckSize, judged.Rank, judged.RankPct);
                 }
                 // Their prices are shown, and nothing is concluded from them.
-                foreach (var item in product.Where(i => !i.Compares || !shops[i.ShopCode].Evidence))
+                foreach (var item in product.Where(i => !i.Compares || !shops[i.ShopCode].Evidence || i.IsTwin))
                     (item.Verdict, item.Facts, item.CheckSize, item.Rank, item.RankPct) = (ShopVerdict.TooEarly, [], false, ShopVerdicts.RestRank, 0);
             }
             await db.SaveChangesAsync(ct);
@@ -86,13 +87,27 @@ internal sealed class ShopPriceService(AppDbContext db, TimeProvider clock) : IS
         await db.Settings.AnyAsync(s => s.FindsVersion != FindWriter.Version || s.FindsVersion == null, ct) && (await db.ShopItems.AnyAsync(ct) || await db.Listings.AnyAsync(ct));
 
     /// <summary>
+    /// The middle price of one piece in each kind, each thing once with its cheapest price (docs/PLAN_0.10.md, section 5.2). Not of "other" and of a kind with
+    /// kinds below it: they hold every kind of thing, so their middle says nothing about one of them.
+    /// </summary>
+    private async Task<Dictionary<string, KindMiddle>> PiecesAsync(List<string>? kinds, DateOnly today, CancellationToken ct)
+    {
+        var prices = await db.ShopItems.Where(ShopQueries.Current(today)).Where(ShopQueries.NoTwin)
+            .Where(i => i.ReadOn != ShopItem.Typed && i.PriceFor == PriceFor.Piece && !i.PriceFrom && i.AskedIn == null && i.Condition == ShopCondition.New && i.Shop!.Evidence
+                && (kinds == null || kinds.Contains(i.Product!.KindCode)))
+            .GroupBy(i => new { i.ProductId, i.Product!.KindCode }).Select(g => new { g.Key.KindCode, Price = g.Min(i => i.Price) }).ToListAsync(ct);
+        return prices.GroupBy(p => p.KindCode).Where(g => g.Count() >= ShopVerdicts.FewestForFar && !ShopKinds.IsRest(g.Key))
+            .ToDictionary(g => g.Key, g => new KindMiddle(MarketMath.Round(MarketMath.Median([.. g.Select(p => p.Price).Order()])), "piece", g.Count()));
+    }
+
+    /// <summary>
     /// For each kind whose things can be compared. Each thing counts once, with its cheapest price. The same brand, size and price at one shop is
     /// one thing too: ten tastes of one yogurt would be the middle of all yogurt.
     /// </summary>
     private async Task<Dictionary<string, KindMiddle>> MiddlesAsync(List<string>? kinds, DateOnly today, CancellationToken ct)
     {
         var compared = ShopKinds.All.Where(k => k is { Unit: not null, Mixed: false } && kinds?.Contains(k.Code) != false).ToDictionary(k => k.Code, k => k.Unit);
-        var prices = await db.ShopItems.Where(ShopQueries.Current(today))
+        var prices = await db.ShopItems.Where(ShopQueries.Current(today)).Where(ShopQueries.NoTwin)
             .Where(i => i.ReadOn != ShopItem.Typed && i.UnitPrice != null && !i.PriceFrom && i.AskedIn == null && i.Condition == ShopCondition.New && i.Shop!.Evidence && compared.Keys.Contains(i.Product!.KindCode))
             .Select(i => new { i.ProductId, i.Product!.KindCode, i.Unit, Price = i.UnitPrice!.Value, i.Brand, i.SizeAmount, i.ShopCode }).ToListAsync(ct);
         return prices.GroupBy(p => (p.ProductId, p.Unit)).Select(g => g.OrderBy(p => p.Price).ThenBy(p => p.ShopCode, StringComparer.Ordinal).First())

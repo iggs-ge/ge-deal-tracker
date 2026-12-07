@@ -8,7 +8,7 @@ namespace GeDeals.Valuation;
 
 internal sealed class AlertService(AppDbContext db, ITelegramSender telegram, AlertDispatcher dispatcher, TimeProvider clock) : IAlertService
 {
-    public bool TelegramConnected => telegram.Configured;
+    public bool TelegramConnected => telegram is not CopyTelegram && telegram.Configured;
 
     public async Task CheckHealthAsync(IReadOnlyList<int> runIds, CancellationToken ct)
     {

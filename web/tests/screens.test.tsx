@@ -1459,3 +1459,14 @@ describe('what the app cannot see', () => {
     }
   })
 })
+
+/** An ad of a site that stopped us, not seen for more than 3 days (docs/PLAN_0.10.md, section 5.3). */
+test('a stale ad says since when it was not seen and why', async () => {
+  renderApp('/listings/18')
+  // Whether it can be a good deal depends on a setting, so the notice promises nothing about it.
+  expect(await screen.findByText(/^Not seen since .+: ss\.ge stopped us\. It may be gone\. It is not counted as seen now\.$/)).toBeTruthy()
+  cleanup()
+  renderApp('/listings/11')
+  expect(await screen.findByText(/^\+5\.9% in one year/)).toBeTruthy()
+  expect(screen.queryByText(/stopped us/)).toBeNull()
+})

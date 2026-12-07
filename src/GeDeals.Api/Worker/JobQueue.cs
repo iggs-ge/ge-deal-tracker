@@ -1,10 +1,11 @@
 namespace GeDeals.Api.Worker;
 
-internal enum JobKind { Rates, LiveCheck, Catalog, Focus, Sweep, Check, Valuation, Recompute, Evaluate, Evidence, Rotation, Expired, Backup, ShopVerdicts, ShopDay, Facts, Niches, Brief }
+internal enum JobKind { Rates, LiveCheck, Catalog, Focus, Sweep, Check, Valuation, Recompute, Evaluate, Evidence, Rotation, Expired, Backup, ShopVerdicts, ShopDay, Facts, Niches, Brief, SourceDays }
 
 /// <summary>
 /// ShopVerdicts judges all prices of shops and writes the table behind all lists again, after a change of the settings. ShopDay only those that change by time alone.
 /// Facts works out kinds and facts of all goods again, after an update of the data files. Niches works out the niches of "Buy to resell" again.
+/// SourceDays writes the data health of the day for every site (docs/PLAN_0.10.md, section 8.5).
 /// </summary>
 /// <param name="TargetId">For Focus, Sweep and Evaluate the focus target, for LiveCheck the check.</param>
 /// <param name="Category">For Valuation (everything) and Recompute (what was read since). Null = all.</param>

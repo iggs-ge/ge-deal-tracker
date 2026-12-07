@@ -352,6 +352,33 @@ public interface IShopReader
     Task<IReadOnlyList<ShopCutDto>> CutAsync(string kindCode, CancellationToken ct);
 }
 
+/// <summary>What to update now.</summary>
+/// <param name="ProductIds">A product: that one. A search: the products of the page of results, in their order. A site: none.</param>
+/// <param name="Name">What the screens call it: the product, the words of the search, the site.</param>
+public sealed record UpdateAsk(UpdateScope Scope, IReadOnlyList<long> ProductIds, string? Find, string? Source, string? Kind, string Name);
+
+/// <summary>
+/// Implemented in GeDeals.Collectors. "Update now" of one product, one search or one site (docs/PLAN_0.10.md, section 7). Calls no site: the lanes of the shops read
+/// the pages, before everything else.
+/// </summary>
+public interface IShopUpdateService
+{
+    /// <summary>What it would read now, how many pages of each site that uses, and what cannot be read now, with the reason.</summary>
+    Task<UpdatePlanDto> EstimateAsync(UpdateAsk ask, CancellationToken ct);
+
+    /// <param name="tomorrow">Wait until 00:00 Tbilisi, and read it then before the round.</param>
+    /// <returns>The update, or why it was not asked.</returns>
+    Task<(UpdateDto? Update, UpdateRefusedDto? Refused)> AskAsync(UpdateAsk ask, bool tomorrow, CancellationToken ct);
+
+    Task<UpdateDto?> GetAsync(int id, CancellationToken ct);
+
+    /// <summary>Those that wait or are read now, the oldest first.</summary>
+    Task<IReadOnlyList<UpdateDto>> ActiveAsync(CancellationToken ct);
+
+    /// <summary>What was read stays. Null: there is no such update.</summary>
+    Task<UpdateDto?> StopAsync(int id, CancellationToken ct);
+}
+
 /// <summary>Why a shop cannot be added. Known: it is read already.</summary>
 public enum LookProblem { Address, Forbidden, Refused, OnlyByHand, SecondHand, Known }
 

@@ -172,4 +172,26 @@ public class NicheSignsTests
         Assert.Equal(["construction-sets|brand=lego"], NicheView.Narrow([wide, Niche("construction-sets|brand=lego", 125)], choices).Select(n => n.Key));
         Assert.Equal(["construction-sets|brand=lego"], NicheView.Narrow([wide, Niche("construction-sets|brand=lego", 100, Sign(NicheSignCode.FewSellers))], choices).Select(n => n.Key));
     }
+
+    // ---- I: cheaper to bring from the USA (docs/PLAN_0.11.md, section 8.3) ----
+
+    [Fact]
+    public void Cheaper_from_the_USA_with_3_of_4_paired_goods()
+    {
+        List<NicheImport> goods = [new(1, true), new(2, true), new(3, true), new(4, false)];
+        var sign = NicheSigns.FromUsa(goods)!;
+        Assert.Equal((NicheSignCode.FromUsa, true, false, 3, 4), (sign.Code, sign.Met, sign.MetCareful, sign.Count, sign.Of));
+        Assert.Equal([1, 2, 3], sign.Goods);
+        // A niche is stored and backed up: it holds no US offer, title or price, and nothing worked out from US prices (section 6.3). The page asks them live.
+        Assert.Equal((null, null, 0), (sign.Amount, sign.Percent, sign.Sources.Count));
+        Assert.Null(NicheSigns.FromUsa([.. goods.Take(2), goods[3]])); // 2 ideas
+        Assert.Null(NicheSigns.FromUsa([.. goods.Take(3), .. Enumerable.Range(10, 13).Select(i => new NicheImport(i, false))])); // 3 of 16 is less than 20%
+        Assert.Null(NicheSigns.FromUsa([]));
+
+        // Strong for Normal and Open, never in Careful, and it never makes a niche alone there.
+        Assert.Contains(NicheSignCode.FromUsa, NicheSigns.Strong);
+        Assert.True(NicheView.Enough([sign], new NicheChoices { Risk = NicheRisk.Open }));
+        Assert.True(NicheView.Enough([sign, Sign(NicheSignCode.FewSellers)], new NicheChoices { Risk = NicheRisk.Normal }));
+        Assert.False(NicheView.Enough([sign, Sign(NicheSignCode.FewSellers)], new NicheChoices { Risk = NicheRisk.Careful }));
+    }
 }

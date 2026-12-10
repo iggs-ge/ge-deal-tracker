@@ -75,6 +75,14 @@ public class CollectingTests : IAsyncLifetime
         await CanReadCarsAsync();
         _app.Queue.ReadsSites = false; // the app was started without reading: nobody would ever do it
         Assert.Equal("readingOff", await ConflictAsync("/live-checks", Input(KeepMode.Follow)));
+        _app.Queue.ReadsSites = true;
+        await using (var db = _app.Db()) // Georgia switched off (docs/PLAN_0.11.md, section 4.2)
+        {
+            var settings = await db.Settings.SingleAsync();
+            settings.Data = settings.Data with { Markets = [MarketCodes.Usa] };
+            await db.SaveChangesAsync();
+        }
+        Assert.Equal("georgiaOff", await ConflictAsync("/live-checks", Input(KeepMode.Follow)));
         Assert.Empty(await _app.GetAsync<LiveCheckDto[]>("/live-checks"));
         Assert.Equal(4, (await _app.GetAsync<FocusTargetDto[]>("/focus-targets")).Length); // and nothing is followed
     }

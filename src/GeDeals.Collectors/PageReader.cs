@@ -1,5 +1,6 @@
 using System.Text.Json.Nodes;
 using GeDeals.Collectors.Http;
+using GeDeals.Core.Abroad;
 using GeDeals.Core.Config;
 using GeDeals.Core.Data;
 using GeDeals.Core.Entities;
@@ -125,8 +126,8 @@ internal sealed class PageReader(
         client.BlockAsync(connector.SourceCode, StopKind.RateLimited, "The page says that the site is limiting requests.", ct);
 
     /// <summary>The sources that may be asked now.</summary>
-    public Task<Dictionary<string, Source>> UsableSourcesAsync(CancellationToken ct) =>
-        db.Sources.AsNoTracking().Where(s => s.Enabled && s.BlockedAt == null).ToDictionaryAsync(s => s.Code, ct);
+    public async Task<Dictionary<string, Source>> UsableSourcesAsync(CancellationToken ct) =>
+        await db.Sources.AsNoTracking().Where(s => s.Enabled && s.BlockedAt == null).InMarketsOn(await SettingsAsync(ct)).ToDictionaryAsync(s => s.Code, ct);
 
     public async Task<AppSettings> SettingsAsync(CancellationToken ct) =>
         (await db.Settings.AsNoTracking().SingleOrDefaultAsync(ct))?.Data ?? new AppSettings();

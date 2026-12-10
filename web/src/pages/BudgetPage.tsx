@@ -3,15 +3,16 @@ import { useState } from 'react'
 import { Link } from 'react-router'
 import { api, ApiError } from '../api/client'
 import { useAction, useBudget, useSaveShopSettings, useShopSettings } from '../api/hooks'
-import type { BudgetDto, BudgetLineDto, BudgetPlansDto, BudgetPlansInputDto, NicheChoices, ResellEvidence, ShopChances } from '../api/types'
+import type { BudgetDto, BudgetLineDto, BudgetPlansDto, BudgetPlansInputDto, BudgetUsaDto, NicheChoices, ResellEvidence, ShopChances } from '../api/types'
 import { ChoicesCard, MONEY, useSaveChoices } from '../components/Choices'
 import { emptyFlip, FlipDialog } from '../components/FlipDialog'
-import { ResellTabs, SecondHandLines, useReasonWords } from '../components/Resell'
+import { ResellFrame, SecondHandLines, useReasonWords } from '../components/Resell'
 import { ShopFacts, SiteTitle } from '../components/shops'
 import { useToast } from '../components/toast'
 import { SelectField, Switch } from '../components/forms'
-import { ActionError, Button, Card, EmptyState, linkClass, Loaded, Notice, Page } from '../components/ui'
+import { ActionError, Button, Card, EmptyState, linkClass, Loaded, Notice } from '../components/ui'
 import { useI18n } from '../i18n'
+import { Idea } from './ImportIdeasPage'
 
 /** "Spend my budget" (docs/PLAN_0.9.md, section 4): one answer for one amount of money. Differences between asked prices, never a forecast. */
 export function BudgetPage() {
@@ -19,18 +20,53 @@ export function BudgetPage() {
   const [without, setWithout] = useState<number[]>([])
   const budget = useBudget(without)
   return (
-    <Page title={t('budget.title')} lead={t('budget.lead')}>
-      <ResellTabs />
+    <ResellFrame lead={t('budget.lead')}>
       <Loaded query={budget}>
         {(data) => (
           <div className="space-y-6">
-            <ChoicesCard choices={data.choices} budget={{ boards: data.boards }} />
+            <Choices data={data} />
             <Mix data={data} onLeaveOut={(id) => setWithout([...without, id])} onBringBack={() => setWithout([])} />
             <Chances />
           </div>
         )}
       </Loaded>
-    </Page>
+    </ResellFrame>
+  )
+}
+
+/**
+ * The answer first: its heading, then the choices as one line, "2,000 ₾ · sell in 60 days · Careful · Change". Change opens the form in place, not as a
+ * dialog. On the first visit the saved defaults answer at once (docs/PLAN_0.12.md, section 6, finding 9).
+ */
+function Choices({ data }: { data: BudgetDto }) {
+  const { t, f } = useI18n()
+  const [open, setOpen] = useState(false)
+  const { choices } = data
+  const parts = [
+    f.price(choices.money),
+    t('budget.sellIn', { n: choices.days }),
+    t(`niche.risk.${choices.risk}`),
+    choices.kinds.length > 0 && t('budget.kindsChosen', { n: choices.kinds.length }),
+    data.usa !== null && choices.includeUsa && t('budget.usa'),
+  ].filter(Boolean)
+  return (
+    <div className="space-y-4">
+      <h3 className="text-lg font-semibold">{t('budget.answer')}</h3>
+      <p className="flex flex-wrap items-center gap-x-2 gap-y-1">
+        <span>{parts.join(' · ')}</span>
+        <span aria-hidden="true" className="text-muted">
+          ·
+        </span>
+        <Button kind="plain" className="-ml-2 max-lg:min-h-11" aria-expanded={open} aria-controls="budget-choices" onClick={() => setOpen(!open)}>
+          {t('budget.change')}
+        </Button>
+      </p>
+      {open && (
+        <div id="budget-choices">
+          <ChoicesCard choices={choices} budget={{ boards: data.boards, usa: data.usa !== null }} />
+        </div>
+      )}
+    </div>
   )
 }
 
@@ -44,11 +80,17 @@ function Mix({ data, onLeaveOut, onBringBack }: { data: BudgetDto; onLeaveOut: (
   const [savedMix, setSavedMix] = useState<string | null>(null)
   const undo = useAction((mix: string) => api.delete(`/resell/budget/plans/${mix}`))
   const save = useAction((input: BudgetPlansInputDto) => api.post<BudgetPlansDto>('/resell/budget/plans', input))
-  const { lines, choices: chosen } = data
+  const { lines: georgian, choices: chosen } = data
+  const usa = data.usa?.lines ?? []
+  // The sum line counts the lines from the USA too.
+  const lines = [...georgian, ...usa]
   const pieces = lines.reduce((a, x) => a + x.pieces, 0)
   const risk = t(`niche.risk.${chosen.risk}`)
 
-  const picks = lines.map((x) => ({ itemId: x.idea.line.price.itemId, pieces: x.pieces, price: x.idea.line.price.price, sell: x.sell }))
+  const picks = [
+    ...georgian.map((x) => ({ itemId: x.idea.line.price.itemId, offerId: null, pieces: x.pieces, price: x.idea.line.price.price, sell: x.sell })),
+    ...usa.map((x) => ({ itemId: 0, offerId: x.idea.offer.id, pieces: x.pieces, price: x.idea.landed.totalGel ?? 0, sell: x.sell })),
+  ]
   const mixKey = JSON.stringify(picks)
 
   function saveAll() {
@@ -82,7 +124,7 @@ function Mix({ data, onLeaveOut, onBringBack }: { data: BudgetDto; onLeaveOut: (
         {!data.costsSet && (
           <p>
             {t('budget.noCosts')}{' '}
-            <Link to="/flips?tab=costs" className={linkClass}>
+            <Link to="/resell/costs" className={linkClass}>
               {t('budget.setCosts')}
             </Link>
           </p>
@@ -100,7 +142,7 @@ function Mix({ data, onLeaveOut, onBringBack }: { data: BudgetDto; onLeaveOut: (
             {t('budget.sum', { lines: lines.length, pieces, tiedUp: f.price(data.tiedUp), left: f.price(data.leftOver), notPlaced: f.price(data.notPlaced) })}
           </p>
           <ul className="space-y-4">
-            {lines.map((x) => (
+            {georgian.map((x) => (
               <li key={x.idea.line.productId}>
                 <Line line={x} onLeaveOut={() => onLeaveOut(x.idea.line.productId)} />
               </li>
@@ -108,6 +150,7 @@ function Mix({ data, onLeaveOut, onBringBack }: { data: BudgetDto; onLeaveOut: (
           </ul>
         </>
       )}
+      {data.usa?.included && <Usa usa={data.usa} onLeaveOut={onLeaveOut} />}
 
       {lines.length > 0 && data.notPlaced > 0 && <NotPlaced data={data} />}
       {lines.length > 0 && data.more.length > 0 && <More data={data} />}
@@ -133,6 +176,65 @@ function Mix({ data, onLeaveOut, onBringBack }: { data: BudgetDto; onLeaveOut: (
       <ActionError error={save.error instanceof ApiError && save.error.status === 409 ? null : save.error} />
       <ActionError error={undo.error ?? choices.error} />
     </div>
+  )
+}
+
+/**
+ * "Include the USA" (docs/PLAN_0.11.md, section 8.2): goods bought in the USA, each line one parcel, and those that would arrive too late. The sums above
+ * count them.
+ */
+function Usa({ usa, onLeaveOut }: { usa: BudgetUsaDto; onLeaveOut: (productId: number) => void }) {
+  const { t, f } = useI18n()
+  return (
+    <section className="space-y-4" aria-label={t('budget.usa.title')}>
+      {(usa.lines.length > 0 || usa.late.length > 0) && <h3 className="text-lg font-semibold">{t('budget.usa.title')}</h3>}
+      {usa.lines.length > 0 && (
+        <ul className="space-y-4">
+          {usa.lines.map((x) => (
+            <li key={x.idea.limit.productId} className="space-y-2">
+              <Idea idea={{ ...x.idea, landed: x.parcel, sellFor: x.sell, sellLessPct: x.sellLessPct, breakEven: x.breakEven, leftOver: x.leftOver, ratio: x.ratio }} pieces={x.pieces} />
+              <p className="text-sm text-muted">
+                {t('budget.usa.at', { source: x.idea.offer.sourceName, pieces: x.pieces })} {t('budget.tiedUp', { day: f.dayMonth(x.sellBy) })}: {f.price(x.tiedUp)}{' '}
+                <button type="button" className={linkClass} onClick={() => onLeaveOut(x.idea.limit.productId)} aria-label={t('budget.leaveOutFor', { name: x.idea.limit.name })}>
+                  {t('budget.leaveOut')}
+                </button>
+              </p>
+            </li>
+          ))}
+        </ul>
+      )}
+      {usa.late.length > 0 && (
+        <ul className="space-y-1 text-sm">
+          {usa.late.map((x) => (
+            <li key={x.productId}>
+              <Link to={`/shops/products/${x.productId}`} className={linkClass}>
+                {x.name}
+              </Link>
+              {': '}
+              {t('budget.usa.late', { day: f.dayMonth(x.arrives), latest: f.dayMonth(x.latest) })}
+            </li>
+          ))}
+        </ul>
+      )}
+      {usa.tooDear.length > 0 && (
+        <ul className="space-y-1 text-sm">
+          {usa.tooDear.map((x) => (
+            <li key={x.productId}>
+              <Link to={`/shops/products/${x.productId}`} className={linkClass}>
+                {x.name}
+              </Link>
+              {': '}
+              {t('budget.usa.tooDear', { cost: f.price(x.onePiece), money: f.price(x.money) })}
+            </li>
+          ))}
+        </ul>
+      )}
+      {usa.rateDay === null ? (
+        <Notice tone="warn">{t('offers.noRate')}</Notice>
+      ) : (
+        <p className="max-w-[75ch] text-sm text-muted">{t('budget.usa.coverage', { compared: f.num(usa.compared), paired: f.num(usa.paired) })}</p>
+      )}
+    </section>
   )
 }
 

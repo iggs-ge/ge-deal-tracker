@@ -161,7 +161,7 @@ export function Combobox({
             return (
               <div key={group.title || g} role="group" aria-labelledby={group.title ? `${groupId}-${g}` : undefined} className={g > 0 ? 'mt-1 border-t border-line pt-1' : ''}>
                 {group.title && (
-                  <div id={`${groupId}-${g}`} role="presentation" className="px-2.5 pt-1.5 pb-0.5 text-[13px] font-medium text-muted">
+                  <div id={`${groupId}-${g}`} role="presentation" className="px-2.5 pt-1.5 pb-0.5 text-caption font-medium text-muted">
                     {group.title}
                   </div>
                 )}
@@ -185,7 +185,7 @@ export function Combobox({
                       className={`flex min-h-11 cursor-pointer items-center justify-between gap-4 rounded-lg px-2.5 py-1.5 text-sm sm:min-h-9 ${i === at ? 'bg-accent text-white' : 'hover:bg-ink/6'}`}
                     >
                       <span className="min-w-0 break-words">{option.text}</span>
-                      {option.note && <span className={`shrink-0 text-right text-[13px] tabular-nums ${i === at ? 'text-white' : 'text-muted'}`}>{option.note}</span>}
+                      {option.note && <span className={`shrink-0 text-right text-caption tabular-nums ${i === at ? 'text-white' : 'text-muted'}`}>{option.note}</span>}
                     </div>
                   )
                 })}

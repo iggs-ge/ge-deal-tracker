@@ -175,7 +175,7 @@ internal sealed class ResellIdeas(ShopSettings settings, DateOnly today)
 
 internal sealed class ResellService(AppDbContext db, TimeProvider clock) : IResellService
 {
-    private const int PageSize = 20, MostToCheck = 100;
+    private const int MostToCheck = 100;
     /// <summary>Amounts of money that a person would choose.</summary>
     internal static readonly decimal[] Steps = [50, 100, 200, 500, 1_000, 2_000, 5_000, 10_000, 20_000, 50_000];
 
@@ -212,7 +212,7 @@ internal sealed class ResellService(AppDbContext db, TimeProvider clock) : IRese
         var toLookAt = rows.Where(r => r.Main.Exists(i => i.ReadOn == SourceCodes.Pricechek && rule.IsWorthALook(i))).SelectMany(r => r.Items).Where(i => i.ReadOn == SourceCodes.Pricechek && i.Url is not null)
             .GroupBy(i => i.ProductId).Select(g => g.Select(i => "p/" + i.Url!.Split("/p/")[^1]).ToList()).ToList();
         var read = (await db.ShopLists.Where(l => l.SourceCode == SourceCodes.Pricechek && l.RoundDoneOn != null && l.Key.StartsWith("p/")).Select(l => l.Key).ToListAsync(ct)).ToHashSet();
-        return new([.. sorted.Skip((query.Page - 1) * PageSize).Take(PageSize)], sorted.Count, query.Page, PageSize,
+        return new([.. sorted.Skip((query.Page - 1) * query.PageSize).Take(query.PageSize)], sorted.Count, query.Page, query.PageSize,
             [.. all.ToCheck.Where(i => Wanted(i) && !(i.Line.Price.Price > query.Money)).Take(MostToCheck)], next, first is { } at ? TbilisiTime.DayOf(at) : null,
             toLookAt.Count(keys => keys.Exists(read.Contains)), toLookAt.Count, null, await db.CostProfiles.AnyAsync(p => p.CostsSet && (p.Category == Categories.General || p.Category == Categories.Electronics), ct));
     }

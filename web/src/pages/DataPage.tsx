@@ -96,7 +96,7 @@ function PlaceRow({ node, nodes, off }: { node: CategoryNodeDto; nodes: Category
     <li className="px-4 py-3 sm:px-5">
       <div className="flex items-start justify-between gap-4">
         <div className="min-w-0 text-sm">
-          <h3 className="text-[15px] font-medium">{node.label}</h3>
+          <h3 className="text-body font-medium">{node.label}</h3>
           <p className="text-muted">{t('count.listings', { n: node.listingCount, count: f.num(node.listingCount) })}</p>
           {node.sites.map((site) => (
             <SiteCoverage key={site.sourceCode} site={site} />
@@ -183,7 +183,7 @@ function Export() {
   )
 }
 
-type SettingKey = Exclude<keyof AppSettings, 'rotationEnabled' | 'backupCopyFolder'>
+type SettingKey = Exclude<keyof AppSettings, 'rotationEnabled' | 'backupCopyFolder' | 'markets' | 'abroadIdeaProducts' | 'approvals' | 'import'>
 
 /** Limits are the ones the API enforces (docs/TECHNICAL.md section 8). */
 const settingGroups: { title: Key; fields: { key: SettingKey; min: number; max: number; pct?: true }[] }[] = [

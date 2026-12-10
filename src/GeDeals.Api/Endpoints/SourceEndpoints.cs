@@ -1,6 +1,7 @@
 using System.Linq.Expressions;
 using System.Text.Json;
 using GeDeals.Api.Worker;
+using GeDeals.Core.Abroad;
 using GeDeals.Core.Catalog;
 using GeDeals.Core.Config;
 using GeDeals.Core.Contracts;
@@ -27,22 +28,31 @@ internal static class SourceEndpoints
 
     public static void MapSources(this RouteGroupBuilder api)
     {
-        api.MapGet("/sources", async (AppDbContext db, IShopReader shops, TimeProvider clock, CancellationToken ct) =>
+        // market: only the sources of one market (docs/PLAN_0.11.md, section 4.5). The bank and the facts are of Georgia's list. Null: all.
+        api.MapGet("/sources", async (AppDbContext db, IShopReader shops, KeyStore keys, TimeProvider clock, string? market, CancellationToken ct) =>
         {
-            var result = await ToDtosAsync(db, await db.Sources.AsNoTracking().OrderBy(s => s.Code).ToListAsync(ct), shops, clock, ct);
-            // In the order of the categories, then the bank and the facts, then the shops.
+            if (market is not null && AbroadCatalog.Market(market) is null)
+                return Results.ValidationProblem(new Dictionary<string, string[]> { ["market"] = ["This market does not exist."] });
+            var result = await ToDtosAsync(db, await db.Sources.AsNoTracking().Where(s => market == null || s.Market == market).OrderBy(s => s.Code).ToListAsync(ct), shops, keys, clock, ct);
+            // In the order of the categories, then the bank and the facts, then the shops, then the sources abroad.
             var order = CategoryCatalog.All.SelectMany(c => c.SourceCodes).Distinct().Concat([SourceCodes.Nbg, SourceCodes.Geostat, SourceCodes.Nhtsa]).Concat(SourceCodes.Shops)
-                .Concat(ShopSites.All.Select(r => r.SourceCode)).ToList();
-            return result.OrderBy(s => order.IndexOf(s.Code) is var index && index < 0 ? int.MaxValue : index).ToList();
+                .Concat(ShopSites.All.Select(r => r.SourceCode)).Concat(AbroadCatalog.Sources.Select(s => s.Code)).ToList();
+            return Results.Ok(result.OrderBy(s => order.IndexOf(s.Code) is var index && index < 0 ? int.MaxValue : index).ToList());
         });
 
-        api.MapPut("/sources/{code}", async (string code, SourceUpdateDto input, AppDbContext db, IShopReader shops, JobQueue queue, TimeProvider clock, CancellationToken ct) =>
+        api.MapPut("/sources/{code}", async (string code, SourceUpdateDto input, AppDbContext db, IShopReader shops, KeyStore keys, JobQueue queue, TimeProvider clock, CancellationToken ct) =>
         {
             var check = new Validation();
             if (await db.Sources.AsNoTracking().SingleOrDefaultAsync(s => s.Code == code, ct) is not { } known)
                 return Results.NotFound();
             var isShop = known.IsShop;
             check.Check(!input.Enabled || known.Enabled || !known.WaitsForRules, "enabled", "Read its rules first, and say what they allow.");
+            // A source abroad: the approval and the key come before the switch (section 4.1).
+            if (AbroadCatalog.Find(code) is { } abroad && input.Enabled && !known.Enabled && !known.WaitsForRules)
+            {
+                check.Check(AbroadCatalog.Approved(code, (await db.Settings.AsNoTracking().SingleAsync(ct)).Data), "enabled", $"Say first that {abroad.Name} approved your access.");
+                check.Check(keys.IsSet(code), "enabled", "Add your key first.");
+            }
             check.Range(input.MinSecondsBetweenRequests, isShop ? FastestPauseOfShops : 3, SlowestPause, "minSecondsBetweenRequests");
             check.Check(input.ReadEveryDays is null or 1 or 2 or 7, "readEveryDays", "Choose every day, every second day or once a week.");
             check.Range(input.DailyPageLimit, 0, 5000, "dailyPageLimit");
@@ -56,11 +66,11 @@ internal static class SourceEndpoints
                 (s.Enabled, s.MinSecondsBetweenRequests, s.DailyPageLimit) = (input.Enabled, input.MinSecondsBetweenRequests, input.DailyPageLimit);
                 if (isShop && input.ReadEveryDays is { } days)
                     s.ReadEveryDays = days;
-            }, db, shops, queue, clock, ct);
+            }, db, shops, keys, queue, clock, ct);
         });
 
         // A robots.txt that is a web page (docs/PLAN_0.10.md, section 4.2). Yes: read as if it had none, with its pause and its pages of the day. No: switched off.
-        api.MapPost("/sources/{code}/no-robots", async (string code, NoRobotsDto input, AppDbContext db, IShopReader shops, JobQueue queue, TimeProvider clock, CancellationToken ct) =>
+        api.MapPost("/sources/{code}/no-robots", async (string code, NoRobotsDto input, AppDbContext db, IShopReader shops, KeyStore keys, JobQueue queue, TimeProvider clock, CancellationToken ct) =>
         {
             if (await db.Sources.AsNoTracking().SingleOrDefaultAsync(s => s.Code == code, ct) is not { } known)
                 return Results.NotFound();
@@ -73,16 +83,16 @@ internal static class SourceEndpoints
                     (s.Trouble, s.TroubleSince, s.RobotsText, s.RobotsReadAt, s.RobotsFailedAt) = (null, null, null, null, null);
                 else
                     s.Enabled = false;
-            }, db, shops, queue, clock, ct);
+            }, db, shops, keys, queue, clock, ct);
         });
 
         // A list that the site sends to another site: it stays out of the round, and the question goes (section 4.5).
-        api.MapPost("/sources/{code}/lists/{list}/leave-out", (string code, string list, AppDbContext db, IShopReader shops, TimeProvider clock, CancellationToken ct) =>
-            MovedAwayAsync(code, list, row => row.ClosedOn = TbilisiTime.Today(clock), db, shops, clock, ct));
+        api.MapPost("/sources/{code}/lists/{list}/leave-out", (string code, string list, AppDbContext db, IShopReader shops, KeyStore keys, TimeProvider clock, CancellationToken ct) =>
+            MovedAwayAsync(code, list, row => row.ClosedOn = TbilisiTime.Today(clock), db, shops, keys, clock, ct));
 
         // Or it is asked again in the next round, and kept out again if the site still sends it away for good.
-        api.MapPost("/sources/{code}/lists/{list}/read-again", (string code, string list, AppDbContext db, IShopReader shops, TimeProvider clock, CancellationToken ct) =>
-            MovedAwayAsync(code, list, row => (row.MovedTo, row.MovedAt) = (null, null), db, shops, clock, ct));
+        api.MapPost("/sources/{code}/lists/{list}/read-again", (string code, string list, AppDbContext db, IShopReader shops, KeyStore keys, TimeProvider clock, CancellationToken ct) =>
+            MovedAwayAsync(code, list, row => (row.MovedTo, row.MovedAt) = (null, null), db, shops, keys, clock, ct));
 
         api.MapPut("/sources", async (SourcesUpdateDto input, AppDbContext db, JobQueue queue, CancellationToken ct) =>
         {
@@ -126,7 +136,7 @@ internal static class SourceEndpoints
             return await LookAsync(db, code, ct);
         });
 
-        api.MapPost("/sources/looks/{code}/save", async (string code, LookSaveDto input, AppDbContext db, IShopReader shops, IShopLookService looks, JobQueue queue, TimeProvider clock, CancellationToken ct) =>
+        api.MapPost("/sources/looks/{code}/save", async (string code, LookSaveDto input, AppDbContext db, IShopReader shops, KeyStore keys, IShopLookService looks, JobQueue queue, TimeProvider clock, CancellationToken ct) =>
         {
             var check = new Validation();
             check.Check(Array.TrueForAll(input.Sells, k => ShopKinds.Find(k) is not null), "sells", "This kind does not exist.");
@@ -138,17 +148,17 @@ internal static class SourceEndpoints
             if (!await looks.SaveAsync(code, input, ct))
                 return Validation.Conflict("notReady", "Its goods were not looked at yet.");
             queue.Wake();
-            return await OneAsync(db, code, shops, clock, ct);
+            return await OneAsync(db, code, shops, keys, clock, ct);
         });
 
-        api.MapPost("/sources/{code}/rules", async (string code, RulesAnswerDto input, AppDbContext db, IShopReader shops, IShopLookService looks, JobQueue queue, TimeProvider clock, CancellationToken ct) =>
+        api.MapPost("/sources/{code}/rules", async (string code, RulesAnswerDto input, AppDbContext db, IShopReader shops, KeyStore keys, IShopLookService looks, JobQueue queue, TimeProvider clock, CancellationToken ct) =>
         {
             if (!await db.Sources.AnyAsync(s => s.Code == code && s.Look == null, ct))
                 return Results.NotFound();
             if (!await looks.AnswerAsync(code, input.Answer, ct))
                 return NothingToAnswer();
             queue.Wake();
-            return await OneAsync(db, code, shops, clock, ct);
+            return await OneAsync(db, code, shops, keys, clock, ct);
         });
 
         api.MapDelete("/sources/{code}", async (string code, IShopLookService looks, CancellationToken ct) => await looks.DeleteAsync(code, ct) switch
@@ -159,16 +169,19 @@ internal static class SourceEndpoints
             _ => Validation.Conflict("kept", "This site stays in the list, so that nobody asks it again by mistake. Switch it off instead."),
         });
 
-        api.MapPost("/sources/{code}/resume", async (string code, AppDbContext db, IShopReader shops, JobQueue queue, TimeProvider clock, CancellationToken ct) =>
+        api.MapPost("/sources/{code}/resume", async (string code, AppDbContext db, IShopReader shops, KeyStore keys, JobQueue queue, TimeProvider clock, CancellationToken ct) =>
             await db.Sources.AnyAsync(s => s.Code == code && s.Look != null, ct) ? Validation.Conflict("kept", "This site refused the look at it, and is not asked again.")
             : await UpdateAsync(code, s =>
             {
                 if (s.BlockedKind == StopKind.RateLimited) // it asked us to slow down
                     s.MinSecondsBetweenRequests = Math.Clamp(2 * s.MinSecondsBetweenRequests, SlowestPause / 10, SlowestPause);
                 (s.BlockedAt, s.BlockedReason, s.BlockedKind, s.RetryAfter) = (null, null, null, null);
+                // A refused key is tried again with the key that is saved (docs/PLAN_0.11.md, section 6.4).
+                if (s.Trouble == SiteTrouble.KeyRefused)
+                    (s.Trouble, s.TroubleSince) = (null, null);
                 // Shops: what their rules say now is read first. All others have nothing here.
                 (s.RobotsText, s.RobotsReadAt, s.RobotsFailedAt) = (null, null, null);
-            }, db, shops, queue, clock, ct));
+            }, db, shops, keys, queue, clock, ct));
 
         api.MapGet("/runs", async (AppDbContext db, string? source, int? focusTargetId, int limit = 50, CancellationToken ct = default) =>
         {
@@ -183,7 +196,7 @@ internal static class SourceEndpoints
     }
 
     private static async Task<IResult> UpdateAsync(
-        string code, Action<Source> change, AppDbContext db, IShopReader shops, JobQueue queue, TimeProvider clock, CancellationToken ct)
+        string code, Action<Source> change, AppDbContext db, IShopReader shops, KeyStore keys, JobQueue queue, TimeProvider clock, CancellationToken ct)
     {
         if (await db.Sources.SingleOrDefaultAsync(s => s.Code == code, ct) is not { } source)
             return Results.NotFound();
@@ -198,12 +211,12 @@ internal static class SourceEndpoints
                 queue.Add(new Job(JobKind.Catalog));
         }
         queue.Wake();
-        return await OneAsync(db, code, shops, clock, ct);
+        return await OneAsync(db, code, shops, keys, clock, ct);
     }
 
     /// <summary>The answer to a list that the site sends to another site.</summary>
     private static async Task<IResult> MovedAwayAsync(
-        string code, string list, Action<ShopListState> change, AppDbContext db, IShopReader shops, TimeProvider clock, CancellationToken ct)
+        string code, string list, Action<ShopListState> change, AppDbContext db, IShopReader shops, KeyStore keys, TimeProvider clock, CancellationToken ct)
     {
         if (await db.Sources.AsNoTracking().SingleOrDefaultAsync(s => s.Code == code, ct) is not { } source)
             return Results.NotFound();
@@ -213,7 +226,7 @@ internal static class SourceEndpoints
             return Validation.Conflict("notMoved", "This list does not send us to another site.");
         change(row);
         await db.SaveChangesAsync(ct);
-        return await OneAsync(db, code, shops, clock, ct);
+        return await OneAsync(db, code, shops, keys, clock, ct);
     }
 
     private static IResult NothingToAnswer() => Validation.Conflict("answered", "There is nothing to answer here, or the answer was no.");
@@ -224,8 +237,8 @@ internal static class SourceEndpoints
                 look.System, look.Goods, look.Pages, look.Preview))
             : Results.NotFound();
 
-    private static async Task<IResult> OneAsync(AppDbContext db, string code, IShopReader shops, TimeProvider clock, CancellationToken ct) =>
-        Results.Ok((await ToDtosAsync(db, await db.Sources.AsNoTracking().Where(s => s.Code == code).ToListAsync(ct), shops, clock, ct)).Single());
+    private static async Task<IResult> OneAsync(AppDbContext db, string code, IShopReader shops, KeyStore keys, TimeProvider clock, CancellationToken ct) =>
+        Results.Ok((await ToDtosAsync(db, await db.Sources.AsNoTracking().Where(s => s.Code == code).ToListAsync(ct), shops, keys, clock, ct)).Single());
 
     /// <summary>What counts as fresh in the data health (docs/PLAN_0.10.md, section 8.2).</summary>
     public static readonly TimeSpan SeenRecently = TimeSpan.FromDays(2);
@@ -234,25 +247,54 @@ internal static class SourceEndpoints
     public static decimal? Pct(int part, int whole) => whole > 0 ? Math.Round(100m * part / whole, 1) : null;
 
     /// <param name="moved">A list of it goes to another site. It is no trouble of the site, so a trouble of its pages comes first, and the list stays in <see cref="SourceDto.Moved"/>.</param>
-    private static SiteTrouble? NeedsYou(Source source, DateOnly today, bool moved) =>
+    internal static SiteTrouble? NeedsYou(Source source, DateOnly today, bool moved) =>
         source.WaitsForRules ? source.RulesAnswer is null && source.Look is null or { Step: LookStep.Rules } ? SiteTrouble.ReadRules : null
         : !source.Enabled ? null
-        : source.BlockedAt is not null ? SiteTrouble.Stopped
+        : source.BlockedAt is not null ? source.Trouble == SiteTrouble.KeyRefused ? SiteTrouble.KeyRefused : SiteTrouble.Stopped
         // A day without an answer is nothing. After two weeks it is probably closed.
         : (source.Trouble == SiteTrouble.NoAnswer && source.TroubleSince > today.AddDays(-Source.ClosedAfterDays) ? null : source.Trouble) ?? (moved ? SiteTrouble.Moved : null);
 
+    /// <summary>New sites that wait for the owner to read their rules or their robots page: nothing is broken (docs/PLAN_0.12.md, section 5.1).</summary>
+    internal static bool IsToDecide(SiteTrouble trouble) => trouble is SiteTrouble.ReadRules or SiteTrouble.NoRobots;
+
+    /// <summary>
+    /// What each site of a market needs, with the rule of the page Sites, and the day its trouble began: the day it was stopped, the day a list moved to
+    /// another site, else the day of its trouble. Two small questions, not <see cref="ToDtosAsync"/>, which counts all goods.
+    /// </summary>
+    internal static async Task<List<(string Code, SiteTrouble Trouble, DateOnly? Since, bool Moved)>> TroublesAsync(AppDbContext db, string market, DateOnly today, CancellationToken ct)
+    {
+        var sources = await db.Sources.AsNoTracking().Where(s => s.Market == market).ToListAsync(ct);
+        var codes = sources.ConvertAll(s => s.Code);
+        var lists = (await db.ShopLists.AsNoTracking().Where(l => codes.Contains(l.SourceCode) && l.MovedTo != null && l.ClosedOn == null).ToListAsync(ct)).ToLookup(l => l.SourceCode);
+        var result = new List<(string, SiteTrouble, DateOnly?, bool)>();
+        foreach (var source in sources)
+        {
+            var moved = lists[source.Code].Where(l => ShopMoves.OnOtherSite(source.BaseUrl, l.MovedTo!)).ToList();
+            if (NeedsYou(source, today, moved.Count > 0) is not { } trouble)
+                continue;
+            result.Add((source.Code, trouble, trouble switch
+            {
+                SiteTrouble.Stopped or SiteTrouble.KeyRefused when source.BlockedAt is { } at => TbilisiTime.DayOf(at),
+                SiteTrouble.Moved when source.Trouble != SiteTrouble.Moved => moved.Max(l => l.MovedAt) is { } at ? TbilisiTime.DayOf(at) : null,
+                _ => source.TroubleSince,
+            }, moved.Count > 0));
+        }
+        return result;
+    }
+
     /// <summary>A few questions for all of them together: there are nearly 200 sites.</summary>
-    internal static async Task<List<SourceDto>> ToDtosAsync(AppDbContext db, List<Source> sources, IShopReader shops, TimeProvider clock, CancellationToken ct)
+    internal static async Task<List<SourceDto>> ToDtosAsync(AppDbContext db, List<Source> sources, IShopReader shops, KeyStore keys, TimeProvider clock, CancellationToken ct)
     {
         var codes = sources.ConvertAll(s => s.Code);
         var today = TbilisiTime.Today(clock);
         var fresh = clock.GetUtcNow() - SeenRecently;
         var (health, rounds) = (await db.SourceHealthAsync(clock.GetUtcNow(), ct), await shops.RoundsAsync(ct));
+        var settings = (await db.Settings.AsNoTracking().SingleAsync(ct)).Data;
         var runs = db.CollectionRuns.Where(r => codes.Contains(r.SourceCode) && r.Kind != RunKind.Import);
         var last = await runs.GroupBy(r => r.SourceCode).Select(g => g.Max(r => r.Id)).ToListAsync(ct);
         var lastRuns = await db.CollectionRuns.Where(r => last.Contains(r.Id)).Select(ToDto).ToDictionaryAsync(r => r.SourceCode, ct);
         var successes = await runs.Where(r => r.Status == RunStatus.Ok).GroupBy(r => r.SourceCode).Select(g => new { g.Key, At = g.Max(r => r.FinishedAt) }).ToDictionaryAsync(x => x.Key, x => x.At, ct);
-        var pages = await db.SourceUsage.Where(u => u.Day == today && u.Kind != RunKind.Robots).GroupBy(u => u.SourceCode).Select(g => new { g.Key, Pages = g.Sum(u => u.Pages) }).ToDictionaryAsync(x => x.Key, x => x.Pages, ct);
+        var pages = await db.SourceUsage.Where(u => u.Day == today && u.Kind != RunKind.Robots && u.Kind != RunKind.ApiToken).GroupBy(u => u.SourceCode).Select(g => new { g.Key, Pages = g.Sum(u => u.Pages) }).ToDictionaryAsync(x => x.Key, x => x.Pages, ct);
         var listings = await db.Listings.GroupBy(l => l.SourceCode).Select(g => new { g.Key, Count = g.Count(), SavedAt = g.Max(l => l.SavedAt) }).ToDictionaryAsync(x => x.Key, ct);
         var goods = (await db.ShopItems.Where(i => codes.Contains(i.ReadOn)).GroupBy(i => new { i.ReadOn, i.KindCode })
             .Select(g => new
@@ -279,13 +321,20 @@ internal static class SourceEndpoints
                 DailyPages.Quota(source.Code, source.DailyPageLimit, RunKind.Focus),
                 health[source.Code].Health, listings.GetValueOrDefault(source.Code)?.Count ?? 0, lastRuns.GetValueOrDefault(source.Code),
                 successes.GetValueOrDefault(source.Code), listings.GetValueOrDefault(source.Code)?.SavedAt, health[source.Code].Errors,
-                isShop ? SourceGroup.Shop : CategoryCatalog.All.Any(c => c.SourceCodes.Contains(source.Code)) ? SourceGroup.SecondHand : SourceGroup.Other,
+                isShop ? SourceGroup.Shop : CategoryCatalog.All.Any(c => c.SourceCodes.Contains(source.Code)) ? SourceGroup.SecondHand : AbroadCatalog.Find(source.Code) is not null ? SourceGroup.Abroad : SourceGroup.Other,
                 source.ReadEveryDays, all, notRecognised,
                 round?.Days, round?.DoneOn, round?.CutLists ?? 0,
                 source.Reader, source.ReaderRow is not null, row?.Sells ?? [], source.SiteGoods, here, round?.NextOn, needsYou, source.TermsUrl, source.FirstForMe, row?.Group, source.OffBecause,
                 needsYou == source.Trouble ? source.TroubleSince : null, moved, kinds.Select(k => (DateOnly?)k.Seen).Max(),
                 Pct(kinds.Sum(k => k.Fresh), here), Pct(kinds.Sum(k => k.Unknown), here), Pct(notRecognised, all), change?.New, change?.Gone,
-                trusted, trusted ? Pct(here, source.SiteGoods!.Value) : null);
+                trusted, trusted ? Pct(here, source.SiteGoods!.Value) : null,
+                source.Market, AbroadCatalog.Find(source.Code) is { } abroad ? AbroadOf(abroad, source, settings, keys, pages.GetValueOrDefault(source.Code)) : null);
         });
     }
+
+    /// <summary>What a card of a source abroad shows: its access, approval, key and steps (docs/PLAN_0.11.md, section 4.1). Never the key.</summary>
+    private static AbroadSourceDto AbroadOf(AbroadSourceInfo info, Source source, AppSettings settings, KeyStore keys, int callsToday) => new(
+        info.Access, info.Says, info.NeedsApproval, info.NeedsApproval ? settings.Approvals.GetValueOrDefault(info.Code) ?? new SourceApproval(ApprovalState.NotApplied) : null,
+        AbroadCatalog.KeyState(source, settings, keys.IsSet(info.Code)), [.. info.KeyFields.Select(f => new KeyFieldDto(f.Name, f.Label))], info.Quota, info.Limits, info.HowTo,
+        [.. info.Links.Select(l => new SourceLinkDto(l.Label, l.Url))], info.ReadEveryHours, info.ShownHours, info.KeptHours, callsToday);
 }

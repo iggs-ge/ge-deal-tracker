@@ -2,6 +2,7 @@ import type { Key, Params } from '../i18n/dictionary'
 import { romanize } from './latin'
 
 const MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec']
+const WEEKDAYS = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat']
 const LONG_MONTHS = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December']
 
 const tbilisiParts = new Intl.DateTimeFormat('en-GB', {
@@ -78,6 +79,8 @@ export function createFormat(t: (key: Key, params?: Params) => string) {
     signedGel: (value: number) => signed(value, gel(value)),
     pct: (value: number, maxDigits = 1) => `${num(value, maxDigits)}%`,
     signedPct: (value: number) => signed(value, `${num(value, 1)}%`),
+    /** A change in percent with its sign: whole percents, one decimal only under 1% (DESIGN.md, Wording). */
+    changePct: (value: number) => signed(value, `${num(value, Math.abs(value) < 1 ? 1 : 0)}%`),
     /** A timestamp as a Tbilisi date. */
     date,
     dateTime: (value: string | number) => `${date(value)}, ${inTbilisi(new Date(value)).time}`,
@@ -90,6 +93,16 @@ export function createFormat(t: (key: Key, params?: Params) => string) {
     dayMonth(value: string) {
       const [, month, day] = value.split('-').map(Number)
       return `${day} ${LONG_MONTHS[month - 1]}`
+    },
+    /** A YYYY-MM-DD day, short: "8 Dec". */
+    dayShort(value: string) {
+      const [, month, day] = value.split('-').map(Number)
+      return `${day} ${MONTHS[month - 1]}`
+    },
+    /** A YYYY-MM-DD day with its weekday: "Tue 8 Dec". */
+    weekDay(value: string) {
+      const [year, month, day] = value.split('-').map(Number)
+      return `${WEEKDAYS[new Date(Date.UTC(year, month - 1, day)).getUTCDay()]} ${day} ${MONTHS[month - 1]}`
     },
     /** 1 is January. */
     month: (month: number) => LONG_MONTHS[month - 1],

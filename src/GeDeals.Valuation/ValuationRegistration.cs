@@ -26,6 +26,7 @@ public static class ValuationRegistration
         services.AddScoped<IResellService, ResellService>();
         services.AddScoped<INicheService, NicheService>();
         services.AddScoped<IBudgetService, BudgetService>();
+        services.AddScoped<IImportService, Abroad.ImportService>();
         services.AddScoped<IChanceService, ChanceService>();
         services.AddScoped<IFlipService, FlipService>();
         services.AddScoped<IBriefService, BriefService>();

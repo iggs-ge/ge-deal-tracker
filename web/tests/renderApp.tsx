@@ -4,8 +4,11 @@ import { MemoryRouter } from 'react-router'
 import { vi } from 'vitest'
 import { createMock, type Scenario } from '../dev/mock'
 import { createQueryClient } from '../src/api/queryClient'
-import { App } from '../src/App'
+import { App, preloadPages } from '../src/App'
 import { ToastProvider } from '../src/components/toast'
+
+// Every page is there before the first test begins, so no test waits for a lazy page to load.
+await preloadPages()
 
 export interface Call {
   method: string
@@ -14,16 +17,18 @@ export interface Call {
 }
 
 /** They are sent with a body, but only ask something. */
-const QUESTIONS = /\/(products\/view|shops\/updates\/estimate|shops\/targets\/preview|resell\/calculate|live-checks\/estimate|listings\/\d+\/plan)$/
+const QUESTIONS = /\/(products\/view|shops\/updates\/estimate|shops\/targets\/preview|resell\/calculate|import\/landed|live-checks\/estimate|listings\/\d+\/plan)$/
 
 /**
  * The real app at an address, with the mock behind fetch. Returns the calls that changed something.
- * "adapt" changes an answer of the mock before the app gets it. "client" can read an answer again at once, without waiting for its time.
+ * "adapt" changes an answer of the mock before the app gets it. "hold" names addresses that never answer. "client" can read an answer again at once, without
+ * waiting for its time.
  */
-export function renderApp(path: string, scenario: Scenario = 'full', adapt: (url: string, answer: unknown) => void = () => {}) {
+export function renderApp(path: string, scenario: Scenario = 'full', adapt: (url: string, answer: unknown) => void = () => {}, hold: (url: string) => boolean = () => false) {
   const mock = createMock(scenario)
   const changes: Call[] = []
   vi.stubGlobal('fetch', async (url: string, init: RequestInit = {}) => {
+    if (hold(url)) return new Promise<Response>(() => {})
     const method = init.method ?? 'GET'
     const body = init.body ? JSON.parse(init.body as string) : undefined
     if (method !== 'GET' && !QUESTIONS.test(url)) changes.push({ method, url, body })

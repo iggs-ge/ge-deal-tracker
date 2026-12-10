@@ -5,7 +5,7 @@ import type { CategoryNodeDto, LiveCheckDto } from '../api/types'
 import { Discovery } from '../components/Discovery'
 import { isRefused, SAVE_SITES, SaveLink, useDomain } from '../components/domain'
 import { SearchForm } from '../components/SearchForm'
-import { firstPath, Hit, SecondHandResults } from '../components/SecondHandSearch'
+import { checkWordsPath, firstPath, Hit, SecondHandResults } from '../components/SecondHandSearch'
 import { Tile, withListingsFirst } from '../components/Tiles'
 import { Button, ButtonLink, linkClass, Loaded, Page, RowList, Section } from '../components/ui'
 import { useI18n } from '../i18n'
@@ -22,9 +22,9 @@ export function SecondHandPage() {
       title={t('nav.secondHand')}
       actions={
         <>
-          <ButtonLink to="/check">{t('nav.check')}</ButtonLink>
+          <ButtonLink to={checkWordsPath(q)}>{t('nav.check')}</ButtonLink>
           <ButtonLink to="/market">{t('nav.market')}</ButtonLink>
-          <ButtonLink to="/flips">{t('nav.flips')}</ButtonLink>
+          <ButtonLink to="/resell/purchases">{t('nav.flips')}</ButtonLink>
         </>
       }
     >

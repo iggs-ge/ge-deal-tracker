@@ -1,5 +1,5 @@
-import { useState } from 'react'
-import { Link } from 'react-router'
+import { useEffect, useState } from 'react'
+import { Link, useLocation } from 'react-router'
 import { api } from '../api/client'
 import { useAction, useCostProfiles, useFlips } from '../api/hooks'
 import type { CostItem, CostProfileDto, CostProfileInputDto, FlipAccuracyDto, FlipDto, FlipReasonDto, FlipsDto } from '../api/types'
@@ -8,22 +8,20 @@ import { Meta, useDomain } from '../components/domain'
 import { BuyDialog, CostNameField, emptyFlip, FlipDialog, SaleDialog } from '../components/FlipDialog'
 import { NumberField, RemoveButton, SelectField } from '../components/forms'
 import { Icon } from '../components/icons'
-import { ResellTabs, SecondHandLines, ShopUsedLine, useReasonWords } from '../components/Resell'
+import { ResellFrame, SecondHandLines, ShopUsedLine, useReasonWords } from '../components/Resell'
 import { useToast } from '../components/toast'
-import { ActionError, Button, ButtonLink, Card, ConfirmDialog, EmptyState, linkClass, Loaded, Notice, Page, RowList, Section, Stat, Tag } from '../components/ui'
+import { ActionError, Button, ButtonLink, Card, ConfirmDialog, EmptyState, linkClass, Loaded, Notice, RowList, Section, StatTile, Tag } from '../components/ui'
 import { useI18n } from '../i18n'
 import { daysSince } from '../lib/shops'
 import { useFilterParams } from '../lib/useParams'
 
 export function FlipsPage() {
   const { t } = useI18n()
-  const { get } = useFilterParams()
   const [adding, setAdding] = useState(false)
-  const tab = get('tab') === 'costs' ? 'costs' : 'flips'
+  const tab = useLocation().pathname === '/resell/costs' ? 'costs' : 'flips'
 
   return (
-    <Page
-      title={t(tab === 'costs' ? 'flips.tabCosts' : 'resell.plans')}
+    <ResellFrame
       lead={tab === 'flips' && t('flips.lead')}
       actions={
         tab === 'flips' && (
@@ -33,10 +31,9 @@ export function FlipsPage() {
         )
       }
     >
-      <ResellTabs />
       {tab === 'costs' ? <CostProfiles /> : <Flips onAdd={() => setAdding(true)} />}
       {adding && <FlipDialog initial={emptyFlip('general')} onClose={() => setAdding(false)} />}
-    </Page>
+    </ResellFrame>
   )
 }
 
@@ -72,6 +69,13 @@ function Flips({ onAdd }: { onAdd: () => void }) {
 
 function FlipList({ data }: { data: FlipsDto }) {
   const { t, f } = useI18n()
+  const { hash } = useLocation()
+  // A link to one purchase (`#flip-3`, from Home, the brief and the messages) opens the list at it, with the focus there for the keyboard.
+  useEffect(() => {
+    const row = /^#flip-\d+$/.test(hash) ? document.getElementById(hash.slice(1)) : null
+    row?.scrollIntoView({ block: 'start' })
+    row?.focus({ preventScroll: true })
+  }, [hash])
   const { items, summary } = data
   const plans = items.filter((x) => x.planned)
   // A part of a purchase can be sold: then the purchases that are sold say too little.
@@ -91,17 +95,22 @@ function FlipList({ data }: { data: FlipsDto }) {
   ]
   return (
     <div className="space-y-10">
-      <Card className="p-5 sm:p-7">
-        <dl className="grid grid-cols-[repeat(auto-fill,minmax(min(9rem,100%),1fr))] gap-x-8 gap-y-5 lg:grid-cols-4">
-          <Stat
-            label={t('flips.realProfit')}
-            value={!items.some((x) => x.realProfitGel !== null) ? '–' : f.signedPrice(summary.realProfitGel)}
-            note={bought.some((x) => x.piecesLeft > 0 && x.piecesLeft < x.pieces) ? t('flips.soldPieces', { n: soldPieces, total: pieces }) : t('flips.soldCount', { n: summary.soldCount })}
+      {/* One KPI row: tied up, plans, sold, result; the whole of it on My money (docs/PLAN_0.12.md, section 6, finding 3). Plans are in no sum. */}
+      <div className="space-y-2">
+        <div className="grid grid-cols-2 gap-3 lg:grid-cols-4">
+          <StatTile label={t('flips.invested')} value={f.gel(summary.investedOpenGel)} change={t('flips.openCount', { n: summary.openCount })} />
+          <StatTile label={t('flips.planned')} value={f.gel(plans.reduce((sum, x) => sum + x.buyPriceGel, 0))} change={t('flips.plansCount', { n: plans.length })} />
+          <StatTile
+            label={t('flips.soldTile')}
+            value={bought.some((x) => x.piecesLeft > 0 && x.piecesLeft < x.pieces) ? t('flips.soldPieces', { n: soldPieces, total: pieces }) : t('flips.soldCount', { n: summary.soldCount })}
+            change={summary.averageDaysHeld === null ? undefined : t('flips.averageIn', { days: t('time.day', { n: Math.round(summary.averageDaysHeld) }) })}
           />
-          <Stat label={t('flips.invested')} value={f.gel(summary.investedOpenGel)} note={t('flips.openCount', { n: summary.openCount })} />
-          <Stat label={t('flips.averageDays')} value={summary.averageDaysHeld === null ? '–' : t('time.day', { n: Math.round(summary.averageDaysHeld) })} />
-        </dl>
-      </Card>
+          <StatTile label={t('flips.realProfit')} value={!items.some((x) => x.realProfitGel !== null) ? '–' : f.signedPrice(summary.realProfitGel)} />
+        </div>
+        <Link to="/dashboards/money" className={`inline-flex min-h-6 items-center text-sm ${linkClass}`}>
+          {t('flips.myMoney')}
+        </Link>
+      </div>
 
       {summary.accuracy.length > 0 && (
         <Section title={t('accuracy.title')} hint={t('accuracy.hint')}>
@@ -174,7 +183,7 @@ function Accuracy({ accuracy: a }: { accuracy: FlipAccuracyDto }) {
             </button>
           )}
           {profile && !profile.costsSet && (
-            <Link to={`/flips?tab=costs&category=${a.category}`} className={linkClass}>
+            <Link to={`/resell/costs?category=${a.category}`} className={linkClass}>
               {t('costs.enter')}
             </Link>
           )}
@@ -201,7 +210,7 @@ function FlipRow({ flip }: { flip: FlipDto }) {
   const close = () => setDialog(null)
 
   return (
-    <li id={`flip-${flip.id}`} className="grid gap-x-8 gap-y-3 px-4 py-4 sm:grid-cols-[minmax(0,1fr)_15rem] sm:px-5">
+    <li id={`flip-${flip.id}`} tabIndex={-1} className="grid focus-visible:-outline-offset-4 gap-x-8 gap-y-3 px-4 py-4 sm:grid-cols-[minmax(0,1fr)_15rem] sm:px-5">
       <div className="min-w-0 space-y-1">
         <h3 className="font-semibold break-words">{to === null ? flip.title : <Link to={to} className="hover:text-link">{flip.title}</Link>}</h3>
         <Meta

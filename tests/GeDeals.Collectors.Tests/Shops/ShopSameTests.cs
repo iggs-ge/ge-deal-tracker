@@ -284,4 +284,65 @@ public class ShopSameTests(TestDatabase database) : ShopDatabaseTest(database)
         Assert.Equal((SameReason.Model, "Sony PlayStation 5 Slim Digital"), (pair.Reason, pair.Model));
         Assert.Equal([await ProductOfAsync("t1"), await ProductOfAsync("g1")], new[] { pair.A.Id, pair.B.Id }.Order());
     }
+
+    /// <summary>"Look in the USA" goes with the product, and so do the weight and box the owner chose (docs/PLAN_0.11.md, section 10).</summary>
+    [Fact]
+    public async Task Joined_products_keep_their_searches_abroad()
+    {
+        await ReadIphonesAsync();
+        var (older, newer) = (await ProductOfAsync("s1"), await ProductOfAsync("g1"));
+        (older, newer) = (Math.Min(older, newer), Math.Max(older, newer));
+        await using (var db = Db())
+        {
+            var at = DateTimeOffset.UtcNow;
+            if (!await db.Sources.AnyAsync(s => s.Code == "bestbuy"))
+                db.Add(new Source { Code = "bestbuy", Name = "Best Buy", BaseUrl = "https://api.bestbuy.com", ConnectorLevel = 1, Market = MarketCodes.Usa });
+            db.AddRange(
+                new AbroadSearch { Market = MarketCodes.Usa, ProductId = older, MadeBy = SearchMadeBy.Ideas, CreatedAt = at },
+                new AbroadSearch { Market = MarketCodes.Usa, ProductId = newer, MadeBy = SearchMadeBy.Product, WeightKg = 0.4m, BoxCm = [20, 12, 6],
+                    Conditions = ["New", "Used"], MaxUsd = 250, Paused = true, CreatedAt = at },
+                new AbroadSearch { Market = MarketCodes.Usa, ProductId = newer, SourceCode = "bestbuy", MadeBy = SearchMadeBy.Product, CreatedAt = at });
+            await db.SaveChangesAsync();
+        }
+        Assert.Equal(older, await JoinAsync(older, newer));
+        await using (var db = Db())
+        {
+            var searches = await db.AbroadSearches.OrderBy(s => s.Id).ToListAsync();
+            Assert.All(searches, s => Assert.Equal(older, s.ProductId));
+            Assert.Equal([null, "bestbuy"], searches.Select(s => s.SourceCode));
+            Assert.Equal(0.4m, searches[0].WeightKg);
+            Assert.Equal([20, 12, 6], searches[0].BoxCm!);
+            // The owner's own line wins over one of the ideas, with what he chose: it stays when the product is no idea any more.
+            Assert.Equal((SearchMadeBy.Product, 250m, true), (searches[0].MadeBy, searches[0].MaxUsd, searches[0].Paused));
+            Assert.Equal(["New", "Used"], searches[0].Conditions);
+        }
+    }
+
+    /// <summary>The answers of "Same in the USA?" go with the product too; one of the product that stays wins (docs/PLAN_0.11.md, section 10).</summary>
+    [Fact]
+    public async Task Joined_products_keep_their_answers_about_the_USA()
+    {
+        await ReadIphonesAsync();
+        var (older, newer) = (await ProductOfAsync("s1"), await ProductOfAsync("g1"));
+        (older, newer) = (Math.Min(older, newer), Math.Max(older, newer));
+        var at = new DateTimeOffset(2026, 12, 8, 10, 0, 0, TimeSpan.Zero);
+        await using (var db = Db())
+        {
+            db.AddRange(
+                new MarketPair { ProductId = older, UsKey = "gtin:0194253401234", Answer = PairAnswer.NotSame, SaidAt = at },
+                new MarketPair { ProductId = newer, UsKey = "gtin:0194253401234", Answer = PairAnswer.Same, SaidAt = at },
+                new MarketPair { ProductId = newer, UsKey = "device:apple|phones|15|memory=128", Answer = PairAnswer.Same, SaidAt = at, Reason = "Model" },
+                new MarketPair { ProductId = newer, UsKey = "ebay-epid:9", Answer = PairAnswer.NotSame, SaidAt = at, SkipUntil = new DateOnly(2026, 12, 15) });
+            await db.SaveChangesAsync();
+        }
+        Assert.Equal(older, await JoinAsync(older, newer));
+        await using (var db = Db())
+        {
+            var pairs = await db.MarketPairs.OrderBy(p => p.UsKey).ToListAsync();
+            Assert.All(pairs, p => Assert.Equal(older, p.ProductId));
+            Assert.Equal(
+                [("device:apple|phones|15|memory=128", PairAnswer.Same, (DateOnly?)null, "Model"), ("ebay-epid:9", PairAnswer.NotSame, new DateOnly(2026, 12, 15), null), ("gtin:0194253401234", PairAnswer.NotSame, null, null)],
+                pairs.Select(p => (p.UsKey, p.Answer, p.SkipUntil, p.Reason)));
+        }
+    }
 }

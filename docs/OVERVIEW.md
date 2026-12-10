@@ -1,6 +1,6 @@
 # Overview
 
-State of 2026-12-07. Four minutes to read.
+State of 2026-12-09. Four minutes to read.
 
 ## What it is
 
@@ -8,8 +8,10 @@ A personal web app for one person who buys things in Georgia to use or to resell
 
 - **Shops**: new goods, from milk and cola to jackets, TVs and everything for New Year. Where is it cheapest now, and is the discount real?
 - **Second-hand**: property, cars, phones, parts, other goods. What is worth buying, and the most to pay?
+- **The USA** (0.11): US offers through the official APIs of eBay and Best Buy, with the owner's own keys, each also as a **landed price in lari in Tbilisi**. Is it cheaper to bring it than to buy it here?
+- **Dashboards** (0.12, in the working folder, not running yet): see prices move. The price of a product over time across shops, the biggest drops and rises of the market, a weekly index per kind, my money, data health, USA vs Georgia.
 
-Both keep the price history.
+Shops and second-hand keep the price history. US prices are short copies: their licences allow no history.
 
 ## What is done
 
@@ -19,12 +21,38 @@ Both keep the price history.
 | 0.6 | "Save this page", a Chrome extension for sites that refuse the app. All in English | Not committed, replaced by 0.7 |
 | 0.7 | Shops | Not committed, ran from 2026-12-04 to 2026-12-05 |
 | 0.8 | Buy now and sell later, track anything, help with typing, 252 more shop sites, finding with filters, niches | Not committed, ran from 2026-12-05 to 2026-12-06 |
-| **0.9** | Spend my budget, second-hand price, hold or sell, new chances, money brief | Not committed, **running since 2026-12-06** |
-| **0.10** | Data gathering in Georgia: broken sites back, wrong data put right, the product before its accessories, update now, data health, same product in several shops | **Running** since 2026-12-07 ([HANDOFF](HANDOFF.md#upgrade-to-010)) |
+| 0.9 | Spend my budget, second-hand price, hold or sell, new chances, money brief | Committed (e56e83e), ran from 2026-12-06 to 2026-12-07 |
+| 0.10 | Data gathering in Georgia: broken sites back, wrong data put right, the product before its accessories, update now, data health, same product in several shops | Committed (253e766), ran from 2026-12-07 to 2026-12-08 |
+| **0.11** | The USA market: markets on or off, eBay and Best Buy with your own keys, landed cost in lari, US prices next to Georgian ones, buy in the USA and sell in Georgia, data health of the USA | Not committed. Ran from 2026-12-08 13:56 (USA off, no key) until the PC restarted on 2026-12-09. **Not running now.** Its program is copied in `backups\program-0.11` |
+| **0.12** | Easier screens and dashboards: a menu of daily places, Home "Today" with four tiles, Buy to resell in one tab bar, six dashboards, a design system | **In the working folder, not committed, not running.** [Upgrade](HANDOFF.md#upgrade-to-012) |
 
-Nothing since 0.5 is committed. Price history of shops began on 4 December. From 18 December it can show which prices fell.
+Price history of shops began on 4 December. From 18 December it can show which prices fell.
 
-## What 0.10 adds
+## What 0.12 adds (not running yet)
+
+Plan: [PLAN_0.12.md](PLAN_0.12.md), the look: [DESIGN.md](../DESIGN.md). All changes: [HANDOFF](HANDOFF.md#what-changed-in-012). The owner said: "change ui/ux to be easier and intuitive, get best practices and skills for it" and "i want to have some kind of dashboards where i can visually see price changes for products and maybe other dashboards". 0.12 removes no ability; every old address leads to its new place.
+
+- **A menu of daily places**: Home, Shops, Dashboards, Resell, My list; Second-hand on wide screens; Settings at the foot of the sidebar or as a gear on a phone. One line under the menu: "Data: no new problems" or "Data: 5 new problems".
+- **Home "Today"**: four tiles (price changes found since yesterday, My list, My money, sites that need a fix), each a link with its age, and **Look at these** from the money brief.
+- **Easier screens**: the product page has one main button (Track) and More, and **Price over time** right under the price; Spend my budget answers first; Buy to resell has four tabs and More; Settings, Sites is grouped; one Save search dialog; Check a price takes a model you type; product names carry their model; bigger targets on a phone.
+- **Six dashboards**: **Product prices** (price over time per product across shops, change in ₾ and %, lowest, highest, the age of every price), **Biggest changes** (drops and rises for 1, 7, 30 or 90 days and a kind; shop offers starting or ending apart), **Prices by kind** (a weekly index of the same goods per kind), **My money** (tied up, result, what waits, against your budget choice), **Data health** (share seen per day, a map of sites by days), **USA vs Georgia** (landed price against the cheapest Georgian shop, every part shown, in eBay's order).
+- **Two small jobs** that read no site: `Changes` every 30 minutes and `KindIndex` every Monday. One migration that only adds two tables.
+- **Honest limits**: asking prices, not sales; "Too early to say" with its day (7-day changes from 11 Dec, the index from 21 Dec); gaps in charts stay gaps; no forecast.
+
+## What 0.11 adds
+
+Plan: [PLAN_0.11.md](PLAN_0.11.md). All changes: [HANDOFF](HANDOFF.md#what-changed-in-011). The owner said: "I want to extend it to foreign (USA) market like ebay amazon etc. so u can choose which markets to get info ... note that above 300 lari we need to pay taxes and transportation fees also". Of 34 US sources scanned, only eBay and Best Buy have an official API that a private person may get without sales or a paid plan, and even they may refuse him ([research](research/usa-sources.md)). Amazon forbids robots; its Creators API needs 10 affiliate sales in 30 days, and Keepa (paid) is left for later. No US website is ever read.
+
+- **Markets**: Georgia and the USA, each switched on or off in Settings. The USA is off at first. Built so that more markets can come.
+- **US sources one by one**, like Georgian sites: eBay (needs eBay's approval through its Partner Network) and Best Buy (free key, but only for a company e-mail address). Each needs **your own key**, kept only in the secrets file. Without a key nothing is read in the USA. [Keys you must get](HANDOFF.md#keys-you-must-get-and-how).
+- **What to look for in the USA**: only what is on this list is asked: products of your ideas and My list, a kind with a brand, a product, words.
+- **Landed cost**: every US price also in lari in Tbilisi, part by part: item, US tax and shipping, the forwarder by weight or box size, duty, VAT and fees by the official 300 ₾ rule, at the National Bank rate. Each part says where it comes from and whether it is an estimate. Goods bought to resell pay duty, VAT and fees also below 300 ₾. **Cost of a US price** works without any key: you give a price you saw.
+- **US prices next to Georgian ones**: a block "In the USA" on product pages and under search. Paired only by codes a shop prints, or by your answer in "Same in the USA?".
+- **From the USA**: ideas, "Include the USA" in Spend my budget, and the niche sign "Cheaper to bring from the USA": landed cost against the cheapest Georgian shop, with the day the parcel arrives. Careful has none in 0.11.
+- **Data health of the USA**: keys, calls of the day, offers held and shown, the dollar rate's age.
+- **Honest limits**: no US price history (eBay allows 6 hours of showing, Best Buy 24), no sold prices, an estimate and not a customs decision.
+
+## What 0.10 added
 
 Plan: [PLAN_0.10.md](PLAN_0.10.md). All changes: [HANDOFF](HANDOFF.md#what-changed-in-010). The owner said: "lets stay in georgia for now and focus on data gathering, source of our app will be our own db but with flexibility for real update". So: Georgia only, every screen answers from our own database with the age of its data, and on this PC only. The port setting and the second copy of the backups make a later move easier without starting it.
 
@@ -36,7 +64,7 @@ Plan: [PLAN_0.10.md](PLAN_0.10.md). All changes: [HANDOFF](HANDOFF.md#what-chang
 - **A copy beside the app** on port 5081 with its own database, which reads no site, for trying a version on real data.
 - **Same product?**: phones, tablets, watches and consoles of different shops are proposed as pairs; the owner joins them with one click. Nothing is joined by a guess.
 
-## What 0.9 added (running)
+## What 0.9 added
 
 Plan: [PLAN_0.9.md](PLAN_0.9.md). All changes: [HANDOFF](HANDOFF.md#what-changed-in-09). It answers the owner's question: "I can say my budget and it can tell me what is best to buy to sell later".
 
@@ -85,11 +113,36 @@ Plans: [PLAN_0.8.md](PLAN_0.8.md) and [PLAN_MARKET.md](PLAN_MARKET.md). All chan
         screens, alerts (Telegram optional)
 ```
 
+The USA (0.11) runs beside it and never changes a Georgian number:
+
+```text
+ eBay and Best Buy, official APIs, your own key, only the lines of "What to look for in the USA"
+                        |
+        short copies without seller data: shown 6 h (eBay) or 24 h (Best Buy), then deleted; never in a backup
+                        |
+        landed cost in lari: item, US tax and shipping, forwarder, duty, VAT, fees, National Bank rate
+                        |
+        "In the USA" on product pages and search | From the USA: against the cheapest Georgian shop
+```
+
+The dashboards (0.12) read only the database too:
+
+```text
+ shop prices with their days
+        |                         \
+   job Changes, every 30 min     job KindIndex, Mondays
+        |                           |
+   price_changes               kind_index_weeks          purchases | site health per day | US offers held
+        \___________________________|_______________________/
+                                    |
+        Dashboards and the Home tiles: chart, table, the age of every number
+```
+
 Screens read only the database. A site that refuses or forbids is stopped until you press "Continue reading".
 
 ## Start, stop, use
 
-PowerShell, in the project folder, also after a restart of the PC. **The folder now holds 0.10, so `start.ps1` builds it and upgrades the database.** Before the upgrade, start 0.9 [like this](HANDOFF.md#start-09-again-before-the-upgrade).
+PowerShell, in the project folder, also after a restart of the PC. **The app is not running since the restart of 2026-12-09, and the folder now holds 0.12: `start.ps1` builds it and adds its two tables.** The copy of 0.11 is made (`backups\program-0.11`); read [Current state](HANDOFF.md#current-state) and [Upgrade to 0.12](HANDOFF.md#upgrade-to-012) first. To stay on 0.11 for a while: [way back to 0.11](HANDOFF.md#way-back-to-011).
 
 ```powershell
 powershell -ExecutionPolicy Bypass -File scripts\start.ps1             # builds, starts, reads permitted sites and shops
@@ -97,7 +150,7 @@ powershell -ExecutionPolicy Bypass -File scripts\start.ps1 -NoCollect  # the sam
 powershell -ExecutionPolicy Bypass -File scripts\stop.ps1              # stops app and database
 ```
 
-Open http://127.0.0.1:5080 and begin with the search: "milk", "რძე", "winter jacket". For a second-hand offer: "Second-hand", "Check a price". Enter costs in "My purchases": no profit is shown before that.
+Open http://127.0.0.1:5080 and begin with Home (0.12: "Today", four tiles) or the search: "milk", "რძე", "winter jacket". Dashboards are in the menu. For a second-hand offer: "Second-hand", "Check a price". Enter costs in "My purchases": no profit is shown before that.
 
 **Save this page**: install the extension once, open a page, click, compare the prices, "Save". Nothing is stored before. Read the rules of the site first. Steps: [README](../README.md#save-a-page).
 
@@ -116,10 +169,12 @@ Open http://127.0.0.1:5080 and begin with the search: "milk", "რძე", "wint
 | Daily copies: last 14 and the first of each month | `%USERPROFILE%\ge-deal-tools\backups\daily` |
 | Second copy of the daily copies (0.10, optional) | `<drive>\ge-deal-tracker-backups`, a drive chosen in Settings, Data |
 | Pages of shops that failed, 7 days (0.10) | `%USERPROFILE%\ge-deal-tools\failed-pages` |
-| Programs of earlier versions | `%USERPROFILE%\ge-deal-tools\backups\program-0.7`, `program-0.8`, and `program-0.9` after step 2 of the upgrade |
-| Password, Telegram keys | `.secrets\appsettings.Local.json` |
+| Programs of earlier versions | `%USERPROFILE%\ge-deal-tools\backups\program-0.7`, `program-0.8`, `program-0.9`, `program-0.10`, and `program-0.11` (made on 2026-12-09, with a dump of `ge_deals`; no secrets file and no web app in it) |
+| Changes and the index per kind (0.12) | Tables `price_changes` and `kind_index_weeks`: worked out from the shop prices, can be made again; in the daily copies |
+| Password, Telegram keys, and the keys of eBay and Best Buy (0.11, part `Keys`) | `.secrets\appsettings.Local.json` |
+| US offers (0.11) | Table `abroad_offers`: short copies, deleted after 24 h (eBay) or 48 h (Best Buy); the daily copies keep the table without its rows |
 
-[How to restore](../README.md#restore-a-copy). [Upgrade to 0.10](HANDOFF.md#upgrade-to-010), [back to 0.9](HANDOFF.md#way-back-to-09). The project is in OneDrive, so `.secrets` may be copied to the cloud.
+[How to restore](../README.md#restore-a-copy). [Upgrade to 0.12](HANDOFF.md#upgrade-to-012), [back to 0.11](HANDOFF.md#way-back-to-011), [back to 0.10](HANDOFF.md#way-back-to-010). The project is in OneDrive, so `.secrets`, with any key in it, may be copied to the cloud.
 
 ## What does not work or is not proven
 
@@ -130,30 +185,39 @@ Open http://127.0.0.1:5080 and begin with the search: "milk", "რძე", "wint
 - **The extension never saved a real page**, only made-up ones.
 - No Telegram message was ever sent. A week without supervision was not tested.
 - **0.8**: of 275 sources on 2026-12-06, 22 showed an error and 11 were blocked (6 of them second-hand). [More](HANDOFF.md#not-proven-in-08).
-- **0.10**: tested with made-up data only. Not run on the real database or on a copy of it, the first start not timed. Update now can read most goods only after the next round of their list (about 5 to 6 days, more than 10 for 18 slow sites). Kinds were measured on all stored goods (1,505 move), "Same product?" was not counted. [More](HANDOFF.md#not-proven-in-010).
+- **0.12**: nothing of it ran on the real data, apart from Data health on a copy of the dump of 9 Dec (under 300 ms). The screens were tried with made-up data only. The jobs `Changes` and `KindIndex` were never timed on real data; the first index week is written on Monday 14 December. With 5 days of history most dashboards say "Too early to say" in December, and Biggest changes will often be near empty. Home is about 3,600 px tall at 1280 px, not the 2,500 px the plan aimed for. [More](HANDOFF.md#not-proven-in-012).
+- **0.11**: ran from 2026-12-08 with the USA off. No US source was ever asked with a key, no US price was ever seen, and the owner may get no key (Best Buy wants a company e-mail, eBay an approval). Its migrations ran on the real database at the upgrade. Landed cost is an estimate, not a customs decision: duty is checked for a few kinds only, weights per kind are guesses, forwarder tariffs are of 2026-12-07. [More](HANDOFF.md#not-proven-in-011).
+- **0.10**: runs since 2026-12-07. Before that it was tested with made-up data only, the first start was not timed. Update now can read most goods only after the next round of their list (about 5 to 6 days, more than 10 for 18 slow sites). Kinds were measured on all stored goods (1,505 move), "Same product?" was not counted. [More](HANDOFF.md#not-proven-in-010).
 - **0.9**: runs since 2026-12-06. No record says that the budget or the brief were looked at on real data; the speed of the budget not measured. Careful may place little or nothing at first, and second-hand prices exist for a few iPhones at most. [More](HANDOFF.md#not-proven-in-09).
-- Tests of the working folder (0.10), run on 2026-12-07: 3,310 of 3,311 .NET tests pass (799 valuation, 1,693 collectors, 818 of 819 API); the one that failed (`StartTests`, a copy on another port) waits too little for the daily dump under load and passed 3 times alone. All 3,857 web tests pass, lint and the type check pass. No live site. The running 0.9 was tested with 3,020 .NET and 3,578 web tests.
+- Tests of the working folder (0.12), run on 2026-12-09: all 3,721 .NET tests pass (895 valuation, 1,746 collectors, 1,080 API), all 5,185 web tests pass, lint and the type check pass, first load 747 KB (limit 750 KB). 0.11 had 3,575 .NET and 4,323 web tests. No live site and no US API. The running 0.10 was tested with 3,311 .NET tests (one failed under load and passed alone) and 3,857 web tests.
 
 ## What could come next
 
-1. 0.10 runs since 2026-12-07: look at the repair, the kinds and the pairs of "Same product?" on real data. D1 and D2 of 0.8 are still open: the 23 sites that wait for their rules (the tyre sites among them) and the 11 Shopify shops.
-2. Commit the work.
-3. After the upgrade: Settings, Sites, Data health for some days; fix the 12 sites whose pages changed from their kept pages; "Same product?" for phones. Set costs, then Spend my budget with 2,000 ₾, and compare it with the Ideas of the same day.
-4. Save one product page and one ss.ge page, compare the prices.
-5. Enter costs. Decide about the stopped sites.
-6. In January: check the rules with real numbers.
+1. **Before the next start**, choose: upgrade to 0.12, or start the copy of 0.11 ([HANDOFF, Current state](HANDOFF.md#current-state)). `web\dist` already holds a build of 0.12, so the program of 0.11 in the folder would show screens it cannot answer.
+2. Look at 0.12 with the owner: Home, the product page, the six dashboards. Decide the open points of [PLAN_0.12.md, 18.1](PLAN_0.12.md#181-decisions-for-the-owner) (the plan and DESIGN.md, the menu, the words of following, the Home title, the Home height). On Monday 14 December check that the first week of Prices by kind was written.
+3. Decide about 0.11 ([HANDOFF, Decide (0.11)](HANDOFF.md#decide-011)): your forwarder, applying to the eBay Partner Network, a company e-mail for Best Buy, keys in OneDrive. Try "Cost of a US price" on a LEGO set: it needs no key.
+4. Commit 0.11 and 0.12 when you want them kept.
+5. Look at the repair of 0.10, the kinds and the pairs of "Same product?" on real data. Data today said only 44.5% of goods seen in the last 2 days on 2026-12-08: Dashboards, Data health shows it day by day. D1 and D2 of 0.8 are still open: the 23 sites that wait for their rules (the tyre sites among them) and the 11 Shopify shops.
+6. Dashboards, Data health for some days; fix the 12 sites whose pages changed from their kept pages; "Same product?" for phones. Set costs, then Spend my budget with 2,000 ₾, and compare it with the Ideas of the same day.
+7. Save one product page and one ss.ge page, compare the prices.
+8. Enter costs. Decide about the stopped sites.
+9. In January: check the rules with real numbers.
 
 ## Documents
 
 | Read | For |
 |---|---|
-| [Guide](guide/README.md) | Read and understand it all: product, business, system design, technical flow (0.10) |
+| [Guide](guide/README.md) | Read and understand it all: product, business, system design, technical flow (0.10, the USA of 0.11, the screens and dashboards of 0.12) |
 | [README](../README.md) | Run, settings, restore, develop |
 | [HANDOFF](HANDOFF.md) | Decisions, upgrade, way back, what was checked, what is open |
+| [PLAN_0.12](PLAN_0.12.md), [DESIGN](../DESIGN.md) | Version 0.12, easier screens and dashboards: what, why, what was built differently; the design system |
+| [ui-audit-0.11](research/ui-audit-0.11.md) | The audit and task test of the screens of 0.11 that 0.12 answers |
+| [PLAN_0.11](PLAN_0.11.md) | Version 0.11, the USA market: what, why, and what was built differently |
 | [PLAN_0.10](PLAN_0.10.md) | Version 0.10: what, why, and what was built differently |
 | [PLAN_0.9](PLAN_0.9.md) | Version 0.9: what, why, and what was built differently |
 | [PLAN_0.8](PLAN_0.8.md), [PLAN_MARKET](PLAN_MARKET.md) | Version 0.8 and the whole market: what and why |
 | [PRODUCT_SHOPS](PRODUCT_SHOPS.md), [TECHNICAL_SHOPS](TECHNICAL_SHOPS.md) | Shops: what and why, how |
 | [PRODUCT](PRODUCT.md), [TECHNICAL](TECHNICAL.md), [PRODUCT_REVIEW](PRODUCT_REVIEW.md) | Second-hand: what, how, why it changed |
 | [research/shops](research/shops.md), [research/market](research/market.md) | 35 shop sites of 0.7, 604 sites of the whole market |
-| [new-sources](research/new-sources.md), [georgian-sites](research/georgian-sites.md), [external-evidence](research/external-evidence.md), [abroad](research/abroad-and-import-costs.md) | Other site research |
+| [usa-sources](research/usa-sources.md), [usa-import-costs](research/usa-import-costs.md) | 0.11: 34 US sources and which may be used; the cost rules from a US shop to Tbilisi, each with its source |
+| [new-sources](research/new-sources.md), [georgian-sites](research/georgian-sites.md), [external-evidence](research/external-evidence.md), [abroad](research/abroad-and-import-costs.md) | Other site research (the last is the older abroad research of 2026-12-02; for customs it is replaced by usa-import-costs) |

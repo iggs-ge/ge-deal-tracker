@@ -1,4 +1,5 @@
 using GeDeals.Core.Contracts;
+using GeDeals.Core.Data;
 
 namespace GeDeals.Api.Worker;
 
@@ -98,7 +99,7 @@ internal sealed class ShopBoard
 /// Reads shops side by side, each site by one lane at a time (docs/PLAN_MARKET.md, section 4.2). Second-hand sites have the <see cref="CollectionWorker"/>,
 /// and neither waits for the other.
 /// </summary>
-internal sealed class ShopLanes(IServiceScopeFactory scopes, ShopBoard board, JobQueue queue, TimeProvider clock, ILogger<ShopLanes> logger) : BackgroundService
+internal sealed class ShopLanes(IServiceScopeFactory scopes, ShopBoard board, JobQueue queue, AbroadIdeas ideas, TimeProvider clock, ILogger<ShopLanes> logger) : BackgroundService
 {
     /// <summary>How many of them work is a setting.</summary>
     public const int Most = 8;
@@ -109,7 +110,7 @@ internal sealed class ShopLanes(IServiceScopeFactory scopes, ShopBoard board, Jo
     {
         await board.WaitReadyAsync(ct);
         if (queue.ReadsSites)
-            await Task.WhenAll(Enumerable.Range(0, Most).Select(_ => RepeatAsync(ReadNextAsync, ct)).Append(RepeatAsync(LookNextAsync, ct)));
+            await Task.WhenAll(Enumerable.Range(0, Most).Select(_ => RepeatAsync(ReadNextAsync, ct)).Append(RepeatAsync(LookNextAsync, ct)).Append(RepeatAsync(AbroadNextAsync, ct)));
     }
 
     private async Task RepeatAsync(Func<CancellationToken, Task<bool>> next, CancellationToken ct)
@@ -236,6 +237,32 @@ internal sealed class ShopLanes(IServiceScopeFactory scopes, ShopBoard board, Jo
                 return false;
             await looks.ReadAsync(code, stop.Token);
             return true;
+        }
+        catch (OperationCanceledException) when (closing.IsCancellationRequested && !ct.IsCancellationRequested)
+        {
+            return true;
+        }
+        finally
+        {
+            board.Exit();
+        }
+    }
+
+    /// <summary>
+    /// The lane of the sources abroad (docs/PLAN_0.11.md, section 6.2). It waits for the backup as the shops do. First the offers that their licence does not
+    /// allow to keep any more go, whatever the switches say; then the lines of the ideas are kept up to date, and the line that waits longest is read.
+    /// </summary>
+    internal async Task<bool> AbroadNextAsync(CancellationToken ct)
+    {
+        var closing = await board.EnterAsync(ct);
+        try
+        {
+            using var stop = CancellationTokenSource.CreateLinkedTokenSource(ct, closing);
+            await using var scope = scopes.CreateAsyncScope();
+            var reader = scope.ServiceProvider.GetRequiredService<IAbroadReader>();
+            await reader.CleanAsync(stop.Token);
+            await ideas.SyncIfDueAsync(scope.ServiceProvider.GetRequiredService<AppDbContext>(), scope.ServiceProvider.GetRequiredService<IResellService>(), stop.Token);
+            return await reader.NextAsync(stop.Token);
         }
         catch (OperationCanceledException) when (closing.IsCancellationRequested && !ct.IsCancellationRequested)
         {

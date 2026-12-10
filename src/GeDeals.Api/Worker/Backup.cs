@@ -174,7 +174,9 @@ internal sealed partial class Backup(string folder, string program, string conne
         var temporary = file + ".tmp";
         try
         {
-            await RunAsync(program, ["-Fc", "-d", Database, "-f", temporary], ct);
+            // Offers abroad are short copies that their licences make us delete (docs/PLAN_0.11.md, section 6.3): the table, never its rows. A pattern that
+            // matches no table, in a database before 0.11, is no error for pg_dump.
+            await RunAsync(program, ["-Fc", "--exclude-table-data=abroad_offers", "-d", Database, "-f", temporary], ct);
             if (beforeName is not null)
                 await beforeName();
         }

@@ -6,7 +6,7 @@ import { useI18n } from '../i18n'
 import { withLariSign } from '../lib/format'
 import { isWebUrl } from '../lib/listing'
 import { daysSince } from '../lib/shops'
-import { Meta } from './domain'
+import { Age, Meta, useAgeWords } from './domain'
 import type { IconName } from './icons'
 import { TrackButton } from './TellMeDialog'
 import { ExternalLink, linkClass, Notice, RowList, Tag, type Tone } from './ui'
@@ -41,22 +41,11 @@ export function useShopWords() {
   const shops = useShops().data?.shops
   const shopName = (code: string) => shops?.find((s) => s.code === code)?.name ?? code
   const per = (unit: string | null) => (unit === 'l' || unit === 'kg' || unit === 'm2' ? t(`unit.${unit}`) : t('unit.piece'))
-  const seen = (day: string) => {
-    const days = daysSince(day)
-    return days <= 0 ? t('shop.today') : days === 1 ? t('shop.yesterday') : t('shop.daysAgo', { n: days })
-  }
+  const ages = useAgeWords()
+  const seen = ages.seen
 
   /** "3 minutes ago", "today at 01:12", "yesterday", "5 days ago". The time only where the app read the price itself. */
-  const age = (price: Pick<ShopPriceDto, 'seenOn' | 'seenAt'>, now = Date.now()) => {
-    if (price.seenAt !== null && daysSince(price.seenOn) <= 0) {
-      const at = Date.parse(price.seenAt)
-      const minutes = Math.floor((now - at) / 60_000)
-      if (minutes < 1) return t('shop.justNow')
-      if (minutes < 60) return t('shop.minutesAgo', { n: minutes })
-      return t('shop.todayAt', { time: f.time(at) })
-    }
-    return seen(price.seenOn)
-  }
+  const age = (price: Pick<ShopPriceDto, 'seenOn' | 'seenAt'>, now = Date.now()) => ages.age(price.seenOn, price.seenAt, now)
 
   return {
     shopName,
@@ -88,15 +77,33 @@ export function useShopWords() {
 const verdictTone: Record<ShopVerdict, Tone> = { goodPrice: 'good', checkFirst: 'warn', cheaperElsewhere: 'neutral', lowestSeen: 'neutral', aboveUsual: 'neutral', normal: 'neutral', tooEarly: 'neutral' }
 const verdictIcon: Partial<Record<ShopVerdict, IconName>> = { tooEarly: 'clock', cheaperElsewhere: 'forward', aboveUsual: 'up' }
 
+const EARLY_DAYS = 14
+const plusDays = (day: string, days: number) => new Date(Date.parse(`${day}T00:00:00Z`) + days * 86_400_000).toISOString().slice(0, 10)
+
+/**
+ * "Too early to say" names its day: the later of the day the app can judge any price and 14 days after this price was first seen (the rule of
+ * BudgetService and ChanceService). Null when that day has passed: then too few looks hold it back, and nobody knows when.
+ */
+export function judgeDay(price: Pick<ShopPriceDto, 'facts'>, judgeFrom: string | null) {
+  const since = price.facts.find((x) => x.code === 'sinceDay' || x.code === 'alreadyReduced')?.day
+  const days = [judgeFrom, since ? plusDays(since, EARLY_DAYS) : null].filter((x): x is string => x !== null)
+  const day = days.toSorted().at(-1)
+  return day && daysSince(day) < 0 ? day : null
+}
+
 /** Our answer. A price that does not count has none, and then this says why. */
 export function ShopVerdictTag({ price }: { price: ShopPriceDto }) {
   const { t, f } = useI18n()
-  if (price.verdict)
+  const judgeFrom = useShops().data?.reading.judgeFrom ?? null
+  if (price.verdict) {
+    const from = price.verdict === 'tooEarly' ? judgeDay(price, judgeFrom) : null
     return (
       <Tag tone={verdictTone[price.verdict]} icon={verdictIcon[price.verdict]}>
-        {t(`shopVerdict.${price.verdict}`)}
+        <span>{t(`shopVerdict.${price.verdict}`)}</span>
+        {from && <span>{t('shopVerdict.from', { day: f.dayMonth(from) })}</span>}
       </Tag>
     )
+  }
   return <Tag icon="clock">{price.state === 'soldOut' ? t('shopState.soldOut', { shop: price.shopName }) : price.state === 'ended' ? t('shopState.ended') : price.state === 'gone' ? t('shopState.gone', { day: f.dayMonth(price.goneOn!) }) : t('shopState.old', { day: f.dayMonth(price.seenOn) })}</Tag>
 }
 
@@ -142,7 +149,7 @@ export function ShopLink({ price, button }: { price: Pick<ShopPriceDto, 'url' | 
 }
 
 /** What is said once above a list, and then in no row. */
-const SaidAbove = createContext({ early: false, branches: false, titles: new Set<string>(), full: true })
+const SaidAbove = createContext({ early: false, branches: false, titles: new Set<string>(), full: true, kinds: false })
 
 /** Shop, where its price counts, last day, and how old our look is. */
 export function ShopFacts({ price, link = false }: { price: ShopPriceDto; link?: boolean }) {
@@ -157,7 +164,7 @@ export function ShopFacts({ price, link = false }: { price: ShopPriceDto; link?:
         </span>,
         price.place !== 'chainOffer' && words.place(price),
         price.offerUntil && price.state !== 'ended' && t('shop.until', { day: f.dayMonth(price.offerUntil) }),
-        !price.savedOn && t('shop.seen', { when: words.age(price) }),
+        !price.savedOn && <Age key="age" day={price.seenOn} at={price.seenAt} />,
         price.stock === 'low' && price.current && t('shop.low'),
         price.privateUse && t('shop.privateUse'),
         // A whole sentence, so it stands last.
@@ -171,7 +178,7 @@ export function ShopFacts({ price, link = false }: { price: ShopPriceDto; link?:
 export function ShopPriceLine({ line, byUnit = false }: { line: ShopLineDto; byUnit?: boolean }) {
   const { t, f } = useI18n()
   const words = useShopWords()
-  const { early, titles, full } = useContext(SaidAbove)
+  const { early, titles, full, kinds } = useContext(SaidAbove)
   const { price } = line
   // Seven hundred times "New Year decoration" says nothing. The title on the site does.
   const byTitle = titles.has(line.name)
@@ -183,6 +190,8 @@ export function ShopPriceLine({ line, byUnit = false }: { line: ShopLineDto; byU
           <Link to={line.listingId !== null ? `/listings/${line.listingId}` : `/shops/products/${line.productId}`} className="hover:text-link">
             {byTitle ? <span lang={languageOf(line.title)}>{line.title}</span> : line.name}
           </Link>
+          {/* A name is brand and model; in a list of several kinds the kind says what it is (docs/PLAN_0.12.md, section 6, finding 7). */}
+          {kinds && !line.name.startsWith(line.kindName) && <span className="ml-2 text-sm font-normal text-muted">{line.kindName}</span>}
           {line.forWhom && <span className="ml-2 text-sm font-normal text-muted">{t(`whom.for.${line.forWhom}`)}</span>}
           {line.colours > 1 && <span className="ml-2 text-sm font-normal text-muted">{t('shop.colours', { n: line.colours })}</span>}
         </h3>
@@ -240,7 +249,7 @@ export function ShopLines({ lines, byUnit = false, noSizeCount = 0, full = false
   const names = lines.map((x) => x.name)
   const titles = new Set(names.filter((x, i) => names.indexOf(x) !== i))
   return (
-    <SaidAbove value={{ early, branches: branches.length > 0, titles, full }}>
+    <SaidAbove value={{ early, branches: branches.length > 0, titles, full, kinds: new Set(lines.map((x) => x.kind)).size > 1 }}>
     <div className="space-y-6">
       {(early || branches.length > 0) && (
         <div className="max-w-[70ch] space-y-1 text-sm text-muted">
@@ -313,7 +322,7 @@ export function ShopMessage({ alert }: { alert: AlertDto }) {
             {name}
           </Link>
         ) : alert.flipId != null ? (
-          <Link to={`/flips#flip-${alert.flipId}`} className="hover:text-link">
+          <Link to={`/resell/purchases#flip-${alert.flipId}`} className="hover:text-link">
             {name}
           </Link>
         ) : alert.shopProductId === null ? (

@@ -169,13 +169,13 @@ describe('who is in a list', () => {
     renderApp('/shops/kind/phones', 'full', (url, answer) => {
       if (url.startsWith('/api/finds?')) Object.assign(answer as FindsDto, { lines: [], total: 0 })
     })
-    expect(await screen.findByText('Nothing found here')).toBeTruthy()
+    expect(await screen.findByText('No shop price for this')).toBeTruthy()
     expect(await screen.findByText('Who sells such things')).toBeTruthy()
   })
 
-  // With a few lines the answer is how little of the market we read, so it comes first, with its buttons.
+  // The results come first, also when they are few; who sells such things is folded under them (task test of 0.12, task 9, finding F19).
   test.each([
-    [2, true],
+    [2, false],
     [5, false],
   ])('%i lines: who sells such things stands above them: %s', async (count, first) => {
     let id = 0
@@ -185,7 +185,8 @@ describe('who is in a list', () => {
       Object.assign(found, { lines: found.lines.slice(0, count), total: count })
       id = found.lines[0].productId
     })
-    const cover = await screen.findByRole('heading', { name: 'Who sells such things' })
+    const cover = await screen.findByText('Who sells such things')
+    expect(cover.closest('details')!.open).toBe(false)
     const line = (await screen.findAllByRole('link')).find((x) => x.getAttribute('href') === `/shops/products/${id}`)!
     expect(Boolean(cover.compareDocumentPosition(line) & Node.DOCUMENT_POSITION_FOLLOWING)).toBe(first)
   })
@@ -261,8 +262,9 @@ describe('the shop sites', () => {
     renderApp('/settings/sites')
     expect(await screen.findByText(/^\d+ shop sites in the app\./)).toBeTruthy()
     await user.selectOptions(screen.getByLabelText('Kind of shop'), 'Pets')
-    await waitFor(() => expect(screen.getByRole('region', { name: 'Pets' })).toBeTruthy())
-    expect(screen.queryByRole('region', { name: 'Toys, children' })).toBeNull()
+    // Each row names its kind of shop; the groups are what the sites need (docs/PLAN_0.12.md, section 6, finding 10).
+    await waitFor(() => expect(screen.getAllByText(/^Pets · /).length).toBeGreaterThan(0))
+    expect(screen.queryByText(/^Toys, children · /)).toBeNull()
     await user.selectOptions(screen.getByLabelText('Kind of shop'), '')
     await user.type(screen.getByLabelText('Name of a site'), 'kubi')
     await waitFor(() => expect(screen.getByText('No site fits these filters.')).toBeTruthy())
@@ -287,6 +289,18 @@ describe('the shop sites', () => {
     await user.click(screen.getByRole('button', { name: 'Undo' }))
     await waitFor(() => expect(changes).toHaveLength(2))
     expect(changes[1].body).toMatchObject({ codes: off.codes, enabled: true, firstForMe: false })
+  })
+
+  test.each(['/settings/sites', '/settings/sites?state=needsYou', '/settings/sites?state=never'])('%s: "Choose these" counts the sites on screen, and a filter shows all it finds', async (path) => {
+    renderApp(path)
+    const all = await screen.findByRole('button', { name: /^Choose these \d+$/ }, { timeout: 5000 })
+    const boxes = screen.getAllByRole('checkbox', { name: /^Choose / }).filter((x) => !x.closest('details:not([open])'))
+    expect(Number(all.textContent!.match(/\d+/)![0])).toBe(boxes.length)
+    if (path.includes('?'))
+      for (const name of ['Needs you', 'Errors', 'No trouble']) {
+        const group = screen.queryByRole('region', { name })
+        if (group) expect(within(group).queryByRole('button', { name: /^Show \d+ more$/ })).toBeNull()
+      }
   })
 
   test('a site off for a decision says why, and is not switched on with others', async () => {

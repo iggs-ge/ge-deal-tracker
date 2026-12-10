@@ -10,16 +10,27 @@ namespace GeDeals.Valuation.Shops;
 /// <param name="CostsEach">The saved costs of one piece.</param>
 /// <param name="NegotiationPct">"Careful" sells for so much less than the reference.</param>
 /// <param name="SecondHand">What used ones of it are asked for, where that is known (docs/PLAN_0.9.md, section 5). Null: we cannot say.</param>
+/// <param name="PriceOf">Bought abroad: what so many pieces cost in Tbilisi as one parcel, which pays one state fee and one clearance (docs/PLAN_0.11.md,
+/// section 8.2). <paramref name="Price"/> is one piece. Null: so many times <paramref name="Price"/>.</param>
+/// <param name="Arrives">Bought abroad: the latest day it is in Tbilisi if bought today. Null: it can be bought here.</param>
+/// <param name="OfferId">Bought abroad: the offer of the source (<paramref name="ItemId"/> is 0).</param>
 internal sealed record BudgetCandidate(
     long ProductId, long ItemId, string Name, string Shop, string Kind, decimal Price, decimal Reference, ResellReason Reason, bool Sure, decimal PctApart,
-    ShopStock Stock, int? StockCount, decimal CostsEach, decimal FeePct, decimal NegotiationPct, decimal? SecondHand = null);
+    ShopStock Stock, int? StockCount, decimal CostsEach, decimal FeePct, decimal NegotiationPct, decimal? SecondHand = null,
+    Func<int, decimal?>? PriceOf = null, DateOnly? Arrives = null, long? OfferId = null);
 
 /// <param name="OneKind">"Kinds I know" holds one kind only: then a limit per kind could only leave money unplaced.</param>
 /// <param name="SmallestGel">Each piece must leave at least so much.</param>
-internal sealed record BudgetLimits(decimal Money, NicheRisk Risk, int MostPieces, int MostKindPct, int MostShopPct, bool OneKind, decimal SmallestGel)
+/// <param name="LatestArrival">A good bought abroad is placed only when it arrives by this day. Null: no day.</param>
+internal sealed record BudgetLimits(decimal Money, NicheRisk Risk, int MostPieces, int MostKindPct, int MostShopPct, bool OneKind, decimal SmallestGel, DateOnly? LatestArrival = null)
 {
-    public static BudgetLimits Of(NicheChoices choices, decimal smallestGel) =>
-        new(choices.Money, choices.Risk, choices.MostPieces, choices.MostKindPct, choices.MostShopPct, choices.Kinds.Length == 1, smallestGel);
+    /// <summary>What comes from abroad must be here so many days before the day to sell by (docs/PLAN_0.11.md, section 8.2).</summary>
+    public const int ArriveBeforeDays = 7;
+
+    /// <param name="today">With it, goods from abroad must arrive <see cref="ArriveBeforeDays"/> before the day to sell by.</param>
+    public static BudgetLimits Of(NicheChoices choices, decimal smallestGel, DateOnly? today = null) =>
+        new(choices.Money, choices.Risk, choices.MostPieces, choices.MostKindPct, choices.MostShopPct, choices.Kinds.Length == 1, smallestGel,
+            today?.AddDays(choices.Days - ArriveBeforeDays));
 }
 
 /// <param name="Sell">For one piece.</param>
@@ -73,7 +84,7 @@ internal static class BudgetMix
     {
         var (sell, less, used) = Sell(c, risk);
         var costs = MarketMath.Round(c.CostsEach * pieces);
-        var tiedUp = ResaleMath.TiedUp(pieces, c.Price, costs);
+        var tiedUp = c.PriceOf?.Invoke(pieces) is { } parcel ? parcel + costs : ResaleMath.TiedUp(pieces, c.Price, costs);
         var left = ResaleMath.Result(pieces * sell, pieces, pieces, tiedUp, c.FeePct);
         return new(c, pieces, tiedUp, costs, sell, less, used, ResaleMath.BreakEven(pieces, tiedUp, c.FeePct), left, tiedUp == 0 ? 0 : Math.Round(100 * left / tiedUp, 2));
     }
@@ -87,10 +98,19 @@ internal static class BudgetMix
         var (kinds, shops) = (new Dictionary<string, decimal>(), new Dictionary<string, decimal>());
         var picks = new List<BudgetPick>();
         var held = new List<(BudgetLimit Code, decimal One)>();
+        // A product is placed once. Its next candidate (bought here or abroad) is tried when one arrives too late or gets no piece; only an unplaced product says why.
+        var heldOf = new Dictionary<long, (BudgetLimit Code, decimal One)>();
         var left = limits.Money;
-        foreach (var one in order.DistinctBy(p => p.Candidate.ProductId))
+        foreach (var one in order)
         {
             var c = one.Candidate;
+            if (picks.Exists(p => p.Candidate.ProductId == c.ProductId))
+                continue;
+            if (Late(c, limits))
+            {
+                heldOf.TryAdd(c.ProductId, (BudgetLimit.ArrivesLate, one.TiedUp));
+                continue;
+            }
             var most = Math.Min(limits.MostPieces, c.Stock == ShopStock.Low ? 1 : c.StockCount ?? int.MaxValue);
             var (pieces, spent) = (0, 0m);
             BudgetLimit? stop = null;
@@ -114,10 +134,11 @@ internal static class BudgetMix
                 picks.Add(Line(c, pieces, limits.Risk));
             // A good held back by a limit is never hidden without a word. One that took its pieces already says only that one more piece costs more than is left.
             if (stop is { } code && pieces == 0)
-                held.Add((code, one.TiedUp));
+                heldOf.TryAdd(c.ProductId, (code, one.TiedUp));
             else if (stop == BudgetLimit.Money)
                 held.Add((BudgetLimit.MorePieces, more));
         }
+        held.AddRange(heldOf.Where(h => !picks.Exists(p => p.Candidate.ProductId == h.Key)).Select(h => h.Value));
         var why = held.GroupBy(h => h.Code).OrderBy(g => g.Key).Select(g => new BudgetWhyDto(g.Key, g.Count(), g.Min(h => h.One))).ToList();
         var tiedUp = picks.Sum(p => p.TiedUp);
         return new(picks, tiedUp, picks.Sum(p => p.LeftOver), limits.Money - tiedUp, why);
@@ -141,6 +162,9 @@ internal static class BudgetMix
             doubts.Insert(at, new(ResellDoubt.UsedBelow));
         return doubts;
     }
+
+    /// <summary>Bought abroad, it would arrive after the latest day of the limits.</summary>
+    public static bool Late(BudgetCandidate c, BudgetLimits limits) => c.Arrives > limits.LatestArrival;
 
     /// <summary>The goods of <paramref name="then"/> that <paramref name="now"/> has not, in their order.</summary>
     public static List<BudgetPick> Added(BudgetResult now, BudgetResult then) =>

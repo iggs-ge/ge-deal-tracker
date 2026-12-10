@@ -54,9 +54,23 @@ public class DataHealthTests : IAsyncLifetime
         var health = await _app.GetAsync<DataHealthDto>("/data/health");
         Assert.Equal((10, 1, 80m), (health.ShopPrices, health.Shops, health.SeenIn2DaysPct));
         Assert.Equal((Old, Old.AddDays(14)), (health.HistorySince, health.UsualFrom));
+        // Data today on Home and Dashboards, Data health say the same days: both from the first shop price.
+        var board = await _app.GetAsync<DashboardHealthDto>("/dashboards/health");
+        Assert.Equal((health.HistorySince, health.UsualFrom), (board.HistorySince, board.UsualFrom));
         Assert.Equal((10, 0), (health.Products, health.InTwoOrMoreShops));
-        var sources = await _app.GetAsync<List<SourceDto>>("/sources");
+        var sources = await _app.GetAsync<List<SourceDto>>("/sources?market=GE");
         Assert.Equal((sources.Count(s => s.NeedsYou is not null), sources.Count(s => s.Health == SourceHealth.Error)), (health.NeedYou, health.Errors));
+    }
+
+    [Fact]
+    public async Task Sites_that_need_you_are_those_of_Georgia_as_in_0_10()
+    {
+        // As seeded: the USA off, eBay and Best Buy off with their rules not read. They have their own line; the number is the one of the Georgia list it opens.
+        var usa = await _app.GetAsync<List<SourceDto>>("/sources?market=US");
+        Assert.Equal(2, usa.Count(s => s.NeedsYou is not null));
+        var georgia = await _app.GetAsync<List<SourceDto>>("/sources?market=GE");
+        var health = await _app.GetAsync<DataHealthDto>("/data/health");
+        Assert.Equal((georgia.Count(s => s.NeedsYou is not null), georgia.Count(s => s.Health == SourceHealth.Error)), (health.NeedYou, health.Errors));
     }
 
     [Theory]

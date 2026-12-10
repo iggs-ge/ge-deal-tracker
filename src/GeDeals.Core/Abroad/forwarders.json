@@ -1,0 +1,63 @@
+{
+  "_about": "Forwarders from the USA to Tbilisi by air, as their own pages said (docs/research/usa-import-costs.md, F1 to F5, read 2026-12-07). A null number was not published: the app counts a cautious guess and marks it as an estimate.",
+  "forwarders": [
+    {
+      "code": "usa2georgia", "name": "USA2Georgia", "rule": "F1",
+      "state": "DE", "stateSays": "Delaware (8 McCullough Dr, New Castle, DE 19726)",
+      "usdPerKg": 9.95, "minKg": null, "stepKg": null,
+      "byVolume": true, "divisor": 6000, "divisorPublished": false, "volumeAboveKg": null, "neverByVolume": [],
+      "handling": [
+        { "upToGel": 100, "gel": 1 }, { "upToGel": 200, "gel": 2 }, { "upToGel": 300, "gel": 3 },
+        { "upToGel": 3000, "pct": 2 }, { "upToGel": 10000, "pct": 4 }, { "upToGel": 20000, "pct": 8 }, { "upToGel": null, "pct": 12 }
+      ],
+      "clearanceGel": 16,
+      "days": 10, "daysFrom": 7, "workingDays": true, "clearanceDays": 4, "clearanceDaysFrom": 2,
+      "asOf": "2026-12-07", "source": "usa2georgia.com (its texts); tariff 9.95 $/kg from 20 March 2026", "url": "https://usa2georgia.com/"
+    },
+    {
+      "code": "camex", "name": "Camex", "rule": "F2",
+      "state": null, "stateSays": "a US address without sales tax, the state not given",
+      "usdPerKg": 8.95, "minKg": 0.1, "stepKg": 0.1,
+      "byVolume": true, "divisor": 6000, "divisorPublished": true, "volumeAboveKg": 10, "neverByVolume": ["clothes", "kids-clothes", "shoes"],
+      "handling": null,
+      "clearanceGel": 10,
+      "days": 7, "daysFrom": 4, "workingDays": false, "clearanceDays": null, "clearanceDaysFrom": null,
+      "asOf": "2026-12-07", "source": "camex.ge tariffs and FAQ; 8.95 $/kg standard (the detailed rates say 8.35)", "url": "https://camex.ge/?module=tariffs&lang=en"
+    },
+    {
+      "code": "gflex", "name": "Gflex", "rule": "F4",
+      "state": "DE", "stateSays": "Delaware (Wilmington; also Brooklyn, NY)",
+      "usdPerKg": 9.00, "minKg": null, "stepKg": null,
+      "byVolume": true, "divisor": 6000, "divisorPublished": false, "volumeAboveKg": null, "neverByVolume": [],
+      "handling": null,
+      "clearanceGel": null,
+      "days": null, "daysFrom": null, "workingDays": true, "clearanceDays": null, "clearanceDaysFrom": null,
+      "asOf": "2026-12-07", "source": "gflex.ge home page (undated)", "url": "https://gflex.ge/"
+    },
+    {
+      "code": "getit", "name": "Getit", "rule": "F5",
+      "state": null, "stateSays": "not known",
+      "usdPerKg": 9.90, "minKg": null, "stepKg": null,
+      "byVolume": false, "divisor": null, "divisorPublished": true, "volumeAboveKg": null, "neverByVolume": [],
+      "handling": null,
+      "clearanceGel": null,
+      "days": null, "daysFrom": null, "workingDays": true, "clearanceDays": null, "clearanceDaysFrom": null,
+      "asOf": "2026-12-07", "source": "getit.ge home page (undated), by physical weight", "url": "https://getit.ge/"
+    },
+    {
+      "code": "other", "name": "Other", "rule": null,
+      "state": null, "stateSays": "not known",
+      "usdPerKg": null, "minKg": null, "stepKg": null,
+      "byVolume": true, "divisor": 6000, "divisorPublished": false, "volumeAboveKg": null, "neverByVolume": [],
+      "handling": null,
+      "clearanceGel": null,
+      "days": null, "daysFrom": null, "workingDays": true, "clearanceDays": null, "clearanceDaysFrom": null,
+      "asOf": null, "source": "your choice", "url": null
+    }
+  ],
+  "_unknown": "What is counted when a forwarder publishes nothing: its clearance as USA2Georgia's 16 GEL, its days as 10 working days, clearance 4 working days, freight by the greater of real and volume weight (/6000). Each such part says it is an estimate.",
+  "unknownClearanceGel": 16,
+  "unknownDays": 10,
+  "unknownClearanceDays": 4,
+  "usLegDays": 7
+}

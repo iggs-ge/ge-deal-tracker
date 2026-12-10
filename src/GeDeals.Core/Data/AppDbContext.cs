@@ -59,6 +59,11 @@ public class AppDbContext(DbContextOptions<AppDbContext> options) : DbContext(op
     public DbSet<SourceDay> SourceDays => Set<SourceDay>();
     public DbSet<BackupCheck> BackupChecks => Set<BackupCheck>();
     public DbSet<ShopNotSame> ShopNotSame => Set<ShopNotSame>();
+    public DbSet<AbroadSearch> AbroadSearches => Set<AbroadSearch>();
+    public DbSet<AbroadOffer> AbroadOffers => Set<AbroadOffer>();
+    public DbSet<MarketPair> MarketPairs => Set<MarketPair>();
+    public DbSet<PriceChange> PriceChanges => Set<PriceChange>();
+    public DbSet<KindIndexWeek> KindIndexWeeks => Set<KindIndexWeek>();
 
     public static void Configure(DbContextOptionsBuilder options, string connectionString) =>
         options.UseNpgsql(connectionString).UseSnakeCaseNamingConvention()
@@ -77,6 +82,7 @@ public class AppDbContext(DbContextOptions<AppDbContext> options) : DbContext(op
         {
             e.HasKey(x => x.Code);
             e.Property(x => x.ReadEveryDays).HasDefaultValue(1);
+            e.Property(x => x.Market).HasDefaultValue(MarketCodes.Georgia);
             Json(e.Property(x => x.ReaderRow));
             Json(e.Property(x => x.Look));
         });
@@ -325,6 +331,8 @@ public class AppDbContext(DbContextOptions<AppDbContext> options) : DbContext(op
             e.HasIndex(x => x.ShopRef);
             // "Title and site disagree" reads only these.
             e.HasIndex(x => x.OverruledKind).HasFilter("overruled_kind is not null");
+            // "Same in the USA?" looks items up by the barcodes of US offers (AbroadPairEndpoints.PairsAsync); most items have none.
+            e.HasIndex(x => x.Barcode).HasFilter("barcode is not null");
             e.Property(x => x.Condition).HasDefaultValue(ShopCondition.New);
             Json(e.Property(x => x.Attributes)).HasDefaultValueSql("'{}'");
             Json(e.Property(x => x.Sizes));
@@ -337,6 +345,26 @@ public class AppDbContext(DbContextOptions<AppDbContext> options) : DbContext(op
             e.HasOne(x => x.Item).WithMany(x => x.Prices).OnDelete(DeleteBehavior.Restrict);
             e.Property(x => x.Currency).HasDefaultValue(ShopMoney.Gel);
             e.Property(x => x.Condition).HasDefaultValue(ShopCondition.New);
+        });
+
+        // Derived from shop_prices and rebuilt at will (docs/PLAN_0.12.md, section 13): deleting a site or a typed price deletes its changes too.
+        model.Entity<PriceChange>(e =>
+        {
+            e.HasIndex(x => x.NewPriceId).IsUnique();
+            e.HasIndex(x => x.NewFirstDay);
+            e.HasIndex(x => x.ChangePct);
+            e.HasOne(x => x.Item).WithMany().HasForeignKey(x => x.ItemId).OnDelete(DeleteBehavior.Cascade);
+            e.HasOne<ShopPrice>().WithMany().HasForeignKey(x => x.OldPriceId).OnDelete(DeleteBehavior.Cascade);
+            e.HasOne<ShopPrice>().WithMany().HasForeignKey(x => x.NewPriceId).OnDelete(DeleteBehavior.Cascade);
+            e.Property(x => x.ChangePct).HasPrecision(10, 2);
+        });
+
+        model.Entity<KindIndexWeek>(e =>
+        {
+            e.HasKey(x => new { x.KindCode, x.Week });
+            e.Property(x => x.Link).HasPrecision(12, 6);
+            e.Property(x => x.IndexValue).HasPrecision(12, 4);
+            e.Property(x => x.MedianChangePct).HasPrecision(10, 2);
         });
 
         model.Entity<ShopStockDay>(e =>
@@ -437,6 +465,42 @@ public class AppDbContext(DbContextOptions<AppDbContext> options) : DbContext(op
                 t.HasCheckConstraint("ck_shop_targets_look_again_days", "look_again_days in (3, 7, 14)");
                 t.HasCheckConstraint("ck_shop_targets_remind_month", "remind_month between 1 and 12");
             });
+        });
+
+        // Version 0.11: what to look for abroad (docs/PLAN_0.11.md, section 10).
+        model.Entity<AbroadSearch>(e =>
+        {
+            e.HasIndex(x => x.ProductId);
+            e.HasOne<Source>().WithMany().HasForeignKey(x => x.SourceCode).OnDelete(DeleteBehavior.Cascade);
+            // A product that is gone takes its searches along. A join moves them first (ShopRepair.JoinAsync).
+            e.HasOne(x => x.Product).WithMany().HasForeignKey(x => x.ProductId).OnDelete(DeleteBehavior.Cascade);
+            e.Property(x => x.WeightKg).HasPrecision(6, 2);
+            Json(e.Property(x => x.ReadAt)).HasDefaultValueSql("'{}'");
+        });
+
+        // Short copies of offers abroad, deleted by their licence (docs/PLAN_0.11.md, sections 6.3 and 10). No seller column.
+        model.Entity<AbroadOffer>(e =>
+        {
+            e.HasIndex(x => new { x.SourceCode, x.ExternalId, x.SearchId }).IsUnique(); // a copy per line: two lines can find the same item
+            e.HasIndex(x => x.Gtin13);
+            e.HasIndex(x => x.MakerKey);
+            e.HasIndex(x => x.DeviceKey);
+            e.HasIndex(x => x.DeleteAt);
+            e.HasIndex(x => x.SearchId);
+            e.HasOne<Source>().WithMany().HasForeignKey(x => x.SourceCode).OnDelete(DeleteBehavior.Cascade);
+            e.HasOne<AbroadSearch>().WithMany().HasForeignKey(x => x.SearchId).OnDelete(DeleteBehavior.SetNull);
+            e.Property(x => x.Price).HasPrecision(14, 2);
+            e.Property(x => x.Shipping).HasPrecision(14, 2);
+            e.Property(x => x.WeightKg).HasPrecision(6, 2);
+        });
+
+        // The owner's answers of "Same in the USA?" (docs/PLAN_0.11.md, section 7.2). A join copies them to the product that stays (ShopRepair.JoinAsync).
+        model.Entity<MarketPair>(e =>
+        {
+            e.ToTable("market_pairs");
+            e.HasKey(x => new { x.ProductId, x.UsKey });
+            e.HasIndex(x => x.UsKey);
+            e.HasOne<ShopProduct>().WithMany().HasForeignKey(x => x.ProductId).OnDelete(DeleteBehavior.Cascade);
         });
     }
 

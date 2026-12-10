@@ -1,7 +1,7 @@
 import { screen, waitFor, within } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { describe, expect, test } from 'vitest'
-import type { AppSettings, DataHealthDto, SourceDto } from '../src/api/types'
+import type { AppSettings, DashboardTodayDto, DataHealthDto, SourceDto } from '../src/api/types'
 import { today } from '../src/lib/format'
 import { renderApp } from './renderApp'
 
@@ -15,11 +15,23 @@ describe('Settings, Data', () => {
     renderApp('/settings/data')
     const line = within((await main().findByRole('heading', { level: 2, name: 'Data today' })).closest('section')!)
     expect(await line.findByText(/^[0-9,]+ shop prices from [0-9]+ sites and [0-9,]+ second-hand ads\.$/)).toBeTruthy()
-    expect(line.getByText(/seen in the last 2 days\. History since .* \(4 days\): "usual price" from /)).toBeTruthy()
+    expect(line.getByText(/seen in the last 2 days\. History since .* \(\d+ days\): long enough for a usual price\./)).toBeTruthy()
     expect(line.getByText(/ in 2 or more shops \([0-9.]+%\)\.$/)).toBeTruthy()
     expect(line.getByText(/^last checked restore: .*, all rows there$/)).toBeTruthy()
     expect(line.getByText(/^second copy missing since /).className).toContain('text-warn')
-    expect(line.getByRole('link', { name: /sites need you$/ }).getAttribute('href')).toBe('/settings/sites?view=health&show=needsYou')
+    // The words and counts of the Home tile (docs/PLAN_0.12.md, section 5.1), never the "need you" of 0.11 that adds both.
+    expect((await line.findByRole('link', { name: /^\d+ need a fix$/ })).getAttribute('href')).toBe('/dashboards/data?show=needsFix')
+    expect(line.getByRole('link', { name: /^\d+ to decide$/ }).getAttribute('href')).toBe('/dashboards/data?show=toDecide')
+    expect(line.queryByText(/need you/)).toBeNull()
+  })
+
+  test('with the real mix the line says 33 need a fix and 26 to decide, as the tile does', async () => {
+    renderApp('/settings/data', 'full', (url, answer) => {
+      if (url === '/api/dashboards/today') Object.assign((answer as DashboardTodayDto).data, { needFix: 33, newSinceYesterday: 5, toDecide: 26 })
+    })
+    const line = within((await main().findByRole('heading', { level: 2, name: 'Data today' })).closest('section')!)
+    expect(await line.findByRole('link', { name: '33 need a fix' })).toBeTruthy()
+    expect(line.getByRole('link', { name: '26 to decide' })).toBeTruthy()
   })
 
   test('without data it says so, and nothing was checked or copied', async () => {
@@ -109,6 +121,18 @@ describe('Home', () => {
     expect((await block.findByRole('link', { name: '3 pairs of "Same product?" to check' })).getAttribute('href')).toBe('/settings/sites/unsorted?tab=same')
   })
 
+  test('"Data today" also says how many pairs of "Same in the USA?" wait while the USA is on', async () => {
+    const json = { 'Content-Type': 'application/json' }
+    const { client } = renderApp('/settings/data')
+    const settings = (await (await fetch('/api/settings')).json()) as AppSettings
+    await fetch('/api/settings', { method: 'PUT', headers: json, body: JSON.stringify({ ...settings, approvals: { 'ebay-us': { state: 'approved', on: '2026-12-01' } } }) })
+    await fetch('/api/keys/ebay-us', { method: 'PUT', headers: json, body: JSON.stringify({ fields: { AppId: 'app', CertId: 'cert' } }) })
+    await fetch('/api/sources/ebay-us', { method: 'PUT', headers: json, body: JSON.stringify({ enabled: true, dailyPageLimit: 400 }) })
+    await client.invalidateQueries()
+    const block = within((await main().findByRole('heading', { level: 2, name: 'Data today' })).closest('section')!)
+    expect((await block.findByRole('link', { name: '2 pairs of "Same in the USA?" to check' }, { timeout: 10_000 })).getAttribute('href')).toBe('/settings/sites/unsorted?tab=usa')
+  })
+
   test('with no pair to check, "Data today" says nothing of them', async () => {
     renderApp('/settings/data', 'empty')
     const block = within((await main().findByRole('heading', { level: 2, name: 'Data today' })).closest('section')!)
@@ -120,7 +144,7 @@ describe('Home', () => {
 describe('Settings, Sites', () => {
   test('the pairs that wait are named beside "Not sorted", not only behind it', async () => {
     renderApp('/settings/sites')
-    expect((await main().findByRole('link', { name: '3 pairs to check' })).getAttribute('href')).toBe('/settings/sites/unsorted?tab=same')
+    expect((await main().findByRole('link', { name: '3 pairs to check' }, { timeout: 10_000 })).getAttribute('href')).toBe('/settings/sites/unsorted?tab=same')
     expect(main().getByRole('link', { name: 'Not sorted' }).getAttribute('href')).toBe('/settings/sites/unsorted')
   })
 })
@@ -153,9 +177,17 @@ const withTroubles = (url: string, answer: unknown) => {
   const base = all.find((x) => x.group === 'shop')!
   all.splice(0, all.length, ...TROUBLES.map(([code, part]) => site(base, code, part)))
 }
+/** The row of a site; the table has pages of 25 sites, so it goes on to the next page until the site is there. */
 const rowNamed = async (name: string) => {
-  const table = await main().findByRole('table', { name: 'Data health of each site' })
-  return within(within(table).getAllByRole('row').find((x) => x.querySelector('td')?.textContent === name)!)
+  for (;;) {
+    const table = await main().findByRole('table', { name: 'Data health of each site' })
+    const row = within(table).getAllByRole('row').find((x) => x.querySelector('td')?.textContent === name)
+    if (row) return within(row)
+    const section = within(table.closest('section')!)
+    const next = section.getByRole('button', { name: 'Next' }) as HTMLButtonElement
+    if (next.disabled) throw new Error(`no row ${name}`)
+    await userEvent.click(next)
+  }
 }
 const rowOf = (code: string) => rowNamed(`${code}.example`)
 
@@ -218,12 +250,28 @@ describe('Settings, Sites, Data health', () => {
     expect(within(region).getAllByRole('columnheader').map((x) => x.textContent).slice(0, 2)).toEqual(['Site', 'What you can do'])
   })
 
-  test('the view is chosen from a list and the cards stay as before', async () => {
+  test('on a phone each site is a stack of "label: value" lines, not a table wider than the screen', async () => {
+    renderApp('/dashboards/data')
+    const region = await main().findByRole('region', { name: 'Data health of each site' })
+    const table = region.querySelector('table')!
+    expect(table.className).toContain('max-sm:block')
+    expect(table.querySelector('thead')!.className).toContain('max-sm:hidden')
+    const cells = within(within(region).getAllByRole('row')[1]).getAllByRole('cell')
+    expect(cells.map((x) => x.getAttribute('data-label')).slice(0, 2)).toEqual(['Site', 'What you can do'])
+    expect(cells[1].className).toContain('max-sm:before:content-[attr(data-label)]')
+  })
+
+  test('the view is chosen from a list: the health table is on Data health now, and the cards stay as before', async () => {
     const user = userEvent.setup()
     renderApp('/settings/sites')
     await user.selectOptions(await main().findByLabelText('Show'), 'health')
     expect(await main().findByRole('table', { name: 'Data health of each site' })).toBeTruthy()
-    await user.selectOptions(main().getByLabelText('Show'), 'cards')
-    await waitFor(() => expect(main().queryByRole('table', { name: 'Data health of each site' })).toBeNull())
+    expect(screen.getByRole('heading', { level: 2, name: 'Data health' })).toBeTruthy()
+  })
+
+  test('the cards of the sites stay as before', async () => {
+    renderApp('/settings/sites')
+    expect(await main().findByLabelText('Show')).toBeTruthy()
+    expect(main().queryByRole('table', { name: 'Data health of each site' })).toBeNull()
   })
 })

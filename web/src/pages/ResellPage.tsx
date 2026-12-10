@@ -4,10 +4,10 @@ import { useResellIdeas, useShops } from '../api/hooks'
 import type { ResellIdeaDto, ResellIdeasDto } from '../api/types'
 import { Pager } from '../components/domain'
 import { NumberField, SelectField } from '../components/forms'
-import { IdeaRow, ResellTabs } from '../components/Resell'
+import { IdeaRow, ResellFrame } from '../components/Resell'
 import { SaveSearch } from '../components/SaveSearch'
 import { KindsPicker } from '../components/ShopKinds'
-import { Button, Card, EmptyState, linkClass, Loaded, Page, RowList, Section } from '../components/ui'
+import { Button, Card, EmptyState, linkClass, Loaded, RowList, Section } from '../components/ui'
 import { useI18n } from '../i18n'
 import { EVIDENCE, IDEA_SORTS, ideasQuery } from '../lib/shops'
 import { useDraft, useFilterParams } from '../lib/useParams'
@@ -32,8 +32,7 @@ export function ResellPage() {
   const [money, setMoney] = useDraft(query.money, (value) => set({ money: amount(value) }))
   const [min, setMin] = useDraft(query.min, (value) => set({ min: amount(value) }))
   return (
-    <Page title={t('resell.page')} lead={t('resell.lead')}>
-      <ResellTabs />
+    <ResellFrame lead={t('resell.lead')}>
       <Card className="grid gap-5 p-5 sm:grid-cols-2 lg:grid-cols-4">
         <NumberField label={t('resell.money')} value={money} onChange={setMoney} min={1} max={1_000_000} unit="₾" placeholder={t('common.any')} />
         <KindsPicker label={t('resell.kind')} values={query.kind ? [query.kind] : []} onChange={([next]) => set({ kind: next ?? '' })} single />
@@ -45,7 +44,7 @@ export function ResellPage() {
         </div>
       </Card>
       <Loaded query={ideas}>{(data) => <Found data={data} onMoney={(value) => setMoney(value)} filtered={Boolean(query.kind || query.evidence || query.min)} />}</Loaded>
-    </Page>
+    </ResellFrame>
   )
 }
 
@@ -70,7 +69,7 @@ function Found({ data, onMoney, filtered }: { data: ResellIdeasDto; onMoney: (mo
         {!data.costsSet && (
           <p>
             {t('resell.noCosts')}{' '}
-            <Link to="/flips?tab=costs" className={linkClass}>
+            <Link to="/resell/costs" className={linkClass}>
               {t('costs.enter')}
             </Link>
           </p>

@@ -9,6 +9,8 @@ import { Tile } from './Tiles'
 import { ButtonLink, EmptyState, linkClass, RowList, Section } from './ui'
 
 export const isAddress = (text: string) => isWebUrl(text) || /^[\w.-]+\.ge\//i.test(text)
+/** Check a price with Brand and Model from the search words (docs/PLAN_0.12.md, section 6, finding 2). An address is no words. */
+export const checkWordsPath = (q: string) => (q.trim().length > 1 && !isAddress(q) ? `/check?q=${encodeURIComponent(q.trim())}` : '/check')
 
 /** The first result in the order of the page. The words inside an address mean nothing. */
 export function firstPath(q: string, { link, choices, products, categories, listings }: SearchDto) {
@@ -49,7 +51,16 @@ export function SecondHandResults({ q, data }: { q: string; data: SearchDto }) {
   if (isNothing(data)) {
     return (
       <div className="space-y-6">
-        <EmptyState title={t('search.nothingTitle', { q })}>{t('search.nothing')}</EmptyState>
+        <EmptyState
+          title={t('search.nothingTitle', { q })}
+          action={
+            <ButtonLink kind="primary" to={checkWordsPath(q)}>
+              {t('nav.check')}
+            </ButtonLink>
+          }
+        >
+          {t('search.nothing')}
+        </EmptyState>
         <Section title={t('search.choose')}>
           <ul className="grid grid-cols-2 gap-2 sm:grid-cols-3 sm:gap-3 xl:grid-cols-6">
             {domain.children(null).map((node) => (

@@ -44,7 +44,7 @@ public class ShopEndpointTests : IAsyncLifetime
         var shops = await _app.GetAsync<ShopsDto>("/shops");
         Assert.Equal((276, true, null), (shops.Shops.Count, shops.NewYear, shops.Reading.FirstDay));
         Assert.All(shops.Kinds, k => Assert.Equal(0, k.PriceCount));
-        Assert.Equal(["myList", "ideas", "secondHand"], (await _app.GetAsync<ShopHomeDto>("/shops/home")).Blocks.Select(b => b.Code));
+        Assert.Equal(["brief", "myList", "ideas", "secondHand"], (await _app.GetAsync<ShopHomeDto>("/shops/home")).Blocks.Select(b => b.Code));
         Assert.Equal(4, (await _app.GetAsync<ShopNewYearDto>("/shops/new-year")).Parts.Count);
         Assert.Equal(0, (await _app.GetAsync<ShopPricesDto>("/shops/prices")).Total);
         Assert.Equal((0, null), (await _app.GetAsync<ShopPricesDto>("/shops/prices?kind=milk")) is var milk ? (milk.Total, milk.Planned) : default);
@@ -571,8 +571,8 @@ public class ShopEndpointTests : IAsyncLifetime
     public async Task What_I_want_to_see_is_kept_apart_from_the_other_settings()
     {
         var settings = await _app.GetAsync<ShopSettings>("/shops/settings");
-        Assert.Equal((10, 10, 3), (settings.GoodPricePct, settings.Blocks.Length, settings.Audiences.Length));
-        Assert.Equal(["myList", "newYear", "ideas", "worthALook", "endsSoon", "secondHand"], settings.Blocks.Where(b => b.Shown).Select(b => b.Code));
+        Assert.Equal((10, 11, 3), (settings.GoodPricePct, settings.Blocks.Length, settings.Audiences.Length));
+        Assert.Equal(["glance", "brief", "myList", "newYear", "ideas", "worthALook", "endsSoon", "secondHand"], settings.Blocks.Where(b => b.Shown).Select(b => b.Code));
         var mine = settings with
         {
             Kinds = ["food", "food"], Shops = ["2nabiji"], HiddenWords = [" fur "], GoodPricePct = 20, HintClosed = true,
@@ -580,8 +580,8 @@ public class ShopEndpointTests : IAsyncLifetime
         };
         var saved = await _app.SendAsync<ShopSettings>(Put, "/shops/settings", mine);
         Assert.Equal(["food", "fur"], saved.Kinds.Concat(saved.HiddenWords));
-        Assert.Equal(["endsSoon", "myList", "newYear", "ideas", "worthALook", "secondHand", "toSell", "cheaper", "brief", "dataToday"], saved.Blocks.Select(b => b.Code));
-        Assert.DoesNotContain(saved.Blocks, b => b.Shown);
+        Assert.Equal(["glance", "endsSoon", "brief", "myList", "newYear", "ideas", "worthALook", "secondHand", "toSell", "cheaper", "dataToday"], saved.Blocks.Select(b => b.Code));
+        Assert.Equal("glance", Assert.Single(saved.Blocks, b => b.Shown).Code); // the tiles come back shown: this list never had them
         Assert.Equal(1, _app.Queue.WaitingCount); // another limit judges everything again
         await _app.SendAsync<ShopSettings>(Put, "/shops/settings", saved with { HintClosed = false });
         Assert.Equal(1, _app.Queue.WaitingCount);
@@ -626,22 +626,34 @@ public class ShopEndpointTests : IAsyncLifetime
         {
             Blocks = blocks, SavedSearches = [new("Boots, 42", "/shops/kind/boots?size=42")], Orders = [new("food", "price", true)], SmallestDifferenceGel = 25,
         });
-        Assert.Equal(["kind milk 3", "kind boots 10", "search Boots, 42 5", "cheaper  5"], saved.Blocks.Where(b => b.Shown).Select(b => $"{b.Code} {b.Value} {b.Rows}"));
+        // The tiles of Home come back first: a web app of before 0.12 does not know them.
+        Assert.Equal(["glance  5", "kind milk 3", "kind boots 10", "search Boots, 42 5", "cheaper  5"], saved.Blocks.Where(b => b.Shown).Select(b => $"{b.Code} {b.Value} {b.Rows}"));
         Assert.Equal(("/shops/kind/boots?size=42", "price", 25m), (saved.SavedSearches[0].Path, saved.Orders[0].Order, saved.SmallestDifferenceGel));
         // What an older web app sends has none of the new fields.
         var old = await _app.SendAsync<ShopSettings>(Put, "/shops/settings", new { kinds = Array.Empty<string>(), audiences = new[] { "men" }, blocks = new[] { new { code = "myList", shown = true } } });
         Assert.Equal((5, 10m, true), (old.Blocks[0].Rows, old.SmallestDifferenceGel, old.Blocks[0].Shown));
     }
 
-    /// <summary>Version 0.7 had five blocks. Who never changed them gets the new ones, and a changed order stays.</summary>
+    /// <summary>
+    /// Version 0.7 had five blocks, 0.11 ten. Who never changed them gets the new ones, and a changed order stays. The tiles of 0.12 come first and shown
+    /// once, then the switch of the customer stays (docs/PLAN_0.12.md, section 5.2).
+    /// </summary>
     [Fact]
     public void The_blocks_of_an_older_version()
     {
         ShopBlock[] old = [.. new[] { "myList", "newYear", "worthALook", "endsSoon", "secondHand" }.Select(c => new ShopBlock(c, true))];
+        ShopBlock[] of011 = [.. new[] { "myList", "newYear", "ideas", "worthALook", "endsSoon", "secondHand", "toSell", "cheaper", "brief", "dataToday" }.Select((c, i) => new ShopBlock(c, i < 6))];
         string Shown(ShopBlock[] blocks) => string.Join(' ', new ShopSettings { Blocks = blocks }.WithAllBlocks().Blocks.Where(b => b.Shown).Select(b => b.Code));
-        Assert.Equal("myList newYear ideas worthALook endsSoon secondHand", Shown(old));
-        Assert.Equal("newYear myList worthALook endsSoon secondHand", Shown([old[1], old[0], .. old[2..]]));
-        Assert.Equal("myList newYear worthALook endsSoon", Shown([.. old[..4], old[4] with { Shown = false }]));
+        const string Now = "glance brief myList newYear ideas worthALook endsSoon secondHand";
+        Assert.Equal(Now, Shown(old));
+        Assert.Equal(Now, Shown(of011));
+        Assert.Equal(Now, Shown(new ShopSettings().Blocks));
+        Assert.Equal("glance newYear myList worthALook endsSoon secondHand", Shown([old[1], old[0], .. old[2..]]));
+        Assert.Equal("glance myList newYear worthALook endsSoon", Shown([.. old[..4], old[4] with { Shown = false }]));
+        Assert.Equal("glance newYear myList ideas worthALook endsSoon secondHand", Shown([of011[1], of011[0], .. of011[2..]]));
+        Assert.Equal("myList brief", Shown([new("myList", true), new("glance", false), new("brief", true)]));
+        // Who never chose gets 3 rows a block, so that Home stays short; 5 is a choice (docs/PLAN_0.12.md, section 5.2).
+        Assert.All(new ShopSettings { Blocks = of011 }.WithAllBlocks().Blocks, b => Assert.Equal(3, b.Rows));
     }
 
     // ---- the other addresses ----

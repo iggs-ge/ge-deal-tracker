@@ -8,7 +8,7 @@ using GeDeals.Core.Shops;
 namespace GeDeals.Valuation.Shops;
 
 /// <summary>What a followed product cost since it began, and when somebody looks again (docs/PLAN_0.8.md, sections 6.2 and 6.3).</summary>
-/// <param name="Points">A new one where the price changes, and the last known day.</param>
+/// <param name="Points">A new one where the price changes, and the last known day. Around days nobody looked: the last day before them, and the next one marked AfterGap.</param>
 internal sealed record TrackHistory(IReadOnlyList<ShopPointDto> Points, int DaysSeen)
 {
     public static readonly TrackHistory Empty = new([], 0);
@@ -46,9 +46,20 @@ internal sealed record TrackHistory(IReadOnlyList<ShopPointDto> Points, int Days
         if (target.StartPrice is { } first)
             days.TryAdd(began, first); // nobody looked on that day
         var points = new List<ShopPointDto>();
+        (DateOnly Day, decimal Price)? before = null;
         foreach (var (day, price) in days)
-            if (points.Count == 0 || points[^1].Price != price || day == days.Keys.Last())
+        {
+            if (before is { } last && last.Day.AddDays(1) != day)
+            {
+                // Nobody looked between them: the last day before the gap ends the line, and the next one begins it again.
+                if (points[^1].Day != last.Day)
+                    points.Add(new(last.Day, last.Price));
+                points.Add(new(day, price, AfterGap: true));
+            }
+            else if (points.Count == 0 || points[^1].Price != price || day == days.Keys.Last())
                 points.Add(new(day, price));
+            before = (day, price);
+        }
         return new(points, Math.Max(looks.Values.DefaultIfEmpty().Max(), days.Count > 0 ? 1 : 0));
     }
 

@@ -1,11 +1,14 @@
 // Data health (docs/PLAN_0.10.md, section 8): the shares of each site, the line of the whole database, the checked restore and the second copy.
-import type { AppSettings, DataHealthDto, DriveDto, RestoreCheckDto, SourceDto, StatusDto } from '../src/api/types'
+import type { AppSettings, DataHealthDto, DriveDto, MarketHealthDto, RestoreCheckDto, SourceDto, StatusDto } from '../src/api/types'
 import type { MockResponse, Scenario } from './mock'
+import { historyOf } from './mockHistory'
 
 const HOUR = 3_600_000
 const DAY = 24 * HOUR
 const ago = (ms: number) => new Date(Date.now() - ms).toISOString()
-const dayIn = (days: number) => new Date(Date.now() + days * DAY).toISOString().slice(0, 10)
+/** A day in Tbilisi (UTC+4), as the server counts days. */
+const dayIn = (days: number) => new Date(Date.now() + 4 * HOUR + days * DAY).toISOString().slice(0, 10)
+const addDay = (day: string, days: number) => new Date(Date.parse(`${day}T00:00:00Z`) + days * DAY).toISOString().slice(0, 10)
 
 type HealthKey = 'seenIn2DaysPct' | 'unknownStockPct' | 'notRecognisedPct' | 'newSinceYesterday' | 'goneSinceYesterday' | 'siteGoodsTrusted' | 'shareOfSitePct'
 
@@ -45,7 +48,7 @@ const DRIVES: DriveDto[] = [
  * full: checked on Sunday, all rows there; a second copy on F:, a drive that is not connected, missing since 5 hours. today: checked, not enough disk. Others: never checked, no copy.
  * The button starts a check that ends with all rows there at the next question.
  */
-export function createHealth(scenario: Scenario, sources: () => SourceDto[], settings: () => AppSettings, shopPrices: () => number, listings: () => number) {
+export function createHealth(scenario: Scenario, sources: () => SourceDto[], settings: () => AppSettings, shopPrices: () => number, listings: () => number, markets: () => MarketHealthDto[]) {
   const full = scenario === 'full' || scenario === 'running'
   const counts = { shop_prices: 231_904, shop_items: 221_271, shop_stock: 48_210, listings: 771, flips: 3 }
   let restore: RestoreCheckDto | null = full
@@ -79,10 +82,13 @@ export function createHealth(scenario: Scenario, sources: () => SourceDto[], set
     if (pending > 0 && --pending === 0) restore = { at: new Date().toISOString(), ok: true, file: `ge_deals-${dayIn(0)}.dump`, counts, problem: null }
     return {
       shopPrices: shopPrices(), shops: shops.length, listings: listings(), seenIn2DaysPct: goods > 0 ? Math.round((1000 * seen) / goods) / 10 : null,
-      historySince: shopPrices() > 0 ? dayIn(full ? -3 : 0) : null, usualFrom: shopPrices() > 0 ? dayIn(full ? 11 : 14) : null,
+      // The same first day as the dashboards of the mock; a scenario they give none keeps its own.
+      historySince: shopPrices() > 0 ? (historyOf(scenario) ?? dayIn(full ? -3 : 0)) : null,
+      usualFrom: shopPrices() > 0 ? addDay(historyOf(scenario) ?? dayIn(full ? -3 : 0), 14) : null,
       products, inTwoOrMoreShops: Math.round(products * 0.01), needYou: all.filter((s) => s.needsYou !== null).length, errors: all.filter((s) => s.health === 'error').length,
       lastRestoreCheck: restore, restoreCheckRunning: pending > 0,
       secondCopy: copy(),
+      markets: markets(),
     }
   }
 

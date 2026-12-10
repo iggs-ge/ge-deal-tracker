@@ -6,6 +6,7 @@ using GeDeals.Core.Dtos;
 using GeDeals.Core.Model;
 using GeDeals.Core.Shops;
 using GeDeals.TestSupport;
+using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.DependencyInjection;
 
 namespace GeDeals.Api.Tests;
@@ -57,6 +58,23 @@ public class UpdateEndpointTests : IAsyncLifetime
         _app.Queue.ReadsSites = false;
         var refused = await _app.SendAsync<UpdateRefusedDto>(Post, "/shops/updates", Product(1), HttpStatusCode.Conflict);
         Assert.Equal(UpdateRefusal.Off, refused.Problem);
+    }
+
+    /// <summary>Every shop is Georgian: with Georgia off no update would ever start (docs/PLAN_0.11.md, section 4.2).</summary>
+    [Fact]
+    public async Task With_Georgia_off_no_update_is_taken()
+    {
+        await ReadMilkAsync();
+        _app.Queue.ReadsSites = true;
+        await using (var db = _app.Db())
+        {
+            var settings = await db.Settings.SingleAsync();
+            settings.Data = settings.Data with { Markets = [MarketCodes.Usa] };
+            await db.SaveChangesAsync();
+        }
+        var refused = await _app.SendAsync<UpdateRefusedDto>(Post, "/shops/updates", Product(1, tomorrow: true), HttpStatusCode.Conflict);
+        Assert.Equal(UpdateRefusal.GeorgiaOff, refused.Problem);
+        Assert.Empty(await _app.GetAsync<UpdateDto[]>("/shops/updates"));
     }
 
     [Fact]

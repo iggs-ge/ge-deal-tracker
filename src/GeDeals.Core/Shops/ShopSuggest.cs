@@ -217,7 +217,7 @@ public sealed class ShopSuggest
             var current = product.Items.FindAll(i => i.StateOf(_today) == ShopState.Current);
             var shown = current.OrderBy(i => i.Price).ThenBy(i => i.Id).FirstOrDefault();
             var title = (shown ?? product.Items.MinBy(i => i.Id)!).Title;
-            return new Thing(product, ShopNames.Of(product, title), title, product.SearchText.Split(' '), current.Count, shown);
+            return new Thing(product, ShopNames.Display(product, title), title, product.SearchText.Split(' '), current.Count, shown);
         });
     }
 

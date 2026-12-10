@@ -136,6 +136,77 @@ public sealed record AppSettings
     /// Old JSON reads as none.
     /// </summary>
     public string? BackupCopyFolder { get; init; }
+
+    /// <summary>Codes of markets-json that are switched on (docs/PLAN_0.11.md, section 4.1). Georgia alone at first. Old JSON reads as Georgia alone.</summary>
+    public IReadOnlyList<string> Markets { get; init; } = [MarketCodes.Georgia];
+
+    /// <summary>"What to look for in the USA": the products of so many current Georgian ideas and of My list become searches. 0, 25, 50 or 100.</summary>
+    public int AbroadIdeaProducts { get; init; } = 50;
+
+    /// <summary>Per source code: what the owner said about the approval that a source of abroad-sources.json with needsApproval wants. None: not applied.</summary>
+    public IReadOnlyDictionary<string, SourceApproval> Approvals { get; init; } = new Dictionary<string, SourceApproval>();
+
+    /// <summary>Import costs: the forwarder, the US side, the weights per kind and which taxes are shown (docs/PLAN_0.11.md, section 5.1). Old JSON reads as the defaults.</summary>
+    public ImportSettings Import { get; init; } = new();
+
+    /// <summary>By value, also of the list and the dictionary: two settings with the same markets are the same settings.</summary>
+    public bool Equals(AppSettings? other) => other is not null && Text(this) == Text(other);
+
+    public override int GetHashCode() => Text(this).GetHashCode(StringComparison.Ordinal);
+
+    private static string Text(AppSettings settings) => System.Text.Json.JsonSerializer.Serialize(
+        settings with
+        {
+            Approvals = new SortedDictionary<string, SourceApproval>(settings.Approvals.ToDictionary(), StringComparer.Ordinal),
+            Import = settings.Import with { Weights = new SortedDictionary<string, ParcelSize>(settings.Import.Weights.ToDictionary(), StringComparer.Ordinal) },
+        }, Config.JsonDefaults.Storage);
+}
+
+/// <summary>How the cost of bringing a thing from abroad is counted (docs/PLAN_0.11.md, section 5.1). Every value is chosen from a list.</summary>
+/// <remarks>Equality goes through <see cref="AppSettings"/>, which compares the dictionary by value.</remarks>
+public sealed record ImportSettings
+{
+    /// <summary>A code of forwarders.json.</summary>
+    public string Forwarder { get; init; } = "usa2georgia";
+
+    /// <summary>USD per kg of the forwarder "other", from 7.00 to 12.00 in steps of 0.05. Null for the others.</summary>
+    public decimal? OtherUsdPerKg { get; init; }
+
+    /// <summary>Where the forwarder's US address is: "DE", "OR" or "other" (then <see cref="SalesTaxPct"/>). Null: as the forwarder says.</summary>
+    public string? UsState { get; init; }
+
+    /// <summary>Sales tax of the state "other", 0 to 10 in steps of 0.25.</summary>
+    public decimal SalesTaxPct { get; init; }
+
+    /// <summary>US shipping to the forwarder when the shop does not say: 0, 4, 7, 10 or 15 USD.</summary>
+    public decimal UsShippingUsd { get; init; } = 7;
+
+    /// <summary>Insurance, a part of the item: 0, 1, 2 or 3.</summary>
+    public decimal InsurancePct { get; init; }
+
+    /// <summary>Per kind code: the owner's weight and box instead of our guess.</summary>
+    public IReadOnlyDictionary<string, ParcelSize> Weights { get; init; } = new Dictionary<string, ParcelSize>();
+
+    /// <summary>Which taxes the product page shows. Ideas, the budget and niches always count "to resell".</summary>
+    public TaxesFor TaxesFor { get; init; } = TaxesFor.Both;
+}
+
+/// <param name="Kg">From the list of weights.</param>
+/// <param name="BoxCm">Length, width and height in cm, from the list of boxes. Null: not known.</param>
+public sealed record ParcelSize(decimal Kg, IReadOnlyList<int>? BoxCm = null);
+
+public enum TaxesFor { Resell, Own, Both }
+
+/// <summary>What the owner said about the approval of an API, eBay's Buy APIs for one (docs/PLAN_0.11.md, section 4.1).</summary>
+/// <param name="On">The day it was approved. Only with <see cref="ApprovalState.Approved"/>.</param>
+public sealed record SourceApproval(ApprovalState State, DateOnly? On = null);
+
+public enum ApprovalState { NotApplied, Waiting, Approved }
+
+public static class MarketCodes
+{
+    public const string Georgia = "GE";
+    public const string Usa = "US";
 }
 
 /// <summary>What the customer looks for: a category of the common tree and optional filters (keys of CategoryCatalog).</summary>

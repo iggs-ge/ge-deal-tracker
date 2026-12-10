@@ -1,57 +1,99 @@
 import { useQueryClient } from '@tanstack/react-query'
-import { useEffect, useRef } from 'react'
+import { lazy, Suspense, useEffect, useRef, type ComponentType } from 'react'
 import { Link, Navigate, NavLink, Outlet, Route, Routes, useLocation, useParams } from 'react-router'
-import { useFocusTargets, useStatus } from './api/hooks'
-import { SaveLink, useDomain } from './components/domain'
+import { useDashboardToday, useFocusTargets, useStatus } from './api/hooks'
+import { useDomain } from './components/domain'
 import { Icon, type IconName } from './components/icons'
 import { Preferences } from './components/Preferences'
 import { ShopSearch } from './components/SearchForm'
-import { ButtonLink, EmptyState, linkClass, Page, Tag, useErrorText } from './components/ui'
+import { ButtonLink, EmptyState, linkClass, Page, Skeleton, Tag, useErrorText } from './components/ui'
 import { UpdatesBadge } from './components/UpdateNow'
 import { useI18n, type Key } from './i18n'
-import { AddPricePage } from './pages/AddPricePage'
-import { AddShopPage } from './pages/AddShopPage'
-import { AlertsPage } from './pages/AlertsPage'
-import { CategoryPage } from './pages/CategoryPage'
-import { CheckPage } from './pages/CheckPage'
-import { DataPage } from './pages/DataPage'
-import { DealCheckPage } from './pages/DealCheckPage'
-import { FlipsPage } from './pages/FlipsPage'
 import { HomePage } from './pages/HomePage'
-import { ListingPage } from './pages/ListingPage'
-import { ListingsPage } from './pages/ListingsPage'
-import { LiveCheckPage } from './pages/LiveCheckPage'
-import { MarketGroupPage, MarketPage } from './pages/MarketPage'
 import { MyListPage } from './pages/MyListPage'
-import { NewFindsPage } from './pages/NewFindsPage'
-import { NewYearPage } from './pages/NewYearPage'
-import { BriefPage } from './pages/BriefPage'
-import { BudgetPage } from './pages/BudgetPage'
-import { NichePage, NichesPage } from './pages/NichesPage'
-import { ProductPage } from './pages/ProductPage'
-import { ResellPage } from './pages/ResellPage'
-import { SavePage } from './pages/SavePage'
-import { SecondHandPage } from './pages/SecondHandPage'
-import { MoneySettingsPage, SettingsPage } from './pages/SettingsPage'
 import { FindPage, ShopKindPage } from './pages/FindPage'
-import { OffersPage } from './pages/OffersPage'
 import { ShopProductPage } from './pages/ShopProductPage'
 import { ShopsPage } from './pages/ShopsPage'
-import { SitesPage } from './pages/SitesPage'
-import { UnsortedPage } from './pages/UnsortedPage'
-import { WantToSeePage } from './pages/WantToSeePage'
-import { WatchEditorPage } from './pages/WatchEditorPage'
 import { WatchPage } from './pages/WatchPage'
-import { WhenToBuyPage } from './pages/WhenToBuyPage'
 
-/** The customer's questions, in the order they come up. Everything technical is behind the last one. */
-const menu: { to: string; icon: IconName; label: Key }[] = [
-  { to: '/', icon: 'home', label: 'nav.home' },
-  { to: '/shops', icon: 'bag', label: 'nav.shops' },
-  { to: '/second-hand', icon: 'deals', label: 'nav.secondHand' },
-  { to: '/my-list', icon: 'list', label: 'nav.myList' },
-  { to: '/settings', icon: 'settings', label: 'nav.settings' },
+/**
+ * Pages away from the daily path load when they are first opened (docs/PLAN_0.12.md, section 4.3): Buy to resell, Settings and second-hand, and
+ * since the task test of 0.12 also Offers, New Year, New finds and I saw a price, to keep the first load under 750 KB. Home, Shops, the search results,
+ * the product page and My list stay in the first load. Watch is part of My list, so it stays too.
+ */
+function lazyPage<K extends string>(load: () => Promise<{ [P in K]: ComponentType }>, name: K) {
+  loaders.push(load)
+  return lazy(async () => ({ default: (await load())[name] }))
+}
+
+const loaders: (() => Promise<unknown>)[] = []
+
+/** Loads every lazy page now. For the tests: a page that loads while a test waits for it can take longer than the test waits. */
+export const preloadPages = () => Promise.all(loaders.map((load) => load()))
+
+const AbroadPage = lazyPage(() => import('./pages/AbroadPage'), 'AbroadPage')
+const AddShopPage = lazyPage(() => import('./pages/AddShopPage'), 'AddShopPage')
+const AlertsPage = lazyPage(() => import('./pages/AlertsPage'), 'AlertsPage')
+const ImportPage = lazyPage(() => import('./pages/ImportPage'), 'ImportPage')
+const CategoryPage = lazyPage(() => import('./pages/CategoryPage'), 'CategoryPage')
+const CheckPage = lazyPage(() => import('./pages/CheckPage'), 'CheckPage')
+const DataPage = lazyPage(() => import('./pages/DataPage'), 'DataPage')
+const DealCheckPage = lazyPage(() => import('./pages/DealCheckPage'), 'DealCheckPage')
+const FlipsPage = lazyPage(() => import('./pages/FlipsPage'), 'FlipsPage')
+const ListingPage = lazyPage(() => import('./pages/ListingPage'), 'ListingPage')
+const ListingsPage = lazyPage(() => import('./pages/ListingsPage'), 'ListingsPage')
+const LiveCheckPage = lazyPage(() => import('./pages/LiveCheckPage'), 'LiveCheckPage')
+const BriefPage = lazyPage(() => import('./pages/BriefPage'), 'BriefPage')
+const BudgetPage = lazyPage(() => import('./pages/BudgetPage'), 'BudgetPage')
+const ImportIdeasPage = lazyPage(() => import('./pages/ImportIdeasPage'), 'ImportIdeasPage')
+const ProductPage = lazyPage(() => import('./pages/ProductPage'), 'ProductPage')
+const ResellPage = lazyPage(() => import('./pages/ResellPage'), 'ResellPage')
+const SavePage = lazyPage(() => import('./pages/SavePage'), 'SavePage')
+const SecondHandPage = lazyPage(() => import('./pages/SecondHandPage'), 'SecondHandPage')
+const SitesPage = lazyPage(() => import('./pages/SitesPage'), 'SitesPage')
+const UnsortedPage = lazyPage(() => import('./pages/UnsortedPage'), 'UnsortedPage')
+const WantToSeePage = lazyPage(() => import('./pages/WantToSeePage'), 'WantToSeePage')
+const WatchEditorPage = lazyPage(() => import('./pages/WatchEditorPage'), 'WatchEditorPage')
+const WhenToBuyPage = lazyPage(() => import('./pages/WhenToBuyPage'), 'WhenToBuyPage')
+const MarketPage = lazyPage(() => import('./pages/MarketPage'), 'MarketPage')
+const MarketGroupPage = lazyPage(() => import('./pages/MarketPage'), 'MarketGroupPage')
+const NichesPage = lazyPage(() => import('./pages/NichesPage'), 'NichesPage')
+const NichePage = lazyPage(() => import('./pages/NichesPage'), 'NichePage')
+const SettingsPage = lazyPage(() => import('./pages/SettingsPage'), 'SettingsPage')
+const MoneySettingsPage = lazyPage(() => import('./pages/SettingsPage'), 'MoneySettingsPage')
+
+const AddPricePage = lazyPage(() => import('./pages/AddPricePage'), 'AddPricePage')
+const NewFindsPage = lazyPage(() => import('./pages/NewFindsPage'), 'NewFindsPage')
+const NewYearPage = lazyPage(() => import('./pages/NewYearPage'), 'NewYearPage')
+const OffersPage = lazyPage(() => import('./pages/OffersPage'), 'OffersPage')
+
+const DashboardsPage = lazyPage(() => import('./pages/DashboardsPage'), 'DashboardsPage')
+
+interface MenuEntry {
+  to: string
+  icon: IconName
+  label: Key
+  /** The pages where it is the current entry. */
+  on: (path: string) => boolean
+  /** Only in the sidebar: the bar of a phone holds 5. */
+  wide?: boolean
+}
+
+const under = (path: string, ...roots: string[]) => roots.some((root) => path === root || path.startsWith(`${root}/`))
+
+/**
+ * The owner's daily places (docs/PLAN_0.12.md, section 5.1): look (Home, Dashboards), find (Shops), act on money (Resell), follow (My list). Second-hand
+ * keeps its page but not a place in the bar of a phone: 6 of its 7 sites are stopped. Everything technical is behind Settings, at the foot or a gear.
+ */
+const menu: MenuEntry[] = [
+  { to: '/', icon: 'home', label: 'nav.home', on: (p) => p === '/' },
+  { to: '/shops', icon: 'bag', label: 'nav.shops', on: (p) => under(p, '/shops') },
+  { to: '/second-hand', icon: 'deals', label: 'nav.secondHand', wide: true, on: (p) => under(p, '/second-hand', '/products', '/categories', '/listings', '/check', '/checks', '/market') },
+  { to: '/dashboards', icon: 'dashboards', label: 'nav.dashboards', on: (p) => under(p, '/dashboards') },
+  { to: '/resell/budget', icon: 'resell', label: 'nav.resell', on: (p) => under(p, '/resell', '/brief') },
+  { to: '/my-list', icon: 'list', label: 'nav.myList', on: (p) => under(p, '/my-list', '/new') },
 ]
+const settingsEntry: MenuEntry = { to: '/settings', icon: 'settings', label: 'nav.settings', on: (p) => under(p, '/settings') }
 
 /** Pages that begin with a search of their own. */
 const WITH_SEARCH = ['/', '/shops', '/second-hand']
@@ -81,9 +123,13 @@ export function App() {
         <Route path="check/:id" element={<DealCheckPage />} />
         <Route path="market" element={<MarketPage />} />
         <Route path="market/:groupId" element={<MarketGroupPage />} />
-        <Route path="flips" element={<FlipsPage />} />
+        <Route path="dashboards" element={<Navigate replace to="/dashboards/prices" />} />
+        <Route path="dashboards/:view" element={<DashboardsPage />} />
+        <Route path="resell/purchases" element={<FlipsPage />} />
+        <Route path="resell/costs" element={<FlipsPage />} />
         <Route path="resell" element={<ResellPage />} />
         <Route path="resell/budget" element={<BudgetPage />} />
+        <Route path="resell/usa" element={<ImportIdeasPage />} />
         <Route path="brief" element={<BriefPage />} />
         <Route path="resell/when" element={<WhenToBuyPage />} />
         <Route path="resell/niches" element={<NichesPage />} />
@@ -94,6 +140,8 @@ export function App() {
         <Route path="settings/watch/:id" element={<WatchEditorPage />} />
         <Route path="settings/alerts" element={<AlertsPage />} />
         <Route path="settings/sites" element={<SitesPage />} />
+        <Route path="settings/abroad" element={<AbroadPage />} />
+        <Route path="settings/import" element={<ImportPage />} />
         <Route path="settings/sites/add" element={<AddShopPage />} />
         <Route path="settings/sites/unsorted" element={<UnsortedPage />} />
         <Route path="settings/money" element={<MoneySettingsPage />} />
@@ -109,16 +157,28 @@ export function App() {
         <Route path="explore" element={<Moved to="/listings" />} />
         <Route path="sources" element={<Moved to="/settings/sites" />} />
         <Route path="rules" element={<Moved to="/settings/alerts" />} />
+        <Route path="flips" element={<FlipsMoved />} />
         <Route path="*" element={<UnknownPage />} />
       </Route>
     </Routes>
   )
 }
 
+/** The query and the hash go along: "#flip-3" still opens that purchase. */
 function Moved({ to }: { to: string }) {
   const { id } = useParams()
-  const { search } = useLocation()
-  return <Navigate replace to={`${id ? `${to}/${id}` : to}${search}`} />
+  const { search, hash } = useLocation()
+  return <Navigate replace to={`${id ? `${to}/${id}` : to}${search}${hash}`} />
+}
+
+/** "/flips" was My purchases, and "/flips?tab=costs" its costs, until 0.11 (docs/PLAN_0.12.md, section 5.3). */
+function FlipsMoved() {
+  const { search, hash } = useLocation()
+  const query = new URLSearchParams(search)
+  const costs = query.get('tab') === 'costs'
+  query.delete('tab')
+  const rest = query.toString()
+  return <Navigate replace to={`/resell/${costs ? 'costs' : 'purchases'}${rest ? `?${rest}` : ''}${hash}`} />
 }
 
 function UnknownPage() {
@@ -139,18 +199,20 @@ function UnknownPage() {
 
 function Shell() {
   const { t } = useI18n()
-  const { pathname } = useLocation()
+  const { pathname, hash } = useLocation()
   const main = useRef<HTMLElement>(null)
   const previousPath = useRef(pathname)
   useRefreshAfterJobs()
 
-  // Keyboard and screen reader users start at the new page, not at the old link.
+  // Keyboard and screen reader users start at the new page, not at the old link. With a hash (`#flip-3`) the page itself goes to that place;
+  // a new hash on the same page moves nothing.
   useEffect(() => {
     if (previousPath.current === pathname) return
     previousPath.current = pathname
+    if (hash) return
     window.scrollTo(0, 0)
     main.current?.focus({ preventScroll: true })
-  }, [pathname])
+  }, [pathname, hash])
 
   return (
     <div className="lg:grid lg:min-h-dvh lg:grid-cols-[15rem_minmax(0,1fr)]">
@@ -162,25 +224,21 @@ function Shell() {
         <Link to="/" className="px-3 text-lg font-semibold">
           GE Deal Tracker
         </Link>
-        <nav aria-label={t('nav.label')} className="mt-6 flex-1">
+        <nav aria-label={t('nav.label')} className="mt-6 flex flex-1 flex-col">
           <ul className="space-y-0.5">
             {menu.map((item) => (
               <li key={item.to}>
-                <NavLink
-                  to={item.to}
-                  end={item.to === '/'}
-                  className={({ isActive }) =>
-                    `flex items-center gap-3 rounded-lg px-3 py-2 text-[15px] font-medium transition-colors ${isActive ? 'bg-accent text-white' : 'hover:bg-line/60'}`
-                  }
-                >
-                  <Icon name={item.icon} />
-                  {t(item.label)}
-                </NavLink>
+                <SideLink item={item} here={pathname} />
               </li>
             ))}
           </ul>
+          <ul className="mt-auto pt-6">
+            <li>
+              <SideLink item={settingsEntry} here={pathname} />
+            </li>
+          </ul>
         </nav>
-        <div className="mt-6 space-y-4 px-3">
+        <div className="mt-4 space-y-4 px-3">
           <CollectingStatus />
           <Preferences />
         </div>
@@ -205,11 +263,21 @@ function Shell() {
               )}
               <UpdatesBadge />
               <NewFindsLink />
+              <Link
+                to={settingsEntry.to}
+                aria-label={t('nav.settings')}
+                aria-current={settingsEntry.on(pathname) ? 'page' : undefined}
+                className={`grid size-11 place-items-center rounded-full lg:hidden ${settingsEntry.on(pathname) ? 'text-link' : 'text-muted hover:text-ink'}`}
+              >
+                <Icon name="settings" />
+              </Link>
             </span>
           </div>
         </header>
         <main id="main" ref={main} tabIndex={-1} className="mx-auto w-full max-w-6xl px-4 pt-5 pb-28 sm:px-8 sm:pt-7 lg:px-12 lg:pt-3 lg:pb-16">
-          <Outlet />
+          <Suspense fallback={<Skeleton />}>
+            <Outlet />
+          </Suspense>
         </main>
       </div>
 
@@ -218,21 +286,39 @@ function Shell() {
         className="fixed inset-x-0 bottom-0 z-40 border-t border-line bg-surface/85 pb-[env(safe-area-inset-bottom)] backdrop-blur-xl lg:hidden"
       >
         <ul className="grid grid-cols-5 py-1">
-          {menu.map((item) => (
-            <li key={item.to} className="min-w-0">
-              <NavLink
-                to={item.to}
-                end={item.to === '/'}
-                className={({ isActive }) => `flex w-full flex-col items-center gap-0.5 rounded-lg py-1.5 text-center text-[11px] leading-tight font-medium max-[400px]:text-[10px] ${isActive ? 'text-link' : 'text-muted'}`}
-              >
-                <Icon name={item.icon} className="size-6" />
-                {t(item.label)}
-              </NavLink>
-            </li>
-          ))}
+          {menu
+            .filter((item) => !item.wide)
+            .map((item) => (
+              <li key={item.to} className="min-w-0">
+                <Link
+                  to={item.to}
+                  aria-current={item.on(pathname) ? 'page' : undefined}
+                  className={`flex min-h-11 w-full flex-col items-center gap-0.5 rounded-lg py-1.5 text-center text-tab leading-tight font-medium max-[400px]:text-tab-narrow ${item.on(pathname) ? 'text-link' : 'text-muted'}`}
+                >
+                  <Icon name={item.icon} className="size-6" />
+                  {t(item.label)}
+                </Link>
+              </li>
+            ))}
         </ul>
       </nav>
     </div>
+  )
+}
+
+/** An entry of the sidebar: icon and words, the current one in the accent. */
+function SideLink({ item, here }: { item: MenuEntry; here: string }) {
+  const { t } = useI18n()
+  const on = item.on(here)
+  return (
+    <Link
+      to={item.to}
+      aria-current={on ? 'page' : undefined}
+      className={`flex items-center gap-3 rounded-lg px-3 py-2 text-body font-medium transition-colors ${on ? 'bg-accent text-white' : 'hover:bg-line/60'}`}
+    >
+      <Icon name={item.icon} />
+      {t(item.label)}
+    </Link>
   )
 }
 
@@ -263,17 +349,21 @@ function NewFindsLink() {
   )
 }
 
-/** A few quiet lines that answer "is it working?". */
+/**
+ * Answers "is it working?" in one quiet line, and a second one only while something runs. The line says only what is new, so it does not warn every day
+ * about the same known things (docs/PLAN_0.12.md, section 5.1). The counts and the dollar rate are on the pages that use them.
+ */
 function CollectingStatus() {
-  const { t, f } = useI18n()
-  const domain = useDomain()
+  const { t } = useI18n()
+  // The names of kinds and sites are asked on every page, as in 0.11, so that no page shows a name in Georgian while they load.
+  useDomain()
   const status = useStatus()
   const targets = useFocusTargets().data
   const errorText = useErrorText()
 
   if (status.isError) return <Tag tone="bad">{errorText(status.error)}</Tag>
   if (!status.data) return null
-  const { runningJob, listingCount, shopPriceCount, usdRate, blockedSources, lastNewListingAt } = status.data
+  const { runningJob } = status.data
   const [kind, id] = (runningJob ?? '').replace('shopday', 'shopverdicts').split(':')
   const target = targets?.find((x) => String(x.id) === id)?.name
   const jobText =
@@ -297,20 +387,24 @@ function CollectingStatus() {
           )}
         </p>
       )}
-      <p>{t('status.listings', { n: listingCount, count: f.num(listingCount) })}</p>
-      {shopPriceCount > 0 && <p>{t('status.shopPrices', { n: shopPriceCount, count: f.num(shopPriceCount) })}</p>}
-      {lastNewListingAt && <p>{t('status.newest', { when: f.relative(lastNewListingAt) })}</p>}
-      {blockedSources.length > 0 && (
-        <p>
-          {t('status.stopped', { sites: domain.siteNames(blockedSources) })}{' '}
-          <Link to="/settings/sites" className={linkClass}>
-            {t('status.why')}
-          </Link>{' '}
-          <SaveLink sources={blockedSources} />
-        </p>
-      )}
-      {usdRate !== null && <p>{t('status.rate', { rate: f.num(usdRate, 4) })}</p>}
+      <DataLine />
     </div>
+  )
+}
+
+/** "Data: 5 new problems": sites whose trouble began yesterday or today. Sites that wait for a decision are never problems. */
+function DataLine() {
+  const { t, f } = useI18n()
+  const data = useDashboardToday().data?.data
+  if (!data) return null
+  const n = data.newSinceYesterday
+  return (
+    <p>
+      <Link to="/dashboards/data" className={`inline-flex items-center gap-1.5 ${linkClass}`}>
+        {n > 0 && <Icon name="warning" className="size-4 text-warn" />}
+        {n > 0 ? t('nav.dataSome', { n, count: f.num(n) }) : t('nav.dataNone')}
+      </Link>
+    </p>
   )
 }
 

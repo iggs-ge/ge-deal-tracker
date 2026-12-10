@@ -1,6 +1,6 @@
 # GE Deal Tracker: System design
 
-For version 0.10. Written on 2026-12-07. All numbers from the running app are from that day, between 09:37 and 09:56 Tbilisi time.
+For version 0.10. Written on 2026-12-07. All numbers from the running app are from that day, between 09:37 and 09:56 Tbilisi time. Version 0.11 (the USA market) was added on 2026-12-08 and ran from that day until the PC restarted on 2026-12-09, with the USA off and no key, so it has no US numbers of its own. Its parts are marked "0.11". Version 0.12 (easier screens and dashboards) was added on 2026-12-09: it is built in the working folder and **not running yet**. Its parts are marked "0.12": two jobs, two tables, eight read-only endpoints and the design system in the web app.
 
 This guide explains how the parts of the app fit together, what is stored, and why it was built this way. The other guides:
 
@@ -9,7 +9,7 @@ This guide explains how the parts of the app fit together, what is stored, and w
 - 3. System design: this page.
 - [4. Technical flow](4-technical-flow.md): step by step, how one page of a site becomes a price on the screen.
 
-> **Version note.** The upgrade to 0.10 ran on 2026-12-07 at 09:37 (the log line "Repair of 0.10" and the file `backups\daily\before-update-2026-12-07-093726.dump`). [OVERVIEW](../OVERVIEW.md) and [HANDOFF](../HANDOFF.md) were written a few hours before and still say that 0.9 runs.
+> **Version note.** The upgrade to 0.10 ran on 2026-12-07 at 09:37 (the log line "Repair of 0.10" and the file `backups\daily\before-update-2026-12-07-093726.dump`), the upgrade to 0.11 on 2026-12-08 at 13:56 (`before-update-2026-12-08-135624.dump`). Since the PC restarted on 2026-12-09 the app is not running; the working folder holds 0.12. The current state is in [HANDOFF](../HANDOFF.md#current-state).
 
 Contents: [1. In one minute](#1-in-one-minute) · [2. The big picture](#2-the-big-picture) · [3. Data model](#3-data-model) · [4. Key design decisions](#4-key-design-decisions-and-why) · [5. Non-functional](#5-non-functional-qualities) · [6. A later move off this PC](#6-a-later-move-off-this-pc-future) · [7. Read more](#7-read-more)
 
@@ -23,6 +23,8 @@ Contents: [1. In one minute](#1-in-one-minute) · [2. The big picture](#2-the-bi
 - **Valuation** turns the stored prices into verdicts ("Good price", "Too early to say", "Check it first"), ideas and alerts.
 - **The web app** (React) and **a Chrome extension** are the two ways in for the owner.
 - **History is the asset.** It cannot be read again later, so it is never deleted, and a copy of the database is made every day.
+- **0.11: the USA beside Georgia.** Two US sources, eBay and Best Buy, are asked only through their official APIs, with the owner's own keys, and only for the lines of "What to look for in the USA". Their offers are short copies that are deleted, never history. A pure calculation turns each US price into a landed price in lari.
+- **0.12: dashboards from the own database.** Two small jobs that read no site write derived tables, `price_changes` (every 30 minutes) and `kind_index_weeks` (once a week). The dashboards read those, `source_days`, the plans and purchases, and the US offers held. No dashboard calls a site or an API.
 
 ---
 
@@ -36,13 +38,17 @@ Contents: [1. In one minute](#1-in-one-minute) · [2. The big picture](#2-the-bi
 | **Readers (collectors)** | Code that asks one site for one page and turns the answer into facts: title, price, stock, size, barcode. One door to all sites, `SiteClient`, with `robots.txt`, the pause and the stop rules inside it | `src/GeDeals.Collectors` (`Http/`, `Shops/`, `Sites/`) |
 | **Scheduler: the worker** | One background loop. It runs one job at a time: second-hand reading, exchange rates, regular jobs (backup, data health, sorting, verdicts, niches, brief) | `src/GeDeals.Api/Worker/CollectionWorker.cs`, `JobRunner.cs` |
 | **Scheduler: the shop lanes** | Up to 8 lanes read shop sites side by side. Each site is read by one lane at a time. "Update now" pages go first | `src/GeDeals.Api/Worker/ShopLanes.cs` |
-| **PostgreSQL** | About 47 tables: prices, history, products, purchases, alerts, settings | `src/GeDeals.Core/Entities`, `Data/AppDbContext.cs`, `Data/Migrations` |
+| **PostgreSQL** | About 47 tables: prices, history, products, purchases, alerts, settings (0.11 adds three) | `src/GeDeals.Core/Entities`, `Data/AppDbContext.cs`, `Data/Migrations` |
 | **Valuation** | Verdicts of shop prices, the normal price of second-hand listings, ideas, niches, the budget, alerts. It never calls a site | `src/GeDeals.Valuation` |
 | **API** | HTTP endpoints under `/api`, the guard that keeps the app local, and the files of the web app | `src/GeDeals.Api/Endpoints`, `LocalOnly.cs`, `Program.cs` |
 | **Web app** | React 19, built with Vite into `web/dist` and served by the API. All text in English | `web/src` |
 | **Extension** | "GE Deal Tracker" 1.3 for Chrome. Saves the page the owner has open. It asks the site for nothing | `extension/` |
 | **Alerts** | Messages in the app, and on Telegram if a bot is set up (not set up on 2026-12-07) | `src/GeDeals.Valuation/AlertDispatcher.cs`, `TelegramSender.cs` |
 | **Backups** | A daily `pg_dump`, a dump before every upgrade, a weekly checked restore, an optional second copy on another drive | `src/GeDeals.Api/Worker/Backup.cs`, `BackupChecker.cs` |
+| **Markets** (0.11) | Georgia and the USA, each on or off in the settings. The US sources are rows of `sources` with `market = 'US'`; while a market is off its sources are never read | `src/GeDeals.Core/Abroad/markets.json`, `abroad-sources.json`, `AbroadCatalog.cs` |
+| **US readers** (0.11) | eBay Browse API (a token from eBay's OAuth, then searches) and Best Buy Products API. They go through the same `SiteClient` as Georgian sites, with the run kind `Api` | `src/GeDeals.Collectors/Abroad` |
+| **Keys** (0.11) | The owner's keys, in the part `Keys` of the secrets file, never in the database or a log | `src/GeDeals.Core/Config/KeyStore.cs` |
+| **Landed cost and US ideas** (0.11) | The landed price of a US price (pure, no database), pairs of US offers with Georgian products, ideas from the USA | `src/GeDeals.Valuation/Abroad`; rules and tariffs in `src/GeDeals.Core/Abroad/import-rules.json`, `forwarders.json`, `parcel-weights.json`, `us-versions.json` |
 
 The four .NET projects have strict borders. `Collectors` and `Valuation` do not know each other. They meet only in the database and in the host. `Core` holds what both need (tables, data files, rules for kinds and sizes) and never calls a site. More: [TECHNICAL.md, section 1](../TECHNICAL.md#1-architecture) and [TECHNICAL_SHOPS.md, section 2](../TECHNICAL_SHOPS.md#2-parts-of-the-code).
 
@@ -57,6 +63,8 @@ flowchart TB
     shops["Shop sites of Georgia<br/>265 sources"]
     boards["Second-hand boards<br/>7 sources, 6 stopped"]
     official["Official sources<br/>National Bank, Geostat, NHTSA"]
+    usapi["US official APIs (0.11)<br/>eBay Browse, Best Buy Products<br/>off until the owner's key"]
+    rules[("Rules and tariffs in the code (0.11)<br/>Georgian customs, forwarders,<br/>parcel weights")]
     tg["Telegram<br/>(optional, not set up)"]
     chrome["Owner's Chrome<br/>with the extension"]
 
@@ -66,6 +74,8 @@ flowchart TB
     app -- "slow anonymous requests,<br/>robots.txt first" --> shops
     app -- "same rules" --> boards
     app -- "rates, price index, car data" --> official
+    app -- "searches of the owner's list,<br/>with the owner's key, 3 s apart" --> usapi
+    rules -. "read at start" .-> app
     app -. "messages" .-> tg
     tg -.-> owner
 ```
@@ -77,6 +87,7 @@ What crosses the border:
 | App to sites | Anonymous requests, nearly all GET (the mymarket API takes a POST with the search; mymarket is stopped today). No login, cookies or tokens | One request at a time per site, 3 seconds or more between them (5 for shops), a page limit per day |
 | Extension to app | Facts of the page the owner has open | Only the extension may send them (its fixed id), and only to the `/api/page-imports` routes |
 | App to Telegram | Text of an alert | Only from the real app on port 5080. A copy writes the message to its log |
+| App to eBay and Best Buy (0.11) | Searches of "What to look for in the USA" (a barcode, a maker code, a model, words), the owner's key, and for eBay the ZIP 19726 of USA2Georgia's warehouse for the shipping price | Only while the USA and the source are on, its rules answered (and eBay's approval said), within the calls of the day (eBay 400, Best Buy 300 at first) and 3 seconds apart. A refused key stops the source. A copy of the app never reads a key, so it never calls them |
 | Owner to app | Everything else | Only from this PC |
 
 ### 2.3 Containers: what runs on the PC
@@ -93,6 +104,7 @@ flowchart LR
             col["Collectors<br/>SiteClient, limiter, robots.txt,<br/>readers, scrubber"]
             val["Valuation<br/>verdicts, finds, niches,<br/>budget, alerts"]
             bak["Backup and restore check"]
+            abroad["Abroad lane (0.11)<br/>clean, ideas list, next search"]
         end
         subgraph tools ["ge-deal-tools in the user folder (not in OneDrive)"]
             pg[("PostgreSQL 17<br/>port 5433, database ge_deals")]
@@ -100,10 +112,12 @@ flowchart LR
         end
         subgraph project ["Project folder (in OneDrive)"]
             projfiles[("data/raw, logs")]
+            secrets[(".secrets/appsettings.Local.json<br/>connection, Telegram, Keys (0.11)")]
         end
         drive[("Second drive<br/>(optional copy)")]
     end
     sites["Websites"]
+    usapi["eBay and Best Buy APIs"]
     tg["Telegram"]
 
     browser -- "HTTP JSON" --> api
@@ -121,19 +135,25 @@ flowchart LR
     col -- "failed shop pages" --> toolfiles
     val --> pg
     val -. "alerts" .-> tg
+    lanes --> abroad
+    abroad --> col
+    col -- "0.11: official APIs, owner's key" --> usapi
+    api -- "0.11: save, try, remove a key" --> secrets
+    col -. "reads the key" .-> secrets
     worker --> bak
     bak -- "pg_dump / pg_restore" --> pg
     bak --> toolfiles
     bak -.-> drive
 ```
 
-The key point of this picture: **the browser never makes the app call a site.** A screen reads the database. Even "Update now" only writes a row into `shop_updates`, and the lanes pick it up within their limits.
+The key point of this picture: **the browser never makes the app call a site.** A screen reads the database. Even "Update now" only writes a row into `shop_updates`, and the lanes pick it up within their limits. There are two exceptions of 0.11, both started by the owner on a US source's card: **"Save and try the key"** and **"Try the key"** make one counted call to that API to see if the key works. "Read now" on a line of "What to look for in the USA" only marks the line as due. The dashboards of 0.12 add no exception: they only read the database.
 
 Where things are on disk. This matters because the project folder is inside OneDrive, which copies it to the cloud. The tools and the backups are on purpose outside it.
 
 | Place | What is there |
 |---|---|
 | Project folder, `OneDrive\Desktop\Personal\ge-deal-tracker` (in OneDrive) | The code and the built program, `.secrets\appsettings.Local.json` (the database connection), `data\raw` (scrubbed second-hand answers), `logs` |
+| `.secrets\appsettings.Local.json` (in OneDrive), 0.11 | Also the owner's keys of eBay and Best Buy, written by the app (part `Keys`) |
 | `%USERPROFILE%\ge-deal-tools` (not in OneDrive) | PostgreSQL 17 and its data (`postgres`, `pgdata`), the .NET SDK (`dotnet`), `backups\daily`, `backups\program-0.x` (copies made at upgrades), `failed-pages` (made at the first failed shop page) |
 | A second drive (optional, not set up) | A copy of the backups |
 
@@ -145,7 +165,7 @@ Two background services run in the same process.
 |---|---|---|
 | What | Second-hand reading, exchange rates, all other jobs (table below) | Shop sites |
 | How many at once | One job | Up to 8 lanes (setting `Lanes`, default 8), one site per lane |
-| Order | Backup of the day first, then data health (from 06:00), rates, "Check now", catalog, owner's requests, watched items, sweeps, then the other jobs | "Update now" pages first, then the round of each site |
+| Order | Backup of the day first, then data health (from 06:00), rates, "Check now", catalog, owner's requests, watched items, sweeps, then the other jobs | "Update now" pages first, then the round of each site. 0.11: one more lane for the USA, beside the 8 |
 | After reading | Second-hand valuation of the categories that changed | The prices of the read products are judged at once, one judging at a time |
 
 The other jobs of the worker. Most run once a Tbilisi day; some only when there is a reason:
@@ -163,8 +183,67 @@ The other jobs of the worker. Most run once a Tbilisi day; some only when there 
 | `Brief` | Once a day, from 08:00 | The money brief |
 | `Evidence` | Once a day | Geostat and NHTSA facts |
 | Restore check | Sundays from 05:00, beside the other work | See [5.5](#55-backups-and-restore) |
+| `Changes` (0.12) | At once after a start, then 30 minutes after its last finished run. After a failure it waits an hour, so it never holds back the reading. It comes after the queued jobs and before watched items and sweeps | Reads the new rows of `shop_prices` above its own mark and adds each like-for-like price change to `price_changes`. Reads no site, so it runs also with reading off and on a copy |
+| `KindIndex` (0.12) | At its first chance on or after Monday 06:00 when a full week (Monday to Sunday) is not written yet; right after `SourceDays`. After a failure: an hour, at most 3 tries a day | Writes every missing full week into `kind_index_weeks`, oldest first, so a PC that was off on Monday loses nothing. Reads no site |
 
 Every site has a **daily page limit** (2 to 200 pages, median 40 on 2026-12-07) and a **pause** (shops: 5 to 10 seconds). Until 20:00 the round leaves 1/20 of each site's pages free for "Update now". The step-by-step flow is in [4. Technical flow](4-technical-flow.md).
+
+**0.11, while Georgia is switched off**: no Georgian site or shop is read (nor the catalog of second-hand boards, nor "Check now"), but the National Bank rates, Geostat and NHTSA still are. **The USA lane** (`ShopLanes.AbroadNextAsync`) runs beside the shop lanes and does three things each turn: deletes US offers past their time, brings the lines "Products of my Georgian ideas" up to date (every 6 hours, or at once when their number changes), and asks the next due line of a US source that may be read. Each US source reads a line every 6 hours (eBay) or 24 hours (Best Buy), within its calls of the day.
+
+### 2.5 The web app and its dashboards (0.12)
+
+The web app is one React page app served by the same process. 0.12 gives it a menu of daily places (Home, Shops, Second-hand on wide screens, Dashboards, Resell, My list, Settings), lazy pages for everything that is not on the daily path, and the dashboards. Each dashboard asks one small endpoint of its own:
+
+```mermaid
+flowchart LR
+    subgraph web ["Web app (browser)"]
+        home["Home: 4 tiles"]
+        d1["Product prices"]
+        d2["Biggest changes"]
+        d3["Prices by kind"]
+        d4["My money"]
+        d5["Data health"]
+        d6["USA vs Georgia"]
+    end
+    subgraph api ["API, GET only"]
+        today["/api/dashboards/today"]
+        prod["/api/shops/products/{id}"]
+        ch["/api/dashboards/changes<br/>and /changes/kinds"]
+        ki["/api/dashboards/kinds<br/>and /kinds/list"]
+        mo["/api/dashboards/money"]
+        he["/api/dashboards/health"]
+        us["/api/dashboards/usa"]
+    end
+    subgraph db ["PostgreSQL"]
+        pc[("price_changes")]
+        kw[("kind_index_weeks")]
+        sp[("shop_prices")]
+        fl[("flips, settings")]
+        sd[("source_days, sources")]
+        ab[("abroad_offers,<br/>market_pairs")]
+        tg[("shop_targets")]
+    end
+    home --> today
+    d1 --> prod
+    d2 --> ch
+    d3 --> ki
+    d4 --> mo
+    d5 --> he
+    d6 --> us
+    today --> pc & tg & fl & sd
+    prod --> sp
+    ch --> pc
+    ki --> kw
+    mo --> fl
+    he --> sd
+    us --> ab
+    sp -. "job Changes" .-> pc
+    sp -. "job KindIndex" .-> kw
+```
+
+Wrong input to any of them gives 400 with the name of the field. The shapes of the answers are in `src/GeDeals.Core/Dtos/DashboardDtos.cs` and, for the web, in `web/src/api/types.ts`; a test (`ContractTests`) keeps the two the same.
+
+**The design system.** [DESIGN.md](../../DESIGN.md) holds the rules of the look; the code follows them through tokens in `web/src/index.css` (`@theme`): named type sizes (`text-figure`, `text-title`, `text-body`, `text-caption`, `text-tab`), a radius name, colours as light and dark pairs (`light-dark()`), a diverging pair for direction (`down` blue, `up` orange), a blue ramp for amounts (`heat1` to `heat5`, with an icon colour per step) and five series colours, checked for colour blindness. Shared parts in `web/src/components`: `TabBar` (with More from 7 tabs), `StatTile`, `Age`, `TooEarly`, `Change`, `FilterRow`, `ChartCard`, and `seriesColour` in `web/src/lib/colours.ts`, which gives a shop the same colour whatever other shops are hidden. A web test fails if a file in `src` uses a size or radius outside the tokens.
 
 ---
 
@@ -175,7 +254,7 @@ Every site has a **daily page limit** (2 to 200 pages, median 40 on 2026-12-07) 
 1. **Shops and second-hand are kept apart.** Shops have their own tables (`shop_*`). Nothing of a shop can change a second-hand number, without a filter that someone could forget. ([TECHNICAL_SHOPS.md, decision 1](../TECHNICAL_SHOPS.md#1-decisions))
 2. **History belongs to the item, not to the product.** An item is one thing at one shop, read in one place. When the matching gets better, items move between products and no history breaks.
 3. **A price row is a period.** One row in `shop_prices` covers all days with the same price. A new look with the same price only moves its end. This keeps the table small.
-4. **History is never deleted.** Price periods, snapshots, versions and advice are only added. Their foreign keys refuse a delete. The database is kept small by reading less, not by deleting.
+4. **History is never deleted.** Price periods, snapshots, versions and advice are only added. Their foreign keys refuse a delete. The database is kept small by reading less, not by deleting. The two tables of 0.12 are not history: they are worked out from `shop_prices` and can be made again, so their rows go when the prices they come from go.
 
 ### 3.2 Main tables
 
@@ -202,6 +281,13 @@ erDiagram
     SHOP_TARGETS ||--o{ ALERTS : "My list messages"
     SHOP_ITEMS ||--o{ ALERTS : "about"
     SHOP_UPDATES ||--o{ COLLECTION_RUNS : "reads in"
+    SOURCES ||--o{ ABROAD_SEARCHES : "0.11, US source of a line"
+    SHOP_PRODUCTS ||--o{ ABROAD_SEARCHES : "0.11, Look in the USA"
+    ABROAD_SEARCHES ||--o{ ABROAD_OFFERS : "0.11, found by"
+    SOURCES ||--o{ ABROAD_OFFERS : "0.11, short copies of"
+    SHOP_PRODUCTS ||--o{ MARKET_PAIRS : "0.11, same in the USA"
+    SHOP_ITEMS ||--o{ PRICE_CHANGES : "0.12, changes of"
+    SHOP_PRICES ||--o{ PRICE_CHANGES : "0.12, old and new period"
 
     SOURCES {
         text code PK
@@ -209,6 +295,9 @@ erDiagram
         decimal min_seconds_between_requests
         int daily_page_limit
         timestamptz blocked_at
+        text market "0.11, GE or US"
+        text key_error "0.11"
+        timestamptz key_worked_at "0.11"
     }
     SHOPS {
         text code PK
@@ -328,6 +417,35 @@ erDiagram
         int goods
         int seen2d
     }
+    ABROAD_SEARCHES {
+        int id PK
+        text market
+        text source_code FK "null = all sources"
+        bigint product_id FK
+        text kind_code
+        text brand
+        text words
+        text made_by "Ideas, Kind, Product or Words"
+        bool paused
+    }
+    ABROAD_OFFERS {
+        bigint id PK
+        text source_code FK
+        text external_id
+        decimal price "USD"
+        decimal shipping
+        text gtin13
+        text us_key
+        int source_rank "eBay's order"
+        timestamptz show_until
+        timestamptz delete_at
+    }
+    MARKET_PAIRS {
+        bigint product_id PK
+        text us_key PK "barcode, model or listing"
+        text answer "Same or Not"
+        date skip_until
+    }
 ```
 
 What each one holds, in words:
@@ -352,7 +470,12 @@ What each one holds, in words:
 | `collection_runs` | One reading of one site: pages, counts, why it stopped | |
 | `source_days` | Data health of one site on one day (0.10) | |
 | `backup_checks` | One checked restore or one second copy (0.10) | 0 |
-| `settings` | One row with all settings as JSON | 1 |
+| `settings` | One row with all settings as JSON. 0.11 adds the markets on, the number of idea products, eBay's approval and the import costs | 1 |
+| `abroad_searches` (0.11) | A line of "What to look for in the USA": from the ideas (`made_by = Ideas`), a kind with a brand, a product, or words | Not counted |
+| `abroad_offers` (0.11) | A short copy of one US offer: price, shipping, condition, codes, weight and box, the source's order, until when it may be shown and when it is deleted. **No seller data.** Deleted after 24 hours (eBay) or 48 hours (Best Buy), or when its listing ended. Never in a backup | 0 on 8 Dec (USA off) |
+| `market_pairs` (0.11) | The owner's answer "Same" or "Not the same" for a Georgian product and a US barcode, model or listing, or a "Skip" for 7 days. Kept after the offer is deleted | 0 on 8 Dec (USA off) |
+| `price_changes` (0.12) | One like-for-like change of a shop item: the old and the new price period, the change in ₾ and %, the old period's last day and the new one's first day, "check it first", and whether it starts or ends a shop offer. One row per new period (unique). Kind and product are read through `shop_items` when asked, so a later kind or join moves the row with its item. **Derived**: it can be rebuilt from `shop_prices`, so its keys are `ON DELETE CASCADE` (deleting a site or a typed price deletes its rows) | Not running; 638 changes in the history on 8 Dec |
+| `kind_index_weeks` (0.12) | The price index of one kind in one week: link to the week before, index, products, items and shops compared, ratios left out, middle change, "too few" for a gap, and when it was written. A week is written once and never changed. **Derived** from `shop_prices` | Not running; first week written on 14 Dec |
 
 Blank sizes were not read for this guide (only GET requests to the app were made; the database was not queried).
 
@@ -386,7 +509,7 @@ Plans and purchases are the same table, `flips`. A plan has `planned = true` and
 
 ### 3.6 jsonb where the shape changes often
 
-Settings, the facts of a product, the plan of an update, the brief and niche signs are jsonb columns with typed C# classes. A new setting or fact needs no migration. Money is `numeric(14,2)`, all times are UTC, all days are Tbilisi days.
+Settings, the facts of a product, the plan of an update, the brief and niche signs are jsonb columns with typed C# classes (0.11 puts its markets and import costs into the settings this way). A new setting or fact needs no migration. Money is `numeric(14,2)`, all times are UTC, all days are Tbilisi days.
 
 ---
 
@@ -404,9 +527,22 @@ Settings, the facts of a product, the plan of an update, the brief and niche sig
 | **Migrations only add** | The history cannot be read again. Each version adds tables and columns and fills them, but removes nothing that was read or entered. A dump is made before every upgrade. Tests check that old tables have the same content after the upgrade and after the way back (for five of the six migrations of 0.10; `Version010Now` has no test of its own) | Old columns stay. The upgrade to 0.10 added six migrations |
 | **English screens** | The owner's choice (the English version of 2026-12-03): plain English in the app, the messages and the extension. Places in Latin letters | Titles of goods stay as the site wrote them, mostly Georgian. Search understands English, Georgian and Georgian in Latin letters ("rdze" finds "რძე") |
 | **Kinds and sites in data files** | They change often and belong with the code that reads them. One file holds 252 of the 265 shop sites; the other 13 are older shops with readers written for them | A new kind, or a new site in the file, needs a new build. A single shop can also be added by its address while the app runs ("Add a shop" in Settings, Sites) |
+| **The USA only through official APIs** (0.11) | The owner asked for "ebay amazon etc.". Of 34 US sources, only eBay and Best Buy let a private person in with a key; Amazon and the shops' pages forbid robots ([research/usa-sources.md](../research/usa-sources.md)). No US page is ever read | eBay may refuse its approval; Best Buy wants a company e-mail. Without a key there is only "Cost of a US price" |
+| **Keys in the secrets file, never in the database** (0.11) | A key is the owner's own; the database goes into daily dumps and copies. The file is written whole through a `.tmp` file, so a crash leaves the old one | The file is rewritten: comments in it are lost. It is in OneDrive, so keys go to the cloud too. A copy of the app may not save a key |
+| **US offers are short copies** (0.11) | eBay allows data at most 6 hours old and no copies kept; Best Buy allows caching for display only. So: shown 6 or 24 hours, deleted after 24 or 48, left out of every dump (`--exclude-table-data=abroad_offers`) | No US price history, ever. "Is this a low price for the USA? We cannot say." |
+| **eBay's order kept, Best Buy only shown** (0.11) | eBay's rules say partners may not re-sort its items; Best Buy's licence allows its data only to be displayed | US offers are not sorted by landed cost on eBay; Best Buy never makes an idea |
+| **Landed cost is a pure function of data files** (0.11) | `LandedCost.Of` takes the price, the rate and the rules and touches no database, so every screen and the budget give the same number and tests can pin it (49.99 $ is 243.18 ₾ to resell) | A new tariff or rule needs a new build. Duty is checked for a few kinds only; the rest is a 12% estimate |
+| **Pairs only by printed codes or the owner's "Same"** (0.11) | A wrong pair makes a false idea. eBay offers are proposed, never paired by a guess; Best Buy pairs only by its UPC or maker and model number | Few pairs at first |
 | **No forecast, no promise** | We see asked prices and stock, not sales. A usual price needs 14 days of our own history; until then most things say "Too early to say" with the day it can say more, and only other shops can show a good price | Few verdicts before 2026-12-18 |
+| **Changes and the index by a job, not by a live query** (0.12) | A live "previous price" query over 7 days scanned all 240,540 piece prices in 1.52 s on 8 Dec, and it grows every day. A job writes each change once; the dashboards read a small table | Numbers are up to 30 minutes old ("as of 14:30"); a late job shows a warning |
+| **Reading by id loses nothing** (0.12) | Every write to `shop_prices` goes through one advisory lock (`ShopIngestor`), so ids are committed in order and the `Changes` job can read only rows above its mark. A test pins it | If a later version writes prices without that lock, the job must read with an overlap |
+| **No index on `last_seen_at`** (0.12) | That column is written on every look of every item; an index would slow the busiest write of the app for a job that runs once a week | `KindIndex` scans `shop_prices` once a week (its time on real data was not measured) |
+| **Shop offers starting or ending counted apart** (0.12) | On 8 Dec, 537 of 582 like-for-like changes were a shop starting or ending a sale. Counted as moves, they would make the market look like it rose | Biggest changes is often near empty in December, and says so |
+| **A chained index of the same goods** (0.12) | The same items week to week (geometric means per product and per kind); new and old models do not move it; a thin week is a gap and the chain starts again at 100 | Thin kinds have gaps for weeks; not comparable with Geostat |
+| **USA vs Georgia in eBay's order, nothing stored** (0.12) | A new endpoint builds the board per request from the same pairs as the ideas, in eBay's own order, because `/api/resell/import` sorts by what is left over | It is a snapshot; it cannot say what a US price was |
+| **One design system, one chart library** (0.12) | [DESIGN.md](../../DESIGN.md) is the rulebook; named sizes and colours are tokens in `web/src/index.css`; Recharts (already used) draws every chart and loads lazily | No new package; the first load must stay under 750 KB (747 KB measured on 2026-12-09) |
 
-Older decisions with more detail: [TECHNICAL.md, section 1](../TECHNICAL.md#decisions) and [TECHNICAL_SHOPS.md, section 1](../TECHNICAL_SHOPS.md#1-decisions). The decisions of 0.10: [PLAN_0.10.md, section 3](../PLAN_0.10.md#3-which-features-and-which-were-left-out).
+Older decisions with more detail: [TECHNICAL.md, section 1](../TECHNICAL.md#decisions) and [TECHNICAL_SHOPS.md, section 1](../TECHNICAL_SHOPS.md#1-decisions). The decisions of 0.10: [PLAN_0.10.md, section 3](../PLAN_0.10.md#3-which-features-and-which-were-left-out). Of 0.12: [PLAN_0.12.md, sections 3, 9 and 13](../PLAN_0.12.md#3-which-features-and-which-were-left-out).
 
 ---
 
@@ -444,6 +580,8 @@ The goal written in [PLAN_MARKET.md, section 6.2](../PLAN_MARKET.md) is "under 3
 
 Growth: the plan estimated about 2.5 GB of database after a year with all sites ([PLAN_MARKET.md, section 4.4](../PLAN_MARKET.md)). This is an estimate: nobody knows yet how often prices change.
 
+**0.12.** The limit for every dashboard answer is the same: median under 300 ms, none over 500 ms. Only Data health was timed on real data (a copy of the dump of 9 Dec on port 5081, 5 tries each): median 0.17 to 0.18 s, at most 0.43 s; the USA market 0.03 s. Biggest changes, Prices by kind, My money, USA vs Georgia and the Home tiles were not timed on real data, nor the jobs `Changes` and `KindIndex`. No new view and no Home tile asks `/api/data/health` or `/api/shops/home` (about 4 s each in one sample on 8 Dec); the older Home blocks still come from `/api/shops/home`, and the page does not wait for them. The first load of the web app is about 747 KB (limit 750 KB); dashboards, Buy to resell, Settings and second-hand pages load when first opened.
+
 ### 5.2 Memory
 
 **Not measured for this guide.** What the code does to keep it low:
@@ -463,6 +601,7 @@ Growth: the plan estimated about 2.5 GB of database after a year with all sites 
 | A test copy changes the real data | A copy runs on another port with its own database. The app refuses to start with `ge_deals` on any port but 5080, before any connection. A copy reads no site unless told to, and never sends a Telegram message (it writes it to its log) |
 | The password leaks | It lives in `.secrets/appsettings.Local.json` and in the copies of that file inside `backups\program-0.7`, `-0.8` and `-0.9` (made by hand at each upgrade); never in logs. **The project folder is in OneDrive, so the first file may be copied to the cloud.** The copies are in `ge-deal-tools`, outside OneDrive |
 | A bad upgrade | A dump before the migrations. If the dump fails, nothing changes and the app does not start |
+| A US key leaks (0.11) | Kept only in the secrets file (part `Keys`); typed into password fields and never sent back to the browser, never in the database, a dump or a log. Best Buy's key travels in the address of its request, so addresses that are stored are kept without it. A copy of the app may not save one (409) and never reads one. **In OneDrive, so in the cloud too**; the card says so. Remove the key on its card, and ask the source for a new one if it may have leaked |
 
 There is no login. Any program running on this PC as this user can reach the app and the database anyway.
 
@@ -473,6 +612,7 @@ There is no login. Any program running on this PC as this user can reach the app
 - Shop titles lose Georgian mobile numbers. A page saved with the extension is cleaned more strictly, because it can be any page.
 - Raw answers of second-hand sites are kept in `data/raw` only after scrubbing. Shop answers are not kept, except a page that failed to read: 7 days, at most 3 per site, without phones and e-mail addresses, so a reader can be fixed without asking the site again. Never for boards of private sellers.
 - Official records with owners' names (the Public Registry) are only linked, never read. Of a car's VIN only the first 11 characters are ever sent.
+- **0.11**: of a US offer no seller name or id, no feedback, no picture and no description is kept: only facts of the offer such as price, shipping, delivery days, condition, title, codes, weight, box, the end of the listing and the link. The US APIs get only the searches of the owner's list, never his purchases or Georgian prices.
 
 ### 5.5 Backups and restore
 
@@ -483,7 +623,10 @@ flowchart LR
     daily -- "Sundays from 05:00, or a button" --> check["restore into a scratch database,<br/>count rows, drop it"]
     check --> result[("backup_checks")]
     daily -. "optional, chosen drive" .-> second["X:/ge-deal-tracker-backups"]
+    offers[("abroad_offers (0.11)<br/>its rows are never in a dump")]
 ```
+
+Since 0.11 the daily dump has `--exclude-table-data=abroad_offers`: the table is in it, its rows are not, as the licences of eBay and Best Buy ask. A restore therefore has no US offers; they come back at the next reading. The keys are not in a dump either (they are in the secrets file). The two tables of 0.12, `price_changes` and `kind_index_weeks`, are in the dump with their rows.
 
 | What | Rule | State on 2026-12-07 |
 |---|---|---|
@@ -492,9 +635,9 @@ flowchart LR
 | Row counts | Of `shop_prices`, `shop_items`, `shop_stock`, `listings`, `flips`, written before and after the dump. A restore must land between the two | First dump with counts: the next daily one |
 | Checked restore | Into a scratch database, needs free disk of about twice the database | **Never run on real data yet** |
 | Second copy | On another drive, chosen in Settings, Data | **Not set up.** Today all copies are on drive C:, next to the database |
-| Program copies | `backups\program-0.7`, `-0.8`, `-0.9`, made by hand at each upgrade, to go back: the program, the secrets file, a dump of the database (`ge_deals.dump`) and the row counts before (`counts-before.txt`) | Present. Dumps: 0.7 1.3 MB, 0.8 34 MB, 0.9 38 MB |
+| Program copies | `backups\program-0.7`, `-0.8`, `-0.9` (and `-0.10` at the upgrade to 0.11), made by hand at each upgrade, to go back: the program, the secrets file, a dump of the database (`ge_deals.dump`) and the row counts before (`counts-before.txt`) | Present. Dumps: 0.7 1.3 MB, 0.8 34 MB, 0.9 38 MB |
 
-How to restore by hand: [README, Restore a copy](../../README.md#restore-a-copy). Never restore over `ge_deals`; always into a new database. The way back to 0.9: [HANDOFF](../HANDOFF.md#way-back-to-09).
+How to restore by hand: [README, Restore a copy](../../README.md#restore-a-copy). Never restore over `ge_deals`; always into a new database. The way back to 0.9: [HANDOFF](../HANDOFF.md#way-back-to-09). The way back from 0.11 to 0.10: [HANDOFF](../HANDOFF.md#way-back-to-010).
 
 ### 5.6 When things go wrong
 
@@ -506,6 +649,9 @@ How to restore by hand: [README, Restore a copy](../../README.md#restore-a-copy)
 | A site shows fewer goods | Fewer than half of the last round's goods: the site is marked "Fewer goods than before" |
 | A job fails | A daily job tries again after an hour, at most three times that day. The backup tries again every hour; the rates after 15 minutes |
 | A test copy is needed | Run it on port 5081 with its own database ([README](../../README.md#run-a-copy-beside-the-app)) |
+| A US key is refused (0.11) | That source stops with "refused your key" until a new key is saved or "Try the same key again" works. Other sources go on |
+| The calls of the day are used (0.11) | The source waits for the next day (eBay's quota is 5,000 a day, Best Buy's 50,000 and 5 a second; the app's own limit is lower) |
+| No dollar rate (0.11) | No landed price is shown: "No dollar rate yet, so no landed price" |
 
 ---
 
@@ -538,6 +684,9 @@ What is tied to this PC today, and what a move would have to change:
 | Run, settings, restore, a copy beside the app | [README](../../README.md) |
 | State, upgrade, way back, what is not proven | [HANDOFF](../HANDOFF.md) |
 | Second-hand design, API, tables of 0.5 | [TECHNICAL.md](../TECHNICAL.md) |
-| Shops design, and what each version built (sections 21 to 28) | [TECHNICAL_SHOPS.md](../TECHNICAL_SHOPS.md) |
+| Shops design, and what each version built (sections 21 to 28, and 30 for 0.12) | [TECHNICAL_SHOPS.md](../TECHNICAL_SHOPS.md) |
 | Why 0.10 was built, and what was left out | [PLAN_0.10.md](../PLAN_0.10.md) |
+| The USA, landed cost, and what 0.11 built differently (section 19) | [PLAN_0.11.md](../PLAN_0.11.md) |
+| Easier screens, the dashboards, and what 0.12 built differently (section 20) | [PLAN_0.12.md](../PLAN_0.12.md) |
+| The look: tokens, colours, charts, wording | [DESIGN.md](../../DESIGN.md) |
 | All shops: load, size, speed | [PLAN_MARKET.md](../PLAN_MARKET.md) |

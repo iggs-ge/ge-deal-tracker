@@ -174,6 +174,32 @@ public sealed class ShopRepair(AppDbContext db)
             where s.o <> {older.Id}
             on conflict do nothing
             """, ct);
+        // And so do his answers of "Same in the USA?" (docs/PLAN_0.11.md, section 10). An answer of the product that stays wins.
+        await db.Database.ExecuteSqlAsync($"""
+            insert into market_pairs (product_id, us_key, answer, said_at, skip_until, reason)
+            select {older.Id}, us_key, answer, said_at, skip_until, reason from market_pairs where product_id = {newer.Id}
+            on conflict do nothing
+            """, ct);
+        // The owner's "Look in the USA" and the weight and box he chose would go with the product: they move (docs/PLAN_0.11.md, section 10).
+        var kept = await db.AbroadSearches.Where(s => s.ProductId == older.Id).ToListAsync(ct);
+        foreach (var search in await db.AbroadSearches.Where(s => s.ProductId == newer.Id).OrderBy(s => s.Id).ToListAsync(ct))
+        {
+            if (kept.Find(k => k.SourceCode == search.SourceCode) is { } twin)
+            {
+                if (twin.WeightKg is null && twin.BoxCm is null)
+                    (twin.WeightKg, twin.BoxCm) = (search.WeightKg, search.BoxCm);
+                // A line of the ideas goes when the product is no idea any more: the owner's own line, with what he chose, takes its place.
+                if (twin.MadeBy == SearchMadeBy.Ideas && search.MadeBy != SearchMadeBy.Ideas)
+                    (twin.MadeBy, twin.Conditions, twin.MaxUsd, twin.Paused) = (search.MadeBy, search.Conditions, search.MaxUsd, search.Paused);
+                db.Remove(search);
+            }
+            else
+            {
+                search.ProductId = older.Id;
+                kept.Add(search);
+            }
+        }
+        await db.SaveChangesAsync(ct);
         db.Remove(newer);
         await db.SaveChangesAsync(ct); // before its keys go to the other one: they are unique
         (older.Barcode, older.CodeKey, older.NameKey) = (barcode, codeKey, nameKey);

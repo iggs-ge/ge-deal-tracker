@@ -9,6 +9,12 @@
     <EmbeddedResource Include="Shops\shop-brands.json" LogicalName="GeDeals.Core.Shops.shop-brands.json" />
     <EmbeddedResource Include="Shops\shop-models.json" LogicalName="GeDeals.Core.Shops.shop-models.json" />
     <EmbeddedResource Include="..\..\extension\shop-rules.json" LogicalName="GeDeals.Core.Shops.shop-rules.json" />
+    <EmbeddedResource Include="Abroad\markets.json" LogicalName="GeDeals.Core.Abroad.markets.json" />
+    <EmbeddedResource Include="Abroad\abroad-sources.json" LogicalName="GeDeals.Core.Abroad.abroad-sources.json" />
+    <EmbeddedResource Include="Abroad\import-rules.json" LogicalName="GeDeals.Core.Abroad.import-rules.json" />
+    <EmbeddedResource Include="Abroad\forwarders.json" LogicalName="GeDeals.Core.Abroad.forwarders.json" />
+    <EmbeddedResource Include="Abroad\parcel-weights.json" LogicalName="GeDeals.Core.Abroad.parcel-weights.json" />
+    <EmbeddedResource Include="Abroad\us-versions.json" LogicalName="GeDeals.Core.Abroad.us-versions.json" />
   </ItemGroup>
 
   <ItemGroup>

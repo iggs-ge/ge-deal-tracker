@@ -1,0 +1,9 @@
+{
+  "_about": "How US versions of a kind can differ from those sold in Georgia (docs/PLAN_0.11.md, section 7.4). General notes, written 2026-12-07, not checked per item or per model. A kind takes the notes of its own code and of every group above it.",
+  "notes": [
+    { "kinds": ["phones"], "text": "US iPhones since the 14 have no SIM tray (eSIM only); eBay phones may be locked to a US carrier." },
+    { "kinds": ["tvs", "appliances"], "text": "US plug and 110 to 120 V." },
+    { "kinds": ["laptops"], "text": "US keyboard." },
+    { "kinds": ["game-consoles"], "text": "Check the region of games and the power supply (unverified per model)." }
+  ]
+}

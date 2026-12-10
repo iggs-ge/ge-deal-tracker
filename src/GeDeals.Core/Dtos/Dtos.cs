@@ -21,6 +21,7 @@ public sealed record PagedDto<T>(IReadOnlyList<T> Items, int Total, int Page, in
 /// <param name="ReadsSites">False: the app was started without reading, so it looks at no site.</param>
 /// <param name="NewShopFindCount">Messages of "My list" about shops that the customer has not seen yet.</param>
 /// <param name="ShopPriceCount">Prices of shops that we know, also old ones.</param>
+/// <param name="UsdRateDaysOld">Days from <paramref name="UsdRateValidFrom"/> to today in Tbilisi (docs/PLAN_0.11.md, section 9). Null: no rate.</param>
 public sealed record StatusDto(
     DateTimeOffset? CollectingSince, int HistoryDays, int MinHistoryDays, DataState TrendsState,
     int ListingCount, int ActiveListingCount, int SnapshotCount,
@@ -29,7 +30,7 @@ public sealed record StatusDto(
     bool TelegramConnected, IReadOnlyList<string> BlockedSources,
     DateTimeOffset? LastNewListingAt, int NewDealCount, long DatabaseBytes, DateTimeOffset? LastBackupAt, string ExtensionFolder, bool ReadsSites,
     int NewShopFindCount, int ShopPriceCount,
-    DateTimeOffset? LastRestoreCheckAt, bool? LastRestoreCheckOk, DateTimeOffset? SecondCopyAt, string? SecondCopyFolder);
+    DateTimeOffset? LastRestoreCheckAt, bool? LastRestoreCheckOk, DateTimeOffset? SecondCopyAt, string? SecondCopyFolder, int? UsdRateDaysOld);
 
 // Settings use Model.AppSettings as request and response.
 
@@ -43,12 +44,13 @@ public sealed record StatusDto(
 /// <param name="UsualFrom">From this day a usual price can be known: 14 days of history.</param>
 /// <param name="Products">Products with goods that are offered now.</param>
 /// <param name="InTwoOrMoreShops">Of these, in 2 or more shops.</param>
-/// <param name="NeedYou">Sites with something for the owner to do, as on the page Sites.</param>
+/// <param name="NeedYou">Sites of Georgia with something for the owner to do, as on the page Sites; <see cref="Errors"/> of the same list. Markets abroad: <see cref="Markets"/>.</param>
 /// <param name="Errors">Sites whose health is Error.</param>
 /// <param name="RestoreCheckRunning">A restore is being checked now.</param>
+/// <param name="Markets">The markets abroad, also those that are off (docs/PLAN_0.11.md, section 9). Georgia is the rest of this answer.</param>
 public sealed record DataHealthDto(
     int ShopPrices, int Shops, int Listings, decimal? SeenIn2DaysPct, DateOnly? HistorySince, DateOnly? UsualFrom, int Products, int InTwoOrMoreShops,
-    int NeedYou, int Errors, RestoreCheckDto? LastRestoreCheck, bool RestoreCheckRunning, SecondCopyDto SecondCopy);
+    int NeedYou, int Errors, RestoreCheckDto? LastRestoreCheck, bool RestoreCheckRunning, SecondCopyDto SecondCopy, IReadOnlyList<MarketHealthDto> Markets);
 /// <param name="File">The name of the daily backup.</param>
 /// <param name="Counts">Rows of each counted table in the restored copy.</param>
 /// <param name="Problem">Why it failed, or why it was not checked.</param>
@@ -116,7 +118,8 @@ public sealed record SourceDto(
     SourceGroup Group, int ReadEveryDays, int ShopItemCount, int NotRecognisedCount, int? RoundDays, DateOnly? RoundDoneOn, int CutLists,
     string? Reader, bool Own, IReadOnlyList<string> Sells, int? SiteGoods, int Goods, DateOnly? NextOn, SiteTrouble? NeedsYou, string? TermsUrl, bool FirstForMe,
     string? ShopGroup, string? OffBecause, DateOnly? TroubleSince, IReadOnlyList<MovedListDto> Moved, DateOnly? LastSeenOn,
-    decimal? SeenIn2DaysPct, decimal? UnknownStockPct, decimal? NotRecognisedPct, int? NewSinceYesterday, int? GoneSinceYesterday, bool SiteGoodsTrusted, decimal? ShareOfSitePct);
+    decimal? SeenIn2DaysPct, decimal? UnknownStockPct, decimal? NotRecognisedPct, int? NewSinceYesterday, int? GoneSinceYesterday, bool SiteGoodsTrusted, decimal? ShareOfSitePct,
+    string Market, AbroadSourceDto? Abroad);
 /// <summary>A list of a shop that moved for good.</summary>
 /// <param name="List">Its key, as in shop_lists.</param>
 /// <param name="To">The whole address it moved to.</param>
@@ -130,8 +133,8 @@ public sealed record NoRobotsDto(bool Yes);
 public sealed record SourcesUpdateDto(string[] Codes, bool? Enabled = null, bool? FirstForMe = null);
 /// <summary>How a site was before the change, for Undo. One that cannot be switched on is not in the answer.</summary>
 public sealed record SourceStateDto(string Code, bool Enabled, bool FirstForMe);
-/// <summary>The three parts of the page "Sites". Other: the bank and the official sources of facts.</summary>
-public enum SourceGroup { Shop, SecondHand, Other }
+/// <summary>The parts of the page "Sites". Other: the bank and the official sources of facts. Abroad: the APIs of other markets (docs/PLAN_0.11.md, section 4).</summary>
+public enum SourceGroup { Shop, SecondHand, Other, Abroad }
 public enum SourceHealth { Ok, Warning, Error, Blocked, Off, NeverRun }
 /// <param name="ReadEveryDays">Null: it stays.</param>
 public sealed record SourceUpdateDto(bool Enabled, decimal MinSecondsBetweenRequests, int DailyPageLimit, int? ReadEveryDays = null);

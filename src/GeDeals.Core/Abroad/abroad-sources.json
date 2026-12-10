@@ -1,0 +1,76 @@
+{
+  "_about": "Sources of markets other than Georgia. Official APIs only, each off until the owner has read its rules and saved his own key (docs/PLAN_0.11.md, sections 4.1 to 4.5; docs/research/usa-sources.md, read 2026-12-07).",
+  "sources": [
+    {
+      "code": "ebay-us",
+      "market": "US",
+      "name": "eBay",
+      "baseUrl": "https://api.ebay.com",
+      "access": "approval",
+      "needsApproval": true,
+      "keyFields": [
+        { "name": "AppId", "label": "App ID (Client ID)" },
+        { "name": "CertId", "label": "Cert ID (Client Secret)" }
+      ],
+      "quota": "eBay allows 5,000 calls a day",
+      "quotaPerDay": 5000,
+      "dailyLimit": 400,
+      "limits": [200, 400, 1000, 2500, 4500],
+      "pauseSeconds": 3,
+      "readEveryHours": 6,
+      "shownHours": 6,
+      "keptHours": 24,
+      "termsUrl": "https://developer.ebay.com/develop/get-started/api-license-agreement",
+      "links": [
+        { "label": "API License Agreement", "url": "https://developer.ebay.com/develop/get-started/api-license-agreement" },
+        { "label": "Buy APIs Requirements", "url": "https://www.developer.ebay.com/api-docs/buy/buy-requirements.html" },
+        { "label": "API call limits", "url": "https://developer.ebay.com/develop/api/buy/api_call_limits" }
+      ],
+      "howTo": [
+        "Open developer.ebay.com and make a free developer account with your own e-mail. We never make accounts for you.",
+        "In \"Application Keysets\", create the Production keyset. Copy the App ID and the Cert ID.",
+        "eBay turns the keyset on only after a choice about Marketplace Account Deletion notifications: choose \"Notifications\" beside your App ID, under Marketplace Account Deletion switch \"Not persisting eBay data\" on, confirm, choose the reason that fits and Submit. This app keeps nothing of an eBay user (no seller is ever stored) and deletes its copies of offers within 24 hours; whether eBay takes that as \"not persisting\" is unverified.",
+        "eBay says its production Buy APIs are for partners and \"require an additional license\": apply through the eBay Partner Network as its page says (\"Acceptance of applications is based on the proposed business model\"), and wait for the answer. A keyset that answers is not an approval.",
+        "When eBay approved it, choose \"eBay approved my Buy API production access\" and its day.",
+        "Read the API License Agreement and the Buy APIs Requirements (links), then answer \"Read its rules\".",
+        "Paste both here and Save. The app asks eBay once for a token and makes one search.",
+        "Switch eBay on."
+      ],
+      "says": "Official API, needs approval: eBay says its Buy APIs are for partners and need an additional licence. Apply through the eBay Partner Network first; a key that works is not an approval.",
+      "keepsOrder": true
+    },
+    {
+      "code": "bestbuy",
+      "market": "US",
+      "name": "Best Buy",
+      "baseUrl": "https://api.bestbuy.com",
+      "access": "freeKeyCompanyEmail",
+      "needsApproval": false,
+      "keyFields": [
+        { "name": "ApiKey", "label": "API key" }
+      ],
+      "quota": "Best Buy allows 50,000 calls a day, 5 a second",
+      "quotaPerDay": 50000,
+      "dailyLimit": 300,
+      "limits": [100, 300, 1000, 5000],
+      "pauseSeconds": 3,
+      "readEveryHours": 24,
+      "shownHours": 24,
+      "keptHours": 48,
+      "termsUrl": "https://developer.bestbuy.com/legal",
+      "links": [
+        { "label": "Terms of use of the API", "url": "https://developer.bestbuy.com/legal" },
+        { "label": "API documentation", "url": "https://bestbuyapis.github.io/api-documentation/" }
+      ],
+      "howTo": [
+        "Open developer.bestbuy.com, choose \"Get API key\" and sign up with an e-mail of a company or of your own domain. Best Buy gives no key to free addresses such as Gmail or Yahoo (its developer blog, 2016); whether an address on your own domain is enough is unverified.",
+        "Open the mail from Best Buy and activate the key. Copy it.",
+        "Read developer.bestbuy.com/legal (link) and answer \"Read its rules\". What the app keeps follows it: an offer is kept only to show it, shown 24 hours and deleted within 48 (the licence allows 72, \"solely as necessary to provide better response times for displaying\"), each says \"Data from Best Buy\", no games, music or movies, never in ideas, the budget or niches.",
+        "Paste the key here and Save. One test call.",
+        "Switch Best Buy on."
+      ],
+      "says": "Official API, free key, company e-mail. Best Buy gives no key to Gmail or Yahoo addresses.",
+      "pairsByCodes": true
+    }
+  ]
+}

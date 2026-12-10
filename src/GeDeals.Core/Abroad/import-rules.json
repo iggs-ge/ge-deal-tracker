@@ -1,0 +1,51 @@
+{
+  "_about": "Georgian rules for a parcel from abroad (docs/PLAN_0.11.md, section 5.2; docs/research/usa-import-costs.md, C1 to C14, read 2026-12-07). Each number names the rule it comes from. A rule that is not official is marked so, and every part it makes is an estimate. Read again each version: the law changes.",
+  "read": "2026-12-07",
+  "limitGel": 300.00,
+  "limitKg": 30,
+  "vatPct": 18,
+  "vatExemptUntil": "2028-01-01",
+  "uncheckedDutyPct": 12,
+  "dutyRates": [0, 5, 12],
+  "stateFees": [
+    { "aboveGel": 300, "gel": 20 },
+    { "aboveGel": 3000, "gel": 100 },
+    { "aboveGel": 10000, "gel": 300 }
+  ],
+  "resaleSmallFeeGel": 20,
+  "_outsideGroups": "Kinds outside groups 28 to 97 of the nomenclature: food (02 to 21, its own rule of 500 GEL a day, not counted here), pet food (2309), protein powder (2106). Never free of duty here.",
+  "outsideGroups": ["food", "dog-food", "cat-food", "protein"],
+  "_foodRule": "Food of groups 02 to 21 for own use has its own limit (C1): 500 GEL and 30 kg once per calendar day. It is not counted: its duty, VAT and fees are counted as estimates. Drinks (group 22) and pet food (2309) are not in it.",
+  "foodRule": ["food", "protein"],
+  "notFoodRule": ["cola", "soft-drinks", "water", "alcohol"],
+  "_duties": "Duty of a kind and what is below it. Checked only where the research found the heading in Art. 197 or named it as found in neither list (C9, C11). Every other kind counts uncheckedDutyPct and says the rate is not checked.",
+  "duties": [
+    { "kinds": ["phones"], "hs": "8517", "dutyPct": 0, "rule": "C11" },
+    { "kinds": ["laptops", "desktops", "tablets"], "hs": "8471", "dutyPct": 0, "rule": "C9" },
+    { "kinds": ["clothes", "kids-clothes"], "hs": "61, 62", "dutyPct": 0, "rule": "C9" },
+    { "kinds": ["shampoo", "hair-care"], "hs": "3305", "dutyPct": 5, "rule": "C9" },
+    { "kinds": ["deodorant", "shaving"], "hs": "3307", "dutyPct": 5, "rule": "C9" }
+  ],
+  "_holidays": "Labour Code of Georgia, Art. 30(1), matsne 1155567, consolidated 16/09/2026 (read 2026-12-07): 1 and 2 January, 7 and 19 January, 3 and 8 March, 9 April, Good Friday, Holy Saturday, Easter Sunday and Monday (Orthodox), 9, 12, 17 and 26 May, 28 August, 14 October, 23 November. Days the Government adds by ordinance (Art. 30(3)) are not known ahead.",
+  "holidays": {
+    "2026": ["2026-01-01", "2026-01-02", "2026-01-07", "2026-01-19", "2026-03-03", "2026-03-08", "2026-04-09", "2026-04-10", "2026-04-11", "2026-04-12", "2026-04-13", "2026-05-09", "2026-05-12", "2026-05-17", "2026-05-26", "2026-08-28", "2026-10-14", "2026-11-23"],
+    "2027": ["2027-01-01", "2027-01-02", "2027-01-07", "2027-01-19", "2027-03-03", "2027-03-08", "2027-04-09", "2027-04-30", "2027-05-01", "2027-05-02", "2027-05-03", "2027-05-09", "2027-05-12", "2027-05-17", "2027-05-26", "2027-08-28", "2027-10-14", "2027-11-23"],
+    "2028": ["2028-01-01", "2028-01-02", "2028-01-07", "2028-01-19", "2028-03-03", "2028-03-08", "2028-04-09", "2028-04-14", "2028-04-15", "2028-04-16", "2028-04-17", "2028-05-09", "2028-05-12", "2028-05-17", "2028-05-26", "2028-08-28", "2028-10-14", "2028-11-23"]
+  },
+  "rules": [
+    { "code": "C1", "topic": "The 300 ₾ limit", "says": "A parcel for a person is free of import duty when its goods are in groups 28 to 97, are not meant for economic activity, are worth up to 300 ₾ and weigh up to 30 kg. Food has its own rule.", "source": "Tax Code of Georgia, Art. 199(d.f) and (n), Notes 1 to 3", "url": "https://matsne.gov.ge/en/document/view/1043717", "official": true, "checked": "2026-12-07" },
+    { "code": "C2", "topic": "VAT of a parcel", "says": "Parcels free of duty under Art. 199 are also free of 18% VAT, until 1 January 2028. What applies after that is not settled in the text read.", "source": "Tax Code, Art. 166 and transitional paragraphs 131 and 132", "url": "https://matsne.gov.ge/en/document/view/1043717", "official": true, "checked": "2026-12-07" },
+    { "code": "C3", "topic": "Above 300 ₾", "says": "A parcel worth more pays VAT and duty on its whole customs value, not only on the part above 300 ₾. VAT = 18% of customs value + duty.", "source": "Tax Code, Art. 199, Art. 164-1(1)", "url": "https://matsne.gov.ge/en/document/view/1043717", "official": true, "checked": "2026-12-07" },
+    { "code": "C4", "topic": "Customs value", "says": "Item, US sales tax, US shipping, the forwarder's freight and insurance up to the border, at the National Bank rate of the day the declaration is registered. We count the shipping toward the 300 ₾ too: the cautious reading, the Tax Code says only \"value\".", "source": "Customs Code of Georgia, Art. 44(6), (9)(b) and Art. 8 (2020 text)", "url": "https://matsne.gov.ge/en/document/view/4598501", "official": true, "checked": "2026-12-07" },
+    { "code": "C5", "topic": "Exactly 300 ₾", "says": "300.00 ₾ is still free (\"up to 300 GEL\"); the state fee starts at more than 300 ₾.", "source": "Tax Code, Art. 199 (Georgian text); Government Resolution No 96 (2010), row 87", "url": "https://matsne.gov.ge/document/view/5439467", "official": true, "checked": "2026-12-07" },
+    { "code": "C6", "topic": "Parcels of one shop", "says": "Customs may add up parcels of the same shop on the same flight. Forwarders say so; the official text was not found.", "source": "Camex FAQ; Onex blog", "url": "https://camex.ge/?module=faq&lang=en", "official": false, "checked": "2026-12-07" },
+    { "code": "C7", "topic": "Bought to resell", "says": "The limit is only for goods not meant for economic activity. Goods bought to resell pay duty, VAT and fees, also below 300 ₾. Forwarders send a parcel to clearance when it holds 3 or more similar items.", "source": "Tax Code, Art. 9(1) and Art. 199; Camex FAQ (3 items)", "url": "https://matsne.gov.ge/en/document/view/1043717", "official": true, "checked": "2026-12-07" },
+    { "code": "C9", "topic": "Import duty", "says": "Goods of the Art. 197(1) list pay 12%, of the 197(2) list 5%, all others 0%. Phones (8517), computers (8471) and textile clothing (61, 62) were found in neither list; cosmetics 3305 and 3307 are in the 5% list. A kind whose heading was not checked counts 12%, the highest.", "source": "Tax Code, Art. 196, 197", "url": "https://matsne.gov.ge/en/document/view/1043717", "official": true, "checked": "2026-12-07" },
+    { "code": "C12", "topic": "State fee", "says": "A parcel above 300 ₾ pays per declaration 20 ₾ up to 3,000 ₾, 100 ₾ up to 10,000 ₾, 300 ₾ above. Which band holds exactly 3,000 or 10,000 ₾, and which fee a parcel up to 300 ₾ declared for resale pays, was not found: the lower band and 20 ₾ are counted as estimates.", "source": "Resolution No 96 (2010), row 87, as worded by Resolution No 201 (14.04.2022)", "url": "https://matsne.gov.ge/document/view/5439467", "official": true, "checked": "2026-12-07" },
+    { "code": "C13", "topic": "Clothing and textile fee", "says": "Since 25 Nov 2026 a fee of 3 ₾ per kg for most clothing, shoes and home textiles; not for orders through foreign online platforms. Known only from news: named, not counted.", "source": "JAMnews, 1 Dec 2026 (decree not seen)", "url": "https://jam-news.net/?p=239387", "official": false, "checked": "2026-12-07" },
+    { "code": "U1", "topic": "US sales tax", "says": "Delaware and Oregon have no general sales tax. Goods sent to a forwarder's address in another state pay that state's rate.", "source": "revenue.delaware.gov; oregon.gov/dor", "url": "https://revenue.delaware.gov/", "official": true, "checked": "2026-12-07" },
+    { "code": "U2", "topic": "US shipping", "says": "Shipping inside the USA to the forwarder is usually 4 to 7 $ or free. The offer's own shipping is used when the source gives it; else your setting, as an estimate.", "source": "Camex FAQ", "url": "https://camex.ge/?module=faq&lang=en", "official": false, "checked": "2026-12-07" },
+    { "code": "R1", "topic": "Dollar rate", "says": "The official rate of the National Bank of Georgia. Customs uses the rate of the day of the declaration, so today's rate is an estimate of it. Your bank or card converts at its own rate, usually above the National Bank's.", "source": "nbg.gov.ge; Customs Code, Art. 8", "url": "https://nbg.gov.ge/en/monetary-policy/currency", "official": true, "checked": "2026-12-07" },
+    { "code": "H1", "topic": "Working days", "says": "Arrival counts Monday to Friday without the public holidays of the Labour Code. The Government may add days off by ordinance, so arrival is always an estimate.", "source": "Labour Code of Georgia, Art. 30(1) and (3), consolidated 16/09/2026", "url": "https://matsne.gov.ge/en/document/view/1155567", "official": true, "checked": "2026-12-07" }
+  ]
+}

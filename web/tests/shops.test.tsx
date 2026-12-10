@@ -27,10 +27,17 @@ const lastOf = <T,>(list: T[]) => list.at(-1)!
 
 describe('home', () => {
   test('the parts stand in the order of the customer, and a hidden one is not there', async () => {
+    // As the server: the blocks of /shops/home are the shown ones of the settings, in their order.
+    const order = ['endsSoon', 'myList']
     renderApp('/', 'full', (url, answer) => {
+      if (url === '/api/shops/settings') {
+        const settings = answer as ShopSettings
+        settings.blocks = settings.blocks.map((x) => ({ ...x, shown: x.shown && (order.includes(x.code) || x.code === 'glance' || x.code === 'brief') }))
+        settings.blocks.sort((a, b) => order.indexOf(a.code) - order.indexOf(b.code))
+      }
       if (url !== '/api/shops/home') return
       const home = answer as { blocks: { code: string }[] }
-      home.blocks = [home.blocks.find((x) => x.code === 'endsSoon')!, home.blocks.find((x) => x.code === 'myList')!]
+      home.blocks = order.map((code) => home.blocks.find((x) => x.code === code)!)
     })
     await main().findByRole('heading', { name: 'My list' })
     const titles = main().getAllByRole('heading', { level: 2 }).map((x) => x.textContent)
@@ -48,10 +55,8 @@ describe('home', () => {
     await user.keyboard('{Enter}')
     await waitFor(() => expect(document.activeElement).toBe(screen.getByRole('button', { name: 'Move "Ends in the next 3 days" up' })))
     const codes = () => (lastOf(changes).body as ShopSettings).blocks.map((x) => x.code)
-    expect(codes()).toEqual(['myList', 'newYear', 'ideas', 'endsSoon', 'worthALook', 'secondHand', 'toSell', 'cheaper', 'brief', 'dataToday'])
-    await user.keyboard('{Enter}')
-    await user.keyboard('{Enter}')
-    await user.keyboard('{Enter}')
+    expect(codes()).toEqual(['glance', 'brief', 'myList', 'newYear', 'ideas', 'endsSoon', 'worthALook', 'secondHand', 'toSell', 'cheaper', 'dataToday'])
+    for (let i = 0; i < 5; i++) await user.keyboard('{Enter}')
     // It is the first one now, so "Up" is off and the other button has the focus.
     await waitFor(() => expect(document.activeElement).toBe(screen.getByRole('button', { name: 'Move "Ends in the next 3 days" down' })))
     expect(codes()[0]).toBe('endsSoon')
@@ -126,6 +131,7 @@ describe('home', () => {
 
   test('a kind whose prices the choice hides says so, and not that there are none', async () => {
     renderApp('/', 'full', (url, answer) => {
+      if (url === '/api/shops/settings') (answer as ShopSettings).blocks.push({ code: 'kind', shown: true, rows: 5, value: 'milk' })
       if (url !== '/api/shops/home') return
       const home = answer as { blocks: object[] }
       home.blocks = [{ code: 'kind', value: 'milk', rows: 5, total: 0, lines: [], targets: [], newYear: null, ideas: [], flips: [] }]
@@ -289,7 +295,7 @@ describe('prices of a kind', () => {
 
   test.each([
     ['/shops/kind/medicines', 'full', 'No shop lets us read this kind'],
-    ['/shops/kind/cola', 'running', 'Nothing found here'],
+    ['/shops/kind/cola', 'running', 'No shop price for this'],
     ['/shops/kind/milk?brand=Nope', 'full', 'Nothing with: Nope'],
   ] as const)('says why %s is empty: %s', async (path, scenario, title) => {
     renderApp(path, scenario)
@@ -310,10 +316,14 @@ describe('a product', () => {
   test('a price far from its kind is a question, with the middle of the kind', async () => {
     renderApp(`/shops/products/${DEAR_LAPTOP}`)
     expect(await screen.findByText('Far from others of its kind (middle price 1,849 ₾). Check it first: it may be another thing or a wrong price.')).toBeTruthy()
-    expect((await screen.findAllByText('Check it first')).length).toBeGreaterThan(0)
-    cleanup()
+    expect((await screen.findAllByText('Check it first', {}, { timeout: 10_000 })).length).toBeGreaterThan(0)
+  })
+
+  // Its own test: under load the kind page took longer than one shared timeout after the product page and its cleanup.
+  test('a price far from its kind is a question on the page of its kind too', async () => {
     renderApp('/shops/kind/laptops')
-    expect((await screen.findAllByText(/^Far from others of its kind/, {}, { timeout: 10_000 })).length).toBe(2)
+    expect(await screen.findByRole('heading', { level: 1, name: 'Laptops' }, { timeout: 20_000 })).toBeTruthy()
+    await waitFor(() => expect(screen.getAllByText(/^Far from others of its kind/).length).toBe(2), { timeout: 20_000 })
   })
 
   test('an old price of the shop more than 5 times this one is not shown', async () => {
@@ -331,7 +341,7 @@ describe('a product', () => {
     // The newest price, which the shop may have set after that day.
     const said = await screen.findByText(/^Sold out when we first saw it on .+. Last price 175 ₾.$/)
     expect(said.textContent).not.toMatch(/since|sells|sold out at/i)
-    expect(screen.getByRole('heading', { name: 'Price history' })).toBeTruthy()
+    expect(screen.getByRole('heading', { name: 'Price over time' })).toBeTruthy()
   })
 
   test('answers with three voices that are never mixed', async () => {
@@ -440,7 +450,7 @@ describe('something that only the customer knows', () => {
     await user.click(screen.getByRole('link', { name: 'Open the product' }))
     await user.click(await screen.findByRole('button', { name: 'Delete my price' }))
     expect(await screen.findByText('Your price is deleted')).toBeTruthy()
-    expect(await screen.findByText('Nothing found here')).toBeTruthy()
+    expect(await screen.findByText('No shop price for this')).toBeTruthy()
     expect(screen.getByRole('heading', { level: 1, name: 'Fruit and vegetables' })).toBeTruthy()
     expect(screen.queryByText(/The latest refresh failed/)).toBeNull()
   })
@@ -473,6 +483,11 @@ describe('from when on a price can be judged', () => {
     expect(await screen.findByText(promise)).toBeTruthy()
   })
 
+  test('the tag "Too early to say" names the day too, the later of that day and 14 days after the price was first seen', async () => {
+    renderApp(`/shops/products/${COLA}`, 'full', tooEarly('2999-01-01', { facts: [{ code: 'sinceDay', price: null, percent: null, count: null, day: '2999-01-10', shop: null, unit: null }] }))
+    expect((await screen.findAllByText(/^: from 24 Jan(uary)?( 2999)?$/)).length).toBeGreaterThan(0)
+  })
+
   test.each<[string, string, Partial<ShopPriceDto>]>([
     ['after that day', '2026-11-08', {}],
     ['for a typed price', '2999-01-01', { place: 'typed' }],
@@ -480,7 +495,7 @@ describe('from when on a price can be judged', () => {
   ])('is not said %s', async (_, day, price) => {
     renderApp(`/shops/products/${COLA}`, 'full', tooEarly(day, price))
     expect((await screen.findAllByText('Too early to say')).length).toBeGreaterThan(0)
-    await expect(screen.findByText(promise)).rejects.toThrow()
+    await expect(screen.findByText(promise, undefined, { timeout: 1000 })).rejects.toThrow()
   })
 })
 
@@ -488,7 +503,7 @@ describe('"Tell me when"', () => {
   test('asks what fits before it is saved, and saves what was chosen', async () => {
     const user = userEvent.setup()
     const { changes } = renderApp('/shops/kind/jackets')
-    await user.click(await screen.findByRole('button', { name: 'Tell me when it is cheap' }))
+    await user.click(await screen.findByRole('button', { name: 'Track this kind' }))
     const dialog = within(screen.getByRole('dialog'))
     expect(await dialog.findByText(/^We know \d+ prices? now$/)).toBeTruthy()
     await user.click(dialog.getByRole('radio', { name: EACH }))
@@ -508,7 +523,7 @@ describe('"Tell me when"', () => {
   test('without an amount it names the cheapest of all prices, and with a good price it says so', async () => {
     const user = userEvent.setup()
     renderApp('/shops/kind/jackets')
-    await user.click(await screen.findByRole('button', { name: 'Tell me when it is cheap' }))
+    await user.click(await screen.findByRole('button', { name: 'Track this kind' }))
     const dialog = within(screen.getByRole('dialog'))
     // The overall of a child has no good price, but it is the cheapest one.
     expect(await dialog.findByText(/^The cheapest: .* 99 ₾ at Modis Saxli/)).toBeTruthy()
@@ -522,7 +537,7 @@ describe('"Tell me when"', () => {
   test('does not say that a price fits when it is above the amount', async () => {
     const user = userEvent.setup()
     renderApp('/shops/kind/jackets')
-    await user.click(await screen.findByRole('button', { name: 'Tell me when it is cheap' }))
+    await user.click(await screen.findByRole('button', { name: 'Track this kind' }))
     const dialog = within(screen.getByRole('dialog'))
     await user.click(dialog.getByRole('radio', { name: EACH }))
     await user.type(dialog.getByLabelText('Amount'), '50')
@@ -533,7 +548,7 @@ describe('"Tell me when"', () => {
   test('takes over for whom the page shows clothes', async () => {
     const user = userEvent.setup()
     const { changes } = renderApp('/shops/kind/jackets?for=men')
-    await user.click(await screen.findByRole('button', { name: 'Tell me when it is cheap' }))
+    await user.click(await screen.findByRole('button', { name: 'Track this kind' }))
     const dialog = within(screen.getByRole('dialog'))
     expect(await dialog.findByText(/^The cheapest: .* 189 ₾/)).toBeTruthy()
     expect((await dialog.findByLabelText<HTMLSelectElement>('For')).value).toBe('men')
@@ -557,8 +572,8 @@ describe('"Tell me when"', () => {
 
   test('says at once when the amount is reached already', async () => {
     const user = userEvent.setup()
-    renderApp('/shops/kind/milk')
-    await user.click(await screen.findByRole('button', { name: 'Tell me when it is cheap' }))
+    renderApp('/shops/kind/milk?brand=Alazani') // milk alone is tracked in the full scenario: its page links to that line
+    await user.click(await screen.findByRole('button', { name: 'Track this kind' }))
     const dialog = within(screen.getByRole('dialog'))
     await user.click(dialog.getByRole('radio', { name: PER_LITRE }))
     await user.type(dialog.getByLabelText('Amount'), '100')
@@ -699,7 +714,7 @@ describe('settings', () => {
     await waitFor(() => expect(changes).toHaveLength(3))
     const body = changes[2].body as ShopSettings
     expect(body).toMatchObject({ audiences: ['women', 'men'], sizes: [{ audience: 'women', type: 'shoes', names: ['38'] }], hiddenWords: ['ბეწვი'] })
-    expect(body.blocks).toHaveLength(10)
+    expect(body.blocks).toHaveLength(11)
     await user.click(screen.getAllByRole('button', { name: 'Undo' }).at(-1)!)
     await waitFor(() => expect(changes).toHaveLength(4))
     expect(changes[3].body).toMatchObject({ audiences: ['women', 'men'], hiddenWords: [] })
@@ -757,7 +772,12 @@ describe('settings', () => {
   test('the files of the shops have no category of second-hand', async () => {
     const user = userEvent.setup()
     renderApp('/settings/data')
-    const choice = (await screen.findAllByRole<HTMLSelectElement>('combobox')).find((x) => x instanceof HTMLSelectElement && [...x.options].some((o) => o.value === 'shop_prices'))!
+    // The page loads when it is first opened: the search of the header is there before it.
+    const choice = await waitFor(() => {
+      const found = screen.getAllByRole<HTMLSelectElement>('combobox').find((x) => x instanceof HTMLSelectElement && [...x.options].some((o) => o.value === 'shop_prices'))
+      if (!found) throw new Error('The page is not there yet')
+      return found
+    })
     await user.selectOptions(choice, 'shop_prices')
     const link = screen.getAllByRole('link').map((x) => x.getAttribute('href')!).find((x) => x.includes('/export'))!
     expect(link).toContain('shop_prices')

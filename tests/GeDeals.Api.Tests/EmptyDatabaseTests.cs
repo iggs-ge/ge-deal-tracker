@@ -64,7 +64,7 @@ public class EmptyDatabaseTests(ApiFactory factory) : IClassFixture<ApiFactory>
     public async Task Sources_and_settings()
     {
         var sources = await factory.GetAsync<SourceDto[]>("/sources");
-        Assert.Equal(23 + ShopSites.All.Count, sources.Length);
+        Assert.Equal(23 + ShopSites.All.Count + GeDeals.Core.Abroad.AbroadCatalog.Sources.Count, sources.Length);
         Assert.Equal(SourceCodes.Shops, sources[10..23].Select(s => s.Code)); // their limits are in ShopEndpointTests
         Assert.All(sources, s => Assert.Equal(s.Health == SourceHealth.Blocked, Refused.Contains(s.Code) || s.Code == SourceCodes.Alta));
         sources = sources[..10];

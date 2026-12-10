@@ -144,6 +144,10 @@ export interface Offer {
   neverInStock?: boolean
   /** The shop's own title, when the owner joined it by "Same product?" (docs/PLAN_0.10.md, section 9.3). */
   title?: string
+  /** Nobody looked from so many days ago to so many days ago: the price before and after are periods of their own (docs/PLAN_0.12.md, section 8). */
+  hole?: [number, number]
+  /** Its oldest price was looked at only so many days apart: only the first and last day of that period are known. */
+  sparse?: number
 }
 export interface Spec {
   kind: string
@@ -163,12 +167,28 @@ export interface Spec {
   offers: Offer[]
 }
 
+const GEORGIAN = /[ა-ჰ]/
+const MODEL_WORD = /^(?:[A-Za-z]*[a-z][A-Za-z]*|\d{1,3})$/
+const MODEL_NAME = /^(?:[A-Za-z]*[a-z][A-Za-z]*|\d{1,3})(?: (?:[A-Za-z]*[a-z][A-Za-z]*|\d{1,3}))*$/
+/** The model words right after the brand in a title, at most 4, up to the first word that is none (ShopNames.ModelAfter). */
+function modelAfter(brand: string, title: string) {
+  const at = title.toLowerCase().indexOf(brand.toLowerCase())
+  const before = at > 0 ? title[at - 1] : ' '
+  if (at < 0 || /[\p{L}\d]/u.test(before)) return null
+  const words: string[] = []
+  for (const w of title.slice(at + brand.length).split(' ').filter(Boolean)) {
+    if (!MODEL_WORD.test(w) || words.length === 4) break
+    words.push(w)
+  }
+  return words.some((w) => !/^\d/.test(w)) ? words.join(' ') : null
+}
+
 const g = (kind: string, brand: string, title: string, size: [number, string] | null, offers: Offer[], more: Partial<Spec> = {}): Spec => ({ kind, brand, title, ...(size && { size }), offers, ...more })
 const coat = (brand: string, title: string, colour: string, forWhom: ShopAudience, offers: Offer[], more: Partial<Spec> = {}) => g('jackets', brand, title, null, offers, { colour, forWhom, ...more })
 
 const GOODS: Spec[] = [
   // milk and bread
-  g('milk', 'Alazani', 'რძე ალაზანი 3.2% 1ლ', [1, 'l'], [{ shop: 'kalaki', price: 2.99, old: 3.9, until: 4, usual: 3.9 }, { shop: 'mtkvari', price: 3.75, usual: 3.75 }, { shop: 'bazari', price: 3.6, until: 5 }], { detail: '3.2%' }),
+  g('milk', 'Alazani', 'რძე ალაზანი 3.2% 1ლ', [1, 'l'], [{ shop: 'kalaki', price: 2.99, old: 3.9, until: 4, usual: 3.9, sparse: 12 }, { shop: 'mtkvari', price: 3.75, usual: 3.75, hole: [12, 9] }, { shop: 'bazari', price: 3.6, until: 5 }], { detail: '3.2%' }),
   g('milk', 'Mtis Dila', 'რძე მთის დილა 2.5% 930მლ', [0.93, 'l'], [{ shop: 'kutxe', price: 3.99, until: 5, old: 4.6 }], { detail: '2.5%' }),
   g('milk', 'Kalaki', 'რძე კალაქი 2.2% 1ლ', [1, 'l'], [{ shop: 'kalaki', price: 2.75, usual: 2.75 }], { detail: '2.2%' }),
   g('milk', 'Zghapari', 'რძე ზღაპარი 3.2% 1ლ', [1, 'l'], [{ shop: 'mtkvari', price: 4.45, usual: 3.95, fell: [3.95, 9] }], { detail: '3.2%' }),
@@ -279,7 +299,17 @@ const GOODS: Spec[] = [
   g('game-consoles', 'Tamashi', 'Tamashi One 1TB Edition', null, [{ shop: 'teqno', price: 1340 }]),
   g('sauces', 'Sloboda', 'მაიონეზი Sloboda 200 მლ', [0.2, 'l'], [{ shop: 'kalaki', price: 3.5 }]),
   g('sauces', 'Sloboda', 'მაიონეზი Sloboda 200 გ', [0.2, 'kg'], [{ shop: 'mtkvari', price: 3.7 }]),
+  // The goods that the mock of the USA pairs with US offers (mockAbroad.ts): one set by its maker's number, one phone by its model.
+  g('construction-sets', 'LEGO', "LEGO Disney Maleficent's Dragon Form 43240", null, [{ shop: 'tsigni', price: 299 }, { shop: 'kalaki', price: 320, seen: 1 }], { code: '43240', detail: 'set 43240' }),
+  g('phones', 'Apple', 'Apple iPhone 15 128GB Black', null, [{ shop: 'teqno', price: 2399, place: 'seenOnPricechek' }], { code: 'IP15-128', detail: 'iPhone 15, 128 GB', facts: { memory: '128', colour: 'black' } }),
+  // Used phones of a model that no listing has, for "Used ones in shops" under a check (docs/PLAN_0.12.md, section 6, finding 2).
+  g('phones', 'Apple', 'Apple iPhone 13 128GB, used', null, [{ shop: 'ekrani', price: 1199, stock: 1 }], { condition: 'used', code: 'IP13-128-U', facts: { memory: '128' } }),
+  g('phones', 'Apple', 'iPhone 13 mini 128GB, used', null, [{ shop: 'teqno', price: 999 }], { condition: 'used', facts: { memory: '128' } }),
 ]
+
+/** Product numbers of the goods that the mock of the USA pairs (mockAbroad.ts). */
+export const LEGO_ID = GOODS.findIndex((x) => x.brand === 'LEGO') + 1
+export const IPHONE_ID = GOODS.findIndex((x) => x.brand === 'Apple') + 1
 
 // ---- the mock ----
 
@@ -302,7 +332,7 @@ export function createShops(scenario: Scenario) {
   let settings: ShopSettings = {
     kinds: [], shops: [], hiddenWords: [], audiences: ['women', 'men', 'children'], sizes: [], goodPricePct: 10,
     // The money brief is hidden at first, as on the server; the full scenario shows it.
-    blocks: ['myList', 'newYear', 'ideas', 'worthALook', 'endsSoon', 'secondHand', 'toSell', 'cheaper', 'brief', 'dataToday'].map((code) => ({ code, shown: !['toSell', 'cheaper'].includes(code) && (!['brief', 'dataToday'].includes(code) || scenario === 'full'), rows: 5, value: null })), hintClosed: scenario === 'today',
+    blocks: ['glance', 'brief', 'myList', 'newYear', 'ideas', 'worthALook', 'endsSoon', 'secondHand', 'toSell', 'cheaper', 'dataToday'].map((code) => ({ code, shown: !['toSell', 'cheaper'].includes(code) && (code !== 'dataToday' || scenario === 'full'), rows: 3, value: null })), hintClosed: scenario === 'today',
     savedSearches: scenario === 'full' ? [{ name: 'Winter boots in 42', path: '/shops/kind/boots?size=42&order=price' }, { name: 'Milk up to 3 ₾', path: '/shops/kind/milk?max=3' }] : [], orders: [], smallestDifferenceGel: 10, lanes: 8, firstGroups: [],
     // The money brief as a message (docs/PLAN_0.9.md, section 8): every morning, as for a new customer.
     brief: 'day',
@@ -442,8 +472,25 @@ export function createShops(scenario: Scenario) {
     return items.filter((x) => x.productId !== id && x.spec.kind === 'tvs' && x.spec.brand === own.spec.brand && !x.spec.code && !apart.has(`${id}-${x.productId}`) && isCurrent(x)).map((x) => lineDto(x, 1, false))
   }
 
-  const nameOfProduct = (spec: Spec) =>
-    [kindName(spec.kind), spec.brand, spec.detail, spec.colour, spec.size && sizeText(spec.size[0], spec.size[1])].filter(Boolean).join(', ')
+  /** The name of 0.11 (ShopNames.Of): kind, brand and facts. */
+  const plainName = (spec: Spec) => [kindName(spec.kind), spec.brand, spec.detail, spec.colour, spec.size && sizeText(spec.size[0], spec.size[1])].filter(Boolean).join(', ')
+  /**
+   * As ShopNames.Display on the server (docs/PLAN_0.12.md, section 6, finding 7), without its list of phone models: brand and model, from a model code
+   * made of words or from the Latin words after the brand in a Georgian title, then the size; a Latin title of a thing that is no food is its own name.
+   */
+  const nameOfProduct = (spec: Spec) => {
+    const food = seedOf(spec.kind)?.unit != null
+    const brand = spec.brand?.trim()
+    if (food || !brand) return plainName(spec)
+    const code = spec.code?.trim()
+    let name = code && MODEL_NAME.test(code) ? (code.toLowerCase().startsWith(`${brand.toLowerCase()} `) ? code : `${brand} ${code}`) : null
+    if (!name && GEORGIAN.test(spec.title)) {
+      const words = modelAfter(brand, spec.title)
+      if (words) name = `${brand} ${words}`
+    }
+    if (!name) return !GEORGIAN.test(spec.title) && /[A-Za-z]{3}/.test(spec.title) ? spec.title : plainName(spec)
+    return spec.size ? `${name}, ${sizeText(spec.size[0], spec.size[1])}` : name
+  }
   const isOwnWords = (productId: number) => items.filter((x) => x.productId === productId).every((x) => x.typed)
   const rank: Record<ShopVerdict, number> = { goodPrice: 0, lowestSeen: 1, tooEarly: 2, normal: 3, cheaperElsewhere: 4, aboveUsual: 5, checkFirst: 6 }
   const rankOf = (x: ShopLineDto) => (x.price.verdict === null ? 9 : x.price.facts.some((f) => f.code === 'sawFall' || f.code === 'earlierOnPricechek') && x.price.verdict !== 'checkFirst' ? Math.min(1, rank[x.price.verdict]) : rank[x.price.verdict])
@@ -551,10 +598,23 @@ export function createShops(scenario: Scenario) {
 
   // ---- one product ----
 
+  /** The periods with the holes and sparse looks of the offer: a site is read every 3 days or so. */
   function periods(x: Item): ShopPeriodDto[] {
+    const all = readPeriods(x)
+    const { hole, sparse } = x.offer
+    if (sparse && all.length > 1) all[0] = { ...all[0], gapDays: sparse, lookDays: 2 }
+    if (!hole) return all
+    const [from, to] = [dayIn(-hole[0]), dayIn(-hole[1])]
+    return all.flatMap((p) => [
+      ...(p.firstDay < from ? [{ ...p, lastDay: p.lastDay < from ? p.lastDay : dayIn(-hole[0] - 1) }] : []),
+      ...(p.lastDay > to ? [{ ...p, firstDay: p.firstDay > to ? p.firstDay : dayIn(-hole[1] + 1) }] : []),
+    ])
+  }
+
+  function readPeriods(x: Item): ShopPeriodDto[] {
     const { price, old, fell, seen = 0, usual } = x.offer
     const priceFor = x.offer.priceFor ?? 'piece'
-    const period = (value: number, first: number, last: number, reduced = false): ShopPeriodDto => ({ price: value, priceFor, firstDay: dayIn(-first), lastDay: dayIn(-last), reduced, shopSaysOld: reduced && old !== undefined && old <= 5 * value ? old : null, lookDays: Math.max(1, Math.round((first - last) / 2)), priceFrom: x.offer.from ?? false, condition: conditionOf(x.spec) })
+    const period = (value: number, first: number, last: number, reduced = false): ShopPeriodDto => ({ price: value, priceFor, firstDay: dayIn(-first), lastDay: dayIn(-last), reduced, shopSaysOld: reduced && old !== undefined && old <= 5 * value ? old : null, lookDays: Math.max(1, Math.round((first - last) / 2)), priceFrom: x.offer.from ?? false, condition: conditionOf(x.spec), gapDays: Math.min(3, first - last) })
     if (x.typed) return x.offer.path?.map(([since, value]) => period(value, since, since)) ?? [{ ...period(price, 0, 0), firstDay: x.typed, lastDay: x.typed }]
     if (early) return [period(price, 0, 0, old !== undefined)]
     if (x.offer.path) return x.offer.path.filter(([since], i, all) => since <= days || all[i + 1]?.[0] < days).map(([since, value], i, all) => period(value, Math.min(days, since), i + 1 < all.length ? all[i + 1][0] + 1 : seen, i + 1 === all.length && old !== undefined))
@@ -645,12 +705,18 @@ export function createShops(scenario: Scenario) {
   function pointsOf(productId: number, since: number, shop: string | null): ShopPointDto[] {
     const own = items.filter((x) => x.productId === productId && (!shop || x.offer.shop === shop)).map((x) => ({ last: dayIn(x.typed ? 0 : -(x.offer.seen ?? x.offer.gone ?? 0)), periods: periods(x) }))
     const points: ShopPointDto[] = []
+    let before: ShopPointDto | null = null
     for (let i = since; i >= 0; i--) {
       const day = dayIn(-i)
       const seen = own.filter((x) => day <= x.last).flatMap((x) => x.periods.filter((p) => p.firstDay <= day).at(-1)?.price ?? [])
       if (seen.length === 0) continue
       const price = Math.min(...seen)
-      if (points.at(-1)?.price !== price || i === 0) points.push({ day, price })
+      // As TrackHistory: after days nobody looked, the last day before them and the next one, marked (docs/PLAN_0.12.md, section 4.2).
+      if (before && before.day !== dayIn(-i - 1)) {
+        if (points.at(-1)!.day !== before.day) points.push(before)
+        points.push({ day, price, afterGap: true })
+      } else if (points.at(-1)?.price !== price || i === 0) points.push({ day, price, afterGap: false })
+      before = { day, price, afterGap: false }
     }
     return points
   }
@@ -849,7 +915,7 @@ export function createShops(scenario: Scenario) {
         code, name, baseUrl: `https://${name}`, connectorLevel: 1, categories: [], enabled: true, minSecondsBetweenRequests: 5, blockedAt: stopped ? ago(DAY) : null, blockedReason: stopped ? 'HTTP 403' : null,
         blockedKind: stopped ? 'refused' : null, retryAfter: null, dailyPageLimit: limit, pagesToday: hasPrices ? Math.min(limit, 4 + i * 3) : 0, watchedPagesPerDay: 0, health: stopped ? 'blocked' : hasPrices ? 'ok' : 'neverRun', listingCount: 0, lastRun: null,
         lastSuccessAt: hasPrices ? ago((i + 1) * 3_600_000) : null, savedAt: null, errorsLast24h: 0, group: 'shop', readEveryDays: 1, shopItemCount: own * 60, notRecognisedCount: 0, roundDays: null, roundDoneOn: hasPrices && !early ? dayIn(-i) : null, cutLists: 0,
-        reader: null, own: false, sells: [], siteGoods: null, goods: own * 60, nextOn: hasPrices ? dayIn(1) : null, needsYou: null, termsUrl: null, firstForMe: false, shopGroup: GROUP_OF[code] ?? null, offBecause: null, troubleSince: null, moved: [], lastSeenOn: own > 0 ? dayIn(0) : null, ...(hasPrices ? part : {}),
+        market: 'GE', abroad: null, reader: null, own: false, sells: [], siteGoods: null, goods: own * 60, nextOn: hasPrices ? dayIn(1) : null, needsYou: null, termsUrl: null, firstForMe: false, shopGroup: GROUP_OF[code] ?? null, offBecause: null, troubleSince: null, moved: [], lastSeenOn: own > 0 ? dayIn(0) : null, ...(hasPrices ? part : {}),
       })
     })
   /** The many shops of shop-sites.json, made up: most wait for their first reading, some for their rules. */
@@ -867,7 +933,7 @@ export function createShops(scenario: Scenario) {
         code: `site-${i}`, name, baseUrl: `https://${name}`, connectorLevel: 1, categories: [], enabled: !rules && !off, minSecondsBetweenRequests: 5, blockedAt: null, blockedReason: null, blockedKind: null, retryAfter: null,
         dailyPageLimit: 20, pagesToday: isRead ? 6 : 0, watchedPagesPerDay: 0, health: isRead ? 'ok' : 'neverRun', listingCount: 0, lastRun: null, lastSuccessAt: isRead ? ago((i % 20) * 3_600_000) : null, savedAt: null, errorsLast24h: 0,
         group: 'shop', readEveryDays: 1, shopItemCount: isRead ? Math.round(siteGoods * 0.8) : 0, notRecognisedCount: 0, roundDays: isRead ? 3 + (i % 9) : null, roundDoneOn: isRead ? dayIn(-(i % 4)) : null, cutLists: 0,
-        reader: 'shopify', own: false, sells: [], siteGoods, goods: isRead ? Math.round(siteGoods * 0.8) : 0, nextOn: rules || off || noRobots ? null : dayIn(1 + (i % 6)), needsYou: rules ? 'readRules' : noRobots ? 'noRobots' : null,
+        market: 'GE', abroad: null, reader: 'shopify', own: false, sells: [], siteGoods, goods: isRead ? Math.round(siteGoods * 0.8) : 0, nextOn: rules || off || noRobots ? null : dayIn(1 + (i % 6)), needsYou: rules ? 'readRules' : noRobots ? 'noRobots' : null,
         termsUrl: rules || noRobots ? `https://${name}/pages/terms` : null, firstForMe: false, shopGroup: group, offBecause: off ? (i % 2 === 0 ? 'adults' : 'shopify') : null,
         troubleSince: noRobots ? dayIn(0) : null, moved: [], lastSeenOn: isRead ? dayIn(-(i % 4)) : null,
       })
@@ -1153,7 +1219,7 @@ export function createShops(scenario: Scenario) {
     connect(resell: typeof later) { later = resell },
     /** For "Buy to resell". */
     inside: {
-      items, judge, others, isCurrent, lineDto, nameOf, inherited, kindsBelow, kindName, reading, settings: () => settings, isTracked: (productId: number) => targets.some((x) => x.productId === productId && x.active),
+      items, judge, others, isCurrent, lineDto, nameOf, nameOfProduct, inherited, kindsBelow, kindName, reading, settings: () => settings, isTracked: (productId: number) => targets.some((x) => x.productId === productId && x.active),
       track(productId: number) {
         if (!targets.some((x) => x.productId === productId)) targets = [...targets, { ...targetInput({ productId, anyFall: true }), id: nextId++, createdAt: ago(0), days: 0 }]
       },

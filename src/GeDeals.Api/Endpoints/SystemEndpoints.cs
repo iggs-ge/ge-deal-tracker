@@ -1,4 +1,5 @@
 using GeDeals.Api.Worker;
+using GeDeals.Core.Abroad;
 using GeDeals.Core.Catalog;
 using GeDeals.Core.Config;
 using GeDeals.Core.Contracts;
@@ -6,6 +7,7 @@ using GeDeals.Core.Data;
 using GeDeals.Core.Dtos;
 using GeDeals.Core.Entities;
 using GeDeals.Core.Model;
+using GeDeals.Core.Shops;
 using Microsoft.EntityFrameworkCore;
 
 namespace GeDeals.Api.Endpoints;
@@ -49,10 +51,10 @@ internal static class SystemEndpoints
             await db.Database.SqlQueryRaw<long>("select pg_database_size(current_database()) as \"Value\"").SingleAsync(ct),
             backup.LastAt, Path.Combine(ProjectPaths.Root, "extension"), queue.ReadsSites,
             await db.Alerts.CountAsync(a => a.Kind == AlertKind.ShopPrice && a.SeenAt == null, ct), await db.ShopItems.CountAsync(ct),
-            restore?.At, restore?.Ok, copy.At, copy.Folder);
+            restore?.At, restore?.Ok, copy.At, copy.Folder, rate is null ? null : AbroadHealthRules.DaysOld(rate.ValidFrom, today));
     }
 
-    private static async Task<IResult> SaveSettingsAsync(AppSettings input, AppDbContext db, JobQueue queue, IDisks disks, Backup backup, CancellationToken ct)
+    private static async Task<IResult> SaveSettingsAsync(AppSettings input, AppDbContext db, JobQueue queue, IDisks disks, Backup backup, TimeProvider clock, CancellationToken ct)
     {
         var check = new Validation();
         var before = await db.AppSettingsAsync(ct);
@@ -75,14 +77,44 @@ internal static class SystemEndpoints
         check.Range(input.OldAdDays, 1, 365, "oldAdDays");
         check.Range(input.LiveCheckMaxPages, 1, 30, "liveCheckMaxPages");
         check.Range(input.TelegramMaxPerRun, 1, 365, "telegramMaxPerRun");
+        // Markets and the approvals of sources abroad (docs/PLAN_0.11.md, section 4.5).
+        check.Check(input.Markets.Count == input.Markets.Distinct().Count() && input.Markets.All(m => AbroadCatalog.Market(m) is not null), "markets", "Choose markets from the list.");
+        check.Check(input.AbroadIdeaProducts is 0 or 25 or 50 or 100, "abroadIdeaProducts", "Choose 0, 25, 50 or 100.");
+        var today = TbilisiTime.Today(clock);
+        check.Check(input.Approvals.All(a => AbroadCatalog.Find(a.Key) is { NeedsApproval: true }
+            && (a.Value.State == ApprovalState.Approved ? a.Value.On <= today : a.Value.On is null)), "approvals", "Choose the approval from the list, and the day it was approved, not after today.");
+        CheckImport(check, input.Import);
         if (check.Failed)
             return check.Problem();
 
         (await db.Settings.SingleAsync(ct)).Data = input;
         await db.SaveChangesAsync(ct);
-        if (input.BackupCopyFolder == before.BackupCopyFolder || input with { BackupCopyFolder = before.BackupCopyFolder } != before) // a new drive of the second copy alone changes no advice
+        // "Not applied" or "Applied, waiting" again: the source is not read any more (section 4.2).
+        var notApproved = AbroadCatalog.Sources.Where(s => s.NeedsApproval && !AbroadCatalog.Approved(s.Code, input)).Select(s => s.Code).ToList();
+        await db.Sources.Where(s => notApproved.Contains(s.Code) && s.Enabled).ExecuteUpdateAsync(s => s.SetProperty(x => x.Enabled, false), ct);
+        queue.Wake();
+        // Neither a new drive of the second copy, the markets nor the import costs change any Georgian advice.
+        var onlyThose = input != before
+            && input with { BackupCopyFolder = before.BackupCopyFolder, Markets = before.Markets, AbroadIdeaProducts = before.AbroadIdeaProducts, Approvals = before.Approvals, Import = before.Import } == before;
+        if (!onlyThose)
             queue.Add(new Job(JobKind.Valuation));
         return Results.Ok(input);
+    }
+
+    /// <summary>Import costs: every value from its list (docs/PLAN_0.11.md, section 5.1).</summary>
+    private static void CheckImport(Validation check, ImportSettings import)
+    {
+        var other = import.Forwarder == ImportCatalog.OtherForwarder;
+        check.Check(ImportCatalog.Forwarder(import.Forwarder) is not null, "import.forwarder", "Choose the forwarder from the list.");
+        check.Check(other ? import.OtherUsdPerKg is { } perKg && ImportCatalog.PerKg.Contains(perKg) : import.OtherUsdPerKg is null,
+            "import.otherUsdPerKg", "Choose the price per kg of your forwarder from the list.");
+        check.Check(import.UsState is null or ImportCatalog.OtherState || ImportCatalog.TaxFreeStates.ContainsKey(import.UsState), "import.usState", "Choose the state from the list.");
+        check.Check(ImportCatalog.SalesTaxPct.Contains(import.SalesTaxPct), "import.salesTaxPct", "Choose the sales tax from the list.");
+        check.Check(ImportCatalog.ShippingUsd.Contains(import.UsShippingUsd), "import.usShippingUsd", "Choose the US shipping from the list.");
+        check.Check(ImportCatalog.InsurancePct.Contains(import.InsurancePct), "import.insurancePct", "Choose the insurance from the list.");
+        check.Check(import.Weights.All(w => ShopKinds.Find(w.Key) is not null && ImportCatalog.KgList.Contains(w.Value.Kg) && ImportCatalog.IsBox(w.Value.BoxCm)),
+            "import.weights", "Choose the kind, the weight and the box from the lists.");
+        check.Check(Enum.IsDefined(import.TaxesFor), "import.taxesFor", "Choose from the list.");
     }
 
     private static async Task<CatalogDto> CatalogAsync(AppDbContext db, CancellationToken ct)

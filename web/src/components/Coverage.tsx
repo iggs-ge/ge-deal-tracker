@@ -4,6 +4,7 @@ import { useFindCoverage } from '../api/hooks'
 import type { CoverageSiteDto, FindCoverageDto } from '../api/types'
 import { useI18n, type Key } from '../i18n'
 import { useRecent } from '../lib/recent'
+import { Icon } from './icons'
 import { TypePriceLink } from './shops'
 import { ExternalLink, linkClass, Section } from './ui'
 
@@ -22,18 +23,20 @@ export const OUTSIDE: Record<string, Key> = {
  * Who is in a list, who is not yet, and who never can be, with one click to search there. It never says that it knows every seller:
  * there are more than we know.
  */
-export function Coverage({ q, kind }: { q: string | null; kind: string | null }) {
+export function Coverage({ q, kind, folded = false }: { q: string | null; kind: string | null; folded?: boolean }) {
   const { t } = useI18n()
   const coverage = useFindCoverage(q, kind).data
   if (!coverage) return null
+  // Under an empty answer it is the third thing to read, so it is folded (docs/PLAN_0.12.md, section 6, finding 11).
+  const Frame = folded ? Folded : Section
   if (coverage.known === 0)
     return (
-      <Section title={t('cover.title')}>
+      <Frame title={t('cover.title')}>
         <p className="text-sm text-muted">{t('cover.more')}</p>
-      </Section>
+      </Frame>
     )
   return (
-    <Section title={t('cover.title')} hint={<Summary coverage={coverage} />}>
+    <Frame title={t('cover.title')} hint={<Summary coverage={coverage} />}>
       <div className="grid gap-x-10 gap-y-6 rounded-2xl bg-surface p-5 shadow-card sm:p-6 lg:grid-cols-2">
         <Part title={t('cover.in', { n: coverage.in.length })} sites={coverage.in} row={(x) => <InRow site={x} />} />
         <Part title={t('cover.later', { n: coverage.later.length })} sites={coverage.later} row={(x) => <LaterRow site={x} />} />
@@ -51,7 +54,20 @@ export function Coverage({ q, kind }: { q: string | null; kind: string | null })
           </p>
         </div>
       </div>
-    </Section>
+    </Frame>
+  )
+}
+
+function Folded({ title, hint, children }: { title: string; hint?: ReactNode; children: ReactNode }) {
+  return (
+    <details className="group">
+      <summary className="inline-flex min-h-11 cursor-pointer items-center gap-1.5 text-lg font-semibold">
+        <Icon name="forward" className="size-4 text-muted transition-transform group-open:rotate-90" />
+        {title}
+      </summary>
+      {hint && <p className="mb-3 max-w-[70ch] text-sm text-muted">{hint}</p>}
+      {children}
+    </details>
   )
 }
 

@@ -270,8 +270,11 @@ export function TrackSomething({ kind = 'primary' }: { kind?: 'primary' | 'secon
   return <TellMeButton about={{}} kind={kind} label="track.title" />
 }
 
-/** One click, and the price is followed. What is worth a message can be changed right after. `withWords`: a button, not a quiet link in a row. */
-export function TrackButton({ productId, name, price, withWords = false }: { productId: number; name: string; price: number | null; withWords?: boolean }) {
+/**
+ * One click, and the price is followed. What is worth a message can be changed right after. `withWords`: a button, not a quiet link in a row; `primary`:
+ * the main action of the product page (docs/PLAN_0.12.md, section 6, finding 4).
+ */
+export function TrackButton({ productId, name, price, withWords = false, primary = false }: { productId: number; name: string; price: number | null; withWords?: boolean; primary?: boolean }) {
   const { t, f } = useI18n()
   const toast = useToast()
   const targets = useShopTargets().data
@@ -289,8 +292,8 @@ export function TrackButton({ productId, name, price, withWords = false }: { pro
         </Link>
       ) : (
         <Button
-          kind={withWords ? 'secondary' : 'plain'}
-          className={withWords ? '' : '-mr-2'}
+          kind={primary ? 'primary' : withWords ? 'secondary' : 'plain'}
+          className={withWords ? 'max-lg:min-h-11' : '-mr-2'}
           busy={add.isPending}
           aria-label={t('track.track', { name })}
           onClick={() =>

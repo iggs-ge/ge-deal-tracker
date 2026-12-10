@@ -4,19 +4,22 @@ namespace GeDeals.Core.Dtos;
 
 // Niches of "Buy to resell" (docs/PLAN_MARKET.md, section 8). Signs from prices and stock. We do not see sales, so nothing here is a forecast or a promise.
 
-/// <summary>G, F, O, N, A, U, W and R of docs/PLAN_MARKET.md, section 8.2. OtherShops, StockFalls, AdsGo and UsedKeeps are the strong ones.</summary>
-public enum NicheSignCode { OtherShops, FewSellers, SoldOut, StockFalls, AdsGo, UsedKeeps, Season, LowestRises }
+/// <summary>
+/// G, F, O, N, A, U, W and R of docs/PLAN_MARKET.md, section 8.2, and I of docs/PLAN_0.11.md, section 8.3 (FromUsa: cheaper to bring from the USA).
+/// OtherShops, StockFalls, AdsGo, UsedKeeps and FromUsa are the strong ones; FromUsa is never met with "Careful".
+/// </summary>
+public enum NicheSignCode { OtherShops, FewSellers, SoldOut, StockFalls, AdsGo, UsedKeeps, Season, LowestRises, FromUsa }
 
 /// <summary>One sign of a niche, with the numbers behind it. Only signs that are met, or that can be judged later, are kept.</summary>
 /// <param name="Met">False: its days are not over (<paramref name="From"/>), or only <paramref name="MetCareful"/> is true.</param>
 /// <param name="MetCareful">With the risk "Careful": OtherShops counts only goods with a barcode or a code of the maker. The others: as <paramref name="Met"/>.</param>
-/// <param name="Count">OtherShops: goods whose next shop asks clearly more. FewSellers: sellers with it in stock. SoldOut: goods sold out in at least 2 shops. StockFalls: goods with fewer pieces. UsedKeeps: used prices. Season: 0.</param>
-/// <param name="Of">OtherShops: goods that at least 2 shops sell now. FewSellers: sellers of the kind that we read. SoldOut: goods in at least 3 shops. StockFalls: goods with a number of pieces. UsedKeeps: sellers of them.</param>
-/// <param name="Amount">OtherShops: the middle difference in GEL. StockFalls: pieces fewer. UsedKeeps: the middle used price.</param>
+/// <param name="Count">FromUsa: goods that are ideas from the USA. OtherShops: goods whose next shop asks clearly more. FewSellers: sellers with it in stock. SoldOut: goods sold out in at least 2 shops. StockFalls: goods with fewer pieces. UsedKeeps: used prices. Season: 0.</param>
+/// <param name="Of">FromUsa: goods with a US offer paired with them. OtherShops: goods that at least 2 shops sell now. FewSellers: sellers of the kind that we read. SoldOut: goods in at least 3 shops. StockFalls: goods with a number of pieces. UsedKeeps: sellers of them.</param>
+/// <param name="Amount">FromUsa: null, nothing worked out from US prices is stored (docs/PLAN_0.11.md, section 6.3). OtherShops: the middle difference in GEL. StockFalls: pieces fewer. UsedKeeps: the middle used price.</param>
 /// <param name="Percent">SoldOut, StockFalls: of the pieces at the first look. UsedKeeps: the middle used price of the cheapest new one. Season: how much higher it was.</param>
 /// <param name="Days">StockFalls, SoldOut: the days that are looked at. Season: until the month in which it was higher.</param>
 /// <param name="From">From this day on the sign can be judged. Null: it can now.</param>
-/// <param name="Sources">Names of shops, or of the numbers of Geostat.</param>
+/// <param name="Sources">Names of shops, or of the numbers of Geostat. FromUsa: none; the page asks the US offers live, with their age.</param>
 /// <param name="Goods">Products behind it, at most 20.</param>
 public sealed record NicheSign(
     NicheSignCode Code, bool Met, bool MetCareful, int Count, int Of, decimal? Amount, decimal? Percent, int? Days, DateOnly? From,

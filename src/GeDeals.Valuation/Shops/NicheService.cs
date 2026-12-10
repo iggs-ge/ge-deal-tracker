@@ -62,6 +62,7 @@ internal static class NicheView
         NicheSignCode.AdsGo => "ads gone quickly",
         NicheSignCode.UsedKeeps => "used ones keep their price",
         NicheSignCode.Season => "dearer later in the year",
+        NicheSignCode.FromUsa => "cheaper to bring from the USA",
         _ => "the lowest price rises",
     };
 

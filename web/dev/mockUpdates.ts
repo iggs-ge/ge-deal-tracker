@@ -41,6 +41,8 @@ const RESERVED_UNTIL = 20
 
 const iso = (ms: number) => new Date(ms).toISOString()
 const tbilisiHour = (ms: number) => new Date(ms + 4 * 3_600_000).getUTCHours()
+/** The hour in Tbilisi now: a test that needs the pages kept for updates pins it. */
+export const mockClock = { hour: () => tbilisiHour(Date.now()) }
 const dayIn = (days: number) => new Date(Date.now() + 4 * 3_600_000 + days * DAY).toISOString().slice(0, 10)
 const nextMidnight = () => Date.parse(`${dayIn(1)}T00:00:00+04:00`)
 
@@ -77,7 +79,7 @@ export function createUpdates(scenario: Scenario, shops: UpdateShops) {
     // In the full scenario mtkvari has used all but its last page: the round leaves it for updates.
     const used = scenario === 'full' && source.code === 'mtkvari' ? source.dailyPageLimit - 1 : source.pagesToday
     const left = Math.max(0, source.dailyPageLimit - used)
-    const reserved = tbilisiHour(Date.now()) >= RESERVED_UNTIL ? 0 : Math.floor(source.dailyPageLimit / 20)
+    const reserved = mockClock.hour() >= RESERVED_UNTIL ? 0 : Math.floor(source.dailyPageLimit / 20)
     return { free: left, reserved: Math.min(left, reserved), limit: source.dailyPageLimit }
   }
 

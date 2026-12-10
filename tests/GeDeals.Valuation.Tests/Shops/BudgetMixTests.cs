@@ -241,4 +241,51 @@ public class BudgetMixTests
         Assert.NotNull(BudgetMix.Chance(dear, Limits(shopPct: 100, oneKind: true), 30)); // one kind chosen: no limit per kind
         Assert.Equal(167.50m, BudgetMix.Chance(dear, Limits(kindPct: 100, shopPct: 100), 30)!.LeftOver);
     }
+
+    // ---- Include the USA (docs/PLAN_0.11.md, section 8.2) ----
+
+    [Fact]
+    public void A_US_line_is_placed_only_when_it_arrives_a_week_before_the_sell_by_day()
+    {
+        // Bought on 7 Dec 2026, it arrives about 4 Jan 2027 (USA2Georgia, not free).
+        var us = G with { Shop = "ebay-us", Arrives = new DateOnly(2027, 1, 4), OfferId = 77 };
+        var today = new DateOnly(2026, 12, 7);
+        var month = BudgetMix.Make([us], Limits(kindPct: 100, shopPct: 100) with { LatestArrival = today.AddDays(30 - 7) });
+        Assert.Empty(month.Picks);
+        Assert.Equal((BudgetLimit.ArrivesLate, 1), (Assert.Single(month.Why).Code, month.Why[0].Count));
+        Assert.True(BudgetMix.Late(us, Limits() with { LatestArrival = today.AddDays(30 - 7) }));
+
+        var twoMonths = BudgetMix.Make([us], Limits(kindPct: 100, shopPct: 100) with { LatestArrival = today.AddDays(60 - 7) });
+        Assert.Equal(1, Assert.Single(twoMonths.Picks).Pieces);
+        Assert.False(BudgetMix.Late(us, Limits()));
+        Assert.Equal(today.AddDays(23), BudgetLimits.Of(new NicheChoices { Days = 30 }, 10, today).LatestArrival);
+        Assert.Null(BudgetLimits.Of(new NicheChoices { Days = 30 }, 10).LatestArrival);
+    }
+
+    [Fact]
+    public void A_product_keeps_its_Georgian_line_when_its_better_US_offer_is_late_or_held_back()
+    {
+        // The same phone at 900 on eBay leaves more for each lari than at Apollo, but arrives after the latest day.
+        var today = new DateOnly(2026, 12, 7);
+        var us = G with { ItemId = 0, Shop = "ebay-us", Price = 900, Arrives = new DateOnly(2027, 1, 4), OfferId = 77 };
+        var late = BudgetMix.Make([G, us], Limits(kindPct: 100, shopPct: 100) with { LatestArrival = today.AddDays(23) });
+        Assert.Equal(("Apollo", 1), (Assert.Single(late.Picks).Candidate.Shop, late.Picks[0].Pieces));
+        Assert.DoesNotContain(late.Why, w => w.Code == BudgetLimit.ArrivesLate); // it is placed, as a Georgian line
+
+        // Another eBay line takes most of eBay's 50%: the phone's eBay offer gets no piece, so its Georgian line is tried.
+        var other = G with { ProductId = 20, ItemId = 0, Shop = "ebay-us", Price = 800, OfferId = 78 };
+        var held = BudgetMix.Make([G, us with { Arrives = null }, other], Limits(money: 3_000, kindPct: 100, shopPct: 50));
+        Assert.Equal(["ebay-us:20", "Apollo:8"], held.Picks.Select(p => $"{p.Candidate.Shop}:{p.Candidate.ProductId}"));
+        Assert.Equal(BudgetLimit.MorePieces, Assert.Single(held.Why).Code); // a second phone costs more than is left; the phone is no "held by one shop"
+    }
+
+    [Fact]
+    public void All_of_one_source_abroad_is_one_shop()
+    {
+        var x = G with { ProductId = 20, Shop = "ebay-us", Kind = "tablets", OfferId = 1 };
+        var y = G with { ProductId = 21, Shop = "ebay-us", Kind = "laptops", OfferId = 2 };
+        var mix = BudgetMix.Make([x, y], Limits(money: 5_000, pieces: 1, kindPct: 100, shopPct: 50));
+        Assert.Single(mix.Picks);
+        Assert.Equal(BudgetLimit.Shop, Assert.Single(mix.Why).Code);
+    }
 }

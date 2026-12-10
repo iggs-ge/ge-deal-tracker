@@ -4,9 +4,9 @@ import { useAction, useSeasons, useShops, useShopTargets } from '../api/hooks'
 import type { SeasonDto, SeasonsDto, ShopTargetDto } from '../api/types'
 import { Table } from '../components/domain'
 import { Icon } from '../components/icons'
-import { ResellTabs } from '../components/Resell'
+import { ResellFrame } from '../components/Resell'
 import { useToast } from '../components/toast'
-import { ActionError, Button, Card, EmptyState, linkClass, Loaded, Page, Section } from '../components/ui'
+import { ActionError, Button, Card, EmptyState, linkClass, Loaded, Section } from '../components/ui'
 import { useI18n } from '../i18n'
 import { today } from '../lib/format'
 import { kindPath } from '../lib/shops'
@@ -18,10 +18,9 @@ export function WhenToBuyPage() {
   const { t } = useI18n()
   const seasons = useSeasons()
   return (
-    <Page title={t('resell.when')} lead={t('when.lead')}>
-      <ResellTabs />
+    <ResellFrame lead={t('when.lead')}>
       <Loaded query={seasons}>{(data) => (data.seasons.length === 0 ? <EmptyState title={t('when.none')}>{t('when.noneText')}</EmptyState> : <Seasons data={data} />)}</Loaded>
-    </Page>
+    </ResellFrame>
   )
 }
 

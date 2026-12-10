@@ -79,6 +79,8 @@ internal static class CollectingEndpoints
             return Results.Ok(same.ToDto());
         if (!queue.ReadsSites)
             return Validation.Conflict("readingOff", "The app was started without reading any site.");
+        if (!(await db.Settings.AsNoTracking().SingleAsync(ct)).Data.Markets.Contains(MarketCodes.Georgia))
+            return Validation.Conflict("georgiaOff", "Georgia is switched off: no Georgian site is read.");
         var estimate = await checks.EstimateAsync(query, ct);
         if (estimate.Pages == 0)
             return Validation.Conflict("noSite", "No site can be read for this now.");

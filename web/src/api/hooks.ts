@@ -3,7 +3,24 @@ import { useLater } from '../lib/useParams'
 import { api } from './client'
 import type {
   AlertDto,
+  ChangeKindDto,
+  DashboardChangesDto,
+  DashboardHealthDto,
+  DashboardKindsDto,
+  DashboardMoneyDto,
+  DashboardUsaDto,
+  DashboardTodayDto,
+  IndexKindDto,
+  ImportIdeasDto,
+  NicheRisk,
+  AbroadBlockDto,
+  AbroadOffersDto,
+  AbroadPairsDto,
+  AbroadSearchesDto,
   AppSettings,
+  ImportCostDto,
+  ImportRulesDto,
+  MarketDto,
   BriefDto,
   BriefPeriod,
   BudgetDto,
@@ -80,9 +97,34 @@ export const useStatus = () =>
 export const useCatalog = () => useGet<CatalogDto>('/catalog')
 export const useSettings = () => useGet<AppSettings>('/settings')
 export const useSources = () => useGet<SourceDto[]>('/sources')
+// ---- markets and sources abroad (docs/PLAN_0.11.md, section 4) ----
+export const useMarkets = () => useGet<MarketDto[]>('/markets')
+/** "enabled" false: a product page asks nothing about the USA while it is off. */
+export const useAbroadSearches = (market = 'US', enabled = true) =>
+  useQuery({ queryKey: ['/abroad/searches', { market }], queryFn: () => api.get<AbroadSearchesDto>('/abroad/searches', { market }), enabled, placeholderData: keepPreviousData })
+/** US offers that may be shown now, of one line or all (docs/PLAN_0.11.md, section 6.5). Asked again every 5 minutes: an offer may be shown only for hours. */
+export const useAbroadOffers = (filter: { searchId?: number; productId?: number; page?: number }, enabled = true) =>
+  useQuery({ queryKey: ['/abroad/offers', filter], queryFn: () => api.get<AbroadOffersDto>('/abroad/offers', filter), enabled, refetchInterval: 300_000, placeholderData: keepPreviousData })
+/** The landed price of one US offer, for both uses. */
+export const useOfferLanded = (id: number, enabled = true) =>
+  useQuery({ queryKey: ['/abroad/offers', id, 'landed'], queryFn: () => api.get<ImportCostDto>(`/abroad/offers/${id}/landed`), enabled, retry: false })
+/** "In the USA" of a Georgian product (docs/PLAN_0.11.md, section 7.3). Asked only while the USA is on, and again every 5 minutes: an offer may be shown only for hours. */
+export const useAbroadProduct = (id: number, enabled = true) =>
+  useQuery({ queryKey: ['/abroad/products', id], queryFn: () => api.get<AbroadBlockDto>(`/abroad/products/${id}`), enabled, refetchInterval: 300_000 })
+/** "In the USA" under a search: offers of the owner's searches whose titles have the words. */
+export const useAbroadFind = (q: string, enabled = true) =>
+  useQuery({ queryKey: ['/abroad/finds', q], queryFn: () => api.get<AbroadBlockDto>('/abroad/finds', { q }), enabled: enabled && q.trim() !== '', refetchInterval: 300_000 })
+/** "Same in the USA?": pairs for the owner to answer, 30 at a time. "enabled" false: nothing is asked while the USA is off. */
+export const useAbroadPairs = (page: number, enabled = true) =>
+  useQuery({ queryKey: ['/abroad/same', { page }], queryFn: () => api.get<AbroadPairsDto>('/abroad/same', { page }), enabled, placeholderData: keepPreviousData })
+/** "How we count" and every list of Import costs (docs/PLAN_0.11.md, section 5.4). */
+export const useImportRules = (enabled = true) => useGetOne<ImportRulesDto>('/import/rules', enabled)
 /** How complete, fresh and safe the data is. Asked again every 30 seconds while a backup is being checked: it counts whole tables, and the check loads a copy of the database at the same time. */
 export const useDataHealth = () =>
   useQuery({ queryKey: ['/data/health'], queryFn: () => api.get<DataHealthDto>('/data/health'), refetchInterval: (query) => (query.state.data?.restoreCheckRunning ? 30_000 : false) })
+/** The tiles of Home and the data line of the menu: one small request, asked again every 5 minutes (docs/PLAN_0.12.md, section 5). */
+export const useDashboardToday = () =>
+  useQuery({ queryKey: ['/dashboards/today'], queryFn: () => api.get<DashboardTodayDto>('/dashboards/today'), refetchInterval: 300_000 })
 export const useDrives = () => useGet<DriveDto[]>('/data/drives')
 export const useRuns = (limit: number, source?: string) => useGet<CollectionRunDto[]>('/runs', { source, limit })
 export const useFocusTargets = () => useGet<FocusTargetDto[]>('/focus-targets')
@@ -161,6 +203,9 @@ export const useShopKindOf = (name: string) => useQuery({ queryKey: ['/shops/kin
 export const useShopTargets = () => useGet<ShopTargetDto[]>('/shops/targets')
 export const useShopSettings = () => useGet<ShopSettings>('/shops/settings')
 export const useResellIdeas = (query: Query) => useGet<ResellIdeasDto>('/resell/ideas', query)
+/** "From the USA" (docs/PLAN_0.11.md, section 8.1): ideas with the landed cost as the buying price. Only asked while the USA is on. */
+export const useImportIdeas = (query: { risk: NicheRisk; money: number | null; kind: string | null; page: number; niche?: string }, enabled = true) =>
+  useQuery({ queryKey: ['/resell/import', query], queryFn: () => api.get<ImportIdeasDto>('/resell/import', query), enabled })
 /** With the saved choices. without: products left out of this mix. */
 export const useBudget = (without: number[]) => useGet<BudgetDto>('/resell/budget', { without: without.join(',') || null })
 /** Any product of any kind and condition. */
@@ -240,3 +285,22 @@ export const useUpdate = (id: number | null) =>
     enabled: id !== null,
     refetchInterval: (query) => (query.state.data && isOpenUpdate(query.state.data) ? 3000 : false),
   })
+
+// ---- dashboards, the market (docs/PLAN_0.12.md, section 9) ----
+export interface ChangesQuery {
+  days: string
+  kind: string
+  direction: string
+  order: string
+  checkFirst: boolean
+  offers: boolean
+  page: number
+}
+export const useDashboardChanges = (query: ChangesQuery) => useGet<DashboardChangesDto>('/dashboards/changes', { ...query })
+export const useChangeKinds = (days: string) => useGet<ChangeKindDto[]>('/dashboards/changes/kinds', { days })
+export const useKindIndex = (kinds: string[], weeks: string) => useGet<DashboardKindsDto>('/dashboards/kinds', { kinds: kinds.join(','), weeks })
+export const useIndexKinds = () => useGet<IndexKindDto[]>('/dashboards/kinds/list')
+export const useMoneyBoard = (days: string) => useGet<DashboardMoneyDto>('/dashboards/money', days === 'all' ? {} : { days })
+export const useHealthBoard = (query: { days?: string; market?: string; show?: string; page?: number }) => useGet<DashboardHealthDto>('/dashboards/health', query)
+/** USA vs Georgia (docs/PLAN_0.12.md, section 12): a live snapshot of eBay offers paired with Georgian products, in eBay's order. */
+export const useUsaBoard = (query: { use?: string; kind?: string; page?: number }) => useGet<DashboardUsaDto>('/dashboards/usa', query)

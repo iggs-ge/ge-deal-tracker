@@ -61,7 +61,7 @@ function ListingDetail({ data }: { data: ListingDetailDto }) {
             {data.flipId === null ? (
               <Button onClick={() => setDialog('buy')}>{t('listing.bought')}</Button>
             ) : (
-              <ButtonLink to="/flips">{t('listing.youBought')}</ButtonLink>
+              <ButtonLink to="/resell/purchases">{t('listing.youBought')}</ButtonLink>
             )}
           </>
         }

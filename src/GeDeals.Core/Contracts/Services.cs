@@ -210,7 +210,23 @@ public sealed record ShopPriceQuery(
 /// <param name="Min">The smallest difference.</param>
 /// <param name="Sort">best, difference, pct, price or seen.</param>
 /// <param name="Niche">Key of a niche: only its goods.</param>
-public sealed record ResellQuery(decimal? Money = null, string? Kind = null, ResellReason? Evidence = null, decimal? Min = null, string? Sort = null, int Page = 1, string? Niche = null);
+/// <param name="Risk">Null: the saved one of the niches.</param>
+public sealed record ImportQuery(decimal? Money = null, NicheRisk? Risk = null, string? Kind = null, string? Niche = null, int Page = 1);
+
+/// <param name="Kind">A kind code that exists. Null: all kinds.</param>
+public sealed record UsaQuery(LandedUse Use = LandedUse.Resell, string? Kind = null, int Page = 1);
+
+/// <summary>Implemented in GeDeals.Valuation. Ideas from the USA (docs/PLAN_0.11.md, section 8.1). Calls no site and changes nothing.</summary>
+public interface IImportService
+{
+    Task<ImportIdeasDto> GetIdeasAsync(ImportQuery query, CancellationToken ct);
+
+    /// <summary>USA vs Georgia (docs/PLAN_0.12.md, section 12). <paramref name="ebay"/> is passed back as it is.</summary>
+    Task<DashboardUsaDto> GetBoardAsync(UsaQuery query, UsaEbayDto ebay, CancellationToken ct);
+}
+
+/// <param name="PageSize">Lines of a page. The app asks 20; the lines of "What to look for in the USA" ask all ideas at once.</param>
+public sealed record ResellQuery(decimal? Money = null, string? Kind = null, ResellReason? Evidence = null, decimal? Min = null, string? Sort = null, int Page = 1, string? Niche = null, int PageSize = 20);
 
 public enum NicheAction { Follow, Unfollow, Hide, Show }
 
@@ -455,4 +471,31 @@ public interface IShopViewService
     /// <param name="rounds">How long the sites need, for the next reading. Null: nobody asks for it.</param>
     Task<IReadOnlyList<ShopTargetDto>> GetTargetsAsync(IReadOnlyDictionary<string, ShopRound>? rounds, CancellationToken ct);
     Task<ShopTargetPreviewDto> PreviewAsync(ShopTarget target, CancellationToken ct);
+}
+
+/// <summary>
+/// Implemented in GeDeals.Collectors. Sources of other markets through their official APIs, only with the owner's key, only for the lines of "What to look for"
+/// (docs/PLAN_0.11.md, sections 4 and 6). Never on a copy of the app.
+/// </summary>
+public interface IAbroadReader
+{
+    /// <summary>Reads the line that waits longest on one source that can be read now.</summary>
+    /// <returns>False: nothing is due.</returns>
+    Task<bool> NextAsync(CancellationToken ct);
+
+    /// <summary>
+    /// Deletes the offers that their licence does not allow to keep any more (docs/PLAN_0.11.md, section 6.3): eBay after 24 hours or when the listing ended,
+    /// Best Buy after 48 hours. Whatever the switches say.
+    /// </summary>
+    /// <returns>How many were deleted.</returns>
+    Task<int> CleanAsync(CancellationToken ct);
+
+    /// <summary>The one call that tries the owner's key, also while the source is off (section 6.4). It switches nothing on.</summary>
+    Task<KeyTestDto> TestKeyAsync(string source, CancellationToken ct);
+
+    /// <summary>What the app knows of the key of this source. Never the key.</summary>
+    Task<KeyStateDto> KeyStateAsync(string source, CancellationToken ct);
+
+    /// <summary>What it asks each source of the market for one line, in words. Null for a source that cannot be asked for it.</summary>
+    Task<IReadOnlyDictionary<int, IReadOnlyDictionary<string, string?>>> AsksAsync(IReadOnlyList<AbroadSearch> searches, CancellationToken ct);
 }

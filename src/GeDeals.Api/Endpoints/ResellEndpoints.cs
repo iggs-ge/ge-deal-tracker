@@ -31,6 +31,18 @@ internal static class ResellEndpoints
             return check.Failed ? check.Problem()
                 : Results.Ok(await service.GetIdeasAsync(new(money, kind, reason, min, sort, page, niche), ct) with { LookedAllOn = (await reader.RoundsAsync(ct)).GetValueOrDefault(SourceCodes.Pricechek)?.IdeasDoneOn });
         });
+        // Ideas from the USA (docs/PLAN_0.11.md, section 8.1): the landed cost to resell as the buying price, the cheapest Georgian shop as the limit.
+        resell.MapGet("/import", async (IImportService service, AppDbContext db, decimal? money, string? risk, string? kind, string? niche, int page = 1, CancellationToken ct = default) =>
+        {
+            var check = new Validation();
+            check.Amount(money, "money");
+            check.Check(string.IsNullOrEmpty(kind) || ShopKinds.Find(kind) is not null, "kind", "This kind does not exist.");
+            check.Page(page, 1);
+            check.OptionalText(niche, "niche");
+            check.Check(niche is null || check.Failed || await db.Niches.AnyAsync(n => n.Key == niche, ct), "niche", "This niche does not exist.");
+            var chosen = check.Choice<NicheRisk>(string.IsNullOrEmpty(risk) ? null : risk, "risk");
+            return check.Failed ? check.Problem() : Results.Ok(await service.GetIdeasAsync(new(money, chosen, string.IsNullOrEmpty(kind) ? null : kind, niche, page), ct));
+        });
         resell.MapGet("/niches", async (INicheService service, AppDbContext db, decimal? money, int? days, bool? large, string? kinds, string? risk, string? condition, bool? hidden, CancellationToken ct) =>
         {
             var saved = (await db.Settings.AsNoTracking().SingleAsync(ct)).Shops.Niches;
@@ -60,7 +72,7 @@ internal static class ResellEndpoints
         // "Spend my budget" (docs/PLAN_0.9.md, section 4). One set of choices with the niches.
         resell.MapGet("/budget", async (
             IBudgetService budget, AppDbContext db, decimal? money, int? days, string? risk, string? kinds, bool? large, int? pieces, int? kindPct, int? shopPct, string? sellAt, string? without,
-            CancellationToken ct) =>
+            bool? includeUsa, CancellationToken ct) =>
         {
             var saved = (await db.Settings.AsNoTracking().SingleAsync(ct)).Shops.Niches;
             var check = new Validation();
@@ -69,6 +81,7 @@ internal static class ResellEndpoints
                 Money = money ?? saved.Money, Days = days ?? saved.Days, Large = large ?? saved.Large, Kinds = kinds is null ? saved.Kinds : kinds.Split(',', StringSplitOptions.RemoveEmptyEntries),
                 Risk = check.Choice<NicheRisk>(risk, "risk") ?? saved.Risk, MostPieces = pieces ?? saved.MostPieces, MostKindPct = kindPct ?? saved.MostKindPct,
                 MostShopPct = shopPct ?? saved.MostShopPct, SellAt = sellAt is null ? saved.SellAt : sellAt is "" or "none" ? null : sellAt,
+                IncludeUsa = includeUsa ?? saved.IncludeUsa,
             };
             Check(check, choices);
             if (sellAt is not null)

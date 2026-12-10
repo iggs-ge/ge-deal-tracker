@@ -17,11 +17,16 @@ internal sealed record NicheInShops(long Id, bool Out, DateOnly First);
 /// <param name="First">The first look at it.</param>
 internal sealed record NicheCounts(long Id, string Shop, IReadOnlyList<int?> Counts, DateOnly First);
 
+/// <summary>A good of a niche with a US offer paired with it (docs/PLAN_0.11.md, section 8.3).</summary>
+/// <param name="Idea">It is an idea from the USA with the risk "Normal".</param>
+/// <remarks>No offer, title or price: a niche is stored and backed up, and the licences allow only short copies of US offers (docs/PLAN_0.11.md, section 6.3).</remarks>
+internal sealed record NicheImport(long Id, bool Idea);
+
 /// <summary>The signs of docs/PLAN_MARKET.md, section 8.2, each from the numbers that it needs. Nothing here reads the database.</summary>
 internal static class NicheSigns
 {
     /// <summary>Signs that may stand alone (with the right risk). FewSellers, SoldOut, Season and LowestRises never make a niche alone.</summary>
-    public static readonly NicheSignCode[] Strong = [NicheSignCode.OtherShops, NicheSignCode.StockFalls, NicheSignCode.AdsGo, NicheSignCode.UsedKeeps];
+    public static readonly NicheSignCode[] Strong = [NicheSignCode.OtherShops, NicheSignCode.StockFalls, NicheSignCode.AdsGo, NicheSignCode.UsedKeeps, NicheSignCode.FromUsa];
 
     /// <summary>SoldOut and StockFalls need two weeks of looks.</summary>
     public const int StockDays = 14;
@@ -40,6 +45,19 @@ internal static class NicheSigns
         var differences = passing.Select(g => g.Next - g.Cheapest).Order().ToList();
         return new(NicheSignCode.OtherShops, met, careful, passing.Count, goods.Count, MarketMath.Round(MarketMath.Median(differences)), null, null, null,
             Names(passing.Select(g => g.Shop)), Ids(passing.OrderByDescending(g => g.Next - g.Cheapest).Select(g => g.Id)));
+    }
+
+    /// <summary>
+    /// I: cheaper to bring from the USA (docs/PLAN_0.11.md, section 8.3). Of the goods with a paired US offer, at least 3 and 20% are ideas from the USA.
+    /// Never met with "Careful": no idea from the USA is Careful in 0.11, and its costs carry estimates. Only counts and products: no offer and no number worked
+    /// out from US prices is stored (section 6.3); the page asks the offers live.
+    /// </summary>
+    public static NicheSign? FromUsa(IReadOnlyList<NicheImport> paired)
+    {
+        var ideas = paired.Where(p => p.Idea).OrderBy(p => p.Id).ToList();
+        if (ideas.Count < 3 || ideas.Count < 0.2m * paired.Count)
+            return null;
+        return new(NicheSignCode.FromUsa, true, false, ideas.Count, paired.Count, null, null, null, null, [], Ids(ideas.Select(i => i.Id)));
     }
 
     /// <summary>F: few sellers. Met with 2 or 3 sellers that have it in stock, while we read at least 8 sellers of the kind. One seller is no proof of a market.</summary>

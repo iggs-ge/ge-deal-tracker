@@ -138,14 +138,10 @@ function OffersNow() {
       title={t('offers.title')}
       hint={t('prices.delivery')}
       actions={
-        <span className="flex flex-wrap gap-x-5 text-sm">
-          <Link to={PRICES} className={linkClass}>
-            {t('common.seeAll')}
-          </Link>
-          <Link to={ALL_PRICES} className={linkClass}>
-            {t('offers.allPrices')}
-          </Link>
-        </span>
+        // One link (docs/PLAN_0.12.md, section 6, finding 20): the offers page has the switch to all prices.
+        <Link to={PRICES} className={`inline-flex min-h-6 items-center text-sm ${linkClass}`}>
+          {t('offers.all')}
+        </Link>
       }
     >
       {reading && (

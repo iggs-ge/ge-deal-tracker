@@ -8,7 +8,9 @@ import type {
   FlipSale,
   FlipSaleInputDto,
   FlipsDto,
+  ImportIdeasDto,
   NicheChoices,
+  NicheRisk,
   ResaleSumDto,
   ResaleSumInputDto,
   ResellDoubt,
@@ -38,7 +40,7 @@ const FLAT: [string, string][] = [['tvs', 'TV set'], ['phones', 'Mobile phone'],
 
 const sum = (values: number[]) => values.reduce((a, b) => a + b, 0)
 
-export function createResell(scenario: Scenario, shops: ReturnType<typeof createShops>, profiles: () => CostProfileDto[], choices: () => NicheChoices) {
+export function createResell(scenario: Scenario, shops: ReturnType<typeof createShops>, profiles: () => CostProfileDto[], choices: () => NicheChoices, usa?: (risk: NicheRisk) => ImportIdeasDto | null) {
   const full = scenario === 'full'
   const { items, judge, others, isCurrent, lineDto, nameOf, inherited, kindsBelow, settings, isTracked, track } = shops.inside
   let nextId = 500
@@ -280,7 +282,7 @@ export function createResell(scenario: Scenario, shops: ReturnType<typeof create
     }
   }
   const budget = createBudget({
-    ideas: everyIdea, saved, choices, historySince: () => shops.inside.reading.firstDay, smallestGel: () => settings().smallestDifferenceGel, isLarge: (kind) => LARGE.includes(kind), kindsBelow,
+    ideas: everyIdea, saved, choices, historySince: () => shops.inside.reading.firstDay, smallestGel: () => settings().smallestDifferenceGel, isLarge: (kind) => LARGE.includes(kind), kindsBelow, usa,
     addFlip: (input) => {
       flips = [toFlip(nextId++, input, null), ...flips]
       if (input.track && input.shopProductId) track(input.shopProductId)

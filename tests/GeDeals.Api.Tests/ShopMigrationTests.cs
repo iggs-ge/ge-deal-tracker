@@ -15,7 +15,9 @@ public class ShopMigrationTests(TestDatabase database) : IClassFixture<TestDatab
 {
     private const string Before = "20261203082144_SavedPagesTakeBack", Shops = "20261203212739_Shops", Version08 = "20261204134536_Version08",
         AllShops = "20261204204734_AllShops", Version09 = "20261205234402_Version09", Version09Brief = "20261206030254_Brief", Version010Sites = "20261206115645_Version010Sites", Version010Right = "20261206183000_Version010Right",
-        Version010Now = "20261206214401_Version010Now", Version010Health = "20261207002153_Version010Health";
+        Version010Now = "20261206214401_Version010Now", Version010Health = "20261207002153_Version010Health", Version010Same = "20261207021700_Version010Same",
+        Version011Markets = "20261207095106_Version011Markets", Version011Offers = "20261207181056_Version011Offers", Version011Pairs = "20261207201825_Version011Pairs",
+        Version011Barcode = "20261208080231_Version011Barcode";
 
     [Fact]
     public async Task Every_old_row_is_the_same_after_the_upgrade_and_after_the_way_back()
@@ -50,7 +52,7 @@ public class ShopMigrationTests(TestDatabase database) : IClassFixture<TestDatab
         await MigrateAsync(Before);
         var old = await HashesAsync(null);
         Assert.True(old.Count > 25 && !old.Keys.Any(t => t.StartsWith("shop", StringComparison.Ordinal)), string.Join(' ', old.Keys));
-        Assert.Equal((13, 1, 1, 1), (old["sources"].Rows, old["alerts"].Rows, old["collection_runs"].Rows, old["source_usage"].Rows)); // of second-hand, nothing of shops
+        Assert.Equal((15, 1, 1, 1), (old["sources"].Rows, old["alerts"].Rows, old["collection_runs"].Rows, old["source_usage"].Rows)); // of second-hand and the 2 abroad of 0.11, nothing of shops
 
         await MigrateAsync(null);
         Assert.Equal(old, await HashesAsync(old));
@@ -111,7 +113,7 @@ public class ShopMigrationTests(TestDatabase database) : IClassFixture<TestDatab
         }
         await MigrateAsync(Version08);
         var old = await HashesAsync(null);
-        Assert.Equal((23, 2, 2), (old["sources"].Rows, old["shop_items"].Rows, old["shop_prices"].Rows));
+        Assert.Equal((25, 2, 2), (old["sources"].Rows, old["shop_items"].Rows, old["shop_prices"].Rows)); // with the 2 abroad of 0.11
 
         await MigrateAsync(null);
         Assert.Equal(old, await HashesAsync(old));
@@ -345,6 +347,175 @@ public class ShopMigrationTests(TestDatabase database) : IClassFixture<TestDatab
         await MigrateAsync(Version010Health);
         Assert.Equal(old, await HashesAsync(null));
         await MigrateAsync(null);
+    }
+
+    /// <summary>The markets of 0.11 (docs/PLAN_0.11.md, section 4.4): three columns of sources and a table, and the way back takes only them away.</summary>
+    [Fact]
+    public async Task The_markets_of_0_11_add_three_columns_and_a_table_and_nothing_else()
+    {
+        await MigrateAsync(Before);
+        await MigrateAsync(null);
+        await using (var db = database.NewContext())
+        {
+            await DatabaseSeeder.EnsureAsync(db, TimeProvider.System);
+            await ShopData.ReadAsync(db, SourceCodes.Nabiji, new(2026, 12, 4), ShopData.Milk("2nabiji", 3));
+        }
+        await MigrateAsync(Version010Same);
+        var old = await HashesAsync(null);
+        Assert.DoesNotContain("abroad_searches", old.Keys);
+        Assert.DoesNotContain("market", old["sources"].Columns);
+
+        await MigrateAsync(null);
+        Assert.Equal(old, await HashesAsync(old));
+        await using (var db = database.NewContext())
+        {
+            // Every source that was there is of Georgia.
+            Assert.All(await db.Sources.ToListAsync(), s => Assert.Equal(MarketCodes.Georgia, s.Market));
+            db.Add(new AbroadSearch { Market = MarketCodes.Usa, ProductId = await db.ShopProducts.Select(p => p.Id).FirstAsync(), MadeBy = SearchMadeBy.Product, CreatedAt = DateTimeOffset.UtcNow });
+            await db.SaveChangesAsync();
+        }
+        await MigrateAsync(Version010Same);
+        Assert.Equal(old, await HashesAsync(null));
+        await MigrateAsync(null);
+    }
+
+    /// <summary>The offers abroad of 0.11 (docs/PLAN_0.11.md, section 10): one new table, and the way back takes only it away.</summary>
+    [Fact]
+    public async Task The_offers_of_0_11_add_one_table_and_nothing_else()
+    {
+        await MigrateAsync(Before);
+        await MigrateAsync(null);
+        await using (var db = database.NewContext())
+        {
+            await DatabaseSeeder.EnsureAsync(db, TimeProvider.System);
+            await ShopData.ReadAsync(db, SourceCodes.Nabiji, new(2026, 12, 4), ShopData.Milk("2nabiji", 3));
+            db.Add(new AbroadSearch { Market = MarketCodes.Usa, Words = "lego", MadeBy = SearchMadeBy.Words, CreatedAt = DateTimeOffset.UtcNow });
+            await db.SaveChangesAsync();
+        }
+        await MigrateAsync(Version011Markets);
+        var old = await HashesAsync(null);
+        Assert.DoesNotContain("abroad_offers", old.Keys);
+        Assert.Contains("abroad_searches", old.Keys);
+
+        await MigrateAsync(null);
+        Assert.Equal(old, await HashesAsync(old));
+        await using (var db = database.NewContext())
+        {
+            var now = DateTimeOffset.UtcNow;
+            db.Add(new AbroadOffer
+            {
+                SourceCode = "bestbuy", ExternalId = "6500001", Market = MarketCodes.Usa, Title = "LEGO 43240", Price = 47.99m, Currency = "USD", Url = "https://api.bestbuy.com/click/-/6500001/pdp",
+                UsKey = "gtin:0673419372345", SearchId = await db.AbroadSearches.Select(s => s.Id).FirstAsync(), ReadAt = now, ShowUntil = now.AddHours(24), DeleteAt = now.AddHours(48),
+            });
+            await db.SaveChangesAsync();
+        }
+        await MigrateAsync(Version011Markets);
+        Assert.Equal(old, await HashesAsync(null));
+        await MigrateAsync(null);
+    }
+
+    /// <summary>The answers of "Same in the USA?" (docs/PLAN_0.11.md, section 10): one new table, and the way back takes only it away.</summary>
+    [Fact]
+    public async Task The_pairs_of_0_11_add_one_table_and_nothing_else()
+    {
+        await MigrateAsync(Before);
+        await MigrateAsync(null);
+        long product;
+        await using (var db = database.NewContext())
+        {
+            await DatabaseSeeder.EnsureAsync(db, TimeProvider.System);
+            await ShopData.ReadAsync(db, SourceCodes.Nabiji, new(2026, 12, 4), ShopData.Milk("2nabiji", 3));
+            product = await db.ShopProducts.Select(p => p.Id).FirstAsync();
+            db.Add(new AbroadSearch { Market = MarketCodes.Usa, ProductId = product, MadeBy = SearchMadeBy.Product, CreatedAt = DateTimeOffset.UtcNow });
+            await db.SaveChangesAsync();
+        }
+        await MigrateAsync(Version011Offers);
+        var old = await HashesAsync(null);
+        Assert.DoesNotContain("market_pairs", old.Keys);
+
+        await MigrateAsync(null);
+        Assert.Equal(old, await HashesAsync(old));
+        await using (var db = database.NewContext())
+        {
+            db.Add(new MarketPair { ProductId = product, UsKey = "gtin:0194253401234", Answer = PairAnswer.Same, SaidAt = DateTimeOffset.UtcNow, Reason = nameof(PairReason.Gtin) });
+            await db.SaveChangesAsync();
+        }
+        await MigrateAsync(Version011Offers);
+        Assert.Equal(old, await HashesAsync(null));
+        await MigrateAsync(null);
+    }
+
+    /// <summary>Data health of the sources abroad (docs/PLAN_0.11.md, section 9): two columns of sources, and the way back takes only them away.</summary>
+    [Fact]
+    public async Task The_health_of_0_11_adds_two_columns_and_nothing_else()
+    {
+        await MigrateAsync(Before);
+        await MigrateAsync(null);
+        await using (var db = database.NewContext())
+        {
+            await DatabaseSeeder.EnsureAsync(db, TimeProvider.System);
+            await ShopData.ReadAsync(db, SourceCodes.Nabiji, new(2026, 12, 4), ShopData.Milk("2nabiji", 3));
+        }
+        await MigrateAsync(Version011Pairs);
+        var old = await HashesAsync(null);
+        Assert.DoesNotContain("offers_deleted", old["sources"].Columns);
+
+        await MigrateAsync(null);
+        Assert.Equal(old, await HashesAsync(old));
+        await using (var db = database.NewContext())
+        {
+            Assert.All(await db.Sources.ToListAsync(), s => Assert.Equal((0, (DateOnly?)null), (s.OffersDeleted, s.OffersDeletedOn)));
+            await db.Sources.Where(s => s.Code == "ebay-us").ExecuteUpdateAsync(x => x.SetProperty(s => s.OffersDeleted, 7).SetProperty(s => s.OffersDeletedOn, new DateOnly(2026, 12, 8)));
+        }
+        await MigrateAsync(Version011Pairs);
+        Assert.Equal(old, await HashesAsync(null));
+        await MigrateAsync(null);
+    }
+
+
+    /// <summary>
+    /// The market of 0.12 (docs/PLAN_0.12.md, section 13): two tables of its own, no index on an old table, keys that cascade, and the way back takes
+    /// only them away.
+    /// </summary>
+    [Fact]
+    public async Task The_market_of_0_12_adds_two_tables_with_cascading_keys_and_nothing_else()
+    {
+        await MigrateAsync(Before);
+        await MigrateAsync(null);
+        await using (var db = database.NewContext())
+        {
+            await DatabaseSeeder.EnsureAsync(db, TimeProvider.System);
+            await ShopData.ReadAsync(db, SourceCodes.Nabiji, new(2026, 12, 4), ShopData.Milk("2nabiji", 3));
+            await ShopData.ReadAsync(db, SourceCodes.Nabiji, new(2026, 12, 5), ShopData.Milk("2nabiji", 2.5m));
+        }
+        await MigrateAsync(Version011Barcode);
+        var old = await HashesAsync(null);
+        var indexes = await IndexesAsync();
+        Assert.DoesNotContain("price_changes", old.Keys);
+
+        await MigrateAsync(null);
+        Assert.Equal(old, await HashesAsync(old));
+        Assert.Equal(indexes, (await IndexesAsync()).Where(i => !i.StartsWith("price_changes", StringComparison.Ordinal) && !i.StartsWith("kind_index_weeks", StringComparison.Ordinal)));
+        await using (var db = database.NewContext())
+        {
+            var cascades = await db.Database.SqlQueryRaw<string>("""
+                select confdeltype::text as "Value" from pg_constraint where conrelid = 'price_changes'::regclass and contype = 'f'
+                """).ToListAsync();
+            Assert.Equal(["c", "c", "c"], cascades);
+            Assert.Equal(1, (await PriceChanges.FindAsync(db, null, DateTimeOffset.UtcNow, default)).Added);
+            db.Add(new KindIndexWeek { KindCode = "milk", Week = new(2026, 12, 7), IndexValue = 100, WrittenAt = DateTimeOffset.UtcNow });
+            await db.SaveChangesAsync();
+        }
+        await MigrateAsync(Version011Barcode);
+        Assert.Equal(old, await HashesAsync(null));
+        await MigrateAsync(null);
+    }
+
+    /// <summary>Every index of the database, by its table.</summary>
+    private async Task<List<string>> IndexesAsync()
+    {
+        await using var db = database.NewContext();
+        return await db.Database.SqlQueryRaw<string>("""select tablename || '.' || indexname as "Value" from pg_indexes where schemaname = 'public' order by 1""").ToListAsync();
     }
 
     private async Task MigrateAsync(string? to)

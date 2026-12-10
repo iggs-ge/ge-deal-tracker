@@ -31,7 +31,7 @@ internal sealed class ShopTargetService(AppDbContext db, AlertDispatcher dispatc
             {
                 var (item, price) = fit.Best!.Value;
                 Remember(target, item, price, now);
-                alerts.Add(New(target, target.AnyFall ? Fall : null, item, AlertTexts.ShopPrice(ShopNames.Of(item.Product!, item.Title), item)));
+                alerts.Add(New(target, target.AnyFall ? Fall : null, item, AlertTexts.ShopPrice(ShopNames.Display(item.Product!, item.Title), item)));
             }
             if (await ReminderAsync(target, rows, today, ct) is { } reminder)
                 alerts.Add(reminder);
@@ -83,10 +83,10 @@ internal sealed class ShopTargetService(AppDbContext db, AlertDispatcher dispatc
         Task<bool> ToldAsync(string code, DateTimeOffset since) => db.Alerts.AnyAsync(a => a.ShopTargetId == target.Id && a.Code == code && a.CreatedAt >= since, ct);
         var items = target.ProductId is null ? [] : rows.SelectMany(r => r.Items).Where(i => target.ShopCode is null || i.ShopCode == target.ShopCode).ToList();
         if (TrackHistory.LookOn(target, items) <= today && items.MaxBy(i => i.SeenAt) is { } seen && !await ToldAsync(Look, seen.SeenAt))
-            return New(target, Look, seen, AlertTexts.LookAgain(ShopNames.Of(seen.Product!, seen.Title), seen));
+            return New(target, Look, seen, AlertTexts.LookAgain(ShopNames.Display(seen.Product!, seen.Title), seen));
         var first = new DateOnly(today.Year, today.Month, 1);
         if (target.RemindMonth == today.Month && TbilisiTime.DayOf(target.CreatedAt) < first && !await ToldAsync(Month, TbilisiTime.StartOfDayUtc(first)))
-            return New(target, Month, null, AlertTexts.Remind(rows is [var row] && target.ProductId is not null ? ShopNames.Of(row.Product, row.Items[0].Title) : ShopKinds.Get(target.KindCode ?? ShopKinds.Other).Name, today));
+            return New(target, Month, null, AlertTexts.Remind(rows is [var row] && target.ProductId is not null ? ShopNames.Display(row.Product, row.Items[0].Title) : ShopKinds.Get(target.KindCode ?? ShopKinds.Other).Name, today));
         return null;
     }
 

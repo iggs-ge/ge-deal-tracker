@@ -1,0 +1,50 @@
+{
+  "from": 1,
+  "to": 3,
+  "currentPage": 1,
+  "total": 3,
+  "totalPages": 1,
+  "products": [
+    {
+      "sku": 6500001,
+      "name": "LEGO - Disney Maleficent's Dragon Form 43240",
+      "type": "HardGood",
+      "upc": "673419372345",
+      "modelNumber": "43240",
+      "manufacturer": "LEGO",
+      "condition": "New",
+      "preowned": false,
+      "regularPrice": 59.99,
+      "salePrice": 47.99,
+      "onSale": true,
+      "priceUpdateDate": "2026-12-01T00:01:12",
+      "shippingWeight": 1.5,
+      "weight": "1.3 pounds",
+      "width": "14.88 inches",
+      "height": "11.15 inches",
+      "depth": "3.19 inches",
+      "url": "https://api.bestbuy.com/click/-/6500001/pdp",
+      "categoryPath": [{ "name": "Best Buy" }, { "name": "Toys, Games & Drones" }, { "name": "LEGO" }]
+    },
+    {
+      "sku": 6500002,
+      "name": "LEGO - Disney Maleficent's Dragon Form 43240 - Open-Box",
+      "type": "HardGood",
+      "modelNumber": "43240",
+      "manufacturer": "LEGO",
+      "condition": "Open-box",
+      "preowned": false,
+      "regularPrice": 44.99,
+      "salePrice": 44.99,
+      "url": "https://api.bestbuy.com/click/-/6500002/pdp"
+    },
+    {
+      "sku": 6500003,
+      "name": "LEGO Disney Princess game",
+      "type": "Game",
+      "regularPrice": 29.99,
+      "salePrice": 29.99,
+      "url": "https://api.bestbuy.com/click/-/6500003/pdp"
+    }
+  ]
+}

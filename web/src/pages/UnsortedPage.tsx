@@ -2,6 +2,7 @@ import { Link, Navigate, useSearchParams } from 'react-router'
 import { api } from '../api/client'
 import { useAction, useDisagree, useSamePairs, useShops, useUnsorted } from '../api/hooks'
 import type { DisagreeLineDto, ProductKindInputDto, SameCandidateDto, SameJoinedDto, SamePairInputDto, SameSideDto, SiteKindInputDto, UnsortedDto } from '../api/types'
+import { SameInUsa } from '../components/AbroadPairs'
 import { Pager } from '../components/domain'
 import { Segmented } from '../components/forms'
 import { KindPicker } from '../components/ShopKinds'
@@ -9,9 +10,9 @@ import { useToast } from '../components/toast'
 import { ActionError, BackLink, Button, EmptyState, linkClass, Loaded, Page } from '../components/ui'
 import { useI18n } from '../i18n'
 
-type Tab = 'categories' | 'disagree' | 'same'
+type Tab = 'categories' | 'disagree' | 'same' | 'usa'
 
-const LEADS: Record<Tab, 'unsorted.lead' | 'disagree.lead' | 'pairs.lead'> = { categories: 'unsorted.lead', disagree: 'disagree.lead', same: 'pairs.lead' }
+const LEADS: Record<Tab, 'unsorted.lead' | 'disagree.lead' | 'pairs.lead' | 'usaPairs.lead'> = { categories: 'unsorted.lead', disagree: 'disagree.lead', same: 'pairs.lead', usa: 'usaPairs.lead' }
 
 const georgian = (text: string) => (/[ა-ჿ]/.test(text) ? 'ka' : undefined)
 
@@ -24,7 +25,7 @@ export function UnsortedPage() {
   const { t } = useI18n()
   const [params, setParams] = useSearchParams()
   const asked = params.get('tab')
-  const tab: Tab = asked === 'disagree' || asked === 'same' ? asked : 'categories'
+  const tab: Tab = asked === 'disagree' || asked === 'same' || asked === 'usa' ? asked : 'categories'
   return (
     <>
       <BackLink to="/settings/sites">{t('nav.sites')}</BackLink>
@@ -38,10 +39,11 @@ export function UnsortedPage() {
               { value: 'categories', label: t('unsorted.tab.categories') },
               { value: 'disagree', label: t('unsorted.tab.disagree') },
               { value: 'same', label: t('unsorted.tab.same') },
+              { value: 'usa', label: t('unsorted.tab.usa') },
             ]}
           />
         </div>
-        {tab === 'disagree' ? <Disagree /> : tab === 'same' ? <Same /> : <Categories />}
+        {tab === 'disagree' ? <Disagree /> : tab === 'same' ? <Same /> : tab === 'usa' ? <SameInUsa /> : <Categories />}
       </Page>
     </>
   )

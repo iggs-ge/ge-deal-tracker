@@ -97,7 +97,7 @@ internal sealed class ShopViewService(AppDbContext db, ShopWords words, TimeProv
                     blocks.Add(Block(block, targets.Count) with { Targets = [.. targets.Where(t => t.Active).OrderByDescending(t => t.Reached).Take(block.Rows)] });
                     break;
                 case "cheaper":
-                    var cheaper = targets.Where(t => t is { Active: true, StartPrice: { } start, Now.Price: var now } && (t.PerUnit ? now.UnitPrice : now.Price) < start).ToList();
+                    var cheaper = targets.Where(MyListCounts.IsCheaper).ToList();
                     blocks.Add(Block(block, cheaper.Count) with { Targets = [.. cheaper.Take(block.Rows)] });
                     break;
                 case "newYear" when ShopSeason.IsOn(Today):
@@ -386,7 +386,7 @@ internal sealed class ShopViewService(AppDbContext db, ShopWords words, TimeProv
     internal static ShopLineDto ToLine(ShopRow row, ShopItem item, ShopSection section = ShopSection.Current, int products = 1)
     {
         var product = row.Product;
-        return new(product.Id, ShopNames.Of(product, item.Title), item.Title, row.IsOwnWords(item), product.KindCode, row.Kind.Name, product.Brand, product.SizeAmount, product.SizeUnit, product.ForWhom,
+        return new(product.Id, ShopNames.Display(product, item.Title), item.Title, row.IsOwnWords(item), product.KindCode, row.Kind.Name, product.Brand, product.SizeAmount, product.SizeUnit, product.ForWhom,
             products > 1 ? product.ModelKey : null, products, section, ToPrice(row, item, []), ShopsOf(row), Difference(row),
             product.Condition, FactsOf(row.Kind, product.Facts), item.PriceFrom, item.Asked, item.AskedIn, null, null);
     }
@@ -433,7 +433,7 @@ internal sealed class ShopViewService(AppDbContext db, ShopWords words, TimeProv
         var periods = (await db.ShopPrices.AsNoTracking().Where(p => ids.Contains(p.ItemId) && p.Currency == ShopMoney.Gel).OrderBy(p => p.FirstSeenAt).ThenBy(p => p.Id).ToListAsync(ct)).ToLookup(p => p.ItemId);
         var history = row.Items.Where(i => periods[i.Id].Any()).OrderBy(i => i.Shop!.Name, StringComparer.Ordinal).ThenBy(i => i.Id).Select(i => new ShopHistoryDto(
             i.Id, i.ShopCode, i.Shop!.Name, i.Place, [.. periods[i.Id].Select(p => new ShopPeriodDto(
-                p.Price, p.PriceFor, UsualPrice.First(p), UsualPrice.Last(p), p.Reduced, i.ReadOn == SourceCodes.Pricechek ? null : ShopQueries.BelievableOld(p.Price, p.OldPrice), p.LookDays, p.PriceFrom, p.Condition))]));
+                p.Price, p.PriceFor, UsualPrice.First(p), UsualPrice.Last(p), p.Reduced, i.ReadOn == SourceCodes.Pricechek ? null : ShopQueries.BelievableOld(p.Price, p.OldPrice), p.LookDays, p.PriceFrom, p.Condition, p.GapDays))]));
         var usual = cheapest is null ? null : UsualPrice.Of([.. periods[cheapest.Id]]);
 
         var resell = row.Resell() is { } r
@@ -448,7 +448,7 @@ internal sealed class ShopViewService(AppDbContext db, ShopWords words, TimeProv
 
         var (soldOutSince, soldOutWhenFirstSeen) = cheapest is null && prices.Find(p => p.State == ShopState.SoldOut) is { } soldOut ? await SoldOutAsync(row.Items.Find(i => i.Id == soldOut.ItemId)!, ct) : (null, false);
 
-        return new(product.Id, ShopNames.Of(product, best.Title), best.Title, row.IsOwnWords(best), product.KindCode, row.Kind.Name, product.Brand, product.ModelCode, product.Colour, product.Detail, product.Barcode,
+        return new(product.Id, ShopNames.Display(product, best.Title), best.Title, row.IsOwnWords(best), product.KindCode, row.Kind.Name, product.Brand, product.ModelCode, product.Colour, product.Detail, product.Barcode,
             product.SizeAmount, product.SizeUnit, product.ForWhom, cheapest is null ? null : ToPrice(row, cheapest, []), ShopsOf(row), prices, [.. history],
             usual is null ? null : new(usual.Price, usual.Days), resell, row.ResellState(), store == ShopStoreState.Ok ? new(usual!.Price - cheapest!.Price, cheapest.OfferUntil) : null, store,
             await ColoursAsync(product, ct), await OtherSizesAsync(product, ct),
@@ -498,7 +498,7 @@ internal sealed class ShopViewService(AppDbContext db, ShopWords words, TimeProv
     {
         var best = row.Best(_ => true)!;
         var isCurrent = best.StateOf(Today) == ShopState.Current;
-        return new(row.Product.Id, ShopNames.Of(row.Product, best.Title), row.Product.Colour, isCurrent ? best.Price : null, isCurrent ? best.UnitPrice : null, isCurrent ? best.Unit : null);
+        return new(row.Product.Id, ShopNames.Display(row.Product, best.Title), row.Product.Colour, isCurrent ? best.Price : null, isCurrent ? best.UnitPrice : null, isCurrent ? best.Unit : null);
     }
 
     // ---- search ----
@@ -596,7 +596,7 @@ internal sealed class ShopViewService(AppDbContext db, ShopWords words, TimeProv
                 : TrackHistory.Of(target, row, await db.ShopPrices.AsNoTracking().Where(p => p.Item!.ProductId == row.Product.Id).OrderBy(p => p.FirstSeenAt).ThenBy(p => p.Id).ToListAsync(ct), known: true);
             var (state, next) = row is null ? (null, null) : TrackHistory.StateOf(target, row, stopped, rounds);
             var now = Now(fit, rows) ?? (ShopFit.OfCustomer(target, rows) is { } own ? ToLine(row!, own) : null);
-            result.Add(new(target.Id, target.ProductId, target.KindCode, best is null ? kind.Name : ShopNames.Of(row!.Product, best.Title), best?.Title, best is not null && row!.IsOwnWords(best),
+            result.Add(new(target.Id, target.ProductId, target.KindCode, best is null ? kind.Name : ShopNames.Display(row!.Product, best.Title), best?.Title, best is not null && row!.IsOwnWords(best),
                 target.Brand, target.SizeAmount, target.SizeUnit, target.SizeName, target.ForWhom, target.ShopCode, target.Shop?.Name, target.GoodPrice, target.Amount, target.PerUnit, kind.Unit,
                 target.Active, target.CreatedAt, now, fit.Reached, seen, target.AnyFall, target.LookAgainDays, target.RemindMonth, target.StartPrice,
                 history.Lowest?.Price, history.Lowest?.Day, history.Highest?.Price, history.Highest?.Day, history.DaysSeen, history.Points, state, next));

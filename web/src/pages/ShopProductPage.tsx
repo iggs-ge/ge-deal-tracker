@@ -1,23 +1,32 @@
-import { useState } from 'react'
+import { useEffect, useState, type ReactNode } from 'react'
 import { Link, useNavigate, useParams } from 'react-router'
 import { api } from '../api/client'
-import { useAction, useShopProduct, useShops } from '../api/hooks'
+import { useAbroadProduct, useAction, useShopProduct, useShops } from '../api/hooks'
 import type { ShopCondition, ShopFact, ShopPlace, ShopPriceDto, ShopProductDto, ShopVariantDto, UpdateDto } from '../api/types'
-import { Meta } from '../components/domain'
-import { LazyShopHistory } from '../components/LazyChart'
+import { LookInUsaButton } from '../components/Abroad'
+import { UsaBlock, useUsaOn } from '../components/AbroadPairs'
+import { ImportCostButton } from '../components/Landed'
+import { Age, Meta } from '../components/domain'
+import { PriceOverTime } from '../components/PriceOverTime'
 import { Answers, PlanButton } from '../components/Resell'
 import { ConditionNote, factsOf, ShopFacts, ShopLines, ShopLink, ShopVerdictTag, useShopWords, type Voice } from '../components/shops'
 import { KindPicker } from '../components/ShopKinds'
 import { TellMeButton, TrackButton } from '../components/TellMeDialog'
 import { useToast } from '../components/toast'
 import { ItemUpdate, UpdateButton, useAskedUpdate } from '../components/UpdateNow'
-import { ActionError, BackLink, Button, ButtonLink, Card, linkClass, Loaded, Notice, Page, RowList, Section } from '../components/ui'
+import { Icon } from '../components/icons'
+import { ActionError, BackLink, Button, ButtonLink, buttonClass, Card, linkClass, Loaded, Notice, Page, RowList, Section } from '../components/ui'
 import { useI18n } from '../i18n'
 import { today } from '../lib/format'
 import { unlike } from '../lib/history'
+import { rememberProduct } from '../lib/recentProducts'
 import { daysSince, kindPath } from '../lib/shops'
 
 /** One product: what it costs where, and whether that is a good price. */
+/** The lowest current price to check first that is below the cheapest we trust: left out of "cheapest", and said. */
+const doubtfulBelow = (prices: ShopPriceDto[], cheapest: ShopPriceDto) =>
+  prices.filter((x) => x.current && x.verdict === 'checkFirst' && x.priceFor === cheapest.priceFor && x.price < cheapest.price).toSorted((a, b) => a.price - b.price)[0] ?? null
+
 export function ShopProductPage() {
   const product = useShopProduct(useParams().id ?? '')
   return <Loaded query={product}>{(data) => <Product key={data.id} product={data} />}</Loaded>
@@ -28,6 +37,9 @@ function Product({ product }: { product: ShopProductDto }) {
   const words = useShopWords()
   const { cheapest } = product
   const { update, onAsked } = useAskedUpdate((x) => x.scope === 'product' && x.productId === product.id)
+  const usLanded = useUsLanded(product.id)
+  // Dashboards, Product prices lists the products opened lately (ids only, in this browser).
+  useEffect(() => rememberProduct(product.id), [product.id])
   // Without a current price the newest old one is shown, and said to be old.
   const price = cheapest ?? product.prices[0]
   const details: [string, string | null][] = [
@@ -42,11 +54,15 @@ function Product({ product }: { product: ShopProductDto }) {
       <BackLink to={kindPath(product.kind)}>{product.kindName}</BackLink>
       <Page title={product.name} lead={words.title(product)}>
         <ConditionNote condition={product.condition} />
+        {/*
+          Name, the price with its shop and age, its verdict, one main action and More; then the price over time, where, and whether it is a good price
+          (docs/PLAN_0.12.md, section 6, finding 4).
+        */}
         <Card className="space-y-5 p-5 sm:p-7">
-          {price && (
+          {price ? (
             <div className="flex flex-wrap items-start justify-between gap-x-8 gap-y-4">
               <div>
-                <p className={`text-[2.5rem] leading-none font-semibold tabular-nums ${cheapest ? '' : 'text-muted'}`}>
+                <p className={`text-figure font-semibold ${cheapest ? '' : 'text-muted'}`}>
                   {price.priceFrom && <span className="text-lg font-normal text-muted">{t('shop.from')} </span>}
                   {f.price(price.price)}
                 </p>
@@ -57,19 +73,37 @@ function Product({ product }: { product: ShopProductDto }) {
                 <div className="mt-2">
                   <ShopFacts price={price} />
                 </div>
+                <p className="mt-2">
+                  <ShopVerdictTag price={price} />
+                </p>
               </div>
               <div className="flex flex-wrap items-center gap-2">
-                <ShopLink price={price} button />
                 {/* Always there: its message can still open a dialog. When tracked, it is the link to the list. */}
-                <TrackButton productId={product.id} name={product.name} price={price.price} withWords />
-                {product.targetId === null && <TellMeButton about={{ productId: product.id }} kind="secondary" />}
-                <ButtonLink to={`/shops/add?product=${product.id}`}>{t('typed.another')}</ButtonLink>
-                <UpdateButton input={{ scope: 'product', productId: product.id, find: null, source: null, kind: null, tomorrow: false }} name={product.name} onAsked={onAsked} />
+                <TrackButton productId={product.id} name={product.name} price={price.price} withWords primary />
+                <ShopLink price={price} button />
               </div>
             </div>
+          ) : (
+            <p className="text-muted">{t('product.noPrice')}</p>
           )}
-          {price ? <Answer price={price} shopCount={product.shopCount} /> : <p className="text-muted">{t('product.noPrice')}</p>}
+          {price && (
+            <More>
+              {product.targetId === null && <TellMeButton about={{ productId: product.id }} kind="secondary" />}
+              <UpdateButton input={{ scope: 'product', productId: product.id, find: null, source: null, kind: null, tomorrow: false }} name={product.name} onAsked={onAsked} />
+              <PlanFor product={product} />
+              <ButtonLink to={`/shops/add?product=${product.id}`}>{t('typed.another')}</ButtonLink>
+              <LookInUsaButton productId={product.id} />
+              <ImportCostButton kind={product.kind} cheapest={cheapest && { ...cheapest, doubt: doubtfulBelow(product.prices, cheapest) }} />
+            </More>
+          )}
         </Card>
+
+        <Section title={t('overTime.title')} hint={unlike(product.history, price?.priceFor ?? 'piece') > 0 ? `${t('overTime.hint')} ${t('shopHistory.unlike')}` : t('overTime.hint')}>
+          <div className="space-y-5">
+            <SoldOut product={product} />
+            {(product.history.length > 0 || product.soldOutSince === null) && <PriceOverTime product={product} usLanded={usLanded} />}
+          </div>
+        </Section>
 
         {product.prices.length > 0 && (
           <Section title={t('product.where')} hint={product.joinedByTitles ? `${t('prices.branch')} ${t('product.joinedByTitles')}` : t('prices.branch')}>
@@ -83,14 +117,13 @@ function Product({ product }: { product: ShopProductDto }) {
           </Section>
         )}
 
-        <Section title={t('shopHistory.title')} hint={unlike(product.history, price?.priceFor ?? 'piece') > 0 ? `${t('shopHistory.hint')} ${t('shopHistory.unlike')}` : t('shopHistory.hint')}>
-          <Card>
-            <SoldOut product={product} />
-            {(product.history.length > 0 || product.soldOutSince === null) && (
-              <LazyShopHistory title={t('shopHistory.title')} history={product.history} priceFor={price?.priceFor ?? 'piece'} />
-            )}
+        {price && (
+          <Card className="p-5 sm:p-7">
+            <Answer price={price} shopCount={product.shopCount} />
           </Card>
-        </Section>
+        )}
+
+        <UsaBlock productId={product.id} />
 
         <div className="grid gap-x-10 gap-y-8 lg:grid-cols-2">
           <Resell product={product} />
@@ -122,6 +155,21 @@ function Product({ product }: { product: ShopProductDto }) {
 }
 
 /**
+ * The landed price to resell of the first paired eBay offer that may be shown now (the block has only those; docs/PLAN_0.12.md, section 12): one level on Price over time. The
+ * same question as the In the USA block, so it is asked once. Nothing while the USA is off or no eBay offer is paired.
+ */
+function useUsLanded(productId: number) {
+  const usOn = useUsaOn()
+  const block = useAbroadProduct(productId, usOn).data
+  if (!usOn || !block?.marketOn) return undefined
+  const offer = block.parts
+    .filter((x) => x.source === 'ebay-us')
+    .flatMap((x) => x.lines)
+    .find((x) => (x.way === 'said' || x.way === 'barcode' || x.way === 'makerCode') && x.offer.landedResellGel !== null)?.offer
+  return offer && { gel: offer.landedResellGel!, seenAt: offer.seenAt }
+}
+
+/**
  * A sold-out item has no price period on purpose, so its history can be empty. Sold out when we first saw it says nothing about a sale
  * (docs/PLAN_0.10.md, section 5.3).
  */
@@ -130,7 +178,7 @@ function SoldOut({ product }: { product: ShopProductDto }) {
   const soldOut = product.prices.find((x) => x.state === 'soldOut')
   if (product.soldOutSince === null || !soldOut) return null
   const values = { shop: soldOut.shopName, day: f.dayMonth(product.soldOutSince), price: f.price(soldOut.price) }
-  return <p className="p-5 text-muted">{t(product.soldOutWhenFirstSeen ? 'shop.soldOutFirstSeen' : 'shop.soldOutSince', values)}</p>
+  return <p className="text-muted">{t(product.soldOutWhenFirstSeen ? 'shop.soldOutFirstSeen' : 'shop.soldOutSince', values)}</p>
 }
 
 const VOICES: Voice[] = ['saw', 'others', 'says']
@@ -154,7 +202,7 @@ function Answer({ price, shopCount }: { price: ShopPriceDto; shopCount: number }
     says: t(price.oldNotShown ? 'shop.oldNotShown' : 'voice.says.nothing'),
   }
   return (
-    <section aria-labelledby="answer" className="space-y-3 border-t border-line pt-5">
+    <section aria-labelledby="answer" className="space-y-3">
       <h2 id="answer" className="flex flex-wrap items-center gap-x-4 gap-y-1 text-lg font-semibold">
         {t('product.good')}
         <ShopVerdictTag price={price} />
@@ -244,7 +292,7 @@ function Where({ price, cheapest, condition, title, onlyPriceOf, update }: { pri
                 t('shop.also', { price: f.price(x.price) }),
                 t(`place.${x.place}`),
                 x.offerUntil && t('shop.until', { day: f.dayMonth(x.offerUntil) }),
-                t('shop.seen', { when: words.seen(x.seenOn) }),
+                <Age key="age" day={x.seenOn} />,
                 <ShopLink key="link" price={x} />,
               ]}
             />
@@ -309,19 +357,42 @@ function Resell({ product }: { product: ShopProductDto }) {
           <p>{t(`resell.${resellState === 'ok' ? 'oneShop' : resellState}`)}</p>
         )}
         {resellState === 'ok' && <p className="text-sm text-muted">{t('resell.check')}</p>}
-        {resellState !== 'question' && resellState !== 'privateUse' && (
-          <PlanButton
-            withWords
-            productId={product.id}
-            name={product.name}
-            kind={product.kind}
-            price={product.cheapest.price}
-            shopName={product.cheapest.shopName}
-            evidence={resell && resellState === 'ok' ? { code: 'otherShop', amountGel: resell.next, source: resell.nextShop, day: today(), until: null } : null}
-          />
-        )}
       </div>
     </Section>
+  )
+}
+
+/** "Calculate a resale", under More: a plan with the next shop as its evidence. Not for a question or what a shop sells for own use only. */
+function PlanFor({ product }: { product: ShopProductDto }) {
+  const { resell, resellState, cheapest } = product
+  if (cheapest === null || resellState === 'question' || resellState === 'privateUse') return null
+  return (
+    <PlanButton
+      withWords
+      productId={product.id}
+      name={product.name}
+      kind={product.kind}
+      price={cheapest.price}
+      shopName={cheapest.shopName}
+      evidence={resell && resellState === 'ok' ? { code: 'otherShop', amountGel: resell.next, source: resell.nextShop, day: today(), until: null } : null}
+    />
+  )
+}
+
+/**
+ * The actions that are not the main one, folded under one button that opens in place (DESIGN.md: no modal where a section can open in place). The
+ * dialogs of its buttons stay open while it is open.
+ */
+function More({ children }: { children: ReactNode }) {
+  const { t } = useI18n()
+  return (
+    <details className="group">
+      <summary className={`${buttonClass('secondary')} w-fit cursor-pointer list-none max-lg:min-h-11 [&::-webkit-details-marker]:hidden`}>
+        {t('product.more')}
+        <Icon name="forward" className="size-4 transition-transform group-open:rotate-90" />
+      </summary>
+      <div className="mt-3 flex flex-wrap items-center gap-2 rounded-xl bg-well p-3">{children}</div>
+    </details>
   )
 }
 
@@ -351,7 +422,6 @@ function Store({ product }: { product: ShopProductDto }) {
 /** The same model with a warranty, but used. */
 function Used({ product }: { product: ShopProductDto }) {
   const { t, f } = useI18n()
-  const words = useShopWords()
   if (product.used.length === 0) return null
   return (
     <Section title={t('used.title')} hint={t('used.hint')}>
@@ -362,7 +432,7 @@ function Used({ product }: { product: ShopProductDto }) {
               <Link to={`/shops/products/${x.productId}`} className="font-medium break-words hover:text-link">
                 {x.title}
               </Link>
-              <Meta items={[x.shop, t('shop.seen', { when: words.seen(x.seenOn) })]} />
+              <Meta items={[x.shop, <Age key="age" day={x.seenOn} />]} />
             </div>
             <p className="font-semibold whitespace-nowrap tabular-nums">{f.price(x.price)}</p>
           </li>

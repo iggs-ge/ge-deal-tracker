@@ -1,7 +1,7 @@
 import { useState } from 'react'
-import { useNavigate, useParams } from 'react-router'
+import { Link, useNavigate, useParams } from 'react-router'
 import { api } from '../api/client'
-import { useAction, useCatalog, useDealCheck } from '../api/hooks'
+import { useAction, useCatalog, useDealCheck, useFinds } from '../api/hooks'
 import type { CostItem, DealCheckDto, DealCheckInputDto } from '../api/types'
 import { WhereToSellIt } from '../components/Channels'
 import { CheckForm } from '../components/CheckForm'
@@ -12,10 +12,11 @@ import { emptyFlip, FlipDialog, useBuyingCosts } from '../components/FlipDialog'
 import { OwnPriceList } from '../components/OwnPrices'
 import { PlanCard } from '../components/PlanCard'
 import { SimilarTable } from '../components/SimilarTable'
+import { ShopLines, useShopWords } from '../components/shops'
 import { useToast } from '../components/toast'
-import { BackLink, Button, ButtonLink, ConfirmDialog, ExternalLink, Loaded, Page, Section } from '../components/ui'
+import { BackLink, Button, ButtonLink, ConfirmDialog, ExternalLink, linkClass, Loaded, Page, Section } from '../components/ui'
 import { useI18n } from '../i18n'
-import { fromCheck, missingDetails } from '../lib/item'
+import { fromCheck, hasModel, missingDetails } from '../lib/item'
 import { detailFacts } from '../lib/listing'
 
 export function DealCheckPage() {
@@ -43,6 +44,10 @@ function Check({ check }: { check: DealCheckDto }) {
   const missing = unsure && node && category ? missingDetails(node, category, input) : []
   const paid = useBuyingCosts(check.category, input.costs, { priceGel: plan.askingGel, areaM2: input.areaM2, propertyType: input.attributes.propertyType })
   const remove = useAction(() => api.delete(`/deal-checks/${check.id}`))
+  // A model typed by hand that no listing has: compared by less (docs/PLAN_0.12.md, section 6, finding 2).
+  const modelField = category?.fields.find((x) => x.key === 'model')
+  const ownModel = input.attributes.model && modelField && !modelField.options.some((o) => o.value === input.attributes.model) ? input.attributes.model : null
+  const usedWords = [input.attributes.brand, input.attributes.model].filter(Boolean).join(' ')
   const withCosts = (costs: CostItem[] | null) => api.put<DealCheckDto>(`/deal-checks/${check.id}`, { ...input, costs } satisfies DealCheckInputDto)
 
   return (
@@ -83,6 +88,8 @@ function Check({ check }: { check: DealCheckDto }) {
         <PlanCard plan={plan} attributes={input.attributes} asked={input} ownCosts={input.costs && 'saved'} ownPrices={normalPrice?.ownComparables} onCosts={() => setMode('costs')}>
           {normalPrice && <p className="text-sm text-muted">{t('normal.for', { name: domain.groupName(normalPrice.groupName) })}</p>}
           {missing.length > 0 && <p className="text-sm">{t('plan.missing', { fields: missing.map((x) => x.label).join(', ') })}</p>}
+          {ownModel && <p className="text-sm">{t('check.modelWeaker', { model: ownModel })}</p>}
+          {input.attributes.model && plan.askingGel !== null && <CheapestUsed model={input.attributes.model} words={usedWords} asked={plan.askingGel} />}
           {plan.verdict === 'notEnoughData' && (
             <ButtonLink kind="primary" to={`/check?tab=own&c=${input.categoryCode}&check=${check.id}`}>
               {t('own.add')}
@@ -91,6 +98,7 @@ function Check({ check }: { check: DealCheckDto }) {
         </PlanCard>
       )}
 
+      {input.attributes.model && <UsedInShops model={input.attributes.model} words={usedWords} />}
       {check.comparables.length > 0 && (
         <Section title={t('similar.title')} hint={t('similar.hint')}>
           <SimilarTable listings={check.comparables} />
@@ -143,5 +151,53 @@ function Check({ check }: { check: DealCheckDto }) {
         />
       )}
     </Page>
+  )
+}
+
+const USED_SHOWN = 5
+
+/**
+ * Under the answer: the same model sold used by shops, from the search of all products (docs/PLAN_0.12.md, section 6, finding 2). The words find
+ * other models too ("iPhone 13 mini" for "iPhone 13"), so only lines that name this model stay.
+ */
+function useUsedLines(model: string, words: string) {
+  const finds = useFinds({ q: words, condition: 'used' })
+  return { finds, lines: finds.data?.lines.filter((x) => x.condition === 'used' && (hasModel(x.name, model) || hasModel(x.title, model))) ?? [] }
+}
+
+/**
+ * Under the verdict: the cheapest used one of this model in a shop, with its age, against the asked price. Prices to check first and prices for more
+ * than one piece are left out. It is an asking price, not a sale, so it is no verdict of its own.
+ */
+function CheapestUsed({ model, words, asked }: { model: string; words: string; asked: number }) {
+  const { t, f } = useI18n()
+  const shopWords = useShopWords()
+  const cheapest = useUsedLines(model, words)
+    .lines.map((x) => x.price)
+    .filter((x) => x.current && x.priceFor === 'piece' && x.verdict !== 'checkFirst')
+    .toSorted((a, b) => a.price - b.price)[0]
+  if (!cheapest) return null
+  const diff = Math.round(asked - cheapest.price)
+  const values = { shop: cheapest.shopName, price: f.price(cheapest.price), age: shopWords.age(cheapest), diff: f.price(Math.abs(diff)) }
+  return <p className="text-sm">{t(diff > 0 ? 'check.usedMore' : diff < 0 ? 'check.usedLess' : 'check.usedSame', values)}</p>
+}
+
+function UsedInShops({ model, words }: { model: string; words: string }) {
+  const { t } = useI18n()
+  const { finds, lines } = useUsedLines(model, words)
+  if (lines.length === 0) return null
+  const all = `/shops/find?${new URLSearchParams({ q: words, condition: 'used' })}`
+  return (
+    <Section
+      title={t('check.usedInShops')}
+      hint={t('check.usedInShopsHint')}
+      actions={
+        <Link to={all} className={`inline-flex min-h-6 items-center text-sm ${linkClass}`}>
+          {t('check.usedAll', { n: finds.data!.total })}
+        </Link>
+      }
+    >
+      <ShopLines lines={lines.slice(0, USED_SHOWN)} />
+    </Section>
   )
 }

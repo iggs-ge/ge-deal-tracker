@@ -1,3 +1,4 @@
+using GeDeals.Core.Abroad;
 using GeDeals.Core.Config;
 using GeDeals.Core.Data;
 using GeDeals.Core.Entities;
@@ -33,11 +34,24 @@ internal static class SourceDays
             .ToLookup(g => g.ReadOn);
         var failed = await db.CollectionRuns.Where(r => r.StartedAt >= failedSince && (r.Status == RunStatus.Failed || r.Status == RunStatus.Blocked))
             .GroupBy(r => r.SourceCode).Select(g => new { g.Key, Count = g.Count() }).ToDictionaryAsync(x => x.Key, x => x.Count, ct);
-        var pages = await db.SourceUsage.Where(u => u.Day == yesterday && u.Kind != RunKind.Robots)
+        // A token of a source abroad is no call (docs/PLAN_0.11.md, section 4.2).
+        var pages = await db.SourceUsage.Where(u => u.Day == yesterday && u.Kind != RunKind.Robots && u.Kind != RunKind.ApiToken)
             .GroupBy(u => u.SourceCode).Select(g => new { g.Key, Pages = g.Sum(u => u.Pages) }).ToDictionaryAsync(x => x.Key, x => x.Pages, ct);
+        // Sources abroad (docs/PLAN_0.11.md, section 9): goods are the offers held, seen in 2 days the offers that may be shown, by their licence's hours.
+        var offers = await db.AbroadOffers.GroupBy(o => o.SourceCode)
+            .Select(g => new { g.Key, Held = g.Count(), Shown = g.Count(o => o.ShowUntil > now && (o.EndsAt == null || o.EndsAt > now)) }).ToDictionaryAsync(x => x.Key, ct);
         var codes = await db.Sources.Select(s => s.Code).ToListAsync(ct);
         db.SourceDays.AddRange(codes.Select(code =>
         {
+            if (AbroadCatalog.Find(code) is not null)
+            {
+                var (held, shown) = offers.TryGetValue(code, out var o) ? (o.Held, o.Shown) : (0, 0);
+                return new SourceDay
+                {
+                    SourceCode = code, Day = today, At = now, Goods = held, AllGoods = held, Seen2d = shown,
+                    FailedRuns = failed.GetValueOrDefault(code), Pages = pages.GetValueOrDefault(code),
+                };
+            }
             var kinds = goods[code].ToList();
             return new SourceDay
             {
@@ -58,7 +72,8 @@ internal static class SourceDays
     {
         var rows = await db.SourceDays.AsNoTracking().Where(d => d.Day >= today.AddDays(-1)).ToListAsync(ct);
         var result = new Dictionary<string, (int, int)>();
-        foreach (var site in rows.GroupBy(d => d.SourceCode))
+        // Offers abroad are short copies, deleted within hours: no "new since yesterday" (docs/PLAN_0.11.md, section 9).
+        foreach (var site in rows.GroupBy(d => d.SourceCode).Where(g => AbroadCatalog.Find(g.Key) is null))
         {
             var newest = site.MaxBy(d => d.Day)!;
             if (newest.Day != today || site.SingleOrDefault(d => d.Day == newest.Day.AddDays(-1)) is not { } before)

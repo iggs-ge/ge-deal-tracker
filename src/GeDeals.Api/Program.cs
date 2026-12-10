@@ -17,6 +17,7 @@ builder.WebHost.ConfigureKestrel(kestrel => LocalOnly.Listen(kestrel, AppHost.Po
 builder.Services.AddDbContext<AppDbContext>((services, options) =>
     AppDbContext.Configure(options, AppHost.ConnectionString(services.GetRequiredService<IConfiguration>())));
 builder.Services.AddSingleton(TimeProvider.System);
+builder.Services.AddSingleton<GeDeals.Api.Endpoints.NetsLoads>();
 builder.Services.ConfigureHttpJsonOptions(options =>
 {
     JsonDefaults.Apply(options.SerializerOptions);
@@ -33,10 +34,13 @@ builder.Services.AddSingleton(services =>
     var database = AppHost.ConnectionString(services.GetRequiredService<IConfiguration>());
     return new Backup(Backup.FolderOf(database), Backup.PgDump, database);
 });
+// The owner's API keys: only in the part "Keys" of the secrets file, never on a copy (docs/PLAN_0.11.md, section 4.3).
+builder.Services.AddSingleton(services => new GeDeals.Core.Config.KeyStore(ProjectPaths.SecretsFile, AppHost.IsCopy(services.GetRequiredService<IConfiguration>())));
 builder.Services.AddSingleton<IDisks, Disks>();
 builder.Services.AddSingleton<BackupChecker>();
 builder.Services.AddSingleton<JobQueue>();
 builder.Services.AddSingleton<ShopBoard>();
+builder.Services.AddSingleton<AbroadIdeas>();
 builder.Services.AddSingleton<GeDeals.Core.Shops.ShopSameCache>();
 builder.Services.AddSingleton<JobRunner>();
 builder.Services.AddHostedService<CollectionWorker>();
@@ -83,6 +87,9 @@ api.MapShops();
 api.MapFinds();
 api.MapUpdates();
 api.MapData();
+api.MapDashboards();
+api.MapAbroad();
+api.MapImport();
 api.Map("/{**path}", () => Results.NotFound());
 
 app.Run();

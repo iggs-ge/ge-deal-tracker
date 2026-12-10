@@ -88,6 +88,57 @@ public class StartTests : IAsyncLifetime
         Assert.Equal([.. others.Concat(last).Append("ge_deals-2026-10-20.dump").Append("ge_deals-2026-11-01.dump").Append("ge_deals-2026-12-02.dump.counts.json").Order(StringComparer.Ordinal)], Files());
     }
 
+    /// <summary>
+    /// The licences ask that copies of offers abroad are deleted (docs/PLAN_0.11.md, section 6.3): the daily dump and the dump before an update keep the table
+    /// abroad_offers, never its rows. Everything else is whole.
+    /// </summary>
+    [Fact]
+    public async Task Backups_keep_no_offer_abroad()
+    {
+        int sources;
+        await using (var db = _app.Db())
+        {
+            await GeDeals.Core.Data.DatabaseSeeder.EnsureAsync(db, TimeProvider.System);
+            sources = await db.Sources.CountAsync();
+            var now = DateTimeOffset.UtcNow;
+            db.AddRange(Enumerable.Range(1, 3).Select(i => new AbroadOffer
+            {
+                SourceCode = "ebay-us", ExternalId = $"v1|{i}|0", Market = MarketCodes.Usa, Title = "LEGO 43240", Price = 49.99m, Currency = "USD",
+                Url = $"https://www.ebay.com/itm/{i}", UsKey = $"ebay-us:{i}", ReadAt = now, ShowUntil = now.AddHours(6), DeleteAt = now.AddHours(24),
+            }));
+            await db.SaveChangesAsync();
+        }
+        var backup = new Backup(_app.Backups, Backup.PgDump, _app.Database.ConnectionString);
+        await backup.DailyAsync(new(2026, 12, 2), default);
+        await backup.BeforeUpdateAsync(Now, default);
+
+        var scratch = _app.Database.Name + "_offers";
+        foreach (var dump in Directory.GetFiles(_app.Backups, "*.dump"))
+        {
+            await backup.CreateScratchAsync(scratch, default);
+            try
+            {
+                await backup.RestoreAsync(dump, scratch, default);
+                var builder = new Npgsql.NpgsqlConnectionStringBuilder(_app.Database.ConnectionString) { Database = scratch, Pooling = false };
+                await using var connection = new Npgsql.NpgsqlConnection(builder.ConnectionString);
+                await connection.OpenAsync();
+                async Task<long> RowsAsync(string table)
+                {
+                    await using var command = new Npgsql.NpgsqlCommand($"select count(*) from {table}", connection);
+                    return (long)(await command.ExecuteScalarAsync())!;
+                }
+                Assert.Equal((0L, (long)sources), (await RowsAsync("abroad_offers"), await RowsAsync("sources")));
+            }
+            finally
+            {
+                await backup.DropScratchAsync(scratch, default);
+            }
+        }
+        Assert.Equal(2, Directory.GetFiles(_app.Backups, "*.dump").Length);
+        await using (var db = _app.Db())
+            Assert.Equal(3, await db.AbroadOffers.CountAsync()); // the database itself keeps them until their time
+    }
+
     // ---- start ----
 
     [Fact]
@@ -180,7 +231,7 @@ public class StartTests : IAsyncLifetime
         for (var i = 0; i < 300 && await db.ListingValuations.AnyAsync(v => !v.CostsSet); i++)
             await Task.Delay(100);
         Assert.Equal(13, await db.ListingValuations.CountAsync(v => v.CostsSet));
-        for (var i = 0; i < 300 && Files().Length < 2; i++)
+        for (var i = 0; i < 300 && !Files().Contains("ge_deals-2026-12-02.dump"); i++)
             await Task.Delay(100);
         Assert.Equal(["ge_deals-2026-12-02.dump", "ge_deals-2026-12-02.dump.counts.json"], Files());
         Assert.Empty(_app.Sites.Requests);
@@ -192,7 +243,7 @@ public class StartTests : IAsyncLifetime
         _app.WithWorker = true;
         await using var copy = _app.WithWebHostBuilder(b => b.ConfigureAppConfiguration(c => c.AddInMemoryCollection(new Dictionary<string, string?> { ["App:Port"] = "5081" })));
         using var client = copy.CreateClient();
-        for (var i = 0; i < 300 && Files().Length < 2; i++) // the backup comes after the worker has decided
+        for (var i = 0; i < 300 && !Files().Contains("ge_deals-2026-12-02.dump"); i++) // the backup comes after the worker has decided; its counts come before the dump has its name
             await Task.Delay(100);
         Assert.Equal(["ge_deals-2026-12-02.dump", "ge_deals-2026-12-02.dump.counts.json"], Files());
         Assert.False(copy.Services.GetRequiredService<JobQueue>().ReadsSites);

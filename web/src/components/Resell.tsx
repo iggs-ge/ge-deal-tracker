@@ -1,40 +1,53 @@
-import { useState } from 'react'
+import { lazy, Suspense, useState, type ReactNode } from 'react'
 import { Link, useLocation } from 'react-router'
 import { api } from '../api/client'
 import { useAction, useShops } from '../api/hooks'
 import type { ResellDoubtDto, ResellEvidence, ResellIdeaDto, SecondHandDto } from '../api/types'
 import { useI18n } from '../i18n'
 import { CHECK_ANSWERS, daysSince, resaleCategory } from '../lib/shops'
-import { emptyFlip, FlipDialog } from './FlipDialog'
+import { useUsaOn } from './AbroadPairs'
+import { emptyFlip } from '../lib/flipDraft'
 import { Icon } from './icons'
 import { ShopFacts, SiteTitle, useShopWords } from './shops'
 import { TrackButton } from './TellMeDialog'
 import { useToast } from './toast'
-import { ActionError, Button } from './ui'
+import { ActionError, Button, Page, TabBar } from './ui'
 
+/** Loaded when a plan is first made: the dialog is large and most visits make none (first load under 750 KB, docs/PLAN_0.12.md, section 7.5). */
+const FlipDialog = lazy(() => import('./FlipDialog').then((m) => ({ default: m.FlipDialog })))
+
+/** In the order of docs/PLAN_0.12.md, 5.4: the first four always show, so My purchases is never under More. */
 const TABS = [
-  ['/resell/budget', 'budget.tab'],
-  ['/resell/niches', 'niche.tab'],
+  ['/resell/budget', 'budget.title'],
   ['/resell', 'resell.ideas'],
-  ['/flips', 'nav.flips'],
+  ['/resell/purchases', 'nav.flips'],
+  ['/resell/niches', 'niche.tab'],
   ['/resell/when', 'resell.when'],
-  ['/flips?tab=costs', 'flips.tabCosts'],
+  ['/resell/costs', 'flips.tabCosts'],
+  ['/brief', 'brief.title'],
 ] as const
 
-/** The pages of "Buy to resell". They are links, so each one has an address. */
-export function ResellTabs() {
+/**
+ * A page of "Buy to resell": one `h1` for all of them, the tab bar (links, so each one has an address), and the tab's own name as the `h2` and as the
+ * title of the document (docs/PLAN_0.12.md, section 5.4). "From the USA" only while the USA is on.
+ */
+export function ResellFrame({ lead, actions, children }: { lead?: ReactNode; actions?: ReactNode; children: ReactNode }) {
   const { t } = useI18n()
-  const { pathname, search } = useLocation()
-  const here = new URLSearchParams(search).get('tab') === 'costs' ? `${pathname}?tab=costs` : pathname
+  const usaOn = useUsaOn()
+  const tabs = (usaOn ? [...TABS.slice(0, 4), ['/resell/usa', 'usaIdeas.tab'] as const, ...TABS.slice(4)] : TABS).map(([to, label]) => ({ to, label: t(label) }))
+  const { pathname } = useLocation()
+  const name = tabs.find((x) => x.to === pathname)?.label ?? t('resell.page')
   return (
-    // On a phone the tabs go to a second line: a cut "Costs" gave no sign that the bar scrolls.
-    <nav aria-label={t('resell.page')} className="flex w-fit max-w-full flex-wrap gap-0.5 rounded-xl bg-line/70 p-0.5">
-      {TABS.map(([to, label]) => (
-        <Link key={to} to={to} aria-current={here === to ? 'page' : undefined} className={`shrink-0 rounded-[10px] px-2.5 py-1.5 whitespace-nowrap sm:px-3 text-sm font-medium transition-colors ${here === to ? 'bg-raised shadow-sm' : 'text-ink/80 hover:text-ink'}`}>
-          {t(label)}
-        </Link>
-      ))}
-    </nav>
+    <Page title={t('resell.page')} docTitle={name} actions={actions}>
+      <div className="space-y-6">
+        <TabBar label={t('resell.page')} tabs={tabs} current={pathname} />
+        <div>
+          <h2 className="text-xl font-semibold">{name}</h2>
+          {lead && <p className="mt-1 max-w-[65ch] text-muted">{lead}</p>}
+        </div>
+      </div>
+      {children}
+    </Page>
   )
 }
 
@@ -51,7 +64,7 @@ export function useReasonWords() {
   }
 }
 
-function useDoubtWords() {
+export function useDoubtWords() {
   const { t } = useI18n()
   return (x: ResellDoubtDto) => (x.code === 'priceOld' ? t('doubt.priceOld', { n: x.days ?? 0 }) : t(`doubt.${x.code}`))
 }
@@ -66,7 +79,7 @@ export function PlanButton({ productId, name, kind, price, shopName, evidence = 
       <Button aria-label={t('plan.for', { name })} onClick={() => setOpen(true)}>
         {t(withWords ? 'plan.calculate' : 'plan.short')}
       </Button>
-      {open && <FlipDialog initial={{ ...emptyFlip(resaleCategory(kinds, kind)), title: name, shopProductId: productId, buyPriceGel: price, boughtWhere: shopName, planned: true, evidence }} onClose={() => setOpen(false)} />}
+      {open && <Suspense><FlipDialog initial={{ ...emptyFlip(resaleCategory(kinds, kind)), title: name, shopProductId: productId, buyPriceGel: price, boughtWhere: shopName, planned: true, evidence }} onClose={() => setOpen(false)} /></Suspense>}
     </>
   )
 }

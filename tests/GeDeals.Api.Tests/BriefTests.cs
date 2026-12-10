@@ -364,9 +364,11 @@ public class BriefTests : IAsyncLifetime
     }
 
     [Fact]
-    public async Task The_home_block_is_there_and_hidden_at_first()
+    public async Task The_home_block_is_there_and_shown_at_first()
     {
+        // "Look at these" of 0.12 is made from the brief, second after the tiles (docs/PLAN_0.12.md, section 5.2).
         var settings = await _app.GetAsync<ShopSettings>("/shops/settings");
-        Assert.Equal((BriefWhen.Day, new ShopBlock("brief", false)), (settings.Brief, settings.Blocks.Single(b => b.Code == "brief")));
+        Assert.Equal((BriefWhen.Day, new ShopBlock("brief", true, 3)), (settings.Brief, settings.Blocks.Single(b => b.Code == "brief")));
+        Assert.Equal([ShopSettings.Glance, "brief"], settings.Blocks.Take(2).Select(b => b.Code));
     }
 }

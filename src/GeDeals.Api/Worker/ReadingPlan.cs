@@ -1,3 +1,4 @@
+using GeDeals.Core.Abroad;
 using GeDeals.Core.Catalog;
 using GeDeals.Core.Config;
 using GeDeals.Core.Data;
@@ -31,14 +32,18 @@ internal sealed class ReadingPlan
     public static async Task<ReadingPlan> LoadAsync(AppDbContext db, DateTimeOffset now, CancellationToken ct)
     {
         var today = TbilisiTime.DayOf(now);
+        var settings = (await db.Settings.AsNoTracking().SingleOrDefaultAsync(ct))?.Data ?? new AppSettings();
         return new ReadingPlan(
-            await db.Sources.AsNoTracking().Where(s => s.Enabled && s.BlockedAt == null).ToListAsync(ct),
+            await db.Sources.AsNoTracking().Where(s => s.Enabled && s.BlockedAt == null).InMarketsOn(settings).ToListAsync(ct),
             await db.SourceUsage.AsNoTracking().Where(u => u.Day == today).ToListAsync(ct),
             await CategoryTree.LoadAsync(db, ct), await db.SourceCategories.AsNoTracking().ToListAsync(ct),
-            (await db.Settings.AsNoTracking().SingleOrDefaultAsync(ct))?.Data ?? new AppSettings(), now);
+            settings, now);
     }
 
     public bool Usable(string source) => _usable.ContainsKey(source);
+
+    /// <summary>Georgia is switched on. The jobs that read only Georgian sites without asking the plan look here (docs/PLAN_0.11.md, section 4.2).</summary>
+    public bool GeorgiaOn => _settings.Markets.Contains(MarketCodes.Georgia);
 
     /// <summary>The sites of the target that can be asked and where the app knows the category for it (section 4.10).</summary>
     public IReadOnlyList<string> Sites(FocusTarget target) => [.. target.SourceCodes.Intersect(CategoryCatalog.Get(target.Category).SourceCodes)

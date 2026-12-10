@@ -1,7 +1,8 @@
 import { useState } from 'react'
 import { Link, Navigate, useParams, useSearchParams } from 'react-router'
-import { useFinds, useSaveShopSettings, useShops, useShopSettings } from '../api/hooks'
+import { useFinds, useSaveShopSettings, useShops, useShopSettings, useShopTargets } from '../api/hooks'
 import type { FindFilterDto, FindsDto, ShopCondition, ShopKindDto } from '../api/types'
+import { UsaFindBlock } from '../components/AbroadPairs'
 import { Chip } from '../components/Chip'
 import { Coverage } from '../components/Coverage'
 import { Pager } from '../components/domain'
@@ -12,13 +13,14 @@ import { ShopSearch } from '../components/SearchForm'
 import { ShopLines, TypePriceLink } from '../components/shops'
 import { isAddress } from '../components/SecondHandSearch'
 import { TellMeButton } from '../components/TellMeDialog'
-import { BackLink, Button, ButtonLink, EmptyState, linkClass, Loaded, Page } from '../components/ui'
+import { BackLink, Button, ButtonLink, chipClass, EmptyState, linkClass, Loaded, Page } from '../components/ui'
 import { UnknownLink } from '../components/UnknownLink'
 import { FindUpdateLine } from '../components/UpdateNow'
 import { useI18n } from '../i18n'
 import { CONDITIONS, conditionsOf, FACT, FIND_ORDERS, findQuery, findText, MAIN_FACTS, NOT_SAID, OFFER_FILTERS, rangeOf, toggleCondition, toRange, withNotSaid, withoutUnderstood } from '../lib/finds'
 import { groupOf, MAX_PRICE, OR, several } from '../lib/priceFilters'
 import { childrenOf, kindPath, parseSize, pathOf, PRICES, WHOM } from '../lib/shops'
+import { lineFor } from '../lib/targetOf'
 import { useDraft, useFilterParams } from '../lib/useParams'
 
 /** A kind of the route: its own page with the same filters. Old addresses with filters of offers go to the list of offers. */
@@ -48,7 +50,6 @@ export function ShopKindPage() {
 }
 
 /** Fewer lines than this: "Who sells such things" comes before them. */
-const FEW_FOUND = 5
 
 /** Words, a kind, or both: one page for finding anything. */
 export function FindPage() {
@@ -74,10 +75,13 @@ function Find({ kind, kinds }: { kind?: ShopKindDto; kinds: ShopKindDto[] }) {
   const children = kind ? childrenOf(kinds, kind.code) : []
   const title = kind ? kind.name : q ? t('find.words', { q }) : chosen ? chosen.name : t('find.title')
   const measured = chosen && !chosen.sized ? parseSize(get('size')) : null
-  // A link is no kind of thing: who sells "such things" says nothing about it.
-  const coverage = ((q && !isAddress(q)) || chosen) && <Coverage q={q || null} kind={chosen?.code ?? null} />
-  // With a few lines the answer is how little of the market we read: it comes first, with its buttons.
-  const few = finds.data !== undefined && finds.data.total < FEW_FOUND
+  const about = chosen && { kindCode: chosen.code, brand: get('brand') || null, shopCode: get('shop') || null, sizeAmount: measured?.sizeAmount, sizeUnit: measured?.sizeUnit, sizeName: chosen.sized && !['', 'my', 'any'].includes(get('size')) ? get('size') : null, forWhom: WHOM.find((x) => x === get('for')) ?? null }
+  // A line that holds the same is on the list already, also when Save search made it: no second one (review of 0.12, round 2).
+  const targets = useShopTargets().data
+  const tracked = chosen && about ? lineFor(targets, { ...about, forWhom: chosen.sized ? about.forWhom : null }) : undefined
+  // The answer comes first, also when it is a few lines or none, then where else to look; who sells such things is folded under them
+  // (docs/PLAN_0.12.md, section 6, finding 11; task test of 0.12, task 9). A link is no kind of thing: who sells "such things" says nothing about it.
+  const coverage = ((q && !isAddress(q)) || chosen) && <Coverage q={q || null} kind={chosen?.code ?? null} folded />
   return (
     <>
       <BackLink to={above ? kindPath(above.code) : '/shops'}>{above ? above.name : t('nav.shops')}</BackLink>
@@ -86,12 +90,7 @@ function Find({ kind, kinds }: { kind?: ShopKindDto; kinds: ShopKindDto[] }) {
         lead={finds.data && finds.data.total > 0 && t('find.lead', { n: finds.data.total, count: f.num(finds.data.total), sellers: finds.data.sellers })}
         actions={
           <>
-            {chosen && !chosen.noReader && (
-              <TellMeButton
-                about={{ kindCode: chosen.code, brand: get('brand') || null, shopCode: get('shop') || null, sizeAmount: measured?.sizeAmount, sizeUnit: measured?.sizeUnit, sizeName: chosen.sized && !['', 'my', 'any'].includes(get('size')) ? get('size') : null, forWhom: WHOM.find((x) => x === get('for')) ?? null }}
-                label="tellMe.kind"
-              />
-            )}
+            {chosen && about && !chosen.noReader && <TellMeButton about={about} targetId={tracked?.id ?? null} label="tellMe.kind" />}
             <SaveSearch name={[title, ...[get('brand'), get('shop')].filter(Boolean)].join(', ')} />
           </>
         }
@@ -101,13 +100,12 @@ function Find({ kind, kinds }: { kind?: ShopKindDto; kinds: ShopKindDto[] }) {
         {children.length > 0 && (
           <nav aria-label={t('tree.inside')} className="-mt-3 flex flex-wrap gap-2">
             {children.map((x) => (
-              <Link key={x.code} to={kindPath(x.code)} className={`rounded-full bg-surface px-3.5 py-1.5 text-sm font-medium shadow-card hover:bg-well ${x.priceCount === 0 ? 'text-muted' : ''}`}>
+              <Link key={x.code} to={kindPath(x.code)} className={`${chipClass} bg-surface shadow-card hover:bg-well ${x.priceCount === 0 ? 'text-muted' : ''}`}>
                 {x.name}
               </Link>
             ))}
           </nav>
         )}
-        {few && coverage}
         <Loaded query={finds}>
           {(data) => (
             <div className="space-y-6">
@@ -117,7 +115,7 @@ function Find({ kind, kinds }: { kind?: ShopKindDto; kinds: ShopKindDto[] }) {
             </div>
           )}
         </Loaded>
-        {!few && coverage}
+        {coverage}
       </Page>
     </>
   )
@@ -229,7 +227,7 @@ function ConditionTick({ condition, count, on, onChange }: { condition: ShopCond
       type="button"
       aria-pressed={on}
       onClick={onChange}
-      className={`inline-flex min-h-9 items-center gap-2 rounded-full px-3.5 text-sm font-medium transition-colors ${on ? 'bg-accent text-white hover:bg-accent-press' : 'bg-surface text-ink shadow-card hover:bg-well'}`}
+      className={`${chipClass} gap-2 transition-colors ${on ? 'bg-accent text-white hover:bg-accent-press' : 'bg-surface text-ink shadow-card hover:bg-well'}`}
     >
       {t(`cond.${condition}`)}
       <span className={`tabular-nums ${on ? 'text-white/85' : 'text-muted'}`}>{f.num(count)}</span>
@@ -326,10 +324,24 @@ function Found({ data, kind, mySizes, find, name }: { data: FindsDto; kind?: Sho
       ) : isAddress(get('q').trim()) ? (
         <UnknownLink url={get('q').trim()} />
       ) : (
-        <EmptyState title={t(kind?.noReader ? 'prices.noReader' : 'find.nothing')} action={<TypePriceLink q={get('q')} />}>
+        <EmptyState
+          title={t(kind?.noReader ? 'prices.noReader' : 'find.nothing')}
+          action={
+            <>
+              {/* Where else to look comes right after the answer: the same words among second-hand offers. */}
+              {(get('q').trim() || kind) && (
+                <ButtonLink kind="primary" to={`/second-hand?q=${encodeURIComponent(get('q').trim() || kind!.name)}`}>
+                  {t('find.secondHand')}
+                </ButtonLink>
+              )}
+              <TypePriceLink q={get('q')} />
+            </>
+          }
+        >
           {t(kind?.noReader ? 'prices.noReaderText' : 'find.nothingText')}
         </EmptyState>
       )}
+      <UsaFindBlock q={get('q')} />
     </div>
   )
 }

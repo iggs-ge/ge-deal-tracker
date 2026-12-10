@@ -42,7 +42,16 @@ const PAGES = [
   '/products?c=cars&f=broken', '/checks/1', '/checks/99', '/new', '/new?show=dismissed', '/new?target=1', '/check', '/check?c=flats', '/check?c=tires', '/check?tab=own&c=chairs', '/check/99', '/listings',
   '/listings?focusTargetId=1&groupId=1&page=2', '/listings?categoryCode=cars', '/listings/1', '/listings/8', '/listings/11', '/listings/17', '/listings/41', '/listings/51', '/listings/90', '/market', '/market/1', '/market/2', '/market/5', '/flips',
   '/flips?tab=costs', '/flips?tab=costs&category=real_estate', '/settings', '/settings/watch', '/settings/watch/1', '/settings/watch/2', '/settings/alerts', '/settings/sites', '/settings/data', '/save-page', '/nowhere', '/ideas/1', '/deals', '/focus/2', '/explore',
-  '/sources', '/rules', '/resell', '/resell?money=20', '/resell?kind=tech&evidence=otherShop', '/resell?sort=price', '/resell/when', '/settings/money', '/shops/kind/milk?brand=Alazani|Kalaki',
+  '/sources', '/rules', '/settings/import', '/resell', '/resell?money=20', '/resell?kind=tech&evidence=otherShop', '/resell?sort=price', '/resell/when', '/settings/money', '/shops/kind/milk?brand=Alazani|Kalaki',
+  // 0.12, NAV: the new places, and the old addresses that lead there.
+  '/resell/purchases', '/resell/costs', '/resell/costs?category=parts', '/resell/budget', '/resell/niches', '/brief', '/dashboards', '/dashboards/prices', '/dashboards/changes', '/dashboards/kinds', '/dashboards/money', '/dashboards/data',
+  '/dashboards/data?market=US', '/dashboards/data?show=needsFix', '/dashboards/data?show=toDecide', '/dashboards/usa', '/dashboards/usa?use=own&kind=phones', '/dashboards/nothing', '/settings/sites?view=health', '/settings/sites?market=US&view=health',
+  // 0.12, MARKET: biggest changes and prices by kind.
+  '/dashboards/changes?days=1', '/dashboards/money?days=30', '/dashboards/changes?days=30&kind=phones', '/dashboards/changes?days=90&offers=true&checkFirst=true&order=gel', '/dashboards/kinds?kinds=phones,laptops,tvs&weeks=52',
+  // 0.12, EASIER: search results without words, a check filled from search words, the sources of the USA.
+  '/shops/find', '/shops/find?q=zzz', '/check?q=iphone%2013', '/settings/sites?market=US',
+  // 0.12, PRICES: one product's prices, and a product that is not there.
+  '/dashboards/prices?product=1', '/dashboards/prices?product=1&days=all&condition=used', '/dashboards/prices?product=9999',
 ]
 
 const consoleError = vi.spyOn(console, 'error').mockImplementation(() => {})
@@ -85,6 +94,32 @@ describe.each(SCENARIOS)('every screen renders: %s', (scenario) => {
   })
 })
 
+/**
+ * One address of PAGES for each route of App.tsx (docs/PLAN_0.12.md, section 15.1). Left out: old addresses that lead to another page (they share its
+ * title), and addresses that only show "not found" or an error (/checks/:id and /check/:id have no other in PAGES).
+ */
+const ONE_PER_ROUTE = [
+  '/', '/shops', '/shops/find', '/shops/kind/milk', '/shops/offers', '/shops/new-year', '/shops/products/1', '/shops/add', '/second-hand', '/my-list', '/new', PRIUS, '/categories', '/listings',
+  '/listings/1', '/save-page', '/check', '/market', '/market/1', '/dashboards/prices', '/dashboards/changes', '/dashboards/kinds', '/dashboards/money', '/dashboards/data',
+  '/dashboards/usa', '/resell/purchases', '/resell/costs', '/resell', '/resell/budget', '/brief', '/resell/when', '/resell/niches', '/settings', '/settings/shops', '/settings/watch',
+  '/settings/watch/1', '/settings/alerts', '/settings/sites', '/settings/import', '/settings/money', '/settings/data', '/nowhere',
+]
+
+test('every route has a document title of its own', async () => {
+  expect(ONE_PER_ROUTE.filter((x) => !PAGES.includes(x))).toEqual([])
+  const titles: [string, string][] = []
+  for (const path of ONE_PER_ROUTE) {
+    document.title = ''
+    const { unmount } = renderApp(path)
+    await loaded()
+    await waitFor(() => expect(document.title).not.toBe(''))
+    titles.push([document.title, path])
+    unmount()
+  }
+  // Each pair is named, so that it can get its own docTitle.
+  expect(titles.filter(([title], i) => titles.findIndex((x) => x[0] === title) !== i).map(([title, path]) => `${path}: ${title}`)).toEqual([])
+}, 120_000)
+
 const pointer = (area: HTMLElement) => within(area).findAllByRole('link', { name: 'Save a page yourself' })
 
 test('the price index says its quarter and what it covers', async () => {
@@ -107,7 +142,9 @@ const tooFew = { verdict: 'notEnoughData', notEnoughReason: 'tooFew', comparable
 describe('save a page', () => {
   test('says how to install it, with the folder and the ID, and where it works', async () => {
     renderApp('/save-page', 'today')
-    expect(await screen.findByText('C:\\ge-deal-tracker\\extension')).toBeTruthy()
+    // The path holds the Windows user name: it is copied, never shown (docs/PLAN_0.12.md, section 6, finding 17).
+    expect(await screen.findByRole('button', { name: 'Copy the folder path' })).toBeTruthy()
+    expect(document.body.textContent).not.toContain('ge-deal-tracker\\')
     expect(screen.getByText(EXTENSION_ID)).toBeTruthy()
     expect((await screen.findAllByRole('link', { name: /^Open / })).map((a) => a.textContent!.split('(')[0].trim())).toEqual(['Open myauto.ge', 'Open mymarket.ge', 'Open myparts.ge', 'Open ss.ge', 'Open myhome.ge', 'Open autopapa.ge'])
     for (const link of screen.getAllByRole('link', { name: /^(Open|Rules of) / })) expect(link.getAttribute('href')).toMatch(/^https:/)
@@ -120,16 +157,24 @@ describe('save a page', () => {
     for (const link of await pointer(await screen.findByRole('main'))) expect(link.getAttribute('href')).toBe('/save-page')
   })
 
-  test.each(['Watch this', 'Check now'])('the dialog "%s" leads to it when sites are stopped', async (name) => {
+  test.each(['Track new offers', 'Check now'])('the dialog "%s" leads to it when sites are stopped', async (name) => {
     const user = userEvent.setup()
     renderApp('/products?c=cars', 'today')
     await user.click((await screen.findAllByRole('button', { name }))[0])
     expect(await pointer(await screen.findByRole('dialog'))).toHaveLength(1)
   })
 
-  test('says how to start the app again', async () => {
+  test('says how to start the app again, and copies the command and the folder without showing them', async () => {
+    const user = userEvent.setup()
+    const writeText = vi.spyOn(navigator.clipboard, 'writeText').mockResolvedValue()
     renderApp('/save-page', 'today')
-    expect(await screen.findByText('powershell -ExecutionPolicy Bypass -File "C:\\ge-deal-tracker\\scripts\\start.ps1"')).toBeTruthy()
+    await user.click(await screen.findByRole('button', { name: 'Copy the command' }))
+    expect(writeText).toHaveBeenLastCalledWith('powershell -ExecutionPolicy Bypass -File "C:\\ge-deal-tracker\\scripts\\start.ps1"')
+    expect(await screen.findByText('Command copied. Paste it into PowerShell.')).toBeTruthy()
+    await user.click(screen.getByRole('button', { name: 'Copy the folder path' }))
+    expect(writeText).toHaveBeenLastCalledWith('C:\\ge-deal-tracker\\extension')
+    expect(document.body.textContent).not.toMatch(/ge-deal-tracker\\/)
+    writeText.mockRestore()
   })
 
   test('a car without the side of the wheel: the doubt is named, and every amount has a condition', async () => {
@@ -1116,13 +1161,13 @@ describe('new finds and the watch list', () => {
     await user.selectOptions(screen.getByLabelText('Currency'), 'USD')
     await user.type(screen.getByLabelText('Price: To'), '10 000')
     await user.click(within(screen.getByRole('group', { name: 'Customs cleared' })).getByLabelText('Yes'))
-    await user.click(screen.getByRole('button', { name: 'Watch this' }))
+    await user.click(screen.getByRole('button', { name: 'Track new offers' }))
     const dialog = screen.getByRole('dialog')
     expect(await within(dialog).findByText(/^myauto\.ge: \d+ looks a day/)).toBeTruthy()
     const name = within(dialog).getByLabelText('Name on your watch list')
     await user.clear(name)
     await user.type(name, 'Cheap Prius')
-    await user.click(within(dialog).getByRole('button', { name: 'Watch this' }))
+    await user.click(within(dialog).getByRole('button', { name: 'Track new offers' }))
     await waitFor(() => expect(changes).toHaveLength(1))
     expect(changes[0]).toEqual({
       method: 'POST',
@@ -1140,13 +1185,13 @@ describe('new finds and the watch list', () => {
   test('watching something that no site is known to have does not promise looks', async () => {
     const user = userEvent.setup()
     renderApp('/products?c=chairs')
-    await user.click(await screen.findByRole('button', { name: 'Watch this' }))
+    await user.click(await screen.findByRole('button', { name: 'Track new offers' }))
     const dialog = screen.getByRole('dialog')
     expect(await within(dialog).findByText(/^Nothing is read for this yet/)).toBeTruthy()
     expect(within(dialog).queryByText(/looks? a day/)).toBeNull()
-    await user.click(within(dialog).getByRole('button', { name: 'Watch this' }))
+    await user.click(within(dialog).getByRole('button', { name: 'Track new offers' }))
     await screen.findByText('Added to your watch list')
-    await user.click(await screen.findByRole('link', { name: 'You watch this' }))
+    await user.click(await screen.findByRole('link', { name: 'You track new offers of this' }))
     await user.click(await screen.findByRole('link', { name: 'Watch list' }))
     const card = (await screen.findByRole('link', { name: 'Chairs' })).closest('li')!
     expect(within(card).getByText('mymarket.ge: we have not found this category there yet')).toBeTruthy()
@@ -1441,7 +1486,7 @@ describe('what the app cannot see', () => {
       if (url.endsWith('/status')) Object.assign(answer as object, { telegramConnected })
     }
     const { unmount } = renderApp(PRIUS, 'full', adapt)
-    await user.click(await screen.findByRole('button', { name: 'Watch this' }))
+    await user.click(await screen.findByRole('button', { name: 'Track new offers' }))
     const dialog = await screen.findByRole('dialog')
     const hint = 'New finds are shown here in the app. Telegram is not connected.'
     if (label) expect(await within(dialog).findByRole('switch', { name: label })).toBeTruthy()

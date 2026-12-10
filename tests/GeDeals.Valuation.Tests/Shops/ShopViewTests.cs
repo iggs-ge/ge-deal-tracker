@@ -188,6 +188,8 @@ public class ShopViewTests(TestDatabase database) : ShopTest(database)
         Assert.Equal((ShopStoreState.Ok, 0.16m, new DateOnly(2027, 1, 8)), (page.StoreState, page.Store!.Saved, page.Store.Until));
         Assert.Equal([(1.15m, Dec4, Dec4.AddDays(14)), (0.99m, Dec4.AddDays(15), Dec4.AddDays(15))],
             page.History.Single(h => h.ItemId == page.Cheapest.ItemId).Periods.Select(p => (p.Price, p.FirstDay, p.LastDay)));
+        // Looked at a week apart: the days between count as known only up to 7 days (docs/PLAN_0.12.md, section 8.3).
+        Assert.Equal([7, 0], page.History.Single(h => h.ItemId == page.Cheapest.ItemId).Periods.Select(p => p.GapDays));
         Assert.Equal(["Cola, Pepsi, 2 l"], page.OtherSizes.Select(s => s.Name));
         Assert.Equal(1.98m, page.OtherSizes[0].UnitPrice);
         Assert.Equal(await IdsAsync("ori-nabiji-0,5"), page.Prices[0].OtherSites.Single().ItemId.ToString());
@@ -379,7 +381,10 @@ public class ShopViewTests(TestDatabase database) : ShopTest(database)
         await ReadAsync("2nabiji", [.. goods.Take(3).Select(g => Offer("2nabiji", g.Item1, g.Item2, g.Item3)), .. goods.Skip(3).Select(g => Offer("2nabiji", g.Item1, g.Item2, 10))]);
         await ReadAsync("zgapari", [.. goods.Take(3).Select(g => Offer("zgapari", g.Item1, g.Item2, 10)), .. goods.Skip(3).Select(g => Offer("zgapari", g.Item1, g.Item2, g.Item3))]);
         async Task<ShopHomeBlockDto> BlockAsync() => (await ViewAsync(v => v.GetHomeAsync(true, default))).Blocks.Single(b => b.Code == "worthALook");
-        // The third milk comes after the others, because there is room for it.
+        // 3 rows a block at first (docs/PLAN_0.12.md, section 5.2): two milks, then the next kind.
+        Assert.Equal((5, "6.1 6.2 9"), await BlockAsync() is var first ? (first.Total, string.Join(' ', first.Lines.Select(l => l.Price.Price.ToString("0.##", System.Globalization.CultureInfo.InvariantCulture)))) : default);
+        await ShopSettingsAsync(new() { Blocks = [new("worthALook", true, 5)] });
+        // With 5 rows chosen the third milk comes after the others, because there is room for it.
         Assert.Equal((5, "6.1 6.2 9 9.1 6.3"), await BlockAsync() is var block ? (block.Total, string.Join(' ', block.Lines.Select(l => l.Price.Price.ToString("0.##", System.Globalization.CultureInfo.InvariantCulture)))) : default);
     }
 
@@ -387,16 +392,16 @@ public class ShopViewTests(TestDatabase database) : ShopTest(database)
     public async Task Home_has_the_blocks_of_the_settings_and_no_empty_one()
     {
         var empty = await ViewAsync(v => v.GetHomeAsync(true, default));
-        Assert.Equal(["myList", "ideas", "secondHand"], empty.Blocks.Select(b => b.Code)); // these say in one line that there is nothing
+        Assert.Equal(["brief", "myList", "ideas", "secondHand"], empty.Blocks.Select(b => b.Code)); // these say in one line that there is nothing
         Assert.Equal((true, null, false), (empty.Reading.On, empty.Reading.FirstDay, empty.Reading.ShowDates));
 
         await SellAsync("2nabiji", 4);
         await SellAsync("zgapari", 3.6m, 4.5m, Dec4.AddDays(2));
         await ReadAsync("2nabiji", Goods("cola", "\"პეპსი\" 2,0ლ", 3, 4) with { OfferUntil = Dec4.AddDays(3) });
         var home = await ViewAsync(v => v.GetHomeAsync(false, default));
-        Assert.Equal(["myList", "newYear", "ideas", "worthALook", "endsSoon", "secondHand"], home.Blocks.Select(b => b.Code));
-        Assert.Equal("zgapari", Assert.Single(home.Blocks[3].Lines).Price.ShopCode);
+        Assert.Equal(["brief", "myList", "newYear", "ideas", "worthALook", "endsSoon", "secondHand"], home.Blocks.Select(b => b.Code));
         Assert.Equal("zgapari", Assert.Single(home.Blocks[4].Lines).Price.ShopCode);
+        Assert.Equal("zgapari", Assert.Single(home.Blocks[5].Lines).Price.ShopCode);
         Assert.Equal((false, Dec4, Dec4.AddDays(14), true), (home.Reading.On, home.Reading.FirstDay, home.Reading.JudgeFrom, home.Reading.ShowDates));
 
         await ShopSettingsAsync(new() { Blocks = [new("endsSoon", true), new("myList", false), new("worthALook", true)] });

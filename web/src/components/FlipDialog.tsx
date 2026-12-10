@@ -5,6 +5,7 @@ import type { ActualCost, CostItem, FlipBuyInputDto, FlipDto, FlipInputDto, Flip
 import { useI18n } from '../i18n'
 import { today } from '../lib/format'
 import { romanize } from '../lib/latin'
+import { emptyFlip, type CostDraft, type Draft } from '../lib/flipDraft'
 import { resaleCategory } from '../lib/shops'
 import { useDomain } from './domain'
 import { NumberField, RemoveButton, SelectField, Switch, TextField } from './forms'
@@ -14,38 +15,7 @@ import { PlaceField, ProductNameField, SuggestField } from './SuggestField'
 import { useToast } from './toast'
 import { ActionError, Button, Dialog, linkClass } from './ui'
 
-interface CostDraft {
-  name: string
-  amountGel: number | null
-}
-
-interface Draft extends Omit<FlipInputDto, 'buyPriceGel' | 'actualCosts' | 'sellingFeePct'> {
-  /** For all pieces. */
-  buyPriceGel: number | null
-  /** Null: those that are saved for the category, until the customer changes a line. */
-  actualCosts: CostDraft[] | null
-  /** Null: the saved one. */
-  sellingFeePct: number | null
-}
-
-export const emptyFlip = (category: string): Draft => ({
-  listingId: null,
-  title: '',
-  category,
-  buyPriceGel: null,
-  boughtAt: today(),
-  boughtWhere: null,
-  actualCosts: null,
-  sellPriceGel: null,
-  soldAt: null,
-  soldWhere: null,
-  notes: null,
-  shopProductId: null,
-  planned: false,
-  hopedPriceGel: null,
-  sellBy: null,
-  sellingFeePct: null,
-})
+export { emptyFlip } from '../lib/flipDraft'
 
 export const flipFromListing = (listing: ListingSummaryDto, name: string, site: string): Draft => ({
   ...emptyFlip(listing.category),
@@ -395,7 +365,7 @@ function Result({ sum, hoped, pieces, each }: { sum: ResaleSumDto; hoped: number
           <p className="text-muted">
             {t('plan.costsNotSet')}{' '}
             {/* In a new tab, because this form would be lost. */}
-            <a href="/flips?tab=costs" target="_blank" rel="noreferrer" className={linkClass}>
+            <a href="/resell/costs" target="_blank" rel="noreferrer" className={linkClass}>
               {t('costs.enter')}
             </a>
           </p>

@@ -52,8 +52,8 @@ public sealed record UpdateDto(
     int Id, UpdateScope Scope, UpdateState State, IReadOnlyList<UpdateSiteStateDto> Sites, IReadOnlyList<UpdateNotNowDto> NotNow, DateTimeOffset AskedAt, DateTimeOffset? FinishedAt,
     DateTimeOffset? NotBefore, long? ProductId, string? Find, string? Source, string? Kind, string Name, int Goods, int Seconds);
 
-/// <summary>Why an update was not asked. Same: the same was asked in the last 10 minutes. Full: 5 updates wait. Nothing: nothing can be read now. Off: the app reads no site.</summary>
-public enum UpdateRefusal { Same, Full, Nothing, Off }
+/// <summary>Why an update was not asked. Same: the same was asked in the last 10 minutes. Full: 5 updates wait. Nothing: nothing can be read now. Off: the app reads no site. GeorgiaOff: Georgia is switched off, and every shop is Georgian.</summary>
+public enum UpdateRefusal { Same, Full, Nothing, Off, GeorgiaOff }
 
 /// <param name="Id">Of the earlier update, with <see cref="UpdateRefusal.Same"/>.</param>
 public sealed record UpdateRefusedDto(UpdateRefusal Problem, int? Id, DateTimeOffset? AskedAt);

@@ -1,0 +1,7 @@
+{
+  "_about": "Markets the owner can switch on or off (docs/PLAN_0.11.md, section 4). Georgia is the home market. More markets come as new rows, each with its own sources in abroad-sources.json.",
+  "markets": [
+    { "code": "GE", "name": "Georgia", "currency": "GEL", "home": true, "forwarders": false },
+    { "code": "US", "name": "USA", "currency": "USD", "home": false, "forwarders": true }
+  ]
+}

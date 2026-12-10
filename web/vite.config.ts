@@ -23,7 +23,7 @@ export default defineConfig(async ({ command, mode }) => ({
     environment: 'happy-dom',
     include: ['tests/**/*.test.{ts,tsx}'],
     setupFiles: ['tests/setup.ts'],
-    // On a busy machine one test of the whole suite can need more than the 5 s of vitest.
-    testTimeout: 20_000,
+    // On a busy machine one test of the whole suite can need more than the 5 s of vitest; a full run with little free memory, more than 20 s.
+    testTimeout: 40_000,
   },
 }))

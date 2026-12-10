@@ -1,11 +1,9 @@
-import { useState } from 'react'
+import { Fragment, lazy, Suspense, useState } from 'react'
 import { Link, Navigate, useLocation } from 'react-router'
 import { api } from '../api/client'
-import { useBrief, useDiscover, useResellIdeas, useSaveShopSettings, useSearch, useShopHome, useShopNewYear, useShopPrices, useShops, useShopSearch, useShopSettings } from '../api/hooks'
+import { useDiscover, useResellIdeas, useSaveShopSettings, useSearch, useShopHome, useShopNewYear, useShopPrices, useShops, useShopSearch, useShopSettings } from '../api/hooks'
 import type { FlipDto, SearchDto, ShopHomeBlockDto, ShopHomeDto, ShopSettings } from '../api/types'
 import { BlockEditor } from '../components/BlockEditor'
-import { Brief } from '../components/Brief'
-import { DataToday } from '../components/DataHealth'
 import { Meta, Offers } from '../components/domain'
 import { IdeaRow } from '../components/Resell'
 import { ShopSearch } from '../components/SearchForm'
@@ -14,25 +12,48 @@ import { DidYouMean, hasAnswer, KindTiles, ShopResults } from '../components/Sho
 import { JudgeDates, NoPricesYet, ShopLines } from '../components/shops'
 import { TargetLines } from '../components/ShopTargets'
 import { TrackSomething } from '../components/TellMeDialog'
+import { GLANCE, Glance, LookAtThese } from '../components/Today'
 import { UnknownLink } from '../components/UnknownLink'
 import { ActionError, Button, ButtonLink, EmptyState, linkClass, Loaded, Notice, Page, RowList, Section, Skeleton } from '../components/ui'
 import { useI18n } from '../i18n'
+import { today } from '../lib/format'
 import { priceFilters } from '../lib/priceFilters'
 import { ALL_PRICES, ideasQuery, kindPath, newYearKey, partKey, PRICES } from '../lib/shops'
 import { useFilterParams } from '../lib/useParams'
 
-/** The first question of every customer, and then what is worth knowing today. The customer chooses the order. */
+/** The block of Data health loads with its page: the health tables and site answers stay out of the first load (docs/PLAN_0.12.md, section 7.5). */
+const DataToday = lazy(async () => ({ default: (await import('../components/DataHealth')).DataToday }))
+
+/**
+ * "Today": the first question of every customer, then four tiles that answer "what should I look at today", then the blocks he chose, in his order
+ * (docs/PLAN_0.12.md, section 5.2). The tiles and "Look at these" have small answers of their own and never wait for the slow answer of the blocks.
+ */
 export function HomePage() {
-  const { t } = useI18n()
+  const { t, f } = useI18n()
   const { search: address } = useLocation()
   const { get } = useFilterParams()
+  const settings = useShopSettings().data
+  const [changing, setChanging] = useState(false)
   const q = get('q').trim()
   // Until 0.6 this was the page of the second-hand deals, and its filters are in bookmarks.
   if (!q && (get('budget') || get('city') || get('size'))) return <Navigate replace to={`/second-hand${address}`} />
+  const blocks = q.length <= 1
   return (
-    <Page title={t('home.title')}>
+    <Page
+      title={t('home.today')}
+      lead={t('home.todayLead', { day: f.weekDay(today()) })}
+      actions={
+        blocks &&
+        settings && (
+          <Button aria-expanded={changing} onClick={() => setChanging(!changing)}>
+            {t(changing ? 'home.changeDone' : 'home.change')}
+          </Button>
+        )
+      }
+    >
+      {blocks && changing && settings && <BlockEditor settings={settings} />}
       <Search q={q} />
-      {q.length <= 1 && <Blocks />}
+      {blocks && <Blocks />}
     </Page>
   )
 }
@@ -89,50 +110,72 @@ function Search({ q }: { q: string }) {
   )
 }
 
+/** Blocks of Home that show at most so many rows, each with "See all" (docs/PLAN_0.12.md, section 5.2). */
+const MOST_ROWS = 5
+
+const fewer = (block: ShopHomeBlockDto): ShopHomeBlockDto => ({
+  ...block,
+  rows: Math.min(block.rows, MOST_ROWS),
+  lines: block.lines.slice(0, MOST_ROWS),
+  targets: block.targets.slice(0, MOST_ROWS),
+  ideas: block.ideas.slice(0, MOST_ROWS),
+  flips: block.flips.slice(0, MOST_ROWS),
+})
+
+/** The tiles and "Look at these" ask answers of their own, quicker than /shops/home. */
+const isFast = (code: string) => code === GLANCE || code === 'brief'
+
+/**
+ * In the order of the settings. The tiles and "Look at these" have fast answers of their own; each other place shows its block of /shops/home, found by
+ * its code (and the value of a kind or a saved search), with a skeleton where the first of them stands until it answers. Found, not counted: the server
+ * leaves out blocks with nothing to show, sends "brief" as an empty block, and gives "ideas" the money of the niches as its value.
+ */
 function Blocks() {
   const { t } = useI18n()
   const home = useShopHome()
-  const settings = useShopSettings().data
+  const settings = useShopSettings()
   const hasPrices = useShops().data?.shops.some((s) => s.priceCount > 0)
-  const [changing, setChanging] = useState(false)
-  return (
-    <>
-      {settings && (
-        <div>
-          <Button aria-expanded={changing} onClick={() => setChanging(!changing)}>
-            {t(changing ? 'home.changeDone' : 'home.change')}
-          </Button>
-          {changing && (
-            <div className="mt-4">
-              <BlockEditor settings={settings} />
-            </div>
-          )}
-        </div>
-      )}
-      <Loaded query={home}>
-        {(data) => (
-          <div className="space-y-10">
-            <NoPricesYet reading={data.reading} />
-            {/* Above the parts: when the choice hides everything, there are none. */}
-            {data.filtered && hasPrices && (
-              <p className="flex flex-wrap items-baseline gap-x-4 text-sm text-muted">
-                {t('mine.onlyHere')} {seeAll(`${ALL_PRICES}&mine=0`, t('mine.all'))} {seeAll('/settings/shops', t('mine.change'))}
-              </p>
-            )}
-            {data.blocks.map((block) => (
-              <Block key={block.code + (block.value ?? '')} block={block} home={data} />
-            ))}
-            {data.reading.firstDay === null && <KindTiles />}
-            {!data.hintClosed && <Hint />}
-          </div>
+  if (!settings.data) return <Loaded query={settings}>{() => null}</Loaded>
+  const data = home.data
+  const shown = settings.data.blocks.filter((x) => x.shown)
+  const firstSlow = shown.findIndex((x) => !isFast(x.code))
+  /** Where the slow part begins: its notes, or its skeleton or error. */
+  const slowStart = !data ? (
+    <Loaded query={home}>{() => null}</Loaded>
+  ) : (
+      <>
+        <NoPricesYet reading={data.reading} />
+        {/* Above the parts: when the choice hides everything, there are none. */}
+        {data.filtered && hasPrices && (
+          <p className="flex flex-wrap items-baseline gap-x-4 text-sm text-muted">
+            {t('mine.onlyHere')} {seeAll(`${ALL_PRICES}&mine=0`, t('mine.all'))} {seeAll('/settings/shops', t('mine.change'))}
+          </p>
         )}
-      </Loaded>
-    </>
+      </>
+    )
+  return (
+    <div className="space-y-10">
+      {shown.map((x, i) => {
+        const key = x.code + (x.value ?? '')
+        if (x.code === GLANCE) return <Glance key={key} />
+        if (x.code === 'brief') return <LookAtThese key={key} />
+        const block = data?.blocks.find((b) => b.code === x.code && (!x.value || b.value === x.value))
+        return (
+          <Fragment key={key}>
+            {i === firstSlow && slowStart}
+            {block && <Block block={fewer(block)} home={data!} />}
+          </Fragment>
+        )
+      })}
+      {firstSlow === -1 && slowStart}
+      {data && data.reading.firstDay === null && <KindTiles />}
+      {data && !data.hintClosed && <Hint />}
+    </div>
   )
 }
 
 const seeAll = (to: string, text: string) => (
-  <Link to={to} className={`text-sm ${linkClass}`}>
+  <Link to={to} className={`inline-flex min-h-6 items-center text-sm ${linkClass}`}>
     {text}
   </Link>
 )
@@ -188,10 +231,12 @@ function Block({ block, home }: { block: ShopHomeBlockDto; home: ShopHomeDto }) 
       )
     case 'secondHand':
       return <SecondHand rows={block.rows} />
-    case 'brief':
-      return <BriefBlock />
     case 'dataToday':
-      return <DataToday home />
+      return (
+        <Suspense fallback={<Skeleton />}>
+          <DataToday home />
+        </Suspense>
+      )
     case 'ideas': {
       const resell = block.value ? `/resell?money=${block.value}` : '/resell'
       return (
@@ -219,7 +264,7 @@ function Block({ block, home }: { block: ShopHomeBlockDto; home: ShopHomeDto }) 
     }
     case 'toSell':
       return (
-        <Section title={t('home.toSell')} actions={seeAll('/flips', t('resell.plans'))}>
+        <Section title={t('home.toSell')} actions={seeAll('/resell/purchases', t('resell.plans'))}>
           {block.flips.length > 0 ? <ToSellLines flips={block.flips} /> : <p className="text-muted">{t('home.nothingToSell')}</p>}
         </Section>
       )
@@ -323,7 +368,7 @@ function ToSellLines({ flips }: { flips: FlipDto[] }) {
         <li key={x.id} className="grid gap-x-5 px-4 py-3 sm:grid-cols-[minmax(0,1fr)_auto] sm:items-baseline sm:px-5">
           <div className="min-w-0">
             <h3 className="font-medium break-words">
-              <Link to={`/flips#flip-${x.id}`} className="hover:text-link">
+              <Link to={`/resell/purchases#flip-${x.id}`} className="inline-flex min-h-6 items-center hover:text-link">
                 {x.title}
               </Link>
             </h3>
@@ -352,20 +397,6 @@ function SecondHand({ rows }: { rows: number }) {
   )
 }
 
-/** The first line of each part of the money brief, of the day or of the week as chosen in Settings, Alerts. */
-function BriefBlock() {
-  const { t } = useI18n()
-  const settings = useShopSettings().data
-  const brief = useBrief(settings?.brief === 'week' ? 'week' : 'day')
-  return (
-    <Section title={t('home.brief')} actions={seeAll('/brief', t('brief.open'))}>
-      <Loaded query={brief} rows={2}>
-        {(data) => <Brief brief={data} short />}
-      </Loaded>
-    </Section>
-  )
-}
-
 /** One line that leads to the settings. Closed once, it never comes back. */
 function Hint() {
   const { t } = useI18n()
@@ -374,7 +405,7 @@ function Hint() {
     <Notice>
       {t('home.hint')}{' '}
       <span className="inline-flex flex-wrap gap-x-4">
-        <Link to="/settings/shops" className={linkClass}>
+        <Link to="/settings/shops" className={`inline-flex min-h-6 items-center ${linkClass}`}>
           {t('want.title')}
         </Link>
         <button type="button" className={linkClass} disabled={save.isPending} onClick={() => save.mutate(() => ({ hintClosed: true }))}>

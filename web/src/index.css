@@ -28,9 +28,48 @@
   --color-series4: light-dark(#8a3ffc, #a974ff);
   --color-series5: light-dark(#b5306f, #e0609a);
 
+  /* Price direction: down is blue, up is orange, never good or bad. Checked as a pair with the dataviz validator, light and dark. */
+  --color-down: light-dark(#0071e3, #2997ff);
+  --color-up: light-dark(#c2570c, #e07a2f);
+  /* No change, or the rest of a split bar. Below 3:1 on a card, so a flat mark always has its words beside it. */
+  --color-flat: light-dark(#c7c7cc, #48484a);
+  /* One blue ramp for amounts. Dark mode turns it round: little is dark, near the card. */
+  --color-heat1: light-dark(#84b9f3, #1757ac);
+  --color-heat2: light-dark(#519ced, #2370cd);
+  --color-heat3: light-dark(#257de0, #338ced);
+  --color-heat4: light-dark(#1b64be, #6aabf1);
+  --color-heat5: light-dark(#0e3d7e, #b6d5f8);
+  /* An icon on a heat cell, at least 3:1 on its step. Ink alone vanishes at the far end of the ramp. */
+  --color-on-heat1: light-dark(#1d1d1f, #f5f5f7);
+  --color-on-heat2: light-dark(#1d1d1f, #f5f5f7);
+  --color-on-heat3: light-dark(#1d1d1f, #1c1c1e);
+  --color-on-heat4: light-dark(#ffffff, #1c1c1e);
+  --color-on-heat5: light-dark(#ffffff, #1c1c1e);
+
   --color-good: light-dark(#1b7a3a, #3ddc68);
   --color-warn: light-dark(#8f5400, #ffb84d);
   --color-bad: light-dark(#c3232b, #ff7a73);
+
+  /* Named sizes of DESIGN.md. Tailwind's own (text-sm, text-xl, text-2xl) stay as they are. */
+  --text-figure: 2.5rem;
+  --text-figure--line-height: 1;
+  --text-title: 1.75rem;
+  --text-title--line-height: 1.25;
+  --text-title-lg: 2.125rem;
+  --text-title-lg--line-height: 1.25;
+  --text-stat: 1.5rem;
+  --text-stat--line-height: 1.25;
+  --text-body: 15px;
+  --text-body--line-height: 1.5;
+  --text-caption: 13px;
+  --text-caption--line-height: 1.35;
+  --text-tab: 11px;
+  --text-tab--line-height: 1.2;
+  --text-tab-narrow: 10px;
+  --text-tab-narrow--line-height: 1.2;
+
+  /* The chosen item inside a segmented control or a tab bar. */
+  --radius-tab: 10px;
 
   /* Shadows do not show on black. There a thin line says where a card ends. */
   --shadow-card: 0 0 0 1px light-dark(transparent, rgb(255 255 255 / 0.1)), 0 1px 2px light-dark(rgb(0 0 0 / 0.05), transparent), 0 10px 30px -12px light-dark(rgb(0 0 0 / 0.1), transparent);
@@ -53,7 +92,7 @@
     }
   }
   body {
-    @apply bg-canvas text-ink text-[15px] leading-normal antialiased;
+    @apply bg-canvas text-ink text-body antialiased;
   }
   h1,
   h2,

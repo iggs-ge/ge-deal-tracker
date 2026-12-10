@@ -1,12 +1,17 @@
 // "Spend my budget" of the made-up shops: the rule of BudgetMix.cs again, short, for `npm run dev:mock` and the tests.
 import type {
   BudgetDto,
+  BudgetLateDto,
+  BudgetDearDto,
   BudgetLimit,
   BudgetLineDto,
   BudgetMoreDto,
   BudgetPickDto,
   BudgetPlansInputDto,
+  BudgetUsaDto,
+  BudgetUsaLineDto,
   FlipInputDto,
+  ImportIdeasDto,
   NicheChoices,
   NicheRisk,
   ResellIdeaDto,
@@ -38,6 +43,8 @@ interface Deps {
   smallestGel: () => number
   isLarge: (kind: string) => boolean
   kindsBelow: (code: string) => string[]
+  /** Ideas from the USA with this risk. Null: the USA is off. */
+  usa?: (risk: NicheRisk) => ImportIdeasDto | null
 }
 
 interface Pick {
@@ -151,6 +158,32 @@ export function createBudget(deps: Deps) {
     }
     const since = deps.historySince()
     const sellBy = dayIn(c.days)
+    // "Include the USA" (docs/PLAN_0.11.md, section 8.2), short: after the Georgian lines, one parcel of one piece each, placed only when it arrives at
+    // least 7 days before the day to sell by and the money left takes it.
+    const found = deps.usa?.(c.risk) ?? null
+    let usa: BudgetUsaDto | null = null
+    const sums = { tiedUp: mix.tiedUp, leftOver: mix.leftOver, notPlaced: mix.notPlaced }
+    const why = [...mix.why]
+    if (found?.marketOn) {
+      const latest = dayIn(c.days - 7)
+      const usaLines: BudgetUsaLineDto[] = []
+      const late: BudgetLateDto[] = []
+      const tooDear: BudgetDearDto[] = []
+      if (c.includeUsa)
+        for (const x of found.ideas.filter((i) => !without.includes(i.limit.productId)).toSorted((a, b) => b.ratio - a.ratio)) {
+          const tiedUp = x.landed.totalGel!
+          if (x.arrives.to > latest) late.push({ productId: x.limit.productId, name: x.limit.name, arrives: x.arrives.to, latest })
+          else if (tiedUp > c.money) tooDear.push({ productId: x.limit.productId, name: x.limit.name, onePiece: tiedUp, money: c.money })
+          else if (tiedUp <= sums.notPlaced) {
+            usaLines.push({ idea: x, pieces: 1, parcel: x.landed, tiedUp, sell: x.sellFor, sellLessPct: x.sellLessPct, breakEven: x.breakEven, leftOver: x.leftOver, ratio: x.ratio, sellBy, costsGel: x.costsGel, sellingFeePct: x.sellingFeePct })
+            sums.tiedUp = round(sums.tiedUp + tiedUp)
+            sums.leftOver = round(sums.leftOver + x.leftOver)
+            sums.notPlaced = round(sums.notPlaced - tiedUp)
+          }
+        }
+      if (late.length > 0) why.push({ code: 'arrivesLate', count: late.length, from: Math.min(...found.ideas.filter((x) => late.some((l) => l.productId === x.limit.productId)).map((x) => x.landed.totalGel!)) })
+      usa = { included: c.includeUsa, lines: usaLines, late, tooDear, compared: found.compared, paired: found.paired, rateDay: found.rateDay }
+    }
     const lines: BudgetLineDto[] = mix.picks.map((p) => {
       // BudgetMix.Doubts: where a buyer can buy it too, then used ones below the selling price, then a gap of more than 40%.
       const against = [...p.idea.against]
@@ -173,28 +206,33 @@ export function createBudget(deps: Deps) {
     })
     const ideas = deps.ideas()
     return {
-      lines, tiedUp: mix.tiedUp, leftOver: mix.leftOver, notPlaced: mix.notPlaced, notPlacedWhy: mix.why, more, next, compared: ideas.length > 0 ? 412 : 0, ofGoods: ideas.length > 0 ? 9_870 : 0,
+      lines, tiedUp: sums.tiedUp, leftOver: sums.leftOver, notPlaced: sums.notPlaced, notPlacedWhy: why, more, next, compared: ideas.length > 0 ? 412 : 0, ofGoods: ideas.length > 0 ? 9_870 : 0,
       costsSet: deps.saved('general', 1, 1).set || deps.saved('electronics', 1, 1).set, historySince: since, earlyFrom: ahead(since), choices: c, boards: [],
-      without: [...new Set(without)].toSorted((a, b) => a - b), negotiationPct: NEGOTIATION, anyIdea: all.some((x) => one(x, 'open') !== null),
+      without: [...new Set(without)].toSorted((a, b) => a - b), negotiationPct: NEGOTIATION, anyIdea: all.some((x) => one(x, 'open') !== null), usa,
     }
   }
 
   const same = (a: BudgetPickDto[], b: BudgetPickDto[]) => {
-    const key = (x: BudgetPickDto) => `${x.itemId}/${x.pieces}/${x.price}/${x.sell}`
+    const key = (x: BudgetPickDto) => `${x.itemId}/${x.offerId ?? ''}/${x.pieces}/${x.price}/${x.sell}`
     return a.length === b.length && a.map(key).toSorted().join() === b.map(key).toSorted().join()
   }
 
   function save(input: BudgetPlansInputDto): MockResponse {
     if (input.lines.length === 0) return { status: 400, body: { title: 'One or more validation errors occurred.', status: 400, errors: { lines: ['There is nothing to save.'] } } }
     const now = get(input.choices, input.without ?? [])
-    if (!same(now.lines.map((l) => ({ itemId: l.idea.line.price.itemId, pieces: l.pieces, price: l.idea.line.price.price, sell: l.sell })), input.lines)) return { status: 409, body: now }
+    const usaLines = now.usa?.lines ?? []
+    const picks = [
+      ...now.lines.map((l) => ({ itemId: l.idea.line.price.itemId, offerId: null, pieces: l.pieces, price: l.idea.line.price.price, sell: l.sell })),
+      ...usaLines.map((l) => ({ itemId: 0, offerId: l.idea.offer.id, pieces: l.pieces, price: l.idea.landed.totalGel!, sell: l.sell })),
+    ]
+    if (!same(picks, input.lines)) return { status: 409, body: now }
     const day = dayIn(0)
     // A line that is already a plan of a mix of today, with the same pieces and price, is not saved again.
     const plans = deps.plans().filter((x) => x.mix.startsWith(day + '/'))
     const plannedAs = (l: BudgetLineDto) => plans.find((x) => x.productId === l.idea.line.productId && x.pieces === l.pieces && x.buyPriceGel === round(l.pieces * l.idea.line.price.price))
     const fresh = now.lines.filter((l) => !plannedAs(l))
     const already = now.lines.length - fresh.length
-    if (fresh.length === 0) return { status: 200, body: { mix: plannedAs(now.lines[0])!.mix, flipIds: [], already } }
+    if (fresh.length === 0 && usaLines.length === 0) return { status: 200, body: { mix: plannedAs(now.lines[0])!.mix, flipIds: [], already } }
     const number = Math.max(0, ...deps.mixes().filter((m) => m.startsWith(day + '/')).map((m) => Number(m.slice(day.length + 1)))) + 1
     const mix = `${day}/${number}`
     const flipIds = fresh.map((l) =>
@@ -204,7 +242,16 @@ export function createBudget(deps: Deps) {
         pieces: l.pieces, planned: true, hopedPriceGel: l.sell, sellBy: l.sellBy, sellingFeePct: l.sellingFeePct, evidence: { ...l.idea.evidence[0], mix, exit: 'shop' }, track: true,
       }),
     )
-    return { status: 201, body: { mix, flipIds, already } }
+    // A line from the USA keeps the owner's numbers: the Georgian product and the landed parcel as the buying price; never the link.
+    const usaIds = usaLines.map((l) =>
+      deps.addFlip({
+        listingId: null, title: l.idea.limit.name, category: l.idea.category, buyPriceGel: l.tiedUp, boughtAt: dayIn(0), boughtWhere: `${l.idea.offer.sourceName}, USA (landed in Tbilisi)`,
+        actualCosts: [], sellPriceGel: null, soldAt: null, soldWhere: null, notes: null, shopProductId: l.idea.limit.productId, pieces: l.pieces, planned: true, hopedPriceGel: l.sell,
+        sellBy: l.sellBy, sellingFeePct: l.sellingFeePct, track: false,
+        evidence: { code: 'otherShop', amountGel: l.idea.limit.price.price, source: l.idea.limit.price.shopName, day: l.idea.limit.price.seenOn, until: null, mix, exit: 'shop' },
+      }),
+    )
+    return { status: 201, body: { mix, flipIds: [...flipIds, ...usaIds], already } }
   }
 
   function handle(method: string, url: string, query: URLSearchParams, body: unknown): MockResponse | null {

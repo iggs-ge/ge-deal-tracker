@@ -10,7 +10,7 @@ import { Freshness, needsMorePages, SaveMore, useDomain } from '../components/do
 import { Evidence } from '../components/Evidence'
 import { FilterField, hasReversed } from '../components/FilterField'
 import { Nothing } from '../components/Nothing'
-import { BackLink, Button, ButtonLink, Card, EmptyState, linkClass, Loaded, Notice, Page, Section, Skeleton } from '../components/ui'
+import { BackLink, Button, ButtonLink, Card, chipClass, EmptyState, linkClass, Loaded, Notice, Page, Section, Skeleton } from '../components/ui'
 import { NewInShops } from '../components/ShopKinds'
 import { WatchDialog } from '../components/WatchDialog'
 import { useI18n } from '../i18n'
@@ -99,7 +99,7 @@ function Product({ node, category, filterText, onFilters }: { node: CategoryNode
           {children.length > 0 && (
             <nav aria-label={t('tree.inside')} className="flex flex-wrap gap-2">
               {children.map((child) => (
-                <Link key={child.code} to={nodePath(child, Object.fromEntries(Object.entries(query.filters).filter(([key]) => key === 'price' || key === 'city')))} className="rounded-full bg-surface px-3.5 py-1.5 text-sm font-medium shadow-card hover:bg-well">
+                <Link key={child.code} to={nodePath(child, Object.fromEntries(Object.entries(query.filters).filter(([key]) => key === 'price' || key === 'city')))} className={`${chipClass} bg-surface shadow-card hover:bg-well`}>
                   {child.label}
                 </Link>
               ))}

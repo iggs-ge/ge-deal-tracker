@@ -1,3 +1,4 @@
+using GeDeals.Core.Abroad;
 using GeDeals.Core.Catalog;
 using GeDeals.Core.Entities;
 using GeDeals.Core.Model;
@@ -49,7 +50,7 @@ public static class DatabaseSeeder
             NewShopSource(SourceCodes.Alta, "alta.ge", "https://alta.ge", dailyPages: 30),
             NewShopSource(SourceCodes.Babyhouse, "babyhouse.ge", "https://babyhouse.ge", dailyPages: 25),
             NewShopSource(SourceCodes.Breezy, "breezy.ge", "https://breezy.ge", dailyPages: 15),
-        }.Where(s => !known.Contains(s.Code)).ToList();
+        }.Concat(AbroadCatalog.Sources.Select(NewAbroadSource)).Where(s => !known.Contains(s.Code)).ToList();
         db.Sources.AddRange(added);
         await AddNewSitesAsync(db, [.. added.Select(s => s.Code)], ct);
         var shops = await db.Shops.Select(s => s.Code).ToListAsync(ct);
@@ -190,6 +191,14 @@ public static class DatabaseSeeder
         };
 
     private static Source NewShopSource(string code, string name, string url, int dailyPages) => NewSource(code, name, url, 2, dailyPages, seconds: 5);
+
+    /// <summary>Off and without an answer about its rules: it says "Read its rules" and "Needs your key" first (docs/PLAN_0.11.md, section 4.2).</summary>
+    private static Source NewAbroadSource(AbroadSourceInfo info)
+    {
+        var source = NewSource(info.Code, info.Name, info.BaseUrl, 1, info.DailyLimit, info.PauseSeconds);
+        (source.Market, source.Enabled, source.TermsUrl) = (info.Market, false, info.TermsUrl);
+        return source;
+    }
 
     private static void AddStarterData(AppDbContext db, DateTimeOffset now)
     {

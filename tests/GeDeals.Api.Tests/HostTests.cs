@@ -51,7 +51,7 @@ public class HostTests(ApiFactory factory) : IClassFixture<ApiFactory>
         using var scope = factory.Services.CreateScope();
         var db = scope.ServiceProvider.GetRequiredService<AppDbContext>();
         Assert.Equal(factory.Database.Name, db.Database.GetDbConnection().Database);
-        Assert.Equal(23 + ShopSites.All.Count, await db.Sources.CountAsync());
+        Assert.Equal(23 + ShopSites.All.Count + GeDeals.Core.Abroad.AbroadCatalog.Sources.Count, await db.Sources.CountAsync());
     }
 
     [Theory]

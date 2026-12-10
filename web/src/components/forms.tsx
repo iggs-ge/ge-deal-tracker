@@ -57,40 +57,56 @@ export function TextField({
   placeholder,
   max,
   min,
+  secret = false,
   ...field
 }: FieldProps & {
   value: string
   onChange: (value: string) => void
   required?: boolean
-  type?: 'text' | 'date' | 'search'
+  type?: 'text' | 'date' | 'search' | 'password'
+  /** A key: no browser or password manager is asked to remember it (it is kept only in the secrets file). */
+  secret?: boolean
   placeholder?: string
   min?: string
   max?: string
 }) {
-  const { t } = useI18n()
+  const { t, f } = useI18n()
   const id = useId()
   const { ref, shown, ...events } = useValidity(required && !value.trim() ? t('form.required') : '')
   const error = field.error || shown
+  // The browser writes a day in the order of its own language, "12/08/2026" can be either; the written day next to it never misleads (DESIGN.md, Inputs).
+  const written = type === 'date' && /^\d{4}-\d{2}-\d{2}$/.test(value) ? f.day(value) : null
+  const input = (describedBy: string | undefined) => (
+    <input
+      ref={ref}
+      id={id}
+      type={type}
+      value={value}
+      onChange={(e) => onChange(e.target.value)}
+      placeholder={placeholder}
+      maxLength={type === 'date' ? undefined : 200}
+      min={min}
+      max={max}
+      aria-required={required || undefined}
+      aria-invalid={Boolean(error) || undefined}
+      aria-describedby={describedBy}
+      className={type === 'date' ? `${inputClass} max-w-48` : inputClass}
+      {...(secret && { autoComplete: 'off', 'data-1p-ignore': '', 'data-lpignore': 'true', 'data-form-type': 'other' })}
+      {...events}
+    />
+  )
   return (
     <FieldShell id={id} {...field} error={error}>
-      {(describedBy) => (
-        <input
-          ref={ref}
-          id={id}
-          type={type}
-          value={value}
-          onChange={(e) => onChange(e.target.value)}
-          placeholder={placeholder}
-          maxLength={type === 'date' ? undefined : 200}
-          min={min}
-          max={max}
-          aria-required={required || undefined}
-          aria-invalid={Boolean(error) || undefined}
-          aria-describedby={describedBy}
-          className={inputClass}
-          {...events}
-        />
-      )}
+      {(describedBy) =>
+        type === 'date' ? (
+          <span className="flex flex-wrap items-center gap-x-3 gap-y-1">
+            {input(describedBy)}
+            {written && <span className="text-sm whitespace-nowrap text-muted">{written}</span>}
+          </span>
+        ) : (
+          input(describedBy)
+        )
+      }
     </FieldShell>
   )
 }
@@ -231,7 +247,7 @@ export function Segmented<T extends string>({
       {options.map((o) => (
         <label
           key={o.value}
-          className="relative rounded-[10px] px-3 py-1.5 text-sm font-medium text-ink/80 transition-colors hover:text-ink has-checked:bg-raised has-checked:text-ink has-checked:shadow-sm has-focus-visible:outline-3 has-focus-visible:-outline-offset-3 has-focus-visible:outline-series"
+          className="relative rounded-tab px-3 py-1.5 text-sm font-medium text-ink/80 transition-colors hover:text-ink has-checked:bg-raised has-checked:font-semibold has-checked:text-ink has-checked:shadow-sm has-focus-visible:outline-3 has-focus-visible:-outline-offset-3 has-focus-visible:outline-series"
         >
           <input
             type="radio"
@@ -254,12 +270,15 @@ export function Switch({
   label,
   showLabel = false,
   disabled,
+  describedBy,
 }: {
   checked: boolean
   onChange: (checked: boolean) => void
   label: string
   showLabel?: boolean
   disabled?: boolean
+  /** The id of a text that says why it cannot be switched. */
+  describedBy?: string
 }) {
   return (
     <button
@@ -267,6 +286,7 @@ export function Switch({
       role="switch"
       aria-checked={checked}
       aria-label={label}
+      aria-describedby={describedBy}
       disabled={disabled}
       onClick={() => onChange(!checked)}
       className="inline-flex items-center gap-2.5 rounded-full text-left text-sm disabled:opacity-50"
@@ -331,6 +351,7 @@ export function MultiPicker({
   empty,
   all = false,
   examples = false,
+  own,
 }: {
   label: string
   values: string[]
@@ -348,6 +369,8 @@ export function MultiPicker({
   all?: boolean
   /** The options only help with typing. Another value is as good, so nothing is said about it. */
   examples?: boolean
+  /** A value typed by hand is taken, also when the list has none like it; the note says what that means ("the answer is weaker"). */
+  own?: string
 }) {
   const { t } = useI18n()
   const id = useId()
@@ -359,7 +382,11 @@ export function MultiPicker({
   const fits = query ? free.filter((o) => found(`${o.label} ${o.value}`, query) || onlyKnown?.alsoFits?.includes(o.value)) : free
   const exactly = (o: Choice<string>) => normalize(o.label) === normalize(query) || normalize(o.value) === normalize(query)
   const begins = (o: Choice<string>) => normalize(o.label).startsWith(normalize(query))
-  const matches = query ? fits.toSorted((a, b) => Number(exactly(b)) - Number(exactly(a)) || Number(begins(b)) - Number(begins(a))) : fits
+  // The main word of an English name is its last one: "phon" puts Mobile phones before Phone cases, "lap" Laptops before Laptop bags.
+  const mainWord = (o: Choice<string>) => normalize(o.label).split(' ').at(-1)!.startsWith(normalize(query))
+  const matches = query
+    ? fits.toSorted((a, b) => Number(exactly(b)) - Number(exactly(a)) || Number(mainWord(b)) - Number(mainWord(a)) || Number(begins(b)) - Number(begins(a)))
+    : fits
   const unknown = options.length > 0 && !examples ? values.filter((v) => !options.some((o) => normalize(o.value) === normalize(v))) : []
   const shown = all ? matches : matches.slice(0, MAX_SUGGESTIONS)
   const labelOf = (value: string) => options.find((o) => o.value === value)?.label ?? romanize(value)
@@ -382,13 +409,13 @@ export function MultiPicker({
     if (!query) return
     const known = options.find(exactly)
     // Without any known values there is nothing to choose from, so the text itself is the value.
-    if (known || options.length === 0 || examples) add(known?.value ?? query)
+    if (known || options.length === 0 || examples || own) add(known?.value ?? query)
   }
 
   const note =
     missing ||
-    (query && options.length > 0 && !options.some(exactly) ? examples ? t('form.enterValue', { value: query }) : matches.length > 0 ? t('form.chooseFromList') : (onlyKnown?.note ?? t('form.enterAnyway')) : '') ||
-    (unknown.length > 0 ? t('form.unknownValue', { value: unknown.map(labelOf).join(', ') }) : '') ||
+    (query && options.length > 0 && !options.some(exactly) ? examples ? t('form.enterValue', { value: query }) : matches.length > 0 ? t('form.chooseFromList') : (own ?? onlyKnown?.note ?? t('form.enterAnyway')) : '') ||
+    (unknown.length > 0 ? (own ?? t('form.unknownValue', { value: unknown.map(labelOf).join(', ') })) : '') ||
     hint
 
   return (
@@ -410,8 +437,9 @@ export function MultiPicker({
         more={matches.length > shown.length ? t('form.typeToNarrow', { n: matches.length - shown.length }) : undefined}
         onEnter={() => {
           // Enter takes only what begins with the words: "mil" is no pipe (მილი), whatever the search finds. Anything else leaves the list open.
+          // With own values Enter keeps what is typed, as Tab does: "iPhone 14" is not "iPhone 14 Pro".
           const best = examples ? shown.find(exactly) : shown.find((o) => exactly(o) || begins(o) || normalize(o.value).startsWith(normalize(query)))
-          if (query && (best || examples || matches.length === 0)) add(best?.value ?? query)
+          if (query && (best || examples || own || matches.length === 0)) add(own ? (shown.find(exactly)?.value ?? query) : (best?.value ?? query))
           return query !== ''
         }}
         onLeave={leave}

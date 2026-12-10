@@ -113,7 +113,8 @@ public class ShopTrackTests(TestDatabase database) : ShopTest(database)
         await ReadOnAsync(8, Jacket(140));
         var target = await TargetAsync();
         // The 200 of before it began is in it too: tracking a product begins with all that we know of it. What changed since the start is said apart.
-        Assert.Equal([new(Dec4, 200), new(Dec4.AddDays(2), 150), new(Dec4.AddDays(5), 170), new(Dec4.AddDays(6), 140), new(Dec4.AddDays(8), 140)], target.Points);
+        // Nobody looked on days 1 and 4: the line ends before them and begins again after them (docs/PLAN_0.12.md, section 4.2).
+        Assert.Equal([new(Dec4, 200), new(Dec4.AddDays(2), 150, AfterGap: true), new(Dec4.AddDays(3), 150), new(Dec4.AddDays(5), 170, AfterGap: true), new(Dec4.AddDays(6), 140), new(Dec4.AddDays(8), 140)], target.Points);
         Assert.Equal((150m, 140m, Dec4.AddDays(6), 200m, Dec4, 6), (target.StartPrice, target.Lowest, target.LowestOn, target.Highest, target.HighestOn, target.DaysSeen));
         Assert.Equal(Dec4.AddDays(2), TbilisiTime.DayOf(target.CreatedAt));
         Assert.Equal((TrackState.ReadToday, Dec4.AddDays(13)), (target.State, target.NextOn));
@@ -126,7 +127,7 @@ public class ShopTrackTests(TestDatabase database) : ShopTest(database)
         await TrackAsync();
         await ReadOnAsync(1, Jacket(90) with { PriceFrom = true });
         await ReadOnAsync(2, Jacket(190));
-        Assert.Equal([new(Dec4, 200), new(Dec4.AddDays(2), 190)], (await TargetAsync()).Points);
+        Assert.Equal([new(Dec4, 200), new(Dec4.AddDays(2), 190, AfterGap: true)], (await TargetAsync()).Points);
     }
 
     [Fact]
@@ -195,6 +196,19 @@ public class ShopTrackTests(TestDatabase database) : ShopTest(database)
         GoTo(Dec4.AddDays(15));
         await EvaluateTargetsAsync();
         Assert.Equal(2, (await AlertsAsync()).Count); // this look is asked for again
+    }
+
+    [Fact]
+    public async Task A_product_has_one_name_in_my_list_and_in_its_message()
+    {
+        ShopDraft Coat(decimal price) => Jacket(price) with { MakerCode = "849-A" };
+        await ReadAsync("dressup", Coat(100));
+        await TrackAsync();
+        await ReadOnAsync(5, Coat(90));
+        var name = (await TargetAsync()).Name;
+        // As in search and on the product page (docs/PLAN_0.12.md, section 6, finding 7). "849-A" is the shop's article code, no model: the Latin title stays.
+        Assert.Equal("Puma Jacket 849", name);
+        Assert.Contains(name, (await AlertsAsync())[^1].Text);
     }
 
     [Fact]

@@ -16,6 +16,7 @@ export const isFor = (x: NicheSign, choices: SignChoices) => (choices.risk === '
 export const SIGN: Record<NicheSign['code'], Key> = {
   otherShops: 'niche.sign.otherShops', fewSellers: 'niche.sign.fewSellers', soldOut: 'niche.sign.soldOut', stockFalls: 'niche.sign.stockFalls',
   adsGo: 'niche.sign.adsGo', usedKeeps: 'niche.sign.usedKeeps', season: 'niche.sign.season', lowestRises: 'niche.sign.lowestRises',
+  fromUsa: 'niche.sign.fromUsa',
 }
 
 /** One sentence for each sign, with its numbers. Never "sells well", never "will". */

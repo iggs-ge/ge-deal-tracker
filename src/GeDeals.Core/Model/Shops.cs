@@ -57,9 +57,17 @@ public sealed record ShopItemSize(string Name, bool? InStock);
 public sealed record ShopSettings
 {
     public const int DefaultGoodPricePct = 10;
-    /// <summary>In the order of a new customer. Those that are not in <see cref="FirstBlocks"/> are hidden until somebody wants them.</summary>
-    public static readonly string[] AllBlocks = ["myList", "newYear", "ideas", "worthALook", "endsSoon", "secondHand", "toSell", "cheaper", "brief", "dataToday"];
-    public static readonly string[] FirstBlocks = AllBlocks[..6];
+    /// <summary>
+    /// In the order of a new customer. Those that are not in <see cref="FirstBlocks"/> are hidden until somebody wants them. "glance" is the four tiles of
+    /// Home, and "brief" shows "Look at these" since version 0.12 (docs/PLAN_0.12.md, section 5.2).
+    /// </summary>
+    public static readonly string[] AllBlocks = [Glance, "brief", "myList", "newYear", "ideas", "worthALook", "endsSoon", "secondHand", "toSell", "cheaper", "dataToday"];
+    public static readonly string[] FirstBlocks = AllBlocks[..8];
+    public const string Glance = "glance";
+
+    /// <summary>The blocks of a new customer of version 0.11. Who still has them never chose, and gets those of now.</summary>
+    private static readonly ShopBlock[] Blocks011 =
+        [.. new[] { "myList", "newYear", "ideas", "worthALook", "endsSoon", "secondHand", "toSell", "cheaper", "brief", "dataToday" }.Select((b, i) => new ShopBlock(b, i < 6))];
     /// <summary>Each needs a value, so they can stand there several times: the name of a saved search, or the code of a kind.</summary>
     public static readonly string[] BlocksWithValue = ["search", "kind"];
     public const int MostSearches = 30;
@@ -74,8 +82,8 @@ public sealed record ShopSettings
     public ShopOwnSizes[] Sizes { get; init; } = [];
     /// <summary>So much below its usual price, or below the middle of other shops, is a good price.</summary>
     public int GoodPricePct { get; init; } = DefaultGoodPricePct;
-    /// <summary>The home page, in this order.</summary>
-    public ShopBlock[] Blocks { get; init; } = [.. AllBlocks.Select(b => new ShopBlock(b, FirstBlocks.Contains(b)))];
+    /// <summary>The home page, in this order. 3 rows a block keep Home short; 5 is a choice (docs/PLAN_0.12.md, section 5.2).</summary>
+    public ShopBlock[] Blocks { get; init; } = [.. AllBlocks.Select(b => new ShopBlock(b, FirstBlocks.Contains(b), 3))];
     /// <summary>The line on the home page that leads to these settings was closed.</summary>
     public bool HintClosed { get; init; }
     public ShopSavedSearch[] SavedSearches { get; init; } = [];
@@ -102,15 +110,18 @@ public sealed record ShopSettings
     public bool IsLarge(decimal price, decimal reference) => reference - price >= SmallestDifferenceGel && reference - price >= GoodPricePct / 100m * reference;
 
     /// <summary>
-    /// A later version can bring new blocks: they come at the end and are hidden, unless the customer never changed the blocks of version 0.7. One that is
-    /// gone is dropped, and one without what it shows.
+    /// A later version can bring new blocks: they come at the end and are hidden, unless the customer never changed the blocks of version 0.7 or 0.11. One
+    /// that is gone is dropped, and one without what it shows. The tiles are the exception: they come first and shown, as the start of Home ("At a glance",
+    /// on by default); once there, the customer's switch stays.
     /// </summary>
     public ShopSettings WithAllBlocks()
     {
         string[] old = ["myList", "newYear", "worthALook", "endsSoon", "secondHand"];
-        if (Blocks.SequenceEqual(old.Select(c => new ShopBlock(c, true))))
+        if (Blocks.SequenceEqual(old.Select(c => new ShopBlock(c, true))) || Blocks.SequenceEqual(Blocks011))
             return this with { Blocks = new ShopSettings().Blocks };
         var known = Blocks.Where(b => BlocksWithValue.Contains(b.Code) ? b.Value is not null : AllBlocks.Contains(b.Code)).DistinctBy(b => (b.Code, b.Value)).ToList();
+        if (!known.Exists(b => b.Code == Glance))
+            known.Insert(0, new ShopBlock(Glance, true));
         return this with { Blocks = [.. known, .. AllBlocks.Except(known.Select(b => b.Code)).Select(b => new ShopBlock(b, false))] };
     }
 }
@@ -158,6 +169,8 @@ public sealed record NicheChoices
     public int MostShopPct { get; init; } = 50;
     /// <summary>Code of the site where the customer sells: its costs count too. Null: not said.</summary>
     public string? SellAt { get; init; }
+    /// <summary>"Include the USA" (docs/PLAN_0.11.md, section 8.2): ideas from the USA join the budget while the USA is on. Off at first.</summary>
+    public bool IncludeUsa { get; init; }
 
     public static readonly int[] PiecesChoices = [1, 2, 3, 5], KindPctChoices = [25, 40, 60, 100], ShopPctChoices = [25, 50, 100];
 }

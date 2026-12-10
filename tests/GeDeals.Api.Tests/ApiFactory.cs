@@ -36,6 +36,11 @@ public class ApiFactory : WebApplicationFactory<Program>, IAsyncLifetime
     public bool WithShops { get; set; }
     public string PgDump { get; set; } = Backup.PgDump;
     public string Backups => Path.Combine(_folder, "backups");
+    /// <summary>The secrets file of the tests (docs/PLAN_0.11.md, section 4.6): never the real one.</summary>
+    public string SecretsFile => Path.Combine(_folder, "appsettings.Local.json");
+    public const string SecretsBefore = """{"ConnectionStrings":{"Default":"x"},"Telegram":{"BotToken":"t"}}""";
+    /// <summary>Every line that the app logged.</summary>
+    public System.Collections.Concurrent.ConcurrentQueue<string> Logs { get; } = new();
     public TestDatabase Database { get; } = new();
     internal JumpClock Clock { get; } = new(Start);
     internal FakeSites Sites { get; } = new();
@@ -49,6 +54,8 @@ public class ApiFactory : WebApplicationFactory<Program>, IAsyncLifetime
         Directory.CreateDirectory(Path.Combine(_folder, "web"));
         File.WriteAllText(Path.Combine(_folder, "web", "index.html"), "<!doctype html><title>test page</title>");
         File.WriteAllText(Path.Combine(_folder, "web", "app.js"), "// test script");
+        if (!File.Exists(SecretsFile))
+            File.WriteAllText(SecretsFile, SecretsBefore);
 
         builder.ConfigureAppConfiguration(config => config.AddInMemoryCollection(new Dictionary<string, string?>
         {
@@ -68,6 +75,8 @@ public class ApiFactory : WebApplicationFactory<Program>, IAsyncLifetime
             services.AddSingleton(new Backup(Backups, PgDump, Database.ConnectionString));
             services.AddSingleton<IDisks>(Disks);
             services.AddHttpClient(SiteClient.HttpClientName).ConfigurePrimaryHttpMessageHandler(() => Sites);
+            services.AddSingleton(provider => new KeyStore(SecretsFile, AppHost.IsCopy(provider.GetRequiredService<IConfiguration>())));
+            services.AddSingleton<Microsoft.Extensions.Logging.ILoggerProvider>(new ListLogger(Logs));
         });
     }
 
@@ -146,10 +155,25 @@ internal sealed class FakeSites : HttpMessageHandler
 
     public static string Fixture(string name) => File.ReadAllText(Path.Combine(AppContext.BaseDirectory, "Fixtures", name));
 
-    protected override Task<HttpResponseMessage> SendAsync(HttpRequestMessage request, CancellationToken ct)
+    /// <summary>Each request with its headers and body, for a test that must see what was sent besides the address.</summary>
+    public List<(string Url, string Headers, string? Body)> Sent { get; } = [];
+
+    protected override async Task<HttpResponseMessage> SendAsync(HttpRequestMessage request, CancellationToken ct)
     {
         var url = request.RequestUri!.ToString();
         Requests.Add(url);
-        return Task.FromResult(Answer(url));
+        Sent.Add((url, request.Headers.ToString(), request.Content is null ? null : await request.Content.ReadAsStringAsync(ct)));
+        return Answer(url);
     }
+}
+
+/// <summary>Keeps every log line with its values, so a test can see that no key is in one.</summary>
+internal sealed class ListLogger(System.Collections.Concurrent.ConcurrentQueue<string> lines) : Microsoft.Extensions.Logging.ILoggerProvider, Microsoft.Extensions.Logging.ILogger
+{
+    public Microsoft.Extensions.Logging.ILogger CreateLogger(string categoryName) => this;
+    public IDisposable? BeginScope<TState>(TState state) where TState : notnull => null;
+    public bool IsEnabled(Microsoft.Extensions.Logging.LogLevel logLevel) => true;
+    public void Log<TState>(Microsoft.Extensions.Logging.LogLevel logLevel, Microsoft.Extensions.Logging.EventId eventId, TState state, Exception? exception, Func<TState, Exception?, string> formatter) =>
+        lines.Enqueue(formatter(state, exception) + " " + exception);
+    public void Dispose() { }
 }

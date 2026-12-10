@@ -1,6 +1,6 @@
 # GE Deal Tracker: Technical flow
 
-How the app works, step by step, for version 0.10. Written on 2026-12-07, the day the app on this PC was upgraded to 0.10 (09:37 Tbilisi time).
+How the app works, step by step, for version 0.10. Written on 2026-12-07, the day the app on this PC was upgraded to 0.10 (09:37 Tbilisi time). Section 15 and the parts marked "0.11" were added on 2026-12-08 for version 0.11, the USA market, which ran from that day until the PC restarted on 2026-12-09, with the USA off and no key: they come from the code and its tests, not from a US source. Section 16 and the parts marked "0.12" were added on 2026-12-09 for version 0.12 (easier screens and dashboards), which is built in the working folder but **not running yet**: they come from the code and its tests.
 
 This guide follows the data: from a page of a shop to a price in the database, to a verdict, a message, a backup. It names the classes that do each step, so you can open the code. It does not repeat every rule: each section links to the detailed document.
 
@@ -13,7 +13,7 @@ The other guides:
 
 Numbers marked "seen" come from the running app (`GET http://127.0.0.1:5080/api/...`) on 2026-12-07 at about 09:40, a few minutes after the upgrade. They are rounded. "Not proven" means it is in the code and the tests, but nobody has watched it work on real data yet.
 
-Contents: [1 Who does what](#1-who-does-what-and-when) · [2 A reading round](#2-a-reading-round-of-a-shop-site) · [3 Update now](#3-update-now-end-to-end) · [4 Search](#4-search) · [5 Same product](#5-joining-the-same-product-across-shops) · [6 Good price](#6-a-good-price-verdict) · [7 Spend my budget](#7-spend-my-budget) · [8 Alerts](#8-alerts-and-messages) · [9 Money brief](#9-the-money-brief) · [10 Backup](#10-the-daily-backup-and-the-checked-restore) · [11 Start, upgrade, way back](#11-start-upgrade-and-way-back) · [12 A copy](#12-a-copy-on-another-port) · [13 Build, test, logs, data](#13-build-test-logs-and-data) · [14 Code map](#14-code-map)
+Contents: [1 Who does what](#1-who-does-what-and-when) · [2 A reading round](#2-a-reading-round-of-a-shop-site) · [3 Update now](#3-update-now-end-to-end) · [4 Search](#4-search) · [5 Same product](#5-joining-the-same-product-across-shops) · [6 Good price](#6-a-good-price-verdict) · [7 Spend my budget](#7-spend-my-budget) · [8 Alerts](#8-alerts-and-messages) · [9 Money brief](#9-the-money-brief) · [10 Backup](#10-the-daily-backup-and-the-checked-restore) · [11 Start, upgrade, way back](#11-start-upgrade-and-way-back) · [12 A copy](#12-a-copy-on-another-port) · [13 Build, test, logs, data](#13-build-test-logs-and-data) · [14 Code map](#14-code-map) · [15 The USA (0.11)](#15-the-usa-011-from-a-search-line-to-a-landed-price-and-an-idea) · [16 Dashboards (0.12)](#16-dashboards-012-from-a-price-period-to-a-chart)
 
 ---
 
@@ -27,9 +27,10 @@ flowchart LR
     X["Chrome extension<br/>Save this page"] -->|"POST /api/page-imports"| API
     API --> DB[("PostgreSQL<br/>ge_deals, port 5433")]
     W["CollectionWorker<br/>one job at a time"] --> DB
-    L["ShopLanes<br/>8 lanes for shops<br/>+ 1 for a new shop"] --> DB
+    L["ShopLanes<br/>8 lanes for shops<br/>+ 1 for a new shop<br/>+ 1 for the USA (0.11)"] --> DB
     W -->|"second-hand sites,<br/>rates, evidence"| WEB(("Websites"))
     L -->|"shop sites"| WEB
+    L -->|"0.11: eBay and Best Buy APIs,<br/>owner's key"| US(("US APIs"))
     W -->|"optional"| TG(("Telegram"))
     L -->|"optional"| TG
     API -.->|"Wake"| W
@@ -37,18 +38,20 @@ flowchart LR
 ```
 
 - **Endpoints** answer the screens. They read the database and never call a site. When you ask for work (for example "Update now"), they write a row and wake the workers.
-- **`ShopLanes`** read shop sites: up to 8 sites at the same time (setting "lanes", 8 seen), never the same site twice at once. A ninth lane reads a shop that you are adding ([section 2.3](#23-two-other-ways-in-save-this-page-and-add-a-shop)).
+- **`ShopLanes`** read shop sites: up to 8 sites at the same time (setting "lanes", 8 seen), never the same site twice at once. A ninth lane reads a shop that you are adding ([section 2.3](#23-two-other-ways-in-save-this-page-and-add-a-shop)). In 0.11 one more lane asks the US APIs ([section 15](#15-the-usa-011-from-a-search-line-to-a-landed-price-and-an-idea)).
 - **`CollectionWorker`** runs everything else, one job at a time. `JobRunner.NextAsync` picks the next job in this order:
 
 | Order | Job | When |
 |---|---|---|
 | 1 | `Backup` | No daily dump of today yet (so right after midnight in Tbilisi), retried after 1 hour |
 | 2 | `SourceDays` | Once a day from 06:00: one data-health row per site |
+| 2a | `KindIndex` (0.12) | From Monday 06:00 while a full week is not written: the price index per kind ([section 16.3](#163-prices-by-kind-the-job-kindindex)) |
 | (beside) | Checked restore | Sundays from 05:00, if today's dump exists ([section 10](#10-the-daily-backup-and-the-checked-restore)) |
 | 3 | `Rates` | Exchange rates, every 6 hours |
 | 4 | `LiveCheck` | "Check now" of second-hand, waiting |
 | 5 | `Catalog` | Categories of second-hand sites, weekly |
 | 6 | What you asked for | Jobs in `JobQueue`, for example "judge all prices again" after a settings change |
+| 6a | `Changes` (0.12) | At once after a start, then every 30 minutes; an hour after a failure: price changes found ([section 16.2](#162-biggest-changes-the-job-changes)) |
 | 7 | `Focus`, `Sweep`, `Check` | Second-hand watch list |
 | 8 | `Valuation` | Second-hand advice, once a day |
 | 9 | `Facts` | Sort all goods again after the rule files changed |
@@ -57,6 +60,8 @@ flowchart LR
 | 12 | `Niches` | Every 4 hours, or 15 minutes while none was found |
 | 13 | `Brief` | Money brief, once a day from 08:00 |
 | 14 | `Evidence`, `Recompute`, `Rotation`, `Expired` | Geostat and others, slow reading of second-hand, cleanup |
+
+In 0.11, while Georgia is switched off in Settings, Markets, `LiveCheck` and `Catalog` do not run, and no Georgian site is read (`InMarketsOn` in `ReadingPlan`, `PageReader` and `SiteClient`); `Rates` and `Evidence` (National Bank, Geostat, NHTSA) still run. The two jobs of 0.12 read no site, so they run also when reading is off (`Worker:Enabled=false`, or a copy on another port).
 
 Time in the app is Tbilisi time (UTC+4, `TbilisiTime`). A "day" is a Tbilisi day.
 
@@ -582,11 +587,15 @@ The real upgrade to 0.10, from `logs\app-20261207-093722.log`:
 | 09:38:01 to 09:40:17 | Job `Facts`: 1,704 products got another kind, then all prices judged again |
 
 So the first start took about half a minute before the port opened, and the re-sorting about 2 minutes 15 seconds after. The six migrations of 0.10 only add tables, columns, indexes and one foreign key (and `Version010Now` fills one new column, `round_seen_at`, from existing data); nothing is removed:
-`20261206115645_Version010Sites`, `20261206183000_Version010Right`, `20261206183530_Version010Kinds`, `20261206214401_Version010Now`, `20261207002153_Version010Health`, `20261207021700_Version010Same`. All migrations are in `src/GeDeals.Core/Data/Migrations` (17 in total).
+`20261206115645_Version010Sites`, `20261206183000_Version010Right`, `20261206183530_Version010Kinds`, `20261206214401_Version010Now`, `20261207002153_Version010Health`, `20261207021700_Version010Same`.
+
+0.11 adds five migrations, which also only add: `20261207095106_Version011Markets` (`sources.market`, `key_error`, `key_worked_at`; table `abroad_searches`), `20261207181056_Version011Offers` (`abroad_offers`), `20261207201825_Version011Pairs` (`market_pairs`), `20261208043205_Version011Health` (`sources.offers_deleted`, `offers_deleted_on`), `20261208080231_Version011Barcode` (an index on `shop_items.barcode`). `ShopMigrationTests` cover the first four; the index has no test of its own. No data file of kinds or facts changed and `FindWriter.Version` is still 3, so the first start of 0.11 sorts and judges nothing again. The upgrade to 0.11 ran on 2026-12-08 at 13:56 (`before-update-2026-12-08-135624.dump`).
+
+0.12 adds one migration, which also only adds: `20261209022229_Version012Changes` (tables `price_changes` and `kind_index_weeks`, with their indexes; the foreign keys of `price_changes` cascade, because the table is derived). `ShopMigrationTests` checks that it adds only these and that old tables keep their content after `Up` and `Down`. After the port opens, the job `Changes` runs at once and fills `price_changes` from all history; `KindIndex` writes the full weeks since 7 Dec at its first chance on or after a Monday 06:00. All migrations are in `src/GeDeals.Core/Data/Migrations` (23 in total with 0.12). The upgrade to 0.12 was never run, not even on a copy: [HANDOFF, Upgrade to 0.12](../HANDOFF.md#upgrade-to-012).
 
 ### 11.3 Way back
 
-The program of 0.9 never runs on the upgraded database. The way back restores the copy of 0.9 into a **new** database and starts the saved program of 0.9 against it. Its copy is in `%USERPROFILE%\ge-deal-tools\backups\program-0.9` (program, secrets and `ge_deals.dump`, made at 09:33 on 2026-12-07). What was read after the upgrade is not in it. The exact steps: [HANDOFF, Way back to 0.9](../HANDOFF.md#way-back-to-09). The upgrade steps themselves: [HANDOFF, Upgrade to 0.10](../HANDOFF.md#upgrade-to-010). Not tried.
+The program of 0.9 never runs on the upgraded database. The way back restores the copy of 0.9 into a **new** database and starts the saved program of 0.9 against it. Its copy is in `%USERPROFILE%\ge-deal-tools\backups\program-0.9` (program, secrets and `ge_deals.dump`, made at 09:33 on 2026-12-07). What was read after the upgrade is not in it. The exact steps: [HANDOFF, Way back to 0.9](../HANDOFF.md#way-back-to-09). The upgrade steps themselves: [HANDOFF, Upgrade to 0.10](../HANDOFF.md#upgrade-to-010). Not tried. From 0.11 back to 0.10 it works the same way, with `backups\program-0.10` made in step 2 of the upgrade and a new database `ge_deals_010`: [HANDOFF, Way back to 0.10](../HANDOFF.md#way-back-to-010). From 0.12 back to 0.11: `backups\program-0.11` (made on 2026-12-09 at 21:34, with a dump of `ge_deals`) and a new database `ge_deals_011`; the web app of 0.11 was not kept, so that program would serve the screens of 0.12: [HANDOFF, Way back to 0.11](../HANDOFF.md#way-back-to-011).
 
 ---
 
@@ -630,12 +639,16 @@ dotnet test GeDeals.sln -c Release -m:1      # the full run of 2026-12-07
 cd web && npm test && npm run lint && npm run build
 ```
 
-- `npm run build` writes `web/dist`, which the running app serves. While the app runs, build elsewhere: `npx vite build --outDir <another folder>`.
+- `npm run build` writes `web/dist`, which the running app serves. While the app runs, build elsewhere: `npx vite build --outDir <another folder>`. (On 2026-12-09 `web\dist` already held a build of 0.12 while the program of 0.11 was in `bin`: see [HANDOFF, Current state](../HANDOFF.md#current-state).)
 - `npm run dev` starts Vite on port 5173 against the API; `npm run dev:mock` runs with made-up data.
 - No test calls a real website. Collector tests use saved pages in `tests/GeDeals.Collectors.Tests/Fixtures` and a fake HTTP handler.
 - Code graph: `C:/Users/giorg/ge-deal-tools/codegraph/node_modules/.bin/codegraph` with `CODEGRAPH_TELEMETRY=0 DO_NOT_TRACK=1 CODEGRAPH_NO_DAEMON=1`, run from the project folder: `explore "<question>"`, `callers`, `impact`.
 
-Last result (2026-12-07, before the upgrade): 3,310 of 3,311 .NET tests pass (the one that failed waits too little for a dump under load and passed alone 3 times); all 3,857 web tests pass, lint and type check pass.
+Result of 0.10 (2026-12-07, before the upgrade): 3,310 of 3,311 .NET tests pass (the one that failed waits too little for a dump under load and passed alone 3 times); all 3,857 web tests pass, lint and type check pass.
+
+Result of the working folder with 0.12 (2026-12-09): all 3,721 .NET tests pass (895 valuation, 1,746 collectors, 1,080 API), all 5,185 web tests pass (20 files), lint and type check pass, first load 747.40 KB (limit 750 KB). Result with 0.11 (2026-12-08): all 3,575 .NET tests pass (869 valuation, 1,727 collectors, 979 API), all 4,323 web tests pass, lint and type check pass. No test calls eBay or Best Buy: the US readers are tested with saved answers and a fake HTTP handler.
+
+Result of the working folder with 0.12: see [HANDOFF, What was checked in 0.12](../HANDOFF.md#what-was-checked-in-012).
 
 ### 13.2 Where things live
 
@@ -645,16 +658,18 @@ Last result (2026-12-07, before the upgrade): 3,310 of 3,311 .NET tests pass (th
 | PostgreSQL start log | `logs\pg_ctl.log`, `%USERPROFILE%\ge-deal-tools\postgres.log` |
 | Database files (PostgreSQL 17, port 5433) | `%USERPROFILE%\ge-deal-tools\pgdata` |
 | Daily and before-update dumps | `%USERPROFILE%\ge-deal-tools\backups\daily` |
-| Programs of earlier versions | `%USERPROFILE%\ge-deal-tools\backups\program-0.7`, `-0.8`, `-0.9` |
+| Programs of earlier versions | `%USERPROFILE%\ge-deal-tools\backups\program-0.7`, `-0.8`, `-0.9`, `-0.10`, `-0.11` |
+| Rules of the look (0.12) | `DESIGN.md` in the project folder; tokens in `web\src\index.css` |
 | Pages of shops that failed, 7 days | `%USERPROFILE%\ge-deal-tools\failed-pages` (none yet at 09:41) |
 | Second-hand answers without personal data | `data\raw` |
-| Connection string, Telegram keys | `.secrets\appsettings.Local.json` (never share; the folder is in OneDrive) |
+| Connection string, Telegram keys, and (0.11) the keys of eBay and Best Buy in its part `Keys` | `.secrets\appsettings.Local.json` (never share; the folder is in OneDrive) |
+| Rules of 0.11: markets, US sources, forwarders, customs, parcel weights, US versions | `src\GeDeals.Core\Abroad\*.json` |
 | Log levels | `src\GeDeals.Api\appsettings.json` |
 | Built program | `src\GeDeals.Api\bin\Release\net10.0` |
 | Built web | `web\dist` |
 | .NET SDK, PostgreSQL, code graph | `%USERPROFILE%\ge-deal-tools` |
 
-The app logs a warning for every failed run ("Shop run <id> on <site> ended as Failed: <error>"), and each job's start and end. It never logs the connection string or the bot token.
+The app logs a warning for every failed run ("Shop run <id> on <site> ended as Failed: <error>"), and each job's start and end. It never logs the connection string or the bot token. In 0.11 it never logs a key or the address of a US call (Best Buy's address holds the key), nor a US answer, which can hold seller data: a failed US search logs only the source, the line and the error.
 
 ---
 
@@ -677,10 +692,12 @@ Collectors and Valuation do not know each other. What both need is in Core. Inte
 
 | Folder | Main classes |
 |---|---|
-| `Data/` | `AppDbContext`, `Migrations/` (17), `DatabaseSeeder`, `AnalyticsViews` |
+| `Data/` | `AppDbContext`, `Migrations/` (23 with 0.12), `DatabaseSeeder`, `AnalyticsViews` |
+| `Abroad/` (0.11) | `AbroadCatalog` (markets, US sources, the key order `KeyWait`), `ImportCatalog` (customs rules, forwarders, weights), `AbroadHealthRules`, and the data files `markets.json`, `abroad-sources.json`, `import-rules.json`, `forwarders.json`, `parcel-weights.json`, `us-versions.json` |
 | `Entities/`, `Model/`, `Dtos/` | Tables (`Listing`, `ShopItem`, `ShopPrice`, `ShopProduct`, `Source`, `CollectionRun`, `ShopUpdate`, `SourceDay`, `BackupCheck` ...), enums, the JSON contract of the API |
-| `Shops/` | `ShopIngestor` (store a page), `ShopKinds` + `shop-kinds.json` (kinds), `ShopConditions` (new or used), `ShopIdentity`, `ShopFacts`, `ShopModels` + `shop-models.json` (same product), `ShopSame` ("Same product?"), `ShopSorter` (sort again, join), `ShopRepair`, `ShopRepair010`, `ShopMoves` (redirects), `ShopSites` + `shop-sites.json` (252 more shop sites), `ShopSize`, `ShopBrands`, `Barcode`, `PublicAddress`, `FindSql` |
-| `Config/` | `AppHost` (port, database, copy guard), `DailyPages` (pages of the day), `TbilisiTime`, `ProjectPaths` |
+| `Shops/` | `ShopIngestor` (store a page), `ShopKinds` + `shop-kinds.json` (kinds), `ShopConditions` (new or used), `ShopIdentity`, `ShopFacts`, `ShopModels` + `shop-models.json` (same product), `ShopSame` ("Same product?"), `ShopSorter` (sort again, join), `ShopRepair`, `ShopRepair010`, `ShopMoves` (redirects), `ShopSites` + `shop-sites.json` (252 more shop sites), `ShopSize`, `ShopBrands`, `Barcode`, `PublicAddress`, `FindSql`. 0.12: `PriceChanges` (the job `Changes`), `KindIndex` (the job `KindIndex`, and `HistoryStartAsync`, the first day of shop history), `ShopNames` (`Display`: a product's name with its model) |
+| `Dtos/DashboardDtos.cs` (0.12) | The answers of `/api/dashboards/*` |
+| `Config/` | `AppHost` (port, database, copy guard), `DailyPages` (pages of the day), `TbilisiTime`, `ProjectPaths`, `KeyStore` (0.11: the owner's keys in the secrets file) |
 | `Catalog/` | Second-hand category tree, `SearchText` (spellings), `PhoneNumbers`, `ListingSearch` |
 
 ### `src/GeDeals.Collectors`: the only code that calls sites
@@ -689,6 +706,7 @@ Collectors and Valuation do not know each other. What both need is in Core. Inte
 |---|---|
 | `Http/` | `SiteClient` (the one door to every site: robots, counts, refusals, redirects), `SiteLimiter` (pause), `Robots`, `SafeAddresses` |
 | `Shops/` | `ShopReader` (+ `.Updates.cs`), `ShopPlan`, `ShopUpdates`, `ShopSystemConnector` (generic reader), 13 own connectors (`EkalataConnector`, `NabijiConnector`, `DressupConnector`, `PricechekConnector`, `CsCartConnector`, ...), `ShopLooker` (add a shop), `ShopPageImporter`, `StandardProduct` |
+| `Abroad/` (0.11) | `AbroadReader` (next due line, one call, short copies, `CleanAsync`, `TestKeyAsync`), `AbroadApis` (`EbayApi`, `BestBuyApi`), `AbroadQuery` (what each source is asked), `ApiRefusals` (a refused key) |
 | `Sites/` | Second-hand connectors: `SsGeConnector`, `MyAutoConnector`, `MyMarketConnector`, `MyHomeConnector`, `MyPartsConnector`, `AutoPapaConnector`, `GancxadebebiConnector` |
 | root | `CollectionService` (second-hand jobs), `LiveCheckService`, `PageReader`, `ListingIngestor`, `PageImporter` (extension), `RateService`, `EvidenceCollector` (Geostat, NHTSA), `RawStore`, `Scrubber` |
 
@@ -697,6 +715,8 @@ Collectors and Valuation do not know each other. What both need is in Core. Inte
 | Folder | Main classes |
 |---|---|
 | `Shops/` | `ShopPriceService` (judge and write `finds`), `ShopVerdicts`, `UsualPrice`, `FindWriter`, `FindService`, `ShopViewService` (Home, lists, product page, search), `ShopTargetService` (My list), `ResellIdeas`, `BudgetService`, `BudgetMix`, `ChanceService`, `BriefService`, `NicheService`, `NicheFinder`, `FlipHold` (`FlipService`), `SecondHandPrices` |
+| `Abroad/` (0.11) | `LandedCost` (pure), `AbroadMatch` (proposals and code pairs), `AbroadPairing` (offers that may be shown, pairs of now), `AbroadShown`, `ImportIdeas` with `ImportJudge` (ideas from the USA; 0.12: `GetBoardAsync`, the rows of USA vs Georgia), `UsaBoard` (0.12: the differences and tiles of that board) |
+| 0.12 | `MoneyBoard` (the numbers of My money), `Shops/MyListCounts` (the My list tile) |
 | root | Second-hand: `ValuationService`, `ListingValuer`, `Grouping`, `MarketMath`, `ResaleMath`, `AdvisorService`, `DealCheckService`, `RuleService`. Messages: `AlertService`, `AlertDispatcher`, `AlertTexts`, `TelegramSender` |
 
 ### `src/GeDeals.Api`: the program
@@ -704,16 +724,225 @@ Collectors and Valuation do not know each other. What both need is in Core. Inte
 | Folder | Main classes |
 |---|---|
 | root | `Program` (setup, routes), `DatabaseStart` (before the port opens), `LocalOnly` (127.0.0.1 only, origin checks), `Validation`, `ItemInput` |
-| `Endpoints/` | One file per area: `ShopEndpoints`, `FindEndpoints`, `UpdateEndpoints`, `DataEndpoints`, `SourceEndpoints`, `ResellEndpoints`, `FlipEndpoints`, `MarketEndpoints`, `ListingEndpoints`, `PageImportEndpoints`, `RuleEndpoints`, `SystemEndpoints` ... |
-| `Worker/` | `CollectionWorker`, `JobRunner`, `JobQueue`, `ReadingPlan`, `ShopLanes` + `ShopBoard`, `Backup`, `BackupChecker`, `SourceDays` |
+| `Endpoints/` | One file per area: `ShopEndpoints`, `FindEndpoints`, `UpdateEndpoints`, `DataEndpoints`, `SourceEndpoints`, `ResellEndpoints`, `FlipEndpoints`, `MarketEndpoints`, `ListingEndpoints`, `PageImportEndpoints`, `RuleEndpoints`, `SystemEndpoints` ... 0.11: `AbroadEndpoints` (markets, keys, search lines), `AbroadOfferEndpoints` (offers, landed), `AbroadPairEndpoints` (Same in the USA?), `ImportEndpoints` (import rules, Cost of a US price), `AbroadHealth`. 0.12: `DashboardEndpoints` (`today`, `money`, `usa`), `MarketDashboards` (`changes`, `changes/kinds`, `kinds`, `kinds/list`), `HealthDashboard` (`health`) |
+| `Worker/` | `CollectionWorker`, `JobRunner`, `JobQueue`, `ReadingPlan`, `ShopLanes` + `ShopBoard`, `Backup`, `BackupChecker`, `SourceDays`, `AbroadIdeas` (0.11: the lines of the ideas) |
 
 ### The rest
 
 | Folder | What |
 |---|---|
-| `web/src` | React 19 + Vite + TanStack Query. `pages/` (one file per screen: `HomePage`, `FindPage`, `ShopProductPage`, `BudgetPage`, `BriefPage`, `SitesPage`, `UnsortedPage`, `DataPage` ...), `components/`, `api/` (`client.ts`, `hooks.ts`, `types.ts`), `i18n/`. Routes in `App.tsx` |
+| `web/src` | React 19 + Vite + TanStack Query. `pages/` (one file per screen: `HomePage`, `FindPage`, `ShopProductPage`, `BudgetPage`, `BriefPage`, `SitesPage`, `UnsortedPage`, `DataPage` ...; 0.11: `AbroadPage`, `ImportPage`, `ImportIdeasPage`), `components/` (0.11: `Abroad`, `AbroadOffers`, `AbroadPairs`, `Landed`), `api/` (`client.ts`, `hooks.ts`, `types.ts`), `i18n/`. Routes and the menu in `App.tsx`. 0.12: `pages/DashboardsPage.tsx` and `pages/dashboards/` (`PricesView`, `ChangesView`, `KindsView`, `MoneyView`, `HealthView`, `UsaView`); `components/` `Today` (Home tiles, Look at these), `PriceOverTime`, `PriceChart`, `ChartCard`, `IndexChart`, `HealthMap`, and in `ui.tsx` `TabBar`, `StatTile`, `TooEarly`, `FilterRow`; `lib/` `colours.ts`, `priceStats.ts`, `kindIndex.ts`, `health.ts`, `landedGroups.ts`, `recentProducts.ts`, `targetOf.ts`; tokens in `index.css` |
 | `extension/` | Chrome extension 1.3 "GE Deal Tracker" (Save this page): `manifest.json`, `popup.js`, `page.js` (lists), `shop-page.js` (one product), `shop-rules.json`. Talks only to `127.0.0.1:5080` |
 | `scripts/` | `start.ps1`, `stop.ps1`, `measure-kinds/` (read-only measurement of the kind rules on exported goods) |
 | `tests/` | `GeDeals.Api.Tests`, `GeDeals.Collectors.Tests` (with `Fixtures/`), `GeDeals.Valuation.Tests`, `Shared/` (test database, sample data); web tests in `web/tests` |
 
 The routes and endpoints in full: [TECHNICAL_SHOPS.md, section 14 (HTTP API)](../TECHNICAL_SHOPS.md#14-http-api) and [15 (web app)](../TECHNICAL_SHOPS.md#15-web-app), [TECHNICAL.md, section 8](../TECHNICAL.md#8-http-api). The tables: [3-system-design.md](3-system-design.md).
+
+---
+
+## 15. The USA (0.11): from a search line to a landed price and an idea
+
+**Not running yet.** Everything here is in the working folder and its tests; no US source was ever asked with a real key. Plan: [PLAN_0.11.md](../PLAN_0.11.md); what was built differently: its [section 19](../PLAN_0.11.md#19-what-was-built-differently).
+
+### 15.1 Before a US source may be read
+
+A US source is a row of `sources` with `market = 'US'` (`ebay-us`, `bestbuy`), described in `Core/Abroad/abroad-sources.json`. `AbroadCatalog.KeyState` says what it still waits for, always in this order (`KeyWait`):
+
+| # | Waits for | Where the owner does it |
+|---|---|---|
+| 1 | Its market on (`Settings.Markets` holds `US`) | Settings, Markets |
+| 2 | Its rules answered "They allow it" | The source's card, "Read its rules" |
+| 3 | eBay only: the approval ("eBay approved my Buy API production access", with the day) | The card |
+| 4 | The robots.txt question answered, if the card asks it | The card |
+| 5 | A key, and no stop other than a refused key | The card: "Save and try the key" |
+
+Then the owner switches the source on. The key goes through `PUT /api/keys/{source}` into `KeyStore`, which writes the part `Keys` of `.secrets/appsettings.Local.json` whole, through a `.tmp` file. On a copy of the app (`KeyStore.IsCopy`) saving is refused with 409, and `AbroadReader` never reads a key there. `GET /api/keys` returns only the state of each key, never the key.
+
+**The key test** (`POST /api/keys/{source}/test`, also done by "Save and try the key"): `AbroadReader.TestKeyAsync` checks the order above, then makes **one** search call that counts in the calls of the day. "Your key works. 1 call used." sets `key_worked_at`; a refusal (`ApiRefusals`, `KeyRefusedException`) sets `key_error` and stops the source with `SiteTrouble.KeyRefused` until a new key is saved or "Try the same key again" works. The log gets the source, the outcome and our own words; never the key or the address.
+
+### 15.2 A turn of the USA lane
+
+`ShopLanes` runs one more lane beside the shop lanes: `AbroadNextAsync`.
+
+```mermaid
+sequenceDiagram
+    participant L as ShopLanes.AbroadNextAsync
+    participant R as AbroadReader
+    participant I as AbroadIdeas
+    participant DB as PostgreSQL
+    participant C as SiteClient
+    participant API as eBay / Best Buy API
+
+    L->>R: CleanAsync
+    R->>DB: delete abroad_offers past delete_at or whose listing ended
+    R->>DB: sources.offers_deleted (+ count of today)
+    L->>I: SyncIfDueAsync (USA on; every 6 h, or the number changed)
+    I->>DB: My list products first, then the dearest of ALL current ideas,<br/>up to 0, 25, 50 or 100: abroad_searches made_by = Ideas
+    L->>R: NextAsync
+    R->>DB: sources on, market on, key set, nothing waiting;<br/>calls left today (RunKind.Api)
+    R->>DB: the line not read longest that is due<br/>(every 6 h for eBay, 24 h for Best Buy)
+    R->>C: one call, 3 s after the last one to that source
+    Note over C,API: eBay: a token once in 2 hours (RunKind.ApiToken,<br/>not in the calls of the day), then a search;<br/>X-EBAY-C-ENDUSERCTX with ZIP 19726
+    C->>API: GET search
+    API-->>C: JSON
+    C-->>R: answer (or refused key, daily limit, error)
+    R->>DB: short copies in abroad_offers (no seller),<br/>with show_until and delete_at; a collection_runs row
+    R->>DB: abroad_searches.read_at[source] = now
+```
+
+- **What is asked** (`AbroadReader.AsksAsync`, shown on each line in words, never the key): eBay gets `gtin=` with the barcode alone, else the brand with the maker code, else the words; fixed prices of US items, the chosen conditions, a price from 5 $ up to the line's most, and no sort, so the answer is in eBay's own order. Best Buy gets `upc=` when the barcode is a US one, else `modelNumber` and `manufacturer`, else the words. A line a source cannot be asked for waits its time as if it was read.
+- **What is kept** of an offer: title, condition, price, shipping, delivery days, end of the listing, link, the source's kind, codes (`gtin13`, maker key, device key, `us_key`), weight and box (Best Buy: inches rounded **up** to whole centimetres, 10 in is 26 cm; pounds to kg with 0.01), and its place in the answer (`source_rank`). Never a seller's name or id, feedback, picture or description. What a line found before and the source no longer answers is deleted.
+- **How long**: `show_until` is read time + 6 h (eBay) or 24 h (Best Buy), `delete_at` + 24 h or 48 h. The daily dump leaves the rows out (`--exclude-table-data=abroad_offers`, `Backup.cs`).
+- **When it goes wrong**: a refused key stops the source; the calls of the day used stop it until tomorrow (the line stays due); another error writes only the source, the line and the error, because an answer can hold seller data.
+
+### 15.3 Landed cost
+
+`LandedCost.Of` (Valuation/Abroad) is pure: price, parcel (weight and box), the import settings, the rate of the National Bank and the day in, a breakdown out. It is used by the offers, "Cost of a US price" (`POST /api/import/landed`, which needs no source, no key and not even the USA on), the ideas and the budget, so all give the same number.
+
+```mermaid
+flowchart TD
+    IN["US price (USD), US shipping<br/>(or the 7 $ estimate), state tax,<br/>weight and box (the offer, your choice,<br/>or the guess of the kind)"] --> FR["Freight = forwarder $/kg x weight<br/>(volume weight where the forwarder<br/>uses it: Camex above 10 kg, never clothes)"]
+    FR --> CV["Customs value = item + US tax<br/>+ US shipping + freight + insurance<br/>in lari at the NBG rate"]
+    CV --> Q{"For your own use,<br/>up to 300 ₾ and 30 kg?"}
+    Q -->|yes| OWN["No duty, no VAT (until 2028-01-01),<br/>no state fee, no clearance"]
+    Q -->|"no, or to resell"| DU["Duty: checked rate of the kind<br/>(0% phones, computers, tablets, clothes;<br/>5% some cosmetics), else 12% estimate"]
+    DU --> VAT["VAT 18% on customs value + duty"]
+    VAT --> FEE["State fee 20 / 100 / 300 ₾ by value<br/>(20 ₾ an estimate for a resale parcel up to 300 ₾)<br/>+ clearance of the forwarder"]
+    OWN --> H["+ handling of the forwarder"]
+    FEE --> H
+    H --> OUT["Landed in Tbilisi: each part with where it<br/>comes from and 'estimate' where it is one;<br/>arrival day in working days without holidays"]
+```
+
+The test `ImportRulesTests` pins the worked example: 49.99 $, free shipping, 1 kg, USA2Georgia, rate 2.5902: **243.18 ₾ to resell, 157.25 ₾ for own use**. Rules and their sources: `Core/Abroad/import-rules.json`, `forwarders.json` (tariffs of 2026-12-07), `parcel-weights.json`; the research behind them: [research/usa-import-costs.md](../research/usa-import-costs.md).
+
+### 15.4 Pairs: a US offer and a Georgian product
+
+Nothing is stored about a pair except the owner's answer (`market_pairs`). Each screen works the pairs out when it is asked (`AbroadPairing`):
+
+1. **Shown offers** (`AbroadPairing.Shown`): of a market that is on, still within `show_until`.
+2. **By codes a shop prints** (`AbroadMatch`): the offer's barcode is a barcode of a current item of the product (looked up with the index of `Version011Barcode`), or the maker and model number equal the product's maker code. Best Buy pairs only this way.
+3. **By the owner's answer**: "Same" kept for the barcode, the whole model (not for refurbished or used offers) or the listing; "Not the same" never comes back; "Skip" for 7 days.
+4. **Proposed** (eBay only, never paired by itself): eBay says this barcode, the same LEGO set number, the same model by the titles, or nearly the same words with the same brand and kind and prices at most 1.5 times apart after the landed cost. Only new offers, only with new Georgian products.
+
+### 15.5 Ideas from the USA, the budget and sign I
+
+`ImportIdeas.FindAsync` takes the shown **eBay** offers paired with a Georgian product (Best Buy's are for display only), in eBay's order with the offers of the product's own lines first, and gives each product to `ImportJudge.Judge`:
+
+```mermaid
+flowchart LR
+    O["Paired eBay offer<br/>(first in eBay's order that passes)"] --> K{"kind allowed,<br/>weight known,<br/>rate there?"}
+    K -->|no| F1["fell out: kind, large,<br/>no weight"]
+    K -->|yes| LIM{"cheapest current new<br/>Georgian shop price,<br/>seen within 7 days?"}
+    LIM -->|no| F2["fell out: no limit"]
+    LIM -->|"a cheaper one waits<br/>for Check it first"| F3["a question, not an idea"]
+    LIM -->|yes| C{"Careful?"}
+    C -->|"yes, and not by a printed code<br/>with a checked duty"| F4["not for Careful"]
+    C -->|"Normal or Open"| BM["BudgetMix.Line:<br/>buy = landed to resell,<br/>sell for at most the Georgian price,<br/>costs, fee, risk"]
+    BM -->|"left over at or below 0"| F5["cheaper in a Georgian shop"]
+    BM -->|"too little for the risk"| F6["too little left over"]
+    BM -->|passes| IDEA["Idea: From the USA,<br/>a budget candidate,<br/>counts for sign I"]
+```
+
+- `GET /api/resell/import` lists them (tab "From the USA"), with "for" and "against" (`ImportJudge.Against`) and the arrival days.
+- `GET /api/resell/budget?includeUsa=true` adds them to the mix as one parcel of one shop each ("all of eBay" is one shop for the shop limit). A line that arrives less than 7 days before the sell-by day is not placed ("arrives too late"), nor one whose single piece costs more landed than the money ("one piece costs ...").
+- Sign I of a niche: of its goods with a paired eBay offer, at least 3 and 20% are ideas from the USA; Normal and Open only.
+- The test `ImportIdeaTests` pins the plan's two cases: the LEGO set (243.18 ₾ landed, 179 ₾ in Georgia) is no idea; the iPhone 15 at 629 $ (2,006.29 ₾ landed, 2,899 ₾ in a Georgian shop, the owner's "Same" for the model) is an idea with Normal only, 892.71 ₾ left over.
+
+### 15.6 Data health of the USA
+
+`GET /api/data/health` gets a `MarketHealthDto` line per market abroad (the screens show it while the USA is on; sources read and what the others wait for, offers held, shown and deleted today, calls of today, the age of the dollar rate and of the forwarder's tariff). `AbroadHealth` and `AbroadHealthRules` give the table of Settings, Sites, market USA, view Data health (since 0.12: Dashboards, Data health, market USA), with one action per source.
+
+### 15.7 Web
+
+| Route | Page or part | API |
+|---|---|---|
+| `/settings` | `MarketsSection` (in `Abroad.tsx`): the markets, "Read the USA?" | `GET /api/markets`; the switch saves the settings (`PUT /api/settings`) |
+| `/settings/sites?market=US` | Cards of US sources with `KeyForm`; `&view=health` leads to `/dashboards/data?market=US` since 0.12 | `/api/keys`, `/api/sources` |
+| `/settings/abroad` | `AbroadPage`: What to look for in the USA | `/api/abroad/searches`, `/{id}/now`, `/api/abroad/offers` |
+| `/settings/import` | `ImportPage`: Import costs, Cost of a US price, How we count | `/api/import/rules`, `POST /api/import/landed` |
+| `/settings/sites/unsorted?tab=usa` | `AbroadPairs`: Same in the USA? | `/api/abroad/same` (+ `join`, `not`, `skip`) |
+| `/resell/usa` | `ImportIdeasPage`: From the USA | `/api/resell/import` |
+| Product page, search | `LookInUsaButton`, `ImportCostButton`, `UsaBlock`; `UsaFindBlock` on `FindPage` | `/api/abroad/products/{id}`, `/api/abroad/finds`, `/api/abroad/offers/{id}/landed` |
+
+---
+
+## 16. Dashboards (0.12): from a price period to a chart
+
+Plan: [PLAN_0.12.md](../PLAN_0.12.md), sections 7 to 13; what was built differently: its section 20; files and tests: [TECHNICAL_SHOPS.md, section 30](../TECHNICAL_SHOPS.md#30-version-012). All of this is in the code and its tests; none of it ran on the real data yet.
+
+Every dashboard follows the same path: a job (or nothing) works numbers out of the tables that reading already fills, one `GET` endpoint answers from them, and one view draws them. No step asks a site.
+
+```mermaid
+sequenceDiagram
+    participant L as ShopLanes (reading)
+    participant SP as shop_prices
+    participant J as JobRunner
+    participant PC as price_changes
+    participant KW as kind_index_weeks
+    participant API as /api/dashboards/*
+    participant W as Web view
+    L->>SP: ShopIngestor writes a new period (under one advisory lock)
+    J->>SP: Changes: rows above its mark
+    J->>PC: insert like changes (on conflict do nothing)
+    J->>SP: KindIndex (Monday from 06:00): periods of the missing weeks
+    J->>KW: one row per kind and week, written once
+    W->>API: GET with the choices of the address
+    API->>PC: changes, totals, kinds
+    API->>KW: weeks of the chosen kinds
+    API-->>W: JSON with asOf (when the job last ran)
+    W-->>W: tiles, chart, table twin, ages
+```
+
+### 16.1 Home tiles
+
+`GET /api/dashboards/today` (`DashboardEndpoints.TodayAsync`) gives four parts from four small queries: changes whose new price was first seen since yesterday 00:00 Tbilisi time (down and up without shop offers, offers apart, and `asOf`), My list counts (`MyListCounts.Of`, the same rule as the My list page), money (`flips`) and sites (`needFix`, `newSinceYesterday`, `toDecide`, with the same `NeedsYou` rule as Settings, Sites). It never asks `/api/data/health` or `/api/shops/home`. The sidebar line "Data: n new problems" reads the same answer. On the web: `components/Today.tsx`.
+
+### 16.2 Biggest changes: the job `Changes`
+
+1. `JobRunner` gives `Changes` at once after a start, then when 30 minutes have passed since its last finished run, and not for an hour after a failure. It comes after the queued jobs and before the watched items, outside the part that needs reading on.
+2. `PriceChanges.FindAsync(db, mark, now)` reads the `shop_prices` rows with an id above `mark` (after a start: the highest `new_price_id` in `price_changes`), finds each row's earlier period of the same item, and keeps a change only when both are alike (`IsLike`: the same "priced for", currency, "from" flag and condition), in lari, not "from", not typed or saved by you, and the price differs.
+3. It marks `check_first` (more than 40% either way), `offer_started` (the new period has `reduced`) and `offer_ended` (the old period had `reduced` and the new price is exactly its old price), and inserts with `on conflict (new_price_id) do nothing`. The mark moves to the highest id read, also when nothing was found. The log says "Changes of shop prices: n found, read up to m".
+4. **Why by id is safe**: every write to `shop_prices` takes `pg_advisory_xact_lock(20261204)` in `ShopIngestor` until its commit, so a lane cannot commit a lower id after a higher one. A test holds the lock in a second context to pin it.
+5. `GET /api/dashboards/changes?days=1|7|30|90&kind=&direction=&order=&checkFirst=&offers=&page=` (`MarketDashboards`) reads `price_changes` with `shop_items` (kind and product now), builds the **net** change of each item in the period (first old price, last new price, the flags of the last change; a net of zero is left out), keeps only items whose newest price is current, and gives totals, the 10 largest drops and rises for the chart, and pages of 20. `/changes/kinds` gives per kind the counts and the middle change. Two requests of the page share one load that is running, never a finished one.
+6. `ChangesView.tsx` draws the bars on one zero line and the table. The age of each new price comes from `nowSeenAt`.
+
+### 16.3 Prices by kind: the job `KindIndex`
+
+1. Due at the first chance on or after Monday 06:00 Tbilisi when a full week is not written yet; right after `SourceDays`. After a failure an hour, at most 3 tries a day.
+2. `KindIndex.WriteAsync` finds the first missing week (none written: the first full week after the first shop price, the week of 7 Dec 2026) and reads the periods from the Monday before it with one plain scan (no index on `last_seen_at`, on purpose).
+3. Per item and week: the price of the period that covers its last look in that week; only periods whose looks are at most 7 days apart; new, per piece, lari, not "from", not "Check it first" (the item's verdict now).
+4. Per week and kind: items with a price in this week and the week before; ratio per item; geometric mean per product, then over products. Ratios below 0.5 or above 2.0 are left out and counted (`left_out`). Fewer than 20 products or 3 shops: no index, `gap = tooFew`. The index is chained on the week before, or starts at 100 after a gap or at the first week.
+5. Every missing week is written, oldest first, once. `GET /api/dashboards/kinds?kinds=&weeks=12|26|52` and `/kinds/list` read the table; `lastWrittenWeek` lets the view tell a late job ("The index of the week of 14 Dec is not written yet") from a kind with no prices. `KindsView.tsx` and `IndexChart.tsx` draw it; before the first link, the view shows `/changes/kinds` with "Too early to say: from <day>".
+
+### 16.4 Product prices
+
+No new endpoint: `GET /api/shops/products/{id}` gives the price periods, now with `gapDays` per period. In the browser, `lib/history.ts` (`pointsOf`) turns periods into points: a period whose looks were more than 7 days apart gives only its first and last day, so the chart breaks there. `lib/priceStats.ts` works out cheapest now, the change since the first known day of the period, lowest and highest with their days, and "Check it first". `seriesColour` (`lib/colours.ts`) gives each shop its colour from the order of first appearance, so hiding a shop changes no other colour. `PriceOverTime.tsx` holds the card (on the product page and on `/dashboards/prices`), `PriceChart.tsx` the lazy Recharts chart. My list as a board asks at most 12 products at a time; the My list sparkline (`StepLine`) breaks at points marked `afterGap` by `TrackHistory`.
+
+### 16.5 My money
+
+`GET /api/dashboards/money?days=30|90|all` is worked out on each request from `IFlipService.ListAsync` (the same work as `GET /api/flips`, with Hold or sell) and the budget choice in the settings, by `MoneyBoard` (Valuation). The period limits only the result, the pieces sold and the line; tied up, waiting, plans and holdings are of today. Each point of the line is the result from the start of the period to that day, so the last one equals the tile and My purchases to the tetri (a test compares them). `costsSet` is false when a sold purchase has no costs of any kind; the view then says "Before costs". No table, no job.
+
+### 16.6 Data health
+
+`GET /api/dashboards/health?days=14|30|90&market=GE|US&show=&page=` (`HealthDashboard`) reads only `source_days` (indexed on `day`) and the state of `sources`, with the same rule as Settings, Sites (`SourceEndpoints.TroublesAsync`, `NeedsYou`), and the first day of history from `KindIndex.HistoryStartAsync`. The share seen is weighted by goods. Sites come 25 a page, the worst first (needs a fix, to decide, then the lowest share), each with one `HealthAction`. `HealthView.tsx` draws the share line, `HealthMap.tsx` the map of sites by days (one tab stop; arrow keys, Home and End move; each cell a button whose name says the share and failed runs), then the table of 0.10 with the same `show`. On a copy of the dump of 9 Dec it answered in a median of 0.17 to 0.18 s.
+
+### 16.7 USA vs Georgia
+
+`GET /api/dashboards/usa?use=resell|own&kind=&page=` (`DashboardEndpoints.UsaAsync`) first says whether eBay is on and has a key, then asks `IImportService.GetBoardAsync`: every Georgian product that `ImportIdeas.FindAsync` pairs with an eBay offer that may be shown, its first such offer, in eBay's order (search, rank, id), the landed price for the chosen use (`LandedCost`, and `ImportChoice.OwnOf` for own use), and the cheapest current new Georgian shop. `UsaBoard` works out the differences and the tile counts. Best Buy never appears (it pairs by codes and is display only). Nothing is written. `UsaView.tsx` draws the dumbbell, the parts bar (`lib/landedGroups.ts`: US price, transport, taxes, fees) and the table of every part.
+
+### 16.8 Web: routes of 0.12
+
+| Route | Page | API |
+|---|---|---|
+| `/` | `HomePage` with `Today` (tiles, Look at these) | `/api/dashboards/today`, `/api/brief?period=day`, `/api/shops/home` (older blocks) |
+| `/dashboards` | leads to `/dashboards/prices` | |
+| `/dashboards/prices` | `PricesView` | `/api/shops/products/{id}`, `/api/shops/targets`, `/api/flips`, `/api/dashboards/changes` |
+| `/dashboards/changes` | `ChangesView` | `/api/dashboards/changes`, `/changes/kinds` |
+| `/dashboards/kinds` | `KindsView` | `/api/dashboards/kinds`, `/kinds/list`, `/changes/kinds` |
+| `/dashboards/money` | `MoneyView` | `/api/dashboards/money` |
+| `/dashboards/data` | `HealthView` | `/api/dashboards/health`, `/api/sources` (the table of 0.10) |
+| `/dashboards/usa` | `UsaView` | `/api/dashboards/usa`, `POST /api/import/landed` (Cost of a US price) |
+| `/resell/purchases`, `/resell/costs` | `FlipsPage` (was `/flips`, `/flips?tab=costs`; `FlipsMoved` keeps the query and `#flip-<id>`) | `/api/flips` |
+| `/settings/sites?view=health` | leads to `/dashboards/data` with the same `show` and `market` | |
+
+Dashboards, Buy to resell, Settings and the second-hand pages are lazy routes (`React.lazy` with one `Suspense`), so the first load stays under 750 KB. Tests: `web/tests/dashboards.test.tsx`, `nav.test.tsx`, `look.test.tsx`, `easier.test.tsx`, `usa-board.test.tsx`, and `screens.test.tsx`, which opens every address (old ones too) in six made-up scenarios and checks that every document title is unique.

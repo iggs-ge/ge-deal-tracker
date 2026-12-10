@@ -1,6 +1,7 @@
 import { cleanup, screen, waitFor, within } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { afterEach, describe, expect, test, vi } from 'vitest'
+import { mockClock } from '../dev/mockUpdates'
 import type { UpdateInputDto, UpdatePlanDto } from '../src/api/types'
 import { today } from '../src/lib/format'
 import { renderApp } from './renderApp'
@@ -22,8 +23,9 @@ afterEach(() => {
 describe('a product', () => {
   test('the estimate names the pages of each shop and why another is not read; then each shop says what happened', async () => {
     const user = userEvent.setup()
+    vi.spyOn(mockClock, 'hour').mockReturnValue(12) // before 20:00 in Tbilisi a few pages are kept for updates
     const { changes, client } = renderApp(`/shops/products/${MILK}`)
-    await user.click(await main().findByRole('button', { name: 'Update now' }))
+    await user.click(await main().findByRole('button', { name: 'Update now' }, { timeout: 10_000 }))
     expect(await dialog().findByText('2 sites can be read now, 2 pages, about 1 min.')).toBeTruthy()
     const sites = within(dialog().getByRole('list', { name: 'Update now' }))
     expect(sites.getByText('(33 of 40 pages left today)')).toBeTruthy()
@@ -41,9 +43,10 @@ describe('a product', () => {
     vi.spyOn(Date, 'now').mockReturnValue(now + 60_000)
     await client.refetchQueries({ queryKey: ['/shops/updates'] }) // without waiting for the next look every 3 seconds
     // Said once the product was read again from our database, with what the update found. The mock reads the same price.
-    expect(await main().findByText('Same price.')).toBeTruthy()
+    // Under a full run the second read can come a little later: wait for both lines, as the other tests do.
+    expect(await main().findByText('Same price.', {}, { timeout: 10_000 })).toBeTruthy()
+    expect(await main().findByText(/^Not read\. Not on its page any more\. Its list is read again on \d+ \w+\.$/, {}, { timeout: 10_000 })).toBeTruthy()
     expect(main().queryByText('Read again.')).toBeNull()
-    expect(main().getByText(/^Not read\. Not on its page any more\. Its list is read again on \d+ \w+\.$/)).toBeTruthy()
     expect(main().queryByText(/^Same price\. Not on its page/)).toBeNull()
     await waitFor(() => expect(main().getAllByText(/seen less than a minute ago/).length).toBeGreaterThan(0))
   })
@@ -51,7 +54,7 @@ describe('a product', () => {
   test('the same update is not asked twice within 10 minutes, and the earlier one is followed instead', async () => {
     const user = userEvent.setup()
     renderApp(`/shops/products/${MILK}`)
-    await user.click(await main().findByRole('button', { name: 'Update now' }))
+    await user.click(await main().findByRole('button', { name: 'Update now' }, { timeout: 10_000 }))
     await user.click(await dialog().findByRole('button', { name: 'Update now' }))
     await waitFor(() => expect(screen.queryByRole('dialog')).toBeNull())
     await user.click(main().getByRole('button', { name: 'Update now' }))
@@ -66,7 +69,7 @@ describe('a product', () => {
   test('a price that the app does not read is named by its shop', async () => {
     const user = userEvent.setup()
     renderApp('/shops/products/35')
-    await user.click(await main().findByRole('button', { name: 'Update now' }))
+    await user.click(await main().findByRole('button', { name: 'Update now' }, { timeout: 10_000 }))
     const own = (await within(await dialog().findByRole('list', { name: 'Not now' })).findByText('Your own price: not read by the app.')).closest('li')!
     expect(own.querySelector('.font-medium')!.textContent).toBe('Naperi')
   })
@@ -74,7 +77,7 @@ describe('a product', () => {
   test('when nothing can be read now for reasons that midnight does not end, it says why and offers no tomorrow', async () => {
     const user = userEvent.setup()
     renderApp(`/shops/products/${NOTHING_NOW}`)
-    await user.click(await main().findByRole('button', { name: 'Update now' }))
+    await user.click(await main().findByRole('button', { name: 'Update now' }, { timeout: 10_000 }))
     expect(await dialog().findByText('Nothing can be read now.')).toBeTruthy()
     const notNow = within(dialog().getByRole('list', { name: 'Not now' }))
     expect(notNow.getByText(/^Stopped: it refused us on \d+ \w+\.$/)).toBeTruthy()
@@ -95,7 +98,7 @@ describe('a product', () => {
       if (url.endsWith('/shops/updates/estimate'))
         (answer as UpdatePlanDto).notNow.push({ source: 'kalaki', name: 'kalaki.example', reason: 'notLearned', day: today(Date.now() + days * 86_400_000), items: [] })
     })
-    await user.click(await main().findByRole('button', { name: 'Update now' }))
+    await user.click(await main().findByRole('button', { name: 'Update now' }, { timeout: 10_000 }))
     expect(await dialog().findByText(/^Its page is learned at the next round, on /)).toBeTruthy()
     expect(dialog().queryByRole('button', { name: 'Do it first tomorrow' }) !== null).toBe(offered)
   })
@@ -107,7 +110,7 @@ describe('a product', () => {
       if (url.endsWith('/shops/updates/estimate'))
         (answer as UpdatePlanDto).notNow.push({ source: 'ekalata', name: 'ekalata.gov.ge', reason: 'noPages', day: today(Date.now() + 86_400_000), items: [] })
     })
-    await user.click(await main().findByRole('button', { name: 'Update now' }))
+    await user.click(await main().findByRole('button', { name: 'Update now' }, { timeout: 10_000 }))
     expect(await dialog().findByText('Its pages of today are used. From 00:00 again.')).toBeTruthy()
     expect(dialog().queryByRole('button', { name: 'Update now' })).toBeNull()
     await user.click(dialog().getByRole('button', { name: 'Do it first tomorrow' }))
@@ -124,7 +127,7 @@ describe('a product', () => {
 describe('the age of a price', () => {
   test('a price that the app read today says when, and no price says "now"', async () => {
     renderApp(`/shops/products/${MILK}`)
-    await main().findByRole('button', { name: 'Update now' })
+    await main().findByRole('button', { name: 'Update now' }, { timeout: 10_000 })
     const ages = main().getAllByText(/seen (\d+ minutes? ago|today at \d\d:\d\d|less than a minute ago|yesterday|\d+ days ago|today)/)
     expect(ages.length).toBeGreaterThan(0)
     expect(main().queryByText(/seen now/)).toBeNull()
@@ -135,7 +138,7 @@ describe('a search', () => {
   test('one line above the results says what an update of this page reads', async () => {
     const user = userEvent.setup()
     const { changes } = renderApp('/shops/find?q=milk')
-    const line = await main().findByText(/^Update now: \d+ goods? at \d+ sites?, \d+ pages?, about \d+ min\.$/)
+    const line = await main().findByText(/^Update now: \d+ goods? at \d+ sites?, \d+ pages?, about \d+ min\.$/, {}, { timeout: 10_000 })
     await user.click(within(line.parentElement!).getByRole('button', { name: 'Update now' }))
     expect(await dialog().findByText(/^It reads \d+ goods? of this page again\. Only the first 20 of a page\.$/)).toBeTruthy()
     await user.click(dialog().getByRole('button', { name: 'Update now' }))
@@ -149,7 +152,7 @@ describe('a site', () => {
   test('its card updates what the round reads next, or the lists of one kind chosen from a list', async () => {
     const user = userEvent.setup()
     const { changes } = renderApp('/settings/sites')
-    await user.click(await screen.findByRole('button', { name: 'kalaki.example' }))
+    await user.click(await screen.findByRole('button', { name: 'kalaki.example' }, { timeout: 10_000 }))
     const card = within((await screen.findByRole('heading', { name: 'kalaki.example', level: 2 })).closest('div.flex.h-full')! as HTMLElement)
     await user.click(card.getByRole('button', { name: 'Update now' }))
     expect(await dialog().findByText('1 site can be read now, 20 pages, about 2 min.')).toBeTruthy()

@@ -1,10 +1,10 @@
 # GE Deal Tracker: Business
 
-How the collected prices are meant to turn into money, how one deal is judged, and what is proven and what is not. State of version 0.10, 2026-12-07.
+How the collected prices are meant to turn into money, how one deal is judged, and what is proven and what is not. State of version 0.10, 2026-12-07; of version 0.11 (the USA, section 3.7), which ran from 2026-12-08 with the USA off until the PC restarted on 2026-12-09; and of version 0.12 (easier screens and dashboards, built in the working folder but not running yet, 2026-12-09: section 3.8). 0.12 changes no rule of how a deal is judged: it shows the same numbers in an easier way, and adds views of the market over time.
 
 Other guides: [1. Product](1-product.md) (what the screens do) · [3. System design](3-system-design.md) (parts and data) · [4. Technical flow](4-technical-flow.md) (how a price travels through the code).
 
-Real numbers in this guide were read with GET requests from the app on http://127.0.0.1:5080 on **2026-12-07**, the first day of 0.10. The app was still sorting all goods again that day (the job "facts" was running), so counts can move by some percent. They are rounded.
+Real numbers in this guide were read with GET requests from the app on http://127.0.0.1:5080 on **2026-12-07**, the first day of 0.10. The app was still sorting all goods again that day (the job "facts" was running), so counts can move by some percent. They are rounded. Version 0.11 has no real numbers: no US source was ever asked with a key. Its examples are the made-up cases of its tests and say so. Numbers of 0.12 marked "8 Dec" were measured read-only on 2026-12-08 for its plan ([PLAN_0.12.md](../PLAN_0.12.md), section 2).
 
 ---
 
@@ -36,6 +36,10 @@ flowchart LR
     G -->|owner buys| H[Purchases<br/>hold or sell facts]
     H -->|owner sells| I[Real result<br/>profit or loss]
     I -.->|which reasons worked| F
+    U["USA offers, landed in Tbilisi<br/>(0.11, your keys)"] -.-> D
+    B --> DB["Dashboards (0.12)<br/>changes, index per kind"]
+    H --> MM["My money (0.12)<br/>tied up, result, waiting"]
+    DB -.->|what to look at| D
 ```
 
 - **Collect**: 240 of 275 sources are switched on (shop sites, pricechek.ge, Geostat and second-hand boards). 11 sources are stopped: 6 of the 7 second-hand boards and 5 shop sites (Gorgia, Alta, Jaokeni, AdaShop, GoodBuild). Goods that are offered now were read on 217 sites; pricechek.ge brings prices of many more shops, so about 240 shops have prices (`/api/shops`). Each site is read within a daily page limit and with a pause between pages. How: [3. System design](3-system-design.md).
@@ -49,7 +53,7 @@ On 2026-12-07 the last two steps had no data: **0 plans and 0 purchases** (`/api
 
 ## 3. The money flows
 
-A money flow is a reason why something bought today could bring more later. The app knows five. They differ a lot in how much data supports them today.
+A money flow is a reason why something bought today could bring more later. The app knows five in Georgia, and 0.11 adds a sixth from the USA (section 3.7). They differ a lot in how much data supports them today.
 
 | Flow | Buy | Sell | What the app gives | State on 2026-12-07 |
 |---|---|---|---|---|
@@ -58,6 +62,7 @@ A money flow is a reason why something bought today could bring more later. The 
 | **Sale to after the sale** | During a shop's sale, below its usual price | Later, near the usual price | Ideas with reason "It cost more while we watched" | **0 ideas.** Needs 14 days of our own history: from about 18 December |
 | **Shop to second-hand** | New in a shop | Used, on a board | A careful second-hand price for phones, tablets and smart watches; niche sign U | **No model has a price yet.** Best case: iPhone 15 128 GB, 3 of the 12 private ads needed |
 | **Season** | In the cheap months | In the dear months | "When to buy" from Geostat, niche sign W | Clear only for clothes and shoes (mostly winter ones). Electronics: 1 to 3%, no season |
+| **USA to Georgia** (0.11) | New, on eBay, brought by a forwarder | To a private buyer, below the cheapest Georgian shop | From the USA, Include the USA in the budget, niche sign I | **Not running.** No key, no US price seen. Needs eBay's approval |
 
 Niches are not a sixth flow. They are a way to find **where** these flows happen: a kind of goods, narrowed by a brand or a fact (section 3.6).
 
@@ -140,6 +145,8 @@ A **niche** is a group of goods, such as "Construction sets, Botanical" or "Mobi
 | O. Sold out in several shops | At least 3 goods and 10% sold out in 2+ shops | 14 days of stock data: 19 December |
 | N. Stock numbers fall | Pieces in stock go down at several goods (about 30 shops give counts) | 14 days: 19 December |
 
+| I. Cheaper to bring from the USA (0.11) | Of the goods with a paired eBay offer, at least 3 and 20% are ideas from the USA. Normal and Open only | When eBay is read and pairs are answered |
+
 Two more signs were planned and are **not built**: A, "ads disappear quickly" (no source: the boards that could carry it are off until their rules are read), and R, "the lowest price rises" (needs 30 days). Details: [PLAN_MARKET.md, section 8](../PLAN_MARKET.md#8-niche-finder).
 
 Niches fall into three groups: **You can begin** (something can be bought today that passes the rules), **Worth watching** (signs, but nothing to buy at a price that leaves something), and **Too early to say** (signs whose days are not over).
@@ -147,6 +154,60 @@ Niches fall into three groups: **You can begin** (something can be bought today 
 On 2026-12-07, with Careful and 2,000 ₾: 4 to begin with (all LEGO themes: Botanical, Duplo, Friends, Jurassic World), 1 worth watching, 271 too early. With Normal: about 20 to begin with (LEGO, TVs, microwaves, phones and others).
 
 > **Worth watching example.** "Mobile phones, Apple, 13 Pro, 128 GB, used": 9 used ones at 3 shops (Gstore, Mobilecorner, Webmart), asked at about 81% of the new price, the cheapest at 1,280 ₾. Few sellers: 3 of the 34 phone sellers we read. The card says the most one may pay to break even is 1,280 ₾ (no costs set), and gives links to search by hand.
+
+### 3.7 USA to Georgia (0.11)
+
+The owner asked for it: "I want to extend it to foreign (USA) market like ebay amazon etc. ... note that above 300 lari we need to pay taxes and transportation fees also." The idea: a new thing costs less on eBay than in a Georgian shop, even after the parcel's trip and Georgian taxes. Buy it there, bring it with a forwarder, sell it here below the cheapest Georgian shop.
+
+**What it costs to bring.** The buying price of every idea from the USA is the **landed cost to resell**, never the cost "for your own use". Georgian law: goods bought to resell pay duty, VAT and fees also below 300 ₾ (Tax Code Art. 9 and 199); a parcel for your own use up to 300 ₾ and 30 kg pays none (VAT so until 1 January 2028). Above 300 ₾ the whole value is taxed, not only the part above. Rules with sources: [research/usa-import-costs.md](../research/usa-import-costs.md).
+
+```mermaid
+flowchart LR
+    P["US price<br/>+ US sales tax<br/>+ US shipping"] --> F["+ freight by kg<br/>(forwarder tariff)<br/>+ insurance"]
+    F --> CV["= customs value<br/>(the 300 ₾ test)"]
+    CV --> H["+ handling"]
+    CV --> D["+ duty<br/>(0% or 5% checked,<br/>else 12% estimate)"]
+    D --> V["+ VAT 18%<br/>on value + duty"]
+    V --> S["+ state fee<br/>+ clearance"]
+    H --> T["Landed in Tbilisi,<br/>to resell"]
+    S --> T
+```
+
+**Two made-up cases from the tests** (rate 2.5902 ₾ per $, USA2Georgia at 9.95 $ per kg):
+
+| | LEGO set | iPhone 15 128 GB |
+|---|---|---|
+| eBay price | 49.99 $, free US shipping, 1 kg (our guess) | 629 $, 0.5 kg (our guess) |
+| Landed to resell | **243.18 ₾** (157.25 ₾ for own use) | **2,006.29 ₾** |
+| Duty | 12%, an estimate: construction sets not checked | 0%, checked (phones, HS 8517) |
+| The cheapest Georgian shop | 179 ₾ | 2,899 ₾ |
+| Result | **No idea**: cheaper in Georgia than landed ("cheaper in a Georgian shop than landed") | **An idea with Normal**: sell for at most 2,899 ₾, 892.71 ₾ left over (44.5%), costs not set |
+| Why not Careful | | Careful takes only pairs by a code that a shop prints, with a checked duty; this pair was the owner's "Same" for the model |
+
+So a cheap US price alone means nothing: on the LEGO set the parcel and taxes add almost 90%. On an expensive item with 0% duty the fixed fees weigh little.
+
+**Where the selling price comes from.** Nobody pays a reseller more than a Georgian shop asks, so the most it can sell for is the cheapest current new Georgian shop price (seen in the last 7 days). Without such a price there is no idea; a cheaper Georgian price that waits for "Check it first" makes it a question, not an idea. All other sums (costs, fee, risk, left over) are those of Spend my budget, so the tab, the budget and the niches never disagree.
+
+**Why only eBay makes ideas.** Of 34 US sources, only eBay and Best Buy are open to a private person through an official API ([research/usa-sources.md](../research/usa-sources.md)). Best Buy's licence allows its data only to be displayed, so its offers are shown and never used for ideas. eBay needs its own approval (eBay Partner Network), which may be refused. Without eBay this flow is empty.
+
+**Timing.** A parcel takes weeks: the LEGO set bought on Monday 7 December arrives about 4 January 2027 (US leg, the forwarder's working days, customs; the New Year holidays counted). An estimate. The budget places a US line only if it arrives at least 7 days before the owner's sell-by day; the Georgian price may move meanwhile, and the line says so.
+
+**USA vs Georgia (0.12).** A dashboard sets the landed price of every paired eBay offer against the cheapest current Georgian shop, to resell or for own use, part by part. It shows also the products that are cheaper in Georgia, which the ideas leave out, and keeps eBay's own order. It is a snapshot of now: no US price is stored, so it can never say whether a US price is low for the USA.
+
+### 3.8 Seeing the market move (0.12, not running yet)
+
+The owner asked to "visually see price changes for products". 0.12 adds no new way to earn; it makes the existing ones easier to see and to check. What each view is worth for the money:
+
+| View | Business question | What it cannot say |
+|---|---|---|
+| Price over time (product page and Dashboards, Product prices) | Is today's price low for this product, against its own past and other shops? Change in ₾ and %, lowest and highest, each with its day | Whether anyone bought at that price |
+| Biggest changes | Where did asking prices move since yesterday or in the last 7, 30, 90 days? A fresh drop may start an idea; a rise of what you hold may help a sale | A change is found when the shop is read, so it may be days old. Most changes are shop offers starting or ending (537 of 582 on 8 Dec 2026), so they are counted apart |
+| Prices by kind | Is a whole kind getting cheaper or dearer, week to week, on the same goods? Helps to time season buying | Thin kinds (TVs, tires) will have gaps for weeks; first value 21 Dec 2026 |
+| My money | How much is tied up, what sales brought, what waits if pieces sell at your price, against the money you gave Spend my budget | "Waiting" is your number, not a forecast; the budget choice is not cash |
+| Data health | Can today's numbers be trusted? Share of goods seen in 2 days, sites that need a fix | Under half seen in 2 days is normal while most sites are read every 3 to 6 days |
+| USA vs Georgia | Is it cheaper to bring it? | Needs eBay's approval and a key; until then use Cost of a US price |
+
+The same honesty rules hold: asking prices, not sales; "Too early to say" with its day; gaps stay gaps; no forecast.
 
 ---
 
@@ -309,7 +370,11 @@ Our shop history began on **4 December 2026**. Many answers simply need time.
 | Second-hand good deal | 12 similar listings in 30 days (15 for "good deal") | Waits for the stopped boards |
 | Which reasons work | 5 sold purchases of one reason | After the owner buys and sells |
 | "Cheaper than last December" | One year of history | December 2027 |
+| Ideas from the USA (0.11) | eBay's approval and your key, eBay read, pairs answered in "Same in the USA?", current Georgian prices | When you have eBay's approval. Never a US price history: the licences allow only short copies |
 | Own season curves | Several years | Not before 2028; Geostat fills the gap |
+| Biggest changes over 7, 30, 90 days (0.12) | Shop history as long as the period | 11 Dec 2026, 3 Jan 2027, 4 Mar 2027 |
+| Index of a kind (0.12) | Two full weeks, 20 products in 3 shops each week | First week written 14 Dec, first change 21 Dec 2026; thin kinds later or never |
+| Data health over 14 days (0.12) | Rows of `source_days`, written each morning since 7 Dec | 20 Dec 2026 |
 
 ```mermaid
 gantt
@@ -320,8 +385,10 @@ gantt
     Other shops ask more, Geostat season   :done, a1, 2026-12-04, 1d
     section First weeks
     pricechek.ge pages all looked at       :a2, 2026-12-04, 2026-12-15
+    Biggest changes over 7 days            :milestone, m4, 2026-12-11, 0d
     Usual price, own-history ideas         :milestone, m1, 2026-12-18, 0d
     Stock falls, sold out                  :milestone, m2, 2026-12-19, 0d
+    First change of the index per kind     :milestone, m5, 2026-12-21, 0d
     section Later
     Check the rules with real numbers      :a3, 2027-01-01, 2027-01-31
     Same month last year                   :milestone, m3, 2027-12-04, 0d
@@ -344,6 +411,12 @@ gantt
 | **Sources can stop** | 11 sources are stopped: 6 of the 7 second-hand boards (they refused or limited us) and 5 shop sites, among them Gorgia and Alta. 25 sources showed an error on 2026-12-07 | Data health page with one action per site |
 | **Warranty and receipts** | A resold new item may lose the shop's warranty | A line under "against" |
 | **Rules of sites** | Some shops allow private use only; 23 sites wait until a person reads their rules | Such shops are never a reason or an idea |
+| **Landed cost is an estimate** (0.11) | Duty is checked for a few kinds only (phones, computers, tablets, clothes, some cosmetics), weights per kind are guesses, a state fee for a resale parcel up to 300 ₾ is not published, tariffs are of 2026-12-07 | Every part says where it comes from and whether it is an estimate; "an estimate, not a customs decision" |
+| **The rate moves** (0.11) | Customs use the rate of the day of the declaration, the app the National Bank's of today; your bank adds its own | Said under each breakdown; a parcel near 300 ₾ is warned |
+| **No US history** (0.11) | eBay allows showing for 6 hours, Best Buy 24; nothing may be kept | "Is this a low price for the USA? We cannot say." |
+| **No key, or a refused one** (0.11) | eBay may refuse the approval, Best Buy wants a company e-mail | "Cost of a US price" works without a key; the rest stays empty |
+| **US versions** (0.11) | A US iPhone has no SIM tray, US plugs and 110 to 120 V, US keyboards; no Georgian warranty | General notes under "against" on each line |
+| **Parcels added up** (0.11) | Customs may add up parcels of the same shop on the same flight | Said under "against"; nothing suggests splitting parcels |
 | **Nothing proven** | No plan, no purchase, no sale yet | The first real test is the owner's (section 10) |
 
 ---
@@ -381,11 +454,12 @@ Some measures exist in the app today; others are suggestions.
 
 | Question | Measure | In the app? |
 |---|---|---|
-| Does it make money? | Real result of sold pieces, after costs and fee | **Yes**, My plans and purchases |
+| Does it make money? | Real result of sold pieces, after costs and fee | **Yes**, My purchases; from 0.12 also Dashboards, My money, with the result over time |
 | Were the plans right? | Expected result against the real result, per category | **Yes**, after sales |
 | Which reasons work? | "Of 6 bought because another shop asked more, 4 brought more than they cost" | **Yes**, from 5 sold of one reason |
 | How long is money tied up? | Days held, money in unsold items | **Yes** |
-| Is the data fresh and complete? | Share seen in 2 days (98% on 2026-12-07), sources with errors (25), "needs you" (53) | **Yes**, Data health |
+| Is the data fresh and complete? | Share seen in 2 days (98% on 2026-12-07, 44.5% weighted by goods on 2026-12-08), sources with errors (25), "needs you" (53; in 0.12 split into 33 that need a fix and 26 to decide, 8 Dec) | **Yes**, Data health; from 0.12 day by day on Dashboards |
+| How much does the market move? | Price changes found per day, apart from shop offers; index per kind | **Yes** from 0.12 (Biggest changes, Prices by kind), not stored as a measure of the app |
 | How much can be compared? | Products in 2+ shops (2,611), compared goods in the budget (1,790) | **Yes** |
 | How much of a budget can be placed? | Placed of 2,000 ₾ with Careful (about 1,590 ₾ on 2026-12-07) | Shown on the page, not stored over time |
 | Do ideas last? | Share of ideas still standing after 7 and 14 days | **No**, an idea to build |
@@ -406,7 +480,7 @@ Everything in this section is an idea. Nothing of it is built or agreed.
 4. **Sources that show sales speed.** The boards that could carry sign A are off until a person reads their rules (decision D2 in [HANDOFF.md](../HANDOFF.md#decide-before-the-upgrade)). Without them the app cannot say how fast anything sells.
 5. **Season buying.** Winter clothes and shoes are cheapest in August and September. A season list could be tried then, with small amounts.
 6. **Check the rules with real numbers in January** (10%, 40%, 14 days, the 100-times band), once there are weeks of history.
-7. **Abroad.** Buying abroad and selling in Georgia was researched and parked: no site abroad is cleared for reading, and import costs are not verified ([research/abroad-and-import-costs.md](../research/abroad-and-import-costs.md)). The owner said: "lets stay in georgia for now".
+7. **Abroad.** First parked ("lets stay in georgia for now"), then asked for by the owner and built in 0.11 for the USA (section 3.7), which ran from 2026-12-08 with the USA off and no key. Next: apply to the eBay Partner Network, try "Cost of a US price" on things you know, and compare a few landed prices with a real parcel's bill. Other countries, Amazon through Keepa (paid) and Careful ideas from the USA are not in 0.11.
 8. **Learn per reason.** When 5 purchases of one reason are sold, give more weight to the reasons that worked. Today the app only reports them.
 
 ---
@@ -420,5 +494,7 @@ Everything in this section is an idea. Nothing of it is built or agreed.
 | Niches and their signs | [PLAN_MARKET.md](../PLAN_MARKET.md), section 8 |
 | Spend my budget, second-hand price, hold or sell, brief | [PLAN_0.9.md](../PLAN_0.9.md), sections 4 to 8 |
 | Data gathering, data health | [PLAN_0.10.md](../PLAN_0.10.md) |
+| The USA, landed cost, ideas from the USA | [PLAN_0.11.md](../PLAN_0.11.md), [research/usa-import-costs.md](../research/usa-import-costs.md) |
+| Dashboards: changes, index per kind, my money, data health, USA vs Georgia | [PLAN_0.12.md](../PLAN_0.12.md), sections 7 to 12 and 20 |
 | Second-hand good deal | [PRODUCT.md](../PRODUCT.md), section 5 |
 | What is proven and what is not | [HANDOFF.md](../HANDOFF.md) |

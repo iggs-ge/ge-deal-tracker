@@ -23,6 +23,7 @@ import { romanize } from '../lib/latin'
 import { listingName, shortFacts, siteTitle } from '../lib/listing'
 import { fullName, PROPERTY_TYPE, queryName } from '../lib/products'
 import { describeReason } from '../lib/rules'
+import { daysSince } from '../lib/shops'
 import { Icon } from './icons'
 import { PriceScale, ScaleLegend } from './price'
 import { ButtonLink, ExternalLink, linkClass, RowList, Tag, type Tone } from './ui'
@@ -284,6 +285,83 @@ export function Meta({ items }: { items: (ReactNode | null | false)[] }) {
   )
 }
 
+// ---- the age of a price, and its change ----
+
+/** After so many days a price turns grey and counts for nothing (DESIGN.md, Age stamp). */
+const OLD_AFTER_DAYS = 7
+
+export const isOldPrice = (day: string) => daysSince(day) > OLD_AFTER_DAYS
+
+/** "today", "yesterday", "5 days ago"; with the time where the app read the price itself: "3 minutes ago", "today at 01:12". */
+export function useAgeWords() {
+  const { t, f } = useI18n()
+  const seen = (day: string) => {
+    const days = daysSince(day)
+    return days <= 0 ? t('shop.today') : days === 1 ? t('shop.yesterday') : t('shop.daysAgo', { n: days })
+  }
+  const age = (day: string, at: string | null, now = Date.now()) => {
+    if (at !== null && daysSince(day) <= 0) {
+      const time = Date.parse(at)
+      const minutes = Math.floor((now - time) / 60_000)
+      if (minutes < 1) return t('shop.justNow')
+      if (minutes < 60) return t('shop.minutesAgo', { n: minutes })
+      return t('shop.todayAt', { time: f.time(time) })
+    }
+    return seen(day)
+  }
+  return { seen, age }
+}
+
+/**
+ * Where a price stands in time: "seen today at 01:12", "seen 5 days ago", or with `on` "seen on 8 Dec". Every price carries one. After 7 days it
+ * is muted; with `oldNote` it also says that the price counts for nothing.
+ */
+export function Age({ day, at = null, on = false, oldNote = false, icon = true }: { day: string; at?: string | null; on?: boolean; oldNote?: boolean; icon?: boolean }) {
+  const { t, f } = useI18n()
+  const { age } = useAgeWords()
+  const old = isOldPrice(day)
+  return (
+    <span className="inline-flex flex-wrap items-center gap-x-1 text-muted">
+      {icon && <Icon name="clock" className="size-3.5" />}
+      <span>{on ? t('age.on', { day: f.dayShort(day) }) : t('shop.seen', { when: age(day, at) })}</span>
+      {old && oldNote && (
+        <>
+          <span aria-hidden="true">·</span>
+          <span>{t('age.old')}</span>
+        </>
+      )}
+    </span>
+  )
+}
+
+/**
+ * A change of a price: "▼ 12 ₾ (−8%)". The arrow wears the direction colour (down blue, up orange: never good or bad), the numbers stay ink, and a
+ * screen reader hears "down 12 lari, 8 percent". `since` is its base: "since 1 Dec".
+ */
+export function Change({ gel, pct, since }: { gel: number; pct: number | null; since?: string }) {
+  const { t, f } = useI18n()
+  if (gel === 0) return <span className="text-sm">{[t('change.none'), since].filter(Boolean).join(' ')}</span>
+  const down = gel < 0
+  const amount = f.price(Math.abs(gel))
+  // "since 1 Dec" is not split over two lines.
+  const shown = [`${amount}${pct === null ? '' : ` (${f.changePct(pct)})`}`, since?.replaceAll(' ', ' ')].filter(Boolean).join(' ')
+  const said = [t(down ? 'change.down' : 'change.up', { amount: amount.replace(/\s₾$/u, '') }), pct === null ? null : t('change.pct', { pct: f.num(Math.abs(pct), Math.abs(pct) < 1 ? 1 : 0) }), since]
+    .filter(Boolean)
+    .join(', ')
+  return (
+    // It may wrap in a narrow tile: the amount keeps its sign with a no-break space.
+    <span className="text-sm">
+      <span aria-hidden="true" className={down ? 'text-down' : 'text-up'}>
+        {down ? '▼' : '▲'}
+      </span>{' '}
+      <span aria-hidden="true" className="tabular-nums">
+        {shown}
+      </span>
+      <span className="sr-only">{said}</span>
+    </span>
+  )
+}
+
 /** Helps to find the ad on its site. */
 export function SiteTitle({ listing, name }: { listing: ListingSummaryDto; name: string }) {
   const { t } = useI18n()
@@ -496,7 +574,7 @@ export function Pager({ page, pageSize, total, onPage }: { page: number; pageSiz
   const { t, f } = useI18n()
   const last = Math.max(1, Math.ceil(total / pageSize))
   if (last === 1) return null
-  const button = 'min-h-9 rounded-full bg-surface px-4 text-sm font-medium shadow-card disabled:opacity-40'
+  const button = 'min-h-9 rounded-full bg-surface px-4 text-sm font-medium shadow-card disabled:opacity-40 max-lg:min-h-11'
   return (
     <nav aria-label={t('pager.label')} className="mt-5 flex items-center justify-center gap-4">
       <button type="button" className={button} disabled={page <= 1} onClick={() => onPage(page - 1)}>
@@ -511,14 +589,18 @@ export function Pager({ page, pageSize, total, onPage }: { page: number; pageSiz
 }
 
 /** A compact table on a surface; scrolls sideways on narrow screens instead of breaking the page. */
-export function Table({ caption, head, rows }: { caption: string; head: string[]; rows: { key: string; cells: ReactNode[] }[] }) {
+/** "stack": below the sm breakpoint each row is a card of "label: value" lines, so that a wide table needs no sideways scroll on a phone. */
+export function Table({ caption, head, rows, stack = false }: { caption: string; head: string[]; rows: { key: string; cells: ReactNode[] }[]; stack?: boolean }) {
+  const cellClass = stack
+    ? 'px-4 py-2.5 align-top whitespace-nowrap tabular-nums sm:px-5 max-sm:flex max-sm:gap-3 max-sm:py-1 max-sm:whitespace-normal max-sm:before:w-28 max-sm:before:shrink-0 max-sm:before:text-muted max-sm:before:content-[attr(data-label)]'
+    : 'px-4 py-2.5 align-top whitespace-nowrap tabular-nums sm:px-5'
   return (
     // Focusable, so that the keyboard can scroll it too. Relative: text only for screen readers (sr-only) is placed in it, else it widens the whole page.
     // eslint-disable-next-line jsx-a11y/no-noninteractive-tabindex
     <div role="region" aria-label={caption} tabIndex={0} className="relative overflow-x-auto">
-      <table className="w-full text-left text-sm">
+      <table className={stack ? 'w-full text-left text-sm max-sm:block' : 'w-full text-left text-sm'}>
         <caption className="sr-only">{caption}</caption>
-        <thead>
+        <thead className={stack ? 'max-sm:hidden' : undefined}>
           <tr className="text-muted">
             {head.map((h) => (
               <th key={h} scope="col" className="px-4 py-2.5 font-medium whitespace-nowrap sm:px-5">
@@ -527,11 +609,11 @@ export function Table({ caption, head, rows }: { caption: string; head: string[]
             ))}
           </tr>
         </thead>
-        <tbody className="divide-y divide-line border-t border-line">
+        <tbody className={stack ? 'divide-y divide-line border-t border-line max-sm:block' : 'divide-y divide-line border-t border-line'}>
           {rows.map((row) => (
-            <tr key={row.key}>
+            <tr key={row.key} className={stack ? 'max-sm:block max-sm:py-2' : undefined}>
               {row.cells.map((cell, i) => (
-                <td key={head[i]} className="px-4 py-2.5 align-top whitespace-nowrap tabular-nums sm:px-5">
+                <td key={head[i]} data-label={stack ? head[i] : undefined} className={cellClass}>
                   <Fragment>{cell}</Fragment>
                 </td>
               ))}

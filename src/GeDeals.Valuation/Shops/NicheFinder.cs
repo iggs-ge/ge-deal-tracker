@@ -6,6 +6,7 @@ using GeDeals.Core.Dtos;
 using GeDeals.Core.Entities;
 using GeDeals.Core.Model;
 using GeDeals.Core.Shops;
+using GeDeals.Valuation.Abroad;
 using Microsoft.EntityFrameworkCore;
 
 namespace GeDeals.Valuation.Shops;
@@ -65,6 +66,7 @@ internal sealed class NicheFinder(AppDbContext db, AlertDispatcher dispatcher, T
         _profiles = await db.CostProfiles.AsNoTracking().ToDictionaryAsync(p => p.Category, ct);
         var seasons = (await ShopSeasons.LoadAsync(db, ct)).Seasons.Where(s => s.Clear).ToLookup(s => s.KindCode);
         var ideas = await IdeasAsync(ct);
+        var imports = await ImportsAsync(ct);
         var sql = new FindSql();
         var current = FindSql.And([sql.Current(today), "product_id is not null"]);
         var kinds = await sql.ReadAsync(db, $"select kind_code, count(distinct id)::int, count(distinct s)::int from finds left join lateral unnest(shops) s on true where {current} group by 1",
@@ -76,7 +78,7 @@ internal sealed class NicheFinder(AppDbContext db, AlertDispatcher dispatcher, T
 
         var found = new List<(Niche Niche, decimal? Cheapest)>();
         foreach (var (kind, goods, sellers) in kinds.Where(k => k.Goods >= FewestGoods && ShopKinds.Find(k.Kind) is { Resell: true }).OrderBy(k => k.Kind, StringComparer.Ordinal))
-            found.AddRange(await KindAsync(kind, sellers, ideas, seasons[kind].ToList(), several[kind], looks[kind], ct));
+            found.AddRange(await KindAsync(kind, sellers, ideas, imports, seasons[kind].ToList(), several[kind], looks[kind], ct));
 
         var first = await db.Niches.AsNoTracking().ToDictionaryAsync(n => n.Key, n => n.FirstShownOn, ct);
         await using (var transaction = await db.Database.BeginTransactionAsync(ct))
@@ -114,6 +116,21 @@ internal sealed class NicheFinder(AppDbContext db, AlertDispatcher dispatcher, T
         return ideas;
     }
 
+    /// <summary>
+    /// Goods with a US offer paired with them, and whether each is an idea from the USA with the risk "Normal" (docs/PLAN_0.11.md, section 8.3). Large things
+    /// count: a niche says that it needs a car itself. Empty while no market abroad is on.
+    /// </summary>
+    private async Task<Dictionary<long, NicheImport>> ImportsAsync(CancellationToken ct)
+    {
+        var now = await AbroadPairing.NowAsync(db, clock, ct);
+        if (now.Markets.Count == 0)
+            return [];
+        var found = await ImportIdeas.FindAsync(db, now, _settings, null, ct);
+        db.ChangeTracker.Clear();
+        return found.Products.ToDictionary(p => p.Row.Product.Id,
+            p => new NicheImport(p.Row.Product.Id, ImportIdeas.Pick(p, NicheRisk.Normal, _settings.SmallestDifferenceGel, true, out _) is not null));
+    }
+
     /// <summary>The saved costs of the customer for one piece, and the fee.</summary>
     private (decimal Costs, decimal Fee) Costs(string kind, decimal price)
     {
@@ -121,7 +138,7 @@ internal sealed class NicheFinder(AppDbContext db, AlertDispatcher dispatcher, T
         return (costs.Sum(c => c.AmountGel), fee);
     }
 
-    private async Task<List<(Niche, decimal?)>> KindAsync(string kind, int kindSellers, Dictionary<long, NicheIdea> ideas, List<SeasonDto> seasons,
+    private async Task<List<(Niche, decimal?)>> KindAsync(string kind, int kindSellers, Dictionary<long, NicheIdea> ideas, Dictionary<long, NicheImport> imports, List<SeasonDto> seasons,
         IEnumerable<long> several, IEnumerable<Look> looks, CancellationToken ct)
     {
         var members = await MembersAsync(kind, ideas, several, looks, ct);
@@ -147,6 +164,7 @@ internal sealed class NicheFinder(AppDbContext db, AlertDispatcher dispatcher, T
                 NicheSigns.StockFalls([.. group.Members.SelectMany(m => m.Counts)], today),
                 group.Key.Condition == ShopCondition.Used && CanCompareUsed(group.Key) ? UsedKeeps(now, groups.GetValueOrDefault(group.Key.NewText)) : null,
                 season,
+                NicheSigns.FromUsa([.. group.Members.Select(m => imports.GetValueOrDefault(m.Id)).OfType<NicheImport>()]),
             }.OfType<NicheSign>().ToList();
             if (!signs.Exists(s => NicheSigns.Strong.Contains(s.Code)))
                 continue;

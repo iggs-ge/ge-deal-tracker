@@ -28,6 +28,8 @@ internal sealed class SiteHarness : HttpMessageHandler, IAsyncDisposable
     public JumpClock Clock { get; } = new(Start);
     public List<SentRequest> Sent { get; } = [];
     public string RawFolder { get; } = Path.Combine(Path.GetTempPath(), "ge-deals-tests", Guid.NewGuid().ToString("N"));
+    /// <summary>On a file of the test, never the real secrets file.</summary>
+    public GeDeals.Core.Config.KeyStore Keys { get; }
     public Func<SentRequest, HttpResponseMessage> Answer { get; set; } = _ => throw new InvalidOperationException("No request expected.");
 
     /// <param name="shops">Made-up shops instead of the real ones.</param>
@@ -37,6 +39,8 @@ internal sealed class SiteHarness : HttpMessageHandler, IAsyncDisposable
         var services = new ServiceCollection();
         services.AddLogging().AddSingleton<TimeProvider>(Clock).AddScoped(_ => database.NewContext()).AddGeDealsCollectors();
         services.AddSingleton(new RawStore(RawFolder));
+        Directory.CreateDirectory(RawFolder);
+        services.AddSingleton(Keys = new GeDeals.Core.Config.KeyStore(Path.Combine(RawFolder, "appsettings.Local.json"), false));
         services.AddHttpClient(SiteClient.HttpClientName).ConfigurePrimaryHttpMessageHandler(() => this);
         if (shops is not null)
         {
@@ -61,7 +65,7 @@ internal sealed class SiteHarness : HttpMessageHandler, IAsyncDisposable
         // As after Resume, and with more pages a day than any test reads. The tests of the limits set their own. NewSourceTests switches
         // the two later sites on.
         await db.Sources.ExecuteUpdateAsync(x => x.SetProperty(s => s.BlockedAt, (DateTimeOffset?)null).SetProperty(s => s.DailyPageLimit, 10_000)
-            .SetProperty(s => s.Enabled, s => s.Code != SourceCodes.AutoPapa && s.Code != SourceCodes.Gancxadebebi && s.Reader == null && !SourceCodes.Shops.Contains(s.Code)));
+            .SetProperty(s => s.Enabled, s => s.Code != SourceCodes.AutoPapa && s.Code != SourceCodes.Gancxadebebi && s.Reader == null && !SourceCodes.Shops.Contains(s.Code) && s.Market == MarketCodes.Georgia));
         if (withRates)
         {
             db.ExchangeRates.Add(new ExchangeRate { Currency = "USD", ValidFrom = new DateOnly(2026, 12, 1), GelPerUnit = 2.5m });

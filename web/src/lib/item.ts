@@ -117,3 +117,34 @@ export function fromQuery({ categoryCode, filters }: ProductQuery, node: Categor
   }
   return draft
 }
+
+/**
+ * Brand and Model of a check from the search words (docs/PLAN_0.12.md, section 6, finding 2): the brand that more than half of the shop lines of
+ * these words have, and the words without it as the model, spelled as a shop writes them ("iphone 13" is "iPhone 13"). No brand is guessed without lines.
+ * `named` are the make or brand the search already found in the words: they are not repeated in the model either. A brand alone is no model.
+ */
+export function modelOf(words: string, lines: { name: string; title?: string; brand: string | null }[], named: string[] = []): { brand: string | null; model: string | null } {
+  const counts = new Map<string, number>()
+  for (const { brand } of lines) if (brand) counts.set(brand, (counts.get(brand) ?? 0) + 1)
+  const [top, n] = [...counts].toSorted((a, b) => b[1] - a[1])[0] ?? [null, 0]
+  const brand = top !== null && n * 2 > lines.length ? top : null
+  let model = words.trim().replace(/\s+/g, ' ')
+  for (const name of [...named, ...(brand ? [brand] : [])]) {
+    const lower = name.toLowerCase()
+    if (model.toLowerCase() === lower) model = ''
+    else if (model.toLowerCase().startsWith(`${lower} `)) model = model.slice(name.length + 1)
+  }
+  if (!model) return { brand, model: null }
+  const spelled = lines.flatMap((x) => [x.name, x.title ?? '']).find((name) => name.toLowerCase().includes(model.toLowerCase()))
+  if (spelled) {
+    const at = spelled.toLowerCase().indexOf(model.toLowerCase())
+    model = spelled.slice(at, at + model.length)
+  }
+  return { brand, model }
+}
+
+/** "iPhone 13" is in "Apple iPhone 13 128GB", not in "iPhone 13 mini", "iPhone 13 Pro" or "iPhone 130": a shop item of this model and no other. */
+export function hasModel(text: string, model: string): boolean {
+  const words = model.trim().replace(/[.*+?^${}()|[\]\\]/g, '\\$&').replace(/\s+/g, '\\s+')
+  return new RegExp(`(^|[^\\p{L}\\p{N}])${words}(?![\\p{L}\\p{N}])(?!\\s*(mini|pro|max|plus|ultra|lite|fe)(?![\\p{L}\\p{N}]))`, 'iu').test(text)
+}

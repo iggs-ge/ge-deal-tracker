@@ -202,6 +202,26 @@ public class WorkerTests : IAsyncLifetime
         Assert.DoesNotContain("rates", await RunAllAsync());
     }
 
+    /// <summary>Georgia off (docs/PLAN_0.11.md, section 4.2): no Georgian site, but the rate and the official facts are no market.</summary>
+    [Fact]
+    public async Task With_Georgia_off_the_rate_and_the_facts_are_still_read_and_no_live_check_starts()
+    {
+        await ResumeAllAsync();
+        var check = await AddCheckAsync();
+        await using (var db = _app.Db())
+        {
+            var settings = await db.Settings.SingleAsync();
+            settings.Data = settings.Data with { Markets = [MarketCodes.Usa] };
+            await db.SaveChangesAsync();
+        }
+        var calls = (await RunAllAsync()).Split(' ');
+        Assert.Contains("rates", calls);
+        Assert.Contains("evidence", calls);
+        Assert.DoesNotContain(calls, c => c.StartsWith("livecheck", StringComparison.Ordinal) || c == "catalog" || c.StartsWith("focus", StringComparison.Ordinal) || c.StartsWith("sweep", StringComparison.Ordinal));
+        await using (var db = _app.Db())
+            Assert.Equal(LiveCheckStatus.Queued, (await db.LiveChecks.SingleAsync(c => c.Id == check)).Status);
+    }
+
     [Fact]
     public async Task A_failing_job_does_not_stop_the_others()
     {
@@ -212,9 +232,64 @@ public class WorkerTests : IAsyncLifetime
         Assert.True(await _runner.RunNextAsync(default)); // the day of each site
         Assert.True(await _runner.RunNextAsync(default)); // rates
         Assert.True(await _runner.RunNextAsync(default)); // catalog
+        Assert.True(await _runner.RunNextAsync(default)); // the changes of shop prices, at once after a start
         Assert.False(await _runner.RunNextAsync(default)); // focus:1 fails while calculating: the worker pauses
         Assert.Null(Queue.Running);
         Assert.StartsWith("focus:2 health value:real_estate", await RunAllAsync());
+    }
+
+    /// <summary>The job Changes (docs/PLAN_0.12.md, section 9.1): at once after a start, then every 30 minutes; a failure never holds back the reading.</summary>
+    [Fact]
+    public async Task A_failing_Changes_job_does_not_hold_back_Focus_and_is_due_again_an_hour_later()
+    {
+        await ResumeAllAsync();
+        for (var i = 0; i < 4; i++)
+            Assert.True(await _runner.RunNextAsync(default)); // backup, the day of each site, rates, catalog
+        await using (var db = _app.Db())
+            await db.Database.ExecuteSqlRawAsync("alter table price_changes rename to price_changes_away");
+        _recorder.Calls.Clear();
+        Assert.False(await _runner.RunNextAsync(default)); // Changes fails: the worker pauses
+        Assert.Null(Queue.ChangesAsOf);
+        Assert.True(await _runner.RunNextAsync(default));
+        Assert.StartsWith("focus:1", string.Join(" ", _recorder.Calls)); // within the hour the reading goes on
+        await RunAllAsync();
+        await using (var db = _app.Db())
+            await db.Database.ExecuteSqlRawAsync("alter table price_changes_away rename to price_changes");
+
+        Clock.Advance(TimeSpan.FromMinutes(59));
+        await RunAllAsync();
+        Assert.Null(Queue.ChangesAsOf);
+        Clock.Advance(TimeSpan.FromMinutes(1));
+        await RunAllAsync();
+        Assert.Equal(Clock.GetUtcNow(), Queue.ChangesAsOf);
+
+        // After a finished run, not for 30 minutes; a run that found nothing moves the time too.
+        Clock.Advance(TimeSpan.FromMinutes(29));
+        await RunAllAsync();
+        Assert.Equal(Clock.GetUtcNow().AddMinutes(-29), Queue.ChangesAsOf);
+        Clock.Advance(TimeSpan.FromMinutes(1));
+        await RunAllAsync();
+        Assert.Equal(Clock.GetUtcNow(), Queue.ChangesAsOf);
+    }
+
+    /// <summary>With Worker:Enabled false the jobs that read no site still run: Changes and KindIndex too (docs/PLAN_0.12.md, section 16, part 5).</summary>
+    [Fact]
+    public async Task Without_reading_sites_the_changes_and_the_price_index_of_kinds_are_still_written()
+    {
+        Queue.ReadsSites = false;
+        var seed = new MarketSeed(_app.Db);
+        var shops = await seed.ShopsAsync();
+        // From Monday 16 Nov: the weeks of 16 and 23 Nov have ended by 2 Dec.
+        var (monday, week2) = (new DateOnly(2026, 11, 16), new DateOnly(2026, 11, 23));
+        for (var i = 0; i < 21; i++)
+            await seed.ItemAsync("phones", shops[i % 3], [new(100, monday, monday.AddDays(6)), new(95, week2, week2.AddDays(9))]);
+        await RunAllAsync();
+        Assert.NotNull(Queue.ChangesAsOf);
+        await using var db = _app.Db();
+        Assert.Equal(21, await db.PriceChanges.CountAsync());
+        Assert.Equal([100m, 95m], await db.KindIndexWeeks.Where(w => w.KindCode == "phones").OrderBy(w => w.Week).Select(w => w.IndexValue!.Value).ToListAsync());
+        await RunAllAsync(); // written once
+        Assert.Equal(2, await db.KindIndexWeeks.CountAsync());
     }
 
     [Fact]

@@ -56,13 +56,24 @@ public class Source
     /// <summary>Its robots.txt was a web page, and the customer said this. Forgotten when it is a list of rules again.</summary>
     public NoRobotsAnswer? NoRobotsAnswer { get; set; }
 
+    /// <summary>Code of markets.json (docs/PLAN_0.11.md, section 4.2). Not read while its market is off, except the sources of <see cref="Abroad.AbroadCatalog.NoMarket"/>.</summary>
+    public string Market { get; set; } = MarketCodes.Georgia;
+    /// <summary>A source abroad: the last call with the owner's key that the API answered. Null: never.</summary>
+    public DateTimeOffset? KeyWorkedAt { get; set; }
+    /// <summary>A source abroad: the API's own word for a refused key ("invalid_client", "HTTP 403"). Never the key. Null after an answer.</summary>
+    public string? KeyError { get; set; }
+    /// <summary>A source abroad: the Tbilisi day of <see cref="OffersDeleted"/> (docs/PLAN_0.11.md, section 9).</summary>
+    public DateOnly? OffersDeletedOn { get; set; }
+    /// <summary>A source abroad: its offers deleted by their licence on <see cref="OffersDeletedOn"/>. Our own bookkeeping, nothing of an offer.</summary>
+    public int OffersDeleted { get; set; }
+
     public bool IsShop => Reader is not null || Look is not null || SourceCodes.Shops.Contains(Code);
 
     /// <summary>Its robots.txt is a web page, and the customer has not said yet if it may be read without one. Nothing is asked there until then.</summary>
     public bool WaitsForRobots => Trouble == SiteTrouble.NoRobots;
 
-    /// <summary>A page of its rules was not read yet, or the customer is not sure of them. Nothing is asked before that.</summary>
-    public bool WaitsForRules => RulesAnswer != Model.RulesAnswer.Read && (Look is not null || ShopSites.Find(Code)?.Off == "rules");
+    /// <summary>A page of its rules was not read yet, or the customer is not sure of them. Nothing is asked before that. Every source abroad starts so.</summary>
+    public bool WaitsForRules => RulesAnswer != Model.RulesAnswer.Read && (Look is not null || ShopSites.Find(Code)?.Off == "rules" || Abroad.AbroadCatalog.Find(Code) is not null);
 
     /// <summary>Off for another reason than its rules, until the customer switches it on by itself: shopify (decision D1), adults, noRobots (the customer said no).</summary>
     public string? OffBecause => ShopSites.Find(Code)?.Off is { } off and not "rules" ? off : !Enabled && NoRobotsAnswer == Model.NoRobotsAnswer.No ? NoRobotsOff : null;

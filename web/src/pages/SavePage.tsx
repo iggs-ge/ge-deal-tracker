@@ -2,7 +2,8 @@ import type { ReactNode } from 'react'
 import { useSources, useStatus } from '../api/hooks'
 import { SAVE_SITES, useDomain } from '../components/domain'
 import { TypePriceLink } from '../components/shops'
-import { BackLink, Card, ExternalLink, Loaded, Notice, Page, Section } from '../components/ui'
+import { useToast } from '../components/toast'
+import { BackLink, Button, Card, ExternalLink, Loaded, Notice, Page, Section } from '../components/ui'
 import { useI18n } from '../i18n'
 
 /** Chrome makes it from the key in extension/manifest.json. The app accepts pages from this extension only. */
@@ -31,7 +32,7 @@ export function SavePage() {
               items={[
                 t('save.install.1'),
                 t('save.install.2'),
-                <Value key="folder" text={t('save.install.3')} value={folder} />,
+                <Copy key="folder" text={t('save.install.3')} value={folder} button={t('save.copyFolder')} done={t('save.copiedFolder')} />,
                 <Value key="id" text={t('save.install.4')} value={EXTENSION_ID} />,
                 t('save.install.5'),
               ]}
@@ -41,7 +42,7 @@ export function SavePage() {
             <Steps items={[t('save.use.1'), t('save.use.2'), t('save.use.3'), t('save.use.4')]} />
             <p className="mt-3 text-sm text-muted">{t('save.useNote')}</p>
             <p className="mt-3 text-sm text-muted">
-              <Value text={t('save.start')} value={folder && `powershell -ExecutionPolicy Bypass -File "${folder.replace(/extension$/, 'scripts')}\\start.ps1"`} />
+              <Copy text={t('save.start')} value={folder && `powershell -ExecutionPolicy Bypass -File "${folder.replace(/extension$/, 'scripts')}\\start.ps1"`} button={t('save.copyStart')} done={t('save.copiedStart')} />
             </p>
           </Section>
         </div>
@@ -113,7 +114,35 @@ const Points = ({ items }: { items: string[] }) => (
   </ul>
 )
 
-/** Something to copy or to compare. */
+/**
+ * A path of this PC, to copy. It is never shown: it holds the Windows user name (docs/PLAN_0.12.md, section 6, finding 17). The button writes it to the
+ * clipboard, and says so.
+ */
+function Copy({ text, value, button, done }: { text: string; value: string | undefined; button: string; done: string }) {
+  const { t } = useI18n()
+  const toast = useToast()
+  return (
+    <>
+      {text}
+      {value && (
+        <span className="mt-1.5 block">
+          <Button
+            onClick={() =>
+              void navigator.clipboard.writeText(value).then(
+                () => toast({ text: done }),
+                () => toast({ text: t('save.copyFailed') }),
+              )
+            }
+          >
+            {button}
+          </Button>
+        </span>
+      )}
+    </>
+  )
+}
+
+/** Something to compare. */
 function Value({ text, value }: { text: string; value: string | undefined }) {
   return (
     <>

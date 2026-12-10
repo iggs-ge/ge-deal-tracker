@@ -19,7 +19,7 @@ public sealed class ShopLanesTests : IAsyncDisposable
     {
         _services = new ServiceCollection().AddSingleton<IShopReader>(_shops).AddSingleton<IShopPriceService>(_shops).AddSingleton<IShopTargetService>(_shops)
             .AddSingleton<IAlertService>(_shops).AddSingleton<IShopLookService>(_shops).AddSingleton<IFlipService>(_shops).AddSingleton<IChanceService>(_shops).BuildServiceProvider();
-        _lanes = new(_services.GetRequiredService<IServiceScopeFactory>(), _board, _queue, TimeProvider.System, NullLogger<ShopLanes>.Instance);
+        _lanes = new(_services.GetRequiredService<IServiceScopeFactory>(), _board, _queue, new AbroadIdeas(TimeProvider.System), TimeProvider.System, NullLogger<ShopLanes>.Instance);
     }
 
     public async ValueTask DisposeAsync()

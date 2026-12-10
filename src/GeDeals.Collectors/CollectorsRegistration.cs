@@ -55,6 +55,11 @@ public static class CollectorsRegistration
         services.AddScoped<IShopPageImportService, ShopPageImporter>();
         services.AddScoped<IEvidenceCollector, EvidenceCollector>();
         services.AddScoped<IRateService, RateService>();
+        // Sources abroad: official APIs with the owner's key only (docs/PLAN_0.11.md, sections 4 and 6). The key store is the host's.
+        services.AddSingleton<Abroad.ApiTokens>();
+        services.AddSingleton<Abroad.IAbroadApi, Abroad.EbayApi>();
+        services.AddSingleton<Abroad.IAbroadApi, Abroad.BestBuyApi>();
+        services.AddScoped<IAbroadReader, Abroad.AbroadReader>();
         return services;
     }
 }

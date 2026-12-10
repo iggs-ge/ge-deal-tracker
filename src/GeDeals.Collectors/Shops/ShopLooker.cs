@@ -63,9 +63,11 @@ internal sealed class ShopLooker(AppDbContext db, SiteClient client, TimeProvide
         },
     };
 
+    /// <summary>A shop of Georgia: nothing while Georgia is switched off (docs/PLAN_0.11.md, section 4.2).</summary>
     public async Task<string?> NextAsync(CancellationToken ct) =>
-        (await db.Sources.AsNoTracking().Where(s => s.Look != null && s.Enabled && s.BlockedAt == null).OrderBy(s => s.Code).ToListAsync(ct))
-        .Find(s => s.Look!.Step == LookStep.Begun || (s is { Look.Step: LookStep.Goods, RulesAnswer: RulesAnswer.Read }))?.Code;
+        (await db.Settings.AsNoTracking().SingleOrDefaultAsync(ct))?.Data.Markets.Contains(MarketCodes.Georgia) == false ? null
+        : (await db.Sources.AsNoTracking().Where(s => s.Look != null && s.Enabled && s.BlockedAt == null).OrderBy(s => s.Code).ToListAsync(ct))
+            .Find(s => s.Look!.Step == LookStep.Begun || (s is { Look.Step: LookStep.Goods, RulesAnswer: RulesAnswer.Read }))?.Code;
 
     public async Task ReadAsync(string code, CancellationToken ct)
     {
@@ -204,7 +206,8 @@ internal sealed class ShopLooker(AppDbContext db, SiteClient client, TimeProvide
         if (await db.Sources.SingleOrDefaultAsync(s => s.Code == code, ct) is not { BlockedAt: null, WaitsForRules: true } source
             || source.RulesAnswer == RulesAnswer.Forbidden || source.Look is { Step: not LookStep.Rules })
             return false;
-        (source.RulesAnswer, source.RulesAnsweredOn, source.Enabled) = (answer, TbilisiTime.Today(clock), answer == RulesAnswer.Read);
+        // A source abroad stays off: its key comes after its rules, and the owner switches it on (docs/PLAN_0.11.md, section 4.1).
+        (source.RulesAnswer, source.RulesAnsweredOn, source.Enabled) = (answer, TbilisiTime.Today(clock), answer == RulesAnswer.Read && Core.Abroad.AbroadCatalog.Find(code) is null);
         if (source.Look is { } look && answer == RulesAnswer.Read)
             source.Look = look with { Step = LookStep.Goods };
         await db.SaveChangesAsync(ct);

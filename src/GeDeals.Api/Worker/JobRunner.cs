@@ -17,7 +17,9 @@ internal sealed class JobRunner(
         RotationEvery = TimeSpan.FromMinutes(15), RotationRecomputeEvery = TimeSpan.FromHours(1), ExpiredEvery = TimeSpan.FromHours(1),
         // Niches are worked out again after so long, when something was read since, or on a new day. While none was found, sooner: the first readings bring them.
         NichesEvery = TimeSpan.FromHours(4), NichesWhileNone = TimeSpan.FromMinutes(15),
-        BackupRetry = TimeSpan.FromHours(1), LiveCheckWaitsAtMost = TimeSpan.FromHours(1);
+        BackupRetry = TimeSpan.FromHours(1), LiveCheckWaitsAtMost = TimeSpan.FromHours(1),
+        // The changes of shop prices: every 30 minutes and at once after a start; after a failure not for an hour, so it never holds back the reading.
+        ChangesEvery = TimeSpan.FromMinutes(30), ChangesRetry = TimeSpan.FromHours(1);
     private const int CatalogEveryDays = 7, TriesADay = 3;
     /// <summary>The checked restore of every Sunday, after the daily backup of midnight (docs/PLAN_0.10.md, section 8.3).</summary>
     private const int RestoreCheckHour = 5;
@@ -30,6 +32,10 @@ internal sealed class JobRunner(
     private readonly Dictionary<JobKind, (DateOnly Day, int Times, DateTimeOffset At)> _failed = [];
     private DateTimeOffset? _rotationAt, _rotationRecomputedAt, _expiredAt, _backupTriedAt, _nichesAt;
     private bool _noNiches;
+    /// <summary>The highest id of shop_prices the job Changes has read. Null after a start: it begins at the highest one in its table.</summary>
+    private long? _changesMark;
+    /// <summary>The last week of the price index that is written, or that has nothing to write.</summary>
+    private DateOnly? _indexWrittenTo;
     /// <summary>Kinds of product the slow reading has changed since their last calculation.</summary>
     private readonly SortedSet<string> _rotated = [];
 
@@ -111,8 +117,11 @@ internal sealed class JobRunner(
         !(_doneOn.TryGetValue(kind, out var done) && done == today)
         && !(_failed.TryGetValue(kind, out var failed) && failed.Day == today && (failed.Times >= TriesADay || now < failed.At + DailyRetry));
 
-    private static Task<int?> NextLiveCheckAsync(AppDbContext db, CancellationToken ct) =>
-        db.LiveChecks.Where(c => c.Status == LiveCheckStatus.Queued).OrderBy(c => c.Id).Select(c => (int?)c.Id).FirstOrDefaultAsync(ct);
+    /// <summary>With Georgia off none is started, so none may stop other work either: it would be stopped and taken again for ever.</summary>
+    private static async Task<int?> NextLiveCheckAsync(AppDbContext db, CancellationToken ct) =>
+        ((await db.Settings.AsNoTracking().SingleOrDefaultAsync(ct))?.Data ?? new AppSettings()).Markets.Contains(MarketCodes.Georgia)
+            ? await db.LiveChecks.Where(c => c.Status == LiveCheckStatus.Queued).OrderBy(c => c.Id).Select(c => (int?)c.Id).FirstOrDefaultAsync(ct)
+            : null;
 
     private async Task<Job?> NextAsync(AppDbContext db, IServiceProvider services, CancellationToken ct)
     {
@@ -132,6 +141,9 @@ internal sealed class JobRunner(
                 return new Job(JobKind.SourceDays);
             _doneOn[JobKind.SourceDays] = today;
         }
+        // The price index of the kinds: every full week, from Monday 06:00; a week missed is written later, chained on the one before.
+        if (await KindIndexDueAsync(db, now, today, ct))
+            return new Job(JobKind.KindIndex);
         // Beside the other work, so that the reading goes on. A check of today, for example by the button, is enough.
         if (_restoreCheckedOn != today && now.ToOffset(TbilisiTime.Offset) is { DayOfWeek: DayOfWeek.Sunday, Hour: >= RestoreCheckHour } && backup.HasDay(today) && !checker.Running)
         {
@@ -143,9 +155,9 @@ internal sealed class JobRunner(
         var reads = queue.ReadsSites;
         if (reads && plan.Usable(SourceCodes.Nbg) && await RatesDueAsync(db, now, ct))
             return new Job(JobKind.Rates);
-        if (reads && await NextLiveCheckAsync(db, ct) is { } check)
+        if (reads && plan.GeorgiaOn && await NextLiveCheckAsync(db, ct) is { } check)
             return new Job(JobKind.LiveCheck, check);
-        if (reads && DueToday(JobKind.Catalog, today, now) && await CatalogDueAsync(db, now, today, ct))
+        if (reads && plan.GeorgiaOn && DueToday(JobKind.Catalog, today, now) && await CatalogDueAsync(db, now, today, ct))
             return new Job(JobKind.Catalog);
         while (queue.Take() is { } wanted)
         {
@@ -153,6 +165,9 @@ internal sealed class JobRunner(
                 return wanted;
             queue.Running = null;
         }
+        // It reads no site, so also without reading; before the reading, which it never holds back (docs/PLAN_0.12.md, section 9.1).
+        if (!(now < queue.ChangesAsOf + ChangesEvery) && !(_failed.TryGetValue(JobKind.Changes, out var failedChanges) && now < failedChanges.At + ChangesRetry))
+            return new Job(JobKind.Changes);
 
         // Without a rate no price can be stored, so every run would fail.
         var canRead = reads && await db.ExchangeRates.AnyAsync(ct);
@@ -213,6 +228,20 @@ internal sealed class JobRunner(
         return null;
     }
 
+    /// <summary>When a full week is not written yet. After a failure it waits an hour, and after the third one until tomorrow, as a daily job.</summary>
+    private async Task<bool> KindIndexDueAsync(AppDbContext db, DateTimeOffset now, DateOnly today, CancellationToken ct)
+    {
+        if (_failed.TryGetValue(JobKind.KindIndex, out var failed) && failed.Day == today && (failed.Times >= TriesADay || now < failed.At + DailyRetry))
+            return false;
+        var last = KindIndex.Writable(now);
+        if (_indexWrittenTo == last)
+            return false;
+        if (await KindIndex.MissingFromAsync(db, now, ct) is not null)
+            return true;
+        _indexWrittenTo = last;
+        return false;
+    }
+
     private static async Task<bool> RatesDueAsync(AppDbContext db, DateTimeOffset now, CancellationToken ct)
     {
         var last = await db.CollectionRuns.AsNoTracking().Where(r => r.Kind == RunKind.Rates).OrderByDescending(r => r.Id).FirstOrDefaultAsync(ct);
@@ -252,6 +281,17 @@ internal sealed class JobRunner(
                 break;
             case JobKind.SourceDays:
                 logger.LogInformation("Data health of the day written for {Sites} sites", await SourceDays.WriteAsync(db, clock.GetUtcNow(), ct));
+                break;
+            case JobKind.Changes:
+                var (added, mark) = await PriceChanges.FindAsync(db, _changesMark, clock.GetUtcNow(), ct);
+                _changesMark = mark;
+                queue.ChangesAsOf = clock.GetUtcNow();
+                logger.LogInformation("Changes of shop prices: {Added} found, read up to {Mark}", added, mark);
+                break;
+            case JobKind.KindIndex:
+                var weeks = await KindIndex.WriteAsync(db, clock.GetUtcNow(), ct);
+                _indexWrittenTo = KindIndex.Writable(clock.GetUtcNow());
+                logger.LogInformation("Price index of the kinds written for {Weeks} weeks", weeks);
                 break;
             case JobKind.Rates:
                 await services.GetRequiredService<IRateService>().RefreshAsync(ct);

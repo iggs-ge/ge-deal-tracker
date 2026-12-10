@@ -117,7 +117,7 @@ public sealed class ShopSame(AppDbContext db)
     }
 
     /// <summary>One model: the same key, or of a console one whose title says no memory and one that says it.</summary>
-    private static bool SameModel(string one, string other) => one == other || (ModelOf(one) == ModelOf(other) && (one.EndsWith('|') || other.EndsWith('|')));
+    public static bool SameModel(string one, string other) => one == other || (ModelOf(one) == ModelOf(other) && (one.EndsWith('|') || other.EndsWith('|')));
 
     /// <summary>The key without its memory: "sony|game-consoles|playstation 5 slim digital|".</summary>
     private static string ModelOf(string key) => key[..(key.LastIndexOf('|') + 1)];
@@ -139,6 +139,10 @@ public sealed class ShopSame(AppDbContext db)
         var score = Score(one, other, words);
         return score >= LeastScore ? Pair(one, other, SameReason.Words, score, null) : null;
     }
+
+    /// <summary>Of the words of two titles of one kind and brand, without brand, colour, kind and size, the share that both have, in percent (US offers, docs/PLAN_0.11.md, section 7.1).</summary>
+    public static int TitleScore(string kindCode, string? brand, string one, string other) =>
+        Score(new SameProduct(1, kindCode, brand, null, null, null, [], one, "", [], 0, []), new SameProduct(2, kindCode, brand, null, null, null, [], other, "", [], 0, []), []);
 
     private static int Score(SameProduct one, SameProduct other, Dictionary<long, HashSet<string>> words)
     {

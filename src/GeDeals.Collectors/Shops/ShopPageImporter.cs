@@ -62,7 +62,7 @@ internal sealed class ShopPageImporter(AppDbContext db, TimeProvider clock) : IS
 
         var known = input.Store || await db.ShopProducts.AnyAsync(p => p.Id == item.ProductId, ct);
         return new(new ShopPageDto(
-            input.Store, shop.Name, isNew, shop.PrivateUse, ShopNames.Of(item.Product!, item.Title), item.Title, item.Brand, item.Barcode, item.MakerCode,
+            input.Store, shop.Name, isNew, shop.PrivateUse, ShopNames.Display(item.Product!, item.Title), item.Title, item.Brand, item.Barcode, item.MakerCode,
             item.SizeAmount, item.SizeUnit, item.Price, priceFor, kind.Code, kind.Name, known ? item.ProductId : null), null, input.Store ? stored.ProductIds : []);
     }
 

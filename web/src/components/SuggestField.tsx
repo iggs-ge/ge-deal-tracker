@@ -82,7 +82,7 @@ export function useProductOption() {
   const { t, f } = useI18n()
   return (x: ShopSuggestedDto, onPick: () => void): ComboOption => ({
     key: `product-${x.productId}`,
-    text: <Lines first={x.name} second={x.title === x.name ? x.kindName : x.title} />,
+    text: <Lines first={x.name} second={x.title === x.name ? x.kindName : `${x.kindName} · ${x.title}`} />,
     note: x.price === null ? t('suggest.noPrice') : <Lines first={f.price(x.price)} second={x.shopName} />,
     onPick,
   })
@@ -91,7 +91,7 @@ export function useProductOption() {
 const Lines = ({ first, second }: { first: ReactNode; second: ReactNode }) => (
   <>
     <span className="block">{first}</span>
-    {second && <span className="line-clamp-1 text-[13px] opacity-80">{second}</span>}
+    {second && <span className="line-clamp-1 text-caption opacity-80">{second}</span>}
   </>
 )
 

@@ -1,18 +1,264 @@
-# Handoff — 2026-12-07
+# Handoff — 2026-12-09
 
-Read [OVERVIEW.md](OVERVIEW.md) first. Version 0.10: [PLAN_0.10.md](PLAN_0.10.md) (what and why, and what was built differently in sections 4.7, 5.6, 6.6, 7.7, 8.7, 9.6, 17 and 18), [TECHNICAL_SHOPS.md](TECHNICAL_SHOPS.md), section 28 (how). Version 0.9: [PLAN_0.9.md](PLAN_0.9.md) (what and why), [TECHNICAL_SHOPS.md](TECHNICAL_SHOPS.md), section 27 (how, and what was built differently). Version 0.8: [PLAN_0.8.md](PLAN_0.8.md) and [PLAN_MARKET.md](PLAN_MARKET.md), [TECHNICAL_SHOPS.md](TECHNICAL_SHOPS.md), sections 21 to 26, sites: [research/market.md](research/market.md) and [research/shops.md](research/shops.md). Shops of 0.7: [PRODUCT_SHOPS.md](PRODUCT_SHOPS.md). Second-hand: [PRODUCT.md](PRODUCT.md), [TECHNICAL.md](TECHNICAL.md), [PRODUCT_REVIEW.md](PRODUCT_REVIEW.md). How to run: [README](../README.md).
+Read [OVERVIEW.md](OVERVIEW.md) first. Version 0.12: [PLAN_0.12.md](PLAN_0.12.md) (what and why, and what was built differently in section 20) and [DESIGN.md](../DESIGN.md). Version 0.11: [PLAN_0.11.md](PLAN_0.11.md) (what and why, and what was built differently in section 19), the research behind it: [research/usa-sources.md](research/usa-sources.md) (the US sources) and [research/usa-import-costs.md](research/usa-import-costs.md) (the cost rules, each with its source and day). Version 0.10: [PLAN_0.10.md](PLAN_0.10.md) (what and why, and what was built differently in sections 4.7, 5.6, 6.6, 7.7, 8.7, 9.6, 17 and 18), [TECHNICAL_SHOPS.md](TECHNICAL_SHOPS.md), section 28 (how). Version 0.9: [PLAN_0.9.md](PLAN_0.9.md) (what and why), [TECHNICAL_SHOPS.md](TECHNICAL_SHOPS.md), section 27 (how, and what was built differently). Version 0.8: [PLAN_0.8.md](PLAN_0.8.md) and [PLAN_MARKET.md](PLAN_MARKET.md), [TECHNICAL_SHOPS.md](TECHNICAL_SHOPS.md), sections 21 to 26, sites: [research/market.md](research/market.md) and [research/shops.md](research/shops.md). Shops of 0.7: [PRODUCT_SHOPS.md](PRODUCT_SHOPS.md). Second-hand: [PRODUCT.md](PRODUCT.md), [TECHNICAL.md](TECHNICAL.md), [PRODUCT_REVIEW.md](PRODUCT_REVIEW.md). How to run: [README](../README.md).
 
-Contents: [Current state](#current-state) · [What changed in 0.10](#what-changed-in-010) · [What was checked in 0.10](#what-was-checked-in-010) · [Not proven in 0.10](#not-proven-in-010) · [Upgrade to 0.10](#upgrade-to-010) · [Start 0.9 again](#start-09-again-before-the-upgrade) · [Way back to 0.9](#way-back-to-09) · [What changed in 0.9](#what-changed-in-09) · [What was checked in 0.9](#what-was-checked-in-09) · [Not proven in 0.9](#not-proven-in-09) · [Upgrade to 0.9](#upgrade-to-09) · [Start 0.8 again](#start-08-again-before-the-upgrade) · [Way back to 0.8](#way-back-to-08) · [Decide before the upgrade (0.8)](#decide-before-the-upgrade) · [What changed in 0.8](#what-changed-in-08) · [What was checked in 0.8](#what-was-checked-in-08) · [Not proven in 0.8](#not-proven-in-08) · [Upgrade to 0.8](#upgrade-to-08) · [Start 0.7 again](#start-07-again-before-the-upgrade) · [Way back to 0.7](#way-back-to-07) · [What changed in 0.7](#what-changed-in-07) · [What was checked in 0.7](#what-was-checked-in-07) · [Not proven in 0.7](#not-proven-in-07) · [Upgrade to 0.7](#upgrade-to-07) · [Way back to 0.6](#way-back-to-06) · [Next steps](#next-steps) · [Rules that stay](#rules-that-stay) · [Try "Save this page"](#try-save-this-page-on-one-real-page) · [User decisions](#user-decisions-2026-12-03) · [History](#history)
+Contents: [Current state](#current-state) · [What changed in 0.12](#what-changed-in-012) · [What was checked in 0.12](#what-was-checked-in-012) · [Not proven in 0.12](#not-proven-in-012) · [Upgrade to 0.12](#upgrade-to-012) · [Way back to 0.11](#way-back-to-011) · [What changed in 0.11](#what-changed-in-011) · [What was checked in 0.11](#what-was-checked-in-011) · [Not proven in 0.11](#not-proven-in-011) · [Keys you must get](#keys-you-must-get-and-how) · [Decide (0.11)](#decide-011) · [Upgrade to 0.11](#upgrade-to-011) · [Start 0.10 again](#start-010-again-before-the-upgrade) · [Way back to 0.10](#way-back-to-010) · [What changed in 0.10](#what-changed-in-010) · [What was checked in 0.10](#what-was-checked-in-010) · [Not proven in 0.10](#not-proven-in-010) · [Upgrade to 0.10](#upgrade-to-010) · [Start 0.9 again](#start-09-again-before-the-upgrade) · [Way back to 0.9](#way-back-to-09) · [What changed in 0.9](#what-changed-in-09) · [What was checked in 0.9](#what-was-checked-in-09) · [Not proven in 0.9](#not-proven-in-09) · [Upgrade to 0.9](#upgrade-to-09) · [Start 0.8 again](#start-08-again-before-the-upgrade) · [Way back to 0.8](#way-back-to-08) · [Decide before the upgrade (0.8)](#decide-before-the-upgrade) · [What changed in 0.8](#what-changed-in-08) · [What was checked in 0.8](#what-was-checked-in-08) · [Not proven in 0.8](#not-proven-in-08) · [Upgrade to 0.8](#upgrade-to-08) · [Start 0.7 again](#start-07-again-before-the-upgrade) · [Way back to 0.7](#way-back-to-07) · [What changed in 0.7](#what-changed-in-07) · [What was checked in 0.7](#what-was-checked-in-07) · [Not proven in 0.7](#not-proven-in-07) · [Upgrade to 0.7](#upgrade-to-07) · [Way back to 0.6](#way-back-to-06) · [Next steps](#next-steps) · [Rules that stay](#rules-that-stay) · [Try "Save this page"](#try-save-this-page-on-one-real-page) · [User decisions](#user-decisions-2026-12-03) · [History](#history)
 
 ## Current state
 
-- **Port 5080 runs version 0.9**, upgraded on 2026-12-06 at 10:54 (`backups\daily\before-update-2026-12-06-105435.dump`) and running since 12:04 that day, with reading on. Database `ge_deals`; its last migration should be `20261206030254_Brief`, the last of 0.9 (not read from the database). `backups\program-0.8` was made at 10:53 (program, secrets and `ge_deals.dump` of 0.8). On 2026-12-07 at about 09:10 it answered with 275 sources, 240 of them on (199 "ok", 4 "warning", 25 "error", 11 "blocked", 1 never run, 35 "off"), 248,597 shop prices, 890 listings and a database of 0.58 GB. needsYou: 23 read their rules, 12 pages changed, 11 stopped, 6 sold out, 1 no prices. No plan and no purchase; costs are not set (`/api/flips`, `/api/cost-profiles`).
-- **Version 0.10 runs since 2026-12-07 09:37** on the real database ([what changed](#what-changed-in-010)). Copy of 0.9 for the way back: `backupsprogram-0.9` (program and `ge_deals.dump`); the app saved `backupsdailyefore-update-2026-12-07-093726.dump`. Row counts of alerts, costs, focus, listings, rules, settings, shop prices and briefs were equal before and after. The web build first failed because `@tanstack/react-query` in `web/node_modules` had lost its files; after a fresh `npm ci`, `web/vite.config.ts` now uses `preserveSymlinks` for the build too (OneDrive).
-- **`scripts\start.ps1` now starts 0.10.** It builds what is in this folder and upgrades `ge_deals` at the start. Do not run it before the [upgrade steps](#upgrade-to-010). If 0.9 must start again before that, for example after a restart of the PC: [start 0.9 again](#start-09-again-before-the-upgrade). `src\GeDeals.Api\bin\Release` and `web\dist` still hold the program of 0.9 (built on 2026-12-06 at 12:03; no file there is newer, checked on 2026-12-07).
-- **`backups\program-0.9` does not exist yet.** Make it in step 2 of the upgrade, before `start.ps1`: there is no other copy of 0.9.
-- **Nothing since 0.5 is committed** (119336d). 0.6 to 0.10 are only in the working folder. The code of 0.8 and 0.9 exists nowhere else; their built programs are in `%USERPROFILE%\ge-deal-tools\backups\program-0.8` and, after step 2, `program-0.9`. The code of 0.7 is in `backups\before-0.8`, its program in `backups\program-0.7`. Leave them as they are. Commit when the owner asks.
+- **Port 5080 ran version 0.11** since the upgrade of 2026-12-08 at 13:56 (`backups\daily\before-update-2026-12-08-135624.dump`; `backups\program-0.10` was made before it). **It is not running now**: the PC was restarted on 2026-12-09 and nobody started it again. Do not start it with `start.ps1` before you choose (next point).
+- **Choose before the next start.** `src\GeDeals.Api\bin\Release` still holds the program of 0.11 (`GeDeals.Api.dll` of 2026-12-08 13:56), but `web\dist` holds a build of 0.12 (2026-12-09 08:45): someone ran `npm run build` in the working folder. The 0.11 API with this web app would show 0.12 screens that ask for addresses 0.11 does not have. The web app of 0.11 was never copied and 0.11 is not committed, so it cannot be built again. Two ways:
+  1. **Upgrade to 0.12** ([steps](#upgrade-to-012)): `start.ps1` builds both parts of 0.12 and adds its tables. This is the way the work was made for.
+  2. **Stay on 0.11 for a while**: start the copy in `backups\program-0.11` ([way back to 0.11](#way-back-to-011)). It takes the web app from its own folder, which has none: copy `web\dist` there first, and its screens are those of 0.12 (pages that need new addresses, such as Dashboards, say they could not load). Not tried.
+- **`backups\program-0.11` was made on 2026-12-09 at 21:34**, while the app was stopped: `GeDeals.sln`, `src\GeDeals.Api\bin` (the program of 0.11) and `ge_deals.dump` (a fresh read-only `pg_dump` of `ge_deals`, 45 MB, its list checked: 366 entries). It has **no** `.secrets` folder and no `web\dist` (see above). Copy `.secrets\appsettings.Local.json` into it yourself before you use it.
+- **The working folder holds 0.12** ([what changed](#what-changed-in-012)), built and tested there only, never run against `ge_deals`. One new migration, `Version012Changes`: it only adds the tables `price_changes` and `kind_index_weeks`.
+- **Commits**: 0.10 is committed (253e766). 0.11 and 0.12 are only in the working folder, not committed. Commit when the owner asks.
+- **No US key is set.** The USA is off; eBay and Best Buy say "Read its rules first".
 - **Six second-hand sites are stopped** (myauto, mymarket, myparts, myhome and autopapa refused, ss.ge limited us). Only gancxadebebi.ge is read.
-- Price history of shops began on 2026-12-04. Our own history can show the first good price from 18 December, stock falls from 19 December. Until then most things say "Too early to say", and ideas to resell come from other shops and from pricechek.ge.
+- Price history of shops began on 2026-12-04. Most judgements say "Too early to say" until about 18 December; the first week of Prices by kind is written on Monday 14 December, its first change on 21 December.
+- **Not ours**: on 2026-12-09 two Vite dev servers answered on ports 5183 and 5197 (processes 10532 and 13844). They were not started by this work and were left alone.
+
+## What changed in 0.12
+
+The owner asked: "change ui/ux to be easier and intuitive, get best practices and skills for it" and "i want to have some kind of dashboards where i can visually see price changes for products and maybe other dashboards". So 0.12 changes how the app looks and how things are found, and adds six dashboards. It removes no ability: every screen of 0.11 stays, and every old address leads to its new place. No new site, no new source, nothing new is read. What and why: [PLAN_0.12.md](PLAN_0.12.md); what was built differently: its [section 20](PLAN_0.12.md#20-what-was-built-differently); the look: [DESIGN.md](../DESIGN.md); files and tests: [TECHNICAL_SHOPS.md, section 30](TECHNICAL_SHOPS.md#30-version-012). The design skills used: impeccable (critique, audit, polish, DESIGN.md), web interface guidelines, frontend-design (direction: a refinement of the Apple-like look of 0.11, not a new look, because the owner is not a designer and uses it daily), dataviz (forms, colours checked for colour blindness).
+
+| Part | What is new |
+|---|---|
+| The look (`LOOK`) | A design system written in [DESIGN.md](../DESIGN.md) and kept in code: named type sizes and a radius in `web/src/index.css`, colours as light and dark pairs, a blue and orange pair for direction (never green and red: a drop is good to buy and bad for what you hold), a blue ramp for amounts, five series colours checked for colour blindness; shared parts `TabBar` (with More from 7 tabs), `StatTile`, `Age`, `TooEarly`, `Change`, `FilterRow`, `ChartCard`; a shop keeps its colour when another is hidden. A web test fails on a size or radius outside the tokens. Dashboards, Buy to resell, Settings and second-hand pages load when first opened |
+| Menu and Home (`NAV`) | Menu Home, Shops, Second-hand (wide screens only), **Dashboards**, **Resell**, My list; Settings at the foot of the sidebar or as a gear in the header on a phone (bottom bar of 5). One line under the menu: "Data: no new problems" / "Data: 5 new problems". Home is **Today**: four tiles (Price changes found since yesterday, My list, My money, Sites that need a fix), each a link with its age, from one request `/api/dashboards/today`; **Look at these** (from the money brief) in place of the Money brief block; blocks show 3 or 5 rows. Buy to resell has one tab bar: Spend my budget, Ideas, My purchases, Niches, and under More From the USA, When to buy, Costs, Money brief. `/flips` leads to `/resell/purchases`, `/flips?tab=costs` to `/resell/costs` (`#flip-<id>` kept), `/settings/sites?view=health` to `/dashboards/data` |
+| Each screen easier (`EASIER`) | The 20 findings of the audit ([research/ui-audit-0.11.md](research/ui-audit-0.11.md)): product page with one main button (Track) and More, Price over time under the price; Spend my budget answers first ("2,000 ₾ · 60 days · Careful · Change"); Settings, Sites grouped (Needs you, Errors, No trouble) with details folded; a shop search with no result offers second-hand first; one Save search dialog with Tell me when where a search is one kind; Check a price takes a typed model and the words of the search; product names carry their model; "Watch this" is "Track new offers"; a short USA dialog; 44 px targets on a phone, 24 px links; written dates next to date fields; no folder path on Save a page; a unique title for every page |
+| Product prices (`PRICES`) | **Price over time** on the product page and on Dashboards, Product prices: 7, 30, 90 days or All; condition; the cheapest 5 shops or chosen ones; tiles Cheapest now, Change of the cheapest (₾ and %, since which day), Lowest, Highest; a step line per shop with gaps kept (`gapDays` in the answer); the table per shop and every price we saw. Without a product: My list as a board, 12 small charts a page |
+| The market (`MARKET`) | **Biggest changes**: 1, 7, 30 or 90 days, a kind, drops or rises, by % or ₾; the 10 largest drops and rises as bars; a table with between which days; shop offers starting or ending counted apart and hidden at first. **Prices by kind**: a weekly chained index of the same goods per kind, gaps for thin weeks, a table of all kinds for the last full week; until 21 Dec "Too early to say" and changes by kind |
+| My money (`MONEY`) | Tied up in goods, result of sales, what waits if pieces sell at your price ("Your number, not a forecast."), sold; the budget choice split into tied up and the rest ("A choice, not cash in hand"); the result as a step line; holdings with days left and tags |
+| Data health (`HEALTH`) | Moved from Settings, Sites to Dashboards: share of goods seen in 2 days per day (weighted by goods), a map of sites by days, the worst first, 25 a page, one action each; then the table of 0.10. Filters Needs a fix and To decide (the old Needs you stays for old links). USA: counts and the table per source |
+| USA vs Georgia (`USA`) | Every eBay offer paired with a Georgian product, in eBay's order: landed price against the cheapest current Georgian shop, to resell or for own use, every part with its source and "estimate". Nothing stored. With the USA off or no key (the owner today): what is needed, and Cost of a US price |
+| Backend | Two jobs that read no site: `Changes` (at once after a start, then every 30 minutes; writes `price_changes`) and `KindIndex` (from Monday 06:00; writes `kind_index_weeks`). Eight `GET` endpoints: `/api/dashboards/today`, `/changes`, `/changes/kinds`, `/kinds`, `/kinds/list`, `/money`, `/health`, `/usa` (the plan said none for the USA; built because `/api/resell/import` sorts by what is left over). `gapDays` on price periods, `afterGap` on My list points. `ShopNames.Display` names products with their model |
+| Database | One migration that only adds: `20261209022229_Version012Changes` (tables `price_changes` and `kind_index_weeks`; the keys of `price_changes` cascade, because it is derived from `shop_prices` and can be made again). No index on old tables. No new setting |
+| Not changed | Every rule of a verdict, an idea, the budget, niches, landed cost; the reading of sites and the US APIs; the data files of kinds, facts and sites (so the first start sorts and judges nothing again); `scripts\start.ps1`, `stop.ps1`; the extension (1.3). No new npm package |
+
+**The ten tasks before and after** ([PLAN_0.12.md, section 14](PLAN_0.12.md#14-task-test-after); before: the audit of 0.11, [research/ui-audit-0.11.md, section 4](research/ui-audit-0.11.md)). A step is one click, one chosen option or one typed field, counted from Home at 1280 px with made-up data (the mock).
+
+| # | Task | Before (0.11) | After (0.12) | Path in 0.12 | Note |
+|---|---|---|---|---|---|
+| 1 | What changed in prices since yesterday | 1, not done | 1 | Home tile "Price changes found since yesterday" opens Biggest changes, 1 day | Real data: a 7-day change needs 7 days of history (from 11 Dec) |
+| 2 | Find a used iPhone 13 and say if the price is good | 10, not done | 7 | Second-hand, type "iphone 13", Check a price (brand and model filled from the words), Condition, Used, the price, Check a price | Answered on the mock with "Too little to compare" and the cheapest used price of the same model in shops (1,199 ₾) |
+| 3 | How the price of one product changed this month across shops | 3, partly | 2 | Search, choose the product: Price over time is under the price, 30 days at first | Change in ₾ and %, lowest, highest and ages are tiles |
+| 4 | Which kinds got cheaper this week | 3, not done | 2 | Dashboards, Prices by kind | Mock only. Real data: "Too early to say" until 21 Dec, with changes by kind instead |
+| 5 | I have 2,000 lari: what should I buy | 3 | 1 | Resell: Spend my budget, the answer first | |
+| 6 | Is it cheaper to bring this laptop from the USA | 5, with a price found by hand | 6 | Search, choose the product, More, Cost of a US price, the US price, Count | Still needs a US price found by hand (no key). One step more than before: Cost of a US price is under More. The plan aimed at 3 |
+| 7 | How much money is in goods and what did I earn | 3 | 1 | Home tile My money opens Dashboards, My money | |
+| 8 | Is my data fresh, and which site is broken | 3 | 1 | Home tile "Sites that need a fix" opens Data health | Or the data line under the menu |
+| 9 | Save a search and be told when the price drops | 5 | 5 (4 with the first choice) | Search "tv", Enter, Save search, Tell me when (starts at "at each new lowest price"), Save | One dialog, not two |
+| 10 | Switch on the USA and add a key | 7 | 7 | Settings, the USA switch, Switch the USA on, Sources of the USA and their keys, They allow it, the key, Save and try the key | The dialog is shorter; the steps are the same. The plan aimed at 5 |
+| | **Total** | **43; 5 yes, 1 partly, 4 no** | **33** | | |
+
+"After" comes from the task scripts and screenshots of the task test of 2026-12-09 (`ge-deal-tools\ui012\after`, mock data, light and dark, 1280 and 390 px). **They were not run again when these documents were written**: a mock server could not start next to the Vite server on port 5197 (not ours, see [Current state](#current-state)), and that server was left alone. The step counts above were counted again from those scripts, and four screenshots were looked at (tasks 2, 4, 6, 10).
+
+- **Task test and technical review** (2026-12-09): the fixes are listed in [PLAN_0.12.md, section 20.6](PLAN_0.12.md#206-task-test-and-technical-review-2026-12-09-in-the-working-folder-not-running).
+
+## What was checked in 0.12
+
+| Check | Result |
+|---|---|
+| All .NET tests of the working folder, 2026-12-09, while these documents were written | **All 3,721 pass** (`dotnet test GeDeals.sln -c Release -m:1`, exit 0): 895 valuation, 1,746 collectors, 1,080 API, none failed or skipped. 0.11 had 3,575 |
+| Web, same day | **All 5,185 web tests pass** (20 files, `npm test`); `npm run lint` (oxlint, warnings denied) and `npx tsc -b` pass. 0.11 had 4,323 |
+| Web build | `vite build` into a folder of its own (not `web\dist`), then deleted: first load `index-*.js` **747.40 KB** (gzip 225.87 KB), limit 750 KB; Recharts loads apart (418.27 KB), the Dashboards page 55.45 KB |
+| The look | `look.test.tsx`: no size or radius outside the tokens is left in `web/src`. `ContractTests` compares the answers of the API with `web/src/api/types.ts` |
+| Old addresses | Web tests: `/flips`, `/flips?tab=costs`, `/flips#flip-3` and `/settings/sites?view=health` lead to their new places with the query and hash kept |
+| Speed on real data | Data health only: the daily dump of 9 Dec in `ge_deals_copy` on port 5081, 5 tries each: median 0.17 to 0.18 s, none over 0.43 s ([PLAN_0.12.md, section 20](PLAN_0.12.md#20-what-was-built-differently), 7.5). The other dashboards and the two jobs were not timed on real data |
+| Ten owner tasks | See the table above: 43 steps before, 33 after, on made-up data |
+| Migration | `Version012Changes` only adds two tables (`ShopMigrationTests`); never run on `ge_deals` |
+
+## Not proven in 0.12
+
+- **0.12 never ran on `ge_deals`.** Apart from the Data health timing on a copy (above), all checks used the made-up data of the web tests and the test databases of the backend. The screens were never seen with real data.
+- **Speed**: Home tiles, Product prices, Biggest changes, Prices by kind, My money and USA vs Georgia, and the jobs `Changes` and `KindIndex`, were not timed on real data (limit: median under 300 ms, none over 500 ms).
+- **Home height**: 3,572 px at 1280 with 3 rows a block (measured during NAV), not the 2,500 px of the plan. Decision 5 of [PLAN_0.12.md, 18.1](PLAN_0.12.md#181-decisions-for-the-owner) is open.
+- **Two tasks missed their target**: task 6 (USA laptop) takes 6 steps, not 3, and task 10 (USA key) 7, not 5. Second-hand has no link on the Shops page, so on a phone it is reached from Home, a search suggestion, or a shop search with no result ([PLAN_0.12.md, 20.0](PLAN_0.12.md#200-design-system-menu-and-easier-screens-look-nav-easier-2026-12-09-in-the-working-folder-not-running)).
+- **The task test was not run again** when these documents were written (see the note under the task table).
+- **The `KindIndex` job is first written on Monday 14 December** (the week of 7 to 13 Dec), at its first chance after 06:00. On that day, look in the newest `logs\app-*.log` for the line of `KindIndex` and at Dashboards, Prices by kind: the table of all kinds should show the week of 7 Dec. Its first change (a link) comes on 21 December.
+- The time of the `Changes` job and of Biggest changes on 0.9 GB of data was not measured. The two requests of that page now share one load while it runs.
+- The first load of the web app is 747 KB (limit 750 KB), measured on 2026-12-09.
+
+## Upgrade to 0.12
+
+**Not done.** `<user>` and the password are in `.secrets\appsettings.Local.json`. **These steps were not run as a whole.**
+
+**1. Copy 0.11.** Done on 2026-12-09: `backups\program-0.11` (see [Current state](#current-state)). Add the secrets file:
+```powershell
+cd "$env:USERPROFILE\OneDrive\Desktop\Personal\ge-deal-tracker"
+$old = "$env:USERPROFILE\ge-deal-tools\backups\program-0.11"
+New-Item -ItemType Directory "$old\.secrets" -Force
+Copy-Item .secrets\appsettings.Local.json "$old\.secrets"
+```
+If the app ran again after 2026-12-09 21:34, make the dump again first (`pg_dump`, as in [Upgrade to 0.11](#upgrade-to-011), step 2, into `$old\ge_deals.dump`).
+
+**2. Start 0.12**: `powershell -ExecutionPolicy Bypass -File scripts\start.ps1`. It builds the web app and the backend, saves `backups\daily\before-update-<time>.dump`, then adds the migration `Version012Changes`. Reading goes on where it stopped.
+
+**3. Look at**
+- the newest `logs\app-*.log`: no error after "The database is saved before it is updated", and a line of the job `Changes` after the next round.
+- Home, Shops, a search, a product page (Price over time), My list, Buy to resell.
+- Dashboards: each of the six tabs opens; Data health and Settings, Data today give the same first day of history.
+- On Monday 14 December: [Not proven in 0.12](#not-proven-in-012).
+
+## Way back to 0.11
+
+The program of 0.11 never runs on the upgraded database. Its copy goes into a **new** database, and `ge_deals` stays as it is. What was read after the upgrade is not in the copy. The program finds its files from its own folder (the `GeDeals.sln` there), so it serves `program-0.11\web\dist`, which does not exist yet: the commands below copy `web\dist` of the working folder there. Those are the screens of 0.12 (the web app of 0.11 is lost, see [Current state](#current-state)): old pages work, new pages say they could not load. **Not tried.**
+
+```powershell
+cd "$env:USERPROFILE\OneDrive\Desktop\Personal\ge-deal-tracker"
+powershell -ExecutionPolicy Bypass -File scripts\stop.ps1 -KeepDatabase
+$old = "$env:USERPROFILE\ge-deal-tools\backups\program-0.11"
+$pg  = "$env:USERPROFILE\ge-deal-tools\postgres\pgsql\bin"
+if (-not (Test-Path "$old\web\dist")) { New-Item -ItemType Directory "$old\web" -Force; Copy-Item web\dist "$old\web" -Recurse }
+& "$pg\createdb.exe" -h 127.0.0.1 -p 5433 -U <user> ge_deals_011
+& "$pg\pg_restore.exe" --no-owner -h 127.0.0.1 -p 5433 -U <user> -d ge_deals_011 "$old\ge_deals.dump"
+notepad "$old\.secrets\appsettings.Local.json"      # change the name of the database from ge_deals to ge_deals_011, save
+$env:DOTNET_ROOT = "$env:USERPROFILE\ge-deal-tools\dotnet"
+& "$env:DOTNET_ROOT\dotnet.exe" "$old\src\GeDeals.Api\bin\Release\net10.0\GeDeals.Api.dll"
+```
+Before the upgrade the same program can use `ge_deals` itself: skip `createdb`, `pg_restore` and the change of the name. It runs while the window is open, on port 5080, with reading on; Ctrl+C stops it.
+
+## What changed in 0.11
+
+The owner asked: "I want to extend it to foreign (USA) market like ebay amazon etc. so u can choose which markets to get info and to be able just like we are doing in georgia note that above 300 lari we need to pay taxes and transportation fees also. scan usa market get list of data source and implement that also". So 0.11 adds a second market beside Georgia, read only through official APIs with the owner's own keys, and shows every US price also as a landed price in lari in Tbilisi. Georgia works as before. Plan: [PLAN_0.11.md](PLAN_0.11.md). The scan of 34 US sources: [research/usa-sources.md](research/usa-sources.md).
+
+| Part | What is new |
+|---|---|
+| Markets and US sources (`MARKETS`) | Settings, **Markets**: Georgia (on) and the USA (off), each with a switch; more markets can be added as rows of `markets.json`. Switching the USA on the first time asks for the forwarder. Switching Georgia off stops every Georgian site and shop (the dollar rate, Geostat and NHTSA are still read). Two US sources, **eBay** (Browse API) and **Best Buy** (Products API), each a card in Settings, Sites, market USA, with its access type, its steps to get a key, calls of the day, and the order: rules, eBay's approval, robots.txt, key, switch. Keys only in `.secrets\appsettings.Local.json`, part `Keys`; never on a copy. **What to look for in the USA** (Settings, Markets): nothing is read there unless it is on this list: products of My list and of the Georgian ideas (0, 25, 50 or 100, default 50), a kind with a brand, a product ("Look in the USA" on its page), or words |
+| Landed cost (`LANDED`) | Every US price also as **landed in Tbilisi**, in lari, part by part: item, US sales tax, US shipping, freight by real or volume weight, insurance, handling, duty, VAT, state fee, clearance, at the National Bank rate with its day. Each part says where it comes from (official, the source, your setting, the forwarder) and whether it is an estimate. "To resell" counts duty, VAT and fees also below 300 ₾ (Tax Code Art. 9 and 199); "For your own use" uses the 300 ₾ and 30 kg limit. **Import costs** (Settings): forwarder (USA2Georgia, Camex, Gflex, Getit, another), its US state, US shipping when the shop does not say, insurance, weight and box per kind, which taxes to show, and "How we count" with every rule, its source and day. **Cost of a US price**: type a dollar price you saw yourself, choose kind and weight, and get both breakdowns; no source, no key, nothing read or stored |
+| eBay and Best Buy (`USAPI`) | A lane of its own reads the due lines of "What to look for", one call at a time per source, within the day's calls (eBay 400 of its 5,000, Best Buy 300 of its 50,000, each changeable from a list), 3 seconds apart. eBay: fixed prices of items in the USA, no auctions, in eBay's own order, with shipping to the forwarder's ZIP. Best Buy: UPC, model number, weight and size; games, music and movies dropped. Offers are **short copies** in `abroad_offers`: eBay shown 6 hours and deleted after 24, Best Buy shown 24 hours and deleted after 48, as their licences ask. No seller data is read out of an answer. The daily dumps keep the table, never its rows |
+| US prices next to Georgian ones (`PAIRS`) | A block **In the USA** on a product page and under search results (only while the USA is on): at most 5 offers of each source, each with dollar price, age, landed to resell and for own use, and a link to the offer. Best Buy pairs only by codes a shop prints (UPC = barcode, maker and model number); eBay offers are only proposed. A fourth tab in Settings, Sites, Not sorted: **Same in the USA?**, with Same, Not the same, Skip. Only new offers pair with new products. US version notes per kind (eSIM, 110 V, US keyboard) |
+| Buy in the USA, sell in Georgia (`IMPORT`) | A tab **From the USA** in Buy to resell: eBay offers paired with a Georgian product, the landed cost to resell as buying price, the cheapest current Georgian shop as the most it can sell for, the arrival day, "for" and "against". **Include the USA** in Spend my budget (each line one parcel; a line that arrives later than 7 days before the sell-by day is not placed). Niche sign **I**, "Cheaper to bring from the USA" (Normal and Open only). Careful has no ideas from the USA in 0.11, and says so |
+| Data health of the USA (`USHEALTH`) | A USA line in Data today (sources read, offers held and shown, deleted today, calls, pairs, dollar rate age, the forwarder's tariff day). Settings, Sites, market USA, view Data health: one row per source with its key, rules, calls, lines due, offers and one action |
+| Database | Five migrations, each only adds: `20261207095106_Version011Markets` (`sources.market`, `key_error`, `key_worked_at`; table `abroad_searches`), `20261207181056_Version011Offers` (`abroad_offers`), `20261207201825_Version011Pairs` (`market_pairs`), `20261208043205_Version011Health` (`sources.offers_deleted`, `offers_deleted_on`), `20261208080231_Version011Barcode` (an index on `shop_items.barcode`). Two new rows in `sources`: `ebay-us` and `bestbuy`, both off. New settings in the jsonb row (`Markets`, `AbroadIdeaProducts`, `Approvals`, `Import`): old settings read as Georgia alone and the import defaults |
+| Not changed | Georgian lists, verdicts, ideas, the budget without "Include the USA", niches without sign I, `finds`: the same. `shop-kinds.json`, `shop-models.json`, `shop-facts.json` and `shop-sites.json` did not change, so the first start sorts and judges nothing again. No Georgian site is switched on. `scripts\start.ps1`, `stop.ps1`, the extension (1.3) |
+
+What was built differently from the plan: [PLAN_0.11.md, section 19](PLAN_0.11.md#19-what-was-built-differently).
+
+## What was checked in 0.11
+
+| Check | Result |
+|---|---|
+| All tests of the working folder, 2026-12-08, while these documents were written | **All 3,575 .NET tests pass** (`dotnet test GeDeals.sln -c Release -m:1`, exit 0): 869 valuation, 1,727 collectors, 979 API, none failed or skipped. 0.10 had 3,311 |
+| Web | **All 4,323 web tests pass** (15 files, `npm test`); `npm run lint` and `npx tsc -b` pass. 0.10 had 3,857 |
+| Landed cost | `LandedCostTests` (pure): a LEGO set at 49.99 $ with free shipping, 1.0 kg, USA2Georgia, rate 2.5902: **243.18 ₾ to resell, 157.25 ₾ for own use**; a phone at 629 $: 2,006.29 ₾ for both uses; 300.00 ₾ is free for own use, 300.01 ₾ is not; 30.1 kg is not; VAT of parcels counted from 1 Jan 2028; state fee bands 20, 100, 300 ₾; Camex charges volume only above 10 kg and never for clothing and shoes; arrival from Monday 7 Dec with USA2Georgia about 4 Jan 2027 (1 Jan a holiday); no text says "split", "save" or "tax free" for resale. `ImportRulesTests`: "Cost of a US price" gives the same 243.18 and 157.25 ₾ with no source on and no key, reads nothing and changes no row |
+| Keys | `KeysTests`: the real `.secrets\appsettings.Local.json` has the same SHA-256 before and after every key request of the tests; a copy saves no key (409); no answer, log line or stop reason holds the key; a key is saved only after the rules (and for eBay the approval); saving makes exactly one counted call and leaves the source off |
+| Georgia unchanged | `AbroadPairTests`: with US offers, the Georgian lines, verdicts and `finds` rows of a product are the same; `MarketsTests`: with Georgia off no Georgian site is read, and on again it is |
+| Backups | `StartTests.Backups_keep_no_offer_abroad`: a daily dump restored into a scratch database has `abroad_offers` with 0 rows and all `sources` rows |
+| Migrations of 0.11 | `ShopMigrationTests` on a made-up database: `Version011Markets`, `Offers`, `Pairs` and `Health` add only what they name, and all old tables have the same content after `Up` and after `Down`. `Version011Barcode` (one index) has no test of its own; the whole suite runs on it |
+| Live state, 2026-12-08 | GET on port 5080 (0.10): the numbers in [Current state](#current-state). No US site or API was asked in this step. The official pages behind the rules were read on 2026-12-07 ([research/usa-sources.md](research/usa-sources.md), [research/usa-import-costs.md](research/usa-import-costs.md)) |
+
+## Not proven in 0.11
+
+- **No US source was ever asked with a key.** Every answer of eBay and Best Buy in the tests is made up from their official documents (`tests/GeDeals.Collectors.Tests/Fixtures/ebay-us-token.json`, `ebay-us-search.json`, `bestbuy-products.json`). The exact `X-EBAY-C-ENDUSERCTX` value, eBay's shipping to the forwarder's ZIP, Best Buy's 403 for a used day and the robots.txt of `api.bestbuy.com` (403 to a plain request on 2026-12-07) are from documents and one plain request, not from a call with a key. **No US price was ever seen**; every dollar price in the documents is made up and says so.
+- **The owner may get no key.** Best Buy gives no key to free e-mail addresses (Gmail, Yahoo); whether an address on his own domain is enough is unverified. eBay's production Buy APIs need an approval through the eBay Partner Network, judged "based on the proposed business model". Without a key the In the USA blocks, From the USA, sign I and "Include the USA" stay empty; "Cost of a US price" still works.
+- **Nothing of 0.11 ran on the real database or on a copy of it.** The look at real data on a copy on port 5081 (PLAN_0.11.md, section 12, Part 4) was not done: no `ge_deals_copy`, no `.artifacts\copy`. So the five migrations never ran on a copy of `ge_deals`, how many lines "What to look for in the USA" makes from the real ideas was not counted, and landed costs were not looked at next to real Georgian ideas. The first start was not timed; it should be short, because no data file of kinds or facts changed (an index on `shop_items.barcode`, about 270,000 rows, is the largest step).
+- **The cost rules are an estimate, not a customs decision.** Duty is checked only for phones, computers and tablets, clothing, shampoo and deodorant; every other kind counts 12% and says "not checked". The state fee of a parcel up to 300 ₾ declared for resale (20 ₾) was not found and is an estimate. The summing of parcels "of the same shop on the same flight" is the forwarders' word. What applies to parcels after 1 Jan 2028 is not settled. Default weights per kind are our guesses. Forwarder tariffs are of 2026-12-07; USA2Georgia does not publish its volume divisor (6,000 counted); Camex shows 8.95 and 8.35 $ per kg on one page (8.95 counted).
+- **eBay's display rules for this app are not answered.** Whether the In the USA line counts as a "View Item page", and whether ranking ideas that use an eBay offer counts as sorting eBay items, waits for eBay or the Partner Network (PLAN_0.11.md, 15.1, question 4). eBay offers are shown in eBay's order. eBay's shipping is always asked for the ZIP of USA2Georgia (19726, Delaware), also when another forwarder is chosen.
+- **Best Buy's licence** may be read otherwise by Best Buy (PLAN_0.11.md, 15.2). Its offers are only shown, never used for ideas, the budget, niches or proposed pairs.
+- **Pairs and speed**: "Same in the USA?" was timed only in the test database (worst case 800 offers in about 4 s). How many proposed pairs are really one product is unknown. Very few Georgian products have a US barcode (510 of 17,801 with a barcode on 2026-12-07, no phone), so most pairs will need the owner's answer.
+- **The screens were tried only with made-up data** (the web tests and the mock of `npm run dev:mock`). No real US offer was ever on a screen.
+- **Saving a key writes the secrets file again.** Its other parts stay, but comments in the file are lost and it is written as indented JSON (`KeyStore`). The file is in OneDrive.
+- `docs/TECHNICAL_SHOPS.md` has no section 29 for 0.11; PLAN_0.11.md, section 19 is the record of what was built differently. `CLAUDE.md` still says "Foreign sources are a later phase".
+- All of [Not proven in 0.10](#not-proven-in-010) that is still open: 0.10 runs since 2026-12-07, but its repair, kinds, Update now and "Same product?" were not looked at with the owner on real data in this work.
+
+## Keys you must get, and how
+
+The app never makes an account and never reads a US site without an official API and your own key. In the app the order is fixed: **switch the USA on** (Settings, Markets), then on the card of the source (Settings, Sites, market USA, or "Sources of the USA and their keys" under Markets): **Read its rules**, for eBay **its approval**, an answer about **robots.txt** if the card asks, then **Your key** and **Save and try the key**, then the source's **switch**. Each step appears only after the one before it. The key goes only into `.secrets\appsettings.Local.json`, part `Keys`, and is not shown again. The keys of these two APIs can read prices only, not buy or pay; you can delete a key at the source at any time, or with **Remove the key** on the card (the source is then switched off).
+
+| | Best Buy | eBay |
+|---|---|---|
+| What you need | An e-mail address of a company or of your own domain. Best Buy gives no key to free addresses such as Gmail or Yahoo (its developer blog, 2016); whether your own domain is enough is unverified | A free eBay developer account with your own e-mail, and **eBay's approval** of production access to its Buy APIs through the eBay Partner Network. eBay says these APIs are "intended for eBay partners only" and "require an additional license"; "Acceptance of applications is based on the proposed business model". There is no guarantee |
+| Outside the app | 1. developer.bestbuy.com, "Get API key", sign up. 2. Open Best Buy's mail, activate the key, copy it | 1. developer.ebay.com, make the account. 2. "Application Keysets": create the **Production** keyset, copy the **App ID** and the **Cert ID**. 3. "Notifications" beside the App ID, Marketplace Account Deletion: switch "Not persisting eBay data" on, confirm, choose the reason, Submit (eBay turns the keyset on only after this choice; whether eBay takes 24-hour copies as "not persisting" is unverified). 4. Apply through the eBay Partner Network and wait. A keyset that answers is no approval |
+| In the app | 3. Read developer.bestbuy.com/legal (link on the card), answer "Read its rules". 4. Paste the key, **Save and try the key**: one call. If the card asks "May Best Buy's API be read without a robots.txt?" (api.bestbuy.com gave its robots.txt only to programs with a key on 2026-12-07; the app never sends your key for it), answer, then **Try the key**. 5. Switch Best Buy on | 5. Approval: choose "eBay approved my Buy API production access" and its day. 6. Read the API License Agreement and the Buy APIs Requirements (links), answer "Read its rules". 7. Paste App ID and Cert ID, **Save and try the key**: one token request and one search. 8. Switch eBay on |
+| What it gives | Offers shown on product pages and in search, with "Data from Best Buy"; never in ideas, the budget, niches or proposed pairs (its licence allows the copy only to display it) | Offers on product pages and in search, "Same in the USA?", From the USA, "Include the USA" and sign I |
+| Its limit, and the app's default | 50,000 calls a day, 5 a second; the app uses at most 300 a day (100, 300, 1,000, 5,000) | 5,000 calls a day; the app uses at most 400 a day (200, 400, 1,000, 2,500, 4,500), plus the token once in 2 hours |
+
+A wrong key: "Best Buy refused your key" or "eBay refused your key: invalid_client", and the source stops until you save a new key. Best Buy answers 403 both for a wrong key and for a day whose calls are used; the card names both. Then fill **What to look for in the USA** (Settings, Markets). Without any key: Settings, Markets, **Import costs**, "Cost of a US price".
+
+## Decide (0.11)
+
+The plan asked the owner seven questions before building (PLAN_0.11.md, 15.1). They were not answered in this work; 0.11 was built with the plan's choices. Each can be changed later:
+
+1. **Your forwarder.** USA2Georgia is the default only because it publishes the most rules. Choose yours in Import costs.
+2. **Resale is taxed in full** in every resale number, also below 300 ₾ (Tax Code Art. 9, 199). "For your own use" is a second line.
+3. **eBay's Partner Network**: apply or not. When you apply, ask whether the app's In the USA line needs the "View Item page" rules, and whether ranking ideas with an eBay offer is "sorting". If the answer is no, eBay leaves ideas, the budget and sign I.
+4. **Keys in OneDrive**: the secrets file is in the OneDrive folder, so a key goes to the cloud with it. Keep it so, or move the project folder out of OneDrive first.
+5. **Best Buy only to display**, as built, or ask Best Buy whether ideas from its short copies are allowed.
+6. Approve 0.11 after a look at it. `CLAUDE.md` still says "No code until the user approves the product doc" and "Foreign sources are a later phase".
+
+## Upgrade to 0.11
+
+**Not done.** The steps, as for 0.10: `<user>` and the password, which the programs ask for, are in `.secrets\appsettings.Local.json`. **These steps were not run as a whole.**
+
+**1. Stop the app, keep the database running**
+```powershell
+cd "$env:USERPROFILE\OneDrive\Desktop\Personal\ge-deal-tracker"
+powershell -ExecutionPolicy Bypass -File scripts\stop.ps1 -KeepDatabase
+```
+
+**2. Copy the database and the program of 0.10**, before `start.ps1`, because it builds over `src\GeDeals.Api\bin` and `web\dist`. There is no other copy of the built program of 0.10 (its code is commit 253e766). The same as `backups\program-0.9`.
+```powershell
+$old = "$env:USERPROFILE\ge-deal-tools\backups\program-0.10"
+$pg  = "$env:USERPROFILE\ge-deal-tools\postgres\pgsql\bin"
+New-Item -ItemType Directory "$old\.secrets", "$old\src\GeDeals.Api", "$old\web"
+Copy-Item GeDeals.sln $old
+Copy-Item .secrets\appsettings.Local.json "$old\.secrets"
+Copy-Item src\GeDeals.Api\bin "$old\src\GeDeals.Api" -Recurse
+Copy-Item web\dist "$old\web" -Recurse
+& "$pg\pg_dump.exe" -Fc -h 127.0.0.1 -p 5433 -U <user> -f "$old\ge_deals.dump" ge_deals
+& "$pg\pg_restore.exe" --list "$old\ge_deals.dump" | Select-Object -First 12
+dir $old, "$old\src\GeDeals.Api\bin\Release\net10.0\GeDeals.Api.dll", "$old\web\dist\index.html"
+```
+Go on only when the list of the dump is shown and the files are there, and `GeDeals.Api.dll` is of 2026-12-07. The database was 0.90 GB on 2026-12-08 (the daily dump 40 MB), so it takes some minutes. The copy has the password of the database (and, later, no key: none is set yet), so do not share this folder.
+
+**3. Start 0.11**: `powershell -ExecutionPolicy Bypass -File scripts\start.ps1`. It builds the web app and the backend. Before the app changes the tables it saves `backups\daily\before-update-<time>.dump`; if that fails, it changes nothing and does not start. Then the five migrations of 0.11, and two new sources, `ebay-us` and `bestbuy`, both off. There is no repair, and no job sorts or judges all goods again. Reading of Georgia goes on where it stopped. The USA stays off until you switch it on.
+
+**4. The extension** did not change (1.3). Nothing to do.
+
+**5. Look at**
+- the newest `logs\app-*.log`: no error after "The database is saved before it is updated".
+- Home, a search, a product page, Buy to resell, Budget and Niches: as before, with the USA off.
+- Settings, **Markets**: Georgia on, the USA off. Switch the USA on: the dialog "Read the USA?" asks for your forwarder. Settings, Sites, market USA: eBay and Best Buy, each "Read its rules first", nothing read.
+- A LEGO product page: **Cost of a US price** with 49.99 $, free shipping: the breakdown, to resell about 243 ₾ and for own use about 157 ₾ at a rate near 2.59 (the exact sum follows the rate of the day).
+- Settings, Markets, **Import costs** and **How we count**.
+- With a key ([Keys you must get](#keys-you-must-get-and-how)): the key test says "Your key works. 1 call used.", the source is still off until you switch it on. Then a product page: **Look in the USA**, and after its next reading the block In the USA. The next daily dump holds no row of `abroad_offers`.
+- Settings, Data: the USA line of Data today, once the USA is on.
+
+**If `start.ps1` stops while it builds**, the database is not changed. As long as `backups\daily` has no new `before-update-*.dump`, the program of 0.10 can use `ge_deals` itself: [start 0.10 again](#start-010-again-before-the-upgrade).
+
+## Start 0.10 again before the upgrade
+
+Only while the owner has not upgraded. **Not tried.** In PowerShell, in the project folder:
+```powershell
+$tools = "$env:USERPROFILE\ge-deal-tools"
+& "$tools\postgres\pgsql\bin\pg_isready.exe" -h 127.0.0.1 -p 5433      # if it does not say "accepting connections":
+& "$tools\postgres\pgsql\bin\pg_ctl.exe" -D "$tools\pgdata" -l "$tools\postgres.log" -w start
+```
+Then step 2 of the upgrade, if `backups\program-0.10` does not exist yet. `src\GeDeals.Api\bin\Release` and `web\dist` hold 0.10 as long as nobody ran `start.ps1` or `npm run build`. Then:
+```powershell
+$env:DOTNET_ROOT = "$tools\dotnet"
+& "$env:DOTNET_ROOT\dotnet.exe" "$tools\backups\program-0.10\src\GeDeals.Api\bin\Release\net10.0\GeDeals.Api.dll"
+```
+The secrets file there still names `ge_deals`, so this is the same database, with reading on. The app runs as long as the window is open. `scripts\stop.ps1` does not find it: Ctrl+C stops it.
+
+## Way back to 0.10
+
+The program of 0.10 never runs on the upgraded database. Its copy goes into a **new** database, and `ge_deals` stays as it is. What was read after the upgrade is not in the copy; US offers are short copies anyway and are never in a dump. Prices can be saved by hand before: `http://127.0.0.1:5080/api/export/shop_prices.csv?from=<first day>&to=<today>`. Plans, purchases, the answers of "Same product?", "Same in the USA?" and the lines of "What to look for in the USA" have no export: write down those made after the upgrade. Keys stay in the secrets file of the project folder; the copy in `program-0.10` has none. **Not tried.**
+
+```powershell
+cd "$env:USERPROFILE\OneDrive\Desktop\Personal\ge-deal-tracker"
+powershell -ExecutionPolicy Bypass -File scripts\stop.ps1 -KeepDatabase
+$old = "$env:USERPROFILE\ge-deal-tools\backups\program-0.10"
+$pg  = "$env:USERPROFILE\ge-deal-tools\postgres\pgsql\bin"
+& "$pg\createdb.exe" -h 127.0.0.1 -p 5433 -U <user> ge_deals_010
+& "$pg\pg_restore.exe" --no-owner -h 127.0.0.1 -p 5433 -U <user> -d ge_deals_010 "$old\ge_deals.dump"
+notepad "$old\.secrets\appsettings.Local.json"      # change the name of the database from ge_deals to ge_deals_010, save
+$env:DOTNET_ROOT = "$env:USERPROFILE\ge-deal-tools\dotnet"
+& "$env:DOTNET_ROOT\dotnet.exe" "$old\src\GeDeals.Api\bin\Release\net10.0\GeDeals.Api.dll"
+```
+It runs while the window is open, on port 5080, with reading on. To make it the program of `start.ps1` again, the working folder must hold 0.10: its code is commit 253e766 (ask before any git command that changes the folder: 0.11 is not committed).
 
 ## What changed in 0.10
 

@@ -3,7 +3,7 @@ import { useShopNewYear, useShops } from '../api/hooks'
 import type { ShopNewYearDto, ShopPartDto } from '../api/types'
 import { PriceList } from '../components/PriceList'
 import { JudgeDates } from '../components/shops'
-import { BackLink, ButtonLink, EmptyState, linkClass, Loaded, Page } from '../components/ui'
+import { BackLink, ButtonLink, chipClass, EmptyState, linkClass, Loaded, Page } from '../components/ui'
 import { useI18n } from '../i18n'
 import { newYearKey, partKey } from '../lib/shops'
 import { useFilterParams } from '../lib/useParams'
@@ -39,7 +39,7 @@ function Season({ data }: { data: ShopNewYearDto }) {
               <NavLink
                 to={`/shops/new-year/${x.code}${all ? '?mine=0' : ''}`}
                 aria-current={x.code === current.code ? 'page' : undefined}
-                className={`inline-flex items-baseline gap-2 rounded-full px-4 py-2 text-sm font-medium shadow-card ${x.code === current.code ? 'bg-accent text-white' : 'bg-surface hover:bg-well'}`}
+                className={`${chipClass} gap-2 px-4 shadow-card ${x.code === current.code ? 'bg-accent text-white' : 'bg-surface hover:bg-well'}`}
               >
                 {t(partKey(x.code))}
                 <span className={x.code === current.code ? '' : 'text-ink/75'}>{f.num(x.priceCount)}</span>
@@ -68,7 +68,7 @@ function Part({ part, validOn }: { part: ShopPartDto; validOn: string }) {
                 type="button"
                 aria-pressed={get('kind') === x.code}
                 onClick={() => set({ kind: get('kind') === x.code ? '' : x.code, brand: '', size: '' })}
-                className={`rounded-full px-3.5 py-1.5 text-sm font-medium shadow-card ${get('kind') === x.code ? 'bg-ink text-canvas' : 'bg-surface hover:bg-well'}`}
+                className={`${chipClass} shadow-card ${get('kind') === x.code ? 'bg-ink text-canvas' : 'bg-surface hover:bg-well'}`}
               >
                 {x.name} <span className={get('kind') === x.code ? '' : 'text-ink/75'}>{f.num(x.priceCount)}</span>
               </button>

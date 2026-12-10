@@ -8,13 +8,14 @@ import { KindsPicker } from './ShopKinds'
 import { ActionError, Button, Card } from './ui'
 
 const BLOCKS: Record<string, Key> = {
-  myList: 'nav.myList', newYear: 'newYear.title', ideas: 'home.ideas', worthALook: 'home.worthALook', endsSoon: 'home.endsSoon', secondHand: 'home.secondHand', toSell: 'home.toSell', cheaper: 'home.cheaper', brief: 'home.brief', dataToday: 'home.dataToday',
+  glance: 'home.glance', brief: 'home.look', myList: 'nav.myList', newYear: 'newYear.title', ideas: 'home.ideas', worthALook: 'home.worthALook', endsSoon: 'home.endsSoon', secondHand: 'home.secondHand', toSell: 'home.toSell', cheaper: 'home.cheaper', dataToday: 'home.dataToday',
 }
 /** As on the server, ShopSettings.AllBlocks. */
-const HIDDEN_AT_FIRST = ['toSell', 'cheaper', 'brief', 'dataToday']
-const AT_FIRST: ShopBlock[] = Object.keys(BLOCKS).map((code) => ({ code, shown: !HIDDEN_AT_FIRST.includes(code), rows: 5, value: null }))
-const ROWS = [3, 5, 10]
-const WITHOUT_ROWS = ['newYear']
+const HIDDEN_AT_FIRST = ['toSell', 'cheaper', 'dataToday']
+const AT_FIRST: ShopBlock[] = Object.keys(BLOCKS).map((code) => ({ code, shown: !HIDDEN_AT_FIRST.includes(code), rows: 3, value: null }))
+/** Home shows 3 rows of a block at first, at most 5 (docs/PLAN_0.12.md, section 5.2); 10 of an older choice is shown as 5. */
+const ROWS = [3, 5]
+const WITHOUT_ROWS = ['newYear', 'glance', 'brief']
 const keyOf = (x: ShopBlock) => `${x.code} ${x.value ?? ''}`
 
 /** The parts of the home page. Saved at once. The button that was pressed keeps the focus, so "Up" can be pressed again. */
@@ -54,7 +55,7 @@ export function BlockEditor({ settings }: { settings: ShopSettings }) {
                 {block.value !== null && <RemoveButton label={t('form.removeValue', { value: name })} onClick={() => change(shown.filter((x) => x !== block))} />}
                 {block.shown && !WITHOUT_ROWS.includes(block.code) && (
                   <span className="w-24">
-                    <SelectField hideLabel label={t('home.rowsLabel', { name })} value={String(block.rows)} onChange={(rows) => replace({ rows: Number(rows) })} options={ROWS.map((n) => ({ value: String(n), label: t('home.rows', { n }) }))} />
+                    <SelectField hideLabel label={t('home.rowsLabel', { name })} value={String(Math.min(block.rows, 5))} onChange={(rows) => replace({ rows: Number(rows) })} options={ROWS.map((n) => ({ value: String(n), label: t('home.rows', { n }) }))} />
                   </span>
                 )}
                 {(['up', 'down'] as const).map((step) => (

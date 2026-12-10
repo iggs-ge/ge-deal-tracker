@@ -10,7 +10,7 @@ const sign = (code: NicheSign['code'], part: Partial<NicheSign> = {}): NicheSign
 })
 
 export function createNiches(scenario: Scenario, inside: Inside) {
-  let choices: NicheChoices = { money: 2000, days: 60, large: false, kinds: [], risk: 'careful', condition: null, mostPieces: 2, mostKindPct: 40, mostShopPct: 50, sellAt: null }
+  let choices: NicheChoices = { money: 2000, days: 60, large: false, kinds: [], risk: 'careful', condition: null, mostPieces: 2, mostKindPct: 40, mostShopPct: 50, sellAt: null, includeUsa: false }
   const marks = new Map<string, { followed?: boolean; hidden?: boolean }>()
   const idOf = (title: string) => inside.items.find((x) => x.spec.title === title)?.productId ?? 1
 
@@ -30,6 +30,8 @@ export function createNiches(scenario: Scenario, inside: Inside) {
             sign('otherShops', { met: true, metCareful: true, count: 3, of: 4, amount: 38, sources: ['kalaki.example', 'pricechek.ge'], goods: [idOf('კონსტრუქტორი Kubi City 512 დეტალი')] }),
             sign('soldOut', { met: true, metCareful: true, count: 1, of: 3, days: 14, sources: ['pricechek.ge'] }),
             sign('usedKeeps', { met: true, metCareful: true, count: 1, of: 1, amount: 110, percent: 85, sources: ['meore.example'] }),
+            // I: made up, as if eBay offers of 3 sets had been paired; never met with Careful.
+            sign('fromUsa', { met: true, metCareful: false, count: 3, of: 4 }), // counts only: its US offers are asked live (/resell/import?niche=)
             later('stockFalls', 9),
           ],
       against: ['buyerCanToo', 'oneSeller'], begin: 129, beginCount: 1, leftOver: 22, leavesNothing: 147,

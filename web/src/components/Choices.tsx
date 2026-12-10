@@ -25,7 +25,7 @@ export const useSaveChoices = () => useAction((next: NicheChoices) => api.put('/
  * What the customer wants, all from lists. The niches and "Spend my budget" share it. `budget`: the page of the budget, with its limits, and without
  * "New or used", because only new goods are ideas.
  */
-export function ChoicesCard({ choices: saved, budget }: { choices: NicheChoices; budget?: { boards: BudgetBoardDto[] } }) {
+export function ChoicesCard({ choices: saved, budget }: { choices: NicheChoices; budget?: { boards: BudgetBoardDto[]; usa?: boolean } }) {
   const { t, f } = useI18n()
   const save = useSaveChoices()
   // What he picked, at once: a second change before the answer of the first builds on it, not on the older answer of the server.
@@ -85,6 +85,11 @@ export function ChoicesCard({ choices: saved, budget }: { choices: NicheChoices;
         <Choice label={t('niche.large')}>
           <Segmented label={t('niche.large')} value={choices.large ? 'yes' : 'no'} onChange={(x) => change({ large: x === 'yes' })} options={[{ value: 'no', label: t('common.no') }, { value: 'yes', label: t('common.yes') }]} />
         </Choice>
+        {budget?.usa && (
+          <Choice label={t('budget.usa')} hint={t('budget.usa.hint')}>
+            <Segmented label={t('budget.usa')} value={choices.includeUsa ? 'yes' : 'no'} onChange={(x) => change({ includeUsa: x === 'yes' })} options={[{ value: 'no', label: t('common.no') }, { value: 'yes', label: t('common.yes') }]} />
+          </Choice>
+        )}
       </div>
       <ActionError error={save.error} />
     </Card>

@@ -5,6 +5,7 @@ import type { ShopSettings } from '../api/types'
 import { useDomain } from '../components/domain'
 import { NumberField } from '../components/forms'
 import { Icon } from '../components/icons'
+import { MarketsSection } from '../components/Abroad'
 import { Preferences } from '../components/Preferences'
 import { useToast } from '../components/toast'
 import { ActionError, BackLink, Button, Card, Loaded, Page, RowList, Section } from '../components/ui'
@@ -34,7 +35,7 @@ export function SettingsPage() {
     { to: '/settings/watch', title: t('nav.watch'), note: targets && t('settings.watch', { n: targets.filter((x) => x.active).length }) },
   ]
   const money: Line[] = [
-    { to: '/flips?tab=costs', title: t('costs.title'), note: withCosts === undefined ? undefined : withCosts === 0 ? t('settings.costsNone') : t('settings.costsSet', { n: withCosts, all: costs!.length }) },
+    { to: '/resell/costs', title: t('costs.title'), note: withCosts === undefined ? undefined : withCosts === 0 ? t('settings.costsNone') : t('settings.costsSet', { n: withCosts, all: costs!.length }) },
     { to: '/settings/money', title: t('money.from'), note: want && t('settings.money', { pct: f.pct(want.goodPricePct, 0), gel: f.price(want.smallestDifferenceGel) }) },
     { to: '/settings/alerts', title: t('nav.alerts'), note: status && t(status.telegramConnected ? 'telegram.isConnected' : 'telegram.isNotConnected') },
   ]
@@ -57,6 +58,7 @@ export function SettingsPage() {
       <Section title={t('settings.moneyGroup')}>
         <Lines lines={money} />
       </Section>
+      <MarketsSection />
       <Section title={t('settings.app')}>
         <Lines lines={app} />
       </Section>

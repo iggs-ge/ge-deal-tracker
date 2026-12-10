@@ -37,9 +37,10 @@ describe('typing', () => {
     expect(field.value).toBe('milk')
   })
 
-  test('the side bar says that its newest one is a second-hand listing', async () => {
+  test('the old address of My purchases opens it at its new one (docs/PLAN_0.12.md, section 5.3)', async () => {
     renderApp('/flips')
-    expect((await screen.findAllByText(/^Newest second-hand listing /)).length).toBeGreaterThan(0)
+    expect(await screen.findByRole('heading', { level: 2, name: 'My purchases' })).toBeTruthy()
+    expect(within(screen.getByRole('navigation', { name: 'Buy to resell' })).getByRole('link', { name: 'My purchases' }).getAttribute('aria-current')).toBe('page')
   })
 
   test('what is not sold yet is counted in purchases', async () => {
@@ -147,7 +148,7 @@ describe('the list of prices', () => {
   test('a search is saved with its filters, a name only once', async () => {
     const user = userEvent.setup()
     const { changes } = renderApp('/shops/kind/milk?max=4')
-    await user.click(await screen.findByRole('button', { name: 'Save this search' }))
+    await user.click(await screen.findByRole('button', { name: 'Save search' }))
     const dialog = within(await screen.findByRole('dialog'))
     const name = dialog.getByLabelText('Name')
     await user.clear(name)
@@ -240,7 +241,7 @@ describe('following a price', () => {
       const one = list.find((x) => x.productId !== null)!
       list.splice(0, list.length, {
         ...one, startPrice: 499, createdAt: '2026-12-04T20:00:00Z', now: { ...one.now!, price: { ...one.now!.price, price: 499 } }, daysSeen: 3,
-        points: [{ day: '2026-08-08', price: 623.75 }, { day: '2026-12-04', price: 499 }, { day: '2026-12-05', price: 499 }], lowest: 499, lowestOn: '2026-12-04', highest: 623.75, highestOn: '2026-08-08',
+        points: [{ day: '2026-08-08', price: 623.75, afterGap: false }, { day: '2026-12-04', price: 499, afterGap: true }, { day: '2026-12-05', price: 499, afterGap: false }], lowest: 499, lowestOn: '2026-12-04', highest: 623.75, highestOn: '2026-08-08',
       })
     })
     expect(await main().findByText(/^the same since 4 Dec/)).toBeTruthy()
@@ -274,6 +275,13 @@ describe('the tabs of Buy to resell', () => {
     expect(tabs.className).toContain('flex-wrap')
     expect(tabs.className).not.toContain('overflow-x-auto')
   })
+
+  test('with the USA on, My purchases is one of the four that show, and the rest are under More (PLAN_0.12 5.4)', async () => {
+    renderApp('/resell')
+    const tabs = within(await screen.findByRole('navigation', { name: 'Buy to resell' }))
+    await tabs.findByRole('button', { name: 'More' }, { timeout: 10_000 })
+    expect(tabs.getAllByRole('link').map((x) => x.textContent)).toEqual(['Spend my budget', 'Ideas', 'My purchases', 'Niches'])
+  })
 })
 
 describe('ideas to resell', () => {
@@ -283,7 +291,7 @@ describe('ideas to resell', () => {
   ])('the proposed name of a search says its filters: %s', async (filters, proposed) => {
     const user = userEvent.setup()
     renderApp(`/resell?${filters}`)
-    await user.click(await screen.findByRole('button', { name: 'Save this search' }))
+    await user.click(await screen.findByRole('button', { name: 'Save search' }))
     const name = within(await screen.findByRole('dialog')).getByLabelText<HTMLInputElement>('Name')
     // With normal spaces, as a person types them.
     expect(name.value).toBe(proposed)
@@ -310,9 +318,9 @@ describe('ideas to resell', () => {
   test('too little money names the next one', async () => {
     const user = userEvent.setup()
     renderApp('/resell?money=20')
-    expect(await screen.findByText(/^No idea for 20/)).toBeTruthy()
+    expect(await screen.findByText(/^No idea for 20/, {}, { timeout: 10_000 })).toBeTruthy()
     await user.click(screen.getByRole('button', { name: /^Show ideas up to/ }))
-    expect((await screen.findAllByRole('heading', { name: /Other shops ask more now|It was more expensive before/ })).length).toBeGreaterThan(0)
+    expect((await screen.findAllByRole('heading', { name: /Other shops ask more now|It was more expensive before/ }, { timeout: 10_000 })).length).toBeGreaterThan(0)
   })
 
   test('a difference that is too large is a question first, and the answer takes it away', async () => {
@@ -329,7 +337,7 @@ describe('ideas to resell', () => {
 const openPlan = async (path = '/resell') => {
   const user = userEvent.setup()
   const app = renderApp(path)
-  await user.click((await screen.findAllByRole('button', { name: /^Plan: Game consoles/ }))[0])
+  await user.click((await screen.findAllByRole('button', { name: /^Plan: Tamashi One/ }))[0])
   return { user, ...app, dialog: within(await screen.findByRole('dialog')) }
 }
 
@@ -384,7 +392,7 @@ describe('a plan', () => {
       const sum = answer as { breakEven?: number; shopsNow?: unknown[] }
       if (url.startsWith('/api/resell/') && sum && typeof sum.breakEven === 'number') sum.shopsNow = [{ shopName: 'Topsport', price: 499, seenOn: '2026-12-04' }, { shopName: 'Dressup', price: 520, seenOn: '2026-12-04' }]
     })
-    await user.click((await screen.findAllByRole('button', { name: /^Plan: Game consoles/ }))[0])
+    await user.click((await screen.findAllByRole('button', { name: /^Plan: Tamashi One/ }))[0])
     const dialog = within(await screen.findByRole('dialog'))
     expect(await dialog.findByText(/^Topsport sells it for 499 ₾, less than the .* you need\. A buyer will likely buy it there\.$/)).toBeTruthy()
   })
@@ -395,7 +403,7 @@ describe('a plan', () => {
       const sum = answer as { breakEven?: number; shopsNow?: unknown[] }
       if (url.startsWith('/api/resell/') && sum && typeof sum.breakEven === 'number') Object.assign(sum, { breakEven: 499, shopsNow: [{ shopName: 'Topsport', price: 499, seenOn: '2026-12-04' }] })
     })
-    await user.click((await screen.findAllByRole('button', { name: /^Plan: Game consoles/ }))[0])
+    await user.click((await screen.findAllByRole('button', { name: /^Plan: Tamashi One/ }))[0])
     const dialog = within(await screen.findByRole('dialog'))
     expect(await dialog.findByText('You must sell it for at least')).toBeTruthy()
     expect(dialog.queryByText(/sells it for/)).toBeNull()
@@ -648,6 +656,7 @@ describe('hold or sell', () => {
     const one = (createMock('full').handle('GET', '/api/flips').body as FlipsDto).items.find((x) => !x.planned && x.piecesLeft > 0 && x.shopNow)!
     const now = { ...one.shopNow!, price: 1_049, shopName: 'Gorgia' }
     renderApp('/', 'full', (url, answer) => {
+      if (url === '/api/shops/settings') (answer as ShopSettings).blocks = [{ code: 'toSell', value: null, shown: true, rows: 5 }]
       if (url !== '/api/shops/home') return
       // In the order of the server. Day 0: he bought at the cheapest shop, below his break-even, and that is no news.
       const flips = [
@@ -657,14 +666,14 @@ describe('hold or sell', () => {
       ;(answer as { blocks: object[] }).blocks = [{ code: 'toSell', value: null, rows: 5, total: 2, lines: [], targets: [], newYear: null, ideas: [], flips }]
     })
     const section = within((await main().findByRole('heading', { name: /^To sell/ })).closest('section')!)
-    expect(section.getByRole('link', { name: 'Bought today' }).getAttribute('href')).toBe('/flips#flip-201')
+    expect(section.getByRole('link', { name: 'Bought today' }).getAttribute('href')).toBe('/resell/purchases#flip-201')
     expect(section.getAllByText(/less than you need/).map((x) => x.textContent)).toEqual([expect.stringMatching(/^Shops ask less than you need: 999\s₾ \(Gorgia\)$/)])
   })
 
-  test('a message about a purchase opens My plans and purchases', async () => {
+  test('a message about a purchase opens My purchases', async () => {
     renderApp('/settings/alerts')
     const link = await main().findByRole('link', { name: 'Toyota Prius 2015' })
-    expect(link.getAttribute('href')).toBe('/flips#flip-1')
+    expect(link.getAttribute('href')).toBe('/resell/purchases#flip-1')
     expect(main().getByText('Past the day you gave')).toBeTruthy()
     expect(main().getByText(/^Shops now ask 899 ₾, less than your break-even 1,107.90 ₾/)).toBeTruthy()
     expect(main().getByText('Below your break-even')).toBeTruthy()

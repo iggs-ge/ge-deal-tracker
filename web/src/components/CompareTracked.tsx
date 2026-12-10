@@ -3,23 +3,29 @@ import type { ShopHistoryDto, ShopTargetDto } from '../api/types'
 import { useI18n } from '../i18n'
 import { Table } from './domain'
 import { MultiPicker } from './forms'
+import { keepPlaces } from '../lib/colours'
+import { periodsOfPoints } from '../lib/history'
 import { LazyShopHistory } from './LazyChart'
 import { useShopWords } from './shops'
 import { Card, Section } from './ui'
 
 const MOST = 5
-const DAY = 86_400_000
-const before = (day: string) => new Date(Date.parse(day) - DAY).toISOString().slice(0, 10)
 
 /** The history of some tracked products in one chart, and their numbers below. */
 export function CompareTracked({ targets, name }: { targets: ShopTargetDto[]; name: (x: ShopTargetDto) => string }) {
   const { t, f } = useI18n()
   const words = useShopWords()
   const [chosen, setChosen] = useState(() => targets.slice(0, 2).map((x) => String(x.id)))
+  // A product keeps its colour when another one is removed (DESIGN.md, The Fixed Order Rule).
+  const [places, setPlaces] = useState<(string | null)[]>(chosen)
+  const choose = (next: string[]) => {
+    setChosen(next)
+    setPlaces((was) => keepPlaces(was, next))
+  }
   const shown = chosen.flatMap((id) => targets.find((x) => String(x.id) === id) ?? [])
   const history = shown.map((x): ShopHistoryDto => ({
     itemId: x.id, shopCode: '', shopName: name(x), place: 'online',
-    periods: x.points.map((p, i) => ({ price: p.price, priceFor: 'piece', firstDay: p.day, lastDay: x.points[i + 1] ? before(x.points[i + 1].day) : p.day, reduced: false, shopSaysOld: null, lookDays: 1, priceFrom: false, condition: 'new' })),
+    periods: periodsOfPoints(x.points),
   }))
   return (
     <Section title={t('compare.title')} hint={t('compare.hint', { n: MOST })}>
@@ -28,14 +34,14 @@ export function CompareTracked({ targets, name }: { targets: ShopTargetDto[]; na
           label={t('compare.what')}
           hint={chosen.length >= MOST ? t('compare.most', { n: MOST }) : undefined}
           values={chosen}
-          onChange={(next) => setChosen(next.slice(0, MOST))}
+          onChange={(next) => choose(next.slice(0, MOST))}
           options={targets.map((x) => ({ value: String(x.id), label: name(x), note: x.now ? f.price(x.now.price.price) : undefined }))}
           onlyKnown={{ note: t('compare.unknown') }}
           all
         />
         {shown.length > 1 && (
           <>
-            <LazyShopHistory title={t('compare.chart')} history={history} priceFor="piece" products />
+            <LazyShopHistory title={t('compare.chart')} history={history} priceFor="piece" products colourKeys={places.map((x) => (x === null ? null : Number(x)))} />
               <Table
                 caption={t('compare.title')}
                 head={[t('compare.what'), t('compare.now'), t('track.lowest'), t('track.highest'), t('compare.change'), t('compare.unit')]}

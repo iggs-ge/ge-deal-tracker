@@ -26,7 +26,7 @@ export function KindTiles() {
             <Link to={kindPath(kind.code)} className="flex h-full items-center gap-2.5 rounded-xl bg-surface px-3 py-2.5 shadow-card transition-colors hover:bg-well sm:p-4">
               {isIcon(kind.code) && <Icon name={kind.code} className="size-6 text-link" />}
               <span className="min-w-0">
-                <span className="block text-[13px] leading-tight font-medium break-words sm:text-sm">{kind.name}</span>
+                <span className="block text-caption leading-tight font-medium break-words sm:text-sm">{kind.name}</span>
                 <span className="mt-0.5 block text-xs leading-tight text-muted">{kind.priceCount > 0 ? t('count.prices', { n: kind.priceCount, count: f.num(kind.priceCount) }) : t('kinds.empty')}</span>
               </span>
             </Link>

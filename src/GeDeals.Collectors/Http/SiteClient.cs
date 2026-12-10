@@ -1,4 +1,6 @@
 using System.Net;
+using GeDeals.Collectors.Abroad;
+using GeDeals.Core.Abroad;
 using GeDeals.Core.Config;
 using GeDeals.Core.Data;
 using GeDeals.Core.Entities;
@@ -9,10 +11,13 @@ using Microsoft.EntityFrameworkCore;
 namespace GeDeals.Collectors.Http;
 
 /// <summary>The site refused us. The source stays stopped until the user resumes it.</summary>
-internal sealed class SiteBlockedException(string reason) : Exception(reason);
+internal class SiteBlockedException(string reason) : Exception(reason);
 
-/// <summary>The user switched the source off.</summary>
-internal sealed class SourceOffException() : Exception("The source is switched off.");
+/// <summary>The API of a source abroad refused the owner's key. Stopped until he saves a key or continues (docs/PLAN_0.11.md, section 6.4).</summary>
+internal sealed class KeyRefusedException(string reason) : SiteBlockedException(reason);
+
+/// <summary>The user switched the source off, or its market.</summary>
+internal sealed class SourceOffException(string message = "The source is switched off.") : Exception(message);
 
 /// <summary>This kind of reading has no request left on this site today.</summary>
 /// <param name="pageMissing">A page that was already asked for could not be tried again.</param>
@@ -72,28 +77,38 @@ internal sealed class SiteClient(IHttpClientFactory factory, SiteLimiter limiter
     public static readonly TimeSpan RobotsLast = TimeSpan.FromHours(24);
 
     /// <param name="atOnce">The customer pressed "Run now", see <see cref="DailyPages.Free"/>.</param>
+    /// <param name="keyTest">
+    /// The one call that tries the owner's key of a source abroad that is still off (docs/PLAN_0.11.md, section 6.4). The only way to send to a source that is off.
+    /// </param>
     public async Task<SiteAnswer> SendAsync(
-        string sourceCode, RunKind kind, Func<HttpRequestMessage> newRequest, CancellationToken ct, bool atOnce = false)
+        string sourceCode, RunKind kind, Func<HttpRequestMessage> newRequest, CancellationToken ct, bool atOnce = false, bool keyTest = false)
     {
-        if (kind == RunKind.Shop)
-            await CheckRobotsAsync(sourceCode, newRequest, ct);
+        if (kind is RunKind.Shop or RunKind.Api or RunKind.ApiToken)
+            await CheckRobotsAsync(sourceCode, newRequest, kind, keyTest, ct);
         var moved = false;
         var (hops, forGood) = (0, true);
         Uri? readAt = null;
         for (var attempt = 1; ; attempt++)
         {
-            var now = await CheckUsableAsync(sourceCode, ct);
+            var now = await CheckUsableAsync(sourceCode, ct, kind, keyTest);
             var seconds = now.MinSecondsBetweenRequests;
             var (answer, error) = await limiter.RunAsync(sourceCode, seconds, async () =>
             {
-                var source = await CheckUsableAsync(sourceCode, ct); // again: the wait can be long
+                var source = await CheckUsableAsync(sourceCode, ct, kind, keyTest); // again: the wait can be long
                 if (await FreeAsync(source, kind, atOnce, ct) == 0)
                     throw new DailyLimitException(pageMissing: attempt > 1 || hops > 0);
+                // Best Buy gives one answer for a wrong key and for a day that is used up: the first call of a day tells them apart (section 6.4).
+                var firstOfDay = kind == RunKind.Api && !await db.SourceUsage.AnyAsync(u => u.SourceCode == sourceCode && u.Day == TbilisiTime.Today(clock) && u.Kind == RunKind.Api && u.Pages > 0, ct);
                 await CountAsync(sourceCode, kind, ct);
                 if (source.Look is not null)
                     await CountLookAsync(sourceCode, ct);
-                return await SendOnceAsync(sourceCode, newRequest, ct);
+                return await SendOnceAsync(sourceCode, newRequest, (response, body) => Refusal(source, kind, response, body, keyTest, firstOfDay), ct);
             }, ct);
+            if (kind == RunKind.Api && answer?.Status == HttpStatusCode.OK)
+            {
+                DateTimeOffset? worked = clock.GetUtcNow();
+                await db.Sources.Where(s => s.Code == sourceCode).ExecuteUpdateAsync(s => s.SetProperty(x => x.KeyWorkedAt, worked).SetProperty(x => x.KeyError, (string?)null), ct);
+            }
             // Only while the customer looks at a new shop: many have their pages only with or only without "www".
             if (now.Look is not null && !moved && answer?.MovedTo is { } target && IsSameShop(new Uri(now.BaseUrl), target))
             {
@@ -101,7 +116,7 @@ internal sealed class SiteClient(IHttpClientFactory factory, SiteLimiter limiter
                 newRequest = () => SiteValues.GetAsReader(target.AbsoluteUri);
                 await MoveAsync(now, target, kind, ct);
                 if (kind == RunKind.Shop)
-                    await CheckRobotsAsync(sourceCode, newRequest, ct);
+                    await CheckRobotsAsync(sourceCode, newRequest, kind, false, ct);
                 continue;
             }
             // A shop that moved a page, or its rules, on its own site: the new address is asked as any other, robots.txt first (docs/PLAN_0.10.md, section 4.1).
@@ -120,7 +135,7 @@ internal sealed class SiteClient(IHttpClientFactory factory, SiteLimiter limiter
             }
             if (answer is not null)
                 return readAt is null ? answer : answer with { ReadAt = readAt, ForGood = forGood };
-            if (attempt == 2 || now.Look is not null)
+            if (attempt == 2 || now.Look is not null || keyTest) // the key test is exactly one call
                 throw new SiteErrorException(error!);
             await Task.Delay(RetryDelay, clock, ct);
         }
@@ -159,27 +174,41 @@ internal sealed class SiteClient(IHttpClientFactory factory, SiteLimiter limiter
         throw new SiteBlockedException(reason);
     }
 
+    /// <summary>The API refused the owner's key: stopped as any refusal, with the trouble KeyRefused and the API's own word, until he saves a key or continues.</summary>
+    private async Task RefuseKeyAsync(string sourceCode, string error, string reason, CancellationToken ct)
+    {
+        DateTimeOffset? now = clock.GetUtcNow();
+        DateOnly? today = TbilisiTime.DayOf(now.Value);
+        await db.Sources.Where(s => s.Code == sourceCode).ExecuteUpdateAsync(
+            s => s.SetProperty(x => x.BlockedAt, now).SetProperty(x => x.BlockedReason, reason).SetProperty(x => x.BlockedKind, StopKind.Refused)
+                .SetProperty(x => x.RetryAfter, (DateTimeOffset?)null).SetProperty(x => x.Trouble, SiteTrouble.KeyRefused).SetProperty(x => x.TroubleSince, today)
+                .SetProperty(x => x.KeyError, error), ct);
+        throw new KeyRefusedException(reason);
+    }
+
     /// <summary>
     /// What robots.txt forbids is never sent, and one such address stops the source: a person should look at what has changed there.
     /// Without a usable answer nothing is read.
     /// </summary>
-    private async Task CheckRobotsAsync(string sourceCode, Func<HttpRequestMessage> newRequest, CancellationToken ct)
+    private async Task CheckRobotsAsync(string sourceCode, Func<HttpRequestMessage> newRequest, RunKind kind, bool keyTest, CancellationToken ct)
     {
-        var source = await CheckUsableAsync(sourceCode, ct);
-        var robots = await RobotsAsync(source, ct);
+        var source = await CheckUsableAsync(sourceCode, ct, kind, keyTest);
+        var robots = await RobotsAsync(source, ct, keyTest);
         if (robots.CrawlDelay > SlowestPause)
             await BlockAsync(sourceCode, StopKind.Forbidden, $"robots.txt asks for {robots.CrawlDelay:0} seconds between two requests.", ct);
         if (robots.CrawlDelay is { } pause && pause > source.MinSecondsBetweenRequests)
             await db.Sources.Where(s => s.Code == sourceCode).ExecuteUpdateAsync(s => s.SetProperty(x => x.MinSecondsBetweenRequests, pause), ct);
         using var request = newRequest();
-        if (!robots.Allows(request.RequestUri!.PathAndQuery))
-            await BlockAsync(sourceCode, StopKind.Forbidden, $"robots.txt does not allow {Uri.UnescapeDataString(request.RequestUri.PathAndQuery)}", ct);
+        // An API address can carry the key in its query: only the path is checked and ever written down (section 6.4).
+        var path = kind is RunKind.Api or RunKind.ApiToken ? request.RequestUri!.AbsolutePath : request.RequestUri!.PathAndQuery;
+        if (!robots.Allows(path))
+            await BlockAsync(sourceCode, StopKind.Forbidden, $"robots.txt does not allow {Uri.UnescapeDataString(path)}", ct);
     }
 
-    private async Task<Robots> RobotsAsync(Source source, CancellationToken ct)
+    private async Task<Robots> RobotsAsync(Source source, CancellationToken ct, bool keyTest = false)
     {
         if (source.RobotsText is null || !(clock.GetUtcNow() < source.RobotsReadAt + RobotsLast))
-            source.RobotsText = await ReadRobotsAsync(source, ct);
+            source.RobotsText = await ReadRobotsAsync(source, ct, keyTest);
         return Robots.Parse(source.RobotsText, SiteValues.ReaderName.Split('/')[0]);
     }
 
@@ -187,18 +216,22 @@ internal sealed class SiteClient(IHttpClientFactory factory, SiteLimiter limiter
     public async Task<bool> AllowsAsync(string sourceCode, string pathAndQuery, CancellationToken ct) =>
         (await RobotsAsync(await CheckUsableAsync(sourceCode, ct), ct)).Allows(pathAndQuery);
 
-    private async Task<string> ReadRobotsAsync(Source source, CancellationToken ct)
+    private async Task<string> ReadRobotsAsync(Source source, CancellationToken ct, bool keyTest)
     {
         DateTimeOffset? now;
         try
         {
-            var answer = await SendAsync(source.Code, RunKind.Robots, () => SiteValues.GetAsReader(source.BaseUrl + "/robots.txt"), ct);
+            // Never with a key: no header, no query (docs/PLAN_0.11.md, section 6.4).
+            var answer = await SendAsync(source.Code, RunKind.Robots, () => SiteValues.GetAsReader(source.BaseUrl + "/robots.txt"), ct, keyTest: keyTest);
             var page = answer.Status == HttpStatusCode.OK && answer.Body.TrimStart().StartsWith('<');
             if (page && IsChallenge(answer.Body))
                 await BlockAsync(source.Code, StopKind.Refused, "robots.txt: challenge page (HTTP 200).", ct);
+            // An API host that gives its robots.txt only to programs with a key: no refusal, and as with no robots file the owner decides.
+            var closed = AbroadCatalog.Find(source.Code) is not null && answer.Status is HttpStatusCode.Unauthorized or HttpStatusCode.Forbidden;
             // A page of the shop in place of the rules: the customer decides (docs/PLAN_0.10.md, section 4.2).
-            if (page && source.Look is null && source.NoRobotsAnswer != NoRobotsAnswer.Yes)
-                await WaitForRobotsAnswerAsync(source.Code, ct);
+            if ((page || closed) && source.Look is null && source.NoRobotsAnswer != NoRobotsAnswer.Yes)
+                await WaitForRobotsAnswerAsync(source.Code, ct, closed ? $"{new Uri(source.BaseUrl).Host} gives its robots.txt only to programs with a key (it answered {(int)answer.Status})." : null);
+            page |= closed;
             var text = answer.Status is HttpStatusCode.NotFound or HttpStatusCode.Gone || (page && source.Look is null) ? "" // no rules
                 : answer.Page is { Length: <= LongestRobots } rules && !rules.TrimStart().StartsWith('<') ? rules.Replace("\0", "")
                 : throw new SiteErrorException("It is no list of rules.");
@@ -218,12 +251,12 @@ internal sealed class SiteClient(IHttpClientFactory factory, SiteLimiter limiter
     }
 
     /// <summary>Nothing is read until the customer has answered. No error: the run ends, and the plan leaves the site out.</summary>
-    private async Task WaitForRobotsAnswerAsync(string sourceCode, CancellationToken ct)
+    private async Task WaitForRobotsAnswerAsync(string sourceCode, CancellationToken ct, string? why = null)
     {
         DateOnly? today = TbilisiTime.Today(clock);
         await db.Sources.Where(s => s.Code == sourceCode && s.Trouble != SiteTrouble.NoRobots)
             .ExecuteUpdateAsync(s => s.SetProperty(x => x.Trouble, SiteTrouble.NoRobots).SetProperty(x => x.TroubleSince, today).SetProperty(x => x.NoRobotsAnswer, (NoRobotsAnswer?)null), ct);
-        throw new SiteWaitsException("robots.txt is a page of the shop. Nothing is read until you say if it may be read without one.");
+        throw new SiteWaitsException((why ?? "robots.txt is a page of the shop.") + " Nothing is read until you say if it may be read without one.");
     }
 
     /// <summary>How many requests of this kind the source may get now.</summary>
@@ -243,19 +276,43 @@ internal sealed class SiteClient(IHttpClientFactory factory, SiteLimiter limiter
             on conflict (source_code, day, kind) do update set pages = source_usage.pages + 1
             """, ct);
 
-    private async Task<Source> CheckUsableAsync(string sourceCode, CancellationToken ct)
+    /// <summary>
+    /// Off, its market off, or stopped: nothing is sent. A source abroad also needs the owner's answer about its rules and, where it asks for one, his word that
+    /// it approved him. The key test passes a source that is off, never one of these (docs/PLAN_0.11.md, sections 4.2 and 6.4).
+    /// </summary>
+    private async Task<Source> CheckUsableAsync(string sourceCode, CancellationToken ct, RunKind kind = RunKind.Shop, bool keyTest = false)
     {
         var source = await db.Sources.AsNoTracking().SingleOrDefaultAsync(s => s.Code == sourceCode, ct);
-        if (source is not { Enabled: true })
+        if (source is null)
             throw new SourceOffException();
+        var abroad = AbroadCatalog.Find(sourceCode);
+        if (!source.Enabled && !(keyTest && abroad is not null))
+            throw new SourceOffException();
+        var settings = (await db.Settings.AsNoTracking().SingleOrDefaultAsync(ct))?.Data ?? new AppSettings();
+        if (!AbroadCatalog.MarketOn(source, settings))
+            throw new SourceOffException($"Its market ({AbroadCatalog.Market(source.Market)?.Name ?? source.Market}) is switched off.");
         if (source.BlockedAt is not null)
             throw new SiteBlockedException(source.BlockedReason ?? "The source is blocked.");
+        if (abroad is not null)
+        {
+            if (source.RulesAnswer != RulesAnswer.Read)
+                throw new SourceOffException("Read its rules first.");
+            if (!AbroadCatalog.Approved(sourceCode, settings))
+                throw new SourceOffException($"Needs {abroad.Name}'s approval first.");
+            if (source.WaitsForRobots && kind != RunKind.Robots)
+                throw new SiteWaitsException($"{new Uri(source.BaseUrl).Host} gives its robots.txt only to programs with a key. Nothing is read until you say if it may be read without one.");
+        }
         return source;
     }
 
+    /// <summary>Why this answer stops the source, if it does. A source abroad has its own words for a refused key (docs/PLAN_0.11.md, section 6.4).</summary>
+    private static ApiRefusal? Refusal(Source source, RunKind kind, HttpResponseMessage response, string body, bool keyTest, bool firstOfDay) =>
+        AbroadCatalog.Find(source.Code) is { } abroad ? ApiRefusals.Of(abroad, kind, response, body, keyTest, firstOfDay)
+            : RefusalReason(response, body) is { } reason ? new ApiRefusal(StopKind.Refused, reason) : null;
+
     /// <summary>Returns the answer, or an error that allows one more try.</summary>
     private async Task<(SiteAnswer? Answer, string? Error)> SendOnceAsync(
-        string sourceCode, Func<HttpRequestMessage> newRequest, CancellationToken ct)
+        string sourceCode, Func<HttpRequestMessage> newRequest, Func<HttpResponseMessage, string, ApiRefusal?> refusal, CancellationToken ct)
     {
         try
         {
@@ -264,8 +321,12 @@ internal sealed class SiteClient(IHttpClientFactory factory, SiteLimiter limiter
             var status = (int)response.StatusCode;
             var body = await response.Content.ReadAsStringAsync(ct);
 
-            if (RefusalReason(response, body) is { } reason)
-                await BlockAsync(sourceCode, StopKind.Refused, reason, ct);
+            if (refusal(response, body) is { } refused)
+            {
+                if (refused.KeyError is { } error)
+                    await RefuseKeyAsync(sourceCode, error, refused.Reason, ct);
+                await BlockAsync(sourceCode, refused.Kind, refused.Reason, ct);
+            }
             var isFile = response.Content.Headers.ContentType?.MediaType == PriceIndex.FileType;
             return status >= 500 ? (null, $"HTTP {status}.")
                 : (new SiteAnswer(response.StatusCode, body, isFile ? await response.Content.ReadAsByteArrayAsync(ct) : null) { Goods = Count(response, "X-WP-Total"), Pages = Count(response, "X-WP-TotalPages"),
@@ -288,7 +349,7 @@ internal sealed class SiteClient(IHttpClientFactory factory, SiteLimiter limiter
     private static int? Count(HttpResponseMessage response, string name) =>
         response.Headers.TryGetValues(name, out var values) && int.TryParse(values.First(), out var count) && count >= 0 ? count : null;
 
-    private static string? RefusalReason(HttpResponseMessage response, string body)
+    internal static string? RefusalReason(HttpResponseMessage response, string body)
     {
         var status = (int)response.StatusCode;
         if ((response.Headers.TryGetValues("cf-mitigated", out var values) && values.Contains("challenge"))

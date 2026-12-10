@@ -1,11 +1,12 @@
 import { useState } from 'react'
 import { useParams, useSearchParams } from 'react-router'
-import { useNiche, useNiches } from '../api/hooks'
+import { useImportIdeas, useNiche, useNiches } from '../api/hooks'
 import type { NicheDto, NichesDto } from '../api/types'
 import { ChoicesCard, useSaveChoices } from '../components/Choices'
 import { Coverage } from '../components/Coverage'
+import { lari } from '../components/Landed'
 import { isFor, NicheCard, nicheFindPath, useSignWords, type SignChoices } from '../components/Niches'
-import { ResellTabs } from '../components/Resell'
+import { ResellFrame } from '../components/Resell'
 import { ActionError, BackLink, Button, ButtonLink, EmptyState, linkClass, Loaded, Notice, Page, Section } from '../components/ui'
 import { useI18n } from '../i18n'
 
@@ -16,8 +17,7 @@ export function NichesPage() {
   const hidden = params.get('hidden') === '1'
   const niches = useNiches(hidden)
   return (
-    <Page title={t('resell.page')} lead={t('niche.lead')}>
-      <ResellTabs />
+    <ResellFrame lead={t('niche.lead')}>
       <Loaded query={niches}>
         {(data) => (
           <div className="space-y-8">
@@ -43,7 +43,7 @@ export function NichesPage() {
           </div>
         )}
       </Loaded>
-    </Page>
+    </ResellFrame>
   )
 }
 
@@ -154,6 +154,7 @@ function Niche({ niche, choices }: { niche: NicheDto; choices: SignChoices }) {
                 </p>
                 <p>{sign(x)}</p>
                 {x.sources.length > 0 && <p className="text-muted">{t('niche.sources', { sources: x.sources.join(', ') })}</p>}
+                {x.code === 'fromUsa' && <UsaOffers nicheKey={niche.key} />}
               </li>
             ))}
           </ul>
@@ -161,5 +162,31 @@ function Niche({ niche, choices }: { niche: NicheDto; choices: SignChoices }) {
       )}
       <Coverage q={null} kind={niche.kindCode} />
     </Page>
+  )
+}
+
+/**
+ * Sign I (docs/PLAN_0.11.md, section 8.3): the US offers of the niche's import ideas, asked when the page is opened. A niche keeps no US offer or price
+ * (section 6.3), so each comes with its age and goes when eBay no longer allows showing it.
+ */
+function UsaOffers({ nicheKey }: { nicheKey: string }) {
+  const { t, f } = useI18n()
+  const ideas = useImportIdeas({ risk: 'normal', money: null, kind: null, page: 1, niche: nicheKey })
+  return (
+    <Loaded query={ideas}>
+      {(data) =>
+        data.ideas.length === 0 ? (
+          <p className="text-muted">{t('niche.usaNone')}</p>
+        ) : (
+          <ul className="space-y-0.5 text-muted">
+            {data.ideas.slice(0, 5).map(({ offer, landed, limit }) => (
+              <li key={limit.productId}>
+                {t('niche.usaLine', { source: offer.sourceName, title: offer.title, gel: lari(landed.totalGel ?? 0), when: f.relative(offer.seenAt), until: f.dateTime(offer.shownUntil) })}
+              </li>
+            ))}
+          </ul>
+        )
+      }
+    </Loaded>
   )
 }

@@ -24,6 +24,8 @@ export type RunKind =
   | 'import'
   | 'shop'
   | 'robots'
+  | 'api'
+  | 'apiToken'
 export type RunStatus = 'running' | 'ok' | 'partial' | 'failed' | 'blocked' | 'interrupted'
 export type StopReason =
   | 'endOfResults'
@@ -72,9 +74,9 @@ export type DealStatus = 'new' | 'seen' | 'dismissed'
 export type AlertKind = 'deal' | 'health' | 'shopPrice'
 export type AlertStatus = 'sent' | 'notSent' | 'failed'
 export type SourceHealth = 'ok' | 'warning' | 'error' | 'blocked' | 'off' | 'neverRun'
-export type SourceGroup = 'shop' | 'secondHand' | 'other'
+export type SourceGroup = 'shop' | 'secondHand' | 'other' | 'abroad'
 export type StopKind = 'refused' | 'rateLimited' | 'forbidden'
-export type SiteTrouble = 'wrongPrices' | 'noPrices' | 'otherThings' | 'fewCards' | 'soldOut' | 'pageChanged' | 'noAnswer' | 'stopped' | 'readRules' | 'noRobots' | 'moved'
+export type SiteTrouble = 'wrongPrices' | 'noPrices' | 'otherThings' | 'fewCards' | 'soldOut' | 'pageChanged' | 'noAnswer' | 'stopped' | 'readRules' | 'noRobots' | 'moved' | 'keyRefused'
 export type RulesAnswer = 'read' | 'forbidden' | 'notSure'
 export type LookStep = 'begun' | 'rules' | 'goods' | 'ready' | 'refused' | 'byHand' | 'failed'
 export type ShopCodeKind = 'own' | 'maker' | 'barcode' | 'isbn'
@@ -194,6 +196,14 @@ export interface AppSettings {
   telegramMaxPerRun: number
   /** The root of another drive for a second copy of each daily backup, from GET /data/drives. Null: none. */
   backupCopyFolder: string | null
+  /** Codes of the markets that are read: GE, US. */
+  markets: string[]
+  /** Products of the Georgian ideas looked for in the USA: 0, 25, 50 or 100. */
+  abroadIdeaProducts: number
+  /** What the owner said about the approval of a source abroad, by its code. */
+  approvals: Record<string, SourceApproval>
+  /** Import costs: forwarder, US side, weights per kind, which taxes the product page shows. */
+  import: ImportSettings
 }
 
 // ---- status ----
@@ -232,6 +242,8 @@ export interface StatusDto {
   /** The last second copy of a daily backup that was written. */
   secondCopyAt: DateTime | null
   secondCopyFolder: string | null
+  /** Days from usdRateValidFrom to today in Tbilisi. Null: no rate. */
+  usdRateDaysOld: number | null
 }
 
 // ---- data health (docs/PLAN_0.10.md, section 8) ----
@@ -256,6 +268,8 @@ export interface DataHealthDto {
   lastRestoreCheck: RestoreCheckDto | null
   restoreCheckRunning: boolean
   secondCopy: SecondCopyDto
+  /** The markets abroad, also those that are off (docs/PLAN_0.11.md, section 9). Georgia is the rest of this answer. */
+  markets: MarketHealthDto[]
 }
 
 export interface RestoreCheckDto {
@@ -396,6 +410,10 @@ export interface SourceDto {
   siteGoodsTrusted: boolean
   /** Our goods of the number that the site gives, only when it is trusted. */
   shareOfSitePct: number | null
+  /** GE or US. */
+  market: string
+  /** Sources abroad only: access, approval, key and steps. Never the key itself. */
+  abroad: AbroadSourceDto | null
 }
 
 /** A list of a shop that moved for good. */
@@ -1117,7 +1135,7 @@ export interface ResellNextDto {
 // ---- spend my budget (BudgetDtos.cs, docs/PLAN_0.9.md, section 4). Differences between asked prices, never a forecast or a profit. ----
 
 /** morePieces: one more piece of a good that is a line already costs more than the money left. */
-export type BudgetLimit = 'money' | 'kind' | 'shop' | 'morePieces'
+export type BudgetLimit = 'money' | 'kind' | 'shop' | 'morePieces' | 'arrivesLate'
 /** normal or open: the next risk. noLimits: 100% in one kind and one shop. */
 export type BudgetMore = 'normal' | 'open' | 'noLimits'
 
@@ -1149,6 +1167,62 @@ export interface BudgetDto {
   negotiationPct: number
   /** False: nothing to buy today at all. */
   anyIdea: boolean
+  /** "Include the USA". Null: the USA is switched off. The lines, sums and reasons above count its lines too. */
+  usa: BudgetUsaDto | null
+}
+
+/** The USA in the budget. Each line is one parcel, taxed as goods to resell. */
+export interface BudgetUsaDto {
+  /** The switch "Include the USA" is on. Off: nothing below is worked out. */
+  included: boolean
+  lines: BudgetUsaLineDto[]
+  /** Ideas that would arrive less than 7 days before the day to sell by: not placed. */
+  late: BudgetLateDto[]
+  /** Ideas whose one piece, landed, costs more than the money: not placed. */
+  tooDear: BudgetDearDto[]
+  /** US offers that may be used for ideas now. */
+  compared: number
+  /** Of them paired with a Georgian product. */
+  paired: number
+  /** The first day of the dollar rate. Null: no rate, so no US line. */
+  rateDay: DateOnly | null
+}
+
+/** One good from the USA in the mix: so many pieces in one parcel. */
+export interface BudgetUsaLineDto {
+  idea: ImportIdeaDto
+  pieces: number
+  /** The landed cost to resell of all pieces as one parcel: one state fee and one clearance. */
+  parcel: LandedDto
+  tiedUp: number
+  /** What each piece must bring. */
+  sell: number
+  sellLessPct: number
+  breakEven: number
+  /** If all pieces sell at sell. Never a profit. */
+  leftOver: number
+  ratio: number
+  sellBy: DateOnly
+  costsGel: number
+  sellingFeePct: number
+}
+
+export interface BudgetDearDto {
+  productId: number
+  name: string
+  /** One piece landed to resell, with the saved costs. */
+  onePiece: number
+  /** The money of the budget. */
+  money: number
+}
+
+export interface BudgetLateDto {
+  productId: number
+  name: string
+  /** At the latest, if bought today. */
+  arrives: DateOnly
+  /** It would have to arrive by this day: 7 days before the day to sell by. */
+  latest: DateOnly
 }
 
 export interface BudgetLineDto {
@@ -1207,7 +1281,10 @@ export interface BudgetPlansInputDto {
 }
 
 export interface BudgetPickDto {
+  /** The Georgian price. 0 for a line from the USA. */
   itemId: number
+  /** The US offer of a line from the USA. Null: a Georgian line. */
+  offerId: number | null
   pieces: number
   /** For one piece. */
   price: number
@@ -2023,10 +2100,12 @@ export interface NicheChoices {
   mostShopPct: number
   /** Code of the site where it is sold: its costs count too. Null: not said. */
   sellAt: string | null
+  /** "Spend my budget": also goods bought in the USA. */
+  includeUsa: boolean
 }
 
 /** G, F, O, N, A, U, W and R of the plan. otherShops, stockFalls, adsGo and usedKeeps are the strong ones. */
-export type NicheSignCode = 'otherShops' | 'fewSellers' | 'soldOut' | 'stockFalls' | 'adsGo' | 'usedKeeps' | 'season' | 'lowestRises'
+export type NicheSignCode = 'otherShops' | 'fewSellers' | 'soldOut' | 'stockFalls' | 'adsGo' | 'usedKeeps' | 'season' | 'lowestRises' | 'fromUsa'
 
 /** NicheDtos.cs says what count, of, amount and percent mean for each sign. */
 export interface NicheSign {
@@ -2725,6 +2804,8 @@ export interface ShopPeriodDto {
   priceFrom: boolean
   /** Of that time. Only periods like the present one are its history. */
   condition: ShopCondition
+  /** The longest time between two looks at this price. Over 7 days nobody knows the days between: only its first and last day are known. */
+  gapDays: number
 }
 
 /** At the shop that is the cheapest now. */
@@ -2943,6 +3024,8 @@ export interface ShopTargetDto {
 export interface ShopPointDto {
   day: DateOnly
   price: number
+  /** Nobody looked on the day before it: a line must not join it to the point before. */
+  afterGap: boolean
 }
 
 /** What a line would say now. Nothing is stored. */
@@ -2980,7 +3063,7 @@ export type UpdateReason =
   | 'stopped'
   | 'limit'
   | 'interrupted'
-export type UpdateRefusal = 'same' | 'full' | 'nothing' | 'off'
+export type UpdateRefusal = 'same' | 'full' | 'nothing' | 'off' | 'georgiaOff'
 
 export interface UpdateInputDto {
   scope: UpdateScope
@@ -3066,4 +3149,866 @@ export interface UpdateRefusedDto {
   /** Same: the update asked a moment ago. */
   id: number | null
   askedAt: DateTime | null
+}
+
+// ---- markets and sources abroad (docs/PLAN_0.11.md, section 4) ----
+
+export type ApprovalState = 'notApplied' | 'waiting' | 'approved'
+export type AbroadAccess = 'freeKeyCompanyEmail' | 'approval'
+export type KeyWait = 'marketOff' | 'rules' | 'approval' | 'robots' | 'stopped'
+export type KeyTestOutcome = 'works' | 'refused' | 'notTried' | 'noAnswer'
+export type AbroadAction = 'marketOff' | 'readRules' | 'rulesForbid' | 'approval' | 'robots' | 'resume' | 'addKey' | 'switchOn' | 'callsUsed' | 'nothing'
+export type SearchMadeBy = 'ideas' | 'kind' | 'product' | 'words'
+export type AbroadCondition = 'new' | 'opened' | 'refurbished' | 'used'
+
+export interface SourceApproval {
+  state: ApprovalState
+  /** The day it was approved. */
+  on: DateOnly | null
+}
+
+export interface MarketDto {
+  code: string
+  name: string
+  currency: string
+  on: boolean
+  /** Georgia: where the goods are sold. */
+  home: boolean
+  sources: number
+  sourcesOn: number
+  keysSet: number
+}
+
+export interface KeyStateDto {
+  set: boolean
+  /** The last call with this key that was answered. */
+  workedAt: DateTime | null
+  /** Its last refusal: "HTTP 403", "invalid_client". Never the key. */
+  lastError: string | null
+  /** What it waits for before it can read. Null: nothing. */
+  waits: KeyWait | null
+}
+
+export interface SourceKeyDto {
+  source: string
+  name: string
+  key: KeyStateDto
+}
+
+export interface KeyTestDto {
+  key: KeyStateDto
+  outcome: KeyTestOutcome
+  message: string | null
+}
+
+export interface KeyInputDto {
+  fields: Record<string, string>
+}
+
+export interface KeyFieldDto {
+  name: string
+  label: string
+}
+
+export interface SourceLinkDto {
+  label: string
+  url: string
+}
+
+export interface AbroadSourceDto {
+  access: AbroadAccess
+  says: string
+  needsApproval: boolean
+  approval: SourceApproval | null
+  key: KeyStateDto
+  keyFields: KeyFieldDto[]
+  quota: string
+  limits: number[]
+  howTo: string[]
+  links: SourceLinkDto[]
+  readEveryHours: number
+  shownHours: number
+  /** When an offer is deleted, in hours after it was read. */
+  keptHours: number
+  callsToday: number
+}
+
+export interface SearchReadDto {
+  source: string
+  name: string
+  /** What is asked there. Null: this source cannot be asked for it. */
+  asks: string | null
+  readAt: DateTime | null
+  nextAt: DateTime | null
+}
+
+export interface AbroadSearchDto {
+  id: number
+  market: string
+  madeBy: SearchMadeBy
+  title: string
+  source: string | null
+  productId: number | null
+  kindCode: string | null
+  brand: string | null
+  words: string | null
+  conditions: AbroadCondition[]
+  maxUsd: number | null
+  paused: boolean
+  weightKg: number | null
+  boxCm: number[] | null
+  reads: SearchReadDto[]
+  createdAt: DateTime
+}
+
+export interface AbroadSearchesDto {
+  market: string
+  marketOn: boolean
+  ideaProducts: number
+  readable: string[]
+  searches: AbroadSearchDto[]
+}
+
+/** One offer abroad that may be shown now (docs/PLAN_0.11.md, sections 6.3 and 6.5). Nothing of a seller. */
+export interface AbroadOfferDto {
+  id: number
+  source: string
+  sourceName: string
+  title: string
+  condition: AbroadCondition
+  priceUsd: number
+  shippingUsd: number | null
+  seenAt: DateTime
+  shownUntil: DateTime
+  url: string
+  kind: string | null
+  kindName: string | null
+  searchId: number | null
+  rank: number | null
+  landedResellGel: number | null
+  landedOwnGel: number | null
+  estimates: number
+  missing: string | null
+  attribution: string | null
+}
+
+/** Best Buy's cheapest landed first, then eBay's in eBay's own order. Only from the owner's searches. */
+export interface AbroadOffersDto {
+  marketOn: boolean
+  offers: AbroadOfferDto[]
+  total: number
+  page: number
+  pageSize: number
+  held: number
+  notShown: number
+  rateDay: DateOnly | null
+}
+
+// ---- US offers next to Georgian prices (docs/PLAN_0.11.md, section 7) ----
+
+/** How a US offer points to a Georgian product: codes of a shop (Careful), the owner's "Same" (Normal), or proposed. */
+export type PairWay = 'barcode' | 'makerCode' | 'said' | 'proposed'
+
+export type PairReason = 'gtin' | 'legoSet' | 'model' | 'words'
+
+export type AbroadBlockState = 'offers' | 'notLookedFor' | 'nothingNow'
+
+export interface AbroadLineDto {
+  offer: AbroadOfferDto
+  way: PairWay | null
+  reason: PairReason | null
+  why: string | null
+  usKey: string | null
+  saidAt: DateTime | null
+}
+
+export interface AbroadPartDto {
+  source: string
+  sourceName: string
+  inSourceOrder: boolean
+  lines: AbroadLineDto[]
+}
+
+export interface AbroadBlockDto {
+  marketOn: boolean
+  state: AbroadBlockState
+  parts: AbroadPartDto[]
+  total: number
+  nextLookAt: DateTime | null
+  readable: boolean
+  notes: string[]
+  rateDay: DateOnly | null
+  unpaired: number
+}
+
+export interface PairShopDto {
+  shopName: string
+  title: string
+  price: number
+  seenAt: DateTime
+}
+
+export interface PairProductDto {
+  productId: number
+  kind: string
+  kindName: string
+  shops: PairShopDto[]
+  shopCount: number
+}
+
+export interface AbroadPairDto {
+  product: PairProductDto
+  offer: AbroadOfferDto
+  reason: PairReason
+  why: string
+  usKey: string
+  model: string | null
+  wholeModel: boolean
+  notes: string[]
+}
+
+export interface AbroadPairsDto {
+  marketOn: boolean
+  lines: AbroadPairDto[]
+  total: number
+  page: number
+  pageSize: number
+}
+
+export interface AbroadPairInputDto {
+  productId: number
+  usKey: string
+}
+
+export interface AbroadSearchInputDto {
+  productId: number | null
+  kind: string | null
+  brand: string | null
+  words: string | null
+  conditions: AbroadCondition[] | null
+  maxUsd: number | null
+  source: string | null
+}
+
+export interface AbroadSearchUpdateDto {
+  paused: boolean
+}
+
+
+// ---- import costs: the landed price in lari (docs/PLAN_0.11.md, section 5) ----
+
+export type TaxesFor = 'resell' | 'own' | 'both'
+
+export interface ParcelSize {
+  kg: number
+  /** Length, width, height in cm, from the list of boxes. */
+  boxCm: number[] | null
+}
+
+export interface ImportSettings {
+  /** A code of the forwarders of GET /import/rules. */
+  forwarder: string
+  /** USD per kg of the forwarder "other". */
+  otherUsdPerKg: number | null
+  /** 'DE', 'OR' or 'other'. Null: as the forwarder says. */
+  usState: string | null
+  salesTaxPct: number
+  usShippingUsd: number
+  insurancePct: number
+  weights: Record<string, ParcelSize>
+  taxesFor: TaxesFor
+}
+
+export type LandedPart = 'item' | 'usTax' | 'usShipping' | 'freight' | 'insurance' | 'handling' | 'duty' | 'vat' | 'stateFee' | 'clearance'
+
+export type PartFrom = 'official' | 'source' | 'you' | 'forwarder' | 'setting'
+
+export type LandedUse = 'resell' | 'own'
+
+export interface LandedPartDto {
+  part: LandedPart
+  name: string
+  gel: number
+  usd: number | null
+  from: PartFrom
+  estimate: boolean
+  why: string
+}
+
+export interface ArrivalDto {
+  from: DateOnly
+  to: DateOnly
+  holidaysCounted: boolean
+}
+
+export interface LandedDto {
+  use: LandedUse
+  parts: LandedPartDto[]
+  customsValueGel: number | null
+  exempt: boolean
+  exemptWhy: string
+  totalGel: number | null
+  rate: number
+  rateDay: DateOnly
+  rateDaysOld: number
+  arrives: ArrivalDto | null
+  estimates: number
+  notes: string[]
+  /** What stops a total: "Weight not known: choose it". */
+  missing: string | null
+  kg: number | null
+  boxCm: number[] | null
+  forwarder: string
+}
+
+export interface ImportCostInputDto {
+  priceUsd: number
+  shippingUsd: number | null
+  kind: string
+  weightKg: number | null
+  boxCm: number[] | null
+}
+
+export interface ImportCostDto {
+  resell: LandedDto
+  own: LandedDto
+  show: TaxesFor
+}
+
+export interface ImportRuleDto {
+  code: string
+  topic: string
+  says: string
+  source: string
+  url: string | null
+  official: boolean
+  checked: DateOnly
+}
+
+export interface ForwarderDto {
+  code: string
+  name: string
+  state: string
+  taxFree: boolean
+  usdPerKg: number | null
+  weighs: string
+  fees: string
+  days: string
+  asOf: DateOnly | null
+  source: string
+  url: string | null
+}
+
+export interface KindWeightDto {
+  kind: string
+  name: string
+  default: ParcelSize | null
+  yours: ParcelSize | null
+  note: string | null
+}
+
+export interface KindDutyDto {
+  kind: string
+  name: string
+  hs: string
+  dutyPct: number
+  checked: boolean
+}
+
+export interface ImportRulesDto {
+  read: DateOnly
+  limitGel: number
+  limitKg: number
+  vatPct: number
+  vatExemptUntil: DateOnly
+  uncheckedDutyPct: number
+  rules: ImportRuleDto[]
+  forwarders: ForwarderDto[]
+  weights: KindWeightDto[]
+  duties: KindDutyDto[]
+  kgList: number[]
+  boxes: number[][]
+  shippingUsd: number[]
+  insurancePct: number[]
+  perKg: number[]
+  salesTaxPct: number[]
+  holidayYears: number[]
+  notCounted: string[]
+}
+
+// Buy in the USA, sell in Georgia (docs/PLAN_0.11.md, section 8). Differences between a US asking price with estimated costs and Georgian asking prices.
+
+export type ImportFell = 'kind' | 'large' | 'noWeight' | 'noLimit' | 'cannotSay' | 'notCareful' | 'farApart' | 'limitBelow' | 'tooLittle' | 'question'
+
+/** Where the selling price comes from: the cheapest Georgian shop, or what used ones are asked for in Georgian ads. */
+export type ImportSellFrom = 'shop' | 'secondHand'
+
+/** One idea from the USA: a Georgian product, its US offer and the landed cost to resell as the buying price. */
+export interface ImportIdeaDto {
+  /** The first offer in the source's own order that passes the rules, never the cheapest picked by us. */
+  offer: AbroadOfferDto
+  way: PairWay
+  why: string | null
+  /** To resell, one piece: every part, and which are estimates. */
+  landed: LandedDto
+  /** The cheapest current new Georgian shop price of the product. */
+  limit: ShopLineDto
+  sellFor: number
+  sellFrom: ImportSellFrom
+  sellLessPct: number
+  costsGel: number
+  sellingFeePct: number
+  breakEven: number
+  /** If one piece sells at sellFor. Never a profit. */
+  leftOver: number
+  ratio: number
+  /** If bought today. Always an estimate. */
+  arrives: ArrivalDto
+  against: string[]
+  /** From this day our own history can say whether the Georgian price is its usual one. */
+  judgeOn: DateOnly | null
+  category: string
+  secondHand: SecondHandDto | null
+}
+
+export interface ImportFellDto {
+  code: ImportFell
+  count: number
+}
+
+/** "From the USA" of Buy to resell: the most left over first. */
+export interface ImportIdeasDto {
+  marketOn: boolean
+  rateDay: DateOnly | null
+  risk: NicheRisk
+  ideas: ImportIdeaDto[]
+  total: number
+  page: number
+  pageSize: number
+  /** US offers that may be shown now and may be used for ideas. */
+  compared: number
+  /** Georgian products with such an offer paired with them. */
+  paired: number
+  fellOut: ImportFellDto[]
+  costsSet: boolean
+}
+
+// ---- data health of the markets abroad (docs/PLAN_0.11.md, section 9) ----
+
+/** One source abroad in Data health. Counts are of rows held: an item that two lines of "What to look for" find is held twice. */
+export interface AbroadSourceHealthDto {
+  code: string
+  name: string
+  enabled: boolean
+  /** It is read now: nothing stands in the way. */
+  reads: boolean
+  action: AbroadAction
+  key: KeyStateDto
+  /** The day on which it refused the owner's key. */
+  keyRefusedOn: DateOnly | null
+  rules: RulesAnswer | null
+  /** The day the owner answered about its rules, when known. */
+  rulesOn: DateOnly | null
+  /** Searches and key tests of the day; tokens and robots.txt are not counted. */
+  callsToday: number
+  limit: number
+  quotaPerDay: number
+  quota: string
+  lastSuccessAt: DateTime | null
+  lastFailureAt: DateTime | null
+  lastError: string | null
+  /** Lines of "What to look for" whose time to be read here has come; overdue: waiting for one more round. */
+  due: number
+  overdue: number
+  held: number
+  /** Of held, those that may be shown now. */
+  shown: number
+  /** Deleted today: past the hours their licence allows, or their listing ended. */
+  deletedToday: number
+  /** May be shown and said to be the same as a Georgian product. Null: its copy is for display only (Best Buy). */
+  paired: number | null
+}
+
+/** A market abroad in one line of Data today, and its sources. */
+export interface MarketHealthDto {
+  code: string
+  name: string
+  on: boolean
+  sources: AbroadSourceHealthDto[]
+  held: number
+  shown: number
+  deletedToday: number
+  paired: number
+  /** The first day of the National Bank's dollar rate counted in landed prices. Null: none yet. */
+  rateDay: DateOnly | null
+  rateDaysOld: number | null
+  forwarder: string
+  /** The day of the forwarder's tariff. Null for "Other": the owner's own price. */
+  tariffAsOf: DateOnly | null
+  tariffDaysOld: number | null
+  /** Older than 90 days: it may have changed. */
+  tariffOld: boolean
+}
+
+// ---- dashboards (DashboardDtos.cs, docs/PLAN_0.12.md, sections 5 and 13) ----
+
+/** The four tiles of Home and the data line of the menu. */
+export interface DashboardTodayDto {
+  changes: TodayChangesDto
+  myList: TodayListDto
+  money: TodayMoneyDto
+  data: TodayDataDto
+  /** When these numbers were counted. */
+  at: DateTime
+}
+
+/** Changes whose new price was first seen since `since` (yesterday), without shop offers starting or ending, which are `offers`. */
+export interface TodayChangesDto {
+  down: number
+  up: number
+  offers: number
+  since: DateOnly
+  /** When the job that finds changes last finished. Null: not counted yet, and the numbers say nothing. */
+  asOf: DateTime | null
+}
+
+export interface TodayListDto {
+  tracked: number
+  cheaper: number
+  reached: number
+}
+
+/** Plans are in none of these numbers. */
+export interface TodayMoneyDto {
+  open: number
+  sold: number
+  tiedUp: number
+  result: number
+}
+
+/** Sites of Georgia (docs/PLAN_0.12.md, section 5.1). To decide: new sites that wait for their rules or robots page; never problems. */
+export interface TodayDataDto {
+  needFix: number
+  newSinceYesterday: number
+  toDecide: number
+  day: DateOnly
+}
+
+// ---- the market: biggest changes and prices by kind (DashboardDtos.cs, docs/PLAN_0.12.md, section 9) ----
+
+/** One row per item: its net change in the period, whose new price was first seen since `from`. Only items whose newest price is current. */
+export interface DashboardChangesDto {
+  days: number
+  from: DateOnly
+  /** The day of the first shop price. */
+  historySince: DateOnly | null
+  /** The period is covered by the history from this day. Null: now. */
+  fullFrom: DateOnly | null
+  /** When the job that finds changes last finished. */
+  asOf: DateTime | null
+  totals: ChangeTotalsDto
+  /** The page of the table. */
+  rows: ChangeRowDto[]
+  /** The 10 largest drops and rises in the chosen order, for the chart. */
+  drops: ChangeRowDto[]
+  rises: ChangeRowDto[]
+  page: number
+  pages: number
+}
+
+/** Of the rows the switches show, whatever the direction. `checkFirst` and `offers`: what their switches add or hold. */
+export interface ChangeTotalsDto {
+  changes: number
+  down: number
+  up: number
+  medianPct: number | null
+  checkFirst: number
+  offers: number
+  notCurrent: number
+}
+
+export interface ChangeRowDto {
+  /** The shop item: a product can have several items in one shop. */
+  itemId: number
+  productId: number
+  name: string
+  kindCode: string
+  kindName: string
+  shopCode: string
+  shopName: string
+  was: number
+  /** The last day the old price was seen. */
+  wasLastDay: DateOnly
+  now: number
+  /** The first day the new price was seen. */
+  nowFirstDay: DateOnly
+  /** The last look at the new price: its age. */
+  nowSeenAt: DateTime
+  changeGel: number
+  changePct: number
+  /** Changes of the item in the period. */
+  count: number
+  offerStarted: boolean
+  offerEnded: boolean
+  checkFirst: boolean
+}
+
+/** Without shop offers and changes to check first; shop offers counted apart. */
+export interface ChangeKindDto {
+  code: string
+  name: string
+  changes: number
+  down: number
+  up: number
+  medianPct: number | null
+  offers: number
+}
+
+export interface DashboardKindsDto {
+  historySince: DateOnly | null
+  /** The day the first link can be written. */
+  firstLinkOn: DateOnly | null
+  /** The Monday of the last week that has ended, written or not. */
+  lastFullWeek: DateOnly
+  /** The newest week written for any kind; null before the first. A kind without prices that week has no row for it. */
+  lastWrittenWeek: DateOnly | null
+  kinds: KindIndexDto[]
+}
+
+export interface KindIndexDto {
+  code: string
+  name: string
+  /** Written weeks only, oldest first. */
+  weeks: IndexWeekDto[]
+}
+
+export interface IndexWeekDto {
+  /** The Monday. */
+  week: DateOnly
+  /** 100 at the start of a chain; null in a gap. */
+  index: number | null
+  link: number | null
+  products: number
+  items: number
+  shops: number
+  leftOut: number
+  medianChangePct: number | null
+  gap: IndexGap | null
+  writtenAt: DateTime
+}
+
+export type IndexGap = 'tooFew'
+
+export interface IndexKindDto {
+  code: string
+  name: string
+  productsLastWeek: number
+  enough: boolean
+  /** The change of its index in the last written week, in percent. Null in a gap, at the start of a chain, or with no row that week. */
+  changePct: number | null
+  /** The Monday of that week. Null: no row that week. */
+  week: DateOnly | null
+}
+
+/**
+ * My money (docs/PLAN_0.12.md, section 10): tied up, plans, sold, result and waiting, against the money given to Spend my budget. That money is a
+ * choice, not cash. Plans are in no sum but inPlans.
+ */
+export interface DashboardMoneyDto {
+  /** 30 or 90; null: all. */
+  days: number | null
+  from: DateOnly | null
+  given: number
+  /** Now, whatever the period. */
+  tiedUp: number
+  open: number
+  piecesHeld: number
+  inPlans: number
+  plans: number
+  /** given minus tiedUp. Below 0: more is tied up than the budget choice. */
+  restOfChoice: number
+  /** Of the sales in the period, after their costs and fee. */
+  result: number
+  piecesSold: number
+  costsSet: boolean
+  /** The owner's number, not a forecast. Null: no held piece has a hoped price. */
+  waiting: number | null
+  noHopedPrice: number
+  points: MoneyPointDto[]
+  holdings: MoneyHoldingDto[]
+  at: DateTime
+  /** What the sales of the period brought, before costs and fee. */
+  soldFor: number
+  /** Pieces of the purchases bought in the period (plans are not bought), and their buying price without costs. */
+  piecesBought: number
+  boughtFor: number
+}
+
+export interface MoneyPointDto {
+  day: DateOnly
+  result: number
+  /** From the start of the period to that day. */
+  total: number
+}
+
+export interface MoneyHoldingDto {
+  flipId: number
+  name: string
+  tiedUpLeft: number
+  piecesLeft: number
+  boughtAt: DateOnly
+  sellBy: DateOnly | null
+  /** Below 0: past the sell-by day. Null: no day. */
+  daysLeft: number | null
+  daysHeld: number
+  belowBreakEven: boolean
+  direction: HoldDirection
+  judgeOn: DateOnly | null
+  /** The cheapest shop price 14 days ago. */
+  from: number | null
+  /** The cheapest shop price now. Null: no shop price to follow (no shop product, or none known), so no direction. */
+  to: number | null
+}
+
+// ---- data health (DashboardDtos.cs, docs/PLAN_0.12.md, section 11) ----
+
+/** One market day by day, from the rows of source_days (one per site and day, written at 06:00). What the app read, not what the sites have. */
+export interface DashboardHealthDto {
+  market: string
+  /** 14, 30 or 90 days, today included. */
+  period: number
+  from: DateOnly
+  /** The first row of any site. Null: no row yet. */
+  firstDay: DateOnly | null
+  historySince: DateOnly | null
+  usualFrom: DateOnly | null
+  /** Every day of the period, oldest first. */
+  days: HealthDayDto[]
+  now: HealthNowDto
+  /** Sites for each choice of Show: a choice's number is the number of rows it opens. */
+  counts: HealthCountsDto
+  show: string
+  total: number
+  /** One page, the worst first. */
+  sites: HealthSiteDto[]
+  page: number
+  pages: number
+  at: DateTime
+}
+
+/** All sites of the market on one day. Abroad: goods are offers held, seen in 2 days the offers that may be shown. */
+export interface HealthDayDto {
+  day: DateOnly
+  /** Sites with a row that day. 0: the day was not counted. */
+  sites: number
+  goods: number
+  seen2d: number
+  /** Weighted by goods. Null: no row or no goods. */
+  sharePct: number | null
+  failedRuns: number
+  /** Pages read (calls, abroad) the day before. */
+  pages: number
+  at: DateTime | null
+}
+
+export interface HealthNowDto {
+  needFix: number
+  newSinceYesterday: number
+  toDecide: number
+  errors: number
+  /** Of the newest day with rows. */
+  sharePct: number | null
+  day: DateOnly | null
+  at: DateTime | null
+}
+
+export interface HealthCountsDto {
+  all: number
+  needsFix: number
+  toDecide: number
+  needsYou: number
+  errors: number
+  stopped: number
+  slow: number
+}
+
+export type HealthAction = 'readRules' | 'noRobots' | 'resume' | 'savePage' | 'switchOn' | 'leaveOut' | 'pageChanged' | 'soldOut' | 'wait' | 'nothing'
+
+export interface HealthSiteDto {
+  code: string
+  name: string
+  action: HealthAction
+  trouble: SiteTrouble | null
+  /** Only the days with a row: a day that is not here stays empty. */
+  cells: HealthCellDto[]
+}
+
+export interface HealthCellDto {
+  day: DateOnly
+  goods: number
+  /** Null: no goods. */
+  sharePct: number | null
+  failedRuns: number
+}
+
+// ---- USA vs Georgia (DashboardDtos.cs, docs/PLAN_0.12.md, section 12) ----
+
+/** Every Georgian product with a paired eBay offer, in eBay's own order, never sorted by the difference. A live snapshot: no US number is kept. */
+export interface DashboardUsaDto {
+  marketOn: boolean
+  ebay: UsaEbayDto
+  /** Null: no dollar rate, so no landed price. */
+  rateDay: DateOnly | null
+  use: LandedUse
+  kind: string | null
+  kinds: UsaKindDto[]
+  /** Of all rows of the chosen kind, not only this page. */
+  counts: UsaCountsDto
+  rows: UsaRowDto[]
+  total: number
+  page: number
+  pageSize: number
+  /** eBay offers that may be shown now. */
+  compared: number
+  at: DateTime
+}
+
+export interface UsaEbayDto {
+  /** Switched on and not stopped. */
+  on: boolean
+  key: KeyStateDto
+}
+
+export interface UsaKindDto {
+  code: string
+  name: string
+  count: number
+}
+
+export interface UsaCountsDto {
+  paired: number
+  cheaper: number
+  dearer: number
+  same: number
+  noTotal: number
+  noGeorgia: number
+}
+
+export interface UsaRowDto {
+  productId: number
+  name: string
+  kind: string
+  kindName: string
+  offer: AbroadOfferDto
+  way: PairWay
+  why: string | null
+  /** For the chosen use. Null: no dollar rate. */
+  landed: LandedDto | null
+  /** The cheapest current new Georgian shop. Null: none seen in the last 7 days. */
+  georgia: ShopPriceDto | null
+  shops: number
+  checkFirst: boolean
+  /** Landed minus Georgia: below 0 when landed is cheaper. Never a profit. */
+  differenceGel: number | null
+  differencePct: number | null
 }

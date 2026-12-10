@@ -9,7 +9,7 @@ import { useRecent } from '../lib/recent'
 import { SelectField, Switch, TextField } from './forms'
 import { Icon } from './icons'
 import { useToast } from './toast'
-import { ActionError, Button, ButtonLink, ExternalLink, linkClass, Notice, Section, Tag, type Tone } from './ui'
+import { ActionError, Button, ButtonLink, chipClass, ExternalLink, linkClass, Notice, Section, Tag, type Tone } from './ui'
 
 /** A price that is older does not count any more, so a longer round is not "in time". */
 const CURRENT_DAYS = 7
@@ -17,6 +17,8 @@ const OWN = 'own'
 /** Lists of offers and other sites that are not one shop. */
 const OTHER = 'other'
 const FIRST_ROWS = 5
+/** Sites that wait for an answer: the first ones, then "Show more" (docs/PLAN_0.12.md, section 6, finding 10: the page fits in fewer screens). */
+const FIRST_ASKED = 3
 export const SITE_STATES = ['needsYou', 'rules', 'stopped', 'off', 'never', 'ok'] as const
 export type SiteState = (typeof SITE_STATES)[number]
 
@@ -41,6 +43,9 @@ function useGroupName() {
 /** Off until the customer switches this one on by itself. */
 const waitsForYou = (x: SourceDto) => !x.enabled && x.offBecause !== null
 const groupOf = (x: SourceDto) => (x.own ? OWN : (x.shopGroup ?? OTHER))
+const CLASSES = ['needsYou', 'errors', 'fine'] as const
+/** Stopped, or failing: an error. A trouble that waits for an answer: needs you. All the rest is no trouble, also a site not read yet or off by choice; its line counts those. */
+const classOf = (x: SourceDto): (typeof CLASSES)[number] => (x.blockedAt || x.health === 'error' ? 'errors' : x.needsYou ? 'needsYou' : 'fine')
 
 /**
  * Up to 300 shop sites as rows, filtered by group, state and words, and changed many at once with Undo. `card` opens the settings of one.
@@ -54,6 +59,8 @@ export function ShopSites({ sites, card }: { sites: SourceDto[]; card: (site: So
   const [chosen, setChosen] = useState<string[]>([])
   const [open, setOpen] = useState<string | null>(null)
   const [wide, setWide] = useState<string[]>([])
+  /** No trouble as the owner opened or closed it; until then it is open only for a filter. */
+  const [fold, setFold] = useState<boolean | null>(null)
   const group = params.get('group') ?? ''
   const state = SITE_STATES.find((x) => x === params.get('state')) ?? ''
   const words = (params.get('site') ?? '').trim().toLowerCase()
@@ -66,8 +73,17 @@ export function ShopSites({ sites, card }: { sites: SourceDto[]; card: (site: So
     }, { replace: true })
   const change = useAction((input: SourcesUpdateDto) => api.put<SourceStateDto[]>('/sources', input), 'sources')
   const shown = sites.filter((x) => (!group || groupOf(x) === group || x.sells.includes(group)) && (!state || stateOf(x) === state) && (!words || `${x.name} ${x.baseUrl}`.toLowerCase().includes(words)))
-  const groups = [...SHOP_GROUPS, OTHER, OWN].filter((g) => shown.some((x) => groupOf(x) === g))
   const count = (s: SiteState) => sites.filter((x) => stateOf(x) === s).length
+  // Without a filter each group shows its first rows, so that 300 sites stay one page that can be read; a filter shows all it finds.
+  const filtered = Boolean(group || state || words)
+  const goodOpen = fold ?? filtered
+  const classes = CLASSES.map((c) => {
+    const own = shown.filter((x) => classOf(x) === c)
+    const cut = !filtered && !wide.includes(c) && own.length > FIRST_ROWS
+    return { c, own, cut, rows: cut ? own.slice(0, FIRST_ROWS) : own }
+  })
+  /** "Choose these" chooses only the sites on screen: a switch never changes a site that is folded away or behind "Show more". */
+  const onScreen = classes.flatMap((x) => (x.c === 'fine' && !goodOpen ? [] : x.rows))
 
   /** Undo sets each site back as it was, in at most four changes. */
   function undo(before: SourceStateDto[]) {
@@ -101,15 +117,16 @@ export function ShopSites({ sites, card }: { sites: SourceDto[]; card: (site: So
       <p className="max-w-[80ch] text-sm text-muted">
         {t('sites.summary', { on: sites.filter((x) => x.enabled).length, inTime: sites.filter(inTime).length, never: count('never'), ...needYou(sites) })}
       </p>
-      <FirstQuestion sites={sites} />
-      <ReadRules sites={sites.filter((x) => stateOf(x) === 'rules')} />
-      <NoRobots sites={sites.filter((x) => x.needsYou === 'noRobots' && !x.blockedAt)} />
-      <MovedAway sites={sites.filter((x) => x.enabled && !x.blockedAt)} />
+      {/* Filter first (docs/PLAN_0.12.md, section 6, finding 10). */}
       <div className="grid gap-3 sm:grid-cols-3">
         <SelectField label={t('sites.filter.group')} value={group} onChange={(x) => filter('group', x)} options={[{ value: '', label: t('common.any') }, ...[...SHOP_GROUPS, OTHER, OWN].map((x) => ({ value: x, label: groupName(x) }))]} />
         <SelectField label={t('sites.filter.state')} value={state} onChange={(x) => filter('state', x)} options={[{ value: '', label: t('common.any') }, ...SITE_STATES.map((x) => ({ value: x, label: t('sites.stateCount', { state: t(`sites.state.${x}`), n: count(x) }) }))]} />
         <TextField label={t('sites.filter.words')} value={params.get('site') ?? ''} onChange={(x) => filter('site', x)} />
       </div>
+      <FirstQuestion sites={sites} />
+      <ReadRules sites={sites.filter((x) => stateOf(x) === 'rules')} />
+      <NoRobots sites={sites.filter((x) => x.needsYou === 'noRobots' && !x.blockedAt)} />
+      <MovedAway sites={sites.filter((x) => x.enabled && !x.blockedAt)} />
       <div className="sticky top-14 z-20 flex flex-wrap items-center gap-2 rounded-2xl bg-surface/95 px-4 py-2.5 shadow-card backdrop-blur lg:top-2" aria-live="polite">
         <span className="mr-2 text-sm text-muted">{chosen.length > 0 ? t('sites.many.chosen', { n: chosen.length }) : t('sites.many.none')}</span>
         <Button disabled={chosen.length === 0} busy={change.isPending} onClick={() => many({ enabled: true, firstForMe: null }, 'sites.many.onDone')}>
@@ -121,31 +138,28 @@ export function ShopSites({ sites, card }: { sites: SourceDto[]; card: (site: So
         <Button disabled={chosen.length === 0} busy={change.isPending} onClick={() => many({ enabled: null, firstForMe: true }, 'sites.many.firstDone')}>
           {t('sites.many.first')}
         </Button>
-        {shown.length > 0 && (
-          <Button kind="plain" onClick={() => setChosen(chosen.length === shown.length ? [] : shown.map((x) => x.code))}>
-            {chosen.length === shown.length ? t('sites.many.clear') : t('sites.many.all', { n: shown.length })}
+        {onScreen.length > 0 && (
+          <Button kind="plain" onClick={() => setChosen(chosen.length === onScreen.length ? [] : onScreen.map((x) => x.code))}>
+            {chosen.length === onScreen.length ? t('sites.many.clear') : t('sites.many.all', { n: onScreen.length })}
           </Button>
         )}
         <ActionError error={change.error} />
       </div>
       {shown.length === 0 && <p className="text-muted">{t('sites.noneFits')}</p>}
-      {groups.map((g) => {
-        const own = shown.filter((x) => groupOf(x) === g)
-        // Without a filter each group shows its first rows, so that 300 sites stay one page that can be read.
-        const cut = !group && !state && !words && !wide.includes(g) && own.length > FIRST_ROWS
-        return (
-          <section key={g} aria-label={groupName(g)}>
-            <h3 className="mb-2 flex flex-wrap items-baseline gap-x-3 font-semibold">
-              {groupName(g)}
-              <span className="text-sm font-normal text-muted">{t('sites.groupCount', { n: own.length, inTime: own.filter(inTime).length })}</span>
-            </h3>
+      {/* Three groups by what they need, each with its count; No trouble is folded until a filter asks for it (docs/PLAN_0.12.md, section 6, finding 10). */}
+      {classes.map(({ c, own, cut, rows: first }) => {
+        if (own.length === 0) return null
+        const name = t(`sites.class.${c}`)
+        const rows = (
+          <>
             <ul className="divide-y divide-line overflow-hidden rounded-2xl bg-surface shadow-card">
-              {(cut ? own.slice(0, FIRST_ROWS) : own).map((x) => (
+              {first.map((x) => (
                 <li key={x.code}>
                   <Row
                     site={x}
+                    group={groupName(groupOf(x))}
                     chosen={chosen.includes(x.code)}
-                    onChoose={(on) => setChosen(on ? [...chosen, x.code] : chosen.filter((c) => c !== x.code))}
+                    onChoose={(on) => setChosen(on ? [...chosen, x.code] : chosen.filter((code) => code !== x.code))}
                     open={open === x.code}
                     onOpen={() => setOpen(open === x.code ? null : x.code)}
                   />
@@ -154,9 +168,37 @@ export function ShopSites({ sites, card }: { sites: SourceDto[]; card: (site: So
               ))}
             </ul>
             {cut && (
-              <Button kind="plain" className="mt-1" onClick={() => setWide([...wide, g])}>
+              <Button kind="plain" className="mt-1" onClick={() => setWide([...wide, c])}>
                 {t('cover.showMore', { n: own.length - FIRST_ROWS })}
               </Button>
+            )}
+          </>
+        )
+        const heading = (
+          <>
+            <span className="whitespace-nowrap">{name}</span>{' '}
+            <span className="text-sm font-normal text-muted">
+              {c === 'fine'
+                ? t('sites.fineCount', { n: own.length, inTime: own.filter(inTime).length, never: own.filter((x) => stateOf(x) === 'never').length, off: own.filter((x) => stateOf(x) === 'off').length })
+                : t('sites.groupCount', { n: own.length, inTime: own.filter(inTime).length })}
+            </span>
+          </>
+        )
+        return (
+          <section key={c} aria-label={name}>
+            {c === 'fine' ? (
+              <details className="group" open={goodOpen || undefined} onToggle={(e) => setFold(e.currentTarget.open)}>
+                <summary className="mb-2 inline-flex min-h-11 cursor-pointer items-center gap-1.5 font-semibold">
+                  <Icon name="forward" className="size-3.5 text-muted transition-transform group-open:rotate-90" />
+                  {heading}
+                </summary>
+                {rows}
+              </details>
+            ) : (
+              <>
+                <h3 className="mb-2 flex flex-wrap items-baseline gap-x-2 font-semibold">{heading}</h3>
+                {rows}
+              </>
             )}
           </section>
         )
@@ -177,7 +219,7 @@ export function ShopSites({ sites, card }: { sites: SourceDto[]; card: (site: So
 }
 
 /** Two lines on a phone, one on a wide screen. */
-function Row({ site, chosen, onChoose, open, onOpen }: { site: SourceDto; chosen: boolean; onChoose: (on: boolean) => void; open: boolean; onOpen: () => void }) {
+function Row({ site, group, chosen, onChoose, open, onOpen }: { site: SourceDto; group: string; chosen: boolean; onChoose: (on: boolean) => void; open: boolean; onOpen: () => void }) {
   const { t, f } = useI18n()
   const toast = useToast()
   const save = useAction((enabled: boolean) => api.put(`/sources/${encodeURIComponent(site.code)}`, { enabled, minSecondsBetweenRequests: site.minSecondsBetweenRequests, dailyPageLimit: site.dailyPageLimit, readEveryDays: null }))
@@ -185,13 +227,17 @@ function Row({ site, chosen, onChoose, open, onOpen }: { site: SourceDto; chosen
   const goods = site.siteGoods !== null && site.siteGoods > site.goods ? t('sites.goodsOf', { n: f.num(site.goods), all: f.num(site.siteGoods) }) : t('cover.goods', { n: site.goods, count: f.num(site.goods) })
   return (
     <div className="grid grid-cols-[auto_minmax(0,1fr)_auto] items-center gap-x-3 gap-y-1 px-4 py-3 sm:px-5 md:grid-cols-[auto_minmax(10rem,1.2fr)_minmax(8rem,1fr)_minmax(8rem,1fr)_minmax(10rem,1.3fr)_auto]">
-      <input type="checkbox" checked={chosen} onChange={(e) => onChoose(e.target.checked)} aria-label={t('sites.choose', { name: site.name })} className="size-4.5 accent-accent" />
+      <label className="grid size-6 shrink-0 cursor-pointer place-items-center">
+        <input type="checkbox" checked={chosen} onChange={(e) => onChoose(e.target.checked)} aria-label={t('sites.choose', { name: site.name })} className="size-5 accent-accent" />
+      </label>
       <button type="button" aria-expanded={open} onClick={onOpen} className="flex min-w-0 items-center gap-1.5 text-left font-medium hover:text-link">
         <Icon name="forward" className={`size-3.5 shrink-0 text-muted transition-transform ${open ? 'rotate-90' : ''}`} />
         <span className="truncate">{site.name}</span>
         {site.firstForMe && <span className="shrink-0 text-xs font-normal text-muted">{t('sites.firstForMe')}</span>}
       </button>
-      <span className="col-start-2 row-start-2 text-sm text-muted tabular-nums md:col-start-auto md:row-start-auto">{goods}</span>
+      <span className="col-start-2 row-start-2 text-sm text-muted tabular-nums md:col-start-auto md:row-start-auto">
+        {group} · {goods}
+      </span>
       <span className="col-start-2 row-start-3 text-sm text-muted md:col-start-auto md:row-start-auto">
         {waitsForYou(site)
           ? t((site.offBecause && OFF_BECAUSE[site.offBecause]) || 'sites.offBecause.other')
@@ -219,9 +265,9 @@ function ReadRules({ sites }: { sites: SourceDto[] }) {
   if (sites.length === 0) return null
   const sorted = sites.toSorted((a, b) => (b.siteGoods ?? 0) - (a.siteGoods ?? 0))
   return (
-    <Section title={t('sites.rules.title', { n: sites.length })} hint={t('sites.rules.hint')}>
+    <Section title={t('sites.rules.title', { n: sites.length })} hint={t('sites.rules.hint')} folded>
       <ul className="divide-y divide-line overflow-hidden rounded-2xl bg-surface shadow-card">
-        {(all ? sorted : sorted.slice(0, 5)).map((x) => (
+        {(all ? sorted : sorted.slice(0, FIRST_ASKED)).map((x) => (
           <li key={x.code} className="flex flex-wrap items-center justify-between gap-x-6 gap-y-2 px-4 py-3.5 sm:px-5">
             <div className="min-w-0">
               <p className="font-medium">{x.name}</p>
@@ -234,9 +280,9 @@ function ReadRules({ sites }: { sites: SourceDto[] }) {
           </li>
         ))}
       </ul>
-      {sorted.length > 5 && (
+      {sorted.length > FIRST_ASKED && (
         <Button kind="plain" className="mt-2" onClick={() => setAll(!all)}>
-          {all ? t('common.showLess') : t('cover.showMore', { n: sorted.length - 5 })}
+          {all ? t('common.showLess') : t('cover.showMore', { n: sorted.length - FIRST_ASKED })}
         </Button>
       )}
     </Section>
@@ -248,7 +294,9 @@ export function RulesAnswers({ site }: { site: SourceDto }) {
   const { t } = useI18n()
   const toast = useToast()
   const answer = useAction((value: RulesAnswer) => api.post(`/sources/${encodeURIComponent(site.code)}/rules`, { answer: value }))
-  const send = (value: RulesAnswer) => answer.mutate(value, { onSuccess: () => toast({ text: t(`sites.rules.done.${value}`, { name: site.name }) }) })
+  // A source abroad stays off after "They allow it": its key comes next (ShopLooker).
+  const done = (value: RulesAnswer) => (site.abroad && value === 'read' ? 'sites.rules.done.readAbroad' : (`sites.rules.done.${value}` as const))
+  const send = (value: RulesAnswer) => answer.mutate(value, { onSuccess: () => toast({ text: t(done(value), { name: site.name }) }) })
   return (
     <div className="flex flex-wrap items-center gap-2">
       <Button kind="primary" busy={answer.isPending} onClick={() => send('read')}>
@@ -268,11 +316,12 @@ export function RulesAnswers({ site }: { site: SourceDto }) {
 /** Shops whose robots.txt is a page of the shop. Nothing is read there until the customer has read their rules and said Yes or No. */
 function NoRobots({ sites }: { sites: SourceDto[] }) {
   const { t } = useI18n()
+  const [all, setAll] = useState(false)
   if (sites.length === 0) return null
   return (
-    <Section title={t('sites.noRobots.title', { n: sites.length })} hint={t('sites.noRobots.hint')}>
+    <Section title={t('sites.noRobots.title', { n: sites.length })} hint={t('sites.noRobots.hint')} folded>
       <ul className="divide-y divide-line overflow-hidden rounded-2xl bg-surface shadow-card">
-        {sites.map((x) => (
+        {(all ? sites : sites.slice(0, FIRST_ASKED)).map((x) => (
           <li key={x.code} className="flex flex-wrap items-center justify-between gap-x-6 gap-y-2 px-4 py-3.5 sm:px-5">
             <div className="min-w-0 max-w-[60ch]">
               <p className="font-medium">{x.name}</p>
@@ -286,11 +335,16 @@ function NoRobots({ sites }: { sites: SourceDto[] }) {
           </li>
         ))}
       </ul>
+      {sites.length > FIRST_ASKED && (
+        <Button kind="plain" className="mt-2" onClick={() => setAll(!all)}>
+          {all ? t('common.showLess') : t('cover.showMore', { n: sites.length - FIRST_ASKED })}
+        </Button>
+      )}
     </Section>
   )
 }
 
-function NoRobotsAnswers({ site }: { site: SourceDto }) {
+export function NoRobotsAnswers({ site }: { site: SourceDto }) {
   const { t } = useI18n()
   const toast = useToast()
   const answer = useAction((yes: boolean) => api.post(`/sources/${encodeURIComponent(site.code)}/no-robots`, { yes } satisfies NoRobotsDto))
@@ -314,7 +368,7 @@ function MovedAway({ sites }: { sites: SourceDto[] }) {
   const lists = sites.flatMap((site) => site.moved.filter((x) => x.otherSite).map((moved) => ({ site, moved })))
   if (lists.length === 0) return null
   return (
-    <Section title={t('sites.moved.title', { n: lists.length })} hint={t('sites.moved.hint')}>
+    <Section title={t('sites.moved.title', { n: lists.length })} hint={t('sites.moved.hint')} folded>
       <ul className="divide-y divide-line overflow-hidden rounded-2xl bg-surface shadow-card">
         {lists.map(({ site, moved }) => (
           <li key={`${site.code} ${moved.list}`} className="flex flex-wrap items-center justify-between gap-x-6 gap-y-2 px-4 py-3.5 sm:px-5">
@@ -362,27 +416,34 @@ function FirstQuestion({ sites }: { sites: SourceDto[] }) {
   return (
     <Notice title={t('sites.first.title')}>
       <p>{t('sites.first.text', { n: waiting })}</p>
-      <div className="mt-3 flex flex-wrap gap-2" role="group" aria-label={t('sites.first.title')}>
+      {/* The 16 kinds are folded: on a phone they are a long column (docs/PLAN_0.12.md, section 6, finding 10). */}
+      <details className="group mt-2">
+        <summary className="inline-flex min-h-11 cursor-pointer items-center gap-1.5 font-medium">
+          <Icon name="forward" className="size-3.5 text-muted transition-transform group-open:rotate-90" />
+          {t('sites.first.choose')}
+        </summary>
+      <div className="mt-1 flex flex-wrap gap-2" role="group" aria-label={t('sites.first.title')}>
         {SHOP_GROUPS.map((g) => (
           <button
             key={g}
             type="button"
             aria-pressed={groups.includes(g)}
             onClick={() => setGroups(groups.includes(g) ? groups.filter((x) => x !== g) : [...groups, g])}
-            className={`min-h-9 rounded-full px-3.5 text-sm font-medium ${groups.includes(g) ? 'bg-accent text-white' : 'bg-surface text-ink shadow-card hover:bg-well'}`}
+            className={`${chipClass} ${groups.includes(g) ? 'bg-accent text-white' : 'bg-surface text-ink shadow-card hover:bg-well'}`}
           >
             {groupName(g)}
           </button>
         ))}
       </div>
-      <div className="mt-3 flex flex-wrap gap-2">
+      <div className="mt-3">
         <Button kind="primary" disabled={groups.length === 0} busy={save.isPending} onClick={() => save.mutate(() => ({ firstGroups: groups }))}>
           {t('sites.first.save')}
         </Button>
-        <Button kind="plain" onClick={() => skipped.add('skipped')}>
-          {t('sites.first.skip')}
-        </Button>
       </div>
+      </details>
+      <Button kind="plain" className="mt-1" onClick={() => skipped.add('skipped')}>
+        {t('sites.first.skip')}
+      </Button>
       <ActionError error={save.error} />
     </Notice>
   )

@@ -73,7 +73,7 @@ public class DailyPagesTests
         var used = new Dictionary<RunKind, int> { [RunKind.Rotation] = 1, [RunKind.Catalog] = 1, [RunKind.LiveCheck] = 3 };
         Assert.Equal(0, DailyPages.Free(SourceCodes.SsGe, 10, used, RunKind.Rotation, Midnight)); // the list of categories counts too
         Assert.Equal(1, DailyPages.Free(SourceCodes.SsGe, 10, used, RunKind.LiveCheck, Midnight));
-        Assert.All(Enum.GetValues<RunKind>().Where(k => k != RunKind.Robots), kind => Assert.Equal(0, DailyPages.Free(SourceCodes.SsGe, 4, used, kind, Midnight.AddHours(23))));
+        Assert.All(Enum.GetValues<RunKind>().Where(k => k is not (RunKind.Robots or RunKind.ApiToken)), kind => Assert.Equal(0, DailyPages.Free(SourceCodes.SsGe, 4, used, kind, Midnight.AddHours(23))));
     }
 
     [Fact]

@@ -25,6 +25,8 @@ import type {
   Reason,
   RuleDto,
   RuleInputDto,
+  FlipsDto,
+  ShopTargetDto,
   SourceDto,
   SourceUpdateDto,
   StatusDto,
@@ -32,9 +34,12 @@ import type {
   WarningCode,
 } from '../src/api/types'
 import { createMarket } from './mockMarket'
+import { createAbroad } from './mockAbroad'
+import { createImport, IMPORT_SETTINGS, RATE, RATE_DAY } from './mockImport'
 import { createHealth, NO_HEALTH } from './mockHealth'
 import { createNiches, createSiteChanges } from './mockNiches'
 import { brief } from './mockBrief'
+import { createMoves, healthOf, moneyOf, todayOf } from './mockDashboards'
 import { createResell } from './mockResell'
 import { createShops } from './mockShops'
 import { codesBelow, kindOf } from './mockTree'
@@ -358,7 +363,7 @@ const reason = (part: Partial<Reason> & Pick<Reason, 'signal'>): Reason => ({ va
 const settings: AppSettings = {
   sweepPagesPerDay: 20, focusMaxPages: 5, focusStopAfterUnchanged: 15, heartbeatHours: 24, directChecksPerSourcePerDay: 30, directCheckAfterDays: 3, minComparables: 12,
   comparableWindowDays: 30, minHistoryDays: 14, minRemovedForResaleTime: 5, firstOfferPct: 5, suspiciousBelowPct: 30, marginPct: 10, oldAdDays: 90, rotationEnabled: true, liveCheckMaxPages: 10, telegramMaxPerRun: 10,
-  backupCopyFolder: null,
+  backupCopyFolder: null, markets: ['GE'], abroadIdeaProducts: 50, approvals: {}, import: IMPORT_SETTINGS,
 }
 
 export const problem = (status: number, detail: string, errors?: Record<string, string[]>, code?: string): MockResponse => ({ status, body: { title: 'Problem', status, detail, code, errors } })
@@ -371,7 +376,8 @@ export function createMock(scenario: Scenario) {
   const historyDays = full ? 120 : 0
   const shops = createShops(scenario)
   // The full data has a second copy on a USB stick that is not in (docs/PLAN_0.10.md, section 8.3).
-  let appSettings: AppSettings = { ...settings, backupCopyFolder: full ? 'F:\\' : null }
+  // The full data reads the USA too: Best Buy with a key, eBay waiting for its approval (docs/PLAN_0.11.md, section 4).
+  let appSettings: AppSettings = { ...settings, backupCopyFolder: full ? 'F:\\' : null, markets: full ? ['GE', 'US'] : ['GE'], approvals: full ? { 'ebay-us': { state: 'waiting', on: null } } : {} }
   let nextId = 100
 
   const listings = hasListings ? makeListings(scenario) : []
@@ -411,13 +417,16 @@ export function createMock(scenario: Scenario) {
       listingCount: listings.filter((l) => l.sourceCode === code).length, lastRun: runs.find((r) => r.sourceCode === code) ?? null,
       lastSuccessAt: today ? (limited || code === 'nbg' ? ago(8 * 60 * MINUTE) : null) : hasListings ? ago(20 * MINUTE) : null, savedAt: listings.find((l) => l.sourceCode === code && l.savedAt)?.savedAt ?? null, errorsLast24h: hasListings && health === 'error' ? 2 : 0,
       group: code === 'nbg' ? 'other' : 'secondHand', readEveryDays: 1, shopItemCount: 0, notRecognisedCount: 0, roundDays: null, roundDoneOn: null, cutLists: 0,
-      reader: null, own: false, sells: [], siteGoods: null, goods: 0, nextOn: null, needsYou: null, termsUrl: null, firstForMe: false, shopGroup: null, offBecause: null, troubleSince: null, moved: [], lastSeenOn: null, ...NO_HEALTH,
+      reader: null, own: false, sells: [], siteGoods: null, goods: 0, nextOn: null, needsYou: null, termsUrl: null, firstForMe: false, shopGroup: null, offBecause: null, troubleSince: null, moved: [], lastSeenOn: null, market: 'GE', abroad: null, ...NO_HEALTH,
     }
   })
   sources.unshift(...shops.sources())
   const siteChanges = createSiteChanges(sources)
-  const health = createHealth(scenario, () => sources, () => appSettings, () => shops.priceCount(), () => listings.length)
+  const health = createHealth(scenario, () => sources, () => appSettings, () => shops.priceCount(), () => listings.length, () => abroad.health())
   const niches = createNiches(scenario, shops.inside)
+  const moves = createMoves(scenario, shops.inside)
+  const importCosts = createImport(scenario, () => appSettings)
+  const abroad = createAbroad(scenario, () => appSettings, importCosts.landed)
 
   const rules: RuleDto[] = [
     { id: 5, name: 'Good deal', match: 'all', conditions: [{ signal: 'goodDeal' }], channel: 'telegram', enabled: true, isDefault: true, focusTargetIds: [1, 2, 3, 4], dealCount: full ? 4 : 0 },
@@ -452,13 +461,13 @@ export function createMock(scenario: Scenario) {
     minProfitGel: full && category === 'cars' ? 1000 : null,
   }))
 
-  const resell = createResell(scenario, shops, () => profiles, niches.choices)
+  const resell = createResell(scenario, shops, () => profiles, niches.choices, (risk) => (abroad.usaOn() ? abroad.usaIdeas(risk) : null))
   shops.connect(resell)
 
   const status = (): StatusDto => ({
     collectingSince: hasListings ? ago(Math.max(historyDays * DAY, today ? 9 * 60 * MINUTE : 40 * MINUTE)) : null, historyDays, minHistoryDays: appSettings.minHistoryDays, trendsState: full ? 'ok' : 'collecting',
     listingCount: listings.length, activeListingCount: listings.filter((l) => l.status === 'active').length, snapshotCount: listings.length * 3, runningJob: scenario === 'running' ? 'livecheck:1' : compared ? null : 'focus:1', queuedJobs: 0,
-    usdRate: USD, usdRateValidFrom: dayAgo(0), telegramConnected: false, blockedSources: sources.filter((s) => s.blockedAt).map((s) => s.code),
+    usdRate: RATE, usdRateValidFrom: RATE_DAY(), usdRateDaysOld: 2, telegramConnected: false, blockedSources: sources.filter((s) => s.blockedAt).map((s) => s.code),
     lastNewListingAt: today ? ago(8 * 60 * MINUTE) : hasListings ? ago(14 * MINUTE) : null, newDealCount: deals.filter((d) => d.status === 'new').length, databaseBytes: 10_200_000, lastBackupAt: hasListings ? ago(9 * 60 * MINUTE) : null, extensionFolder: 'C:\\ge-deal-tracker\\extension', readsSites: true, newShopFindCount: shops.newFinds(), shopPriceCount: shops.priceCount(),
     ...health.status(),
   })
@@ -574,7 +583,18 @@ export function createMock(scenario: Scenario) {
     const ok = (value: unknown): MockResponse => (value == null ? problem(404, 'Not found') : { status: 200, body: value })
 
     if (method === 'GET' && resource === 'brief') return ok(brief(scenario, query.get('period') === 'week' ? 'week' : 'day'))
-    const answer = health.handle(method, pathname.slice('/api'.length)) ?? siteChanges.handle(method, resource, id, action, part, body) ?? resell.budget(method, pathname.slice('/api'.length), query, body) ?? niches.handle(method, resource, id, action, part, query, body) ?? shops.handle(method, pathname.slice('/api'.length), query, body) ?? resell.handle(method, resource, id, action, part, query, body) ?? market.handle(method, resource, id, action, query, body)
+    if (method === 'GET' && pathname === '/api/dashboards/today') {
+      const asked = (path: string) => handle('GET', `/api${path}`).body
+      return ok(todayOf(asked('/sources') as SourceDto[], asked('/flips') as FlipsDto, asked('/shops/targets') as ShopTargetDto[], moves.today()))
+    }
+    if (method === 'GET' && pathname === '/api/dashboards/money') {
+      const days = query.get('days') ?? 'all'
+      if (!['all', '30', '90'].includes(days)) return problem(400, 'Choose 30, 90 or all.')
+      const set = new Set(profiles.filter((p) => p.costsSet).map((p) => p.category))
+      return ok(moneyOf(handle('GET', '/api/flips').body as FlipsDto, niches.choices().money, set, days === 'all' ? null : Number(days)))
+    }
+    if (method === 'GET' && pathname === '/api/dashboards/health') return healthOf(scenario, handle('GET', '/api/sources').body as SourceDto[], query)
+    const answer = moves.handle(method, pathname.slice('/api'.length), query) ?? abroad.handle(method, pathname.slice('/api'.length), query, body, () => sources) ?? importCosts.handle(method, pathname.slice('/api'.length), body) ?? health.handle(method, pathname.slice('/api'.length)) ?? siteChanges.handle(method, resource, id, action, part, body) ?? resell.budget(method, pathname.slice('/api'.length), query, body) ?? niches.handle(method, resource, id, action, part, query, body) ?? shops.handle(method, pathname.slice('/api'.length), query, body) ?? resell.handle(method, resource, id, action, part, query, body) ?? market.handle(method, resource, id, action, query, body)
     if (answer) return answer
 
     if (method === 'GET') {

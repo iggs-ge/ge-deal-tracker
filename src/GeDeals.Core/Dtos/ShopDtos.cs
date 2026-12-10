@@ -163,8 +163,9 @@ public sealed record ShopHistoryDto(long ItemId, string ShopCode, string ShopNam
 /// <summary>It had this price on all looks between the two days. Between two periods we know nothing.</summary>
 /// <param name="PriceFrom">A "from" price of that time.</param>
 /// <param name="Condition">Of that time. Only periods like the present one are its history.</param>
+/// <param name="GapDays">The longest time between two looks at this price. Over 7 days nobody knows the days between: only its first and last day are known (docs/PLAN_0.12.md, section 8.3).</param>
 public sealed record ShopPeriodDto(decimal Price, PriceFor PriceFor, DateOnly FirstDay, DateOnly LastDay, bool Reduced, decimal? ShopSaysOld, int LookDays,
-    bool PriceFrom = false, ShopCondition Condition = ShopCondition.New);
+    bool PriceFrom = false, ShopCondition Condition = ShopCondition.New, int GapDays = 0);
 
 /// <summary>At the shop that is the cheapest now.</summary>
 public sealed record ShopUsualDto(decimal Price, int Days);
@@ -248,7 +249,8 @@ public sealed record ShopTargetDto(
     bool AnyFall, int? LookAgainDays, int? RemindMonth, decimal? StartPrice, decimal? Lowest, DateOnly? LowestOn, decimal? Highest, DateOnly? HighestOn,
     int DaysSeen, IReadOnlyList<ShopPointDto> Points, TrackState? State, DateOnly? NextOn);
 
-public sealed record ShopPointDto(DateOnly Day, decimal Price);
+/// <param name="AfterGap">Nobody looked on the day before it: a line must not join it to the point before (docs/PLAN_0.12.md, section 4.2).</param>
+public sealed record ShopPointDto(DateOnly Day, decimal Price, bool AfterGap = false);
 
 /// <summary>How the price of a followed product stays current.</summary>
 public enum TrackState

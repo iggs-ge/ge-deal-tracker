@@ -51,8 +51,9 @@ public enum SellerType { Private, Dealer, Unknown }
 public enum SnapshotReason { First, Change, Heartbeat }
 
 /// <summary>Catalog runs are recorded only when the site refused. Rotation reads the whole market, LiveCheck is "Check now".
-/// Import is "Save this page": the user's own save, which asks the site nothing. Shop reads new goods.</summary>
-public enum RunKind { Focus, Sweep, Check, Rates, Catalog, Rotation, LiveCheck, Evidence, Import, Shop, Robots }
+/// Import is "Save this page": the user's own save, which asks the site nothing. Shop reads new goods. Api is one call of the official API of a source of
+/// another market, ApiToken the token request that eBay needs before it (docs/PLAN_0.11.md, sections 4.2 and 6.4).</summary>
+public enum RunKind { Focus, Sweep, Check, Rates, Catalog, Rotation, LiveCheck, Evidence, Import, Shop, Robots, Api, ApiToken }
 public enum RunStatus { Running, Ok, Partial, Failed, Blocked, Interrupted }
 /// <summary>DailyLimit: the source has no pages left today.</summary>
 public enum StopReason { EndOfResults, UnchangedRun, PageCap, Error, Blocked, Interrupted, DailyLimit }
@@ -66,9 +67,10 @@ public enum StopKind { Refused, RateLimited, Forbidden }
 /// PageChanged: no goods can be found on it. NoAnswer: it says nothing, and after <see cref="Entities.Source.ClosedAfterDays"/> days it is probably closed.
 /// NoRobots: its robots.txt is a web page, and nothing is read until the customer says if it may be read without one (docs/PLAN_0.10.md, section 4.2).
 /// These three are never stored: Stopped, it refused or its rules changed. ReadRules: it waits until the customer has read its rules. Moved: a list of it sends
-/// us to another site (shop_lists.moved_to).
+/// us to another site (shop_lists.moved_to). KeyRefused: the API of a source abroad refused the owner's key; it is stopped until he saves a key or continues
+/// (docs/PLAN_0.11.md, section 6.4).
 /// </summary>
-public enum SiteTrouble { WrongPrices, NoPrices, OtherThings, FewCards, SoldOut, PageChanged, NoAnswer, Stopped, ReadRules, NoRobots, Moved }
+public enum SiteTrouble { WrongPrices, NoPrices, OtherThings, FewCards, SoldOut, PageChanged, NoAnswer, Stopped, ReadRules, NoRobots, Moved, KeyRefused }
 
 /// <summary>What the customer said about a shop whose robots.txt is a web page: read it as if it had none, or not at all.</summary>
 public enum NoRobotsAnswer { Yes, No }

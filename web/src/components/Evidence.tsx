@@ -4,7 +4,7 @@ import type { ChecklistItemDto, ChecklistResult, EvidenceDto, EvidenceEffect } f
 import { useI18n, type Key } from '../i18n'
 import { isWebUrl } from '../lib/listing'
 import { Icon, type IconName } from './icons'
-import { ActionError, ExternalLink, RowList, Section } from './ui'
+import { ActionError, chipClass, ExternalLink, RowList, Section } from './ui'
 
 const effectLook: Record<EvidenceEffect, { icon: IconName; tone: string }> = {
   for: { icon: 'check', tone: 'text-good' },
@@ -109,7 +109,7 @@ export function Checklist({ items, path }: { items: ChecklistItemDto[]; path: st
                   aria-pressed={item.result === r.value}
                   disabled={tick.isPending}
                   onClick={() => tick.mutate({ code: item.code, result: item.result === r.value ? null : r.value })}
-                  className={`inline-flex min-h-9 items-center gap-1 rounded-full px-3 text-sm font-medium ${item.result === r.value ? r.on : 'bg-ink/8 text-muted hover:text-ink'}`}
+                  className={`${chipClass} gap-1 px-3 ${item.result === r.value ? r.on : 'bg-ink/8 text-muted hover:text-ink'}`}
                 >
                   <Icon name={r.icon} className="size-4" />
                   {t(r.key)}

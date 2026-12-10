@@ -1844,3 +1844,44 @@ Plan: [PLAN_0.10.md, section 9](PLAN_0.10.md#9-same-the-same-product-in-several-
 | Migration `Version010Same` (adds a column and a table) | `AppDbContext` | `ShopMigrationTests.The_same_product_of_0_10_adds_a_column_and_a_table_and_nothing_else` |
 | Sorting, third tab "Same product?" (`?tab=same`): both titles, shops, prices and sizes side by side, Same, Not the same, Skip | `web/src/pages/UnsortedPage.tsx` | web `market.test.tsx` |
 | Made-up pairs for `npm run dev:mock` | `web/dev/mockShops.ts` | as above |
+
+## 30. Version 0.12
+
+Plan: [PLAN_0.12.md](PLAN_0.12.md); what was built differently: [section 20](PLAN_0.12.md#20-what-was-built-differently). Filled in part by part. (There is no section 29: 0.11 is recorded in [PLAN_0.11.md, section 19](PLAN_0.11.md#19-what-was-built-differently).)
+
+### 30.1 Product prices (D1)
+
+| Part | Where | Tests |
+|---|---|---|
+| `GapDays` (int) at the end of `ShopPeriodDto`, from `shop_prices.gap_days` | `GeDeals.Core/Dtos/ShopDtos.cs`, `ShopViewService` | `ShopViewTests`, `ContractTests` |
+| A period with looks more than 7 days apart is known only on its first and last day; a gap stays a gap | `web/src/lib/history.ts` (`pointsOf`), `web/src/lib/priceStats.ts` (`isKnownOn`, `knownOf`) | `web/tests/dashboards.test.tsx` |
+| Cheapest now, change in lari and %, lowest, highest, the day of each; one day only: "after the next look", no day promised; over 40%: "Check it first" (`isBigChange`); the chart and the board run to today (`pointsOf` and `lowestByDay` take `to`) | `web/src/lib/priceStats.ts` (`priceStats`, `lowestByDay`) | same |
+| Price over time: period, condition and shops in the address, 4 tiles, the chart, the table per shop and "Every price we saw" (stacked and open at first on a phone) | `web/src/components/PriceOverTime.tsx`, `PriceChart.tsx` (lazy, with Recharts), `ChartCard.tsx`, `periodTable.ts` (shared with `ShopHistory.tsx`) | same; `screens.test.tsx` |
+| Dashboards, Product prices: one product, or My list as a board (12 a page) and the lists to choose from | `web/src/pages/dashboards/PricesView.tsx`, `web/src/lib/recentProducts.ts` | same |
+
+### 30.3 My money (D4)
+
+| Part | Where | Tests |
+|---|---|---|
+| `GET /api/dashboards/money?days=30\|90\|all` (400 with `days` otherwise): the flips of `IFlipService.ListAsync` (with Hold or sell), `NicheChoices.Money` of the settings, the categories with saved costs | `GeDeals.Api/Endpoints/DashboardEndpoints.cs` (`MoneyAsync`) | `tests/GeDeals.Api.Tests/DashboardMoneyTests.cs`, `ContractTests` |
+| The numbers: tied up, plans apart, rest of the budget choice, result of the period, points per sale day, waiting after the fee, holdings in the order of Hold or sell | `GeDeals.Valuation/MoneyBoard.cs`; DTOs `DashboardMoneyDto`, `MoneyPointDto`, `MoneyHoldingDto` in `GeDeals.Core/Dtos/DashboardDtos.cs` | `tests/GeDeals.Valuation.Tests/MoneyBoardTests.cs` |
+| Dashboards, My money: period, 4 tiles, the tall bar of 2 parts with its table, the result line (lazy `TimeChart`, `daily`), the holdings with a meter and tags; empty state | `web/src/pages/dashboards/MoneyView.tsx`, `useMoneyBoard` in `web/src/api/hooks.ts`, `web/src/components/charts.tsx` (`daily`) | `web/tests/dashboards.test.tsx` (My money), `screens.test.tsx` (`/dashboards/money`, `?days=30`) |
+| The mock works the numbers out as the server does, from its own `/flips`, budget choice and cost profiles | `web/dev/mockDashboards.ts` (`moneyOf`), `web/dev/mock.ts` | `web/tests/dashboards.test.tsx` |
+
+### 30.4 Data health (D5)
+
+| Part | Where | Tests |
+|---|---|---|
+| `GET /api/dashboards/health?days=14\|30\|90&market=GE\|US&show=all\|needsFix\|toDecide\|needsYou\|errors\|stopped\|slow&page=` (400 with the field otherwise): every day of the period from `source_days` (share seen in 2 days weighted by goods), the state of the sites with the rule of the page Sites (`SourceEndpoints.TroublesAsync`, which now also gives the code and whether a list moved away), `SourceHealthAsync` for errors, `IShopReader.RoundsAsync` for slow rounds, the first shop price (`KindIndex.HistoryStartAsync`); 25 sites a page, the worst first, each with one action. No migration | `GeDeals.Api/Endpoints/HealthDashboard.cs`; DTOs `DashboardHealthDto`, `HealthDayDto`, `HealthNowDto`, `HealthCountsDto`, `HealthSiteDto`, `HealthCellDto`, enum `HealthAction` in `GeDeals.Core/Dtos/DashboardDtos.cs` | `tests/GeDeals.Api.Tests/DashboardHealthTests.cs`, `ContractTests`, `DashboardTodayTests` |
+| Dashboards, Data health: market, days and which sites in one filter row; 4 tiles; the share per day (lazy `TimeChart` with a fixed 0 to 100% axis, gaps kept); the heatmap of sites × days with one action per row and its table; the health table of 0.11 under it (its own picker hidden). The USA: 4 count tiles and a table per day, then the table of each source | `web/src/pages/dashboards/HealthView.tsx`, `web/src/components/HealthMap.tsx`, `useHealthBoard` in `web/src/api/hooks.ts`, `heatStep`/`HEAT` in `web/src/lib/health.ts`, `charts.tsx` (`range`, `gapLabel`, a dot for a lone point), `DataHealth.tsx` (`picker`, `siteRowId`) | `web/tests/dashboards.test.tsx` (Data health), `data-health.test.tsx`, `usa-health.test.tsx`, `screens.test.tsx` |
+| The mock makes rows per site and day from each site's share today (20 days in full with one day missing, 3 in today and running, 1 in early, none in empty) with the server's rules | `web/dev/mockDashboards.ts` (`healthOf`), `web/dev/mock.ts` | `web/tests/dashboards.test.tsx` |
+
+### 30.5 USA vs Georgia (D6)
+
+| Part | Where | Tests |
+|---|---|---|
+| `GET /api/dashboards/usa?use=resell\|own&kind=&page=` (400 with `use`, `kind` or `page` otherwise): eBay's switch and key state, then the board of `IImportService.GetBoardAsync`. No migration, nothing written | `GeDeals.Api/Endpoints/DashboardEndpoints.cs` (`UsaAsync`); `UsaQuery` and `GetBoardAsync` in `GeDeals.Core/Contracts/Services.cs`; DTOs `DashboardUsaDto`, `UsaEbayDto`, `UsaKindDto`, `UsaCountsDto`, `UsaRowDto` in `GeDeals.Core/Dtos/DashboardDtos.cs` | `tests/GeDeals.Api.Tests/DashboardUsaTests.cs`, `ContractTests` |
+| Every product of `ImportIdeas.FindAsync` with its first paired eBay offer, in eBay's order (search, rank, id), the landed price for the chosen use (`ImportChoice.OwnOf` for own use), the cheapest current new Georgian shop | `GeDeals.Valuation/Abroad/ImportIdeas.cs` (`ImportService.GetBoardAsync`) | same |
+| The numbers: difference in lari and percent of the Georgian price; the tiles (cheaper, dearer, the same, no landed total, no Georgian price) | `GeDeals.Valuation/Abroad/UsaBoard.cs` | `tests/GeDeals.Valuation.Tests/UsaBoardTests.cs` |
+| Dashboards, USA vs Georgia: kind and use, 3 tiles, a row per product with the dumbbell, the parts bar in 4 groups and the table of every part; "The USA is off" / "No key yet" with Cost of a US price | `web/src/pages/dashboards/UsaView.tsx`, `web/src/lib/landedGroups.ts`, `useUsaBoard` in `web/src/api/hooks.ts`, `web/src/pages/DashboardsPage.tsx` | `web/tests/usa-board.test.tsx`, `screens.test.tsx` (`/dashboards/usa`, `?use=own&kind=phones`), `nav.test.tsx` |
+| The mock board, with the same rules | `web/dev/mockAbroad.ts` (`usaBoard`) | `web/tests/usa-board.test.tsx` |

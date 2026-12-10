@@ -2,6 +2,7 @@ using GeDeals.Api.Worker;
 using GeDeals.Core.Contracts;
 using GeDeals.Core.Data;
 using GeDeals.Core.Dtos;
+using GeDeals.Core.Model;
 using GeDeals.Core.Shops;
 using Microsoft.EntityFrameworkCore;
 
@@ -27,6 +28,9 @@ internal static class UpdateEndpoints
                 return problem!;
             if (!queue.ReadsSites)
                 return Results.Conflict(new UpdateRefusedDto(UpdateRefusal.Off, null, null));
+            // Every shop is Georgian: the shop lanes read none while Georgia is off (docs/PLAN_0.11.md, section 4.2).
+            if (!(await db.Settings.AsNoTracking().SingleAsync(ct)).Data.Markets.Contains(MarketCodes.Georgia))
+                return Results.Conflict(new UpdateRefusedDto(UpdateRefusal.GeorgiaOff, null, null));
             var (update, refused) = await service.AskAsync(ask, input.Tomorrow, ct);
             if (update is null)
                 return Results.Conflict(refused);

@@ -14,10 +14,23 @@ const empty = (budget: BudgetDto, part: Partial<BudgetDto>) => Object.assign(bud
 describe('spend my budget', () => {
   test('is the first tab of "Buy to resell", and every choice is a list', async () => {
     renderApp('/resell/budget')
-    expect(await screen.findByRole('heading', { level: 1, name: 'Spend my budget' })).toBeTruthy()
+    // One h1 for the tab bar; the tab's name is the h2 and the title of the document (docs/PLAN_0.12.md, section 5.4).
+    expect(await screen.findByRole('heading', { level: 1, name: 'Buy to resell' })).toBeTruthy()
+    expect(screen.getByRole('heading', { level: 2, name: 'Spend my budget' })).toBeTruthy()
+    expect(document.title).toBe('Spend my budget – GE Deal Tracker')
     const tabs = within(screen.getByRole('navigation', { name: 'Buy to resell' })).getAllByRole('link')
-    expect(tabs[0].textContent).toBe('Budget')
+    expect(tabs[0].textContent).toBe('Spend my budget')
     expect(tabs[0].getAttribute('aria-current')).toBe('page')
+    // The answer first, the choices as one line; Change opens them in place (docs/PLAN_0.12.md, section 6, finding 9).
+    const answer = await main().findByRole('heading', { level: 3, name: 'What to buy now' })
+    expect(main().getByText('2,000 ₾ · sell in 60 days · Careful')).toBeTruthy()
+    expect(main().queryByRole('combobox', { name: 'Money' })).toBeNull()
+    const change = main().getByRole('button', { name: 'Change' })
+    expect(change.getAttribute('aria-expanded')).toBe('false')
+    await userEvent.setup().click(change)
+    expect(change.getAttribute('aria-expanded')).toBe('true')
+    expect(Boolean(answer.compareDocumentPosition(main().getByRole('combobox', { name: 'Money' })) & Node.DOCUMENT_POSITION_FOLLOWING)).toBe(true)
+    expect(screen.queryByRole('dialog')).toBeNull()
     for (const name of ['Money', 'Sell by', 'At most of one thing', 'Most of the money in one kind', 'Most of the money in one shop', 'I sell on'])
       expect((await main().findByRole('combobox', { name })).tagName).toBe('SELECT')
     expect(main().queryByRole('spinbutton')).toBeNull()
@@ -65,6 +78,7 @@ describe('spend my budget', () => {
   test('a changed choice is saved for the niches too', async () => {
     const user = userEvent.setup()
     const { changes } = renderApp('/resell/budget')
+    await user.click(await main().findByRole('button', { name: 'Change' }))
     await user.selectOptions(await main().findByRole('combobox', { name: 'At most of one thing' }), '3')
     await waitFor(() => expect((changes.find((x) => x.url === '/api/resell/niches/choices')?.body as BudgetDto['choices'] | undefined)?.mostPieces).toBe(3))
   })
@@ -73,6 +87,7 @@ describe('spend my budget', () => {
     const user = userEvent.setup()
     const { changes } = renderApp('/resell/budget')
     await main().findAllByRole('article')
+    await user.click(main().getByRole('button', { name: 'Change' }))
     // The answers of the server come late: the second change is made before the page has the first.
     const real = globalThis.fetch
     const waiting: (() => void)[] = []

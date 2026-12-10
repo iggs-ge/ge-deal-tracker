@@ -179,7 +179,19 @@ function ItemPicker({
   required: boolean
   onChange: (value: string | null) => void
 }) {
-  return <MultiPicker single required={required} label={field.label} values={value === null ? [] : [value]} options={choices(field, query, category)} onChange={([next]) => onChange(next ?? null)} />
+  const { t } = useI18n()
+  // A model that no listing has is taken as typed; the answer says it is weaker (docs/PLAN_0.12.md, section 6, finding 2).
+  return (
+    <MultiPicker
+      single
+      required={required}
+      label={field.label}
+      values={value === null ? [] : [value]}
+      options={choices(field, query, category)}
+      onChange={([next]) => onChange(next ?? null)}
+      own={field.key === 'model' ? t('check.modelOwn') : undefined}
+    />
+  )
 }
 
 /** Four tires for 600 are not one tire for 600. Where both are usual, the customer says which it is. */

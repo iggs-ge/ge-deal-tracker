@@ -17,6 +17,9 @@ public static class DailyPages
     /// <summary>robots.txt of a shop has its own few requests: the limit of the customer must not keep us from looking at it.</summary>
     public const int RobotsADay = 4;
 
+    /// <summary>Token requests of an API on one day: one in 2 hours, and a few more after a restart, which forgets the token kept in memory.</summary>
+    public const int TokensADay = 20;
+
     /// <summary>Until this hour the round of the shops leaves the last pages of the day for "Update now" (docs/PLAN_0.10.md, section 7.2).</summary>
     public const int ReservedUntilHour = 20;
 
@@ -51,7 +54,10 @@ public static class DailyPages
     {
         if (kind == RunKind.Robots)
             return Math.Max(0, RobotsADay - used.GetValueOrDefault(kind));
-        var left = Math.Max(0, dailyLimit - used.Where(u => u.Key != RunKind.Robots).Sum(u => u.Value));
+        // The token of eBay lasts 2 hours. Not in the calls of the day, which are the searches (docs/PLAN_0.11.md, section 4.2).
+        if (kind == RunKind.ApiToken)
+            return Math.Max(0, TokensADay - used.GetValueOrDefault(kind));
+        var left = Math.Max(0, dailyLimit - used.Where(u => u.Key is not (RunKind.Robots or RunKind.ApiToken)).Sum(u => u.Value));
         var time = now.ToOffset(TbilisiTime.Offset).TimeOfDay;
         if (kind == RunKind.Rotation && time.Hours >= LeftoversFromHour)
             return left;

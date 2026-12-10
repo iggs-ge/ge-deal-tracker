@@ -15,12 +15,11 @@ function addDays(day: string, n: number) {
 }
 
 /**
- * The money brief (docs/PLAN_0.9.md, section 8). It only puts together what other pages say, with their words, and adds no judgement. Short: the first
- * line of each part, for Home.
+ * The money brief (docs/PLAN_0.9.md, section 8). It only puts together what other pages say, with their words, and adds no judgement. Home shows
+ * "Look at these" from it (Today.tsx).
  */
-export function Brief({ brief, short = false }: { brief: BriefDto; short?: boolean }) {
+export function Brief({ brief }: { brief: BriefDto }) {
   const { t, f } = useI18n()
-  const lines = <T,>(items: T[], line: (x: T) => ReactNode) => (short ? items.slice(0, 1) : items).map(line)
   if (brief.empty)
     return (
       <div className="space-y-2">
@@ -40,11 +39,11 @@ export function Brief({ brief, short = false }: { brief: BriefDto; short?: boole
       {brief.chances.length > 0 && (
         <Part
           title={t('brief.chances', { money: f.price(brief.money), n: brief.chances.length + brief.moreChances })}
-          action={<Link to="/resell/budget" className={linkClass}>{t('budget.title')}</Link>}
+          action={<Link to="/resell/budget" className={`inline-flex min-h-6 items-center ${linkClass}`}>{t('budget.title')}</Link>}
         >
-          {lines(brief.chances, (x) => (
+          {brief.chances.map((x) => (
             <li key={x.productId}>
-              <Link to={`/shops/products/${x.productId}`} className="font-medium hover:text-link">
+              <Link to={`/shops/products/${x.productId}`} className="inline-flex min-h-6 items-center font-medium hover:text-link">
                 {x.title}
               </Link>
               <span className="block text-sm text-muted">
@@ -53,9 +52,9 @@ export function Brief({ brief, short = false }: { brief: BriefDto; short?: boole
               {x.doubt && <span className="block text-sm text-muted">{x.doubt.code === 'priceOld' ? t('doubt.priceOld', { n: x.doubt.days ?? 0 }) : t(`doubt.${x.doubt.code}`)}</span>}
             </li>
           ))}
-          {!short && brief.moreChances > 0 && (
+          {brief.moreChances > 0 && (
             <li className="text-sm">
-              <Link to="/resell/budget" className={linkClass}>
+              <Link to="/resell/budget" className={`inline-flex min-h-6 items-center ${linkClass}`}>
                 {t('brief.moreChances', { n: brief.moreChances })}
               </Link>
             </li>
@@ -64,9 +63,9 @@ export function Brief({ brief, short = false }: { brief: BriefDto; short?: boole
       )}
       {brief.holdings.length > 0 && (
         <Part title={t('brief.holdings', { n: brief.holdings.length })}>
-          {lines(brief.holdings, (x) => (
+          {brief.holdings.map((x) => (
             <li key={x.flipId}>
-              <Link to={`/flips#flip-${x.flipId}`} className="font-medium hover:text-link">
+              <Link to={`/resell/purchases#flip-${x.flipId}`} className="inline-flex min-h-6 items-center font-medium hover:text-link">
                 {x.title}
               </Link>
               <span className="block text-sm">
@@ -78,9 +77,9 @@ export function Brief({ brief, short = false }: { brief: BriefDto; short?: boole
       )}
       {brief.niches.length > 0 && (
         <Part title={t('brief.niches', { n: brief.niches.length })}>
-          {lines(brief.niches, (x) => (
+          {brief.niches.map((x) => (
             <li key={x.key}>
-              <Link to={`/resell/niches/${encodeURIComponent(x.key)}`} className="font-medium hover:text-link">
+              <Link to={`/resell/niches/${encodeURIComponent(x.key)}`} className="inline-flex min-h-6 items-center font-medium hover:text-link">
                 {x.name}
               </Link>
               <span className="block text-sm">
@@ -91,15 +90,15 @@ export function Brief({ brief, short = false }: { brief: BriefDto; short?: boole
         </Part>
       )}
       {brief.list.length > 0 && (
-        <Part title={t('brief.list', { n: brief.list.length })} action={<Link to="/my-list" className={linkClass}>{t('home.openMyList')}</Link>}>
-          {lines(brief.list, (x) => {
+        <Part title={t('brief.list', { n: brief.list.length })} action={<Link to="/my-list" className={`inline-flex min-h-6 items-center ${linkClass}`}>{t('home.openMyList')}</Link>}>
+          {brief.list.map((x) => {
             const [name, ...rest] = withLariSign(x.text).split('\n')
             return (
               <li key={x.alertId}>
                 {x.shopProductId === null ? (
                   <span className="font-medium">{name}</span>
                 ) : (
-                  <Link to={`/shops/products/${x.shopProductId}`} className="font-medium hover:text-link">
+                  <Link to={`/shops/products/${x.shopProductId}`} className="inline-flex min-h-6 items-center font-medium hover:text-link">
                     {name}
                   </Link>
                 )}
@@ -111,7 +110,7 @@ export function Brief({ brief, short = false }: { brief: BriefDto; short?: boole
       )}
       {brief.judgedToday.length > 0 && (
         <Part title={t('brief.judged')}>
-          {lines(brief.judgedToday, (x) => (
+          {brief.judgedToday.map((x) => (
             <li key={`${x.what}-${x.sign}-${x.day}`}>
               <JudgedLine judged={x} />
             </li>
@@ -119,7 +118,7 @@ export function Brief({ brief, short = false }: { brief: BriefDto; short?: boole
         </Part>
       )}
       {brief.stopped > 0 && (
-        <Part title={t('brief.stopped', { n: brief.stopped })} action={<Link to="/settings/sites" className={linkClass}>{t('brief.sites')}</Link>}>
+        <Part title={t('brief.stopped', { n: brief.stopped })} action={<Link to="/settings/sites" className={`inline-flex min-h-6 items-center ${linkClass}`}>{t('brief.sites')}</Link>}>
           <li>
             {brief.stopped > brief.stoppedNames.length
               ? t('brief.stoppedMore', { names: brief.stoppedNames.join(', '), n: brief.stopped - brief.stoppedNames.length })
@@ -151,7 +150,7 @@ function Part({ title, action, children }: { title: string; action?: ReactNode; 
 }
 
 /** The words of "Hold or sell" (hold.* of the page of purchases). */
-function HoldingFact({ holding: x }: { holding: BriefHoldingDto }) {
+export function HoldingFact({ holding: x }: { holding: BriefHoldingDto }) {
   const { t, f } = useI18n()
   if (x.hold.daysLeft !== null && x.hold.daysLeft < 0 && x.sellBy) return t('hold.past', { day: f.day(x.sellBy), money: f.price(x.hold.tiedUpLeft), n: x.hold.daysHeld })
   if (x.hold.belowLine && x.shopNow)

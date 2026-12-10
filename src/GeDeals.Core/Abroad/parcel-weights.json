@@ -1,0 +1,22 @@
+{
+  "_about": "Weight and box of a parcel per kind: our guesses of 2026-12-07 (docs/PLAN_0.11.md, section 5.2), always shown as estimates; a kind below one of these takes its numbers. Not in shop-kinds.json, so a change never sorts the goods again. Any other kind: 'Weight not known: choose it'.",
+  "read": "2026-12-07",
+  "weights": [
+    { "kind": "phones", "kg": 0.5, "box": [18, 10, 7] },
+    { "kind": "tablets", "kg": 1.0, "box": [30, 22, 6] },
+    { "kind": "smart-watches", "kg": 0.4, "box": [15, 10, 8] },
+    { "kind": "headphones", "kg": 0.6, "box": [22, 20, 9] },
+    { "kind": "laptops", "kg": 2.5, "box": [45, 32, 9] },
+    { "kind": "game-consoles", "kg": 4.5, "box": [50, 40, 15] },
+    { "kind": "cameras", "kg": 1.2, "box": [25, 20, 15] },
+    { "kind": "construction-sets", "kg": 1.0, "box": [35, 25, 6], "note": "Sets differ a lot: change it per item." },
+    { "kind": "shoes", "kg": 1.3, "box": [35, 24, 13] },
+    { "kind": "jackets", "kg": 1.0, "box": [40, 30, 10] },
+    { "kind": "tvs", "kg": 15, "box": [135, 85, 15], "note": "A large thing." }
+  ],
+  "kgList": [0.1, 0.2, 0.3, 0.4, 0.5, 0.6, 0.75, 1, 1.2, 1.3, 1.5, 2, 2.5, 3, 4, 4.5, 5, 7.5, 10, 15, 20, 30],
+  "boxes": [
+    [15, 10, 8], [18, 10, 7], [22, 20, 9], [25, 20, 15], [30, 22, 6], [35, 24, 13], [35, 25, 6], [40, 30, 10], [45, 32, 9],
+    [50, 40, 15], [60, 40, 40], [60, 50, 40], [135, 85, 15]
+  ]
+}

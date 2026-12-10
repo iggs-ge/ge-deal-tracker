@@ -27,7 +27,7 @@ export function NormalPrice({
     <Card className="space-y-5 p-5 sm:p-7">
       <div>
         <h2 className="text-sm text-muted">{t('normal.title')}</h2>
-        <p className="text-[1.75rem] leading-tight font-semibold">{perM2(f.gelRange(price.lowGel, price.highGel))}</p>
+        <p className="text-title font-semibold">{perM2(f.gelRange(price.lowGel, price.highGel))}</p>
         <p className="mt-1 max-w-[70ch]">{t('normal.for', { name: domain.groupName(price.groupName) })}</p>
         <p className="text-sm text-muted">{sureness(price.confidence, price.comparables)}</p>
       </div>

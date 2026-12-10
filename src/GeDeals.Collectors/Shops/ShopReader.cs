@@ -38,6 +38,9 @@ internal sealed partial class ShopReader(AppDbContext db, SiteClient client, Pag
         var settings = await SettingsAsync(ct);
         if (busy.Count >= settings.Lanes)
             return null;
+        // Every shop is Georgian: with Georgia switched off none is read, also not for "Update now" (docs/PLAN_0.11.md, section 4.2).
+        if ((await db.Settings.AsNoTracking().SingleOrDefaultAsync(ct))?.Data.Markets.Contains(MarketCodes.Georgia) == false)
+            return null;
         // "Update now" comes before everything else (docs/PLAN_0.10.md, section 7.2).
         return await NextUpdateAsync(busy, ct) ?? ShopPlan.Next(await LoadAsync(ct), busy, settings.FirstGroups, clock.GetUtcNow())?.Source.Code;
     }

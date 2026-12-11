@@ -2,7 +2,7 @@ import { useState } from 'react'
 import { Link, Navigate, useParams, useSearchParams } from 'react-router'
 import { useFinds, useSaveShopSettings, useShops, useShopSettings, useShopTargets } from '../api/hooks'
 import type { FindFilterDto, FindsDto, ShopCondition, ShopKindDto } from '../api/types'
-import { UsaFindBlock } from '../components/AbroadPairs'
+import { UsaFindBlock, UsShopsFindBlock } from '../components/AbroadPairs'
 import { Chip } from '../components/Chip'
 import { Coverage } from '../components/Coverage'
 import { Pager } from '../components/domain'
@@ -342,6 +342,7 @@ function Found({ data, kind, mySizes, find, name }: { data: FindsDto; kind?: Sho
         </EmptyState>
       )}
       <UsaFindBlock q={get('q')} />
+      <UsShopsFindBlock q={get('q')} />
     </div>
   )
 }

@@ -27,6 +27,9 @@ internal static class RunResult
             case SiteWaitsException:
                 run.Finish(RunStatus.Ok, StopReason.Blocked, e.Message);
                 break;
+            case UsWaitsException: // the US lane waits, or its hour or day is used up: the shop did nothing wrong
+                run.Finish(RunStatus.Ok, StopReason.DailyLimit, e.Message);
+                break;
             case SourceOffException:
                 run.Finish(RunStatus.Interrupted, StopReason.Interrupted, e.Message);
                 break;
@@ -50,6 +53,6 @@ internal static class RunResult
 
     /// <summary>No answer of a site and no stop: an error of our own, which <see cref="Finish(CollectionRun, Exception, CancellationToken)"/> calls "Internal error".</summary>
     public static bool IsInternal(Exception e, CancellationToken ct) =>
-        e is not (SiteBlockedException or DailyLimitException or SiteWaitsException or SourceOffException or SiteErrorException or SiteTroubleException or FormatException or JsonException)
+        e is not (SiteBlockedException or DailyLimitException or SiteWaitsException or UsWaitsException or SourceOffException or SiteErrorException or SiteTroubleException or FormatException or JsonException)
         && !(e is OperationCanceledException && ct.IsCancellationRequested);
 }

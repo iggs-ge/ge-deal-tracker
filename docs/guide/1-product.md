@@ -1,10 +1,10 @@
 # GE Deal Tracker: Product
 
-Written for **version 0.12**, which runs on this PC since 2026-12-10: it changes how the screens look and how things are found, and adds six **Dashboards** ([section 4.13](#413-dashboards-new-in-012)). The screens below are those of 0.12; where 0.11 was different, the text says so. **Version 0.13** (disappeared goods, how ideas did, messages on the phone, books, help me sell, when prices move, a server mode) is built in the working folder and **not running yet** (2026-12-11): its screens are in [section 4.15](#415-version-013-the-new-screens-not-running-yet) and use cases 5.16 to 5.22. **Version 0.11** (the USA market, [section 4.12](#412-the-usa-version-011)) ran on this PC from 2026-12-08 until the PC restarted on 2026-12-09; the USA was off and no key was set, so its dollar prices below are made up. Numbers of real data were read from the app (`http://127.0.0.1:5080/api/...`) on 2026-12-07 or 2026-12-08, as each says, and are rounded. How to upgrade to 0.13: [HANDOFF](../HANDOFF.md#upgrade-to-013).
+Written for **version 0.13**, which runs on this PC since the upgrade of 2026-12-11 at 17:14. The screens below are those of 0.12 and 0.13 ([section 4.15](#415-version-013-the-new-screens)); 0.12 changed how the screens look and how things are found, and added six **Dashboards** ([section 4.13](#413-dashboards-new-in-012)); where 0.11 was different, the text says so. **Version 0.14** (prices of small US shops that sell through Shopify) is built in the working folder and **not running yet** (2026-12-12): its screens are in [section 4.16](#416-version-014-us-shops-not-running-yet) and use cases 5.23 to 5.26. **Version 0.11** (the USA market, [section 4.12](#412-the-usa-version-011)) ran on this PC from 2026-12-08 until the PC restarted on 2026-12-09; the USA was off and no key was set, and it is still off in 0.13, so every dollar price below is made up. Numbers of real data were read from the app (`http://127.0.0.1:5080/api/...`) on 2026-12-07 or 2026-12-08, as each says, and are rounded. How to upgrade to 0.14: [HANDOFF](../HANDOFF.md#upgrade-to-014).
 
 The guides: **1. Product** (this one) · [2. Business](2-business.md) · [3. System design](3-system-design.md) · [4. Technical flow](4-technical-flow.md).
 
-Contents: [What it is](#1-what-it-is-and-who-it-is-for) · [The problem](#2-the-problem-it-solves) · [Map of the screens](#3-map-of-the-screens) · [Every screen](#4-every-screen) · [The USA](#412-the-usa-version-011) · [Dashboards](#413-dashboards-new-in-012) · [The look](#414-the-look-design-system-of-012) · [0.13](#415-version-013-the-new-screens-not-running-yet) · [Use cases](#5-everyday-use-cases) · [What it never does](#6-what-the-app-will-never-do) · [Glossary](#7-glossary)
+Contents: [What it is](#1-what-it-is-and-who-it-is-for) · [The problem](#2-the-problem-it-solves) · [Map of the screens](#3-map-of-the-screens) · [Every screen](#4-every-screen) · [The USA](#412-the-usa-version-011) · [Dashboards](#413-dashboards-new-in-012) · [The look](#414-the-look-design-system-of-012) · [0.13](#415-version-013-the-new-screens) · [US shops (0.14)](#416-version-014-us-shops-not-running-yet) · [Use cases](#5-everyday-use-cases) · [What it never does](#6-what-the-app-will-never-do) · [Glossary](#7-glossary)
 
 ---
 
@@ -43,9 +43,11 @@ Two markets live side by side and are never mixed:
 
 **Version 0.11 adds a third side, the USA** (it ran from 2026-12-08, with the USA off and no key): offers of eBay and Best Buy, read only through their official APIs with the owner's own keys, never mixed into the Georgian lists, and each shown as a **landed price in lari in Tbilisi**. US prices are never kept as history: their licences allow only short copies.
 
-**Version 0.12** (built, not running yet) takes nothing away. The owner asked: "change ui/ux to be easier and intuitive" and "i want to have some kind of dashboards where i can visually see price changes for products and maybe other dashboards". So it brings a menu of his daily places, a Home that starts with "what should I look at today", shorter screens, and six dashboards: product prices, biggest changes, prices by kind, my money, data health, and USA vs Georgia. Every old address still opens, at its new place.
+**Version 0.12** (running from 2026-12-10 to 2026-12-11) takes nothing away. The owner asked: "change ui/ux to be easier and intuitive" and "i want to have some kind of dashboards where i can visually see price changes for products and maybe other dashboards". So it brings a menu of his daily places, a Home that starts with "what should I look at today", shorter screens, and six dashboards: product prices, biggest changes, prices by kind, my money, data health, and USA vs Georgia. Every old address still opens, at its new place.
 
-**Version 0.13** (built, not running yet) adds what the owner chose for buying now and selling later: signs that goods go fast or slow from shops (always "disappeared", never "sold"), how past ideas turned out after 7, 30 and 90 days, messages on his phone through a Telegram bot of his own, his books with receipts and notes near official limits, help to price and word an ad for a thing he holds, when prices of a kind usually move from our own history, and a server mode for later that is off unless set. No new market and no new site.
+**Version 0.13** (running since 2026-12-11) adds what the owner chose for buying now and selling later: signs that goods go fast or slow from shops (always "disappeared", never "sold"), how past ideas turned out after 7, 30 and 90 days, messages on his phone through a Telegram bot of his own, his books with receipts and notes near official limits, help to price and word an ad for a thing he holds, when prices of a kind usually move from our own history, and a server mode for later that is off unless set. No new market and no new site.
+
+**Version 0.14** (built, not running yet) gives the USA side prices without any key: the public price lists (`/products.json`) of small US shops that sell through Shopify, read slowly, by the owner's decision of 11 December 2026, even where Shopify's standard terms forbid it; the risk is his. The prices are kept in dollars, with their history, in tables of their own, never as Georgian shop prices. A US shop item is set beside a Georgian product only when the owner says "Same": a LEGO set number, a maker code or a model only proposes it. The app can hold about 8,000 such shops, but it starts with 5: the others come from a file of shop addresses that the owner gives it ([4.16](#416-version-014-us-shops-not-running-yet)). Amazon, Walmart, Target, eBay and Best Buy are never read this way. No new market.
 
 Who pays for it, what it is worth and where it could go: [2. Business](2-business.md). How it is built: [3. System design](3-system-design.md).
 
@@ -70,6 +72,7 @@ Who pays for it, what it is worth and where it could go: [2. Business](2-busines
 | "What did I earn this year, and am I near a tax limit?" (0.13) | **Books**: months and years of your own numbers, receipts, a CSV, and notes from official limits with their source and day. "We are not tax advisers." |
 | "What should I ask for this, and what do I write?" (0.13) | **Help me sell**: an asking range with its reasons, the ad text in English and Georgian, and where to post. |
 | "When do these get cheaper?" (0.13) | **When to buy, From our prices**: shop offers per week around holidays, and how a kind moved, from our own history; "Not enough history yet" until there is. |
+| "I have no eBay or Best Buy key. What do US shops ask?" (0.14) | **US shops**: the price lists of small US shops on Shopify, read one at a time, with a landed price in lari, the shop's weight when it gives one, and the age of every price. Pairs only by your "Same". |
 | "I want to see price changes, not read tables." (0.12) | **Dashboards**: the price of one product over time across shops, the biggest drops and rises of the market, a weekly index per kind, my money, data health, USA vs Georgia. Each chart has its table, and every price its age. |
 
 ---
@@ -144,6 +147,7 @@ flowchart LR
   ST --> SP[Save a page]
   ST --> DA["Data: Data today,<br/>backups, download"]
   ST --> MK2["Markets (0.11):<br/>Georgia, USA"]
+  MK2 --> US14["US shops (0.14):<br/>Read US shops, types of shop,<br/>Add hosts, kinds left out"]
   MK2 --> WL2[What to look for<br/>in the USA]
   MK2 --> IC["Import costs:<br/>Cost of a US price,<br/>How we count"]
   MK2 --> SI
@@ -436,7 +440,7 @@ The owner asked to "extend it to foreign (USA) market like ebay amazon etc. so u
 | **eBay** (Browse API) | The widest choice, new and used; fixed prices only, no auctions | A free developer account, then **eBay's approval** of production access through the eBay Partner Network | 6 hours after it was read | Yes |
 | **Best Buy** (Products API) | Retail prices with UPC, model number, weight and size | A free key, but only for an e-mail of a company or your own domain, not Gmail or Yahoo | 24 hours | **No**: its licence allows the copy only to display it |
 
-Amazon forbids robots, and its Creators API needs 10 affiliate sales in 30 days; Walmart, Target and the like need an approval per brand. No US website is ever read. Without any key, only "Cost of a US price" works.
+Amazon forbids robots, and its Creators API needs 10 affiliate sales in 30 days; Walmart, Target and the like need an approval per brand. In 0.11 to 0.13 no US website is ever read, and without any key only "Cost of a US price" works. **0.14** adds a third way in without a key: the price lists of small US shops on Shopify, by the owner's decision ([4.16](#416-version-014-us-shops-not-running-yet)).
 
 #### Markets
 
@@ -526,7 +530,7 @@ A block **In the USA** below "Where" on a product page, and below the Georgian r
 
 #### Same in the USA?
 
-Settings, Sites, Not sorted, fourth tab. Like "Same product?": a Georgian product (each shop's title, price, age) and an eBay offer that may be one, with the reason ("eBay says this barcode", "Same LEGO set number 43240", "Same model by the titles: Apple iPhone 15, 128 GB", or nearly the same words with prices at most 1.5 times apart after the landed cost). **Same**, **Not the same** (never again), **Skip** (7 days). Nothing is paired by a guess. The answer is kept for the barcode, the model or the listing, so it still holds after the offer is deleted; an answer for a model says "All US offers with this model will count as the same. Not for refurbished or used ones." Only new US offers pair, and only with new Georgian products. Best Buy offers are never proposed: they pair only by codes that Best Buy prints (UPC equals the Georgian barcode, or maker and model number equal the Georgian maker code).
+Settings, Sites, Not sorted, fourth tab. Like "Same product?": a Georgian product (each shop's title, price, age) and an eBay offer that may be one, with the reason ("eBay says this barcode", "Same LEGO set number 43240", "Same model by the titles: Apple iPhone 15, 128 GB", or nearly the same words with prices at most 1.5 times apart after the landed cost). **Same**, **Not the same** (never again), **Skip** (7 days). Nothing is paired by a guess. The answer is kept for the barcode, the model or the listing, so it still holds after the offer is deleted; an answer for a model says "All US offers with this model will count as the same. Not for refurbished or used ones." Only new US offers pair, and only with new Georgian products. Best Buy offers are never proposed: they pair only by codes that Best Buy prints (UPC equals the Georgian barcode, or maker and model number equal the Georgian maker code). In 0.14 the tab starts with the items of US shops ([4.16](#416-version-014-us-shops-not-running-yet)); the eBay part follows.
 
 #### From the USA, Include the USA, and sign I
 
@@ -627,9 +631,9 @@ flowchart LR
 - **Keyboard and calm**: every control can be reached with Tab, the focus ring shows, and with "reduce motion" set in Windows nothing moves.
 - **Plain words**: sentence case, short words, "Too early to say" with its day, "Asking prices, not sales".
 
-### 4.15 Version 0.13: the new screens (not running yet)
+### 4.15 Version 0.13: the new screens
 
-Built in the working folder on 2026-12-10 and 11, **not running yet**: the screens below were seen with made-up data (the mock) and some on copies of the real data. What and why: [PLAN_0.13.md](../PLAN_0.13.md). How to upgrade: [HANDOFF](../HANDOFF.md#upgrade-to-013). Every new view keeps the rules of 4.13 (a lead line, one row of choices, tiles, one chart with its table, the age of every price) and says how many cases each number rests on.
+Built on 2026-12-10 and 11 and **running since the upgrade of 2026-12-11 at 17:14**. Before that the screens below were seen with made-up data (the mock) and some on copies of the real data. What and why: [PLAN_0.13.md](../PLAN_0.13.md). The upgrade: [HANDOFF](../HANDOFF.md#upgrade-to-013). Every new view keeps the rules of 4.13 (a lead line, one row of choices, tiles, one chart with its table, the age of every price) and says how many cases each number rests on.
 
 ```mermaid
 flowchart LR
@@ -723,6 +727,62 @@ It never guesses makers' sales seasons or new models, and never mixes in Geostat
 #### Server mode: sign in
 
 Only on a server you rent yourself, later, and only if you switch server mode on ([server.md](server.md)): a sign-in page (user name, password, **Sign in**), "Signed in as giorgi" at the foot of the sidebar, and **Sign out** at the end of Settings. On this PC nothing of it shows.
+
+### 4.16 Version 0.14: US shops (not running yet)
+
+Built in the working folder on 2026-12-11 and 12, **not running yet**: the screens below were seen with made-up data (the mock) only. What and why: [PLAN_0.14.md](../PLAN_0.14.md), and what was built differently at its end. How to upgrade: [HANDOFF](../HANDOFF.md#upgrade-to-014).
+
+**What it is.** Many small US shops sell through Shopify, and each such shop has a public price list at `/products.json`. On 11 December 2026 the owner decided that the app may read these lists for the USA, slowly and for his own use, even where Shopify's standard terms forbid it. The risk is his. The app shows the decision on the screen: "Read by your decision of 11 Dec 2026; Shopify's standard terms forbid it. The risk is yours." It never reads Amazon, Walmart, Target, eBay or Best Buy this way, and nothing is read until he switches the USA **and** "Read US shops" on.
+
+```mermaid
+flowchart LR
+    F["Your file of shop addresses<br/>(Add hosts)"] --> C["Check, one host at a time:<br/>robots.txt, shop facts, one page"]
+    C -->|"US, dollars, ships to the USA,<br/>50 products or more"| K[Kept shop]
+    C -->|otherwise| X["Left out, with its reason<br/>(Data health)"]
+    K --> R["Read once in 7 days,<br/>one request at a time"]
+    R --> U[("US prices in dollars,<br/>kept apart")]
+    U --> P["Product page: US shops"]
+    U --> S["Search: In US shops"]
+    U --> Q["Same in the USA?<br/>(your answer pairs)"]
+    Q --> I["From the USA, Spend my budget,<br/>Niches, USA vs Georgia"]
+```
+
+#### Settings, US shops
+
+Under **Markets**, after the USA (`/settings#us-shops`). Shown with the USA on or off; while the USA is off it says "Switch the USA on first."
+
+- **Read US shops**, off at first. Switching it on opens **Read US shops?**: what is read ("the public price list of US shops that sell through Shopify, one shop at a time"), the limits in numbers, the name the app gives itself, that a shop that refuses, shows a check page, a password page or a login is stopped for good and never tried another way, that Amazon, Walmart, Target, eBay and Best Buy are never read, the decision and its risk, and "We see asking prices in dollars, not sales. Every price shows its age." Then **Switch US shops on**.
+- The state of the reading in one line: "On. One shop at a time.", "Waiting until …", "Paused until …: 3 shops said "too many requests" within an hour.", or "Switched itself off on …: shops said "too many requests" on 3 days in a row."
+- The limits: "At least 15 seconds between two requests, one at a time · at most 20 pages a shop a day · 250 requests an hour · 6,000 a day (the pauses allow about 4,374) · each shop again after 7 days", and "It names itself "GeDealTracker/0.14 (personal price reader; obeys robots.txt)" and obeys robots.txt."
+- **Types of shop** (folded): the 12 types he resells (Electronics and accessories, Phones, Laptops, Cameras, Consoles and games, Tools, Auto parts, Toys and LEGO, Sneakers and fashion, Cosmetics, Home, Sports), each with a switch and **Most shops** (0, 100, 300, 500, 1,000, 2,000 or its usual number; the usual numbers add up to 8,000). A type switched off is not read, and its prices leave the screens; they are kept until 90 days old.
+- **Add hosts** (folded): a `.txt` or `.csv` file with one shop address per line, at most 200,000 lines and 10 MB. Only the address is kept; e-mails, phones and names in other columns are dropped. **Keep only Shopify addresses** first looks each address up in the DNS (about 20 a second) and asks only those on Shopify's addresses. The answer: how many wait for the check, and what was left out ("not in the USA by their address", "never read", "already on the list", "twice in the file", myshopify.com names of shops known by their own address). Nothing is asked of a shop at that moment.
+- The check of your files in one line: "Your host files: Checked 105 of 326 · 76 kept · about 2 days left (estimate)."
+- **Kinds of goods left out** (folded): items of these kinds are not stored (none at first).
+
+#### Data health, USA, and Sites, USA
+
+**Dashboards, Data health, market USA** starts with the block **US shops** (`/dashboards/data?market=US`), then the eBay and Best Buy part of 0.11. **Settings, Sites, market USA** shows the same block.
+
+- A summary line, for example "326 shops: 76 kept, 70 of them read in the last 7 days. 2 refused us, 0 password page, robots.txt forbids 1, …, 0 stopped by you." (made-up).
+- The state of the reading, as in Settings.
+- Four tiles: **Requests today** "of 6,000 allowed", **Requests this hour** "of 250 allowed", **Data read today** in MB, **US prices kept** "from N shops" with the age of the newest.
+- The line "Your host files: …", and "Each shop is read once in 7 days. The oldest price kept was seen on …".
+- A table of 20 shops a page, with filters by state, type and shop address: shop (its type under it), state ("Read", "Not checked yet", "Refused us", "Password page", "robots.txt forbids it", "Not Shopify", "Not in dollars", "Not in the USA", "Too small", "Enough of its type", "Never read", "Moved", "Sells other goods", "Stopped by you"), last read with its age, prices, pages today, and **Stop reading** or **Read again**. A shop that refused us has its reason and no button: it is never asked again.
+
+#### US shops on a product page, in search and in Same in the USA?
+
+These show only while the USA is on.
+
+- **Product page, US shops** (under "In the USA"): "US shops · from 3 shops", at most 5 lines, the cheapest landed first. A line: how it is paired ("You said it is the same on …", or "Proposed: is it the same? Same LEGO set number 75367" with **Same**, **Not the same**, **Skip**), the title, the dollar price ("from 49.99 $ (other versions cost more)", "was 59.99 $"), "At <shop>" with the age of the price, the weight ("Weight 0.68 kg, from the shop" or "No weight from the shop: the weight of its kind (estimate)"), "US shipping: your setting (estimate)", about … ₾ landed to resell and for your own use, the count of estimates, and **Open in <shop>**. At the end: "Asking prices, not sales. US shops give no barcode: pairs rest on your answers. LEGO numbers, maker codes and models are only proposals." Only new items show; refurbished, used or opened ones (as the shop's words say) never do.
+- **Search, In US shops**: under the Georgian results and "In the USA", up to 5 items whose titles are like the search words, with price, age and landed price: "Like your search, from the US shops read. Not paired with any product."
+- **Settings, Sites, Not sorted, Same in the USA?**: first the US shop items to check ("US shops · 12 to check"), 20 at a time with **Show more**, then the eBay offers of 0.11. Proposals come only from a LEGO set number, a maker code (only where the shop's vendor is the brand) or the model by the titles; never from words alone. Titles of things for a set or a device ("LED Light Kit for LEGO 75367", "Display case …") are never proposed. An answer "Same" on a LEGO number or a maker code holds for that one item; on a model it holds for every new US item of that model, eBay too.
+
+#### From the USA, Spend my budget, Niches, USA vs Georgia
+
+- **From the USA** takes US shop items you said are the same, new, in stock and seen in the last 8 days. For one product only the cheapest landed of them counts, and the line says "The cheapest of 2 US shops; the oldest of their prices was seen 5 days ago". Until something is paired: "3 US shops are read, but no item of them is paired with a Georgian product yet."
+- **Spend my budget, Include the USA**: one US shop is one parcel, as one eBay seller is.
+- **Niches, sign I** counts paired US shop items too.
+- **USA vs Georgia** asks **Prices from**: US shops (first), eBay, or Best Buy (display only). Its tiles: paired products with the shops they rest on, the age of the US prices (newest to oldest), cheaper landed from the USA, cheaper in a Georgian shop. "US shop prices are asking prices, kept for 90 days. They are not sales." The chart is the one of 0.12; no US price is drawn as a line over time.
 
 ---
 
@@ -903,6 +963,31 @@ In 0.11 this was not possible: no screen listed changes across the market.
 1. **Resell**, **My purchases**, **Add receipt** on the purchase.
 2. Choose the PDF, JPG or PNG. It is kept on this PC outside OneDrive and copied by the next daily backup.
 
+### 5.23 "Read the prices of small US shops" (0.14)
+
+1. **Settings**, **Markets**: switch the USA on.
+2. **US shops** (under Markets): read the limits, switch **Read US shops** on, read the dialog and press **Switch US shops on**. Only shops that sell through Shopify are read, one request at a time over all of them, at least 15 seconds apart, at most 20 pages a shop a day, 250 requests an hour and 6,000 a day (the pauses allow about 4,374); Amazon, Walmart, Target, eBay and Best Buy never. At first only the 5 shops of the research of 11 Dec 2026 are on the list.
+3. **Dashboards**, **Data health**, market USA: the requests of today and this hour, the shops by state, and **Stop reading** or **Read again** per shop. A shop that refused is never asked again.
+4. **More shops**: **US shops**, **Add hosts**, choose a .txt or .csv file with one shop address per line (at most 200,000 lines and 10 MB), and **Add hosts**. Only the addresses are kept; e-mails, phones and names in other columns are dropped. Tick **Keep only Shopify addresses** for a long list of any sites (a DNS look-up first, about 20 a second). The answer says how many wait and what was left out (not in the USA by the address, never read, already on the list, twice in the file). The app then checks one host at a time, in the order of the file, with at most 3 requests (robots.txt, the shop facts in `/meta.json`, one page) and only with what reading leaves of the day: kept are shops in the USA, in dollars, that ship to the USA and have at least 50 products, sorted into the 12 types you resell up to their "Most shops". Data health says "Your host files: Checked 4,210 of 20,000 · 980 kept · about 11 days left (estimate)". Kept shops are looked at again a month after their last check. **Kinds of goods left out** keeps goods of those kinds out of the US prices.
+
+Where a list of US Shopify shops can come from (you choose; the app makes none by itself): a query you run in your own Google Cloud account on HTTP Archive and CrUX (a draft, not checked, is in [PLAN_0.14.md, section 17](../PLAN_0.14.md#17-what-was-built-differently-uslist-2026-12-11)), a list of popular domains (Tranco, Majestic) with **Keep only Shopify addresses**, or any list of shop addresses you have.
+
+### 5.24 "What do US shops ask for this LEGO set, landed in Tbilisi?" (0.14)
+
+1. Search "75367" (or the set's name) and open the product.
+2. **US shops** under "In the USA": a line "Proposed: is it the same? Same LEGO set number 75367". Look at the title and the shop, then **Same** or **Not the same**.
+3. After **Same** the line says "You said it is the same on …", with the dollar price and its age, the weight from the shop or "(estimate)", and about … ₾ landed to resell. Your answer holds for that item only: the same number at another shop is again only a proposal.
+
+### 5.25 "Which US shops are read, and which refused?" (0.14)
+
+1. **Dashboards**, **More**, **Data health**, market **USA**.
+2. The block **US shops**: the summary line, the requests of today and this hour against their limits, and the table. Filter **State**: "Refused us" shows each refused shop with its reason (for example "Refused: HTTP 429 (too many requests)"). Such a shop is never asked again; you cannot press Read again on it.
+
+### 5.26 "Ideas from US shops" (0.14)
+
+1. **Resell**, **More**, **From the USA**.
+2. Lines with US shop items you said are the same, new, in stock and seen in the last 8 days: landed to resell against the cheapest Georgian shop, and "The cheapest of 2 US shops; the oldest of their prices was seen 5 days ago". Until you have answered some proposals in Same in the USA?, it says how many US shops are read and that none is paired yet.
+
 ---
 
 ## 6. What the app will never do
@@ -925,8 +1010,10 @@ These are rules of the product, and the screens use the words above to keep them
 | **stores seller personal data** | No names, phone numbers, messages, descriptions or photos, even when a site sends them. |
 | **mixes your own prices into the lists of the sites** | Your typed and saved prices are marked as yours. A typed shop price never changes another verdict. |
 | **sends your data away** | It runs on this PC, without account or cloud. The only messages out are Telegram, if you connect it. The extension talks only to the app. (0.11: the US APIs get only the searches of your list, and each its own key.) |
-| **reads a US website, or makes an account for you** (0.11) | Only official APIs, with keys you got yourself. Amazon and the US shops' pages are never read. |
-| **keeps US prices as history or calls one "low for the USA"** (0.11) | US offers are short copies, deleted after 24 or 48 hours as their licences ask. "Is this a low price for the USA? We cannot say." |
+| **reads a US website, or makes an account for you** (0.11) | eBay and Best Buy only through their official APIs, with keys you got yourself. **0.14** adds one exception, by your decision of 11 Dec 2026: the public price lists (`/products.json`) of US shops that sell through Shopify, where their robots.txt allows it. No other page of a US shop is read, and Amazon, Walmart, Target, eBay and Best Buy never this way. |
+| **keeps US prices as history or calls one "low for the USA"** (0.11) | eBay and Best Buy offers are short copies, deleted after 24 or 48 hours as their licences ask. "Is this a low price for the USA? We cannot say." US shop prices (0.14) are kept with their history in dollars, and an item not seen for 90 days is deleted; From the USA says "Is this low for the USA? Too early to say: US shop prices start on …". |
+| **gets around a US shop that says no** (0.14) | A robots.txt that forbids, HTTP 401, 403, 429 or 430, a check page, a CAPTCHA, a password page or a login: that shop is stopped for good and shown in Data health. Never another name, address, browser or header. |
+| **turns a US shop price into a Georgian one** (0.14) | US shop prices stay in dollars in their own tables. They never join Georgian lists, verdicts, good prices, Prices by kind or Disappeared. |
 | **calls a parcel to resell "tax free", or suggests splitting parcels** (0.11) | Goods bought to resell count duty, VAT and fees also below 300 ₾. The 300 ₾ limit shows only on the line "For your own use". |
 | **hides that a cost is a guess** (0.11) | Every part of a landed price says where it comes from; a guessed weight, an unchecked duty or an unknown fee says "estimate". "This is an estimate, not a customs decision." |
 | **pairs a US offer with a Georgian product by a guess** (0.11) | Only codes that a shop prints pair by themselves; everything else waits for your "Same". |
@@ -1040,7 +1127,14 @@ How these rules are enforced in the code: [3. System design](3-system-design.md)
 | **Help me sell** (0.13) | A suggested asking range, the ad text and the sites to post on, for a thing you hold. |
 | **Not enough history yet** (0.13) | When to buy, From our prices: the rule needs more weeks, months or holiday periods; it names the day. |
 | **Server mode** (0.13) | A way to run the app on a server you rent yourself later, with a login and HTTPS. Off unless set, never on this PC. |
+| **US shop** (0.14) | A small US shop that sells through Shopify, whose public price list the app reads by your decision. Its prices stay in dollars and apart from Georgian shops. |
+| **Read US shops** (0.14) | The switch for all US shops, off at first. It works only while the USA is on too. |
+| **Type of shop** (0.14) | One of the 12 kinds of goods you resell; a US shop has one type, from its first page. Each type has its **Most shops**. |
+| **Your host files / Add hosts** (0.14) | Files of shop addresses you give the app. Each address is checked once, with at most 3 requests, before it may be read. |
+| **Refused us** (0.14) | A US shop that answered no (HTTP 401, 403, 429 or 430, a check page, a login). It is never asked again. |
+| **Proposed** (0.11, 0.14) | A US item that may be the same as a Georgian product, by a LEGO set number, a maker code or a model. Only your **Same** pairs it. |
+| **from 49.99 $** (0.14) | The lowest price among the versions of a US shop item; other versions cost more. |
 
 ---
 
-**Detailed documents.** Shops, verdicts and words: [PRODUCT_SHOPS.md](../PRODUCT_SHOPS.md). Second-hand rules: [PRODUCT.md](../PRODUCT.md). Budget, hold or sell, chances, brief: [PLAN_0.9.md](../PLAN_0.9.md). Niches and the whole market: [PLAN_0.8.md](../PLAN_0.8.md), [PLAN_MARKET.md](../PLAN_MARKET.md). Update now, data health, same product: [PLAN_0.10.md](../PLAN_0.10.md). The USA, landed cost, ideas from the USA: [PLAN_0.11.md](../PLAN_0.11.md). Easier screens and the dashboards: [PLAN_0.12.md](../PLAN_0.12.md); the look: [DESIGN.md](../../DESIGN.md). Disappeared, how ideas did, phone messages, books, help me sell, timing and server mode: [PLAN_0.13.md](../PLAN_0.13.md), [SERVER.md](../SERVER.md). What is proven and what is not: [HANDOFF.md](../HANDOFF.md). Start in four minutes: [OVERVIEW.md](../OVERVIEW.md).
+**Detailed documents.** Shops, verdicts and words: [PRODUCT_SHOPS.md](../PRODUCT_SHOPS.md). Second-hand rules: [PRODUCT.md](../PRODUCT.md). Budget, hold or sell, chances, brief: [PLAN_0.9.md](../PLAN_0.9.md). Niches and the whole market: [PLAN_0.8.md](../PLAN_0.8.md), [PLAN_MARKET.md](../PLAN_MARKET.md). Update now, data health, same product: [PLAN_0.10.md](../PLAN_0.10.md). The USA, landed cost, ideas from the USA: [PLAN_0.11.md](../PLAN_0.11.md). Easier screens and the dashboards: [PLAN_0.12.md](../PLAN_0.12.md); the look: [DESIGN.md](../../DESIGN.md). Disappeared, how ideas did, phone messages, books, help me sell, timing and server mode: [PLAN_0.13.md](../PLAN_0.13.md), [SERVER.md](../SERVER.md). US shops: [PLAN_0.14.md](../PLAN_0.14.md), [research/usa-readable-sources.md](../research/usa-readable-sources.md). What is proven and what is not: [HANDOFF.md](../HANDOFF.md). Start in four minutes: [OVERVIEW.md](../OVERVIEW.md).

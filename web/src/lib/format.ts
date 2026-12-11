@@ -56,6 +56,10 @@ const gel = (value: number) => money(value, 'GEL')
 /** A price in a shop: 3.90, 1,399.95 and 40. It is compared with the shop, so no tetri is rounded away. */
 const price = (value: number) => `${value < 0 ? '−' : ''}${Math.abs(value).toLocaleString('en-US', Number.isInteger(value) ? {} : { minimumFractionDigits: 2, maximumFractionDigits: 2 })} ₾`
 
+/** A dollar price: two decimals, or none when whole ("52.50", "47"). */
+const usdAmount = (value: number) =>
+  `${value < 0 ? '−' : ''}${Math.abs(value).toLocaleString('en-US', Number.isInteger(value) ? {} : { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`
+
 function date(value: string | number) {
   const p = inTbilisi(new Date(value))
   return `${Number(p.day)} ${MONTHS[Number(p.month) - 1]} ${p.year}`
@@ -72,6 +76,17 @@ export function createFormat(t: (key: Key, params?: Params) => string) {
     money,
     gel,
     price,
+    /** A dollar price of a US offer: "52.50 $", "47 $". Two decimals, or none when whole. */
+    usd: (value: number) => `${usdAmount(value)} $`,
+    /** The same without the sign, for lines that write "$" themselves. */
+    usdAmount,
+    /** An amount said with "about": an estimate has no tetri. "1,934 ₾". */
+    aboutGel: (value: number) => `${num(Math.round(value))} ₾`,
+    /** A timestamp as "11 Dec, 23:23" this year, "11 Dec 2025, 23:23" otherwise (DESIGN.md, Wording). */
+    dateTimeNear(value: string | number) {
+      const p = inTbilisi(new Date(value))
+      return `${Number(p.day)} ${MONTHS[Number(p.month) - 1]}${p.year === today().slice(0, 4) ? '' : ` ${p.year}`}, ${p.time}`
+    },
     /** Two amounts with one currency sign. */
     gelRange: (low: number, high: number) => `${num(low, Math.abs(low) < 100 ? 2 : 0)}–${gel(high)}`,
     /** A price in a shop, with its sign. */

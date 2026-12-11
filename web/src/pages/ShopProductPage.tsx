@@ -4,7 +4,7 @@ import { api } from '../api/client'
 import { useAbroadProduct, useAction, useShopProduct, useShops } from '../api/hooks'
 import type { ShopCondition, ShopFact, ShopPlace, ShopPriceDto, ShopProductDto, ShopVariantDto, UpdateDto } from '../api/types'
 import { LookInUsaButton } from '../components/Abroad'
-import { UsaBlock, useUsaOn } from '../components/AbroadPairs'
+import { UsaBlock, UsShopsBlock, useUsaOn } from '../components/AbroadPairs'
 import { ImportCostButton } from '../components/Landed'
 import { Age, Meta } from '../components/domain'
 import { ProductGone } from '../components/Gone'
@@ -130,6 +130,7 @@ function Product({ product }: { product: ShopProductDto }) {
         )}
 
         <UsaBlock productId={product.id} />
+        <UsShopsBlock productId={product.id} name={product.name} />
 
         <div className="grid gap-x-10 gap-y-8 lg:grid-cols-2">
           <Resell product={product} />

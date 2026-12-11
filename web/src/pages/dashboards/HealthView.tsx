@@ -4,6 +4,7 @@ import { AbroadHealthTable, SiteHealthTable } from '../../components/DataHealth'
 import { Table } from '../../components/domain'
 import { HEALTH_PAGE, HealthMap } from '../../components/HealthMap'
 import { LazyChart } from '../../components/LazyChart'
+import { UsShopsHealth } from '../../components/UsShops'
 import { Card, EmptyState, FilterRow, Loaded, Section, StatTile, TooEarly } from '../../components/ui'
 import { useI18n } from '../../i18n'
 import { today } from '../../lib/format'
@@ -149,8 +150,11 @@ function Usa({ data }: { data: DashboardHealthDto }) {
   const age = useRowAge()
   const last = data.days.findLast((d) => d.sites > 0)
   const rows = data.days.filter((d) => d.sites > 0).toReversed()
+  // US shops first: they hold the US prices. eBay and Best Buy keep counts only (finding of the play of 0.14).
   return (
     <div className="space-y-8">
+      <UsShopsHealth />
+      <h2 className="text-section font-semibold">{t('health.usa.ebayTitle')}</h2>
       <ul className="grid grid-cols-2 gap-3 lg:grid-cols-4">
         {(
           [

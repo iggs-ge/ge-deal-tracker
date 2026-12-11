@@ -1,6 +1,6 @@
 # GE Deal Tracker: Technical flow
 
-How the app works, step by step, for version 0.10. Written on 2026-12-07, the day the app on this PC was upgraded to 0.10 (09:37 Tbilisi time). Section 15 and the parts marked "0.11" were added on 2026-12-08 for version 0.11, the USA market, which ran from that day until the PC restarted on 2026-12-09, with the USA off and no key: they come from the code and its tests, not from a US source. Section 16 and the parts marked "0.12" were added on 2026-12-09 for version 0.12 (easier screens and dashboards), which runs on this PC since 2026-12-10. Section 17 and the parts marked "0.13" were added on 2026-12-11 for version 0.13 (disappeared goods, how ideas did, messages on the phone, books, help me sell, when prices move, server mode), which is built in the working folder but **not running yet**: they come from the code and its tests.
+How the app works, step by step, for version 0.10. Written on 2026-12-07, the day the app on this PC was upgraded to 0.10 (09:37 Tbilisi time). Section 15 and the parts marked "0.11" were added on 2026-12-08 for version 0.11, the USA market, which ran from that day until the PC restarted on 2026-12-09, with the USA off and no key: they come from the code and its tests, not from a US source. Section 16 and the parts marked "0.12" were added on 2026-12-09 for version 0.12 (easier screens and dashboards), which ran on this PC from 2026-12-10. Section 17 and the parts marked "0.13" were added on 2026-12-11 for version 0.13 (disappeared goods, how ideas did, messages on the phone, books, help me sell, when prices move, server mode), which **runs since the upgrade of 2026-12-11 at 17:14**. Section 18 and the parts marked "0.14" were added on 2026-12-12 for version 0.14 (US Shopify shops), which is built in the working folder but **not running yet**: they come from the code and its tests, and from build samples of 18 real US shops.
 
 This guide follows the data: from a page of a shop to a price in the database, to a verdict, a message, a backup. It names the classes that do each step, so you can open the code. It does not repeat every rule: each section links to the detailed document.
 
@@ -13,7 +13,7 @@ The other guides:
 
 Numbers marked "seen" come from the running app (`GET http://127.0.0.1:5080/api/...`) on 2026-12-07 at about 09:40, a few minutes after the upgrade. They are rounded. "Not proven" means it is in the code and the tests, but nobody has watched it work on real data yet.
 
-Contents: [1 Who does what](#1-who-does-what-and-when) · [2 A reading round](#2-a-reading-round-of-a-shop-site) · [3 Update now](#3-update-now-end-to-end) · [4 Search](#4-search) · [5 Same product](#5-joining-the-same-product-across-shops) · [6 Good price](#6-a-good-price-verdict) · [7 Spend my budget](#7-spend-my-budget) · [8 Alerts](#8-alerts-and-messages) · [9 Money brief](#9-the-money-brief) · [10 Backup](#10-the-daily-backup-and-the-checked-restore) · [11 Start, upgrade, way back](#11-start-upgrade-and-way-back) · [12 A copy](#12-a-copy-on-another-port) · [13 Build, test, logs, data](#13-build-test-logs-and-data) · [14 Code map](#14-code-map) · [15 The USA (0.11)](#15-the-usa-011-from-a-search-line-to-a-landed-price-and-an-idea) · [16 Dashboards (0.12)](#16-dashboards-012-from-a-price-period-to-a-chart) · [17 Version 0.13](#17-version-013-a-disappearance-a-mark-a-message-the-books-an-ad-a-season-a-login)
+Contents: [1 Who does what](#1-who-does-what-and-when) · [2 A reading round](#2-a-reading-round-of-a-shop-site) · [3 Update now](#3-update-now-end-to-end) · [4 Search](#4-search) · [5 Same product](#5-joining-the-same-product-across-shops) · [6 Good price](#6-a-good-price-verdict) · [7 Spend my budget](#7-spend-my-budget) · [8 Alerts](#8-alerts-and-messages) · [9 Money brief](#9-the-money-brief) · [10 Backup](#10-the-daily-backup-and-the-checked-restore) · [11 Start, upgrade, way back](#11-start-upgrade-and-way-back) · [12 A copy](#12-a-copy-on-another-port) · [13 Build, test, logs, data](#13-build-test-logs-and-data) · [14 Code map](#14-code-map) · [15 The USA (0.11)](#15-the-usa-011-from-a-search-line-to-a-landed-price-and-an-idea) · [16 Dashboards (0.12)](#16-dashboards-012-from-a-price-period-to-a-chart) · [17 Version 0.13](#17-version-013-a-disappearance-a-mark-a-message-the-books-an-ad-a-season-a-login) · [18 US shops (0.14)](#18-version-014-a-page-of-a-us-shop-from-the-request-to-the-screen)
 
 ---
 
@@ -27,10 +27,11 @@ flowchart LR
     X["Chrome extension<br/>Save this page"] -->|"POST /api/page-imports"| API
     API --> DB[("PostgreSQL<br/>ge_deals, port 5433")]
     W["CollectionWorker<br/>one job at a time"] --> DB
-    L["ShopLanes<br/>8 lanes for shops<br/>+ 1 for a new shop<br/>+ 1 for the USA (0.11)"] --> DB
+    L["ShopLanes<br/>8 lanes for shops<br/>+ 1 for a new shop<br/>+ 1 for the USA (0.11)<br/>+ 1 for US shops (0.14)"] --> DB
     W -->|"second-hand sites,<br/>rates, evidence"| WEB(("Websites"))
     L -->|"shop sites"| WEB
     L -->|"0.11: eBay and Best Buy APIs,<br/>owner's key"| US(("US APIs"))
+    L -->|"0.14: UsDoor, one at a time"| USS(("US Shopify shops"))
     W -->|"optional"| TG(("Telegram"))
     L -->|"optional"| TG
     API -.->|"Wake"| W
@@ -38,7 +39,7 @@ flowchart LR
 ```
 
 - **Endpoints** answer the screens. They read the database and never call a site. When you ask for work (for example "Update now"), they write a row and wake the workers.
-- **`ShopLanes`** read shop sites: up to 8 sites at the same time (setting "lanes", 8 seen), never the same site twice at once. A ninth lane reads a shop that you are adding ([section 2.3](#23-two-other-ways-in-save-this-page-and-add-a-shop)). In 0.11 one more lane asks the US APIs ([section 15](#15-the-usa-011-from-a-search-line-to-a-landed-price-and-an-idea)).
+- **`ShopLanes`** read shop sites: up to 8 sites at the same time (setting "lanes", 8 seen), never the same site twice at once. A ninth lane reads a shop that you are adding ([section 2.3](#23-two-other-ways-in-save-this-page-and-add-a-shop)). In 0.11 one more lane asks the US APIs ([section 15](#15-the-usa-011-from-a-search-line-to-a-landed-price-and-an-idea)). In 0.14 one more lane reads US Shopify shops, one request at a time ([section 18](#18-version-014-a-page-of-a-us-shop-from-the-request-to-the-screen)).
 - **`CollectionWorker`** runs everything else, one job at a time. `JobRunner.NextAsync` picks the next job in this order:
 
 | Order | Job | When |
@@ -142,6 +143,8 @@ Every morning from 06:00 the job `SourceDays` writes one row per site: goods, go
 **0.13: the share is of 7 days.** Data health and Data today show `seen_7d`: a price is current for 7 days and a planned round ends within 6, so 2 days measured the length of the rounds rather than the reading. The migration `Version013Fresh` only adds the column and fills old rows where it is sure (abroad: the old number; in Georgia: a site whose first good was read at most 7 days before the row); other old rows stay empty, "not counted that day". A day with such a row among rows with goods has no share, so a share never rests on fewer goods than the day shows. A full share does not prove that nothing failed: the goods of a site that stopped count as seen for up to 7 days, and "Sites that need a fix" shows it at once.
 
 More: [TECHNICAL_SHOPS.md, section 8 (reading)](../TECHNICAL_SHOPS.md#8-reading), [6 (prices and history)](../TECHNICAL_SHOPS.md#6-prices-and-history), [4.1 (kinds)](../TECHNICAL_SHOPS.md#41-kinds), [28.3 (kinds in 0.10)](../TECHNICAL_SHOPS.md#283-kinds-the-product-before-its-accessories), [PLAN_0.10.md, section 4 (broken sites)](../PLAN_0.10.md#4-sites-broken-sites-back).
+
+**0.14: US shops are not read this way.** A source of reader `shopify-us` is refused by `SiteClient`; the US lane reads it through `UsDoor` into its own tables: [section 18](#18-version-014-a-page-of-a-us-shop-from-the-request-to-the-screen).
 
 ### 2.3 Two other ways in: "Save this page" and "Add a shop"
 
@@ -599,7 +602,7 @@ So the first start took about half a minute before the port opened, and the re-s
 
 ### 11.3 Way back
 
-The program of 0.9 never runs on the upgraded database. The way back restores the copy of 0.9 into a **new** database and starts the saved program of 0.9 against it. Its copy is in `%USERPROFILE%\ge-deal-tools\backups\program-0.9` (program, secrets and `ge_deals.dump`, made at 09:33 on 2026-12-07). What was read after the upgrade is not in it. The exact steps: [HANDOFF, Way back to 0.9](../HANDOFF.md#way-back-to-09). The upgrade steps themselves: [HANDOFF, Upgrade to 0.10](../HANDOFF.md#upgrade-to-010). Not tried. From 0.11 back to 0.10 it works the same way, with `backups\program-0.10` made in step 2 of the upgrade and a new database `ge_deals_010`: [HANDOFF, Way back to 0.10](../HANDOFF.md#way-back-to-010). From 0.12 back to 0.11: `backups\program-0.11` (made on 2026-12-09 at 21:34, with a dump of `ge_deals`) and a new database `ge_deals_011`; the web app of 0.11 was not kept, so that program would serve the screens of 0.12: [HANDOFF, Way back to 0.11](../HANDOFF.md#way-back-to-011).
+The program of 0.9 never runs on the upgraded database. The way back restores the copy of 0.9 into a **new** database and starts the saved program of 0.9 against it. Its copy is in `%USERPROFILE%\ge-deal-tools\backups\program-0.9` (program, secrets and `ge_deals.dump`, made at 09:33 on 2026-12-07). What was read after the upgrade is not in it. The exact steps: [HANDOFF, Way back to 0.9](../HANDOFF.md#way-back-to-09). The upgrade steps themselves: [HANDOFF, Upgrade to 0.10](../HANDOFF.md#upgrade-to-010). Not tried. From 0.11 back to 0.10 it works the same way, with `backups\program-0.10` made in step 2 of the upgrade and a new database `ge_deals_010`: [HANDOFF, Way back to 0.10](../HANDOFF.md#way-back-to-010). From 0.12 back to 0.11: `backups\program-0.11` (made on 2026-12-09 at 21:34, with a dump of `ge_deals`) and a new database `ge_deals_011`; the web app of 0.11 was not kept, so that program would serve the screens of 0.12: [HANDOFF, Way back to 0.11](../HANDOFF.md#way-back-to-011). From 0.14 back to 0.13: `backups\program-0.13`, made in step 2 of the upgrade, and a new database `ge_deals_013`: [HANDOFF, Way back to 0.13](../HANDOFF.md#way-back-to-013).
 
 ---
 
@@ -703,6 +706,8 @@ Collectors and Valuation do not know each other. What both need is in Core. Inte
 | `Abroad/` (0.11) | `AbroadCatalog` (markets, US sources, the key order `KeyWait`), `ImportCatalog` (customs rules, forwarders, weights), `AbroadHealthRules`, and the data files `markets.json`, `abroad-sources.json`, `import-rules.json`, `forwarders.json`, `parcel-weights.json`, `us-versions.json` |
 | `Entities/`, `Model/`, `Dtos/` | Tables (`Listing`, `ShopItem`, `ShopPrice`, `ShopProduct`, `Source`, `CollectionRun`, `ShopUpdate`, `SourceDay`, `BackupCheck` ...), enums, the JSON contract of the API |
 | `Shops/` | `ShopIngestor` (store a page), `ShopKinds` + `shop-kinds.json` (kinds), `ShopConditions` (new or used), `ShopIdentity`, `ShopFacts`, `ShopModels` + `shop-models.json` (same product), `ShopSame` ("Same product?"), `ShopSorter` (sort again, join), `ShopRepair`, `ShopRepair010`, `ShopMoves` (redirects), `ShopSites` + `shop-sites.json` (252 more shop sites), `ShopSize`, `ShopBrands`, `Barcode`, `PublicAddress`, `FindSql`. 0.12: `PriceChanges` (the job `Changes`), `KindIndex` (the job `KindIndex`, and `HistoryStartAsync`, the first day of shop history), `ShopNames` (`Display`: a product's name with its model) |
+| `Shops/` (0.14) | `UsShops` + `us-shops.json` (the system `shopify-us`, the honest name, the never-read list, the 12 types of shop, the 5 shops of the research), `UsLane` (the lane's back-off), `UsBudget` (the share of the day for the check), `UsList` (reading a host file, the offline filter, Shopify's addresses, `/meta.json`, the type of a shop), `UsImport` (Add hosts), `UsProducts` (a `/products.json` page and the condition words), `UsShopIngestor` (into `us_items`, `us_prices`; the 90-day delete) |
+| `Entities/UsShops.cs`, `Dtos/UsShopDtos.cs` (0.14) | `UsShop`, `UsItem`, `UsPrice`, `UsHour`, `UsShopState`; the answers of `/api/us-shops*` |
 | `Dtos/DashboardDtos.cs` (0.12) | The answers of `/api/dashboards/*` |
 | `Config/` | `AppHost` (port, database, copy guard), `DailyPages` (pages of the day), `TbilisiTime`, `ProjectPaths`, `KeyStore` (0.11: the owner's keys in the secrets file) |
 | `Catalog/` | Second-hand category tree, `SearchText` (spellings), `PhoneNumbers`, `ListingSearch` |
@@ -711,7 +716,8 @@ Collectors and Valuation do not know each other. What both need is in Core. Inte
 
 | Folder | Main classes |
 |---|---|
-| `Http/` | `SiteClient` (the one door to every site: robots, counts, refusals, redirects), `SiteLimiter` (pause), `Robots`, `SafeAddresses` |
+| `Http/` | `SiteClient` (the one door to every site: robots, counts, refusals, redirects), `SiteLimiter` (pause), `Robots`, `SafeAddresses`. 0.14: `UsDoor` (the one door to US shops), `SystemDns` (DNS look-ups, 20 a second) |
+| `Shops/` (0.14) | `ShopReader.Us.cs` (`NextUsAsync`, `ReadUsAsync`: the US branch of the shop reader), `UsLister` (the check of candidate hosts, the monthly refresh, the places of the types) |
 | `Shops/` | `ShopReader` (+ `.Updates.cs`), `ShopPlan`, `ShopUpdates`, `ShopSystemConnector` (generic reader), 13 own connectors (`EkalataConnector`, `NabijiConnector`, `DressupConnector`, `PricechekConnector`, `CsCartConnector`, ...), `ShopLooker` (add a shop), `ShopPageImporter`, `StandardProduct` |
 | `Abroad/` (0.11) | `AbroadReader` (next due line, one call, short copies, `CleanAsync`, `TestKeyAsync`), `AbroadApis` (`EbayApi`, `BestBuyApi`), `AbroadQuery` (what each source is asked), `ApiRefusals` (a refused key) |
 | `Sites/` | Second-hand connectors: `SsGeConnector`, `MyAutoConnector`, `MyMarketConnector`, `MyHomeConnector`, `MyPartsConnector`, `AutoPapaConnector`, `GancxadebebiConnector` |
@@ -722,7 +728,7 @@ Collectors and Valuation do not know each other. What both need is in Core. Inte
 | Folder | Main classes |
 |---|---|
 | `Shops/` | `ShopPriceService` (judge and write `finds`), `ShopVerdicts`, `UsualPrice`, `FindWriter`, `FindService`, `ShopViewService` (Home, lists, product page, search), `ShopTargetService` (My list), `ResellIdeas`, `BudgetService`, `BudgetMix`, `ChanceService`, `BriefService`, `NicheService`, `NicheFinder`, `FlipHold` (`FlipService`), `SecondHandPrices` |
-| `Abroad/` (0.11) | `LandedCost` (pure), `AbroadMatch` (proposals and code pairs), `AbroadPairing` (offers that may be shown, pairs of now), `AbroadShown`, `ImportIdeas` with `ImportJudge` (ideas from the USA; 0.12: `GetBoardAsync`, the rows of USA vs Georgia), `UsaBoard` (0.12: the differences and tiles of that board) |
+| `Abroad/` (0.11) | `LandedCost` (pure), `AbroadMatch` (proposals and code pairs), `AbroadPairing` (offers that may be shown, pairs of now), `AbroadShown`, `ImportIdeas` with `ImportJudge` (ideas from the USA; 0.12: `GetBoardAsync`, the rows of USA vs Georgia), `UsaBoard` (0.12: the differences and tiles of that board). 0.14: `UsShopOffers` (US shop items as offers for pairs, landed cost and the screens, in memory only) |
 | 0.12 | `MoneyBoard` (the numbers of My money), `Shops/MyListCounts` (the My list tile) |
 | root | Second-hand: `ValuationService`, `ListingValuer`, `Grouping`, `MarketMath`, `ResaleMath`, `AdvisorService`, `DealCheckService`, `RuleService`. Messages: `AlertService`, `AlertDispatcher`, `AlertTexts`, `TelegramSender` |
 
@@ -731,7 +737,7 @@ Collectors and Valuation do not know each other. What both need is in Core. Inte
 | Folder | Main classes |
 |---|---|
 | root | `Program` (setup, routes), `DatabaseStart` (before the port opens), `LocalOnly` (127.0.0.1 only, origin checks), `Validation`, `ItemInput` |
-| `Endpoints/` | One file per area: `ShopEndpoints`, `FindEndpoints`, `UpdateEndpoints`, `DataEndpoints`, `SourceEndpoints`, `ResellEndpoints`, `FlipEndpoints`, `MarketEndpoints`, `ListingEndpoints`, `PageImportEndpoints`, `RuleEndpoints`, `SystemEndpoints` ... 0.11: `AbroadEndpoints` (markets, keys, search lines), `AbroadOfferEndpoints` (offers, landed), `AbroadPairEndpoints` (Same in the USA?), `ImportEndpoints` (import rules, Cost of a US price), `AbroadHealth`. 0.12: `DashboardEndpoints` (`today`, `money`, `usa`), `MarketDashboards` (`changes`, `changes/kinds`, `kinds`, `kinds/list`), `HealthDashboard` (`health`) |
+| `Endpoints/` | One file per area: `ShopEndpoints`, `FindEndpoints`, `UpdateEndpoints`, `DataEndpoints`, `SourceEndpoints`, `ResellEndpoints`, `FlipEndpoints`, `MarketEndpoints`, `ListingEndpoints`, `PageImportEndpoints`, `RuleEndpoints`, `SystemEndpoints` ... 0.11: `AbroadEndpoints` (markets, keys, search lines), `AbroadOfferEndpoints` (offers, landed), `AbroadPairEndpoints` (Same in the USA?), `ImportEndpoints` (import rules, Cost of a US price), `AbroadHealth`. 0.12: `DashboardEndpoints` (`today`, `money`, `usa`), `MarketDashboards` (`changes`, `changes/kinds`, `kinds`, `kinds/list`), `HealthDashboard` (`health`). 0.14: `UsShopEndpoints` (`/api/us-shops*`, `/api/settings/us-shops`), `UsShowEndpoints` (product part, search, Same in the USA?, landed of one item) |
 | `Worker/` | `CollectionWorker`, `JobRunner`, `JobQueue`, `ReadingPlan`, `ShopLanes` + `ShopBoard`, `Backup`, `BackupChecker`, `SourceDays`, `AbroadIdeas` (0.11: the lines of the ideas) |
 
 ### The rest
@@ -1066,3 +1072,95 @@ The check runs right after `Build()`, before the database and before Kestrel. `P
 | any page, server mode only, when not signed in | `SignInPage` | `/api/login`, `/api/me`, `/api/logout` |
 
 Tests: `web/tests/gone.test.tsx`, `ideas-results.test.tsx`, `settings-phone.test.tsx`, `books.test.tsx`, `sell.test.tsx`, `timing.test.tsx`, `server.test.tsx`, and `screens.test.tsx` and `nav.test.tsx` with the new addresses and tabs. The mock answers are in `web/dev/mockGone.ts`, `mockIdeas.ts`, `mockPhone.ts`, `mockBooks.ts`, `mockSell.ts`, `mockTiming.ts` and `mockServer.ts` (`/__mock/server` plays server mode).
+
+---
+
+## 18. Version 0.14: a page of a US shop, from the request to the screen
+
+By the owner's decision of 11 December 2026 the app reads the public price list `/products.json` of US shops that sell through Shopify, where robots.txt allows it, even where Shopify's standard terms forbid it ([PLAN_0.14.md, section 3](../PLAN_0.14.md#3-the-owners-decision-and-where-it-stops)). This section follows one host from the owner's file to a price on a product page. Nothing here runs until the USA **and** "Read US shops" are on (`UsShops.On`); both are off at first.
+
+```mermaid
+sequenceDiagram
+    participant L as ShopLanes.UsNextAsync
+    participant R as ShopReader (US branch)
+    participant Li as UsLister
+    participant D as UsDoor
+    participant G as SiteLimiter, gate lane shopify-us
+    participant S as US Shopify shop
+    participant DB as PostgreSQL
+    L->>R: NextUsAsync: a shop due?
+    alt a shop is due
+        R->>D: SendAsync(host, /products.json?limit=250&page=N)
+        D->>DB: in us_shops? never read? refused? stopped? switches? lane? hour, day, 20 pages?
+        D->>S: /robots.txt (at most once a day)
+        D->>G: wait 15 s or the crawl-delay, one at a time
+        G->>S: GET, User-Agent GeDealTracker/0.14
+        S-->>D: JSON, or a refusal
+        D->>DB: count in us_hours and source_usage
+        D-->>R: the page (a refusal marks the shop for good)
+        R->>DB: UsShopIngestor: us_items, us_prices, next_page
+    else no shop is due
+        L->>Li: NextAsync: fill freed places, one refresh, or one check
+        Li->>D: robots.txt, /meta.json, one /products.json page
+        Li->>DB: state of the host, and a sources row when it passes
+    end
+```
+
+### 18.1 A host comes in
+
+**Add hosts** sends the file to `POST /api/us-shops/import` (multipart, at most 10 MB; field `shopifyOnly`). `UsImport.AddAsync` reads it line by line with `UsList.Read`: at most 200,000 lines; the host of the first column that is a host name; a line with `@` or a space is no host, so e-mails, phones and names are dropped. `UsList.Filter` drops, without any request: hosts twice in the file (`x.com` and `www.x.com` are one), hosts already in `us_shops`, the never-read list (`UsShops.IsNeverRead`: a label `amazon`, `amzn`, `walmart`, `target`, `ebay` or `bestbuy`, so `bestbuy.ca` is dropped and `targetsports.com` is not), hosts "not in the USA by their address" (every two-letter ending but `.us` and a list of open endings such as `.co`, `.io`, `.ai`; also `.co.uk`, `.com.au`), and `*.myshopify.com` names of shops known by their own address. The rest become `us_shops` rows in state `Waiting`, with their place in the file (`rank`), the file's name (`from_list`, never its folder) and `dns_check` when "Keep only Shopify addresses" was ticked. The answer counts what waits and what was dropped, by reason. No shop is asked.
+
+### 18.2 A host is checked (`UsLister`)
+
+The US lane calls `UsLister.NextAsync` only when `NextUsAsync` finds no shop to read, so reading always comes first. One step does one of these:
+
+1. **Places.** A shop that waits as "Group full" takes a place that freed in its type, in the order of the file. Places of a thin type are not given to another.
+2. **Refresh.** A kept shop whose `next_check_on` has come (a month after its last check): robots.txt and `/meta.json` again. A refusal, a robots.txt that now forbids, another country or currency, fewer than 50 products or no `/meta.json` drops it: its state changes, its source is switched off, its items stay and grow old, and the next of its type takes its place.
+3. **Check.** Only while `UsBudget.TodayAsync` says the check has some of today's share left (`DailyPages.UsCheckShare`: what the gate can send in a day, about 4,374, less the pages and robots.txt that the due shops still need and 2 requests per due refresh, at most 3,000; from 20:00 Tbilisi also what is still unused). The next `Waiting` host by rank (and hosts that were "robots.txt forbids it" or "Too small" 90 days ago):
+   - with `dns_check`, a DNS look-up first (`SystemDns`, 20 a second, at most 40 a step): not on `23.227.38.0/24` or `2620:127:f00f::/48` means "Not Shopify" ("Not at a Shopify address (DNS check)") without any request;
+   - `UsDoor.AllowsAsync`: robots.txt must allow both `/meta.json` and `/products.json?limit=250&page=1` for `GeDealTracker` (else `*`);
+   - `/meta.json`: `UsList.Meta` keeps the name, country, currency, "ships to" (`US` or `*`) and product count, and the description only for this step; `UsList.Judge` in this order: the USA, then dollars, then ships to the USA, then at least 50 products. A `/meta.json` without `myshopify_domain` and `published_products_count` is no Shopify answer;
+   - one `/products.json` page: `UsList.GroupOf` takes the most common of the 12 types by `ShopKinds.Judge` (the description breaks a tie); none of them means "Sells other goods". Words such as "refurbished" or "pre-owned" in the name or description mark the shop "Sells used goods".
+
+   A shop that passes and has a place gets state `Ok` and a `sources` row of market `US` and reader `shopify-us` (never a `shops` row); it is read from its next turn. A 5xx, a network error or a robots.txt that is a web page is asked again the next day; after 3 such days the host is "Not Shopify" ("No usable answer on 3 days"). A redirect to another host makes it "Moved", and the new host waits as a candidate of its own. A refusal at any step is final.
+
+### 18.3 A shop is read
+
+`ShopReader.NextUsAsync` picks the next shop with one SQL query: state `Ok`, in dollars, not stopped by the owner, its type on, its source on and not blocked, not at its 20 pages today, not failed today; a round in progress first (`next_page` > 1), then the oldest finished round older than 7 days, then rank. Once a day it first deletes US items unseen for 90 days, with their prices (`UsShopIngestor.DeleteOldAsync`; Georgian rows are never touched).
+
+`ReadUsAsync` opens one `collection_runs` row and asks `/products.json?limit=250&page=N` through `UsDoor.SendAsync`, from the page kept on the `us_shops` row, at most 20 pages today:
+
+- **The door**, in order: the host in `us_shops`; never-read; refused or password page; stopped by the owner; the switches; the lane's wait or pause (`UsLane.Waits`); the day (6,000) and the hour (250) from `us_hours`; the shop's 20 pages from `source_usage`; robots.txt (kept on the row for 24 hours, read only on a day the shop is asked; a crawl-delay over 600 s counts as forbidden); then the gate `lane:shopify-us` with the pause of 15 s or the crawl-delay, and the same checks again behind the gate. The request is counted before it is sent. Headers: `SiteValues.GetAsUsReader` only (`User-Agent`, `Accept-Language: en`, `Accept`).
+- **Refusals** (`UsDoor.Refusal`, on top of `SiteClient.RefusalReason`): 401, 403, 429, 430, a challenge or "Just a moment", a redirect to a login, a redirect to `/password`, or a page with `action="/password"` where JSON was asked. The shop gets state `Refused` or `PasswordPage` with its reason, its source is blocked, and it is never asked again under either of its names (with or without `www.`). After a 429 or 430, `UsLane.AfterLimit` makes the lane wait 10 minutes or the Retry-After, whichever is longer; 3 different shops within an hour pause it until the next Tbilisi day; 3 paused days in a row switch "Read US shops" off.
+- **The page** (`UsProducts.Read`): per product, the lowest variant price above 0, the old price (`compare_at_price`) of that variant only when above it, "from" when the variants differ in price, in stock when any variant is available, and the grams of that variant only when above 0. Nothing of `body_html`, images, tags or options is kept. 404 on `/products.json` makes the shop "Not Shopify"; a redirect to another host makes it "Moved".
+- **Storing** (`UsShopIngestor.ApplyAsync`): one batch per page, an upsert by (source, Shopify id) into `us_items`. Kind by `ShopKinds.Judge` (the dollar price in lari only helps to judge, never stored), brand, condition from the title, product type and tags (`UsConditions`: "refurbished", "renewed" → Refurbished; "used", "pre-owned", "like new", "grade a" … → Used; "open box" → Opened; else New, and in a shop that sells used goods only "new" or "sealed" is New), and only for New items the keys for proposals: the device key (`ShopModels`), the maker key (only when the shop's vendor is the brand) and the LEGO set number (4 to 7 digits when the title or vendor says LEGO; a year is passed over). Kinds the owner left out are not stored. A new `us_prices` period only when the price, the old price or "from" changed; else the last period gets today as its last day.
+- **Paging**: a page with fewer than 250 products ends the round (`next_page` back to 1, `round_done_on` today); else the next page is kept for the next turn or the next day. If page 2 repeats page 1, or is empty while the shop says it has more than 250 products, the shop is marked "Only its first 250 goods can be read".
+
+Nothing of a US page reaches `shops`, `shop_items`, `shop_prices`, `shop_products`, `finds`, lists, verdicts, disappearances or Prices by kind; a test compares those tables before and after reading.
+
+### 18.4 From a US item to the screen
+
+`UsShopOffers` (Valuation) turns `us_items` rows into the offer records that the rules of 0.11 already take, in memory only (never into `abroad_offers`). Every query has an index and a limit.
+
+- **Pairs.** A US shop is a source with no codes of its own (`ByCodes = false`, `FromShop = true`). `AbroadMatch.Propose` proposes by the LEGO set number (`us_items.lego_set` or the title), by the maker code (vendor is the brand, never for LEGO keys) or by the device key; never by words. `AbroadMatch.ShopNeverWords` ("light kit", "led", "display case", "stand", "for lego" …) block a proposal when the Georgian titles do not have the word. The answer goes through the existing `/api/abroad/same/join|not|skip` into `market_pairs`: a LEGO or maker-code answer is kept for the item's own key `<source>:<id>`, a model answer for `device:<key>` (so it also holds for eBay).
+- **Landed cost.** `LandedCost` of 0.11 with the asking price in dollars, US shipping from the Import costs setting (an estimate), and the weight: grams above 0 → `WeightFrom.Source` ("Weight 0.45 kg, from the shop"), else the weight of its kind → "(estimate)". `GET /api/us-items/{id}/landed` gives the breakdown of one item.
+- **Product page**: `GET /api/products/{id}/us-shops` asks the answered keys, `lego_set`, `maker_key` and `device_key` (each at most 200 rows), keeps what the rules pair or propose, and returns the 5 cheapest landed with "from N shops". Items of stopped shops or of a type switched off are left out (`HiddenAsync`).
+- **Search**: `GET /api/search/us-shops?q=` uses `word_similarity` of `pg_trgm` (at least 0.3, with the GIN trigram index on the title): 5 lines, never a pair.
+- **Same in the USA?**: `GET /api/abroad/same/us-shops?after=<id>` pages by item id (about 20 pairs a page); it starts from the keys of the new Georgian products and asks the three indexed columns for them.
+- **From the USA, budget, niches**: `ImportIdeas` takes the US items answered Same that are New, in stock and seen in the last 8 days (`UsShopOffers.FreshDays`); per product only the cheapest landed counts, and the line names how many shops and the oldest price's age.
+- **USA vs Georgia**: `GET /api/dashboards/usa?source=us-shops` (the default; `ebay-us` and `bestbuy` are the others, anything else is 400).
+- **Data health and Settings**: `GET /api/us-shops/summary` (counts by state, requests of today and this hour, bytes today, the lane, the check line, the types with their kept shops), `GET /api/us-shops?state=&group=&q=&page=` (the table), `POST /api/us-shops/{id}/off` and `/on` (a refused shop answers 409), `GET` and `PUT /api/settings/us-shops`. `HealthDashboard`, `SourceEndpoints.TroublesAsync` and `SourceDays` leave US shops out, so the eBay and Best Buy rows and the Georgian health stay as they were.
+
+### 18.5 Web: routes of 0.14
+
+| Route | Page | API |
+|---|---|---|
+| `/settings#us-shops` (under Markets) | `SettingsPage` with `UsShopsSection` | `/api/settings/us-shops`, `/api/us-shops/summary`, `/api/us-shops/import` |
+| `/dashboards/data?market=US` and `/settings/sites?market=US` | `HealthView`, `SitesPage` with `UsShopsHealth` (first) | `/api/us-shops/summary`, `/api/us-shops`, `/off`, `/on` |
+| `/shops/products/:id`, part "US shops" | `ShopProductPage` with `UsShopsBlock` | `/api/products/{id}/us-shops` |
+| `/shops/find?q=…`, part "In US shops" | `FindPage` with `UsShopsFindBlock` | `/api/search/us-shops` |
+| `/settings/sites/unsorted?tab=usa` | `UnsortedPage` with `SameInUsShops`, then `SameInUsa` | `/api/abroad/same/us-shops`, `/api/abroad/same/join|not|skip` |
+| `/dashboards/usa?source=us-shops` | `UsaView` | `/api/dashboards/usa` |
+| `/resell/usa` | `ImportIdeasPage` | `/api/resell/import`, `/api/us-shops/summary` |
+
+Tests: .NET `UsShopTests`, `UsListTests`, `UsListSampleTests` (real requests, only when the variables `US_SAMPLE` and `US_SAMPLE_OUT` are set; otherwise it does nothing), `UsShowTests`, `UsShopApiTests`, `UsShowApiTests`, and new cases in `ShopMigrationTests`, `ShopLanesTests`, `DashboardUsaTests`, `DataHealthTests`; web `us-shops.test.tsx`, `us-show.test.tsx`, and `screens.test.tsx`, `usa-board.test.tsx`, `usa-ideas.test.tsx`, `pairs.test.tsx`. The mock answers are in `web/dev/mockUsShops.ts`.

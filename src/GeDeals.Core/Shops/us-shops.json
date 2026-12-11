@@ -1,0 +1,32 @@
+{
+  "about": "US Shopify shops (docs/PLAN_0.14.md, sections 5.1, 5.4 and 6.4). No hosts beyond the 5 of the research of 2026-12-11: the others come from the owner's file and live in us_shops.",
+  "system": {
+    "base": "shopify", "market": "US", "currency": "USD", "lane": "shopify-us", "days": 7, "daily": 20, "pause": 15,
+    "weight": "variants.0.grams", "inStock": "variants.*.available =~ true", "soldOut": "variants.*.available =~ ^false(, false)*$"
+  },
+  "neverRead": [ "amazon", "amzn", "walmart", "target", "ebay", "bestbuy" ],
+  "groups": [
+    { "code": "electronics", "name": "Electronics and accessories", "most": 1000, "kinds": [ "tech", "audio", "phone-accessories", "tvs", "monitors", "smart-watches", "tablets" ] },
+    { "code": "phones", "name": "Phones", "most": 300, "kinds": [ "phones" ] },
+    { "code": "laptops", "name": "Laptops", "most": 300, "kinds": [ "laptops" ] },
+    { "code": "cameras", "name": "Cameras", "most": 300, "kinds": [ "cameras" ] },
+    { "code": "consoles", "name": "Consoles and games", "most": 400, "kinds": [ "game-consoles" ] },
+    { "code": "tools", "name": "Tools", "most": 300, "kinds": [ "tools-building" ] },
+    { "code": "auto", "name": "Auto parts", "most": 600, "kinds": [ "car", "tires" ] },
+    { "code": "toys", "name": "Toys and LEGO", "most": 600, "kinds": [ "toys", "kids" ] },
+    { "code": "fashion", "name": "Sneakers and fashion", "most": 1900, "kinds": [ "fashion", "clothes", "shoes", "bags", "watches", "jewellery" ] },
+    { "code": "cosmetics", "name": "Cosmetics", "most": 800, "kinds": [ "body-care", "perfume" ] },
+    { "code": "home", "name": "Home", "most": 800, "kinds": [ "home-garden", "furniture", "appliances", "small-appliances", "decor", "dishes", "lighting" ] },
+    { "code": "sports", "name": "Sports", "most": 700, "kinds": [ "sport", "winter-sport" ] }
+  ],
+  "research": [
+    { "host": "focuscamera.com", "name": "Focus Camera", "group": "cameras", "shopify": true },
+    { "host": "www.fangamer.com", "name": "Fangamer", "group": "consoles", "shopify": true },
+    { "host": "jeffreestarcosmetics.com", "name": "Jeffree Star Cosmetics", "group": "cosmetics", "shopify": true },
+    { "host": "www.juviasplace.com", "name": "Juvia's Place", "group": "cosmetics", "shopify": true },
+    { "host": "www.socialstatuspgh.com", "name": "Social Status", "group": "fashion", "shopify": true },
+    { "host": "www.monoprice.com", "name": "Monoprice", "group": "electronics", "shopify": false },
+    { "host": "www.rockauto.com", "name": "RockAuto", "group": "auto", "shopify": false },
+    { "host": "www.skiessentials.com", "name": "Ski Essentials", "group": "sports", "shopify": false }
+  ]
+}

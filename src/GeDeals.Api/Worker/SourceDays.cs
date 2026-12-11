@@ -40,7 +40,8 @@ internal static class SourceDays
         // Sources abroad (docs/PLAN_0.11.md, section 9): goods are the offers held, seen in 2 days the offers that may be shown, by their licence's hours.
         var offers = await db.AbroadOffers.GroupBy(o => o.SourceCode)
             .Select(g => new { g.Key, Held = g.Count(), Shown = g.Count(o => o.ShowUntil > now && (o.EndsAt == null || o.EndsAt > now)) }).ToDictionaryAsync(x => x.Key, ct);
-        var codes = await db.Sources.Select(s => s.Code).ToListAsync(ct);
+        // US shops have their counts in us_items and the US shop summary, not a row a day each (docs/PLAN_0.14.md, section 5.1).
+        var codes = await db.Sources.Where(s => s.Reader != UsShops.Reader).Select(s => s.Code).ToListAsync(ct);
         db.SourceDays.AddRange(codes.Select(code =>
         {
             if (AbroadCatalog.Find(code) is not null)

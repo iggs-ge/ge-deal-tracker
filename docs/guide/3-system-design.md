@@ -1,6 +1,6 @@
 # GE Deal Tracker: System design
 
-For version 0.10. Written on 2026-12-07. All numbers from the running app are from that day, between 09:37 and 09:56 Tbilisi time. Version 0.11 (the USA market) was added on 2026-12-08 and ran from that day until the PC restarted on 2026-12-09, with the USA off and no key, so it has no US numbers of its own. Its parts are marked "0.11". Version 0.12 (easier screens and dashboards) was added on 2026-12-09 and runs on this PC since 2026-12-10. Its parts are marked "0.12": two jobs, two tables, eight read-only endpoints and the design system in the web app. Version 0.13 was added on 2026-12-11: it is built in the working folder and **not running yet**. Its parts are marked "0.13": six new tables and one column, two jobs that read no site, Telegram set from the screen, receipts as files, and a server mode that is off by default.
+For version 0.10. Written on 2026-12-07. All numbers from the running app are from that day, between 09:37 and 09:56 Tbilisi time. Version 0.11 (the USA market) was added on 2026-12-08 and ran from that day until the PC restarted on 2026-12-09, with the USA off and no key, so it has no US numbers of its own. Its parts are marked "0.11". Version 0.12 (easier screens and dashboards) was added on 2026-12-09 and ran on this PC from 2026-12-10. Its parts are marked "0.12": two jobs, two tables, eight read-only endpoints and the design system in the web app. Version 0.13 was added on 2026-12-11 and **runs since the upgrade of that day at 17:14**. Its parts are marked "0.13": six new tables and one column, two jobs that read no site, Telegram set from the screen, receipts as files, and a server mode that is off by default. Version 0.14 was added on 2026-12-11 and 12: it is built in the working folder and **not running yet**. Its parts are marked "0.14": US Shopify shops read by one US lane through one door (`UsDoor`), four new tables and one column, kept apart from every Georgian table.
 
 This guide explains how the parts of the app fit together, what is stored, and why it was built this way. The other guides:
 
@@ -9,7 +9,7 @@ This guide explains how the parts of the app fit together, what is stored, and w
 - 3. System design: this page.
 - [4. Technical flow](4-technical-flow.md): step by step, how one page of a site becomes a price on the screen.
 
-> **Version note.** The upgrade to 0.10 ran on 2026-12-07 at 09:37 (the log line "Repair of 0.10" and the file `backups\daily\before-update-2026-12-07-093726.dump`), the upgrade to 0.11 on 2026-12-08 at 13:56 (`before-update-2026-12-08-135624.dump`). The upgrade to 0.12 ran on 2026-12-10 at 11:08 (`before-update-2026-12-10-110830.dump`). The working folder holds 0.13. The current state is in [HANDOFF](../HANDOFF.md#current-state).
+> **Version note.** The upgrade to 0.10 ran on 2026-12-07 at 09:37 (the log line "Repair of 0.10" and the file `backups\daily\before-update-2026-12-07-093726.dump`), the upgrade to 0.11 on 2026-12-08 at 13:56 (`before-update-2026-12-08-135624.dump`). The upgrade to 0.12 ran on 2026-12-10 at 11:08 (`before-update-2026-12-10-110830.dump`), the upgrade to 0.13 on 2026-12-11 at 17:14 (`before-update-2026-12-11-171449.dump`). The working folder holds 0.14. The current state is in [HANDOFF](../HANDOFF.md#current-state).
 
 Contents: [1. In one minute](#1-in-one-minute) · [2. The big picture](#2-the-big-picture) · [3. Data model](#3-data-model) · [4. Key design decisions](#4-key-design-decisions-and-why) · [5. Non-functional](#5-non-functional-qualities) · [6. A later move off this PC](#6-a-later-move-off-this-pc-future) · [7. Read more](#7-read-more)
 
@@ -26,6 +26,7 @@ Contents: [1. In one minute](#1-in-one-minute) · [2. The big picture](#2-the-bi
 - **0.11: the USA beside Georgia.** Two US sources, eBay and Best Buy, are asked only through their official APIs, with the owner's own keys, and only for the lines of "What to look for in the USA". Their offers are short copies that are deleted, never history. A pure calculation turns each US price into a landed price in lari.
 - **0.12: dashboards from the own database.** Two small jobs that read no site write derived tables, `price_changes` (every 30 minutes) and `kind_index_weeks` (once a week). The dashboards read those, `source_days`, the plans and purchases, and the US offers held. No dashboard calls a site or an API.
 - **0.13: signals, messages and money from the own database.** Disappearances of shop goods are kept as events with their return, and ideas are written down and judged after 7, 30 and 90 days (two jobs and four tables, no site read). Telegram is set from the screen, with the owner's own bot. The owner's books and receipts (files outside OneDrive). A server mode exists but is off unless set, and refuses to start where the project folder is.
+- **0.14: US Shopify shops, read slowly and kept apart.** By the owner's decision of 11 Dec 2026, one more lane reads the public `/products.json` of US shops on Shopify, one request at a time over all of them, through one door (`UsDoor`) with an honest name and the US limits (15 s apart, 20 pages a shop a day, 250 an hour, 6,000 a day). Their prices go into `us_items` and `us_prices` in dollars, never into a Georgian table. The list of shops (`us_shops`) is filled from files the owner gives; each host is checked once before it may be read. A refusal stops a shop for good.
 
 ---
 
@@ -55,6 +56,7 @@ Contents: [1. In one minute](#1-in-one-minute) · [2. The big picture](#2-the-bi
 | **Books and receipts** (0.13) | Months and years of his own numbers, limit notes from official rules with their day, receipts as files | `src/GeDeals.Valuation/Books`, `src/GeDeals.Core/Books/seller-rules.json`, `src/GeDeals.Api/Books/ReceiptStore.cs` |
 | **Sell helper and timing** (0.13) | An asking range and ad text; when offers start and prices move, from our own prices | `src/GeDeals.Valuation/Shops/SellHelper.cs`, `SellService.cs`, `Timing.cs`, `TimingService.cs` |
 | **Server mode** (0.13) | Off unless `App:Mode=Server` and every start check passes: listen behind a proxy, one owner's login, files under one data folder | `src/GeDeals.Core/Config/ServerMode.cs`, `src/GeDeals.Api/ServerHost.cs`, `OwnerLogin.cs`, `deploy/` |
+| **US shops** (0.14) | The system `shopify-us`, the never-read list and the 12 types of shop (embedded `us-shops.json`); the one door of every US request; the US branch of the shop reader; the check of candidate hosts and the monthly refresh; the page parser and the ingestor into dollars; US shop items as offers for pairs, landed cost and the screens | `src/GeDeals.Core/Shops/UsShops.cs`, `us-shops.json`, `UsLane.cs`, `UsBudget.cs`, `UsList.cs`, `UsImport.cs`, `UsProducts.cs`, `UsShopIngestor.cs`; `src/GeDeals.Collectors/Http/UsDoor.cs`, `SystemDns.cs`; `src/GeDeals.Collectors/Shops/ShopReader.Us.cs`, `UsLister.cs`; `src/GeDeals.Valuation/Abroad/UsShopOffers.cs`; `src/GeDeals.Api/Endpoints/UsShopEndpoints.cs`, `UsShowEndpoints.cs` |
 | **Landed cost and US ideas** (0.11) | The landed price of a US price (pure, no database), pairs of US offers with Georgian products, ideas from the USA | `src/GeDeals.Valuation/Abroad`; rules and tariffs in `src/GeDeals.Core/Abroad/import-rules.json`, `forwarders.json`, `parcel-weights.json`, `us-versions.json` |
 
 The four .NET projects have strict borders. `Collectors` and `Valuation` do not know each other. They meet only in the database and in the host. `Core` holds what both need (tables, data files, rules for kinds and sizes) and never calls a site. More: [TECHNICAL.md, section 1](../TECHNICAL.md#1-architecture) and [TECHNICAL_SHOPS.md, section 2](../TECHNICAL_SHOPS.md#2-parts-of-the-code).
@@ -71,6 +73,7 @@ flowchart TB
     boards["Second-hand boards<br/>7 sources, 6 stopped"]
     official["Official sources<br/>National Bank, Geostat, NHTSA"]
     usapi["US official APIs (0.11)<br/>eBay Browse, Best Buy Products<br/>off until the owner's key"]
+    usshops["US Shopify shops (0.14)<br/>/robots.txt, /meta.json, /products.json<br/>off until the owner switches them on"]
     rules[("Rules and tariffs in the code (0.11)<br/>Georgian customs, forwarders,<br/>parcel weights")]
     tg["Telegram Bot API<br/>(optional, the owner's own bot;<br/>0.13: set in Settings, not set up)"]
     chrome["Owner's Chrome<br/>with the extension"]
@@ -82,6 +85,7 @@ flowchart TB
     app -- "same rules" --> boards
     app -- "rates, price index, car data" --> official
     app -- "searches of the owner's list,<br/>with the owner's key, 3 s apart" --> usapi
+    app -- "GeDealTracker/0.14, one at a time,<br/>15 s apart, robots.txt first" --> usshops
     rules -. "read at start" .-> app
     app -. "messages" .-> tg
     tg -.-> owner
@@ -95,6 +99,7 @@ What crosses the border:
 | Extension to app | Facts of the page the owner has open | Only the extension may send them (its fixed id), and only to the `/api/page-imports` routes |
 | App to Telegram | Text of an alert | Only from the real app on port 5080. A copy writes the message to its log. **0.13**: also `getMe` once when a token is saved, `getUpdates` for at most 5 minutes while the chat is linked, `deleteWebhook` only from its button. Only kinds the owner chose, only alerts made after that, at most 10, 20 or 50 a day; the phone text never holds seller data, his buying prices, break-even, money totals, profit, receipts or keys |
 | App to eBay and Best Buy (0.11) | Searches of "What to look for in the USA" (a barcode, a maker code, a model, words), the owner's key, and for eBay the ZIP 19726 of USA2Georgia's warehouse for the shipping price | Only while the USA and the source are on, its rules answered (and eBay's approval said), within the calls of the day (eBay 400, Best Buy 300 at first) and 3 seconds apart. A refused key stops the source. A copy of the app never reads a key, so it never calls them |
+| App to US Shopify shops (0.14) | GET of `/robots.txt`, `/meta.json` (only to check a host) and `/products.json?limit=250&page=N`, with `User-Agent: GeDealTracker/0.14 (personal price reader; obeys robots.txt)` and `Accept-Language: en`; no cookie, no referer, no browser headers. With "Keep only Shopify addresses" also DNS look-ups of the hosts (20 a second) | Only while the USA and "Read US shops" are on, only hosts of `us_shops`, never Amazon, Walmart, Target, eBay or Best Buy. One request at a time over all US shops, 15 s or more apart (or the shop's crawl-delay), at most 20 pages a shop a day, 250 an hour, 6,000 a day. robots.txt for the token `GeDealTracker` (else `*`) must allow the path. 401, 403, 429, 430, a check page, a password page or a login stop the shop for good |
 | Owner to app | Everything else | Only from this PC |
 
 ### 2.3 Containers: what runs on the PC
@@ -112,6 +117,8 @@ flowchart LR
             val["Valuation<br/>verdicts, finds, niches,<br/>budget, alerts"]
             bak["Backup and restore check"]
             abroad["Abroad lane (0.11)<br/>clean, ideas list, next search"]
+            uslane["US lane (0.14)<br/>read a shop, else refresh or check a host"]
+            usdoor["UsDoor (0.14)<br/>the one door to US shops"]
         end
         subgraph tools ["ge-deal-tools in the user folder (not in OneDrive)"]
             pg[("PostgreSQL 17<br/>port 5433, database ge_deals")]
@@ -145,6 +152,10 @@ flowchart LR
     lanes --> abroad
     abroad --> col
     col -- "0.11: official APIs, owner's key" --> usapi
+    lanes --> uslane
+    uslane --> usdoor
+    usdoor -- "0.14: US Shopify shops" --> usshops["US Shopify shops"]
+    uslane -- "us_items, us_prices, us_shops" --> pg
     api -- "0.11: save, try, remove a key" --> secrets
     col -. "reads the key" .-> secrets
     worker --> bak
@@ -153,7 +164,7 @@ flowchart LR
     bak -.-> drive
 ```
 
-The key point of this picture: **the browser never makes the app call a site.** A screen reads the database. Even "Update now" only writes a row into `shop_updates`, and the lanes pick it up within their limits. There are two exceptions of 0.11, both started by the owner on a US source's card: **"Save and try the key"** and **"Try the key"** make one counted call to that API to see if the key works. "Read now" on a line of "What to look for in the USA" only marks the line as due. The dashboards of 0.12 add no exception: they only read the database.
+The key point of this picture: **the browser never makes the app call a site.** A screen reads the database. Even "Update now" only writes a row into `shop_updates`, and the lanes pick it up within their limits. There are two exceptions of 0.11, both started by the owner on a US source's card: **"Save and try the key"** and **"Try the key"** make one counted call to that API to see if the key works. "Read now" on a line of "What to look for in the USA" only marks the line as due. The dashboards of 0.12 add no exception: they only read the database. 0.14 adds none either: **Add hosts** only writes rows into `us_shops`, and **Read again** only takes the owner's stop off a shop (never off a shop that refused); the US lane asks the shops later, within its limits.
 
 Where things are on disk. This matters because the project folder is inside OneDrive, which copies it to the cloud. The tools and the backups are on purpose outside it.
 
@@ -172,7 +183,7 @@ Two background services run in the same process.
 |---|---|---|
 | What | Second-hand reading, exchange rates, all other jobs (table below) | Shop sites |
 | How many at once | One job | Up to 8 lanes (setting `Lanes`, default 8), one site per lane |
-| Order | Backup of the day first, then data health (from 06:00), rates, "Check now", catalog, owner's requests, watched items, sweeps, then the other jobs | "Update now" pages first, then the round of each site. 0.11: one more lane for the USA, beside the 8 |
+| Order | Backup of the day first, then data health (from 06:00), rates, "Check now", catalog, owner's requests, watched items, sweeps, then the other jobs | "Update now" pages first, then the round of each site. 0.11: one more lane for the USA, beside the 8. 0.14: one more lane for US shops |
 | After reading | Second-hand valuation of the categories that changed | The prices of the read products are judged at once, one judging at a time |
 
 The other jobs of the worker. Most run once a Tbilisi day; some only when there is a reason:
@@ -198,6 +209,9 @@ The other jobs of the worker. Most run once a Tbilisi day; some only when there 
 Every site has a **daily page limit** (2 to 200 pages, median 40 on 2026-12-07) and a **pause** (shops: 5 to 10 seconds). Until 20:00 the round leaves 1/20 of each site's pages free for "Update now". The step-by-step flow is in [4. Technical flow](4-technical-flow.md).
 
 **0.11, while Georgia is switched off**: no Georgian site or shop is read (nor the catalog of second-hand boards, nor "Check now"), but the National Bank rates, Geostat and NHTSA still are. **The USA lane** (`ShopLanes.AbroadNextAsync`) runs beside the shop lanes and does three things each turn: deletes US offers past their time, brings the lines "Products of my Georgian ideas" up to date (every 6 hours, or at once when their number changes), and asks the next due line of a US source that may be read. Each US source reads a line every 6 hours (eBay) or 24 hours (Best Buy), within its calls of the day.
+
+**0.14, the US shop lane** (`ShopLanes.UsNextAsync`): one more lane that reads US Shopify shops (`/products.json`), only while the USA **and** "Read US shops" are on. One request at a time over all US shops (one gate `lane:shopify-us` in `SiteLimiter`), at least 15 s apart or the shop's crawl-delay if longer (the gate waits the pause times 1 to 1.5 after a request ends), at most 20 pages a shop a day, 250 requests an hour and 6,000 a Tbilisi day, each shop once in 7 days. The pauses alone allow about 182 an hour and 4,374 a day (`DailyPages.UsReachableADay`), so the real pace stays under both limits. Every request goes through `UsDoor`, in this order: the host must be in `us_shops`; the never-read list (Amazon, Walmart, Target, eBay, Best Buy); refused shops; the owner's stop; the switches (USA and "Read US shops"); the lane's wait or pause; the hour and the day; the shop's 20 pages; robots.txt for `GeDealTracker` (else `*`), read at most once a day and kept on the `us_shops` row; then the gate, and behind it the lane, hour, day and pages again. It names itself `GeDealTracker/0.14 (personal price reader; obeys robots.txt)`. 401, 403, 429, 430, a check page, a password page or a login stop that shop for good; a 429 or 430 also makes the whole lane wait 10 minutes or the Retry-After, whichever is longer; 3 such answers from different shops within an hour pause it until the next Tbilisi day; 3 paused days in a row switch "Read US shops" off (`UsLane`). A crawl-delay over 600 s counts as "robots.txt forbids it".
+When no shop is due, the same lane runs `UsLister` (`IUsListService`). In one step it first gives freed places of a type to shops that wait as "Group full", then runs one monthly refresh that is due (robots.txt and `/meta.json` of a kept shop again, a month after its last check), else checks the next candidate host of the owner's files (robots.txt, `/meta.json`, one `/products.json` page; at most 3 requests, once), only within the share of the day that reading and the refresh leave (`UsBudget` and `DailyPages.UsCheckShare`: at most 3,000; from 20:00 also what is still unused). The owner's file comes in by `POST /api/us-shops/import` (`UsImport`, with the offline filter `UsList.Read` and `UsList.Filter`; no request). With "Keep only Shopify addresses" the check step looks a host up in the DNS (`IDnsLookup`, `SystemDns`, 20 a second, at most 40 a step) before any request; a host not on Shopify's addresses (`23.227.38.0/24`, `2620:127:f00f::/48`) is "Not Shopify" without a request.
 
 ### 2.5 The web app and its dashboards (0.12)
 
@@ -557,8 +571,26 @@ erDiagram
 | `receipts` (0.13) | A file of the owner's: its cleaned name (a label), type, size, SHA-256 and the stored name | Exactly one of `flip_id`, `entry_id` (a check); both `RESTRICT`, so a purchase with receipts cannot be deleted by accident. The file itself is outside the database |
 | `flips.sell_facts` (0.13) | The choices of Help me sell (condition, box, warranty, included, city, note, Georgian or not) | A nullable jsonb column |
 | `source_days.seen_7d` (0.13) | Goods of the site seen in the last 7 days | Null where it cannot be told for old rows |
+| `us_shops` (0.14) | One host of the US shop list: state and reason, type of shop (`group_code`), country and currency, product count, ships to the USA, its place in the owner's file (`rank`, `from_list`: the file's name only, never its folder), whether it waits for the DNS check (`dns_check`), days without a usable answer (`check_tries`), the paging of its round (`next_page`, round started and done), robots.txt and when it was read, refused at, stopped by the owner | Unique host. A refused shop is never asked again. No city, province, e-mail or phone column. A kept shop gets a `sources` row of market `US` and reader `shopify-us`, **never** a `shops` row |
+| `us_items`, `us_prices` (0.14) | One product of a US shop in dollars (title, brand, kind, sku, keys for later pairs, condition, grams, price, old price, "from") and its price periods | Never in a Georgian table. `CASCADE` from `sources` and `us_items`; items unseen for 90 days are deleted with their prices. A trigram index on the title (`pg_trgm`) |
+| `us_hours` (0.14) | Requests, bytes and the check's requests (`checks`) of each hour over all US shops | The day is the sum of its hours |
+| `settings.us_lane` (0.14) | The lane's wait, its 429/430 hits of the last hour, the pause and the paused days | Its own column, so saving Settings never loses it |
 
-New settings live in the jsonb row of `settings`: `Phone` (kinds chosen, most a day, since when) and `Books` (the status). The Telegram token and chat are not in the database: they are in the part `Keys:telegram` of the secrets file.
+US shops in 0.14, apart from every Georgian table:
+
+```mermaid
+erDiagram
+    sources |o..o| us_shops : "source_code of a kept shop (market US, reader shopify-us)"
+    sources ||--o{ us_items : "CASCADE"
+    us_items ||--o{ us_prices : "CASCADE"
+    sources ||--o{ source_usage : "pages a day"
+    us_hours }o..o{ us_shops : "counts all US requests per hour"
+    market_pairs }o..o{ us_items : "owner answer, by the item key or the model key"
+```
+
+`market_pairs` is the table of 0.11; a US shop item's own key is `<source>:<id>` (the source code is the host without `www.`), so an answer on it never spreads to another item. Nothing links a US item to `shop_items`, `shop_products` or `finds`.
+
+New settings live in the jsonb row of `settings`: `Phone` (kinds chosen, most a day, since when) and `Books` (the status); 0.14: `UsShops` (Read US shops, each type of shop on or off with its most shops, kinds left out), changed only through `PUT /api/settings/us-shops`, so saving the other settings never changes it. The Telegram token and chat are not in the database: they are in the part `Keys:telegram` of the secrets file.
 
 ### 3.3 Kinds
 
@@ -621,6 +653,11 @@ Settings, the facts of a product, the plan of an update, the brief and niche sig
 | **Shop offers starting or ending counted apart** (0.12) | On 8 Dec, 537 of 582 like-for-like changes were a shop starting or ending a sale. Counted as moves, they would make the market look like it rose | Biggest changes is often near empty in December, and says so |
 | **A chained index of the same goods** (0.12) | The same items week to week (geometric means per product and per kind); new and old models do not move it; a thin week is a gap and the chain starts again at 100 | Thin kinds have gaps for weeks; not comparable with Geostat |
 | **USA vs Georgia in eBay's order, nothing stored** (0.12) | A new endpoint builds the board per request from the same pairs as the ideas, in eBay's own order, because `/api/resell/import` sorts by what is left over | It is a snapshot; it cannot say what a US price was |
+| **US Shopify shops by the owner's decision** (0.14) | Without eBay or Best Buy keys the app has no US prices, and only 8 US shops' own terms allow reading. On 11 Dec 2026 the owner chose to read US Shopify shops whose robots.txt allows it, for personal use, even where Shopify's standard terms forbid it; the risk is his. Only the USA; the Georgian rules do not change ([PLAN_0.14.md, section 3](../PLAN_0.14.md#3-the-owners-decision-and-where-it-stops)) | Against Shopify's terms and its `agents.md`. Shopify may answer 429 and block this PC; in the build sample 2 of 13 new shops did |
+| **One door and one gate for every US request** (0.14) | `UsDoor` is the only code that sends to a US shop, and `SiteClient` refuses any source of reader `shopify-us`, so no Georgian path can reach a US shop and no US path can forget a rule. One gate `lane:shopify-us` means one request at a time over all US shops | US reading is slow on purpose: about 4,374 requests a day at most, so 8,000 shops of about 3 pages each would need more than a 7-day round |
+| **US prices in their own tables, in dollars** (0.14) | A US row in `shop_items` would become a Georgian shop price in lari and enter verdicts, finds, ideas, Prices by kind and Disappeared. So US items have `us_items` and `us_prices`, and a kept shop never gets a `shops` row | Two more tables; screens that show US items ask them apart |
+| **No automatic pair from a US shop** (0.14) | `/products.json` has no barcode; a title and a sku are free text ("LED Light Kit for LEGO 75367"). LEGO numbers, maker codes and models only propose; the owner's "Same" pairs, and an answer on a LEGO number or maker code holds for that item only | Many US items stay unpaired until the owner answers |
+| **No Web Bot Auth** (0.14) | It needs a key directory on a public HTTPS host, which an app on `127.0.0.1` does not have; Shopify's own signatures are per merchant; Shopify staff say it only changes traffic limits, not permission. Details unverified | Shopify treats the app as an unregistered bot, with its strictest limits |
 | **One design system, one chart library** (0.12) | [DESIGN.md](../../DESIGN.md) is the rulebook; named sizes and colours are tokens in `web/src/index.css`; Recharts (already used) draws every chart and loads lazily | No new package; the first load must stay under 750 KB (747 KB measured on 2026-12-09) |
 
 Older decisions with more detail: [TECHNICAL.md, section 1](../TECHNICAL.md#decisions) and [TECHNICAL_SHOPS.md, section 1](../TECHNICAL_SHOPS.md#1-decisions). The decisions of 0.10: [PLAN_0.10.md, section 3](../PLAN_0.10.md#3-which-features-and-which-were-left-out). Of 0.12: [PLAN_0.12.md, sections 3, 9 and 13](../PLAN_0.12.md#3-which-features-and-which-were-left-out).
@@ -665,6 +702,8 @@ Growth: the plan estimated about 2.5 GB of database after a year with all sites 
 
 **0.13, timed on copies restored from daily dumps** (reading off; limit: median under 300 ms, none over 500 ms): Disappeared 0.28 to 0.37 s with today's short history, but 0.8 to 1.5 s when every good of the period is in scope, so it must be timed again as the history grows; How ideas did with 91,250 made-up marks a median of 173 to 275 ms; When to buy, the biggest kind, a median of about 200 ms; the job `Marks` 15 to 20 s to write and 2.4 s to judge a day of 750 looks. Help me sell, Books and the Telegram card were not timed on real data.
 
+**0.14, US shops.** Not measured at size: no copy was filled with millions of made-up US items in this work. What is known: picking the next US shop is one SQL query (a test with 8,000 made-up shops asserts a median under 200 ms); every screen query of US items has an index and a limit (`lego_set`, `maker_key`, `device_key`, the trigram index on the title, at most 200 rows a key and 5 lines a part). The plan's estimates, not measured: about 3 million US items at 8,000 shops, `us_items` about 2.5 to 3 GB with its indexes, `us_prices` about 0.5 to 1 GB in a year, daily dumps of 150 to 300 MB instead of 47 MB. Download: the build sample read 7.1 MB (after unpacking) for 5 pages of 250 products, about 1.4 MB a page, so up to about 6 GB a day unpacked at the most the gate allows (estimate; on the wire less, not measured).
+
 ### 5.2 Memory
 
 **Not measured for this guide.** What the code does to keep it low:
@@ -689,6 +728,9 @@ Growth: the plan estimated about 2.5 GB of database after a year with all sites 
 | A receipt file that is not what it says (0.13) | Accepted only when its first bytes match PDF, JPEG or PNG, at most 10 MB; stored under a new name; opened only as a download (`attachment`), never shown inline; the app never reads inside it |
 | A US key leaks (0.11) | Kept only in the secrets file (part `Keys`); typed into password fields and never sent back to the browser, never in the database, a dump or a log. Best Buy's key travels in the address of its request, so addresses that are stored are kept without it. A copy of the app may not save one (409) and never reads one. **In OneDrive, so in the cloud too**; the card says so. Remove the key on its card, and ask the source for a new one if it may have leaked |
 
+| A US shop is read in a way it said no to (0.14) | `UsDoor` reads robots.txt for `GeDealTracker` (else `*`) before a path is asked; a refusal (401, 403, 429, 430, a check page or "Just a moment", a CAPTCHA, a redirect to a login, a password page) marks the shop for good and stops its source; the never-read list is checked when a row is made and again before every request; one fixed honest User-Agent, no cookie, no referer, no browser headers, no proxy, no other address. A test fails on any other header |
+| The US lane hits Shopify's limits again and again (0.14) | A 429 or 430 makes the lane wait at least 10 minutes; 3 from different shops within an hour pause it until the next Tbilisi day; 3 paused days in a row switch "Read US shops" off, and only the owner switches it on again |
+
 There is no login. Any program running on this PC as this user can reach the app and the database anyway.
 
 **Server mode (0.13, off by default).** Only `App:Mode=Server` changes the rows above, and only when the app also has an owner login (a PBKDF2 hash in the part `Owner` of its secrets file), a public host and a data folder, on a machine without the project folder: otherwise it refuses to start before any connection. Then it listens on `App:Urls` behind Caddy (HTTPS), answers only its public host, takes changes only from `https://<host>`, needs the owner's cookie (`__Host-`, HttpOnly, Secure, SameSite=Strict, 30 days) on every `/api` route but the login, allows 5 tries of the login a minute per address, sends HSTS, and believes forwarded headers only from loopback or `App:TrustedProxy`. All its files are under `Paths:Data`. How to run it on a server of your own: [server.md](server.md). On this PC it can never be on.
@@ -702,6 +744,7 @@ There is no login. Any program running on this PC as this user can reach the app
 - Official records with owners' names (the Public Registry) are only linked, never read. Of a car's VIN only the first 11 characters are ever sent.
 - **0.13**: phone messages hold only what the owner chose (prices, shops, ages and the shop's link), never seller data, his buying prices, break-even, money totals, profit, receipts or keys. The bot keeps only the chat number, never the sender's name. A receipt may hold the name of the person he bought from or sold to: it is his own paper, kept as a file on this PC (outside OneDrive) and in its backups, never read, never shown outside its row, never sent, never in the CSV. A note of a cost with a phone number in it is refused ("Leave out phone numbers."); the note of an ad loses its phone numbers. Disappearances say "disappeared", never "sold": nothing about a buyer is known or kept.
 - **0.11**: of a US offer no seller name or id, no feedback, no picture and no description is kept: only facts of the offer such as price, shipping, delivery days, condition, title, codes, weight, box, the end of the listing and the link. The US APIs get only the searches of the owner's list, never his purchases or Georgian prices.
+- **0.14**: of a US shop product only facts of the offer are kept (title, vendor as brand, the shop's product type, sku, prices, grams, in stock, link); never `body_html`, images, tags or options, and no seller or customer field exists. Of a shop's `/meta.json` only the name, country, currency, product count and "ships to the USA" are kept; city and province (which may be a sole trader's home) are never stored, and the description is used once to sort the type and then dropped. Of a host file only the host names are kept: e-mails, phones and names in other columns are dropped on reading, and only the file's name (never its folder) is stored. US shops get only the GET requests of the reader, never anything of the owner.
 
 ### 5.5 Backups and restore
 
@@ -715,7 +758,7 @@ flowchart LR
     offers[("abroad_offers (0.11)<br/>its rows are never in a dump")]
 ```
 
-Since 0.11 the daily dump has `--exclude-table-data=abroad_offers`: the table is in it, its rows are not, as the licences of eBay and Best Buy ask. A restore therefore has no US offers; they come back at the next reading. The keys are not in a dump either (they are in the secrets file). The two tables of 0.12, `price_changes` and `kind_index_weeks`, are in the dump with their rows, and so are the tables of 0.13.
+Since 0.11 the daily dump has `--exclude-table-data=abroad_offers`: the table is in it, its rows are not, as the licences of eBay and Best Buy ask. A restore therefore has no US offers; they come back at the next reading. The keys are not in a dump either (they are in the secrets file). The two tables of 0.12, `price_changes` and `kind_index_weeks`, are in the dump with their rows, and so are the tables of 0.13 and of 0.14 (`us_shops`, `us_items`, `us_prices`, `us_hours`): US shop prices are history, not short copies, so they are kept like the Georgian ones. With many US shops the daily dump will grow (estimate in [5.1](#51-size-and-speed)).
 
 **Receipts (0.13)** are files, not rows: `pg_dump` holds their rows only. After each daily dump the backup job copies every new receipt file into `backups\receipts\`, named by its SHA-256, and never deletes there; with a second drive chosen, the copies go there too. The weekly checked restore also checks that every receipt row older than the newest dump has its file there, and says "n receipt files missing" otherwise.
 
@@ -743,6 +786,9 @@ How to restore by hand: [README, Restore a copy](../../README.md#restore-a-copy)
 | A US key is refused (0.11) | That source stops with "refused your key" until a new key is saved or "Try the same key again" works. Other sources go on |
 | The calls of the day are used (0.11) | The source waits for the next day (eBay's quota is 5,000 a day, Best Buy's 50,000 and 5 a second; the app's own limit is lower) |
 | No dollar rate (0.11) | No landed price is shown: "No dollar rate yet, so no landed price" |
+| A US shop refuses, closes or moves (0.14) | A refusal or a password page: that shop is stopped for good, shown in Data health, USA, with its reason. A 404 on `/products.json`: "Not Shopify". A redirect to another host: "Moved", and the new host waits for the check as a candidate of its own (never followed at once). Its items stay and grow old; after 90 days unseen they are deleted |
+| The US lane is paused (0.14) | Data health and Settings say "Paused until …: 3 shops said "too many requests" within an hour." Georgian reading goes on |
+| A big US shop (0.14) | 20 pages a day at most; the page to go on from is kept on its `us_shops` row, so its round goes on the next day. If page 2 repeats page 1, only the first 250 products are read, and Data health says so |
 
 ---
 
@@ -780,6 +826,7 @@ What is tied to this PC today, and what a move would have to change:
 | The USA, landed cost, and what 0.11 built differently (section 19) | [PLAN_0.11.md](../PLAN_0.11.md) |
 | Easier screens, the dashboards, and what 0.12 built differently (section 20) | [PLAN_0.12.md](../PLAN_0.12.md) |
 | Disappeared goods, how ideas did, phone messages, books, help me sell, timing, server mode, and what 0.13 built differently | [PLAN_0.13.md](../PLAN_0.13.md) |
+| US Shopify shops: the decision, the reading rules in numbers, the list of shops, pairs and screens, and what 0.14 built differently (sections 16 to 19) | [PLAN_0.14.md](../PLAN_0.14.md), [research/usa-readable-sources.md](../research/usa-readable-sources.md) |
 | Server mode in short, and every step on a server | [SERVER.md](../SERVER.md), [server.md](server.md) |
 | The look: tokens, colours, charts, wording | [DESIGN.md](../../DESIGN.md) |
 | All shops: load, size, speed | [PLAN_MARKET.md](../PLAN_MARKET.md) |

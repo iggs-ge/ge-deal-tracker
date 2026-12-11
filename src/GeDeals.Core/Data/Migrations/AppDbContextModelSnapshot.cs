@@ -22,6 +22,7 @@ namespace GeDeals.Core.Data.Migrations
                 .HasAnnotation("ProductVersion", "10.0.15")
                 .HasAnnotation("Relational:MaxIdentifierLength", 63);
 
+            NpgsqlModelBuilderExtensions.HasPostgresExtension(modelBuilder, "pg_trgm");
             NpgsqlModelBuilderExtensions.UseIdentityByDefaultColumns(modelBuilder);
 
             modelBuilder.Entity("GeDeals.Core.Entities.AbroadOffer", b =>
@@ -3020,6 +3021,13 @@ namespace GeDeals.Core.Data.Migrations
                         .HasColumnType("boolean")
                         .HasColumnName("starter_data_created");
 
+                    b.Property<string>("UsLane")
+                        .IsRequired()
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("jsonb")
+                        .HasColumnName("us_lane")
+                        .HasDefaultValueSql("'{}'");
+
                     b.HasKey("Id")
                         .HasName("pk_settings");
 
@@ -4200,6 +4208,358 @@ namespace GeDeals.Core.Data.Migrations
                     b.ToTable("sweep_states", (string)null);
                 });
 
+            modelBuilder.Entity("GeDeals.Core.Entities.UsHour", b =>
+                {
+                    b.Property<DateTimeOffset>("Hour")
+                        .HasColumnType("timestamp with time zone")
+                        .HasColumnName("hour");
+
+                    b.Property<long>("Bytes")
+                        .HasColumnType("bigint")
+                        .HasColumnName("bytes");
+
+                    b.Property<int>("Checks")
+                        .HasColumnType("integer")
+                        .HasColumnName("checks");
+
+                    b.Property<int>("Requests")
+                        .HasColumnType("integer")
+                        .HasColumnName("requests");
+
+                    b.HasKey("Hour")
+                        .HasName("pk_us_hours");
+
+                    b.ToTable("us_hours", (string)null);
+                });
+
+            modelBuilder.Entity("GeDeals.Core.Entities.UsItem", b =>
+                {
+                    b.Property<long>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("bigint")
+                        .HasColumnName("id");
+
+                    NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b.Property<long>("Id"));
+
+                    b.Property<string>("Brand")
+                        .HasColumnType("text")
+                        .HasColumnName("brand");
+
+                    b.Property<string>("Condition")
+                        .IsRequired()
+                        .HasColumnType("text")
+                        .HasColumnName("condition");
+
+                    b.Property<string>("DeviceKey")
+                        .HasColumnType("text")
+                        .HasColumnName("device_key");
+
+                    b.Property<string>("ExternalId")
+                        .IsRequired()
+                        .HasColumnType("text")
+                        .HasColumnName("external_id");
+
+                    b.Property<DateTimeOffset>("FirstSeenAt")
+                        .HasColumnType("timestamp with time zone")
+                        .HasColumnName("first_seen_at");
+
+                    b.Property<DateOnly?>("GoneOn")
+                        .HasColumnType("date")
+                        .HasColumnName("gone_on");
+
+                    b.Property<int?>("Grams")
+                        .HasColumnType("integer")
+                        .HasColumnName("grams");
+
+                    b.Property<bool>("InStock")
+                        .HasColumnType("boolean")
+                        .HasColumnName("in_stock");
+
+                    b.Property<string>("KindCode")
+                        .IsRequired()
+                        .HasColumnType("text")
+                        .HasColumnName("kind_code");
+
+                    b.Property<string>("LegoSet")
+                        .HasColumnType("text")
+                        .HasColumnName("lego_set");
+
+                    b.Property<string>("MakerKey")
+                        .HasColumnType("text")
+                        .HasColumnName("maker_key");
+
+                    b.Property<decimal?>("OldUsd")
+                        .HasPrecision(14, 2)
+                        .HasColumnType("numeric(14,2)")
+                        .HasColumnName("old_usd");
+
+                    b.Property<bool>("PriceFrom")
+                        .HasColumnType("boolean")
+                        .HasColumnName("price_from");
+
+                    b.Property<decimal>("PriceUsd")
+                        .HasPrecision(14, 2)
+                        .HasColumnType("numeric(14,2)")
+                        .HasColumnName("price_usd");
+
+                    b.Property<DateTimeOffset>("SeenAt")
+                        .HasColumnType("timestamp with time zone")
+                        .HasColumnName("seen_at");
+
+                    b.Property<DateOnly>("SeenOn")
+                        .HasColumnType("date")
+                        .HasColumnName("seen_on");
+
+                    b.Property<string>("SiteKind")
+                        .HasColumnType("text")
+                        .HasColumnName("site_kind");
+
+                    b.Property<string>("Sku")
+                        .HasColumnType("text")
+                        .HasColumnName("sku");
+
+                    b.Property<string>("SourceCode")
+                        .IsRequired()
+                        .HasColumnType("text")
+                        .HasColumnName("source_code");
+
+                    b.Property<string>("Title")
+                        .IsRequired()
+                        .HasColumnType("text")
+                        .HasColumnName("title");
+
+                    b.Property<string>("Url")
+                        .IsRequired()
+                        .HasColumnType("text")
+                        .HasColumnName("url");
+
+                    b.HasKey("Id")
+                        .HasName("pk_us_items");
+
+                    b.HasIndex("DeviceKey")
+                        .HasDatabaseName("ix_us_items_device_key");
+
+                    b.HasIndex("LegoSet")
+                        .HasDatabaseName("ix_us_items_lego_set");
+
+                    b.HasIndex("MakerKey")
+                        .HasDatabaseName("ix_us_items_maker_key");
+
+                    b.HasIndex("SeenOn")
+                        .HasDatabaseName("ix_us_items_seen_on");
+
+                    b.HasIndex("Title")
+                        .HasDatabaseName("ix_us_items_title");
+
+                    NpgsqlIndexBuilderExtensions.HasMethod(b.HasIndex("Title"), "gin");
+                    NpgsqlIndexBuilderExtensions.HasOperators(b.HasIndex("Title"), new[] { "gin_trgm_ops" });
+
+                    b.HasIndex("KindCode", "PriceUsd")
+                        .HasDatabaseName("ix_us_items_kind_code_price_usd");
+
+                    b.HasIndex("SourceCode", "ExternalId")
+                        .IsUnique()
+                        .HasDatabaseName("ix_us_items_source_code_external_id");
+
+                    b.ToTable("us_items", (string)null);
+                });
+
+            modelBuilder.Entity("GeDeals.Core.Entities.UsPrice", b =>
+                {
+                    b.Property<long>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("bigint")
+                        .HasColumnName("id");
+
+                    NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b.Property<long>("Id"));
+
+                    b.Property<DateOnly>("FirstDay")
+                        .HasColumnType("date")
+                        .HasColumnName("first_day");
+
+                    b.Property<DateTimeOffset>("FirstSeenAt")
+                        .HasColumnType("timestamp with time zone")
+                        .HasColumnName("first_seen_at");
+
+                    b.Property<DateOnly>("LastDay")
+                        .HasColumnType("date")
+                        .HasColumnName("last_day");
+
+                    b.Property<decimal?>("OldUsd")
+                        .HasPrecision(14, 2)
+                        .HasColumnType("numeric(14,2)")
+                        .HasColumnName("old_usd");
+
+                    b.Property<bool>("PriceFrom")
+                        .HasColumnType("boolean")
+                        .HasColumnName("price_from");
+
+                    b.Property<decimal>("PriceUsd")
+                        .HasPrecision(14, 2)
+                        .HasColumnType("numeric(14,2)")
+                        .HasColumnName("price_usd");
+
+                    b.Property<long>("UsItemId")
+                        .HasColumnType("bigint")
+                        .HasColumnName("us_item_id");
+
+                    b.HasKey("Id")
+                        .HasName("pk_us_prices");
+
+                    b.HasIndex("UsItemId", "FirstDay")
+                        .HasDatabaseName("ix_us_prices_us_item_id_first_day");
+
+                    b.ToTable("us_prices", (string)null);
+                });
+
+            modelBuilder.Entity("GeDeals.Core.Entities.UsShop", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("integer")
+                        .HasColumnName("id");
+
+                    NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b.Property<int>("Id"));
+
+                    b.Property<DateTimeOffset>("AddedAt")
+                        .HasColumnType("timestamp with time zone")
+                        .HasColumnName("added_at");
+
+                    b.Property<int>("CheckTries")
+                        .HasColumnType("integer")
+                        .HasColumnName("check_tries");
+
+                    b.Property<DateOnly?>("CheckedOn")
+                        .HasColumnType("date")
+                        .HasColumnName("checked_on");
+
+                    b.Property<string>("Country")
+                        .HasColumnType("text")
+                        .HasColumnName("country");
+
+                    b.Property<string>("Currency")
+                        .HasColumnType("text")
+                        .HasColumnName("currency");
+
+                    b.Property<bool>("DnsCheck")
+                        .HasColumnType("boolean")
+                        .HasColumnName("dns_check");
+
+                    b.Property<string>("FromList")
+                        .HasColumnType("text")
+                        .HasColumnName("from_list");
+
+                    b.Property<decimal?>("GramsShare")
+                        .HasPrecision(4, 3)
+                        .HasColumnType("numeric(4,3)")
+                        .HasColumnName("grams_share");
+
+                    b.Property<string>("GroupCode")
+                        .HasColumnType("text")
+                        .HasColumnName("group_code");
+
+                    b.Property<string>("Host")
+                        .IsRequired()
+                        .HasColumnType("text")
+                        .HasColumnName("host");
+
+                    b.Property<DateTimeOffset?>("LastReadAt")
+                        .HasColumnType("timestamp with time zone")
+                        .HasColumnName("last_read_at");
+
+                    b.Property<string>("Name")
+                        .HasColumnType("text")
+                        .HasColumnName("name");
+
+                    b.Property<DateOnly?>("NextCheckOn")
+                        .HasColumnType("date")
+                        .HasColumnName("next_check_on");
+
+                    b.Property<int>("NextPage")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("integer")
+                        .HasDefaultValue(1)
+                        .HasColumnName("next_page");
+
+                    b.Property<bool>("OffByOwner")
+                        .HasColumnType("boolean")
+                        .HasColumnName("off_by_owner");
+
+                    b.Property<bool>("OnlyFirstPage")
+                        .HasColumnType("boolean")
+                        .HasColumnName("only_first_page");
+
+                    b.Property<int?>("ProductsCount")
+                        .HasColumnType("integer")
+                        .HasColumnName("products_count");
+
+                    b.Property<int?>("Rank")
+                        .HasColumnType("integer")
+                        .HasColumnName("rank");
+
+                    b.Property<string>("Reason")
+                        .HasColumnType("text")
+                        .HasColumnName("reason");
+
+                    b.Property<DateTimeOffset?>("RefusedAt")
+                        .HasColumnType("timestamp with time zone")
+                        .HasColumnName("refused_at");
+
+                    b.Property<DateTimeOffset?>("RobotsReadAt")
+                        .HasColumnType("timestamp with time zone")
+                        .HasColumnName("robots_read_at");
+
+                    b.Property<string>("RobotsText")
+                        .HasColumnType("text")
+                        .HasColumnName("robots_text");
+
+                    b.Property<DateOnly?>("RoundDoneOn")
+                        .HasColumnType("date")
+                        .HasColumnName("round_done_on");
+
+                    b.Property<DateOnly?>("RoundStartedOn")
+                        .HasColumnType("date")
+                        .HasColumnName("round_started_on");
+
+                    b.Property<bool>("SellsUsed")
+                        .HasColumnType("boolean")
+                        .HasColumnName("sells_used");
+
+                    b.Property<bool?>("ShipsToUs")
+                        .HasColumnType("boolean")
+                        .HasColumnName("ships_to_us");
+
+                    b.Property<string>("SourceCode")
+                        .HasColumnType("text")
+                        .HasColumnName("source_code");
+
+                    b.Property<string>("State")
+                        .IsRequired()
+                        .HasColumnType("text")
+                        .HasColumnName("state");
+
+                    b.HasKey("Id")
+                        .HasName("pk_us_shops");
+
+                    b.HasIndex("Host")
+                        .IsUnique()
+                        .HasDatabaseName("ix_us_shops_host");
+
+                    b.HasIndex("NextCheckOn")
+                        .HasDatabaseName("ix_us_shops_next_check_on");
+
+                    b.HasIndex("SourceCode")
+                        .HasDatabaseName("ix_us_shops_source_code");
+
+                    b.HasIndex("State", "GroupCode")
+                        .HasDatabaseName("ix_us_shops_state_group_code");
+
+                    b.HasIndex("State", "Rank")
+                        .HasDatabaseName("ix_us_shops_state_rank");
+
+                    b.ToTable("us_shops", (string)null);
+                });
+
             modelBuilder.Entity("focus_target_rules", b =>
                 {
                     b.Property<int>("FocusTargetsId")
@@ -4830,6 +5190,26 @@ namespace GeDeals.Core.Data.Migrations
                         .HasConstraintName("fk_sweep_states_focus_targets_focus_target_id");
 
                     b.Navigation("FocusTarget");
+                });
+
+            modelBuilder.Entity("GeDeals.Core.Entities.UsItem", b =>
+                {
+                    b.HasOne("GeDeals.Core.Entities.Source", null)
+                        .WithMany()
+                        .HasForeignKey("SourceCode")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired()
+                        .HasConstraintName("fk_us_items_sources_source_code");
+                });
+
+            modelBuilder.Entity("GeDeals.Core.Entities.UsPrice", b =>
+                {
+                    b.HasOne("GeDeals.Core.Entities.UsItem", null)
+                        .WithMany()
+                        .HasForeignKey("UsItemId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired()
+                        .HasConstraintName("fk_us_prices_us_items_us_item_id");
                 });
 
             modelBuilder.Entity("focus_target_rules", b =>

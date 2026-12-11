@@ -2,7 +2,7 @@ import { Link, Navigate, useSearchParams } from 'react-router'
 import { api } from '../api/client'
 import { useAction, useDisagree, useSamePairs, useShops, useUnsorted } from '../api/hooks'
 import type { DisagreeLineDto, ProductKindInputDto, SameCandidateDto, SameJoinedDto, SamePairInputDto, SameSideDto, SiteKindInputDto, UnsortedDto } from '../api/types'
-import { SameInUsa } from '../components/AbroadPairs'
+import { SameInUsa, SameInUsShops } from '../components/AbroadPairs'
 import { Pager } from '../components/domain'
 import { Segmented } from '../components/forms'
 import { KindPicker } from '../components/ShopKinds'
@@ -43,7 +43,12 @@ export function UnsortedPage() {
             ]}
           />
         </div>
-        {tab === 'disagree' ? <Disagree /> : tab === 'same' ? <Same /> : tab === 'usa' ? <SameInUsa /> : <Categories />}
+        {tab === 'disagree' ? <Disagree /> : tab === 'same' ? <Same /> : tab === 'usa' ? (
+          <>
+            <SameInUsShops />
+            <SameInUsa />
+          </>
+        ) : <Categories />}
       </Page>
     </>
   )

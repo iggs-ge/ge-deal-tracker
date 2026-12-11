@@ -47,7 +47,8 @@ internal static class HealthDashboard
         var (now, today) = (clock.GetUtcNow(), TbilisiTime.Today(clock));
         var (period, code, choice) = (days ?? 14, string.IsNullOrEmpty(market) ? MarketCodes.Georgia : market, string.IsNullOrEmpty(show) ? "all" : show);
         var from = today.AddDays(1 - period);
-        var sources = await db.Sources.AsNoTracking().Where(s => s.Market == code).ToListAsync(ct);
+        // US shops are a block of their own, fed by /api/us-shops (docs/PLAN_0.14.md, section 7.6).
+        var sources = await db.Sources.AsNoTracking().Where(s => s.Market == code && s.Reader != UsShops.Reader).ToListAsync(ct);
         var codes = sources.ConvertAll(s => s.Code);
         var rows = await db.SourceDays.AsNoTracking().Where(d => d.Day >= from && d.Day <= today && codes.Contains(d.SourceCode)).ToListAsync(ct);
         var firstDay = await db.SourceDays.Where(d => codes.Contains(d.SourceCode)).MinAsync(d => (DateOnly?)d.Day, ct);

@@ -110,7 +110,8 @@ internal sealed class ShopLanes(IServiceScopeFactory scopes, ShopBoard board, Jo
     {
         await board.WaitReadyAsync(ct);
         if (queue.ReadsSites)
-            await Task.WhenAll(Enumerable.Range(0, Most).Select(_ => RepeatAsync(ReadNextAsync, ct)).Append(RepeatAsync(LookNextAsync, ct)).Append(RepeatAsync(AbroadNextAsync, ct)));
+            await Task.WhenAll(Enumerable.Range(0, Most).Select(_ => RepeatAsync(ReadNextAsync, ct)).Append(RepeatAsync(LookNextAsync, ct)).Append(RepeatAsync(AbroadNextAsync, ct))
+                .Append(RepeatAsync(UsNextAsync, ct)));
     }
 
     private async Task RepeatAsync(Func<CancellationToken, Task<bool>> next, CancellationToken ct)
@@ -221,6 +222,41 @@ internal sealed class ShopLanes(IServiceScopeFactory scopes, ShopBoard board, Jo
         catch (Exception e) when (!ct.IsCancellationRequested)
         {
             logger.LogError(e, "The messages of {What} could not be made", what);
+        }
+    }
+
+    /// <summary>
+    /// The one US lane (docs/PLAN_0.14.md, section 5.4.2): one US shop at a time, beside the Georgian lanes and never in their place. It waits for the backup as
+    /// they do. Nothing it reads is judged with Georgian prices, so it has no step after the pages.
+    /// </summary>
+    internal async Task<bool> UsNextAsync(CancellationToken ct)
+    {
+        var closing = await board.EnterAsync(ct);
+        try
+        {
+            using var stop = CancellationTokenSource.CreateLinkedTokenSource(ct, closing);
+            await using var scope = scopes.CreateAsyncScope();
+            var reader = scope.ServiceProvider.GetRequiredService<IShopReader>();
+            // Reading the shops due today comes first; the monthly refresh and the check of candidates only get what it leaves (docs/PLAN_0.14.md, 5.4.2).
+            if (await reader.NextUsAsync(stop.Token) is not { } site)
+                return await scope.ServiceProvider.GetRequiredService<IUsListService>().NextAsync(stop.Token);
+            board.Take(site);
+            try
+            {
+                return await reader.ReadAsync(site, new HashSet<long>(), stop.Token) is not null;
+            }
+            finally
+            {
+                board.Leave(site);
+            }
+        }
+        catch (OperationCanceledException) when (closing.IsCancellationRequested && !ct.IsCancellationRequested)
+        {
+            return true;
+        }
+        finally
+        {
+            board.Exit();
         }
     }
 

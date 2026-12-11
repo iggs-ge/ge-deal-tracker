@@ -149,6 +149,11 @@ public sealed record ShopRow
     /// <summary>Why it begins switched off: "rules", a page of its rules was not read; "adults"; "shopify".</summary>
     public string? Off { get; init; }
 
+    /// <summary>GE, or US for a US shop (docs/PLAN_0.14.md, section 5.1). A US row is never a Georgian shop: it has no shops row and its prices are kept in dollars.</summary>
+    public string Market { get; init; } = MarketCodes.Georgia;
+    /// <summary>Grams of the thing: "variants.0.grams". Only US rows have it.</summary>
+    public string? Weight { get; init; }
+
     /// <summary>The source and its shop. A shop that exists already keeps its own code.</summary>
     public string SourceCode => Host.StartsWith("www.", StringComparison.Ordinal) ? Host[4..] : Host;
     public string Url => "https://" + Host;
@@ -191,7 +196,7 @@ public static class ShopSites
         ByCode = All.ToDictionary(r => r.SourceCode);
     }
 
-    internal static (IReadOnlyList<ShopRow> Rows, IReadOnlyDictionary<string, string> Broken) Read(JsonArray shops)
+    public static (IReadOnlyList<ShopRow> Rows, IReadOnlyDictionary<string, string> Broken) Read(JsonArray shops)
     {
         var (rows, broken) = (new List<ShopRow>(), new Dictionary<string, string>());
         foreach (var (shop, i) in shops.Select((s, i) => (s, i)))
@@ -200,6 +205,8 @@ public static class ShopSites
             try
             {
                 var row = Complete(shop!.AsObject());
+                if (row.Market != MarketCodes.Georgia)
+                    throw new FormatException("Only Georgian shops stand in this file: a US shop is read from us_shops.");
                 if (rows.Exists(r => r.SourceCode == row.SourceCode))
                     throw new FormatException("It is there twice.");
                 rows.Add(row);
@@ -212,12 +219,20 @@ public static class ShopSites
         return (rows, broken);
     }
 
-    public static ShopRow? Find(string? sourceCode) => sourceCode is null ? null : ByCode.GetValueOrDefault(sourceCode);
+    /// <summary>The rows of US shops, made at run time from us_shops. Swapped whole when the list changes, so reading needs no lock.</summary>
+    private static IReadOnlyDictionary<string, ShopRow> _us = new Dictionary<string, ShopRow>();
+
+    /// <summary>A Georgian row of the file first, then a US row (docs/PLAN_0.14.md, section 5.1).</summary>
+    public static ShopRow? Find(string? sourceCode) => sourceCode is null ? null : ByCode.GetValueOrDefault(sourceCode) ?? Volatile.Read(ref _us).GetValueOrDefault(sourceCode);
+
+    /// <summary>The US rows from now on. A row of another market, or with the code of a Georgian row, is left out.</summary>
+    public static void SetUs(IEnumerable<ShopRow> rows) =>
+        Volatile.Write(ref _us, rows.Where(r => r.Market == MarketCodes.Usa && !ByCode.ContainsKey(r.SourceCode)).DistinctBy(r => r.SourceCode).ToDictionary(r => r.SourceCode));
 
     /// <summary>A row of the customer, with what its system says.</summary>
     public static ShopRow Complete(ShopRow row) => Complete(JsonSerializer.SerializeToNode(row, JsonDefaults.Storage)!.AsObject());
 
-    private static ShopRow Complete(JsonObject row)
+    internal static ShopRow Complete(JsonObject row)
     {
         var all = (JsonObject)Ready[row["system"]!.GetValue<string>()].DeepClone();
         foreach (var (name, value) in row)

@@ -6,6 +6,7 @@ import { useDomain } from '../components/domain'
 import { NumberField } from '../components/forms'
 import { Icon } from '../components/icons'
 import { MarketsSection } from '../components/Abroad'
+import { UsShopsSection } from '../components/UsShops'
 import { PhoneSection } from '../components/Phone'
 import { Preferences } from '../components/Preferences'
 import { useToast } from '../components/toast'
@@ -61,6 +62,7 @@ export function SettingsPage() {
       </Section>
       <PhoneSection />
       <MarketsSection />
+      <UsShopsSection />
       <Section title={t('settings.app')}>
         <div className="space-y-4">
           <Lines lines={app} />

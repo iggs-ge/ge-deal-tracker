@@ -219,4 +219,17 @@ internal static class SiteValues
         request.Headers.UserAgent.ParseAdd(ReaderName);
         return request;
     }
+
+    /// <summary>
+    /// The only request to a US shop (docs/PLAN_0.14.md, section 5.4.1): our own honest name, English, and JSON where JSON is asked. No cookie, no referer,
+    /// no browser header. The default User-Agent of the client is replaced, never added to.
+    /// </summary>
+    public static HttpRequestMessage GetAsUsReader(string url)
+    {
+        var request = new HttpRequestMessage(HttpMethod.Get, url);
+        request.Headers.TryAddWithoutValidation("User-Agent", Core.Shops.UsShops.UserAgent);
+        request.Headers.TryAddWithoutValidation("Accept-Language", "en");
+        request.Headers.TryAddWithoutValidation("Accept", new Uri(url).AbsolutePath.EndsWith(".json", StringComparison.Ordinal) ? "application/json" : "text/plain, */*");
+        return request;
+    }
 }

@@ -31,7 +31,7 @@ internal sealed class DailyLimitException(bool pageMissing) : Exception("The req
 internal class SiteErrorException(string message) : Exception(message);
 
 /// <summary>Without the rules of a shop nothing is read there. It says nothing about the page that was wanted.</summary>
-internal sealed class RobotsErrorException(string message) : SiteErrorException("robots.txt: " + message);
+internal class RobotsErrorException(string message) : SiteErrorException("robots.txt: " + message);
 
 /// <summary>Nothing is read until the customer has answered a question about the site. No error: the site did nothing wrong.</summary>
 internal sealed class SiteWaitsException(string message) : Exception(message);
@@ -287,6 +287,9 @@ internal sealed class SiteClient(IHttpClientFactory factory, SiteLimiter limiter
         var source = await db.Sources.AsNoTracking().SingleOrDefaultAsync(s => s.Code == sourceCode, ct);
         if (source is null)
             throw new SourceOffException();
+        // A US shop has its own name, limits and gate: this way never sends to it (docs/PLAN_0.14.md, section 5.4.2).
+        if (source.Reader == UsShops.Reader)
+            throw new SourceOffException("A US shop is asked only by the US lane.");
         var abroad = AbroadCatalog.Find(sourceCode);
         if (!source.Enabled && !(keyTest && abroad is not null))
             throw new SourceOffException();
@@ -378,11 +381,14 @@ internal sealed class SiteClient(IHttpClientFactory factory, SiteLimiter limiter
         if ((response.Headers.TryGetValues("cf-mitigated", out var values) && values.Contains("challenge"))
             || response.Headers.Contains("x-amzn-waf-action") || response.Headers.Contains("sg-captcha"))
             return $"Challenge page (HTTP {status}).";
-        // 202: "come back when your browser has done a task".
-        if (status is 202 or 401 or 403 or 429)
+        // 202: "come back when your browser has done a task". 430: Shopify's own "too many requests" (docs/PLAN_0.14.md, section 5.4.3).
+        if (status is 202 or 401 or 403 or 429 or 430)
             return $"HTTP {status}.";
         if (status is >= 300 and < 400 && response.Headers.Location?.ToString() is { } target)
         {
+            // A Shopify shop that is closed sends every page to /password.
+            if (IsPasswordPath(target))
+                return $"{PasswordPage} (HTTP {status}).";
             if (HasAny(target, "//auth.", "//account", "login", "signin"))
                 return $"Redirect to a login page (HTTP {status}).";
             if (HasAny(target, "captcha", "challenge"))
@@ -393,6 +399,12 @@ internal sealed class SiteClient(IHttpClientFactory factory, SiteLimiter limiter
         // A normal page can have a form with a captcha, also the one that says that something is gone.
         return status is not (200 or 404 or 410) && IsChallenge(body) ? $"Challenge page (HTTP {status})." : null;
     }
+
+    /// <summary>The start of the reason of a shop that is closed behind a password.</summary>
+    public const string PasswordPage = "Password page: the shop is closed";
+
+    private static bool IsPasswordPath(string target) =>
+        Uri.TryCreate(new Uri("https://x.invalid/"), target, out var at) && at.AbsolutePath.TrimEnd('/').EndsWith("/password", StringComparison.OrdinalIgnoreCase);
 
     /// <summary>Only for an answer that is no page of the site: a normal page can have these words for a form.</summary>
     public static bool IsChallenge(string body) =>

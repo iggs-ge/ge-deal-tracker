@@ -120,6 +120,8 @@ api.MapAbroad();
 api.MapImport();
 api.MapTelegram();
 api.MapBooks();
+api.MapUsShops();
+api.MapUsShow();
 if (server)
     api.MapOwnerLogin();
 api.Map("/{**path}", () => Results.NotFound());

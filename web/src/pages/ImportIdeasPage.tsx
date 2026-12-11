@@ -1,10 +1,10 @@
 import { useState } from 'react'
 import { Link } from 'react-router'
-import { useImportIdeas, useSources } from '../api/hooks'
+import { useImportIdeas, useSources, useUsShopsSummary } from '../api/hooks'
 import type { ImportIdeaDto, ImportIdeasDto, NicheRisk } from '../api/types'
 import { keyNote } from '../components/Abroad'
 import { useUsaOn } from '../components/AbroadPairs'
-import { Estimates } from '../components/AbroadOffers'
+import { Estimates, UsShopSeen } from '../components/AbroadOffers'
 import { MONEY } from '../components/Choices'
 import { Pager } from '../components/domain'
 import { Segmented, SelectField } from '../components/forms'
@@ -13,6 +13,7 @@ import { ResellFrame, SecondHandLines } from '../components/Resell'
 import { KindsPicker } from '../components/ShopKinds'
 import { Button, ButtonLink, Card, Dialog, EmptyState, ExternalLink, linkClass, Loaded, Notice, Tag } from '../components/ui'
 import { useI18n } from '../i18n'
+import { today } from '../lib/format'
 import { useFilterParams } from '../lib/useParams'
 
 const RISKS: NicheRisk[] = ['careful', 'normal', 'open']
@@ -59,19 +60,23 @@ export function ImportIdeasPage() {
 }
 
 /**
- * Why no US offer is paired: with no offer compared, the reason why eBay is not read (ideas use only eBay; Best Buy is for display); else the way to
- * "Same in the USA?", where the owner's answer makes the pairs.
+ * Why no US offer is paired: while US shops are read, the way to "Same in the USA?", where the owner's answer makes the pairs; with no eBay offer compared,
+ * the reason why eBay is not read (Best Buy is for display).
  */
 function NonePaired({ compared }: { compared: number }) {
   const { t, f } = useI18n()
   const ebay = useSources().data?.find((x) => x.code === 'ebay-us')
-  if (compared > 0)
+  const usShops = useUsShopsSummary().data
+  const reading = usShops?.on ? usShops.readNow : 0
+  const answer = (
+    <Link to="/settings/sites/unsorted?tab=usa" className={linkClass}>
+      {t('usaIdeas.answerSame')}
+    </Link>
+  )
+  if (compared > 0 || reading > 0)
     return (
       <span>
-        {t('usaIdeas.nonePaired')}{' '}
-        <Link to="/settings/sites/unsorted?tab=usa" className={linkClass}>
-          {t('usaIdeas.answerSame')}
-        </Link>
+        {reading > 0 ? t('usaIdeas.usShopsFirst', { n: reading, count: f.num(reading) }) : t('usaIdeas.nonePaired')} {answer}
       </span>
     )
   if (!ebay?.abroad) return null
@@ -145,6 +150,8 @@ function Found({ data, onPage }: { data: ImportIdeasDto; onPage: (page: number) 
 export function Idea({ idea, pieces }: { idea: ImportIdeaDto; pieces?: number }) {
   const { t, f } = useI18n()
   const { limit, offer, landed } = idea
+  // US shop prices are kept from the day the first was read: before then there is nothing to judge a US price by.
+  const usStart = useUsShopsSummary().data?.oldestAt ?? null
   return (
     <article className="space-y-3 rounded-2xl bg-surface p-5 shadow-card sm:p-6">
       <header className="flex flex-wrap items-start justify-between gap-x-6 gap-y-2">
@@ -159,16 +166,16 @@ export function Idea({ idea, pieces }: { idea: ImportIdeaDto; pieces?: number })
         </div>
         <p className="sm:text-right">
           <span className="block text-xl font-semibold tabular-nums">{f.price(idea.leftOver)}</span>
-          <span className="block text-sm text-muted">{t('usaIdeas.leftOver', { pct: f.pct(idea.ratio) })}</span>
+          <span className="block text-sm text-muted">{t('usaIdeas.leftOver', { pct: f.pct(idea.ratio, Math.abs(idea.ratio) < 1 ? 1 : 0) })}</span>
         </p>
       </header>
       <div className="space-y-1 text-sm">
         <p className="flex flex-wrap items-center gap-2">
           <Tag tone="neutral">{t(`abroad.condition.${offer.condition}`)}</Tag>
-          <span>{t(pieces === undefined ? 'usaIdeas.buy' : 'usaIdeas.buyParcel', { pieces: pieces ?? 1, usd: f.num(offer.priceUsd, 2), gel: lari(landed.totalGel ?? 0), source: offer.sourceName })}</span>
+          <span>{t(pieces === undefined ? 'usaIdeas.buy' : 'usaIdeas.buyParcel', { pieces: pieces ?? 1, usd: f.usdAmount(offer.priceUsd), gel: f.aboutGel(landed.totalGel ?? 0), source: offer.sourceName })}</span>
           <Estimates offer={offer} />
         </p>
-        <p className="text-muted">{t('offers.seen', { when: f.relative(offer.seenAt), source: offer.sourceName, until: f.dateTime(offer.shownUntil) })}</p>
+        {offer.shop ? <UsShopSeen offer={offer} /> : <p className="text-muted">{t('offers.seen', { when: f.relative(offer.seenAt), source: offer.sourceName, until: f.dateTime(offer.shownUntil) })}</p>}
         <p>{t('usaIdeas.limit', { price: f.price(limit.price.price), shop: limit.price.shopName, when: limit.price.seenAt ? f.relative(limit.price.seenAt) : f.dayMonth(limit.price.seenOn) })}</p>
         <p>
           {t(idea.sellFrom === 'secondHand' ? 'usaIdeas.sellUsed' : idea.sellLessPct > 0 ? 'usaIdeas.sellLess' : 'usaIdeas.sell', { price: f.price(idea.sellFor), pct: f.pct(idea.sellLessPct, 0) })}
@@ -189,7 +196,9 @@ export function Idea({ idea, pieces }: { idea: ImportIdeaDto; pieces?: number })
       </dl>
       <SecondHandLines value={idea.secondHand} onlyKnown />
       {idea.judgeOn && <p className="text-sm text-muted">{t('usaIdeas.early', { day: f.dayMonth(idea.judgeOn) })}</p>}
-      <p className="text-sm text-muted">{t('usaIdeas.lowForUsa')}</p>
+      <p className="text-sm text-muted">
+        {offer.shop && usStart ? t('usaIdeas.lowForUsaShops', { day: f.dayNear(today(Date.parse(usStart))) }) : t('usaIdeas.lowForUsa')}
+      </p>
       <div className="flex flex-wrap items-center gap-3 border-t border-line pt-4">
         <IdeaCost idea={idea} pieces={pieces} />
         <AddAsPurchase landed={landed} title={limit.name} category={idea.category} pieces={pieces ?? 1} />
@@ -216,7 +225,7 @@ function IdeaCost({ idea, pieces }: { idea: ImportIdeaDto; pieces?: number }) {
             {offer.attribution && <p className="text-sm font-medium">{offer.attribution}</p>}
             {pieces !== undefined && <p className="text-sm">{t('usaIdeas.parcel', { pieces })}</p>}
             <LandedBreakdown landed={idea.landed} />
-            <p className="text-sm text-muted">{t('offers.noHistory')}</p>
+            <p className="text-sm text-muted">{t(offer.shop ? 'usaBoard.noHistory.shops' : 'offers.noHistory')}</p>
           </div>
         </Dialog>
       )}

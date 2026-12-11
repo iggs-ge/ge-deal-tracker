@@ -3,6 +3,7 @@ using GeDeals.Core.Abroad;
 using GeDeals.Core.Dtos;
 using GeDeals.Core.Entities;
 using GeDeals.Core.Model;
+using GeDeals.Core.Shops;
 using Microsoft.EntityFrameworkCore;
 using static GeDeals.Api.Tests.AbroadSetup;
 
@@ -33,7 +34,7 @@ public class ImportRulesTests(ApiFactory factory) : IClassFixture<ApiFactory>, I
     {
         Assert.All(AbroadCatalog.Sources, s => Assert.False(factory.Keys().IsSet(s.Code)));
         await using (var db = factory.Db())
-            Assert.False(await db.Sources.AnyAsync(s => s.Market == MarketCodes.Usa && s.Enabled));
+            Assert.False(await db.Sources.AnyAsync(s => s.Market == MarketCodes.Usa && s.Enabled && s.Reader != UsShops.Reader)); // US shops wait for their own switch
         var before = await ContentAsync();
 
         var cost = await factory.SendAsync<ImportCostDto>(HttpMethod.Post, "/import/landed", Lego());

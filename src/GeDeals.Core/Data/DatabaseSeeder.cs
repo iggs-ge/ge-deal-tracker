@@ -74,7 +74,9 @@ public static class DatabaseSeeder
         // Version 0.7 knew this shop only from pricechek.ge. Now its own site is read.
         await db.Shops.Where(s => s.Code == SourceCodes.Alta && s.OwnSourceCode == null).ExecuteUpdateAsync(s => s.SetProperty(x => x.OwnSourceCode, SourceCodes.Alta), ct);
         await SaveShopSitesAsync(db, ct);
+        await SaveUsResearchAsync(db, clock, ct);
         await SaveCategoriesAsync(db, ct);
+        await LoadUsRowsAsync(db, ct);
     }
 
     /// <summary>
@@ -83,25 +85,72 @@ public static class DatabaseSeeder
     /// </summary>
     private static async Task SaveShopSitesAsync(AppDbContext db, CancellationToken ct)
     {
-        var sources = await db.Sources.ToDictionaryAsync(s => s.Code, ct);
-        var shops = await ShopFinder.LoadAsync(db, ct);
-        foreach (var row in ShopSites.All)
-        {
-            if (!sources.TryGetValue(row.SourceCode, out var source))
-            {
-                source = NewSource(row.SourceCode, row.Name, row.Url, 2, row.PagesADay, Math.Max(5, row.Pause ?? 5));
-                (source.Enabled, source.SiteGoods) = (row.Off is null, row.SiteGoods);
-                db.Add(source);
-            }
-            else if (source.ReaderRow is not null || source.Look is not null) // of the customer
-                continue;
-            (source.Reader, source.BaseUrl, source.TermsUrl) = (row.System, row.Url, row.Terms);
-            shops.OwnerOf(row);
-        }
-        foreach (var source in sources.Values.Where(s => s is { Reader: not null, ReaderRow: null, Enabled: true }
+        var sources = await SaveRowsAsync(db, ShopSites.All, ct);
+        // A US shop has no row in the file: it comes from us_shops (docs/PLAN_0.14.md, section 5.1).
+        foreach (var source in sources.Values.Where(s => s is { Reader: not null, ReaderRow: null, Enabled: true, Market: MarketCodes.Georgia }
             && ShopSites.Find(s.Code) is null && !ShopSites.Broken.ContainsKey(new Uri(s.BaseUrl).Host)))
             (source.Enabled, source.BlockedReason) = (false, "This version does not read it any more.");
         await db.SaveChangesAsync(ct);
+    }
+
+    /// <summary>
+    /// A source for each row; a shop only for a Georgian row. A US row gets a source of market US and reader shopify-us, and never a shops row, so nothing of
+    /// it can become a Georgian shop price (docs/PLAN_0.14.md, section 5.1). Not saved: the caller saves.
+    /// </summary>
+    /// <returns>All sources, by code.</returns>
+    public static async Task<Dictionary<string, Source>> SaveRowsAsync(AppDbContext db, IEnumerable<ShopRow> rows, CancellationToken ct)
+    {
+        var sources = await db.Sources.ToDictionaryAsync(s => s.Code, ct);
+        var shops = await ShopFinder.LoadAsync(db, ct);
+        foreach (var row in rows)
+        {
+            var us = row.Market == MarketCodes.Usa;
+            if (!sources.TryGetValue(row.SourceCode, out var source))
+            {
+                source = us ? NewSource(row.SourceCode, row.Name, row.Url, 1, UsShops.PagesADay, UsShops.Pause)
+                    : NewSource(row.SourceCode, row.Name, row.Url, 2, row.PagesADay, Math.Max(5, row.Pause ?? 5));
+                (source.Enabled, source.SiteGoods, source.Market) = (row.Off is null, row.SiteGoods, row.Market);
+                db.Add(source);
+                sources[source.Code] = source;
+            }
+            else if (source.ReaderRow is not null || source.Look is not null || source.Market != row.Market) // of the customer, or of another market
+                continue;
+            (source.Reader, source.BaseUrl, source.TermsUrl) = (us ? UsShops.Reader : row.System, row.Url, row.Terms);
+            if (!us)
+                shops.OwnerOf(row);
+        }
+        return sources;
+    }
+
+    /// <summary>
+    /// The 5 Shopify shops of the research of 2026-12-11 (docs/research/usa-readable-sources.md): robots.txt open, US, dollars. They are read once the owner
+    /// switches on the USA and "Read US shops"; the monthly refresh checks them as any other. A host that is known already keeps its state.
+    /// </summary>
+    private static async Task SaveUsResearchAsync(AppDbContext db, TimeProvider clock, CancellationToken ct)
+    {
+        var known = await db.UsShops.Where(s => s.FromList == "research").ToDictionaryAsync(s => s.Host, ct);
+        var added = UsShops.Research.Where(r => r.Shopify && !known.ContainsKey(r.Host)).ToList();
+        // A source that went missing comes back for a shop that still has one.
+        var sources = await db.Sources.Where(s => s.Reader == UsShops.Reader).Select(s => s.Code).ToListAsync(ct);
+        var missing = UsShops.Research.Where(r => known.GetValueOrDefault(r.Host)?.SourceCode is { } code && !sources.Contains(code)).ToList();
+        if (added.Count == 0 && missing.Count == 0)
+            return;
+        var checkedOn = new DateOnly(2026, 12, 11);
+        foreach (var shop in added)
+            db.UsShops.Add(new UsShop
+            {
+                Host = shop.Host, Name = shop.Name, State = UsShopState.Ok, GroupCode = shop.Group, Country = "US", Currency = "USD", FromList = "research",
+                SourceCode = UsShops.CodeOf(shop.Host), AddedAt = clock.GetUtcNow(), CheckedOn = checkedOn, NextCheckOn = checkedOn.AddMonths(1),
+            });
+        await SaveRowsAsync(db, added.Concat(missing).Select(s => UsShops.RowOf(s.Host, s.Name)), ct);
+        await db.SaveChangesAsync(ct);
+    }
+
+    /// <summary>ShopSites.Find knows the US shops that have a source.</summary>
+    public static async Task LoadUsRowsAsync(AppDbContext db, CancellationToken ct)
+    {
+        var shops = await db.UsShops.AsNoTracking().Where(s => s.SourceCode != null).Select(s => new { s.Host, s.Name }).ToListAsync(ct);
+        ShopSites.SetUs(shops.Where(s => !UsShops.IsNeverRead(s.Host)).Select(s => UsShops.RowOf(s.Host, s.Name ?? s.Host)));
     }
 
     /// <summary>

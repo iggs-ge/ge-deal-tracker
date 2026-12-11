@@ -142,6 +142,8 @@ public sealed class ShopLanesTests : IAsyncDisposable
                 _waiting.Add((site, read, ok));
         }
 
+        public Task<string?> NextUsAsync(CancellationToken ct) => Task.FromResult<string?>(null);
+
         public Task<string?> NextAsync(IReadOnlyCollection<string> busy, CancellationToken ct)
         {
             lock (_lock)

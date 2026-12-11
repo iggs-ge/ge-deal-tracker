@@ -1,19 +1,173 @@
-# Handoff — 2026-12-11
+# Handoff — 2026-12-12
 
-Read [OVERVIEW.md](OVERVIEW.md) first. Version 0.13: [PLAN_0.13.md](PLAN_0.13.md) (what and why, and at its end "What was built differently"), the server: [SERVER.md](SERVER.md) and [guide/server.md](guide/server.md), the tax rules behind the books: [research/georgia-seller-rules.md](research/georgia-seller-rules.md), the reading fixes: [research/reading-check-2026-12-08.md](research/reading-check-2026-12-08.md). Version 0.12: [PLAN_0.12.md](PLAN_0.12.md) (what and why, and what was built differently in section 20) and [DESIGN.md](../DESIGN.md). Version 0.11: [PLAN_0.11.md](PLAN_0.11.md) (what and why, and what was built differently in section 19), the research behind it: [research/usa-sources.md](research/usa-sources.md) (the US sources) and [research/usa-import-costs.md](research/usa-import-costs.md) (the cost rules, each with its source and day). Version 0.10: [PLAN_0.10.md](PLAN_0.10.md) (what and why, and what was built differently in sections 4.7, 5.6, 6.6, 7.7, 8.7, 9.6, 17 and 18), [TECHNICAL_SHOPS.md](TECHNICAL_SHOPS.md), section 28 (how). Version 0.9: [PLAN_0.9.md](PLAN_0.9.md) (what and why), [TECHNICAL_SHOPS.md](TECHNICAL_SHOPS.md), section 27 (how, and what was built differently). Version 0.8: [PLAN_0.8.md](PLAN_0.8.md) and [PLAN_MARKET.md](PLAN_MARKET.md), [TECHNICAL_SHOPS.md](TECHNICAL_SHOPS.md), sections 21 to 26, sites: [research/market.md](research/market.md) and [research/shops.md](research/shops.md). Shops of 0.7: [PRODUCT_SHOPS.md](PRODUCT_SHOPS.md). Second-hand: [PRODUCT.md](PRODUCT.md), [TECHNICAL.md](TECHNICAL.md), [PRODUCT_REVIEW.md](PRODUCT_REVIEW.md). How to run: [README](../README.md).
+Read [OVERVIEW.md](OVERVIEW.md) first. Version 0.14: [PLAN_0.14.md](PLAN_0.14.md) (what and why, and what was built differently in sections 16 to 19), the US shop research behind it: [research/usa-readable-sources.md](research/usa-readable-sources.md) and [research/usa-sources.md](research/usa-sources.md). Version 0.13: [PLAN_0.13.md](PLAN_0.13.md) (what and why, and at its end "What was built differently"), the server: [SERVER.md](SERVER.md) and [guide/server.md](guide/server.md), the tax rules behind the books: [research/georgia-seller-rules.md](research/georgia-seller-rules.md), the reading fixes: [research/reading-check-2026-12-08.md](research/reading-check-2026-12-08.md). Version 0.12: [PLAN_0.12.md](PLAN_0.12.md) (what and why, and what was built differently in section 20) and [DESIGN.md](../DESIGN.md). Version 0.11: [PLAN_0.11.md](PLAN_0.11.md) (what and why, and what was built differently in section 19), the research behind it: [research/usa-sources.md](research/usa-sources.md) (the US sources) and [research/usa-import-costs.md](research/usa-import-costs.md) (the cost rules, each with its source and day). Version 0.10: [PLAN_0.10.md](PLAN_0.10.md) (what and why, and what was built differently in sections 4.7, 5.6, 6.6, 7.7, 8.7, 9.6, 17 and 18), [TECHNICAL_SHOPS.md](TECHNICAL_SHOPS.md), section 28 (how). Version 0.9: [PLAN_0.9.md](PLAN_0.9.md) (what and why), [TECHNICAL_SHOPS.md](TECHNICAL_SHOPS.md), section 27 (how, and what was built differently). Version 0.8: [PLAN_0.8.md](PLAN_0.8.md) and [PLAN_MARKET.md](PLAN_MARKET.md), [TECHNICAL_SHOPS.md](TECHNICAL_SHOPS.md), sections 21 to 26, sites: [research/market.md](research/market.md) and [research/shops.md](research/shops.md). Shops of 0.7: [PRODUCT_SHOPS.md](PRODUCT_SHOPS.md). Second-hand: [PRODUCT.md](PRODUCT.md), [TECHNICAL.md](TECHNICAL.md), [PRODUCT_REVIEW.md](PRODUCT_REVIEW.md). How to run: [README](../README.md).
 
-Contents: [Current state](#current-state) · [What changed in 0.13](#what-changed-in-013) · [What was checked in 0.13](#what-was-checked-in-013) · [Not proven in 0.13](#not-proven-in-013) · [Make the Telegram bot](#make-the-telegram-bot-and-add-the-token) · [Upgrade to 0.13](#upgrade-to-013) · [Way back to 0.12](#way-back-to-012) · [What changed in 0.12](#what-changed-in-012) · [What was checked in 0.12](#what-was-checked-in-012) · [Not proven in 0.12](#not-proven-in-012) · [Upgrade to 0.12](#upgrade-to-012) · [Way back to 0.11](#way-back-to-011) · [What changed in 0.11](#what-changed-in-011) · [What was checked in 0.11](#what-was-checked-in-011) · [Not proven in 0.11](#not-proven-in-011) · [Keys you must get](#keys-you-must-get-and-how) · [Decide (0.11)](#decide-011) · [Upgrade to 0.11](#upgrade-to-011) · [Start 0.10 again](#start-010-again-before-the-upgrade) · [Way back to 0.10](#way-back-to-010) · [What changed in 0.10](#what-changed-in-010) · [What was checked in 0.10](#what-was-checked-in-010) · [Not proven in 0.10](#not-proven-in-010) · [Upgrade to 0.10](#upgrade-to-010) · [Start 0.9 again](#start-09-again-before-the-upgrade) · [Way back to 0.9](#way-back-to-09) · [What changed in 0.9](#what-changed-in-09) · [What was checked in 0.9](#what-was-checked-in-09) · [Not proven in 0.9](#not-proven-in-09) · [Upgrade to 0.9](#upgrade-to-09) · [Start 0.8 again](#start-08-again-before-the-upgrade) · [Way back to 0.8](#way-back-to-08) · [Decide before the upgrade (0.8)](#decide-before-the-upgrade) · [What changed in 0.8](#what-changed-in-08) · [What was checked in 0.8](#what-was-checked-in-08) · [Not proven in 0.8](#not-proven-in-08) · [Upgrade to 0.8](#upgrade-to-08) · [Start 0.7 again](#start-07-again-before-the-upgrade) · [Way back to 0.7](#way-back-to-07) · [What changed in 0.7](#what-changed-in-07) · [What was checked in 0.7](#what-was-checked-in-07) · [Not proven in 0.7](#not-proven-in-07) · [Upgrade to 0.7](#upgrade-to-07) · [Way back to 0.6](#way-back-to-06) · [Next steps](#next-steps) · [Rules that stay](#rules-that-stay) · [Try "Save this page"](#try-save-this-page-on-one-real-page) · [User decisions](#user-decisions-2026-12-03) · [History](#history)
+Contents: [Current state](#current-state) · [What changed in 0.14](#what-changed-in-014) · [Your decision on US Shopify shops](#your-decision-on-us-shopify-shops-and-its-risk) · [Reading rules of 0.14](#reading-rules-of-014-in-numbers) · [What was checked in 0.14](#what-was-checked-in-014) · [Not proven in 0.14](#not-proven-in-014) · [Where a list of US shops can come from](#where-a-list-of-us-shops-can-come-from) · [Upgrade to 0.14](#upgrade-to-014) · [Way back to 0.13](#way-back-to-013) · [What changed in 0.13](#what-changed-in-013) · [What was checked in 0.13](#what-was-checked-in-013) · [Not proven in 0.13](#not-proven-in-013) · [Make the Telegram bot](#make-the-telegram-bot-and-add-the-token) · [Upgrade to 0.13](#upgrade-to-013) · [Way back to 0.12](#way-back-to-012) · [What changed in 0.12](#what-changed-in-012) · [What was checked in 0.12](#what-was-checked-in-012) · [Not proven in 0.12](#not-proven-in-012) · [Upgrade to 0.12](#upgrade-to-012) · [Way back to 0.11](#way-back-to-011) · [What changed in 0.11](#what-changed-in-011) · [What was checked in 0.11](#what-was-checked-in-011) · [Not proven in 0.11](#not-proven-in-011) · [Keys you must get](#keys-you-must-get-and-how) · [Decide (0.11)](#decide-011) · [Upgrade to 0.11](#upgrade-to-011) · [Start 0.10 again](#start-010-again-before-the-upgrade) · [Way back to 0.10](#way-back-to-010) · [What changed in 0.10](#what-changed-in-010) · [What was checked in 0.10](#what-was-checked-in-010) · [Not proven in 0.10](#not-proven-in-010) · [Upgrade to 0.10](#upgrade-to-010) · [Start 0.9 again](#start-09-again-before-the-upgrade) · [Way back to 0.9](#way-back-to-09) · [What changed in 0.9](#what-changed-in-09) · [What was checked in 0.9](#what-was-checked-in-09) · [Not proven in 0.9](#not-proven-in-09) · [Upgrade to 0.9](#upgrade-to-09) · [Start 0.8 again](#start-08-again-before-the-upgrade) · [Way back to 0.8](#way-back-to-08) · [Decide before the upgrade (0.8)](#decide-before-the-upgrade) · [What changed in 0.8](#what-changed-in-08) · [What was checked in 0.8](#what-was-checked-in-08) · [Not proven in 0.8](#not-proven-in-08) · [Upgrade to 0.8](#upgrade-to-08) · [Start 0.7 again](#start-07-again-before-the-upgrade) · [Way back to 0.7](#way-back-to-07) · [What changed in 0.7](#what-changed-in-07) · [What was checked in 0.7](#what-was-checked-in-07) · [Not proven in 0.7](#not-proven-in-07) · [Upgrade to 0.7](#upgrade-to-07) · [Way back to 0.6](#way-back-to-06) · [Next steps](#next-steps) · [Rules that stay](#rules-that-stay) · [Try "Save this page"](#try-save-this-page-on-one-real-page) · [User decisions](#user-decisions-2026-12-03) · [History](#history)
 
 ## Current state
 
-- **Port 5080 runs version 0.12** since the upgrade of **2026-12-10 at 11:08** (`backups\daily\before-update-2026-12-10-110830.dump`). On 2026-12-11 after the restart of the PC it answered again: `GET /api/status` said 8 days of history, the newest daily backup of 11 Dec 00:00, `telegramConnected` false, six second-hand sites stopped. The notes below about 0.11 and "choose before the next start" are history.
-- **`backups\program-0.12`** was made on 2026-12-10 at 11:09: `GeDeals.sln`, `.secrets\appsettings.Local.json`, `src\GeDeals.Api\bin` (the program of 0.12, `GeDeals.Api.dll` of 2026-12-10 11:08) and `web\dist`. It has **no database dump** yet: step 2 of [Upgrade to 0.13](#upgrade-to-013) makes one.
-- **The working folder holds 0.13** ([what changed](#what-changed-in-013)), built and tested there only. It never ran against `ge_deals`. Looks with real data were made only on copies restored from daily dumps, on ports 5081 and 5082, with reading off; each copy was stopped and dropped after. Five new migrations, each only adds.
-- `src\GeDeals.Api\bin\Release` and `web\dist` of the working folder still hold the program of 0.12 that runs (the work of 0.13 built into `.artifacts\<name>` only). `scripts\start.ps1` would build 0.13 over them: run it only for the upgrade.
-- **Commits**: commit 86b7259 ("0.11 version", 2026-12-10 11:04) holds the code of 0.11 **and 0.12** (`PLAN_0.12.md`, `DESIGN.md`, the migration `Version012Changes` are in it). 0.13 is only in the working folder, not committed. Commit when the owner asks.
-- **No US key is set.** The USA is off. **No Telegram token is set**; no message was ever sent.
+- **Port 5080 runs version 0.13** since the upgrade of **2026-12-11 at 17:14** (`backups\daily\before-update-2026-12-11-171449.dump`, 47 MB). Commit a2b9cbc ("version 0.13", 17:19) holds it and was pushed. On 2026-12-12 at about 02:10 `GET /api/status` said: 9 days of history, 307,406 shop prices, the newest daily backup of 12 Dec 00:00, the dollar at 2.5876 ₾ (12 Dec), `telegramConnected` false, six second-hand sites stopped; `GET /api/settings` said markets `["GE"]`, so **the USA is off**.
+- **`backups\program-0.12`** holds the program of 0.12 (`GeDeals.Api.dll` of 2026-12-10), its web app, the secrets file and `ge_deals.dump` of 2026-12-11 17:13 (made in step 2 of the upgrade to 0.13, with `counts-before.txt` and `counts-after.txt`). **There is no `backups\program-0.13` yet**: step 2 of [Upgrade to 0.14](#upgrade-to-014) makes it.
+- **The working folder holds 0.14** ([what changed](#what-changed-in-014)), built and tested there only, **not committed**. It never ran against `ge_deals`: the app on 5080 was not stopped, rebuilt or written to. Its screens were seen in the web mock only. Real US shops were asked only by two build samples into test databases (18 shops, 47 requests). Two new migrations, each only adds.
+- `src\GeDeals.Api\bin\Release` and `web\dist` of the working folder hold the program of 0.13 that runs (built at the upgrade, 2026-12-11 17:14). The work of 0.14 was built into `.artifacts\<name>` only. `scripts\start.ps1` would build 0.14 over them: run it only for the upgrade.
+- **Commits**: a2b9cbc holds 0.13; 86b7259 ("0.11 version") holds 0.11 and 0.12. 0.14 is only in the working folder. Commit when the owner asks.
+- **No US key is set.** The USA is off, and "Read US shops" does not exist in 0.13. **No Telegram token is set**; no message was ever sent.
 - **Six second-hand sites are stopped** (myauto, mymarket, myparts, myhome, autopapa, ss.ge). Only gancxadebebi.ge is read.
 - Price history of shops began on 2026-12-04. The first week of Prices by kind is written on Monday 14 December, its first change on 21 December.
+- History of this list: 0.12 ran from 2026-12-10 11:08 (`before-update-2026-12-10-110830.dump`) to the upgrade to 0.13. The notes below about 0.11 and "choose before the next start" are history.
+
+## What changed in 0.14
+
+The app had no US prices: eBay and Best Buy wait for keys the owner does not have, and the research of 2026-12-11 found only 8 US shops whose own terms allow reading. He asked for "much more, 8000 maybe". So 0.14 reads the public price lists of US shops that sell through Shopify, by his decision (next part), and uses them wherever the USA is used. Markets stay Georgia and the USA; nothing changes for Georgia. What and why: [PLAN_0.14.md](PLAN_0.14.md); what was built differently: its sections 16 to 19. Every screen follows [DESIGN.md](../DESIGN.md) (a part "US shops" was added to it). No new npm package; the extension and `scripts\start.ps1`, `stop.ps1` did not change.
+
+| Part | What is new |
+|---|---|
+| Read US shops (`USREAD`) | One more lane (`ShopLanes.UsNextAsync`) reads `/products.json?limit=250&page=N` of US Shopify shops through one door, `UsDoor` (`src/GeDeals.Collectors/Http/UsDoor.cs`), with its own honest name, robots.txt for that name, the US limits (next parts) and one gate for all US shops. Prices go into `us_items` and `us_prices` **in dollars**, never into `shop_items` or any Georgian table; a kept shop gets a `sources` row of market US and reader `shopify-us`, never a `shops` row. Per product: the lowest variant price, the old price only when above it, "from" when variants differ, in stock, the grams of that variant, the condition from the shop's words (Refurbished, Used, Opened, New). Items unseen for 90 days are deleted with their prices. Refusals (401, 403, 429, 430, check page, password page, login) stop a shop for good; 430 and the redirect to `/password` now stop a Georgian source too. Settings, Markets, **US shops** (off at first) with a dialog before it goes on; Dashboards, Data health, USA, starts with a **US shops** block (summary, the lane's state, 4 tiles, a table of 20 a page with Stop reading or Read again); Settings, Sites, USA shows the same block |
+| The list of US shops (`USLIST`) | It starts with the 5 Shopify shops of the research (focuscamera.com, www.fangamer.com, jeffreestarcosmetics.com, www.juviasplace.com, www.socialstatuspgh.com), seeded as kept. **Add hosts** (`POST /api/us-shops/import`): a `.txt` or `.csv`, at most 200,000 lines and 10 MB; only host names are kept; an offline filter drops duplicates, known hosts, the never-read list, other countries' domains and myshopify.com names of known shops; optional "Keep only Shopify addresses" (a DNS look-up first). Then `UsLister` checks one host at a time, in the order of the file, with at most 3 requests (robots.txt, `/meta.json`, one page), only with what reading leaves of the day; kept: in the USA, in dollars, ships to the USA, 50 products or more. **12 types of shop** with "Most shops" (8,000 in all by default), a switch per type, **Kinds of goods left out**, a monthly refresh of each kept shop, states shown in Data health (Read, Not checked yet, Refused us, Password page, robots.txt forbids it, Not Shopify, Not in dollars, Not in the USA, Too small, Enough of its type, Never read, Moved, Sells other goods, Stopped by you) |
+| US shop prices on the screens (`USSHOW`) | `UsShopOffers` turns US items into the offers that the rules of 0.11 take, in memory only. **No automatic pair**: LEGO set numbers, maker codes (only where the shop's vendor is the brand) and models only propose; "Same" pairs; things for a set ("LED Light Kit for LEGO …", "Display case …") are never proposed; only New items. Landed cost with the shop's grams ("Weight 0.45 kg, from the shop") or the weight of the kind ("estimate"). Product page part **US shops** ("US shops · from N shops", 5 lines, the cheapest landed first, the age of every price); **In US shops** under search (trigram search of titles, never a pair); US shop items first in **Same in the USA?** (20 at a time, Show more); **From the USA**, **Spend my budget** (one shop is one parcel), **Niches** sign I; **USA vs Georgia** with "Prices from: US shops / eBay / Best Buy (display only)", US shops first |
+| After the reviews and the play | US shops come first in Data health, USA and in Same in the USA?; after an answer the keyboard goes on with the next line; LEGO set numbers also from the sku, and a year is passed over ([PLAN_0.14.md, section 19](PLAN_0.14.md#19-what-was-built-differently-after-the-reviews-and-the-play-2026-12-12)) |
+| Database | Two migrations, each only adds: `20261211153848_Version014UsShops` (extension `pg_trgm`, tables `us_shops`, `us_items`, `us_prices`, `us_hours`, column `settings.us_lane`, the indexes, among them a GIN trigram index on `us_items.title`) and `20261211172843_Version014UsList` (`us_shops.dns_check`, `us_shops.check_tries`, `us_hours.checks`, an index on `(state, rank)`). New settings in the jsonb row: `UsShops` (Read US shops off, every type on with its usual number, no kind left out). All four tables are in the daily copies with their rows |
+| Endpoints | `GET /api/us-shops/summary`, `GET /api/us-shops?state=&group=&q=&page=`, `POST /api/us-shops/import`, `POST /api/us-shops/{id}/off` and `/on`, `GET` and `PUT /api/settings/us-shops`, `GET /api/products/{id}/us-shops`, `GET /api/search/us-shops?q=`, `GET /api/abroad/same/us-shops?after=`, `GET /api/us-items/{id}/landed`; changed: `GET /api/dashboards/usa?source=us-shops|ebay-us|bestbuy` (US shops by default), From the USA, the budget and niches include US shop items |
+| Not changed | Every rule of Georgia: its sites, limits, names and verdicts (apart from 430 and `/password` now stopping a Georgian source); eBay and Best Buy and their keys; landed cost rules; the extension (1.3); `start.ps1`, `stop.ps1`; the local app has no login and listens on `127.0.0.1:5080` as before |
+
+**The six new tasks** ([PLAN_0.14.md, section 11](PLAN_0.14.md#11-task-test-after)), from Home at 1280 px with made-up data. These are the step counts of the plan; they were **not counted again in this step**. The views were looked at in the mock, light and dark, 1280 and 390 px, by keyboard, with screenshots under `%USERPROFILE%\ge-deal-tools\ui014\` (`usread`, `uslist`, `usshow`, `review-usshow`, `play-user`, `fix-review`, `usfix`).
+
+| # | Task | Steps (plan) | Path |
+|---|---|---|---|
+| 18 | Turn on reading of US shops | 4 | Settings, Markets, US shops, Read US shops, Switch US shops on (in the dialog) |
+| 19 | Add a file of candidate hosts | 5 | Settings, Markets, US shops, Add hosts, choose file, Add hosts |
+| 20 | What do US shops ask for this LEGO set, landed in Tbilisi | 3 | Search, type, open the product (part "US shops") |
+| 21 | Which US shops are read, and which refused | 4 | Dashboards, More, Data health, USA |
+| 22 | Stop reading cosmetics shops | 4 | Settings, Markets, US shops, Types of shop, Cosmetics switch |
+| 23 | Ideas from US shops | 3 | Resell, More, From the USA |
+
+## Your decision on US Shopify shops, and its risk
+
+On **11 December 2026** the owner decided:
+
+> For the USA, read US Shopify shops whose robots.txt allows `/products.json`, slowly, for personal use, even where the standard Shopify terms forbid scraping. That risk is his. Only for the USA; the Georgian rules stay as they are.
+
+In plain words:
+
+- **Shopify's standard terms forbid this kind of reading.** Each Shopify shop also has a file `agents.md` that asks programs to sign with "Web Bot Auth" and to back off on 429. In November 2026 a Shopify staff member called `/products.json` an API under the API Terms. robots.txt of every Shopify shop seen says `Allow: /`. The app follows robots.txt; it does not follow the terms or `agents.md`. That is the owner's choice, and the screen says so: "Read by your decision of 11 Dec 2026; Shopify's standard terms forbid it. The risk is yours."
+- **What can happen.** Shopify or a shop may block this PC's address, for hours or for good. In the build sample 2 of 13 new shops answered 429 ("too many requests") after about 18 requests in 2 minutes. A shop may cancel an order sent to a forwarder, and many brands forbid buying to resell. Nothing of this harms Georgian reading: US shops have their own lane, name and limits.
+- **What the app never does**, whatever the decision: read a shop whose robots.txt forbids the path; try again a shop that refused, showed a check page, a CAPTCHA, a password page or a login; change its name, address or headers; use a proxy or a browser to pass a check; read Amazon, Walmart, Target, eBay or Best Buy this way; keep seller or customer data; read for any market but the USA.
+- **Web Bot Auth is not used.** A third party signs with its own key and must publish a key directory on a public HTTPS host; an app on `127.0.0.1` has none, and Shopify's own signatures are made per merchant. Shopify staff say registering only changes traffic limits, not permission. The exact rules were not checked (unverified). It may be looked at again if the app ever runs on a server.
+- **To stop**: switch "Read US shops" off (Settings, Markets, US shops), or a type of shop, or Stop reading on one shop. The prices already kept stay until they are 90 days old.
+
+## Reading rules of 0.14, in numbers
+
+| Rule | Number |
+|---|---|
+| Name | `User-Agent: GeDealTracker/0.14 (personal price reader; obeys robots.txt)`, `Accept-Language: en`; no cookie, no referer, no browser headers. robots.txt is read for `GeDealTracker`, else `*` |
+| Requests at once, all US shops together | 1 (one gate `lane:shopify-us`) |
+| Gap between two US requests | at least 15 s, or the shop's crawl-delay if longer; the gate waits 15 to 22.5 s after a request ends. A crawl-delay over 600 s counts as "robots.txt forbids it" |
+| Pages a shop a day | 20 (robots.txt not counted), 250 products a page |
+| Round of a shop | once in 7 days; a big shop goes on the next day from the page it reached |
+| robots.txt | read at most once a day per shop, only on a day it is asked |
+| All US requests in a clock hour | 250 at most; the pauses allow about 182 |
+| All US requests in a Tbilisi day (robots.txt and checks too) | 6,000 at most; the pauses allow about 4,374 |
+| Check of new hosts | at most 3 requests a host, once; only what reading and the monthly refresh leave of the day, at most 3,000 a day; from 20:00 also what is still unused |
+| Monthly refresh of a kept shop | robots.txt and `/meta.json`, a month after its last check (about 2 requests a shop a month) |
+| DNS look-ups ("Keep only Shopify addresses") | 20 a second, at most 40 in one step of the lane; no request to a host that is not on Shopify's addresses |
+| After a 429 or 430 | that shop is stopped for good; the lane waits 10 minutes or the Retry-After, whichever is longer |
+| 3 answers 429 or 430 from different shops within an hour | no US request until the next Tbilisi day |
+| 3 such days in a row | "Read US shops" switches itself off |
+| Never read | any host with a label `amazon`, `amzn`, `walmart`, `target`, `ebay` or `bestbuy` (`targetsports.com` is allowed, `bestbuy.ca` is not) |
+
+What this means: at most about 4,374 requests a day to all of Shopify from this PC, on average one every 15 to 23 seconds, and each shop gets robots.txt and a few pages once a week. With 8,000 shops of about 3 pages that would be about 4,570 a day, more than the gate allows: the round would grow past 7 days, the screens say the real round, and the check of new hosts would get nothing until the list is smaller (estimate). Download: the build sample read 7.1 MB after unpacking for 5 pages, about 1.4 MB a page; at the most the gate allows that is up to about 6 GB a day unpacked (estimate; less on the wire, not measured).
+
+## What was checked in 0.14
+
+| Check | Result |
+|---|---|
+| All .NET tests of the working folder, 2026-12-12, while these documents were written | **4,217 of 4,218 passed** in one run: valuation 1,031 of 1,031, collectors 1,889 of 1,889, API 1,297 of 1,298. The one failure was `ChanceAlertTests.Switching_on_tells_nothing_that_was_there_before`: the test database dropped the connection while signing in ("An existing connection was forcibly closed"), with about 2 GB of memory free. Run again alone, its class passed 9 of 9. No test of 0.14 failed |
+| Web, same day | `npm test` 6,107 of 6,107 in 29 files; `npm run lint` (oxlint, warnings denied) without findings; `npx tsc -b` without errors |
+| Web build | `npx vite build` into a temporary folder: the first-load `index-*.js` is 811.62 kB, 243.77 kB with gzip |
+| Kept apart | `UsShopTests`: reading 1,000 US items changes none of `shops`, `shop_items`, `shop_prices`, `shop_products`, `finds`, `shop_lists`, `item_disappearances`, `list_rounds`, `price_changes`, `shop_stock`; a US row never gets a `shops` row; `SiteClient` refuses a `shopify-us` source; `SourceDays`, `HealthDashboard` and the troubles of the USA leave US shops out (`DataHealthTests`, `DashboardHealthTests`) |
+| Reading rules | `UsShopTests`: every US request carries exactly the name above and `Accept-Language: en`, no cookie, referer or `sec-*` header, while a Georgian request keeps `PersonalPriceReader/1.0`; the never-read list at row and at the door; robots.txt for `GeDealTracker`; 401, 403, 429, 430, a challenge, a redirect to `/password` or a login, a password form where JSON was asked, each never asked again; the lane's wait (10 min or Retry-After), the pause after 3 shops in an hour, the switch-off after 3 days; the day and hour limits with robots.txt counted; one request at a time; paging over days; grams, old price, "from"; condition words; the 90-day delete; picking the next shop with 8,000 made-up shops under 200 ms (median) |
+| The list | `UsListTests`: only hosts are stored from a file with e-mails and phones (no `@` anywhere); the offline filter; Shopify's addresses by DNS (fake resolver); the check states from saved answers (Ok, Not in the USA, Not in dollars, Too small, Not Shopify, robots.txt forbids it, Refused with no further request); city and province never stored; the type of a shop; places of a full type; the check within its share and the hour; the monthly refresh |
+| Screens and pairs | `UsShowTests` and `UsShowApiTests`: grams to "from the shop", none to "estimate"; LEGO number, maker code and model only as proposals, never Careful; an answer on one item does not pair another of the same number; light kits and display cases never proposed; used and refurbished items never proposed; search by words never pairs; From the USA takes the cheapest landed of the shops said the same. `UsShopApiTests`: the endpoints, the 409 on Read again of a refused shop, the import |
+| Migrations | `ShopMigrationTests`: `Version014UsShops` and `Version014UsList` add only what they name, old tables keep their content, `pg_trgm` exists after them, and the way down removes only the US rows |
+| Real US shops (build samples, 11 Dec 2026) | Through `UsDoor` with the name `GeDealTracker/0.14`, into test databases `ge_deals_test_*`, never `ge_deals`. First: the 5 shops of the research, robots.txt and one page each, **10 requests, all HTTP 200, no 429 or 430**. Second (21:42 to 21:56): 13 new hosts, **37 requests**: 10 kept (kith.com, cncpts.com, bdgastore.com, extrabutterny.com, undefeated.com, www.lapstoneandhammer.com, www.shoepalace.com, www.allbirds.com, colourpop.com, kyliecosmetics.com), **2 answered 429** after about 18 requests in 2 minutes (sneakerpolitics.com, www.shopmoment.com) and are refused for good, 1 gave no usable answer. In all 18 shops and 47 requests, under the 60 allowed. Results in `%USERPROFILE%\ge-deal-tools\ui014\uslist\sample\` |
+| The screens | Every new view in the web mock, light and dark, at 1280 and 390 px, by keyboard; screenshots under `%USERPROFILE%\ge-deal-tools\ui014\` |
+
+## Not proven in 0.14
+
+- **0.14 never ran on `ge_deals`**, and no copy with real data was started in this work. Its screens were seen with made-up data only.
+- **Shopify may say no to most of it.** Two build samples (18 shops) prove little: 2 of 13 new shops answered 429 after a short burst at one request per 6 s, before the gap became 15 s. With 3 such answers in an hour the US lane pauses until the next day, so a real day may bring far fewer requests than the limits allow. How many of 8,000 can be read is unknown until it runs.
+- **No list of 8,000 shops exists.** The app starts with 5 and needs files from the owner ([where a list can come from](#where-a-list-of-us-shops-can-come-from)). Most US Shopify shops sell fashion, beauty and home; phones, laptops, consoles, tools and cameras will stay thin (estimate).
+- **Speed and disk at size were not measured.** The plan's estimates: about 3 million US items, `us_items` 2.5 to 3 GB with indexes, `us_prices` 0.5 to 1 GB in a year, daily dumps of 150 to 300 MB instead of 47 MB; the trigram index build and the first full round were not tried with the about 2 GB of free memory.
+- **`pg_trgm` on `ge_deals`**: the migration creates the extension (it ships with this PostgreSQL); it was created only on test databases. If the database user may not create it, the migration fails and `start.ps1` stops after its dump (unverified).
+- **Whether page 2 always works** is not sure for every shop; a shop that repeats page 1 is read only for its first 250 products and says so.
+- **Pairs rest on your answers.** No barcode: nothing is paired until you say Same. The 0.14 history of US prices starts on the day reading starts, so no screen can say whether a US price is low for the USA.
+- **Prices are asking prices without US tax or shipping**; landed prices often carry 2 or 3 estimates. Currency and country are checked by `/meta.json` once and again a month later.
+- **The six new tasks** were not counted again in this step; the 23 tasks of 0.12 to 0.13 were not run again.
+- **The download a day** is an estimate from 5 pages.
+
+## Where a list of US shops can come from
+
+The app makes no list by itself. Three ways, for the owner to choose ([PLAN_0.14.md, section 6.1](PLAN_0.14.md#61-where-the-candidates-come-from)):
+
+1. **HTTP Archive and CrUX in BigQuery**, in your own Google Cloud account: Shopify home pages ranked by their US popularity; export the host column as a `.csv`. A draft query is in [PLAN_0.14.md, section 17](PLAN_0.14.md#17-what-was-built-differently-uslist-2026-12-11): **not run, table and column names unverified**; check it against the current docs and the cost before you run it.
+2. **A list of popular domains** (Tranco or the Majestic Million) given with **Keep only Shopify addresses**: the app looks each host up in the DNS (about 20 a second) and asks only hosts on Shopify's addresses. Global, not US, ranks; misses shops behind other networks.
+3. **Any list of shop addresses** you have. Only the host names are kept.
+
+## Upgrade to 0.14
+
+**Not done.** `<user>` and the password, which the programs ask for, are in `.secrets\appsettings.Local.json`. **These steps were not run as a whole.**
+
+**1. Stop the app, keep the database running**
+```powershell
+cd "$env:USERPROFILE\OneDrive\Desktop\Personal\ge-deal-tracker"
+powershell -ExecutionPolicy Bypass -File scripts\stop.ps1 -KeepDatabase
+```
+
+**2. The copy of 0.13**, before `start.ps1`, because it builds over `src\GeDeals.Api\bin` and `web\dist`, which now hold the program of 0.13.
+```powershell
+$old = "$env:USERPROFILE\ge-deal-tools\backups\program-0.13"
+$pg  = "$env:USERPROFILE\ge-deal-tools\postgres\pgsql\bin"
+New-Item -ItemType Directory "$old\.secrets", "$old\src\GeDeals.Api", "$old\web" -Force
+Copy-Item GeDeals.sln $old
+Copy-Item .secrets\appsettings.Local.json "$old\.secrets" -Force
+Copy-Item src\GeDeals.Api\bin "$old\src\GeDeals.Api" -Recurse -Force
+Copy-Item web\dist "$old\web" -Recurse -Force
+& "$pg\pg_dump.exe" -Fc -h 127.0.0.1 -p 5433 -U <user> -f "$old\ge_deals.dump" ge_deals
+& "$pg\pg_restore.exe" --list "$old\ge_deals.dump" | Select-Object -First 12
+dir $old, "$old\src\GeDeals.Api\bin\Release\net10.0\GeDeals.Api.dll", "$old\web\dist\index.html", "$old\ge_deals.dump"
+```
+Go on only when the list of the dump is shown, the files are there, and `GeDeals.Api.dll` is of 2026-12-11 (17:14). The daily dump was 47 MB on 12 Dec, so it takes some minutes. The copy has the password of the database, so do not share this folder. Receipts and the Telegram token live outside the program and need no copy.
+
+**3. Start 0.14**: `powershell -ExecutionPolicy Bypass -File scripts\start.ps1`. It builds the web app and the backend. Before the app changes the tables it saves `backups\daily\before-update-<time>.dump`; if that fails, it changes nothing and does not start. Then the two migrations of 0.14 (the extension `pg_trgm` and four empty tables), and at start the 5 shops of the research are added to `us_shops` with their `sources` rows (market US). Georgian reading goes on where it stopped. **Nothing is asked of any US shop**: the USA is off, and "Read US shops" is off.
+
+**4. The extension** did not change (1.3). Nothing to do.
+
+**5. Look at**
+- the newest `logs\app-*.log`: no error after "The database is saved before it is updated".
+- Home, a search, a product page, My list, Dashboards: as in 0.13.
+- Settings, Markets: the new part **US shops**, off, with "Switch the USA on first." while the USA is off; the limits in numbers and the name.
+- Dashboards, More, Data health, market USA: the block **US shops** with 5 shops and "Requests today 0 of 6,000 allowed"; the eBay and Best Buy part below it as before.
+
+**6. Only when you want US shop prices** (your decision): Settings, Markets, switch the USA on; then US shops, **Read US shops**, read the dialog, **Switch US shops on**. In the first hours watch Data health, USA: the requests of the hour, and any "Refused us" or "Paused until …". Then **Add hosts** with a file. To stop at any time: switch "Read US shops" off.
+
+**If `start.ps1` stops while it builds**, the database is not changed. As long as `backups\daily` has no new `before-update-*.dump`, start the copy of 0.13 on `ge_deals` itself (below, without `createdb`, `pg_restore` and the change of the name).
+
+## Way back to 0.13
+
+The program of 0.13 never runs on the upgraded database. Its copy goes into a **new** database, and `ge_deals` stays as it is. What was read, bought, sold or typed after the upgrade is not in the copy; US shop prices are not either (0.13 has no place for them). The program finds its files from its own folder (the `GeDeals.sln` there), so it serves `program-0.13\web\dist`. **Not tried.**
+
+```powershell
+cd "$env:USERPROFILE\OneDrive\Desktop\Personal\ge-deal-tracker"
+powershell -ExecutionPolicy Bypass -File scripts\stop.ps1 -KeepDatabase
+$old = "$env:USERPROFILE\ge-deal-tools\backups\program-0.13"
+$pg  = "$env:USERPROFILE\ge-deal-tools\postgres\pgsql\bin"
+& "$pg\createdb.exe" -h 127.0.0.1 -p 5433 -U <user> ge_deals_013
+& "$pg\pg_restore.exe" --no-owner -h 127.0.0.1 -p 5433 -U <user> -d ge_deals_013 "$old\ge_deals.dump"
+notepad "$old\.secrets\appsettings.Local.json"      # change the name of the database from ge_deals to ge_deals_013, save
+$env:DOTNET_ROOT = "$env:USERPROFILE\ge-deal-tools\dotnet"
+& "$env:DOTNET_ROOT\dotnet.exe" "$old\src\GeDeals.Api\bin\Release\net10.0\GeDeals.Api.dll"
+```
+It runs while the window is open, on port 5080, with reading on; Ctrl+C stops it. `$old\ge_deals.dump` is the dump of step 2; `backups\daily\before-update-<time>.dump` of the upgrade holds the same. The copy of 0.13 keeps its receipts and Telegram as before (they are outside the database). The code of 0.13 is also in commit a2b9cbc.
 
 ## What changed in 0.13
 
@@ -93,7 +247,7 @@ Only the real app on port 5080 can do this; a copy answers "Only in the real app
 
 ## Upgrade to 0.13
 
-**Not done.** `<user>` and the password, which the programs ask for, are in `.secrets\appsettings.Local.json`. **These steps were not run as a whole.**
+**Done on 2026-12-11 at 17:14** (`backups\daily\before-update-2026-12-11-171449.dump`; `backups\program-0.12\ge_deals.dump` of 17:13). The text below is as written before. `<user>` and the password, which the programs ask for, are in `.secrets\appsettings.Local.json`. **These steps were not run as a whole.**
 
 **1. Stop the app, keep the database running**
 ```powershell
@@ -932,15 +1086,23 @@ To keep second-hand data that came after the upgrade, the migration can be taken
 
 ## Next steps
 
+**After 0.14:**
+
+- Read [your decision and its risk](#your-decision-on-us-shopify-shops-and-its-risk) and the open points of [PLAN_0.14.md, 14.1](PLAN_0.14.md#141-decisions-for-the-owner) (where the hosts come from, the limits, the download a day, the types of shop, pairs only by your answers, the history of US prices, 430 and password for Georgia), then [upgrade to 0.14](#upgrade-to-014).
+- Only if you want it: switch the USA and "Read US shops" on, and in the first hours watch Data health, USA, for "Refused us" and "Paused until …". Then give a file of shop addresses ([where a list can come from](#where-a-list-of-us-shops-can-come-from)).
+- Answer the proposals of US shops in Same in the USA?; nothing reaches From the USA before that.
+- After some days of reading: time the product part, search, From the USA and Data health on the real size; look at the daily dump size.
+- Commit 0.14 when the owner asks.
+
 **After 0.13** (the older points follow):
 
-- Decide the open points of [PLAN_0.13.md, 17.1](PLAN_0.13.md#171-decisions-for-the-owner) and look at the screens of 0.13 in the mock, then [upgrade to 0.13](#upgrade-to-013).
+- Done: the upgrade to 0.13 (2026-12-11 17:14).
 - After the upgrade: Data health for the eight sites of the reading fixes; on Monday 14 December the first week of Prices by kind.
 - If you want messages: [make the Telegram bot](#make-the-telegram-bot-and-add-the-token).
 - Enter your purchases and sales in My purchases, and other costs in Books, so that Books, Help me sell and How ideas did have real numbers.
 - In January: the first verdicts of Disappeared (about 9 January), and its speed on a longer history; the 30-day looks of How ideas did. Check the thresholds of `GONE` on real numbers.
 - Before 2028 ends: the holidays of 2029 from matsne into `import-rules.json`. Once a year: read the rules of [research/georgia-seller-rules.md](research/georgia-seller-rules.md) again (the books say "check it again" after 12 months).
-- Commit 0.13 when the owner asks.
+- Done: 0.13 is committed (a2b9cbc).
 
 **Older points:**
 

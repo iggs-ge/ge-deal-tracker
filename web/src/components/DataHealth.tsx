@@ -9,7 +9,7 @@ import { isToDecide, needsFix } from '../lib/health'
 import { currentUntil, hostOf } from '../lib/shops'
 import { Pager, Table } from './domain'
 import { SelectField } from './forms'
-import { keyNote } from './Abroad'
+import { keyNote, useUsShopsRead } from './Abroad'
 import { NoRobotsAnswers, RulesAnswers } from './ShopSites'
 import { useToast } from './toast'
 import { ActionError, Button, Card, ConfirmDialog, ExternalLink, linkClass, Loaded, Notice, Section } from './ui'
@@ -110,9 +110,10 @@ export function MarketLine({ market }: { market: MarketHealthDto }) {
     : t('marketHealth.noneReading', { market: market.name, all: market.sources.length })
   const calls = market.sources.filter((x) => x.reads || x.callsToday > 0)
   const paired = market.sources.filter((x) => x.paired !== null && (x.reads || x.paired > 0))
+  const shops = useUsShopsRead(market.code)
   return (
     <div className="space-y-1 border-t border-line pt-2 text-body">
-      <p>{[first, ...waiting.map((x) => t(waitOf(x), { name: x.name }))].join('; ')}.</p>
+      <p>{[first, ...waiting.map((x) => t(waitOf(x), { name: x.name })), ...(shops ? [shops] : [])].join('; ')}.</p>
       <p>
         {t('marketHealth.offers', { held: f.num(market.held), n: market.held, shown: f.num(market.shown) })}
         {market.deletedToday > 0 && ` ${t('marketHealth.deleted', { count: f.num(market.deletedToday) })}`}

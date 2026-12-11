@@ -17,7 +17,8 @@ public class ShopMigrationTests(TestDatabase database) : IClassFixture<TestDatab
         AllShops = "20261204204734_AllShops", Version09 = "20261205234402_Version09", Version09Brief = "20261206030254_Brief", Version010Sites = "20261206115645_Version010Sites", Version010Right = "20261206183000_Version010Right",
         Version010Now = "20261206214401_Version010Now", Version010Health = "20261207002153_Version010Health", Version010Same = "20261207021700_Version010Same",
         Version011Markets = "20261207095106_Version011Markets", Version011Offers = "20261207181056_Version011Offers", Version011Pairs = "20261207201825_Version011Pairs",
-        Version011Barcode = "20261208080231_Version011Barcode", Version012Changes = "20261209022229_Version012Changes", Version013Fresh = "20261210080704_Version013Fresh", Version013Gone = "20261210092427_Version013Gone", Version013Marks = "20261210125705_Version013Marks", Version013MarkSeen = "20261210154539_Version013MarkSeen";
+        Version011Barcode = "20261208080231_Version011Barcode", Version012Changes = "20261209022229_Version012Changes", Version013Fresh = "20261210080704_Version013Fresh", Version013Gone = "20261210092427_Version013Gone", Version013Marks = "20261210125705_Version013Marks", Version013MarkSeen = "20261210154539_Version013MarkSeen",
+        Version013Money = "20261210193029_Version013Money", Version014UsShops = "20261211153848_Version014UsShops";
 
     [Fact]
     public async Task Every_old_row_is_the_same_after_the_upgrade_and_after_the_way_back()
@@ -516,7 +517,8 @@ public class ShopMigrationTests(TestDatabase database) : IClassFixture<TestDatab
     private async Task<List<string>> IndexesAsync()
     {
         await using var db = database.NewContext();
-        return await db.Database.SqlQueryRaw<string>("""select tablename || '.' || indexname as "Value" from pg_indexes where schemaname = 'public' order by 1""").ToListAsync();
+        // The tables of US shops (0.14) are left out: older tests compare what was there before them.
+        return await db.Database.SqlQueryRaw<string>("""select tablename || '.' || indexname as "Value" from pg_indexes where schemaname = 'public' and tablename not like 'us\_%' order by 1""").ToListAsync();
     }
 
     /// <summary>
@@ -711,6 +713,80 @@ public class ShopMigrationTests(TestDatabase database) : IClassFixture<TestDatab
         }
         await MigrateAsync(Version013MarkSeen);
         Assert.Equal(old, await HashesAsync(null));
+        await MigrateAsync(null);
+    }
+
+    /// <summary>
+    /// US shops (docs/PLAN_0.14.md, section 5.6, test 3): four new tables, one column of settings and the trigram extension; no old value changes. The way back
+    /// takes away the US sources and what is theirs, and nothing of a Georgian shop.
+    /// </summary>
+    [Fact]
+    public async Task US_shops_add_four_tables_and_one_column_and_the_way_back_leaves_Georgia_as_it_was()
+    {
+        await MigrateAsync(Before);
+        await MigrateAsync(Version013Money);
+        await using (var db = database.NewContext())
+            await db.Database.ExecuteSqlRawAsync("insert into idea_marks (day, kind, price, reference, written_at) values ('2026-12-12', 'usa', 100, 150, now())");
+        var old = await HashesAsync(null);
+        var indexes = await IndexesAsync();
+        Assert.DoesNotContain("us_shops", old.Keys);
+        Assert.True(old["sources"].Rows > 10);
+
+        await MigrateAsync(null);
+        await using (var db = database.NewContext())
+        {
+            Assert.Equal(1, await db.Database.SqlQueryRaw<int>("select count(*)::int as \"Value\" from pg_extension where extname = 'pg_trgm'").SingleAsync());
+            Assert.Equal("{}", await db.Database.SqlQueryRaw<string>("select us_lane::text as \"Value\" from settings").SingleAsync());
+            // A US shop as the seeder makes it: a row of sources (left out of the hashes) and its row of us_shops.
+            const string source = "fangamer.com";
+            await DatabaseSeeder.SaveRowsAsync(db, [UsShops.RowOf("www.fangamer.com", "Fangamer")], default);
+            db.UsShops.Add(new UsShop { Host = "www.fangamer.com", State = UsShopState.Ok, SourceCode = source, AddedAt = DateTimeOffset.UtcNow });
+            await db.SaveChangesAsync();
+            var item = new UsItem { SourceCode = source, ExternalId = "1", Url = "https://example.com/products/a", Title = "LEGO 75367", KindCode = "other", PriceUsd = 5, SeenOn = new(2026, 12, 11) };
+            db.UsItems.Add(item);
+            db.CollectionRuns.Add(new CollectionRun { Kind = RunKind.Shop, SourceCode = source, StartedAt = DateTimeOffset.UtcNow, Status = RunStatus.Ok });
+            await db.SaveChangesAsync();
+            db.UsPrices.Add(new UsPrice { UsItemId = item.Id, PriceUsd = 5, FirstDay = new(2026, 12, 11), LastDay = new(2026, 12, 11) });
+            await db.SaveChangesAsync();
+        }
+        var after = await HashesAsync(old);
+        Assert.Equal(old.Where(t => t.Key is not ("sources" or "collection_runs")), after.Where(t => t.Key is not ("sources" or "collection_runs")));
+        Assert.Equal(indexes, await IndexesAsync());
+        await using (var db = database.NewContext())
+            Assert.Equal(16, await db.Database.SqlQueryRaw<int>("""select count(*)::int as "Value" from pg_indexes where schemaname = 'public' and tablename like 'us\_%'""").SingleAsync() - 1); // the index of the check order is Version014UsList's
+
+        await MigrateAsync(Version013Money);
+        Assert.Equal(old, await HashesAsync(null));
+        await MigrateAsync(null);
+    }
+
+    /// <summary>The list of US shops (docs/PLAN_0.14.md, section 8): three columns with their defaults and one index; no old value changes, and the way back is clean.</summary>
+    [Fact]
+    public async Task The_US_list_adds_three_columns_and_one_index_and_changes_no_old_value()
+    {
+        await MigrateAsync(Before);
+        await MigrateAsync(Version014UsShops);
+        await using (var db = database.NewContext())
+            await db.Database.ExecuteSqlRawAsync("""
+                insert into us_shops (host, state, sells_used, off_by_owner, added_at, next_page, only_first_page, rank, from_list) values ('a-shop.com', 'Waiting', false, false, now(), 1, false, 7, 'hosts.csv');
+                insert into us_hours (hour, requests, bytes) values ('2026-12-11 10:00+00', 12, 3400);
+                """);
+        var old = await HashesAsync(null);
+
+        await MigrateAsync(null);
+        Assert.Equal(old, await HashesAsync(old));
+        await using (var db = database.NewContext())
+        {
+            var shop = await db.UsShops.AsNoTracking().SingleAsync(s => s.Host == "a-shop.com");
+            Assert.Equal((false, 0, 7), (shop.DnsCheck, shop.CheckTries, shop.Rank!.Value));
+            Assert.Equal(0, (await db.UsHours.AsNoTracking().SingleAsync()).Checks);
+            Assert.Equal(1, await db.Database.SqlQueryRaw<int>("""select count(*)::int as "Value" from pg_indexes where indexname = 'ix_us_shops_state_rank'""").SingleAsync());
+        }
+
+        await MigrateAsync(Version014UsShops);
+        Assert.Equal(old, await HashesAsync(null));
+        await using (var db = database.NewContext())
+            await db.Database.ExecuteSqlRawAsync("truncate us_shops, us_hours restart identity cascade");
         await MigrateAsync(null);
     }
 

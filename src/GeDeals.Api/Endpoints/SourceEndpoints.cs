@@ -33,7 +33,8 @@ internal static class SourceEndpoints
         {
             if (market is not null && AbroadCatalog.Market(market) is null)
                 return Results.ValidationProblem(new Dictionary<string, string[]> { ["market"] = ["This market does not exist."] });
-            var result = await ToDtosAsync(db, await db.Sources.AsNoTracking().Where(s => market == null || s.Market == market).OrderBy(s => s.Code).ToListAsync(ct), shops, keys, clock, ct);
+            // US shops have their own paged table (/api/us-shops): thousands of rows would swamp this list.
+            var result = await ToDtosAsync(db, await db.Sources.AsNoTracking().Where(s => (market == null || s.Market == market) && s.Reader != UsShops.Reader).OrderBy(s => s.Code).ToListAsync(ct), shops, keys, clock, ct);
             // In the order of the categories, then the bank and the facts, then the shops, then the sources abroad.
             var order = CategoryCatalog.All.SelectMany(c => c.SourceCodes).Distinct().Concat([SourceCodes.Nbg, SourceCodes.Geostat, SourceCodes.Nhtsa]).Concat(SourceCodes.Shops)
                 .Concat(ShopSites.All.Select(r => r.SourceCode)).Concat(AbroadCatalog.Sources.Select(s => s.Code)).ToList();
@@ -266,7 +267,7 @@ internal static class SourceEndpoints
     /// </summary>
     internal static async Task<List<(string Code, SiteTrouble Trouble, DateOnly? Since, bool Moved)>> TroublesAsync(AppDbContext db, string market, DateOnly today, CancellationToken ct)
     {
-        var sources = await db.Sources.AsNoTracking().Where(s => s.Market == market).ToListAsync(ct);
+        var sources = await db.Sources.AsNoTracking().Where(s => s.Market == market && s.Reader != UsShops.Reader).ToListAsync(ct);
         var codes = sources.ConvertAll(s => s.Code);
         var lists = (await db.ShopLists.AsNoTracking().Where(l => codes.Contains(l.SourceCode) && l.MovedTo != null && l.ClosedOn == null).ToListAsync(ct)).ToLookup(l => l.SourceCode);
         var result = new List<(string, SiteTrouble, DateOnly?, bool)>();

@@ -46,8 +46,10 @@ public class ShopSeedTests(TestDatabase database) : IClassFixture<TestDatabase>
         await SeedAsync(h);
         await using (var db = h.Db())
         {
-            var sources = await db.Sources.Where(s => s.Reader != null).ToListAsync();
+            var sources = await db.Sources.Where(s => s.Reader != null && s.Market == MarketCodes.Georgia).ToListAsync();
             Assert.Equal((252, 217), (sources.Count, sources.Count(s => s.Enabled)));
+            // The US shops of the research (docs/PLAN_0.14.md, section 5): sources of their own market, never a shop.
+            Assert.Equal(5, await db.Sources.CountAsync(s => s.Reader == UsShops.Reader && s.Market == MarketCodes.Usa && !db.Shops.Any(x => x.OwnSourceCode == s.Code)));
             Assert.All(sources, s => Assert.Equal(1, db.Shops.Count(x => x.OwnSourceCode == s.Code)));
             Assert.Equal(["kontakt-home", "zoommer"], sources.Select(s => db.Shops.Single(x => x.OwnSourceCode == s.Code).Code).Where(c => !c.Contains('.')).Order()); // known before, without a site
             var kubiki = sources.Single(s => s.Code == "kubiki.ge");

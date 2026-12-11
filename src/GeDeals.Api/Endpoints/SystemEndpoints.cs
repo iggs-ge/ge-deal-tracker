@@ -61,7 +61,8 @@ internal static class SystemEndpoints
         var before = await db.AppSettingsAsync(ct);
         // What goes to the phone is changed only through /api/telegram (docs/PLAN_0.13.md, section 7.3).
         // The status of the books only through /api/books/status (section 8.5).
-        input = input with { Phone = before.Phone, Books = before.Books };
+        // US shops only through /api/settings/us-shops (docs/PLAN_0.14.md, section 9).
+        input = input with { Phone = before.Phone, Books = before.Books, UsShops = before.UsShops };
         // A drive from the list, or the one that was chosen before, also while it is not connected.
         check.Check(input.BackupCopyFolder is null || input.BackupCopyFolder == before.BackupCopyFolder || disks.Drives(backup.Folder).Any(d => d.Root == input.BackupCopyFolder),
             "backupCopyFolder", "Choose a drive from the list.");

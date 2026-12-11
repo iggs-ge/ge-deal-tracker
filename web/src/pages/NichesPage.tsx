@@ -4,7 +4,6 @@ import { useImportIdeas, useNiche, useNiches } from '../api/hooks'
 import type { NicheDto, NichesDto } from '../api/types'
 import { ChoicesCard, useSaveChoices } from '../components/Choices'
 import { Coverage } from '../components/Coverage'
-import { lari } from '../components/Landed'
 import { isFor, NicheCard, nicheFindPath, useSignWords, type SignChoices } from '../components/Niches'
 import { ResellFrame } from '../components/Resell'
 import { ActionError, BackLink, Button, ButtonLink, EmptyState, linkClass, Loaded, Notice, Page, Section } from '../components/ui'
@@ -181,7 +180,7 @@ function UsaOffers({ nicheKey }: { nicheKey: string }) {
           <ul className="space-y-0.5 text-muted">
             {data.ideas.slice(0, 5).map(({ offer, landed, limit }) => (
               <li key={limit.productId}>
-                {t('niche.usaLine', { source: offer.sourceName, title: offer.title, gel: lari(landed.totalGel ?? 0), when: f.relative(offer.seenAt), until: f.dateTime(offer.shownUntil) })}
+                {t(offer.shop ? 'niche.usShopLine' : 'niche.usaLine', { source: offer.sourceName, title: offer.title, gel: f.aboutGel(landed.totalGel ?? 0), when: f.relative(offer.seenAt), until: f.dateTime(offer.shownUntil) })}
               </li>
             ))}
           </ul>

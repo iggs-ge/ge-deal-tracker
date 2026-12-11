@@ -155,6 +155,9 @@ public sealed record AppSettings
     /// <summary>The books (docs/PLAN_0.13.md, section 8). Changed only through /api/books/status. Old JSON reads as "I don't know".</summary>
     public BooksSettings Books { get; init; } = new();
 
+    /// <summary>US Shopify shops (docs/PLAN_0.14.md, section 6.5). Changed only through /api/settings/us-shops. Old JSON reads as off.</summary>
+    public UsShopSettings UsShops { get; init; } = new();
+
     /// <summary>By value, also of the list and the dictionary: two settings with the same markets are the same settings.</summary>
     public bool Equals(AppSettings? other) => other is not null && Text(this) == Text(other);
 
@@ -165,6 +168,7 @@ public sealed record AppSettings
         {
             Approvals = new SortedDictionary<string, SourceApproval>(settings.Approvals.ToDictionary(), StringComparer.Ordinal),
             Import = settings.Import with { Weights = new SortedDictionary<string, ParcelSize>(settings.Import.Weights.ToDictionary(), StringComparer.Ordinal) },
+            UsShops = settings.UsShops with { Groups = new SortedDictionary<string, UsGroupSetting>(settings.UsShops.Groups.ToDictionary(), StringComparer.Ordinal) },
         }, Config.JsonDefaults.Storage);
 }
 
@@ -180,6 +184,41 @@ public sealed record PhoneSettings
     public int PerDay { get; init; } = 20;
     public DateTimeOffset? OnSince { get; init; }
 }
+
+/// <summary>What the owner chose for US shops (docs/PLAN_0.14.md, section 6.5).</summary>
+/// <param name="On">"Read US shops": off at first. It needs the USA switched on too.</param>
+/// <param name="Groups">Per group code of us-shops.json: switched off, or another "most shops". A group without a line has its defaults.</param>
+/// <param name="LeftOutKinds">Kind codes whose items are not stored.</param>
+/// <param name="OnSince">When the owner last switched it on, after the dialog that says what it means.</param>
+public sealed record UsShopSettings
+{
+    public bool On { get; init; }
+    public IReadOnlyDictionary<string, UsGroupSetting> Groups { get; init; } = new Dictionary<string, UsGroupSetting>();
+    public IReadOnlyList<string> LeftOutKinds { get; init; } = [];
+    public DateTimeOffset? OnSince { get; init; }
+}
+
+/// <param name="Most">One of 0, 100, 300, 500, 1000, 2000.</param>
+public sealed record UsGroupSetting(bool On, int Most);
+
+/// <summary>
+/// The state of the one US lane (docs/PLAN_0.14.md, section 5.4.3), kept in a column of its own so that saving the settings cannot lose it.
+/// </summary>
+/// <param name="WaitUntil">After a 429 or 430: no US request before this.</param>
+/// <param name="Hits">The 429 and 430 answers of the last hour: when, and which host.</param>
+/// <param name="PausedUntil">Three of them in an hour from different shops: no US request until the next Tbilisi day.</param>
+/// <param name="PausedOn">The Tbilisi days on which the lane was paused, the last few.</param>
+/// <param name="StoppedOn">Three paused days in a row switched "Read US shops" off on this day.</param>
+public sealed record UsLaneState
+{
+    public DateTimeOffset? WaitUntil { get; init; }
+    public IReadOnlyList<UsLaneHit> Hits { get; init; } = [];
+    public DateTimeOffset? PausedUntil { get; init; }
+    public IReadOnlyList<DateOnly> PausedOn { get; init; } = [];
+    public DateOnly? StoppedOn { get; init; }
+}
+
+public sealed record UsLaneHit(DateTimeOffset At, string Host);
 
 /// <summary>What the owner says he is for the tax office. It changes only which limit notes the books show; it is never sent anywhere.</summary>
 public enum SellerStatus { Unknown, NotRegistered, Individual, Micro, Small, Vat }

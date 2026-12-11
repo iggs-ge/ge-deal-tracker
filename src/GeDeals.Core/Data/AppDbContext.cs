@@ -70,6 +70,10 @@ public class AppDbContext(DbContextOptions<AppDbContext> options) : DbContext(op
     public DbSet<IdeaOutcome> IdeaOutcomes => Set<IdeaOutcome>();
     public DbSet<MoneyEntry> MoneyEntries => Set<MoneyEntry>();
     public DbSet<Receipt> Receipts => Set<Receipt>();
+    public DbSet<UsShop> UsShops => Set<UsShop>();
+    public DbSet<UsItem> UsItems => Set<UsItem>();
+    public DbSet<UsPrice> UsPrices => Set<UsPrice>();
+    public DbSet<UsHour> UsHours => Set<UsHour>();
 
     public static void Configure(DbContextOptionsBuilder options, string connectionString) =>
         options.UseNpgsql(connectionString).UseSnakeCaseNamingConvention()
@@ -144,6 +148,7 @@ public class AppDbContext(DbContextOptions<AppDbContext> options) : DbContext(op
             e.Property(x => x.Id).ValueGeneratedNever();
             Json(e.Property(x => x.Data));
             Json(e.Property(x => x.Shops)).HasDefaultValueSql("'{}'");
+            Json(e.Property(x => x.UsLane)).HasDefaultValueSql("'{}'");
             e.Property(x => x.Repaired010).HasColumnName("repaired_010");
         });
 
@@ -561,6 +566,43 @@ public class AppDbContext(DbContextOptions<AppDbContext> options) : DbContext(op
             e.HasKey(x => new { x.ProductId, x.UsKey });
             e.HasIndex(x => x.UsKey);
             e.HasOne<ShopProduct>().WithMany().HasForeignKey(x => x.ProductId).OnDelete(DeleteBehavior.Cascade);
+        });
+        // Version 0.14: US Shopify shops, kept apart from every Georgian table (docs/PLAN_0.14.md, section 8). trigram search of US titles.
+        model.HasPostgresExtension("pg_trgm");
+        model.Entity<UsShop>(e =>
+        {
+            e.ToTable("us_shops");
+            e.HasIndex(x => x.Host).IsUnique();
+            e.HasIndex(x => new { x.State, x.GroupCode });
+            e.HasIndex(x => x.NextCheckOn);
+            e.HasIndex(x => x.SourceCode);
+            // The check takes candidates in the order of the owner's file (docs/PLAN_0.14.md, section 6.3).
+            e.HasIndex(x => new { x.State, x.Rank });
+            e.Property(x => x.NextPage).HasDefaultValue(1);
+            e.Property(x => x.GramsShare).HasPrecision(4, 3);
+        });
+        model.Entity<UsItem>(e =>
+        {
+            e.ToTable("us_items");
+            e.HasIndex(x => new { x.SourceCode, x.ExternalId }).IsUnique();
+            e.HasIndex(x => x.DeviceKey);
+            e.HasIndex(x => x.MakerKey);
+            e.HasIndex(x => x.LegoSet);
+            e.HasIndex(x => new { x.KindCode, x.PriceUsd });
+            e.HasIndex(x => x.SeenOn);
+            e.HasIndex(x => x.Title).HasMethod("gin").HasOperators("gin_trgm_ops");
+            e.HasOne<Source>().WithMany().HasForeignKey(x => x.SourceCode).OnDelete(DeleteBehavior.Cascade);
+        });
+        model.Entity<UsPrice>(e =>
+        {
+            e.ToTable("us_prices");
+            e.HasIndex(x => new { x.UsItemId, x.FirstDay });
+            e.HasOne<UsItem>().WithMany().HasForeignKey(x => x.UsItemId).OnDelete(DeleteBehavior.Cascade);
+        });
+        model.Entity<UsHour>(e =>
+        {
+            e.ToTable("us_hours");
+            e.HasKey(x => x.Hour);
         });
     }
 

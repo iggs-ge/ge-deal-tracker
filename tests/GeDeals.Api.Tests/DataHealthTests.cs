@@ -155,7 +155,7 @@ public class DataHealthTests : IAsyncLifetime
         _app.Clock.Advance(TimeSpan.FromHours(1));
         while (await _app.Runner.RunNextAsync(default)) { }
         await using (var db = _app.Db())
-            Assert.Equal(await db.Sources.CountAsync(), await db.SourceDays.CountAsync(d => d.Day == Today.AddDays(1)));
+            Assert.Equal(await db.Sources.CountAsync(s => s.Reader != UsShops.Reader), await db.SourceDays.CountAsync(d => d.Day == Today.AddDays(1)));
     }
 
     // ---- 4: checked restore ----

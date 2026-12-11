@@ -1,7 +1,7 @@
 import { useState } from 'react'
 import { Link, useLocation } from 'react-router'
 import { api } from '../api/client'
-import { useAbroadSearches, useAction, useImportRules, useMarkets, useSettings } from '../api/hooks'
+import { useAbroadSearches, useAction, useImportRules, useMarkets, useSettings, useUsShopsSummary } from '../api/hooks'
 import type { AbroadSearchDto, AbroadSearchInputDto, AppSettings, ApprovalState, KeyTestDto, MarketDto, SourceDto } from '../api/types'
 import { Switch, SelectField, TextField } from './forms'
 import { useToast } from './toast'
@@ -16,6 +16,14 @@ const APPROVALS: ApprovalState[] = ['notApplied', 'waiting', 'approved']
 const saveSettings = (input: AppSettings) => api.put<AppSettings>('/settings', input)
 
 /** Georgia and the USA switched on and off (docs/PLAN_0.11.md, section 4.5). Turning the USA on the first time says what it needs; Georgia off is confirmed. */
+/** "76 US shops read", for the lines of the USA while US shops are read; null for another market or while they are not. */
+export function useUsShopsRead(market: string) {
+  const { t, f } = useI18n()
+  const summary = useUsShopsSummary().data
+  if (market !== USA || !summary?.marketOn || !summary.on || summary.readNow === 0) return null
+  return t('usShops.usShopsRead', { n: summary.readNow, count: f.num(summary.readNow) })
+}
+
 export function MarketsSection() {
   const { t, f } = useI18n()
   const toast = useToast()
@@ -25,6 +33,7 @@ export function MarketsSection() {
   const [asking, setAsking] = useState<'first' | 'georgiaOff' | null>(null)
   const [forwarder, setForwarder] = useState<string | null>(null)
   const forwarders = useImportRules(asking === 'first').data?.forwarders
+  const usShopsRead = useUsShopsRead(USA)
   if (!markets || !settings) return null
 
   const set = (market: MarketDto, on: boolean) =>
@@ -61,7 +70,7 @@ export function MarketsSection() {
                 {market.name} <span className="text-muted">{market.currency}</span>
               </p>
               <p className="text-sm text-muted">
-                {[market.home && t('markets.home'), t('markets.sources', { on: market.sourcesOn, all: market.sources }), !market.home && t('markets.keys', { n: market.keysSet, count: f.num(market.keysSet) })]
+                {[market.home && t('markets.home'), t('markets.sources', { on: market.sourcesOn, all: market.sources }), !market.home && t('markets.keys', { n: market.keysSet, count: f.num(market.keysSet) }), market.code === USA && usShopsRead]
                   .filter(Boolean)
                   .join(' · ')}
               </p>

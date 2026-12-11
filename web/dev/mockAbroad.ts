@@ -14,6 +14,9 @@ import type {
   AbroadSearchInputDto,
   DashboardUsaDto,
   UsaRowDto,
+  UsShopBlockDto,
+  UsShopFindDto,
+  UsShopPairsDto,
   AbroadSourceHealthDto,
   AbroadSourceDto,
   AppSettings,
@@ -85,7 +88,7 @@ interface State {
 /** The landed price of the import mock: one set of rules for "Cost of a US price" and for offers. */
 type Landed = (input: ImportCostInputDto, use: LandedUse, source?: string) => LandedDto
 
-export function createAbroad(scenario: Scenario, settings: () => AppSettings, landed: Landed) {
+export function createAbroad(scenario: Scenario, settings: () => AppSettings, landed: Landed, usReading: () => { on: boolean; kept: number } = () => ({ on: false, kept: 0 })) {
   const full = scenario === 'full' || scenario === 'running'
   const state: Record<string, State> = {
     [EBAY.code]: { enabled: false, rules: full ? 'read' : null, key: false, workedAt: null, error: null, stoppedAt: null, limit: 400, calls: 0 },
@@ -161,7 +164,7 @@ export function createAbroad(scenario: Scenario, settings: () => AppSettings, la
     return {
       offer: {
         sourceName: x.name, condition: 'new', shippingUsd: null, seenAt, shownUntil: new Date(Date.parse(seenAt) + x.info.shownHours * HOUR).toISOString(), url: `https://example.com/${o.source}/${o.id}`,
-        kind: null, kindName: null, rank: null, attribution: o.source === BEST_BUY.code ? 'Data from Best Buy' : null, ...o,
+        kind: null, kindName: null, rank: null, attribution: o.source === BEST_BUY.code ? 'Data from Best Buy' : null, shop: null, ...o,
       },
       weightKg,
       shown,
@@ -260,6 +263,79 @@ export function createAbroad(scenario: Scenario, settings: () => AppSettings, la
     return { marketOn: usaOn(), lines: lines.slice((page - 1) * 30, page * 30), total: lines.length, page, pageSize: 30 }
   }
 
+  // US shop items (docs/PLAN_0.14.md, section 7): asking prices with their ages, the shop's grams where it gives some. No barcode: LEGO numbers and
+  // models are only proposals until the owner answers; "Same" for the model of the iPhone holds for eBay and the US shops alike.
+  const usItem = (o: { id: number; code: string; name: string; title: string; priceUsd: number; days: number; grams: number | null; kind: string; kindName: string; from?: boolean; oldUsd?: number }): Held => {
+    const seenAt = ago(o.days * 24 * HOUR + 2 * HOUR)
+    return {
+      offer: {
+        id: o.id, source: o.code, sourceName: o.name, title: o.title, condition: 'new', priceUsd: o.priceUsd, shippingUsd: null, seenAt,
+        shownUntil: new Date(Date.parse(seenAt) + 90 * 24 * HOUR).toISOString(), url: `https://${o.code}/products/${o.id}`, kind: o.kind, kindName: o.kindName, searchId: null,
+        rank: null, attribution: null, shop: { priceFrom: o.from ?? false, oldUsd: o.oldUsd ?? null, grams: o.grams, inStock: true, shops: 1, oldestSeenAt: null },
+      },
+      weightKg: o.grams === null ? null : o.grams / 1000,
+      shown: true,
+    }
+  }
+  const LEGO_KIND = { kind: 'construction-sets', kindName: 'Construction sets' }
+  const PHONE_KIND = { kind: 'phones', kindName: 'Mobile phones' }
+  const usItems: Held[] = [
+    usItem({ id: 70001, code: 'brickboxusa.com', name: 'Brick Box USA', title: "LEGO Disney Maleficent's Dragon Form 43240", priceUsd: 49.99, days: 2, grams: 700, ...LEGO_KIND }),
+    usItem({ id: 70002, code: 'toyvault.com', name: 'Toy Vault', title: 'LEGO 43240 Disney Maleficent Dragon Form Building Kit', priceUsd: 52.5, days: 5, grams: null, oldUsd: 59.99, ...LEGO_KIND }),
+    usItem({ id: 70003, code: 'minifigsandmore.com', name: 'Minifigs and More', title: "LEGO Disney 43240 Maleficent's Dragon Form", priceUsd: 47, days: 1, grams: 680, ...LEGO_KIND }),
+    usItem({ id: 70004, code: 'phonedepotusa.com', name: 'Phone Depot USA', title: 'Apple iPhone 15 128GB Black', priceUsd: 599, days: 3, grams: 500, ...PHONE_KIND }),
+    usItem({ id: 70005, code: 'gadgetoutlet.com', name: 'Gadget Outlet', title: 'Apple iPhone 15 (128 GB) - Black', priceUsd: 619, days: 6, grams: null, from: true, ...PHONE_KIND }),
+  ]
+  const IPHONE_MODEL = { reason: 'model' as const, why: 'Same model by the titles: Apple iPhone 15, 128 GB', usKey: 'device:apple|phones|15|memory=128', model: 'Apple iPhone 15, 128 GB', wholeModel: true, notes: [PHONE_NOTE] }
+  const usProposals: Record<number, (typeof proposals)[number]> = {
+    70001: { productId: LEGO_ID, reason: 'legoSet', why: 'Same LEGO set number 43240', usKey: 'brickboxusa.com:70001', model: null, wholeModel: false, notes: [] },
+    70002: { productId: LEGO_ID, reason: 'legoSet', why: 'Same LEGO set number 43240', usKey: 'toyvault.com:70002', model: null, wholeModel: false, notes: [] },
+    70003: { productId: LEGO_ID, reason: 'legoSet', why: 'Same LEGO set number 43240', usKey: 'minifigsandmore.com:70003', model: null, wholeModel: false, notes: [] },
+    70004: { productId: IPHONE_ID, ...IPHONE_MODEL },
+    70005: { productId: IPHONE_ID, ...IPHONE_MODEL },
+  }
+  const usShown = () => (usaOn() ? usItems : [])
+  const usLineOf = (held: Held, productId: number): AbroadLineDto | null => {
+    const proposal = usProposals[held.offer.id]
+    if (!proposal || proposal.productId !== productId) return null
+    const answer = answers.get(`${productId}|${proposal.usKey}`)
+    if (answer === 'same') return { offer: withCost(held), way: 'said', reason: proposal.reason, why: 'You said it is the same', usKey: proposal.usKey, saidAt: ago(HOUR) }
+    return answer ? null : { offer: withCost(held), way: 'proposed', reason: proposal.reason, why: proposal.why, usKey: proposal.usKey, saidAt: null }
+  }
+  const byLanded = (a: AbroadLineDto, b: AbroadLineDto) => (a.offer.landedResellGel ?? Infinity) - (b.offer.landedResellGel ?? Infinity) || a.offer.id - b.offer.id
+  const usBlock = (productId: number): UsShopBlockDto => {
+    const rateDay = scenario === 'empty' ? null : RATE_DAY()
+    const { on: readingOn, kept } = usReading()
+    if (!usaOn()) return { marketOn: false, readingOn, shopsKept: 0, lines: [], total: 0, shops: 0, rateDay, notes: [], georgiaGel: null }
+    const lines = usShown().map((x) => usLineOf(x, productId)).filter((x) => x !== null).toSorted(byLanded)
+    return {
+      marketOn: true, readingOn, shopsKept: kept, lines: lines.slice(0, 5), total: lines.length, shops: new Set(lines.map((x) => x.offer.source)).size, rateDay,
+      notes: lines.length > 0 && georgian[productId]?.kind === 'phones' ? [PHONE_NOTE] : [],
+      georgiaGel: lines.length > 0 && georgian[productId] ? limitOf(productId).price.price : null,
+    }
+  }
+  const usFind = (q: string): UsShopFindDto => {
+    const words = q.toLowerCase().split(/\s+/).filter(Boolean)
+    return { marketOn: usaOn(), lines: usShown().filter((x) => words.every((w) => x.offer.title.toLowerCase().includes(w))).slice(0, 5).map(withCost), rateDay: scenario === 'empty' ? null : RATE_DAY() }
+  }
+  const usPairs = (after: number): UsShopPairsDto => ({
+    marketOn: usaOn(),
+    lines: usShown().filter((x) => x.offer.id > after && usProposals[x.offer.id] && !answers.has(`${usProposals[x.offer.id].productId}|${usProposals[x.offer.id].usKey}`)).map((x) => {
+      const { productId, ...rest } = usProposals[x.offer.id]
+      return { product: georgian[productId], offer: withCost(x), ...rest }
+    }),
+    next: null,
+  })
+  /** Of the US shops said to be the same, the cheapest landed, and of how many shops it is the cheapest. */
+  const usCheapest = (productId: number): { held: Held; line: AbroadLineDto } | null => {
+    const said = usShown().map((x) => ({ held: x, line: usLineOf(x, productId) })).filter((x) => x.line?.way === 'said')
+    if (said.length === 0) return null
+    const first = said.toSorted((a, b) => byLanded(a.line!, b.line!))[0]
+    const oldest = said.map((x) => x.held.offer.seenAt).toSorted()[0]
+    const held = { ...first.held, offer: { ...first.held.offer, shop: { ...first.held.offer.shop!, shops: new Set(said.map((x) => x.held.offer.source)).size, oldestSeenAt: oldest } } }
+    return { held, line: { ...first.line!, offer: withCost(held) } }
+  }
+
   // Ideas from the USA (docs/PLAN_0.11.md, section 8.1): eBay offers that the owner said are the same as a Georgian product, with the landed cost to resell
   // as the buying price and the cheapest Georgian shop as the limit. Best Buy's copy is for display only. "Careful" takes none: no pair is by a shop's code.
   const SMALLEST_RATIO: Record<NicheRisk, number> = { careful: 15, normal: 10, open: 5 }
@@ -281,7 +357,8 @@ export function createAbroad(scenario: Scenario, settings: () => AppSettings, la
   /** Each paired product with the first eBay offer in eBay's order that passes, or why the first one does not. */
   const judged = (risk: NicheRisk) =>
     Object.keys(georgian).map(Number).flatMap((productId): { productId: number; idea: ImportIdeaDto | null; fell: ImportFell | null }[] => {
-      const paired = shownOffers().filter((x) => x.offer.source === EBAY.code).map((x) => ({ held: x, line: lineOf(x, productId) })).filter((x) => x.line?.way === 'said')
+      const usa = usCheapest(productId)
+      const paired = [...shownOffers().filter((x) => x.offer.source === EBAY.code).map((x) => ({ held: x, line: lineOf(x, productId) })).filter((x) => x.line?.way === 'said'), ...(usa ? [usa] : [])]
       if (paired.length === 0) return []
       let fell: ImportFell | null = null
       for (const { held, line } of paired) {
@@ -311,6 +388,8 @@ export function createAbroad(scenario: Scenario, settings: () => AppSettings, la
       return [{ productId, idea: null, fell }]
     })
   const smallest = () => 10
+  /** US shop items the owner said are the same: they are compared too, as the server counts them. */
+  const usSaid = () => usShown().filter((u) => { const p = usProposals[u.offer.id]; return p !== undefined && usLineOf(u, p.productId)?.way === 'said' }).length
   /** "From the USA" of Buy to resell, the most left over first. */
   const usaIdeas = (risk: NicheRisk, money: number | null = null): ImportIdeasDto => {
     const rateDay = scenario === 'empty' ? null : RATE_DAY()
@@ -320,31 +399,36 @@ export function createAbroad(scenario: Scenario, settings: () => AppSettings, la
     const counts = new Map<ImportFell, number>()
     for (const x of all) if (x.fell) counts.set(x.fell, (counts.get(x.fell) ?? 0) + 1)
     const fellOut: ImportFellDto[] = [...counts].map(([code, count]) => ({ code, count })).toSorted((a, b) => b.count - a.count)
-    return { marketOn: true, rateDay, risk, ideas, total: ideas.length, page: 1, pageSize: 20, compared: shownOffers().filter((x) => x.offer.source === EBAY.code).length, paired: all.length, fellOut, costsSet: false }
+    return { marketOn: true, rateDay, risk, ideas, total: ideas.length, page: 1, pageSize: 20, compared: shownOffers().filter((x) => x.offer.source === EBAY.code).length + usSaid(), paired: all.length, fellOut, costsSet: false }
   }
 
   /**
-   * USA vs Georgia (docs/PLAN_0.12.md, section 12): each Georgian product with an eBay offer said to be the same, its first one in eBay's order, no rule
-   * of ideas applied; rows in eBay's order (search, then rank), never by the difference.
+   * USA vs Georgia (docs/PLAN_0.12.md, section 12; docs/PLAN_0.14.md, section 7.5): each Georgian product with an offer of the chosen source, no rule of
+   * ideas applied. US shops: the cheapest landed of those said to be the same, by name; eBay: its first said one, in eBay's order; Best Buy: by its codes.
    */
-  const usaBoard = (use: LandedUse, kind: string | null, page: number): DashboardUsaDto => {
+  const usaBoard = (use: LandedUse, kind: string | null, page: number, source: string): DashboardUsaDto => {
     const rateDay = scenario === 'empty' ? null : RATE_DAY()
     const ebay = { on: state[EBAY.code].enabled && !state[EBAY.code].error, key: keyOf(EBAY) }
+    const firstOf = (productId: number) => {
+      if (source === 'us-shops') return usCheapest(productId)
+      return shownOffers().filter((x) => x.offer.source === source).map((x) => ({ held: x, line: lineOf(x, productId) })).find((x) => x.line?.way === (source === BEST_BUY.code ? 'makerCode' : 'said'))
+    }
     const paired = !usaOn() || rateDay === null ? [] : Object.keys(georgian).map(Number).flatMap((productId) => {
-      const first = shownOffers().filter((x) => x.offer.source === EBAY.code).map((x) => ({ held: x, line: lineOf(x, productId) })).find((x) => x.line?.way === 'said')
+      const first = firstOf(productId)
       return first ? [{ productId, ...first }] : []
     })
     const kinds = [...new Set(paired.map((x) => georgian[x.productId].kind))].map((code) => ({ code, name: paired.map((x) => georgian[x.productId]).find((x) => x.kind === code)!.kindName, count: paired.filter((x) => georgian[x.productId].kind === code).length }))
-    const rows: UsaRowDto[] = paired
-      .filter((x) => kind === null || georgian[x.productId].kind === kind)
-      .toSorted((a, b) => (a.held.offer.searchId ?? 0) - (b.held.offer.searchId ?? 0) || (a.held.offer.rank ?? 0) - (b.held.offer.rank ?? 0) || a.held.offer.id - b.held.offer.id)
+    const chosen = paired.filter((x) => kind === null || georgian[x.productId].kind === kind)
+    const rows: UsaRowDto[] = chosen
+      .toSorted((a, b) => source === 'us-shops' ? limitOf(a.productId).name.localeCompare(limitOf(b.productId).name)
+        : (a.held.offer.searchId ?? 0) - (b.held.offer.searchId ?? 0) || (a.held.offer.rank ?? 0) - (b.held.offer.rank ?? 0) || a.held.offer.id - b.held.offer.id)
       .map(({ productId, held, line }) => {
         const cost = costOf(held, use)
         const limit = limitOf(productId)
         const total = cost.totalGel
         const georgia = limit.price.price
         return {
-          productId, name: limit.name, kind: limit.kind, kindName: limit.kindName, offer: withCost(held), way: 'said', why: line!.why, landed: cost, georgia: limit.price,
+          productId, name: limit.name, kind: limit.kind, kindName: limit.kindName, offer: withCost(held), way: line!.way!, why: line!.why, landed: cost, georgia: limit.price,
           shops: georgian[productId].shopCount, checkFirst: false,
           differenceGel: total === null ? null : Math.round((total - georgia) * 100) / 100,
           differencePct: total === null ? null : Math.round((1000 * (total - georgia)) / georgia) / 10,
@@ -352,6 +436,10 @@ export function createAbroad(scenario: Scenario, settings: () => AppSettings, la
       })
     const count = (fits: (x: UsaRowDto) => boolean) => rows.filter(fits).length
     const priced = (x: UsaRowDto) => x.landed?.totalGel != null && x.georgia !== null
+    const seen = rows.flatMap((x) => [x.offer.seenAt, ...(x.offer.shop?.oldestSeenAt ? [x.offer.shop.oldestSeenAt] : [])]).toSorted()
+    const shops = source === 'us-shops'
+      ? new Set(chosen.flatMap((x) => usShown().filter((u) => usLineOf(u, x.productId)?.way === 'said').map((u) => u.offer.source))).size
+      : new Set(rows.map((x) => x.offer.source)).size
     return {
       marketOn: usaOn(), ebay, rateDay, use, kind, kinds, rows: rows.slice((page - 1) * 10, page * 10), total: rows.length, page, pageSize: 10,
       counts: {
@@ -359,6 +447,7 @@ export function createAbroad(scenario: Scenario, settings: () => AppSettings, la
         same: count((x) => priced(x) && x.differenceGel === 0), noTotal: count((x) => x.landed?.totalGel == null), noGeorgia: count((x) => x.landed?.totalGel != null && x.georgia === null),
       },
       compared: usaOn() && rateDay !== null ? shownOffers().filter((x) => x.offer.source === EBAY.code).length : 0, at: new Date().toISOString(),
+      source, usShops: usReading(), shops, newestAt: seen.at(-1) ?? null, oldestAt: seen[0] ?? null,
     }
   }
 
@@ -444,11 +533,26 @@ export function createAbroad(scenario: Scenario, settings: () => AppSettings, la
       if (method === 'POST') return { status: 202, body: withReads(line) }
     }
     if (resource === 'abroad' && id === 'products' && method === 'GET') return ok(block(Number(action)))
+    if (method === 'GET' && resource === 'products' && action === 'us-shops') return ok(usBlock(Number(id)))
+    if (method === 'GET' && path === '/search/us-shops') {
+      const q = query.get('q') ?? ''
+      if (q.trim() === '') return problem(400, 'Validation', undefined, { q: ['Words, at most 100 characters.'] })
+      return ok(usFind(q))
+    }
+    if (method === 'GET' && path === '/abroad/same/us-shops') return ok(usPairs(Number(query.get('after')) || 0))
+    if (method === 'GET' && resource === 'us-items' && path.endsWith('/landed')) {
+      const held = usShown().find((x) => x.offer.id === Number(id))
+      if (!held) return { status: 404 }
+      if (scenario === 'empty') return problem(409, 'No dollar rate yet: the National Bank\'s rate is read every 6 hours.', 'noRate')
+      return ok({ resell: costOf(held, 'resell'), own: costOf(held, 'own'), show: settings().import.taxesFor } satisfies ImportCostDto)
+    }
     if (method === 'GET' && path === '/dashboards/usa') {
       const use = query.get('use') || 'resell'
       const kind = query.get('kind') || null
       if (use !== 'resell' && use !== 'own') return problem(400, 'Validation', undefined, { use: ['Choose resell or own.'] })
-      return ok(usaBoard(use, kind, Math.max(1, Number(query.get('page')) || 1)))
+      const chosen = query.get('source') || 'us-shops'
+      if (!['us-shops', EBAY.code, BEST_BUY.code].includes(chosen)) return problem(400, 'Validation', undefined, { source: ['Choose US shops, eBay or Best Buy.'] })
+      return ok(usaBoard(use, kind, Math.max(1, Number(query.get('page')) || 1), chosen))
     }
     if (method === 'GET' && path === '/resell/import') {
       const risk = (query.get('risk') || 'normal') as NicheRisk
@@ -464,7 +568,7 @@ export function createAbroad(scenario: Scenario, settings: () => AppSettings, la
       const input = body as AbroadPairInputDto
       if (method === 'POST' && (action === 'join' || action === 'not' || action === 'skip')) {
         if (!georgian[input.productId]) return { status: 404 }
-        if (action === 'join' && !Object.values(proposals).some((x) => x.productId === input.productId && x.usKey === input.usKey))
+        if (action === 'join' && ![...Object.values(proposals), ...Object.values(usProposals)].some((x) => x.productId === input.productId && x.usKey === input.usKey))
           return problem(409, 'This pair is not proposed now: the US offer may not be shown any more, or it does not pass the rules.', 'notAPair')
         answers.set(`${input.productId}|${input.usKey}`, action === 'join' ? 'same' : action)
         return { status: 200 }

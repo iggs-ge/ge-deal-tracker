@@ -81,19 +81,21 @@ internal static class DashboardEndpoints
     /// USA vs Georgia (docs/PLAN_0.12.md, section 12): a live snapshot of the short copies of eBay, with eBay's switch and key so that the empty state can say
     /// what is missing. <paramref name="use"/>: resell (the default) or own; <paramref name="kind"/>: a kind code.
     /// </summary>
-    private static async Task<IResult> UsaAsync(string? use, string? kind, int? page, AppDbContext db, KeyStore keys, IImportService import, CancellationToken ct)
+    private static async Task<IResult> UsaAsync(string? use, string? kind, int? page, string? source, AppDbContext db, KeyStore keys, IImportService import, CancellationToken ct)
     {
         var check = new Validation();
         check.Check(use is null or "" or "resell" or "own", "use", "Choose resell or own.");
         check.Check(string.IsNullOrEmpty(kind) || ShopKinds.Find(kind) is not null, "kind", "This kind does not exist.");
         check.Check(page is null or >= 1, "page", "A page is 1 or more.");
+        check.Check(string.IsNullOrEmpty(source) || source is UsaQuery.UsShops or AbroadShown.Ebay or AbroadShown.BestBuy, "source", "Choose US shops, eBay or Best Buy.");
         if (check.Failed)
             return check.Problem();
         const string code = AbroadShown.Ebay;
         var settings = (await db.Settings.AsNoTracking().SingleAsync(ct)).Data;
         var row = await db.Sources.AsNoTracking().SingleAsync(s => s.Code == code, ct);
         var ebay = new UsaEbayDto(row.Enabled && row.BlockedAt is null, AbroadCatalog.KeyState(row, settings, keys.IsSet(code)));
-        var query = new UsaQuery(use == "own" ? LandedUse.Own : LandedUse.Resell, string.IsNullOrEmpty(kind) ? null : kind, page ?? 1);
+        var query = new UsaQuery(use == "own" ? LandedUse.Own : LandedUse.Resell, string.IsNullOrEmpty(kind) ? null : kind, page ?? 1,
+            string.IsNullOrEmpty(source) ? UsaQuery.UsShops : source);
         return Results.Ok(await import.GetBoardAsync(query, ebay, ct));
     }
 }

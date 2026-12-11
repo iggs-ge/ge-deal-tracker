@@ -2,14 +2,20 @@ import { useState } from 'react'
 import { Link } from 'react-router'
 import { useUsaBoard } from '../../api/hooks'
 import type { DashboardUsaDto, LandedDto, UsaRowDto } from '../../api/types'
+import { UsShopSeen } from '../../components/AbroadOffers'
 import { Age, Pager } from '../../components/domain'
 import { ImportCostForm, lari } from '../../components/Landed'
 import { Button, ButtonLink, Card, EmptyState, ExternalLink, FilterRow, linkClass, Loaded, Notice, RowList, Section, StatTile, Tag } from '../../components/ui'
 import { useI18n } from '../../i18n'
 import { GROUP_OF, GROUPS, groupsOf, type LandedGroup } from '../../lib/landedGroups'
+import { today } from '../../lib/format'
+import { daysSince } from '../../lib/shops'
 import { useFilterParams } from '../../lib/useParams'
 
 const USES = ['resell', 'own'] as const
+/** US shops first (docs/PLAN_0.14.md, section 7.5); Best Buy's copy is for display only. */
+const SOURCES = ['us-shops', 'ebay-us', 'bestbuy'] as const
+type Source = (typeof SOURCES)[number]
 /** Fixed order, never by rank (DESIGN.md, The Fixed Order Rule): the validated series 1 to 4. */
 const GROUP_FILL: Record<LandedGroup, string> = {
   price: 'bg-series',
@@ -29,7 +35,9 @@ export function UsaView() {
   const use = get('use') === 'own' ? 'own' : 'resell'
   const kind = get('kind') || ''
   const page = Math.max(1, Number(get('page')) || 1)
+  const source: Source = SOURCES.find((x) => x === get('source')) ?? 'us-shops'
   const answer = useUsaBoard({
+    source: source === 'us-shops' ? undefined : source,
     use: use === 'resell' ? undefined : use,
     kind: kind || undefined,
     page: page === 1 ? undefined : page,
@@ -46,13 +54,20 @@ export function UsaView() {
   ]
   // Kind and use choose among rows: with the USA off, no key or no rate there are none, and Cost of a US price has its own choices.
   const now = answer.data
-  const compares = now !== undefined && now.marketOn && now.ebay.key.set && now.rateDay !== null
+  // The source stays a choice when eBay has no key, so that the owner can go back to US shops.
+  const compares = now !== undefined && now.marketOn && now.rateDay !== null
   return (
     <>
       {compares && (
         <FilterRow
           label={t('usaBoard.choices')}
           filters={[
+            {
+              key: 'source',
+              label: t('usaBoard.source'),
+              initial: 'us-shops',
+              options: SOURCES.map((x) => ({ value: x, label: t(`usaBoard.source.${x}`) })),
+            },
             {
               key: 'kind',
               label: t('usaBoard.kind'),
@@ -93,7 +108,7 @@ function CostOfAUsPrice({ folded = false }: { folded?: boolean }) {
 
 function Board({ data, onPage, onAllKinds }: { data: DashboardUsaDto; onPage: (page: number) => void; onAllKinds: () => void }) {
   const { t, f } = useI18n()
-  if (!data.marketOn || !data.ebay.key.set) {
+  if (!data.marketOn || (data.source === 'ebay-us' && !data.ebay.key.set)) {
     const off = !data.marketOn
     return (
       <div className="space-y-8">
@@ -117,23 +132,35 @@ function Board({ data, onPage, onAllKinds }: { data: DashboardUsaDto; onPage: (p
     )
   const { counts } = data
   const unset = counts.noTotal + counts.noGeorgia
+  const usShops = data.source === 'us-shops'
+  // Calendar days in Tbilisi, as the age stamp of each price counts them.
+  const days = (at: string | null) => (at === null ? 0 : Math.max(0, daysSince(today(Date.parse(at)), today(Date.parse(data.at)))))
   return (
     <div className="space-y-8">
       <div>
-        <ul className="grid grid-cols-2 gap-3 lg:grid-cols-3">
-          <li className="col-span-2 grid lg:col-span-1">
+        <ul className="grid grid-cols-2 gap-3 lg:grid-cols-4">
+          <li className="grid">
             <StatTile
               label={t('usaBoard.paired')}
               value={f.num(counts.paired)}
               change={
                 <span className="text-sm">
-                  {t('usaBoard.pairedOf', {
-                    n: data.compared,
-                    count: f.num(data.compared),
-                  })}
+                  {usShops
+                    ? t('usaBoard.pairedShops', { n: data.shops, count: f.num(data.shops) })
+                    : t(data.source === 'bestbuy' ? 'usaBoard.pairedOfBestBuy' : 'usaBoard.pairedOf', {
+                        n: data.compared,
+                        count: f.num(data.compared),
+                      })}
                 </span>
               }
               age={t('usaBoard.asOf', { time: f.time(Date.parse(data.at)) })}
+            />
+          </li>
+          <li className="grid">
+            <StatTile
+              label={t('usaBoard.ages')}
+              value={data.newestAt === null ? '–' : days(data.newestAt) === days(data.oldestAt) ? t('usaBoard.agesOne', { n: days(data.newestAt) }) : t('usaBoard.agesRange', { from: days(data.newestAt), to: days(data.oldestAt) })}
+              change={<span className="text-sm">{t('usaBoard.agesWhat')}</span>}
             />
           </li>
           <li className="grid">
@@ -159,7 +186,7 @@ function Board({ data, onPage, onAllKinds }: { data: DashboardUsaDto; onPage: (p
       )}
       <div className="max-w-[70ch] space-y-1 text-sm text-muted">
         <p>{t('usaBoard.honest.diff')}</p>
-        <p>{t('usaBoard.noHistory')}</p>
+        <p>{t(usShops ? 'usaBoard.noHistory.shops' : 'usaBoard.noHistory')}</p>
         <p>{t('usaBoard.honest.estimate')}</p>
       </div>
       <CostOfAUsPrice folded />
@@ -169,7 +196,21 @@ function Board({ data, onPage, onAllKinds }: { data: DashboardUsaDto; onPage: (p
 
 /** Why there is no row: eBay is not read (and why), or nothing it shows now is paired, which the owner's "Same" answers. */
 function None({ data }: { data: DashboardUsaDto }) {
-  const { t } = useI18n()
+  const { t, f } = useI18n()
+  if (data.source === 'us-shops') {
+    const reading = data.usShops?.on ?? false
+    return (
+      <EmptyState title={t('usaBoard.noneShops')}>
+        <span>
+          {reading ? t('usaBoard.noneShopsPaired', { n: data.usShops?.kept ?? 0, count: f.num(data.usShops?.kept ?? 0) }) : t('usaBoard.shopsOff')}{' '}
+          <Link to={reading ? '/settings/sites/unsorted?tab=usa' : '/settings#us-shops'} className={linkClass}>
+            {t(reading ? 'usaBoard.answerSame' : 'usaBoard.toShops')}
+          </Link>
+        </span>
+      </EmptyState>
+    )
+  }
+  if (data.source === 'bestbuy') return <EmptyState title={t('usaBoard.none')}>{t('usaBoard.noneBestBuy')}</EmptyState>
   // The words of the eBay card in Settings (keyNote of Abroad.tsx), from the key state alone.
   const { key } = data.ebay
   const why = key.waits ? t(`abroad.wait.${key.waits}`, { name: 'eBay' }) : key.lastError ? t('abroad.keyRefused', { name: 'eBay', error: key.lastError }) : null
@@ -209,7 +250,7 @@ function Rows({ data, onPage }: { data: DashboardUsaDto; onPage: (page: number) 
         <h3 id="usa-rows" className="text-lg font-semibold">
           {t(data.use === 'own' ? 'usaBoard.title.own' : 'usaBoard.title.resell')}
         </h3>
-        <p className="mt-0.5 max-w-[65ch] text-sm text-muted">{t('usaBoard.note')}</p>
+        <p className="mt-0.5 max-w-[65ch] text-sm text-muted">{t(data.source === 'us-shops' ? 'usaBoard.note.shops' : data.source === 'bestbuy' ? 'usaBoard.note.bestBuy' : 'usaBoard.note')}</p>
         <ul aria-label={t('chart.legend')} className="mt-3 flex flex-wrap gap-x-5 gap-y-1 text-sm text-muted">
           <li className="flex items-center gap-2">
             <span aria-hidden="true" className="size-3 rounded-full bg-series" />
@@ -249,8 +290,8 @@ function Row({ row }: { row: UsaRowDto }) {
         ? t('usaBoard.same')
         : t(row.differenceGel < 0 ? 'usaBoard.less' : 'usaBoard.more', {
             gel: lari(Math.abs(row.differenceGel)),
-            // The one decimal of the answer: rounding it again to a whole percent would round twice.
-            pct: f.signedPct(row.differencePct),
+            // Whole percents (DESIGN.md, Wording), one decimal only under 1%.
+            pct: f.changePct(row.differencePct),
           })
   return (
     <li className="space-y-3 px-5 py-5 sm:px-6">
@@ -285,12 +326,17 @@ function Row({ row }: { row: UsaRowDto }) {
                 <span>
                   <span className="font-medium">{t('usaBoard.landedAmount', { gel: lari(total) })}</span>
                   <span className="block text-muted">
-                    {t('usaBoard.ebaySeen', {
-                      usd: f.num(offer.priceUsd, 2),
-                      when: f.relative(offer.seenAt),
-                      until: f.dateTime(offer.shownUntil),
-                    })}
+                    {offer.shop ? (
+                      <UsShopSeen offer={offer} />
+                    ) : (
+                      t(offer.source === 'bestbuy' ? 'usaBoard.bestBuySeen' : 'usaBoard.ebaySeen', {
+                        usd: f.usdAmount(offer.priceUsd),
+                        when: f.relative(offer.seenAt),
+                        until: f.dateTime(offer.shownUntil),
+                      })
+                    )}
                   </span>
+                  {offer.attribution && <span className="block font-medium">{offer.attribution}</span>}
                 </span>
               </li>
             )}
@@ -317,7 +363,7 @@ function Row({ row }: { row: UsaRowDto }) {
         {landed && <Parts landed={landed} />}
       </div>
       <p className="flex flex-wrap items-center gap-x-5 gap-y-1 text-sm">
-        <ExternalLink href={offer.url}>{t('offers.open', { source: offer.sourceName })}</ExternalLink>
+        <ExternalLink href={offer.url}>{t(offer.shop ? 'usShow.open' : 'offers.open', { source: offer.sourceName })}</ExternalLink>
         <Link to="/settings/import#rules" className={`inline-flex min-h-6 items-center ${linkClass}`}>
           {t('landed.howWeCount')}
         </Link>

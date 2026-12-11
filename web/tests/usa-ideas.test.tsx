@@ -54,12 +54,28 @@ describe('From the USA', () => {
     expect(idea.getByRole('button', { name: 'How we count' })).toBeTruthy()
     for (const word of ['profit', 'will sell', 'split'])
       expect(idea.queryAllByText(new RegExp(word, 'i')).filter((x) => !/not profit/i.test(x.textContent ?? ''))).toEqual([])
-    expect(main().getByText('US offers compared: 4, paired with a Georgian product: 1.')).toBeTruthy()
+    // The US shop items said to be the same are compared too: 4 eBay offers and 2 of US shops.
+    expect(main().getByText('US offers compared: 6, paired with a Georgian product: 1.')).toBeTruthy()
   })
 
-  test('with no US offer compared it says why eBay is not read, with a link to its card', async () => {
+  test('ideas name US shops and eBay, not eBay alone', async () => {
     renderApp('/resell/usa')
-    expect(await main().findByText("Ideas come only from eBay offers (Best Buy's are for display only), and eBay is not read now: Needs eBay's approval.", {}, { timeout: 10_000 })).toBeTruthy()
+    expect(await main().findByText(/Only offers you said are the same count: US shops \(the cheapest landed of them\) and eBay/, {}, { timeout: 10_000 })).toBeTruthy()
+    expect(main().queryByText(/Only eBay offers count/)).toBeNull()
+  })
+
+  test('with US shops read and nothing paired it leads to "Same in the USA?" first', async () => {
+    renderApp('/resell/usa')
+    expect(await main().findByText(/^\d+ US shops are read, but no item of them is paired with a Georgian product yet\./, {}, { timeout: 10_000 })).toBeTruthy()
+    expect(main().getByRole('link', { name: 'Answer "Same in the USA?" first' }).getAttribute('href')).toBe('/settings/sites/unsorted?tab=usa')
+    expect(main().queryByText(/eBay is not read now/)).toBeNull()
+  })
+
+  test('with no US offer compared and no US shop read it says why eBay is not read, with a link to its card', async () => {
+    renderApp('/resell/usa', 'full', (url, answer) => {
+      if (url === '/api/us-shops/summary') Object.assign(answer as object, { on: false })
+    })
+    expect(await main().findByText("eBay is not read now: Needs eBay's approval.", {}, { timeout: 10_000 })).toBeTruthy()
     expect(main().getByRole('link', { name: 'eBay in Sources of the USA' }).getAttribute('href')).toBe('/settings/sites?market=US')
     expect(main().queryByText(/Same in the USA\?/)).toBeNull()
   })
@@ -111,7 +127,7 @@ describe('Include the USA in Spend my budget', () => {
     await iphoneSaid(client, { money: 20_000, days: 60, includeUsa: true, risk: 'normal' })
     const usa = within(await main().findByRole('region', { name: 'From the USA' }, { timeout: 10_000 }))
     expect(usa.getByText(/^Bought on eBay, 1 in one parcel, taxed as goods to resell: one state fee and one clearance\./)).toBeTruthy()
-    expect(usa.getByText('US offers compared: 4, paired with a Georgian product: 1.')).toBeTruthy()
+    expect(usa.getByText('US offers compared: 6, paired with a Georgian product: 1.')).toBeTruthy()
     expect(main().getByText(/ · Include the USA$/)).toBeTruthy()
     await user.click(main().getByRole('button', { name: 'Change' }))
     expect(main().getByRole('radio', { name: 'Yes', checked: true, description: undefined })).toBeTruthy()
@@ -131,7 +147,8 @@ describe('Include the USA in Spend my budget', () => {
     })
     await iphoneSaid(client, { money: 20_000, days: 60, includeUsa: true, risk: 'normal' })
     const usa = within(await main().findByRole('region', { name: 'From the USA' }, { timeout: 10_000 }))
-    expect(usa.getByText('2 × 629 $ on eBay: about 4,321.09 ₾ landed in Tbilisi as one parcel, to resell')).toBeTruthy()
+    // "about" is said in whole lari; the parts in "How we count" keep their tetri.
+    expect(usa.getByText('2 × 629 $ on eBay: about 4,321 ₾ landed in Tbilisi as one parcel, to resell')).toBeTruthy()
     await user.click(usa.getByRole('button', { name: 'How we count' }))
     const dialog = within(await screen.findByRole('dialog'))
     expect(dialog.getByText('The parcel of 2 pieces, to resell.')).toBeTruthy()

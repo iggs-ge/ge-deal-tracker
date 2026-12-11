@@ -1,6 +1,6 @@
 # GE Deal Tracker
 
-Collects prices with their history in Georgia and shows what is worth buying, where, and for how much: new goods in shops (food, clothes, electronics, everything for New Year) and second-hand listings. Version 0.11 adds the USA: offers of eBay and Best Buy through their official APIs, with your own keys, each also as a landed price in lari in Tbilisi. Version 0.12 makes the screens easier and adds dashboards: price changes per product, the biggest changes of the market, a price index per kind, your money, data health, and USA vs Georgia. Version 0.13 helps to buy now and sell later: which kinds disappear fast from shops, how past ideas turned out, messages on your phone through your own Telegram bot, your books with receipts and notes near official limits, help to price and word an ad, when prices move from our own history, and a server mode for later that is off unless set.
+Collects prices with their history in Georgia and shows what is worth buying, where, and for how much: new goods in shops (food, clothes, electronics, everything for New Year) and second-hand listings. Version 0.11 adds the USA: offers of eBay and Best Buy through their official APIs, with your own keys, each also as a landed price in lari in Tbilisi. Version 0.12 makes the screens easier and adds dashboards: price changes per product, the biggest changes of the market, a price index per kind, your money, data health, and USA vs Georgia. Version 0.13 helps to buy now and sell later: which kinds disappear fast from shops, how past ideas turned out, messages on your phone through your own Telegram bot, your books with receipts and notes near official limits, help to price and word an ad, when prices move from our own history, and a server mode for later that is off unless set. Version 0.14 adds prices of small US shops that sell through Shopify, without any key: by your decision of 11 December 2026 it reads their public price lists slowly, even where Shopify's standard terms forbid it (the risk is yours), keeps them in dollars apart from Georgian prices, and shows them landed in Tbilisi once you say an item is the same.
 
 The app runs on this PC only, at http://127.0.0.1:5080. Other devices cannot open it. Everything is in English, with places in Latin letters. The search also understands Georgian words.
 
@@ -10,7 +10,7 @@ To understand the whole thing (product, business, system design, technical flow)
 
 ## Run
 
-**Version 0.12 runs since 2026-12-10** (its program is copied in `%USERPROFILE%\ge-deal-tools\backups\program-0.12`). **This folder holds 0.13**, built here and not running: `start.ps1` would build it and add its five migrations. Read [the current state](docs/HANDOFF.md#current-state) and [upgrade to 0.13](docs/HANDOFF.md#upgrade-to-013) first; [way back to 0.12](docs/HANDOFF.md#way-back-to-012).
+**Version 0.13 runs since 2026-12-11 17:14** (commit a2b9cbc). **This folder holds 0.14**, built here and not running: `start.ps1` would build it and add its two migrations. Read [the current state](docs/HANDOFF.md#current-state) and [upgrade to 0.14](docs/HANDOFF.md#upgrade-to-014) first (step 2 copies 0.13 into `%USERPROFILE%\ge-deal-tools\backups\program-0.13`); [way back to 0.13](docs/HANDOFF.md#way-back-to-013).
 
 In PowerShell, in this folder:
 
@@ -38,6 +38,8 @@ powershell -ExecutionPolicy Bypass -File scripts\stop.ps1 -KeepDatabase # stop o
 **Easier screens and dashboards (0.12):** the menu is Home, Shops, Dashboards, Resell, My list (Second-hand on wide screens; Settings at the foot of the sidebar, or the gear on a phone). Home starts with four tiles. **Dashboards** has six views: Product prices, Biggest changes, Prices by kind, My money, Data health, USA vs Georgia. They read only the app's own database; two small jobs fill their tables (`Changes` every 30 minutes, `KindIndex` on Mondays from 06:00) and read no site. Old addresses lead to the new places: `/flips` to `/resell/purchases`, `/flips?tab=costs` to `/resell/costs`, Settings, Sites, view Data health to `/dashboards/data`. The rules of the look: [DESIGN.md](DESIGN.md). [What changed](docs/HANDOFF.md#what-changed-in-012).
 
 **Sell and learn (0.13):** Dashboards gets **Disappeared** (under More, with Data health and USA vs Georgia): how fast shop offers of a kind disappear, from clean cases only, never called "sold". Resell, More gets **Books** and **How ideas did**; **When to buy** opens on **From our prices**. Each purchase not all sold has **Help me sell**. Settings has **Messages on your phone (Telegram)**. Two jobs that read no site: `Marks` daily from 07:00 and `PhoneSites` at 09:00 (only when chosen). Receipts are files in `%USERPROFILE%\ge-deal-tools\receipts`, outside OneDrive, copied into `backups\receipts` by the daily backup. Reading fixes for eight shop sites and empty categories; Data health counts goods seen in 7 days. [What changed](docs/HANDOFF.md#what-changed-in-013).
+
+**US shops (0.14):** off at first. Switch the USA on, then Settings, Markets, **US shops**, **Read US shops**. Only the public price lists (`/products.json`) of US shops on Shopify are read, by your decision of 11 Dec 2026, against Shopify's standard terms and at your risk. One request at a time over all US shops, at least 15 seconds apart, at most 20 pages a shop a day, 250 requests an hour and 6,000 a day, each shop once in 7 days; robots.txt first, for the name `GeDealTracker`. The app names itself `GeDealTracker/0.14 (personal price reader; obeys robots.txt)`. A shop that answers 401, 403, 429 or 430, a check page, a password page or a login is stopped for good; 3 "too many requests" from different shops in an hour pause the US reading until the next day, and 3 such days switch it off. Amazon, Walmart, Target, eBay and Best Buy are never read this way. The list starts with 5 shops; **Add hosts** takes a `.txt` or `.csv` of shop addresses (only the addresses are kept), and each host is checked once with at most 3 requests. Prices stay in dollars in their own tables (`us_items`, `us_prices`), are in the daily copies, and items unseen for 90 days are deleted. [What changed](docs/HANDOFF.md#what-changed-in-014).
 
 ## Save a page
 
@@ -83,6 +85,9 @@ After a new version of the app: restart the app first, then open `chrome://exten
 | Messages on your phone: bot token, link your chat, what to send, most a day (0.13) | Settings, Messages on your phone (Telegram). [How to make the bot](docs/HANDOFF.md#make-the-telegram-bot-and-add-the-token) |
 | Other costs, receipts, your status for the limit notes (0.13) | Resell, More, Books; receipts also on each purchase in My purchases |
 | Ad choices of a thing you hold (0.13) | Help me sell on the purchase; kept for the next visit |
+| US shops: Read US shops, types of shop and their most shops, Add hosts, kinds of goods left out (0.14) | Settings, Markets, US shops (`/settings#us-shops`) |
+| One US shop: Stop reading, Read again (0.14) | Dashboards, Data health, market USA; or Settings, Sites, market USA |
+| A US shop item and a Georgian product: the same or not (0.14) | The part "US shops" of a product page, or Settings, Sites, Not sorted, "Same in the USA?" (US shops first) |
 | Database connection | `.secrets/appsettings.Local.json` (not in git, never share it). Restart the app after a change |
 | Keys of eBay and Best Buy (0.11) | Typed on the card of the source, which writes them into the part `Keys` of `.secrets/appsettings.Local.json`. No restart needed. Never on a copy of the app |
 | Log levels | `src/GeDeals.Api/appsettings.json` |
@@ -102,7 +107,7 @@ The app itself adds the part `Keys` when you save a key on a card (0.11): `"Keys
 | `logs/` | One `app-*.log` for each start, the newest ten are kept |
 | `data/raw/` | Answers of the sites without personal data |
 | `%USERPROFILE%\ge-deal-tools\pgdata` | The database with the price history |
-| `%USERPROFILE%\ge-deal-tools\backups\daily` | A copy of the database for each day the app ran: the last 14 and the first of every month. Since 0.11 without the rows of `abroad_offers` (US offers that their licences make us delete) |
+| `%USERPROFILE%\ge-deal-tools\backups\daily` | A copy of the database for each day the app ran: the last 14 and the first of every month. Since 0.11 without the rows of `abroad_offers` (US offers that their licences make us delete). The US shop tables of 0.14 are in it with their rows |
 | `<drive>\ge-deal-tracker-backups` | The second copy of these, when a drive is chosen in Settings, Data (0.10) |
 | `%USERPROFILE%\ge-deal-tools\receipts` | Receipts you added (0.13), as files, outside OneDrive. Their copies, named by SHA-256, are in `backups\receipts` |
 | `%USERPROFILE%\ge-deal-tools\failed-pages` | Pages of shops that the app could not read, without phones and e-mail addresses, kept 7 days to fix the reader (0.10) |
@@ -118,7 +123,7 @@ createdb -h 127.0.0.1 -p 5433 -U <user> ge_deals_restored
 pg_restore --no-owner -h 127.0.0.1 -p 5433 -U <user> -d ge_deals_restored <file>.dump
 ```
 
-To use it, change the database name in the secrets file to `ge_deals_restored` and start the app. Its daily copies then go to a subfolder with that name. The present program updates an older copy when it starts. To use version 0.12 again after the upgrade to 0.13: [way back](docs/HANDOFF.md#way-back-to-012). Version 0.11: [way back](docs/HANDOFF.md#way-back-to-011). Version 0.10: [way back](docs/HANDOFF.md#way-back-to-010). Version 0.9: [way back](docs/HANDOFF.md#way-back-to-09). Version 0.8: [way back](docs/HANDOFF.md#way-back-to-08). Version 0.7: [way back](docs/HANDOFF.md#way-back-to-07). Version 0.6: [way back](docs/HANDOFF.md#way-back-to-06).
+To use it, change the database name in the secrets file to `ge_deals_restored` and start the app. Its daily copies then go to a subfolder with that name. The present program updates an older copy when it starts. To use version 0.13 again after the upgrade to 0.14: [way back](docs/HANDOFF.md#way-back-to-013). Version 0.12: [way back](docs/HANDOFF.md#way-back-to-012). Version 0.11: [way back](docs/HANDOFF.md#way-back-to-011). Version 0.10: [way back](docs/HANDOFF.md#way-back-to-010). Version 0.9: [way back](docs/HANDOFF.md#way-back-to-09). Version 0.8: [way back](docs/HANDOFF.md#way-back-to-08). Version 0.7: [way back](docs/HANDOFF.md#way-back-to-07). Version 0.6: [way back](docs/HANDOFF.md#way-back-to-06).
 
 ## Run a copy beside the app
 
@@ -151,8 +156,9 @@ cd web && npm test && npm run lint && npm run build
 - Status, upgrade, what was checked: [docs/HANDOFF.md](docs/HANDOFF.md)
 - Second-hand: [product document](docs/PRODUCT.md) and [technical design with the API](docs/TECHNICAL.md)
 - Shops: [plan](docs/PRODUCT_SHOPS.md) and [technical design](docs/TECHNICAL_SHOPS.md)
-- Version 0.13, sell and learn, not running yet: [plan](docs/PLAN_0.13.md), what was built differently at its end; server mode: [docs/SERVER.md](docs/SERVER.md); official rules behind the books: [research](docs/research/georgia-seller-rules.md)
-- Version 0.12, easier screens and dashboards, running since 2026-12-10: [plan](docs/PLAN_0.12.md), what was built differently in its section 20; the look: [DESIGN.md](DESIGN.md); files and tests: [TECHNICAL_SHOPS.md](docs/TECHNICAL_SHOPS.md), section 30
+- Version 0.14, US Shopify shops, not running yet: [plan](docs/PLAN_0.14.md), what was built differently in its sections 16 to 19; the US shop research: [docs/research/usa-readable-sources.md](docs/research/usa-readable-sources.md)
+- Version 0.13, sell and learn, running since 2026-12-11: [plan](docs/PLAN_0.13.md), what was built differently at its end; server mode: [docs/SERVER.md](docs/SERVER.md); official rules behind the books: [research](docs/research/georgia-seller-rules.md)
+- Version 0.12, easier screens and dashboards, ran from 2026-12-10: [plan](docs/PLAN_0.12.md), what was built differently in its section 20; the look: [DESIGN.md](DESIGN.md); files and tests: [TECHNICAL_SHOPS.md](docs/TECHNICAL_SHOPS.md), section 30
 - Version 0.11, the USA: [plan](docs/PLAN_0.11.md), what was built differently in its section 19; US sources: [research](docs/research/usa-sources.md); cost rules: [research](docs/research/usa-import-costs.md)
 - Version 0.10: [plan](docs/PLAN_0.10.md). How it was built: [TECHNICAL_SHOPS.md](docs/TECHNICAL_SHOPS.md), section 28
 - Version 0.9: [plan](docs/PLAN_0.9.md). How it was built: [TECHNICAL_SHOPS.md](docs/TECHNICAL_SHOPS.md), section 27

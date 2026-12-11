@@ -9,6 +9,7 @@ import { NumberField, SelectField, Switch } from '../components/forms'
 import { AboutKeys, AbroadPart, CHECK_KEY, keyNote } from '../components/Abroad'
 import { AddShopLink, NoRobotsAnswers, RulesAnswers, ShopSites } from '../components/ShopSites'
 import { TypePriceLink } from '../components/shops'
+import { UsShopsHealth } from '../components/UsShops'
 import { useToast } from '../components/toast'
 import { SiteUpdate } from '../components/UpdateNow'
 import { ActionError, BackLink, Button, Card, ConfirmDialog, EmptyState, ExternalLink, linkClass, Loaded, Notice, Page, Section, Tag, type Tone } from '../components/ui'
@@ -84,6 +85,7 @@ export function SitesPage() {
         {status?.usdRateValidFrom && status.usdRate !== null && (
           <p className="text-sm text-muted">{t('sites.rate', { rate: f.num(status.usdRate, 4), date: f.day(status.usdRateValidFrom) })}</p>
         )}
+        {market === 'US' && <UsShopsHealth />}
         <Runs market={market} />
       </Page>
     </>

@@ -4,11 +4,18 @@ import userEvent from '@testing-library/user-event'
 import { afterEach, describe, expect, test, vi } from 'vitest'
 import type { AbroadBlockDto, AppSettings } from '../src/api/types'
 import { IPHONE_ID, LEGO_ID } from '../dev/mockShops'
-import { renderApp } from './renderApp'
+import { renderApp as renderFull } from './renderApp'
 
 // US prices next to Georgian ones (docs/PLAN_0.11.md, section 7): the block "In the USA" of a product page and of search, and "Same in the USA?".
 
 const main = () => within(screen.getByRole('main'))
+
+/** These are the eBay and Best Buy parts: the US shop items of the same products (tests/us-show.test.tsx) are left out here. */
+const renderApp = (path: string, scenario?: Parameters<typeof renderFull>[1], adapt: (url: string, answer: unknown) => void = () => {}) =>
+  renderFull(path, scenario, (url, answer) => {
+    if (/\/us-shops(\?|$)/.test(url) && answer) Object.assign(answer as object, { lines: [], total: 0, shops: 0, next: null, notes: [] })
+    adapt(url, answer)
+  })
 
 afterEach(() => {
   vi.restoreAllMocks()
@@ -175,7 +182,7 @@ describe('Same in the USA?', () => {
     await waitFor(() => expect(changes.filter((x) => x.url.startsWith('/api/abroad/same'))).toEqual([{ method: 'POST', url: '/api/abroad/same/join', body: { productId: LEGO_ID, usKey: 'ebay-epid:2316580415' } }]))
     await user.click(within(phone).getByRole('button', { name: 'Not the same' }))
     await waitFor(() => expect(changes.filter((x) => x.url === '/api/abroad/same/not')).toEqual([{ method: 'POST', url: '/api/abroad/same/not', body: { productId: IPHONE_ID, usKey: 'device:apple|phones|15|memory=128' } }]))
-    expect(await main().findByText('Nothing to check')).toBeTruthy()
+    expect(await main().findByText('Nothing to check from eBay now.')).toBeTruthy()
   })
 
   test('says when the USA is off', async () => {

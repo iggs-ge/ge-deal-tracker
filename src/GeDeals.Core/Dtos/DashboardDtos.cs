@@ -225,9 +225,20 @@ public enum HealthAction { ReadRules, NoRobots, Resume, SavePage, SwitchOn, Leav
 /// <param name="Kinds">Kinds of the paired products, whatever kind is chosen.</param>
 /// <param name="Counts">Of all rows of the chosen kind, not only this page.</param>
 /// <param name="Compared">eBay offers that may be shown now.</param>
+/// <param name="Source">The chosen source (docs/PLAN_0.14.md, section 7.5): us-shops (the cheapest landed of the US shops paired with a product, its other shops
+/// counted), ebay-us (eBay's own order), or bestbuy (paired by its codes, display only).</param>
+/// <param name="UsShops">"Read US shops" is on, and how many US shops passed the check: the empty state says what is missing.</param>
+/// <param name="Shops">Shops that the numbers of all rows rest on.</param>
+/// <param name="NewestAt">The newest US price of the rows. Null: no row.</param>
+/// <param name="OldestAt">The oldest US price of the rows (of every shop a row rests on).</param>
 public sealed record DashboardUsaDto(
     bool MarketOn, UsaEbayDto Ebay, DateOnly? RateDay, LandedUse Use, string? Kind, IReadOnlyList<UsaKindDto> Kinds, UsaCountsDto Counts,
-    IReadOnlyList<UsaRowDto> Rows, int Total, int Page, int PageSize, int Compared, DateTimeOffset At);
+    IReadOnlyList<UsaRowDto> Rows, int Total, int Page, int PageSize, int Compared, DateTimeOffset At, string Source = "us-shops", UsaShopsDto? UsShops = null,
+    int Shops = 0, DateTimeOffset? NewestAt = null, DateTimeOffset? OldestAt = null);
+
+/// <param name="On">"Read US shops" is switched on.</param>
+/// <param name="Kept">US shops that are read: kept, not stopped, not in a group switched off, read at least once.</param>
+public sealed record UsaShopsDto(bool On, int Kept);
 
 /// <param name="On">Switched on and not stopped.</param>
 public sealed record UsaEbayDto(bool On, KeyStateDto Key);

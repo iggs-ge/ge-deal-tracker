@@ -15,6 +15,24 @@ using Microsoft.Extensions.DependencyInjection.Extensions;
 
 namespace GeDeals.Collectors.Tests;
 
+/// <summary>Addresses by host; a host not in it has none.</summary>
+internal sealed class FakeDns : IDnsLookup
+{
+    public Dictionary<string, string[]> Addresses { get; } = [];
+    public List<string> Asked { get; } = [];
+    /// <summary>Hosts whose lookup fails with this error.</summary>
+    public Dictionary<string, System.Net.Sockets.SocketError> Errors { get; } = [];
+
+    public Task<IPAddress[]> AddressesAsync(string host, CancellationToken ct)
+    {
+        lock (Asked)
+            Asked.Add(host);
+        if (Errors.TryGetValue(host, out var error))
+            throw new System.Net.Sockets.SocketException((int)error);
+        return Task.FromResult(Addresses.GetValueOrDefault(host, []).Select(IPAddress.Parse).ToArray());
+    }
+}
+
 internal sealed record SentRequest(string Url, string? Body, DateTimeOffset At, HttpRequestMessage Message);
 
 /// <summary>The real services on a real test database. Only the network, the clock and the raw folder are replaced.</summary>
@@ -33,6 +51,8 @@ internal sealed class SiteHarness : HttpMessageHandler, IAsyncDisposable
     /// <summary>On a file of the test, never the real secrets file.</summary>
     public GeDeals.Core.Config.KeyStore Keys { get; }
     public Func<SentRequest, HttpResponseMessage> Answer { get; set; } = _ => throw new InvalidOperationException("No request expected.");
+    /// <summary>Made-up DNS answers: no name is looked up for real.</summary>
+    public FakeDns Dns { get; } = new();
 
     /// <param name="shops">Made-up shops instead of the real ones.</param>
     private SiteHarness(TestDatabase database, IShopConnector[]? shops)
@@ -44,6 +64,8 @@ internal sealed class SiteHarness : HttpMessageHandler, IAsyncDisposable
         Directory.CreateDirectory(RawFolder);
         services.AddSingleton(Keys = new GeDeals.Core.Config.KeyStore(Path.Combine(RawFolder, "appsettings.Local.json"), false));
         services.AddHttpClient(SiteClient.HttpClientName).ConfigurePrimaryHttpMessageHandler(() => this);
+        services.RemoveAll<IDnsLookup>();
+        services.AddSingleton<IDnsLookup>(Dns);
         if (shops is not null)
         {
             services.RemoveAll<IShopConnector>();

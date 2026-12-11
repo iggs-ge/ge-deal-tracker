@@ -1,6 +1,6 @@
 # GE Deal Tracker: Business
 
-How the collected prices are meant to turn into money, how one deal is judged, and what is proven and what is not. State of version 0.10, 2026-12-07; of version 0.11 (the USA, section 3.7), which ran from 2026-12-08 with the USA off until the PC restarted on 2026-12-09; of version 0.12 (easier screens and dashboards, running since 2026-12-10: section 3.8); and of version 0.13 (built in the working folder, not running yet, 2026-12-11: section 3.9). 0.12 and 0.13 change no rule of how a deal is judged. 0.12 shows the same numbers in an easier way and adds views of the market over time; 0.13 adds signs of how fast goods go, a record of how ideas turned out, the owner's books, help to sell, timing from our own prices, phone messages and a server mode for later.
+How the collected prices are meant to turn into money, how one deal is judged, and what is proven and what is not. State of version 0.10, 2026-12-07; of version 0.11 (the USA, section 3.7), which ran from 2026-12-08 with the USA off until the PC restarted on 2026-12-09; of version 0.12 (easier screens and dashboards, ran from 2026-12-10: section 3.8); of version 0.13 (running since the upgrade of 2026-12-11 at 17:14: section 3.9); and of version 0.14 (US shops on Shopify, built in the working folder, not running yet, 2026-12-12: section 3.10). 0.12 to 0.14 change no rule of how a deal is judged. 0.12 shows the same numbers in an easier way and adds views of the market over time; 0.13 adds signs of how fast goods go, a record of how ideas turned out, the owner's books, help to sell, timing from our own prices, phone messages and a server mode for later; 0.14 adds US prices that need no key, from small US shops, by the owner's decision.
 
 Other guides: [1. Product](1-product.md) (what the screens do) · [3. System design](3-system-design.md) (parts and data) · [4. Technical flow](4-technical-flow.md) (how a price travels through the code).
 
@@ -194,7 +194,7 @@ So a cheap US price alone means nothing: on the LEGO set the parcel and taxes ad
 
 **USA vs Georgia (0.12).** A dashboard sets the landed price of every paired eBay offer against the cheapest current Georgian shop, to resell or for own use, part by part. It shows also the products that are cheaper in Georgia, which the ideas leave out, and keeps eBay's own order. It is a snapshot of now: no US price is stored, so it can never say whether a US price is low for the USA.
 
-### 3.8 Seeing the market move (0.12, not running yet)
+### 3.8 Seeing the market move (0.12)
 
 The owner asked to "visually see price changes for products". 0.12 adds no new way to earn; it makes the existing ones easier to see and to check. What each view is worth for the money:
 
@@ -205,11 +205,11 @@ The owner asked to "visually see price changes for products". 0.12 adds no new w
 | Prices by kind | Is a whole kind getting cheaper or dearer, week to week, on the same goods? Helps to time season buying | Thin kinds (TVs, tires) will have gaps for weeks; first value 21 Dec 2026 |
 | My money | How much is tied up, what sales brought, what waits if pieces sell at your price, against the money you gave Spend my budget | "Waiting" is your number, not a forecast; the budget choice is not cash |
 | Data health | Can today's numbers be trusted? Share of goods seen in 7 days (2 days until 0.12), sites that need a fix | A planned round is 6 days or less, so nearly all goods should be seen in 7 days; a site that fails still counts for up to 7 days, so read the share with "Sites that need a fix" |
-| USA vs Georgia | Is it cheaper to bring it? | Needs eBay's approval and a key; until then use Cost of a US price |
+| USA vs Georgia | Is it cheaper to bring it? | Needs eBay's approval and a key, or (0.14) US shop items you said are the same; until then use Cost of a US price |
 
 The same honesty rules hold: asking prices, not sales; "Too early to say" with its day; gaps stay gaps; no forecast.
 
-### 3.9 Selling, learning and keeping count (0.13, not running yet)
+### 3.9 Selling, learning and keeping count (0.13)
 
 The owner buys now to sell later, in Georgia and from the USA. 0.13 adds no new market and no new source. It closes the loop of buy, hold, sell and learn, from data the app already collects:
 
@@ -239,6 +239,28 @@ flowchart LR
 | **Server mode** | Later, to use the app away from the PC | Nothing is rented; a server costs about 10 to 25 € a month plus a domain (prices seen on 10 Dec 2026) |
 
 The same honesty rules hold, and two more: a disappearance is never called a sale, and every number says how many cases it rests on.
+
+### 3.10 Many small US shops (0.14, not running yet)
+
+**Why.** The flow of 3.7 needs eBay's approval or Best Buy's company e-mail, and the owner has neither. The research of 11 December 2026 ([research/usa-readable-sources.md](../research/usa-readable-sources.md)) found only 8 US shops whose own terms allow reading. He asked for "much more, 8000 maybe" and decided:
+
+> For the USA, read US Shopify shops whose robots.txt allows `/products.json`, slowly, for personal use, even where the standard Shopify terms forbid scraping. That risk is his. Only for the USA; the Georgian rules stay as they are.
+
+**What it gives.** Dollar prices of small US shops, with their history from the day reading starts, each with a landed price in lari (the rules of 3.7, with the shop's own weight when it gives one). From the USA, Spend my budget, Niches and USA vs Georgia use them like eBay offers, once the owner has said "Same".
+
+**What it costs and risks, in plain words.**
+
+| Risk | What it means | What the app does |
+|---|---|---|
+| **Against Shopify's terms** | Shopify's standard terms forbid scraping; its `agents.md` asks bots to sign with Web Bot Auth. A Shopify staff member called `/products.json` an API under the API Terms (Nov 2026) | Read only by the owner's decision, shown on screen. The app names itself honestly and obeys robots.txt. Web Bot Auth is not used (it needs a public key directory and does not give permission) |
+| **Shopify may say no** | In the build sample 2 of 13 new shops answered 429 ("too many requests") after about 18 requests in 2 minutes. Shopify may limit or block this PC | Every 429 or 430 stops that shop for good; 3 in an hour pause all US reading until the next day; 3 such days switch it off. Most of 8,000 may never be read: nobody knows until it runs |
+| **No list of 8,000 shops** | No such list exists in the app | It starts with 5 shops. The owner gives files of shop addresses; each is checked once |
+| **Mostly fashion, beauty and home** | Phones, laptops, consoles, tools and cameras have few Shopify shops in the USA | Places per type of shop ("Most shops"); places of a thin type are not given to fashion |
+| **No barcode** | `/products.json` has none | Nothing is paired by itself: LEGO numbers, maker codes and models only propose; the owner's "Same" pairs |
+| **Asking prices, without US tax or shipping** | The price is the lowest version ("from"); US shipping and sales tax are the settings of Import costs | Every landed price counts its estimates; "from 49.99 $ (other versions cost more)" |
+| **The shop may not sell to a forwarder** | Some shops cancel orders to forwarders, many brands forbid buying to resell | Not known to the app; the owner checks before he buys |
+
+**Is it worth it?** Not proven. On the day of writing no US shop price was ever read by the app on real data beyond the build samples (18 shops, about 47 requests). Whether US shops make ideas depends on how many shops stay readable, how many items the owner pairs, and whether the landed cost still leaves a gap below the cheapest Georgian shop (on the LEGO case of 3.7 the parcel and taxes added almost 90%).
 
 ---
 
@@ -452,7 +474,7 @@ gantt
 | **Rules of sites** | Some shops allow private use only; 23 sites wait until a person reads their rules | Such shops are never a reason or an idea |
 | **Landed cost is an estimate** (0.11) | Duty is checked for a few kinds only (phones, computers, tablets, clothes, some cosmetics), weights per kind are guesses, a state fee for a resale parcel up to 300 ₾ is not published, tariffs are of 2026-12-07 | Every part says where it comes from and whether it is an estimate; "an estimate, not a customs decision" |
 | **The rate moves** (0.11) | Customs use the rate of the day of the declaration, the app the National Bank's of today; your bank adds its own | Said under each breakdown; a parcel near 300 ₾ is warned |
-| **No US history** (0.11) | eBay allows showing for 6 hours, Best Buy 24; nothing may be kept | "Is this a low price for the USA? We cannot say." |
+| **No US history** (0.11) | eBay allows showing for 6 hours, Best Buy 24; nothing may be kept | "Is this a low price for the USA? We cannot say." US shop prices of 0.14 keep their history, but it starts on the day reading starts |
 | **No key, or a refused one** (0.11) | eBay may refuse the approval, Best Buy wants a company e-mail | "Cost of a US price" works without a key; the rest stays empty |
 | **US versions** (0.11) | A US iPhone has no SIM tray, US plugs and 110 to 120 V, US keyboards; no Georgian warranty | General notes under "against" on each line |
 | **Parcels added up** (0.11) | Customs may add up parcels of the same shop on the same flight | Said under "against"; nothing suggests splitting parcels |
@@ -460,6 +482,8 @@ gantt
 | **Telegram is not private** (0.13) | Telegram keeps messages on its servers, not end-to-end encrypted; anyone with the token can use the bot | Messages hold only prices, shops and links; the token is in the secrets file (in OneDrive); /token in @BotFather makes a new one |
 | **Tax rules change** (0.13) | Limits and articles can change; only matsne.gov.ge was read | Each note names its article and the day it was read, and says "check it again" after 12 months. "We are not tax advisers." |
 | **Receipts hold names** (0.13) | A receipt may show the person you bought from or sold to | Kept as your own file on this PC, never read, never sent, never in the CSV |
+| **US shops against Shopify's terms** (0.14) | Read by the owner's decision of 11 Dec 2026; Shopify may limit or block this PC, and shops may refuse orders to a forwarder | Said on screen; any refusal stops that shop for good; 3 refusals of "too many requests" in an hour pause the US reading until the next day, 3 such days switch it off ([3.10](#310-many-small-us-shops-014-not-running-yet)) |
+| **US shop prices are thin where it matters** (0.14) | Most US Shopify shops sell fashion, beauty and home; no barcode | Places per type of shop; pairs only by the owner's "Same" |
 | **Nothing proven** | No plan, no purchase, no sale yet | The first real test is the owner's (section 10) |
 
 ---
@@ -542,5 +566,6 @@ Everything in this section is an idea. Nothing of it is built or agreed.
 | The USA, landed cost, ideas from the USA | [PLAN_0.11.md](../PLAN_0.11.md), [research/usa-import-costs.md](../research/usa-import-costs.md) |
 | Dashboards: changes, index per kind, my money, data health, USA vs Georgia | [PLAN_0.12.md](../PLAN_0.12.md), sections 7 to 12 and 20 |
 | Disappeared, how ideas did, phone messages, books, help me sell, timing, server mode | [PLAN_0.13.md](../PLAN_0.13.md); the tax rules: [research/georgia-seller-rules.md](../research/georgia-seller-rules.md); the server: [SERVER.md](../SERVER.md) |
+| US shops on Shopify: the decision, the reading rules, pairs, the risks | [PLAN_0.14.md](../PLAN_0.14.md); the shop research: [research/usa-readable-sources.md](../research/usa-readable-sources.md) |
 | Second-hand good deal | [PRODUCT.md](../PRODUCT.md), section 5 |
 | What is proven and what is not | [HANDOFF.md](../HANDOFF.md) |

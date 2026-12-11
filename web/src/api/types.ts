@@ -208,6 +208,8 @@ export interface AppSettings {
   phone: PhoneSettings
   /** The books. Changed only through /books/status (docs/PLAN_0.13.md, section 8). */
   books: BooksSettings
+  /** US shops. Changed only through /settings/us-shops (docs/PLAN_0.14.md, section 6.5). */
+  usShops: UsShopSettings
 }
 
 // ---- the books (docs/PLAN_0.13.md, section 8) ----
@@ -3499,6 +3501,8 @@ export interface AbroadOfferDto {
   estimates: number
   missing: string | null
   attribution: string | null
+  /** An item of a US shop (docs/PLAN_0.14.md, section 7): `id` is its us_items id. Null: an offer of eBay or Best Buy. */
+  shop: UsShopFactsDto | null
 }
 
 /** Best Buy's cheapest landed first, then eBay's in eBay's own order. Only from the owner's searches. */
@@ -3518,7 +3522,7 @@ export interface AbroadOffersDto {
 /** How a US offer points to a Georgian product: codes of a shop (Careful), the owner's "Same" (Normal), or proposed. */
 export type PairWay = 'barcode' | 'makerCode' | 'said' | 'proposed'
 
-export type PairReason = 'gtin' | 'legoSet' | 'model' | 'words'
+export type PairReason = 'gtin' | 'legoSet' | 'makerCode' | 'model' | 'words'
 
 export type AbroadBlockState = 'offers' | 'notLookedFor' | 'nothingNow'
 
@@ -4183,6 +4187,14 @@ export interface DashboardUsaDto {
   /** eBay offers that may be shown now. */
   compared: number
   at: DateTime
+  /** us-shops, ebay-us or bestbuy (docs/PLAN_0.14.md, section 7.5). */
+  source: string
+  /** "Read US shops" and the shops kept: the empty state says what is missing. */
+  usShops: UsaShopsDto | null
+  /** Shops that the numbers of all rows rest on. */
+  shops: number
+  newestAt: DateTime | null
+  oldestAt: DateTime | null
 }
 
 export interface UsaEbayDto {
@@ -4621,4 +4633,213 @@ export interface LoginDto {
 
 export interface MeDto {
   user: string
+}
+
+// ---- US shops (docs/PLAN_0.14.md, sections 5, 7.6 and 9) ----
+
+/** What the owner chose for US shops. */
+export interface UsShopSettings {
+  /** "Read US shops": off at first. It needs the USA switched on too. */
+  on: boolean
+  /** Per group code: switched off, or another "most shops". A group without a line has its defaults. */
+  groups: Record<string, UsGroupSetting>
+  /** Kind codes whose items are not stored. */
+  leftOutKinds: string[]
+  onSince: DateTime | null
+}
+
+export interface UsGroupSetting {
+  on: boolean
+  /** One of 0, 100, 300, 500, 1000, 2000. */
+  most: number
+}
+
+/** The state of the one US lane. */
+export interface UsLaneState {
+  waitUntil: DateTime | null
+  hits: UsLaneHit[]
+  pausedUntil: DateTime | null
+  pausedOn: DateOnly[]
+  stoppedOn: DateOnly | null
+}
+
+export interface UsLaneHit {
+  at: DateTime
+  host: string
+}
+
+/** Where a host of the US shop list stands. */
+export type UsShopState =
+  | 'waiting'
+  | 'ok'
+  | 'robotsForbids'
+  | 'refused'
+  | 'passwordPage'
+  | 'notShopify'
+  | 'notDollars'
+  | 'notUsa'
+  | 'tooSmall'
+  | 'groupFull'
+  | 'neverRead'
+  | 'moved'
+  | 'otherGoods'
+
+/** What the one US lane does now. Off: the USA or "Read US shops" is off. Stopped: three paused days in a row switched it off. */
+export type UsLaneMode = 'off' | 'reading' | 'waiting' | 'paused' | 'stopped'
+
+export interface UsGroupDto {
+  code: string
+  name: string
+  on: boolean
+  most: number
+  defaultMost: number
+  /** Shops of the group that are read. */
+  kept: number
+}
+
+/** The US shops at a glance. Every number is counted, none guessed. */
+export interface UsShopsSummaryDto {
+  marketOn: boolean
+  on: boolean
+  shops: number
+  kept: number
+  readIn7Days: number
+  refused: number
+  robotsForbids: number
+  passwordPage: number
+  waiting: number
+  offByYou: number
+  other: number
+  sentToday: number
+  dayLimit: number
+  sentThisHour: number
+  hourLimit: number
+  /** Of the answers, as read (after unpacking). */
+  bytesToday: number
+  lane: UsLaneMode
+  laneUntil: DateTime | null
+  laneWhy: string | null
+  /** Days between two readings of one shop: 7, or more when the day cannot hold all that is due. */
+  roundDays: number
+  pagesAShop: number
+  gapSeconds: number
+  items: number
+  itemShops: number
+  newestAt: DateTime | null
+  oldestAt: DateTime | null
+  stoppedOn: DateOnly | null
+  groups: UsGroupDto[]
+  neverRead: string
+  userAgent: string
+  /** Hosts that came from the owner's files. */
+  listHosts: number
+  /** Of those, the ones the check has finished with. */
+  checked: number
+  checksToday: number
+  /** Requests of the day the check may have: what reading and the refresh leave. */
+  checkShare: number
+  /** An estimate. Null: none waits, or the share is 0. */
+  checkDaysLeft: number | null
+  /** <code>items</code> is the estimate of PostgreSQL: say "about". */
+  itemsAbout: boolean
+  /** Shops read now: kept, not stopped, of a type switched on, read at least once. */
+  readNow: number
+  /** The most requests the pauses between them allow in a day, below dayLimit. */
+  reachADay: number
+}
+
+/** What a file of hosts gave: the hosts kept for the check, and the lines dropped by reason. No request was sent. */
+export interface UsImportResultDto {
+  kept: number
+  noHost: number
+  duplicate: number
+  known: number
+  neverRead: number
+  notUs: number
+  myShopify: number
+  tooMany: number
+  dnsCheck: boolean
+}
+
+/** One host of the US shop list. Nothing of a person. */
+export interface UsShopRowDto {
+  id: number
+  host: string
+  name: string | null
+  state: UsShopState
+  reason: string | null
+  group: string | null
+  groupName: string | null
+  lastReadAt: DateTime | null
+  roundDoneOn: DateOnly | null
+  nextPage: number
+  items: number
+  /** Pages asked today, robots.txt not counted. */
+  pagesToday: number
+  offByOwner: boolean
+  /** Stopped by the owner; a refused shop is never read again. */
+  canReadAgain: boolean
+  onlyFirstPage: boolean
+}
+
+export interface UsShopsPageDto {
+  rows: UsShopRowDto[]
+  total: number
+  page: number
+  pageSize: number
+}
+
+export interface UsShopsInputDto {
+  on: boolean
+  groups: Record<string, UsGroupSetting> | null
+  leftOutKinds: string[] | null
+}
+
+// ---- US shops next to Georgian products (docs/PLAN_0.14.md, section 7) ----
+
+/** What a US shop says of its item beyond the price. Asking prices; no US tax or shipping. */
+export interface UsShopFactsDto {
+  /** Other versions cost more. */
+  priceFrom: boolean
+  oldUsd: number | null
+  /** Of the cheapest version. Null: none given, the weight of its kind is used (an estimate). */
+  grams: number | null
+  inStock: boolean
+  /** US shops of which this is the cheapest landed. 1 elsewhere. */
+  shops: number
+  oldestSeenAt: DateTime | null
+}
+
+/** "US shops" of a product page: the 5 cheapest landed first. */
+export interface UsShopBlockDto {
+  marketOn: boolean
+  readingOn: boolean
+  shopsKept: number
+  lines: AbroadLineDto[]
+  total: number
+  shops: number
+  rateDay: DateOnly | null
+  notes: string[]
+  /** The cheapest current new price of a Georgian shop, as USA vs Georgia sets a US line against it. */
+  georgiaGel: number | null
+}
+
+/** Under a search: US shop items like the words, never a pair. */
+export interface UsShopFindDto {
+  marketOn: boolean
+  lines: AbroadOfferDto[]
+  rateDay: DateOnly | null
+}
+
+/** "Same in the USA?" for US shop items, keyed by the item id. */
+export interface UsShopPairsDto {
+  marketOn: boolean
+  lines: AbroadPairDto[]
+  /** Ask with after=next for more. Null: no more. */
+  next: number | null
+}
+
+export interface UsaShopsDto {
+  on: boolean
+  kept: number
 }

@@ -76,10 +76,19 @@ public sealed record AbroadSearchUpdateDto(bool Paused);
 /// <param name="LandedResellGel">In Tbilisi, to resell. Null: no dollar rate, or the weight is not known (<see cref="Missing"/>).</param>
 /// <param name="Estimates">Parts of the landed price to resell that are estimates.</param>
 /// <param name="Attribution">The words the source asks for: "Data from Best Buy". Null: none asked.</param>
+/// <param name="Shop">An item of a US shop (docs/PLAN_0.14.md, section 7): <see cref="Id"/> is its <c>us_items</c> id. Null: an offer of eBay or Best Buy.</param>
 public sealed record AbroadOfferDto(
     long Id, string Source, string SourceName, string Title, AbroadCondition Condition, decimal PriceUsd, decimal? ShippingUsd,
     DateTimeOffset SeenAt, DateTimeOffset ShownUntil, string Url, string? Kind, string? KindName, int? SearchId, int? Rank,
-    decimal? LandedResellGel, decimal? LandedOwnGel, int Estimates, string? Missing, string? Attribution);
+    decimal? LandedResellGel, decimal? LandedOwnGel, int Estimates, string? Missing, string? Attribution, UsShopFactsDto? Shop = null);
+
+/// <summary>What a US shop says of its item beyond the price (docs/PLAN_0.14.md, sections 5.2 and 7.2). Asking prices; no US tax or shipping.</summary>
+/// <param name="PriceFrom">Other versions cost more: the price is "from".</param>
+/// <param name="OldUsd">The shop's crossed-out price, only when above the price.</param>
+/// <param name="Grams">Of the cheapest version, as the shop says. Null: the shop gave none, so the weight of its kind is used, an estimate.</param>
+/// <param name="Shops">US shops with this product paired, of which this is the cheapest landed (From the USA, USA vs Georgia). 1 elsewhere.</param>
+/// <param name="OldestSeenAt">With <see cref="Shops"/> above 1: the oldest price of them.</param>
+public sealed record UsShopFactsDto(bool PriceFrom, decimal? OldUsd, int? Grams, bool InStock, int Shops, DateTimeOffset? OldestSeenAt);
 
 /// <summary>
 /// The offers that may be shown: Best Buy's cheapest landed first, then eBay's in eBay's own order, never sorted by us (sections 7.3). Only from the owner's
@@ -99,8 +108,11 @@ public sealed record AbroadOffersDto(bool MarketOn, IReadOnlyList<AbroadOfferDto
 /// </summary>
 public enum PairWay { Barcode, MakerCode, Said, Proposed }
 
-/// <summary>Why a pair is proposed: eBay found it by the barcode it was asked for, the LEGO set number in its title, the same device model, or nearly the same words.</summary>
-public enum PairReason { Gtin, LegoSet, Model, Words }
+/// <summary>
+/// Why a pair is proposed: eBay found it by the barcode it was asked for, the LEGO set number in its title, a US shop's maker code of its own brand
+/// (docs/PLAN_0.14.md, section 7.1), the same device model, or nearly the same words.
+/// </summary>
+public enum PairReason { Gtin, LegoSet, MakerCode, Model, Words }
 
 /// <summary>Offers: there are some to show. NotLookedFor: no line of "What to look for in the USA" has this product. NothingNow: looked for, nothing may be shown now.</summary>
 public enum AbroadBlockState { Offers, NotLookedFor, NothingNow }
@@ -185,3 +197,26 @@ public sealed record AbroadSourceHealthDto(
 public sealed record MarketHealthDto(
     string Code, string Name, bool On, IReadOnlyList<AbroadSourceHealthDto> Sources, int Held, int Shown, int DeletedToday, int Paired,
     DateOnly? RateDay, int? RateDaysOld, string Forwarder, DateOnly? TariffAsOf, int? TariffDaysOld, bool TariffOld);
+
+// ---- US shops next to Georgian products (docs/PLAN_0.14.md, section 7) ----
+
+/// <summary>
+/// The part "US shops" of a product page (docs/PLAN_0.14.md, section 7.3): items the owner said are the same, and proposals by LEGO set number, maker code and
+/// model; the 5 cheapest landed first. Asking prices, with their age; no US tax or shipping.
+/// </summary>
+/// <param name="ReadingOn">"Read US shops" is on. Off: the items kept grow old, no new ones come.</param>
+/// <param name="ShopsKept">US shops that are read: kept, not stopped, not in a group switched off, read at least once.</param>
+/// <param name="Total">Lines that fit, also beyond the 5.</param>
+/// <param name="Shops">US shops of those lines.</param>
+/// <param name="Notes">How US versions of this kind can differ.</param>
+/// <param name="GeorgiaGel">The cheapest current new price of a Georgian shop, as USA vs Georgia sets a US line against it. Null: none, or no line.</param>
+public sealed record UsShopBlockDto(
+    bool MarketOn, bool ReadingOn, int ShopsKept, IReadOnlyList<AbroadLineDto> Lines, int Total, int Shops, DateOnly? RateDay, IReadOnlyList<string> Notes,
+    decimal? GeorgiaGel = null);
+
+/// <summary>Under a search: US shop items whose titles are like the words (pg_trgm), never a pair.</summary>
+public sealed record UsShopFindDto(bool MarketOn, IReadOnlyList<AbroadOfferDto> Lines, DateOnly? RateDay);
+
+/// <summary>"Same in the USA?" for US shop items, 20 at a time, keyed by the item id.</summary>
+/// <param name="Next">Ask with after=Next for more. Null: no more.</param>
+public sealed record UsShopPairsDto(bool MarketOn, IReadOnlyList<AbroadPairDto> Lines, long? Next);

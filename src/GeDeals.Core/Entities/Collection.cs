@@ -368,6 +368,8 @@ public class SettingsRow
     public bool StarterDataCreated { get; set; }
     /// <summary>In a column of its own, so that saving the other settings cannot lose it.</summary>
     public ShopSettings Shops { get; set; } = new();
+    /// <summary>The one US lane: its waits and pauses (docs/PLAN_0.14.md, section 5.4.3). In a column of its own, as <see cref="Shops"/>.</summary>
+    public UsLaneState UsLane { get; set; } = new();
     /// <summary>What the rules of version 0.8 change in stored goods was done once, see <see cref="Core.Shops.ShopRepair"/>.</summary>
     public bool ShopsRepaired { get; set; }
     /// <summary>Used goods stored as new and twins of version 0.10 were put right once, see <see cref="Core.Shops.ShopRepair010"/>.</summary>

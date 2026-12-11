@@ -66,7 +66,8 @@ public class DashboardUsaTests(ApiFactory factory) : IClassFixture<ApiFactory>, 
     private async Task SameAsync(long product, string usKey) =>
         Assert.Equal(HttpStatusCode.OK, (await factory.SendAsync(HttpMethod.Post, "/abroad/same/join", new AbroadPairInputDto(product, usKey))).StatusCode);
 
-    private Task<DashboardUsaDto> BoardAsync(string query = "") => factory.GetAsync<DashboardUsaDto>("/dashboards/usa" + query);
+    // These are of eBay: US shops are the default source since 0.14 (docs/PLAN_0.14.md, section 7.5).
+    private Task<DashboardUsaDto> BoardAsync(string query = "") => factory.GetAsync<DashboardUsaDto>("/dashboards/usa" + (query == "" ? "?" : query + "&") + "source=ebay-us");
 
     /// <summary>The phone of PLAN_0.11.md (629 $, 2,899 ₾ in Georgia), second in eBay's order; the LEGO set (49.99 $, 179 ₾ at Brickline), first.</summary>
     private async Task<(long Phone, long Lego)> TwoAsync()

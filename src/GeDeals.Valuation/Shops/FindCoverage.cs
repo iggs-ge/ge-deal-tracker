@@ -43,7 +43,7 @@ internal sealed class FindCoverage(AppDbContext db)
             inside.Add(Site(shop?.Name ?? source?.Name ?? code, host, source, ShopCensus.Find(host), null, here));
             seen.Add(host);
         }
-        foreach (var source in sources.Values.Where(s => s.IsShop && s.Look is null && Sells((s.ReaderRow ?? ShopSites.Find(s.Code))?.Sells, near)))
+        foreach (var source in sources.Values.Where(s => s.IsShop && s.Look is null && s.Market == MarketCodes.Georgia && Sells((s.ReaderRow ?? ShopSites.Find(s.Code))?.Sells, near)))
             if (HostOf(source) is var host && ShopCensus.Of(host) is null && seen.Add(host))
                 later.Add(Site(source.Name, host, source, ShopCensus.Find(host),
                     source.BlockedAt is not null ? "stopped" : source.WaitsForRules ? "rules" : !source.Enabled ? "off" : "next", null));

@@ -84,7 +84,7 @@ public class DashboardHealthTests : IAsyncLifetime
 
         var usa = await HealthAsync("?market=US");
         await using var check = _app.Db();
-        var codes = await check.Sources.Where(s => s.Market == MarketCodes.Usa).Select(s => s.Code).ToListAsync();
+        var codes = await check.Sources.Where(s => s.Market == MarketCodes.Usa && s.Reader != UsShops.Reader).Select(s => s.Code).ToListAsync();
         Assert.NotEmpty(usa.Sites);
         Assert.Equal(codes.Order(), usa.Sites.Select(s => s.Code).Order());
         Assert.Equal("US", usa.Market);

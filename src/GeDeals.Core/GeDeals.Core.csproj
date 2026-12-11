@@ -5,6 +5,7 @@
     <EmbeddedResource Include="Shops\shop-kinds.json" LogicalName="GeDeals.Core.Shops.shop-kinds.json" />
     <EmbeddedResource Include="Shops\shop-facts.json" LogicalName="GeDeals.Core.Shops.shop-facts.json" />
     <EmbeddedResource Include="Shops\shop-sites.json" LogicalName="GeDeals.Core.Shops.shop-sites.json" />
+    <EmbeddedResource Include="Shops\us-shops.json" LogicalName="GeDeals.Core.Shops.us-shops.json" />
     <EmbeddedResource Include="Shops\shop-census.json" LogicalName="GeDeals.Core.Shops.shop-census.json" />
     <EmbeddedResource Include="Shops\shop-brands.json" LogicalName="GeDeals.Core.Shops.shop-brands.json" />
     <EmbeddedResource Include="Shops\shop-models.json" LogicalName="GeDeals.Core.Shops.shop-models.json" />

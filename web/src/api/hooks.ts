@@ -3,6 +3,12 @@ import { useLater } from '../lib/useParams'
 import { api } from './client'
 import type {
   AlertDto,
+  UsShopSettings,
+  UsShopsPageDto,
+  UsShopsSummaryDto,
+  UsShopBlockDto,
+  UsShopFindDto,
+  UsShopPairsDto,
   LoginDto,
   MeDto,
   TelegramDto,
@@ -114,6 +120,10 @@ export const useSettings = () => useGet<AppSettings>('/settings')
 export const useSources = () => useGet<SourceDto[]>('/sources')
 // ---- markets and sources abroad (docs/PLAN_0.11.md, section 4) ----
 export const useMarkets = () => useGet<MarketDto[]>('/markets')
+/** US shops (docs/PLAN_0.14.md, sections 7.6 and 9): the summary, one page of the table, and the owner's choices. */
+export const useUsShopsSummary = () => useGet<UsShopsSummaryDto>('/us-shops/summary')
+export const useUsShops = (query: { state?: string; group?: string; q?: string; page?: number }) => useGet<UsShopsPageDto>('/us-shops', query)
+export const useUsShopSettings = () => useGet<UsShopSettings>('/settings/us-shops')
 /** "enabled" false: a product page asks nothing about the USA while it is off. */
 export const useAbroadSearches = (market = 'US', enabled = true) =>
   useQuery({ queryKey: ['/abroad/searches', { market }], queryFn: () => api.get<AbroadSearchesDto>('/abroad/searches', { market }), enabled, placeholderData: keepPreviousData })
@@ -132,6 +142,18 @@ export const useAbroadFind = (q: string, enabled = true) =>
 /** "Same in the USA?": pairs for the owner to answer, 30 at a time. "enabled" false: nothing is asked while the USA is off. */
 export const useAbroadPairs = (page: number, enabled = true) =>
   useQuery({ queryKey: ['/abroad/same', { page }], queryFn: () => api.get<AbroadPairsDto>('/abroad/same', { page }), enabled, placeholderData: keepPreviousData })
+/** The part "US shops" of a product page (docs/PLAN_0.14.md, section 7.3). */
+export const useUsShopProduct = (id: number, enabled = true) =>
+  useQuery({ queryKey: ['/products', id, 'us-shops'], queryFn: () => api.get<UsShopBlockDto>(`/products/${id}/us-shops`), enabled })
+/** US shop items like the words of a search, never a pair. */
+export const useUsShopFind = (q: string, enabled = true) =>
+  useQuery({ queryKey: ['/search/us-shops', q], queryFn: () => api.get<UsShopFindDto>('/search/us-shops', { q }), enabled: enabled && q.trim() !== '' })
+/** "Same in the USA?" for US shop items, keyed by the item id: after 0 is the first page. */
+export const useUsShopPairs = (after: number, enabled = true) =>
+  useQuery({ queryKey: ['/abroad/same/us-shops', { after }], queryFn: () => api.get<UsShopPairsDto>('/abroad/same/us-shops', after > 0 ? { after } : {}), enabled, placeholderData: keepPreviousData })
+/** The landed price of one US shop item, for both uses. */
+export const useUsItemLanded = (id: number, enabled = true) =>
+  useQuery({ queryKey: ['/us-items', id, 'landed'], queryFn: () => api.get<ImportCostDto>(`/us-items/${id}/landed`), enabled, retry: false })
 /** "How we count" and every list of Import costs (docs/PLAN_0.11.md, section 5.4). */
 export const useImportRules = (enabled = true) => useGetOne<ImportRulesDto>('/import/rules', enabled)
 /** How complete, fresh and safe the data is. Asked again every 30 seconds while a backup is being checked: it counts whole tables, and the check loads a copy of the database at the same time. */
@@ -320,7 +342,7 @@ export const useIndexKinds = () => useGet<IndexKindDto[]>('/dashboards/kinds/lis
 export const useMoneyBoard = (days: string) => useGet<DashboardMoneyDto>('/dashboards/money', days === 'all' ? {} : { days })
 export const useHealthBoard = (query: { days?: string; market?: string; show?: string; page?: number }) => useGet<DashboardHealthDto>('/dashboards/health', query)
 /** USA vs Georgia (docs/PLAN_0.12.md, section 12): a live snapshot of eBay offers paired with Georgian products, in eBay's order. */
-export const useUsaBoard = (query: { use?: string; kind?: string; page?: number }) => useGet<DashboardUsaDto>('/dashboards/usa', query)
+export const useUsaBoard = (query: { use?: string; kind?: string; page?: number; source?: string }) => useGet<DashboardUsaDto>('/dashboards/usa', query)
 /** Disappeared (docs/PLAN_0.13.md, section 5.1): shop offers we saw appear and then disappear, only the cases we can trust. */
 export const useGoneBoard = (query: { kind?: string; window?: string; shop?: string }) => useGet<DashboardGoneDto>('/dashboards/gone', query)
 /** How ideas did (docs/PLAN_0.13.md, section 6). */

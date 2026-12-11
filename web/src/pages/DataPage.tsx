@@ -183,7 +183,7 @@ function Export() {
   )
 }
 
-type SettingKey = Exclude<keyof AppSettings, 'rotationEnabled' | 'backupCopyFolder' | 'markets' | 'abroadIdeaProducts' | 'approvals' | 'import' | 'phone' | 'books'>
+type SettingKey = Exclude<keyof AppSettings, 'rotationEnabled' | 'backupCopyFolder' | 'markets' | 'abroadIdeaProducts' | 'approvals' | 'import' | 'phone' | 'books' | 'usShops'>
 
 /** Limits are the ones the API enforces (docs/TECHNICAL.md section 8). */
 const settingGroups: { title: Key; fields: { key: SettingKey; min: number; max: number; pct?: true }[] }[] = [

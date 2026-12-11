@@ -1,7 +1,9 @@
 import { useState, type ReactNode } from 'react'
-import { useAbroadOffers, useOfferLanded } from '../api/hooks'
+import { useAbroadOffers, useOfferLanded, useUsItemLanded } from '../api/hooks'
 import type { AbroadOfferDto } from '../api/types'
 import { useI18n } from '../i18n'
+import { today } from '../lib/format'
+import { Age, useAgeWords } from './domain'
 import { ImportCostAnswer, lari } from './Landed'
 import { ActionError, Button, Dialog, ExternalLink, Loaded, Notice, Tag } from './ui'
 
@@ -54,33 +56,65 @@ function Part({ title, offers }: { title: string; offers: AbroadOfferDto[] }) {
 /** One US offer: dollar price beside the landed price, its age, how long it may be shown, and the source's own page. <code>above</code>: how it belongs to a product. */
 export function Offer({ offer, above }: { offer: AbroadOfferDto; above?: ReactNode }) {
   const { t, f } = useI18n()
-  const usd = (value: number) => `${f.num(value, 2)} $`
+  const usd = f.usd
+  const shop = offer.shop
   return (
     <li className="space-y-1 px-3 py-2.5 text-sm">
       {above}
       <p className="font-medium">{offer.title}</p>
       <div className="flex flex-wrap items-center gap-2">
         <Tag tone="neutral">{t(`abroad.condition.${offer.condition}`)}</Tag>
-        <span>
-          {usd(offer.priceUsd)}
+        <span className="tabular-nums">
+          {shop?.priceFrom ? t('usShow.from', { usd: usd(offer.priceUsd) }) : usd(offer.priceUsd)}
+          {shop?.oldUsd != null && <span className="text-muted"> {t('usShow.was', { usd: usd(shop.oldUsd) })}</span>}
           {' · '}
-          {offer.shippingUsd === null ? t('offers.shippingNotSaid') : t('offers.shipping', { usd: usd(offer.shippingUsd) })}
+          {shop ? t('usShow.shipping') : offer.shippingUsd === null ? t('offers.shippingNotSaid') : t('offers.shipping', { usd: usd(offer.shippingUsd) })}
         </span>
         <span className="font-semibold">
-          {offer.landedResellGel === null ? (offer.missing ?? t('landed.noTotal')) : t('offers.landed', { gel: lari(offer.landedResellGel) })}
+          {offer.landedResellGel === null ? (offer.missing ?? t('landed.noTotal')) : t('offers.landed', { gel: f.aboutGel(offer.landedResellGel) })}
         </span>
         {offer.landedOwnGel !== null && <span className="text-muted">{t('offers.own', { gel: lari(offer.landedOwnGel) })}</span>}
         <Estimates offer={offer} />
       </div>
-      <p className="text-muted">
-        {t('offers.seen', { when: f.relative(offer.seenAt), source: offer.sourceName, until: f.dateTime(offer.shownUntil) })}
-        {offer.attribution && <span className="ml-2 font-medium text-ink">{offer.attribution}</span>}
-      </p>
+      {shop ? (
+        <UsShopSeen offer={offer} />
+      ) : (
+        <p className="text-muted">
+          {t('offers.seen', { when: f.relative(offer.seenAt), source: offer.sourceName, until: f.dateTime(offer.shownUntil) })}
+          {offer.attribution && <span className="ml-2 font-medium text-ink">{offer.attribution}</span>}
+        </p>
+      )}
       <div className="flex flex-wrap items-center gap-3">
         <HowWeCount offer={offer} />
-        <ExternalLink href={offer.url}>{t('offers.open', { source: offer.sourceName })}</ExternalLink>
+        <ExternalLink href={offer.url}>{t(shop ? 'usShow.open' : 'offers.open', { source: offer.sourceName })}</ExternalLink>
       </div>
     </li>
+  )
+}
+
+/**
+ * What a US shop says of its item beyond the price (docs/PLAN_0.14.md, sections 7.2 and 7.4): the shop and the age of its price, the weight the forwarder
+ * charges by (the shop's grams, or the weight of its kind as an estimate), stock, and of how many shops it is the cheapest with the ages of their prices.
+ */
+export function UsShopSeen({ offer }: { offer: AbroadOfferDto }) {
+  const { t, f } = useI18n()
+  const { seen } = useAgeWords()
+  const shop = offer.shop
+  if (!shop) return null
+  return (
+    <span className="block space-y-0.5 text-muted">
+      <span className="flex flex-wrap items-center gap-x-2">
+        <span>{t('usShow.at', { source: offer.sourceName })}</span>
+        <Age day={today(Date.parse(offer.seenAt))} at={offer.seenAt} oldNote />
+      </span>
+      <span className="block">
+        {shop.grams !== null && shop.grams > 0 ? t('usShow.grams', { kg: f.num(shop.grams / 1000, shop.grams < 1000 ? 2 : 1) }) : t('usShow.noGrams')}
+        {!shop.inStock && ` · ${t('usShow.outOfStock')}`}
+      </span>
+      {shop.shops > 1 && shop.oldestSeenAt && (
+        <span className="block">{t('usShow.cheapestOf', { n: shop.shops, count: f.num(shop.shops), oldest: seen(today(Date.parse(shop.oldestSeenAt))) })}</span>
+      )}
+    </span>
   )
 }
 
@@ -111,7 +145,10 @@ export function HowWeCount({ offer }: { offer: AbroadOfferDto }) {
 
 function OfferCost({ offer }: { offer: AbroadOfferDto }) {
   const { t } = useI18n()
-  const cost = useOfferLanded(offer.id)
+  // A US shop item has its own breakdown; an offer of eBay or Best Buy its own.
+  const offerCost = useOfferLanded(offer.id, offer.shop === null)
+  const itemCost = useUsItemLanded(offer.id, offer.shop !== null)
+  const cost = offer.shop ? itemCost : offerCost
   if (cost.error) return <ActionError error={cost.error} />
   return (
     <Loaded query={cost}>
@@ -119,7 +156,7 @@ function OfferCost({ offer }: { offer: AbroadOfferDto }) {
         <div className="space-y-3">
           {offer.attribution && <p className="text-sm font-medium">{offer.attribution}</p>}
           <ImportCostAnswer cost={data} />
-          <p className="text-sm text-muted">{t('offers.noHistory')}</p>
+          <p className="text-sm text-muted">{t(offer.shop ? 'usShow.asking' : 'offers.noHistory')}</p>
         </div>
       )}
     </Loaded>

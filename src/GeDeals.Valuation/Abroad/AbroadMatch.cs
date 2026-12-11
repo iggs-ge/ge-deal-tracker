@@ -17,9 +17,14 @@ public sealed record PairSide(
 /// <param name="Brand">The brand that its title names for its kind (<see cref="ShopBrands.Of"/>), worked out once: it is slow.</param>
 /// <param name="OwnKey">The offer itself, not its barcode or model: <see cref="AbroadMatch.OwnKeyOf"/>.</param>
 /// <param name="LandedGel">To resell in Tbilisi. Null: no rate or no weight.</param>
+/// <param name="LegoSet">A US shop item: the LEGO set number of its title or sku (<c>us_items.lego_set</c>).</param>
+/// <param name="FromShop">
+/// A US shop item (docs/PLAN_0.14.md, section 7.1): no barcode, so only proposals by a LEGO set number, a maker code or a model; never by words, and never
+/// a thing for a set (a light kit, a display case).
+/// </param>
 public sealed record PairOffer(
     string SourceName, bool ByCodes, string Title, AbroadCondition Condition, string? KindCode, string? Brand, string? DeviceKey, string? Gtin13, string? MakerKey, string UsKey, string OwnKey,
-    decimal? LandedGel);
+    decimal? LandedGel, string? LegoSet = null, bool FromShop = false);
 
 /// <param name="AnswerKey">What the owner's answer is kept for: the barcode, the whole model, else the offer's own US identity.</param>
 /// <param name="Model">With <see cref="PairReason.Model"/>: "Apple iPhone 15, 128 GB".</param>
@@ -51,6 +56,13 @@ public static partial class AbroadMatch
         "instructions only", "manual only", "box only", "empty box", "no box", "for parts", "parts only", "replica", "copy", "damaged", "broken", "moc",
     ];
 
+    /// <summary>
+    /// Of US shop titles only (docs/PLAN_0.14.md, section 7.1): a thing for a set or for a device, not the thing itself. Only when the Georgian titles do not
+    /// have it too. eBay is not changed.
+    /// </summary>
+    public static readonly string[] ShopNeverWords =
+        ["light kit", "lighting kit", "led", "lights", "display", "display case", "stand", "acrylic", "frame", "sticker", "decal", "for lego"];
+
     /// <summary>Words that say what the item is, not its state: a barcode or maker code of the product says that better.</summary>
     private static readonly string[] WhatItIs = ["bundle", "case", "cover", "compatible", "custom", "minifigure", "minifigures", "minifig", "minifigs", "moc"];
 
@@ -72,6 +84,8 @@ public static partial class AbroadMatch
         if (Array.Find(NeverWords, w => us.Contains($" {w} ", StringComparison.Ordinal) && !georgian.Contains($" {w} ", StringComparison.Ordinal)
                 && !(sameCode && WhatItIs.Contains(w)) && !(judged && JudgedAtPrice.Contains(w))) is { } word)
             return $"Its title says \"{word}\".";
+        if (offer.FromShop && Array.Find(ShopNeverWords, w => us.Contains($" {w} ", StringComparison.Ordinal) && !georgian.Contains($" {w} ", StringComparison.Ordinal)) is { } shopWord)
+            return $"Its title says \"{shopWord}\".";
         if (offer.DeviceKey is not null && product.DeviceKey is not null && !ShopSame.SameModel(offer.DeviceKey, product.DeviceKey))
             return "Another model.";
         return null;
@@ -91,14 +105,19 @@ public static partial class AbroadMatch
             return null;
         if (offer.Gtin13 is { } gtin && product.Barcodes.Contains(gtin))
             return new(PairReason.Gtin, GtinKey + gtin, $"{offer.SourceName} says this barcode: {gtin}", null);
-        if (product.ModelKey is { } key && key.StartsWith(Lego, StringComparison.Ordinal) && LegoNumbers(offer.Title).Contains(key[Lego.Length..]))
+        if (product.ModelKey is { } key && key.StartsWith(Lego, StringComparison.Ordinal)
+            && (offer.LegoSet == key[Lego.Length..] || LegoNumbers(offer.Title).Contains(key[Lego.Length..])))
             return new(PairReason.LegoSet, offer.OwnKey, $"Same LEGO set number {key[Lego.Length..]}", null);
+        // A US shop whose vendor is the brand, with the brand's code in its sku or title: answered for the item itself, as a LEGO number.
+        if (offer.FromShop && offer.MakerKey is { } maker && maker == product.ModelKey && !maker.StartsWith(Lego, StringComparison.Ordinal))
+            return new(PairReason.MakerCode, offer.OwnKey, $"Same maker code {maker[(maker.IndexOf(':') + 1)..].ToUpperInvariant()}", null);
         if (offer.DeviceKey is { } device && product.DeviceKey is not null && offer.KindCode is { } kind)
         {
             var model = ShopModels.Of(kind, null, offer.Title)?.Shown ?? device;
             return new(PairReason.Model, DeviceKeyPrefix + device, $"Same model by the titles: {model}", model);
         }
-        if (offer.KindCode == product.KindCode && Near(offer.LandedGel, product.Price) && product.Brand is { } brand && offer.Brand is { } offerBrand
+        // Words of a US shop are for search only, never a pair (docs/PLAN_0.14.md, section 7.1).
+        if (!offer.FromShop && offer.KindCode == product.KindCode && Near(offer.LandedGel, product.Price) && product.Brand is { } brand && offer.Brand is { } offerBrand
             && ShopIdentity.Plain(offerBrand) == ShopIdentity.Plain(brand) && product.Titles.Count > 0
             && ShopModels.IsPlain(product.KindCode, offer.Title) == ShopModels.IsPlain(product.KindCode, product.Titles[0])
             && (ShopSize.Parse(offer.Title) is not { } size || ShopSize.Parse(product.Titles[0]) is not { } other || size == other)

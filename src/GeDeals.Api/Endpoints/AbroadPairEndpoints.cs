@@ -219,6 +219,8 @@ internal static class AbroadPairEndpoints
             var proposing = AbroadCatalog.Sources.Where(s => !s.PairsByCodes).Select(s => s.Code).ToList();
             var held = await AbroadPairing.HeldAsync(db, now, AbroadPairing.Shown(db, now).Where(o => proposing.Contains(o.SourceCode)
                 && (o.UsKey == key || o.SourceCode + ":" + o.ExternalId == key || AbroadMatch.GtinKey + o.Gtin13 == key || AbroadMatch.DeviceKeyPrefix + o.DeviceKey == key)), ct);
+            // US shop items too (docs/PLAN_0.14.md, section 7.1): their own key, or their whole model.
+            held.AddRange(await UsShopOffers.ForKeyAsync(db, now, key, ct));
             if (held.Select(h => AbroadMatch.Propose(h.Pair, side)).FirstOrDefault(p => p?.AnswerKey == key) is not { } proposal)
                 return Validation.Conflict("notAPair", "This pair is not proposed now: the US offer may not be shown any more, or it does not pass the rules.");
             reason = proposal.Reason.ToString();

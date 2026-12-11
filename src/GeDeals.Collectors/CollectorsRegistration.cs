@@ -46,6 +46,9 @@ public static class CollectorsRegistration
         foreach (var row in ShopSites.All)
             services.AddSingleton<IShopConnector>(new ShopSystemConnector(row));
         services.AddScoped<SiteClient>();
+        services.AddScoped<UsDoor>();
+        services.AddScoped<IUsListService, UsLister>();
+        services.AddSingleton<IDnsLookup, SystemDns>();
         services.AddScoped<SiteCategories>();
         services.AddScoped<PageReader>();
         services.AddScoped<ICollectionService, CollectionService>();

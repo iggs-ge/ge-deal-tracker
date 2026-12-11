@@ -58,6 +58,8 @@ const PAGES = [
   '/resell/books', '/resell/books?show=year', '/resell/books/2026', '/resell/ideas-results', '/resell/ideas-results?after=90', '/resell/ideas-results?after=30&kind=niche',
   // 0.13, SELL: help me sell, a purchase without a shop price, one with a shop and used price, and a plan.
   '/resell/purchases/1/sell', '/resell/purchases/6/sell', '/resell/purchases/4/sell',
+  // 0.14, USSHOW: US shops on a product page, in search, in "Same in the USA?" and on USA vs Georgia.
+  '/settings#us-shops', '/dashboards/usa?source=us-shops', '/dashboards/usa?source=ebay-us', '/dashboards/usa?source=bestbuy', '/shops/find?q=maleficent', '/settings/sites/unsorted?tab=usa',
 ]
 
 const consoleError = vi.spyOn(console, 'error').mockImplementation(() => {})

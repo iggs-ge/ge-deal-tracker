@@ -107,7 +107,7 @@ describe('the parts in 4 groups', () => {
 describe('USA vs Georgia', () => {
   test('with the USA off it says so, what it needs, and Cost of a US price works in its place', async () => {
     const user = userEvent.setup()
-    renderApp('/dashboards/usa', 'full', (url, answer) => {
+    renderApp('/dashboards/usa?source=ebay-us', 'full', (url, answer) => {
       if (url === '/api/settings') (answer as AppSettings).markets = ['GE']
       if (url.startsWith('/api/dashboards/usa')) (answer as DashboardUsaDto).marketOn = false
     })
@@ -122,14 +122,14 @@ describe('USA vs Georgia', () => {
   })
 
   test('with the USA on and no key: "No key yet", a link to the eBay card, and Cost of a US price', async () => {
-    renderApp('/dashboards/usa')
+    renderApp('/dashboards/usa?source=ebay-us')
     expect(await main().findByText('No key yet', {}, { timeout: 10_000 })).toBeTruthy()
     expect(main().getByRole('link', { name: 'eBay in Sources of the USA' }).getAttribute('href')).toBe('/settings/sites?market=US')
     expect(await main().findByLabelText('Price in the US shop')).toBeTruthy()
   })
 
   test("rows are in eBay's order, each with the difference, both prices with their age, and every landed part", async () => {
-    const { client } = renderApp('/dashboards/usa')
+    const { client } = renderApp('/dashboards/usa?source=ebay-us')
     await bothSaid(client)
     const list = await main().findByRole('heading', { name: 'Landed to resell against the cheapest Georgian shop' }, { timeout: 10_000 })
     const rows = within(list.closest('section')!)
@@ -155,7 +155,7 @@ describe('USA vs Georgia', () => {
     expect(table.queryByRole('rowheader', { name: 'VAT' })).toBeNull()
     await userEvent.setup().click(phone.getByRole('button', { name: 'Every part' }))
     expect(phone.getByRole('button', { name: 'Every part' }).getAttribute('aria-expanded')).toBe('true')
-    const answer = (await (await fetch('/api/dashboards/usa')).json()) as DashboardUsaDto
+    const answer = (await (await fetch('/api/dashboards/usa?source=ebay-us')).json()) as DashboardUsaDto
     const landed = answer.rows.find((x) => x.productId === IPHONE_ID)!.landed!
     for (const x of landed.parts) expect(table.getByRole('rowheader', { name: x.name })).toBeTruthy()
     expect(table.getAllByText('estimate')).toHaveLength(landed.parts.filter((x) => x.estimate).length)
@@ -170,13 +170,14 @@ describe('USA vs Georgia', () => {
     expect(main().getAllByRole('link', { name: /^Open on eBay/ })).toHaveLength(2)
     expect(main().getByText(/^Differences between asking prices with estimated costs, not profit\./)).toBeTruthy()
     expect(main().getByText('No history of US prices is kept: eBay allows only short copies.')).toBeTruthy()
-    expect(main().queryByText(/Best Buy/)).toBeNull()
+    // Best Buy is only a choice of the source above, never in the rows.
+    expect(within(list.closest('section')!).queryByText(/Best Buy/)).toBeNull()
     // The tiles count every row of the kind.
     expect(main().getByText('Paired products').parentElement!.textContent).toMatch(/^Paired products 2 of 4 eBay offers/)
   })
 
   test('the rows keep the order of the answer: the page never sorts them', async () => {
-    const { client } = renderApp('/dashboards/usa', 'full', (url, answer) => {
+    const { client } = renderApp('/dashboards/usa?source=ebay-us', 'full', (url, answer) => {
       if (url.startsWith('/api/dashboards/usa')) (answer as DashboardUsaDto).rows.reverse()
     })
     await bothSaid(client)
@@ -190,7 +191,7 @@ describe('USA vs Georgia', () => {
   test('for your own use and a kind are choices of the address', async () => {
     const user = userEvent.setup()
     const asked: string[] = []
-    const { client } = renderApp('/dashboards/usa', 'full', (url) => asked.push(url))
+    const { client } = renderApp('/dashboards/usa?source=ebay-us', 'full', (url) => asked.push(url))
     await bothSaid(client)
     await main().findByRole('heading', { name: 'Landed to resell against the cheapest Georgian shop' }, { timeout: 10_000 })
     await user.click(main().getByRole('radio', { name: 'For my own use' }))
@@ -199,7 +200,7 @@ describe('USA vs Georgia', () => {
         name: 'Landed for your own use against the cheapest Georgian shop',
       }),
     ).toBeTruthy()
-    expect(asked).toContain('/api/dashboards/usa?use=own')
+    expect(asked).toContain('/api/dashboards/usa?source=ebay-us&use=own')
     const kind = within(main().getByRole('group', { name: 'Choose what to compare' })).getByLabelText('Kind')
     expect(
       within(kind)
@@ -214,11 +215,11 @@ describe('USA vs Georgia', () => {
           .map((x) => x.textContent),
       ).toEqual(['Apple iPhone 15 128GB Black']),
     )
-    expect(asked).toContain('/api/dashboards/usa?use=own&kind=phones')
+    expect(asked).toContain('/api/dashboards/usa?source=ebay-us&use=own&kind=phones')
   })
 
   test('with eBay on but nothing paired it says to answer "Same in the USA?"', async () => {
-    renderApp('/dashboards/usa', 'full', (url, answer) => {
+    renderApp('/dashboards/usa?source=ebay-us', 'full', (url, answer) => {
       if (url.startsWith('/api/dashboards/usa'))
         Object.assign(answer as DashboardUsaDto, {
           ebay: {
@@ -236,7 +237,7 @@ describe('USA vs Georgia', () => {
   test('a page past the end says so and leads back to the first page; the tiles stay', async () => {
     const user = userEvent.setup()
     const asked: string[] = []
-    const { client } = renderApp('/dashboards/usa?page=3', 'full', (url) => asked.push(url))
+    const { client } = renderApp('/dashboards/usa?source=ebay-us&page=3', 'full', (url) => asked.push(url))
     await bothSaid(client)
     expect(await main().findByText('No row on this page', {}, { timeout: 10_000 })).toBeTruthy()
     expect(main().queryByText('No US offer to set against Georgia now')).toBeNull()
@@ -247,12 +248,12 @@ describe('USA vs Georgia', () => {
         name: 'Landed to resell against the cheapest Georgian shop',
       }),
     ).toBeTruthy()
-    expect(asked.filter((x) => x.startsWith('/api/dashboards/usa')).at(-1)).toBe('/api/dashboards/usa')
+    expect(asked.filter((x) => x.startsWith('/api/dashboards/usa')).at(-1)).toBe('/api/dashboards/usa?source=ebay-us')
   })
 
   test('a kept kind with no row now says so and offers all kinds', async () => {
     const user = userEvent.setup()
-    const { client } = renderApp('/dashboards/usa?kind=phones', 'full', (url, answer) => {
+    const { client } = renderApp('/dashboards/usa?source=ebay-us&kind=phones', 'full', (url, answer) => {
       if (url.startsWith('/api/dashboards/usa') && url.includes('kind=phones')) Object.assign(answer as DashboardUsaDto, { rows: [], total: 0 })
     })
     await bothSaid(client)
@@ -267,28 +268,28 @@ describe('USA vs Georgia', () => {
     const asked: string[] = []
     // The mock has 2 rows: page 2 of 15 gets the rows of page 1 again.
     let kept: DashboardUsaDto['rows'] = []
-    const { client } = renderApp('/dashboards/usa?page=2', 'full', (url, answer) => {
+    const { client } = renderApp('/dashboards/usa?source=ebay-us&page=2', 'full', (url, answer) => {
       asked.push(url)
       if (!url.startsWith('/api/dashboards/usa')) return
       const board = answer as DashboardUsaDto
-      if (url === '/api/dashboards/usa') kept = board.rows
+      if (url === '/api/dashboards/usa?source=ebay-us') kept = board.rows
       Object.assign(board, {
         total: 15,
         rows: board.rows.length > 0 ? board.rows : kept,
       })
     })
     await bothSaid(client)
-    await fetch('/api/dashboards/usa')
+    await fetch('/api/dashboards/usa?source=ebay-us')
     await client.invalidateQueries()
     expect(await main().findByText('Page 2 of 2', {}, { timeout: 10_000 })).toBeTruthy()
-    expect(asked).toContain('/api/dashboards/usa?page=2')
+    expect(asked).toContain('/api/dashboards/usa?source=ebay-us&page=2')
     await user.click(main().getByRole('button', { name: 'Previous' }))
     expect(await main().findByText('Page 1 of 2')).toBeTruthy()
   })
 
   test('a row without a landed total or a Georgian price says why, with no figure; a long name wraps', async () => {
     const name = 'A very long name '.repeat(12).trim()
-    const { client } = renderApp('/dashboards/usa', 'full', (url, answer) => {
+    const { client } = renderApp('/dashboards/usa?source=ebay-us', 'full', (url, answer) => {
       if (!url.startsWith('/api/dashboards/usa')) return
       const [first, second] = (answer as DashboardUsaDto).rows
       if (!first || !second) return
@@ -321,17 +322,17 @@ describe('USA vs Georgia', () => {
     expect(rows[1].queryByText(/less than the|more than the/)).toBeNull()
   })
 
-  test('the difference keeps the one decimal of the answer: never rounded twice', async () => {
-    const { client } = renderApp('/dashboards/usa', 'full', (url, answer) => {
+  test('the difference is said in whole percents (DESIGN.md, Wording)', async () => {
+    const { client } = renderApp('/dashboards/usa?source=ebay-us', 'full', (url, answer) => {
       const first = (answer as DashboardUsaDto | undefined)?.rows?.[0]
       if (url.startsWith('/api/dashboards/usa') && first) Object.assign(first, { differenceGel: -16.43, differencePct: -5.5 })
     })
     await bothSaid(client)
-    expect(await main().findByText('16.43 ₾ less than the cheapest Georgian shop (−5.5%)', {}, { timeout: 10_000 })).toBeTruthy()
+    expect(await main().findByText('16.43 ₾ less than the cheapest Georgian shop (−6%)', {}, { timeout: 10_000 })).toBeTruthy()
   })
 
   test('without a dollar rate: the notice and Cost of a US price, with no choices', async () => {
-    const { client } = renderApp('/dashboards/usa', 'full', (url, answer) => {
+    const { client } = renderApp('/dashboards/usa?source=ebay-us', 'full', (url, answer) => {
       if (url.startsWith('/api/dashboards/usa')) (answer as DashboardUsaDto).rateDay = null
     })
     await bothSaid(client)

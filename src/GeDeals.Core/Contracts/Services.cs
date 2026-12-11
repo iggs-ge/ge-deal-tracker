@@ -223,7 +223,11 @@ public sealed record ShopPriceQuery(
 public sealed record ImportQuery(decimal? Money = null, NicheRisk? Risk = null, string? Kind = null, string? Niche = null, int Page = 1);
 
 /// <param name="Kind">A kind code that exists. Null: all kinds.</param>
-public sealed record UsaQuery(LandedUse Use = LandedUse.Resell, string? Kind = null, int Page = 1);
+/// <param name="Source">us-shops (the default), ebay-us, or bestbuy (display only): docs/PLAN_0.14.md, section 7.5.</param>
+public sealed record UsaQuery(LandedUse Use = LandedUse.Resell, string? Kind = null, int Page = 1, string Source = UsaQuery.UsShops)
+{
+    public const string UsShops = "us-shops";
+}
 
 /// <summary>Implemented in GeDeals.Valuation. Ideas from the USA (docs/PLAN_0.11.md, section 8.1). Calls no site and changes nothing.</summary>
 public interface IImportService
@@ -371,6 +375,12 @@ public interface IShopReader
     /// <param name="busy">Codes of the sites that are read at this moment.</param>
     Task<string?> NextAsync(IReadOnlyCollection<string> busy, CancellationToken ct);
 
+    /// <summary>
+    /// The US shop whose turn it is in the one US lane (docs/PLAN_0.14.md, section 5.3). Null: US shops are off, the lane waits, the hour or the day is used
+    /// up, or none is due. Calls no site. Its pages are read by <see cref="ReadAsync"/> like any other.
+    /// </summary>
+    Task<string?> NextUsAsync(CancellationToken ct);
+
     /// <summary>The next pages of one site. Problems of the site are recorded in collection_runs, not thrown.</summary>
     /// <param name="products">Gets the products whose prices must be judged again, also when the reading is cut off.</param>
     /// <returns>The number of the run. Null: nothing was due.</returns>
@@ -384,6 +394,23 @@ public interface IShopReader
 
     /// <summary>Lists with goods of this kind that are longer than we read. Calls no site.</summary>
     Task<IReadOnlyList<ShopCutDto>> CutAsync(string kindCode, CancellationToken ct);
+}
+
+/// <summary>
+/// Implemented in GeDeals.Collectors. Keeps the list of US shops (docs/PLAN_0.14.md, sections 6.3 to 6.6): the monthly refresh of kept shops, the check of
+/// candidates, and the places of the groups. A step of the one US lane, after the reading of the day.
+/// </summary>
+public interface IUsListService
+{
+    /// <summary>One step: a refresh that is due, else the check of the next candidate. False: nothing to do now, or no request may be sent.</summary>
+    Task<bool> NextAsync(CancellationToken ct);
+}
+
+/// <summary>The addresses of a host name. Only for the DNS check of the list of US shops; no request goes to the shop.</summary>
+public interface IDnsLookup
+{
+    /// <summary>Empty: the name has no address.</summary>
+    Task<System.Net.IPAddress[]> AddressesAsync(string host, CancellationToken ct);
 }
 
 /// <summary>What to update now.</summary>

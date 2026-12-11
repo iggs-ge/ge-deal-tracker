@@ -39,7 +39,7 @@ public class DatabaseTests(TestDatabase database) : IClassFixture<TestDatabase>
         }
 
         await using var check = database.NewContext();
-        Assert.Equal(23 + ShopSites.All.Count + GeDeals.Core.Abroad.AbroadCatalog.Sources.Count, await check.Sources.CountAsync());
+        Assert.Equal(23 + ShopSites.All.Count + GeDeals.Core.Abroad.AbroadCatalog.Sources.Count + UsShops.Research.Count(r => r.Shopify), await check.Sources.CountAsync());
         Assert.Equal(276, await check.Shops.CountAsync()); // two of the rows were known before as shops without a site
         Assert.Equal(3, await check.FocusTargets.CountAsync());
         Assert.All(await check.CostProfiles.ToListAsync(), p => Assert.False(p.CostsSet));

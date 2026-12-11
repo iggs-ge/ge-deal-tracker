@@ -12,12 +12,15 @@ using Microsoft.EntityFrameworkCore;
 namespace GeDeals.Collectors;
 
 /// <summary>Reads the shops in slices of a few pages of one site (docs/TECHNICAL_SHOPS.md, section 8).</summary>
-internal sealed partial class ShopReader(AppDbContext db, SiteClient client, PageReader reader, IEnumerable<IShopConnector> connectors, RawStore raw, TimeProvider clock) : IShopReader
+internal sealed partial class ShopReader(AppDbContext db, SiteClient client, UsDoor door, PageReader reader, IEnumerable<IShopConnector> connectors, RawStore raw, TimeProvider clock) : IShopReader
 {
     /// <summary>In a key of shop_lists: the filter for lower prices is not there.</summary>
     public const string WithoutFilter = ":all";
 
     private const int PagesAtOnce = 20;
+
+    /// <summary>Days of runs that the plan looks at.</summary>
+    private const int RunDays = 14;
 
     /// <summary>With fewer goods than this a shop can change a lot without being broken.</summary>
     private const int FewestToCompare = 10, FewestForStock = 20;
@@ -77,6 +80,9 @@ internal sealed partial class ShopReader(AppDbContext db, SiteClient client, Pag
 
     public async Task<int?> ReadAsync(string code, ICollection<long> products, CancellationToken ct)
     {
+        // A US shop goes its own way: no product of it is judged with Georgian prices (docs/PLAN_0.14.md, section 5.3).
+        if (await db.Sources.AsNoTracking().AnyAsync(s => s.Code == code && s.Reader == UsShops.Reader, ct))
+            return await ReadUsAsync(code, ct);
         if (await ReadUpdateAsync(code, products, ct) is { } update)
             return update;
         async Task<(ShopSite Site, ShopList List, int Page)?> NextAsync() =>
@@ -583,11 +589,14 @@ internal sealed partial class ShopReader(AppDbContext db, SiteClient client, Pag
     {
         var today = TbilisiTime.Today(clock);
         var start = TbilisiTime.StartOfDayUtc(today);
-        var sources = await db.Sources.AsNoTracking().Where(s => (only == null || s.Code == only) && s.Look == null && (s.Reader != null || SourceCodes.Shops.Contains(s.Code))).ToListAsync(ct);
+        // Only Georgian shops: a US shop is read by its own branch (docs/PLAN_0.14.md, section 5.5).
+        var sources = await db.Sources.AsNoTracking().Where(s => (only == null || s.Code == only) && s.Look == null && s.Market == MarketCodes.Georgia && (s.Reader != null || SourceCodes.Shops.Contains(s.Code))).ToListAsync(ct);
         var states = (await db.ShopLists.AsNoTracking().Where(l => only == null || l.SourceCode == only).ToListAsync(ct)).ToLookup(s => s.SourceCode);
         var used = (await db.SourceUsage.AsNoTracking().Where(u => u.Day == today && (only == null || u.SourceCode == only)).ToListAsync(ct)).ToLookup(u => u.SourceCode);
         // The runs of "Update now" are no part of the round. Their pages count in the pages of the day, but they move no day of the round (ReadEveryDays).
-        var runs = db.CollectionRuns.Where(r => r.Kind == RunKind.Shop && r.UpdateId == null && (only == null || r.SourceCode == only));
+        // The longest round is 7 days: runs of the last 14 are enough, and the index on (source_code, started_at) serves them (docs/PLAN_0.14.md, section 5.5).
+        var runsSince = start.AddDays(-RunDays);
+        var runs = db.CollectionRuns.Where(r => r.Kind == RunKind.Shop && r.UpdateId == null && r.StartedAt >= runsSince && (only == null || r.SourceCode == only));
         var asked = (await runs.Where(r => r.PagesFetched > 0 && r.StartedAt < start).GroupBy(r => r.SourceCode).Select(g => new { g.Key, At = g.Max(r => r.StartedAt) })
             .ToListAsync(ct)).ToDictionary(x => x.Key, x => TbilisiTime.DayOf(x.At));
         var askedToday = (await runs.Where(r => r.PagesFetched > 0 && r.StartedAt >= start).Select(r => r.SourceCode).Distinct().ToListAsync(ct)).ToHashSet();

@@ -49,6 +49,7 @@ import { createResell } from './mockResell'
 import { createBooks } from './mockBooks'
 import { createSell } from './mockSell'
 import { createShops } from './mockShops'
+import { createUsShops } from './mockUsShops'
 import { codesBelow, kindOf } from './mockTree'
 
 /**
@@ -371,6 +372,7 @@ const settings: AppSettings = {
   sweepPagesPerDay: 20, focusMaxPages: 5, focusStopAfterUnchanged: 15, heartbeatHours: 24, directChecksPerSourcePerDay: 30, directCheckAfterDays: 3, minComparables: 12,
   comparableWindowDays: 30, minHistoryDays: 14, minRemovedForResaleTime: 5, firstOfferPct: 5, suspiciousBelowPct: 30, marginPct: 10, oldAdDays: 90, rotationEnabled: true, liveCheckMaxPages: 10, telegramMaxPerRun: 10,
   backupCopyFolder: null, markets: ['GE'], abroadIdeaProducts: 50, approvals: {}, import: IMPORT_SETTINGS, phone: { kinds: [], perDay: 20, onSince: null }, books: { status: 'unknown' },
+  usShops: { on: false, groups: {}, leftOutKinds: [], onSince: null },
 }
 
 export const problem = (status: number, detail: string, errors?: Record<string, string[]>, code?: string): MockResponse => ({ status, body: { title: 'Problem', status, detail, code, errors } })
@@ -388,6 +390,7 @@ export function createMock(scenario: Scenario, { server = false }: { server?: bo
   let appSettings: AppSettings = { ...settings, backupCopyFolder: full ? 'F:\\' : null, markets: full ? ['GE', 'US'] : ['GE'], approvals: full ? { 'ebay-us': { state: 'waiting', on: null } } : {} }
   const phone = createPhone(scenario, (next) => (appSettings = { ...appSettings, phone: next }))
   appSettings = { ...appSettings, phone: phone.settings() }
+  const usShops = createUsShops(scenario, () => appSettings.markets.includes('US'))
   let nextId = 100
 
   const listings = hasListings ? makeListings(scenario) : []
@@ -439,7 +442,7 @@ export function createMock(scenario: Scenario, { server = false }: { server?: bo
   const timing = createTiming(scenario)
   const ideas = createIdeas(scenario, () => (handle('GET', '/api/flips').body as FlipsDto).summary)
   const importCosts = createImport(scenario, () => appSettings)
-  const abroad = createAbroad(scenario, () => appSettings, importCosts.landed)
+  const abroad = createAbroad(scenario, () => appSettings, importCosts.landed, usShops.reading)
 
   const rules: RuleDto[] = [
     { id: 5, name: 'Good deal', match: 'all', conditions: [{ signal: 'goodDeal' }], channel: 'telegram', enabled: true, isDefault: true, focusTargetIds: [1, 2, 3, 4], dealCount: full ? 4 : 0 },
@@ -609,7 +612,7 @@ export function createMock(scenario: Scenario, { server = false }: { server?: bo
       return ok(moneyOf(handle('GET', '/api/flips').body as FlipsDto, niches.choices().money, set, days === 'all' ? null : Number(days)))
     }
     if (method === 'GET' && pathname === '/api/dashboards/health') return healthOf(scenario, handle('GET', '/api/sources').body as SourceDto[], query)
-    const answer = sell.handle(method, pathname.slice('/api'.length), body) ?? books.handle(method, pathname.slice('/api'.length), query, body) ?? phone.handle(method, pathname.slice('/api'.length), body) ?? gone.handle(method, pathname.slice('/api'.length), query) ?? timing.handle(method, pathname.slice('/api'.length), query) ?? ideas.handle(method, pathname.slice('/api'.length), query) ?? moves.handle(method, pathname.slice('/api'.length), query) ?? abroad.handle(method, pathname.slice('/api'.length), query, body, () => sources) ?? importCosts.handle(method, pathname.slice('/api'.length), body) ?? health.handle(method, pathname.slice('/api'.length)) ?? siteChanges.handle(method, resource, id, action, part, body) ?? resell.budget(method, pathname.slice('/api'.length), query, body) ?? niches.handle(method, resource, id, action, part, query, body) ?? shops.handle(method, pathname.slice('/api'.length), query, body) ?? resell.handle(method, resource, id, action, part, query, body) ?? market.handle(method, resource, id, action, query, body)
+    const answer = usShops.handle(method, pathname.slice('/api'.length), query, body) ?? sell.handle(method, pathname.slice('/api'.length), body) ?? books.handle(method, pathname.slice('/api'.length), query, body) ?? phone.handle(method, pathname.slice('/api'.length), body) ?? gone.handle(method, pathname.slice('/api'.length), query) ?? timing.handle(method, pathname.slice('/api'.length), query) ?? ideas.handle(method, pathname.slice('/api'.length), query) ?? moves.handle(method, pathname.slice('/api'.length), query) ?? abroad.handle(method, pathname.slice('/api'.length), query, body, () => sources) ?? importCosts.handle(method, pathname.slice('/api'.length), body) ?? health.handle(method, pathname.slice('/api'.length)) ?? siteChanges.handle(method, resource, id, action, part, body) ?? resell.budget(method, pathname.slice('/api'.length), query, body) ?? niches.handle(method, resource, id, action, part, query, body) ?? shops.handle(method, pathname.slice('/api'.length), query, body) ?? resell.handle(method, resource, id, action, part, query, body) ?? market.handle(method, resource, id, action, query, body)
     if (answer) return answer
 
     if (method === 'GET') {
@@ -641,7 +644,7 @@ export function createMock(scenario: Scenario, { server = false }: { server?: bo
     }
 
     switch (`${method} ${resource}`) {
-      case 'PUT settings': appSettings = { ...(body as AppSettings), phone: appSettings.phone }; return ok(appSettings)
+      case 'PUT settings': appSettings = { ...(body as AppSettings), phone: appSettings.phone, usShops: appSettings.usShops }; return ok(appSettings)
       case 'PUT sources': return ok(Object.assign(sources.find((s) => s.code === id)!, body, { readEveryDays: (body as SourceUpdateDto).readEveryDays ?? sources.find((s) => s.code === id)!.readEveryDays }))
       case 'POST sources': return ok(Object.assign(sources.find((s) => s.code === id)!, { blockedAt: null, blockedReason: null, health: 'warning' }))
       case 'POST focus-targets': {

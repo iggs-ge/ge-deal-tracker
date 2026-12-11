@@ -30,7 +30,10 @@ public static class CollectorsRegistration
 
         services.AddSingleton(_ => new SafeAddresses());
         services.AddSingleton<SiteLimiter>();
-        services.AddSingleton(_ => new RawStore(ProjectPaths.RawData, ProjectPaths.FailedPages));
+        // Under Paths:Data in server mode (docs/PLAN_0.13.md, section 11.2); without a configuration the places of this PC.
+        services.AddSingleton(s => s.GetService<Microsoft.Extensions.Configuration.IConfiguration>() is { } configuration
+            ? new RawStore(AppPaths.RawData(configuration), AppPaths.FailedPages(configuration))
+            : new RawStore(ProjectPaths.RawData, ProjectPaths.FailedPages));
         services.AddSingleton<ISiteConnector, MyAutoConnector>();
         services.AddSingleton<ISiteConnector, MyMarketConnector>();
         services.AddSingleton<ISiteConnector, MyPartsConnector>();

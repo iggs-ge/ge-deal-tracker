@@ -15,6 +15,7 @@
     <EmbeddedResource Include="Abroad\forwarders.json" LogicalName="GeDeals.Core.Abroad.forwarders.json" />
     <EmbeddedResource Include="Abroad\parcel-weights.json" LogicalName="GeDeals.Core.Abroad.parcel-weights.json" />
     <EmbeddedResource Include="Abroad\us-versions.json" LogicalName="GeDeals.Core.Abroad.us-versions.json" />
+    <EmbeddedResource Include="Books\seller-rules.json" LogicalName="GeDeals.Core.Books.seller-rules.json" />
   </ItemGroup>
 
   <ItemGroup>

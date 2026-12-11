@@ -75,11 +75,12 @@ public sealed record NicheLinkDto(string Host, string? Reason, string Link);
 /// <param name="Ideas">All that leave something, the cheapest first. In the list only the first three.</param>
 /// <param name="Links">Sellers that we do not read, to search there by hand.</param>
 /// <param name="EarlyUntil">From this day on a sign that waits can be judged.</param>
+/// <param name="Speed">Goes fast or goes slow, when its kind has that verdict (docs/PLAN_0.13.md, section 5.1).</param>
 public sealed record NicheDto(
     string Key, string Name, string KindCode, ShopCondition Condition, string? Brand, IReadOnlyDictionary<string, string> Facts, int Goods, int Sellers,
     IReadOnlyList<NicheSign> Signs, IReadOnlyList<NicheDoubt> Against, decimal? Begin, int BeginCount, decimal? LeftOver, decimal? LeavesNothing,
     decimal? MostToPay, decimal? Lowest, long? LowestProductId, IReadOnlyList<NicheIdea> Ideas, IReadOnlyList<NicheLinkDto> Links,
-    bool Followed, bool Hidden, DateOnly? EarlyUntil, DateOnly FirstShownOn, DateOnly CalculatedOn);
+    bool Followed, bool Hidden, DateOnly? EarlyUntil, DateOnly FirstShownOn, DateOnly CalculatedOn, GoneSpeedDto? Speed = null);
 
 /// <param name="WithNormal">Would be shown with the risk "Normal" too.</param>
 /// <param name="WithOpen">Would be shown with the risk "Open" too.</param>

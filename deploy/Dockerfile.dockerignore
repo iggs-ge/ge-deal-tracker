@@ -1,0 +1,12 @@
+# Nothing private goes into the build: the secrets, collected data and logs stay on the PC.
+.secrets
+**/appsettings.Local.json
+data
+logs
+.artifacts
+.codegraph
+**/bin
+**/obj
+**/node_modules
+web/dist
+deploy/db_password.txt

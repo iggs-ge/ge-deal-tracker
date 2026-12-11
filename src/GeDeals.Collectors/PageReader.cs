@@ -37,7 +37,10 @@ internal sealed class PageReader(
         {
             run.Finish(e, ct);
             categories.Forget(); // it can hold rows that were not saved
-            if (run.Status is RunStatus.Failed or RunStatus.Partial or RunStatus.Blocked)
+            // An error of our own needs its whole exception to be fixed (handcraft.ge, docs/research/reading-check-2026-12-08.md).
+            if (RunResult.IsInternal(e, ct))
+                logger.LogError(e, "{Kind} run {Run} on {Source} ended as {Status}: {Error}", run.Kind, run.Id, run.SourceCode, run.Status, run.Error);
+            else if (run.Status is RunStatus.Failed or RunStatus.Partial or RunStatus.Blocked)
                 logger.LogWarning("{Kind} run {Run} on {Source} ended as {Status}: {Error}", run.Kind, run.Id, run.SourceCode, run.Status, run.Error);
             if (ct.IsCancellationRequested)
                 throw;

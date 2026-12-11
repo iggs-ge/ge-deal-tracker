@@ -1,12 +1,14 @@
 namespace GeDeals.Api.Worker;
 
-internal enum JobKind { Rates, LiveCheck, Catalog, Focus, Sweep, Check, Valuation, Recompute, Evaluate, Evidence, Rotation, Expired, Backup, ShopVerdicts, ShopDay, Facts, Niches, Brief, SourceDays, Changes, KindIndex }
+internal enum JobKind { Rates, LiveCheck, Catalog, Focus, Sweep, Check, Valuation, Recompute, Evaluate, Evidence, Rotation, Expired, Backup, ShopVerdicts, ShopDay, Facts, Niches, Brief, SourceDays, Changes, KindIndex, Marks, PhoneSites }
 
 /// <summary>
 /// ShopVerdicts judges all prices of shops and writes the table behind all lists again, after a change of the settings. ShopDay only those that change by time alone.
 /// Facts works out kinds and facts of all goods again, after an update of the data files. Niches works out the niches of "Buy to resell" again.
 /// SourceDays writes the data health of the day for every site (docs/PLAN_0.10.md, section 8.5). Changes finds the changes of shop prices every 30 minutes,
-/// KindIndex writes the price index of each kind for every full week (docs/PLAN_0.12.md, sections 9.1 and 9.2). Neither reads a site.
+/// KindIndex writes the price index of each kind for every full week (docs/PLAN_0.12.md, sections 9.1 and 9.2). Marks writes down the ideas of the day and
+/// judges those of 7, 30 and 90 days before (docs/PLAN_0.13.md, section 6.4). PhoneSites makes the daily line of sites that stopped, from 09:00 (section 7.2).
+/// None of them reads a site.
 /// </summary>
 /// <param name="TargetId">For Focus, Sweep and Evaluate the focus target, for LiveCheck the check.</param>
 /// <param name="Category">For Valuation (everything) and Recompute (what was read since). Null = all.</param>

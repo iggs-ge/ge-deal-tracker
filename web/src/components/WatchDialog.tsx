@@ -1,7 +1,7 @@
 import { useState } from 'react'
 import { Link } from 'react-router'
 import { api } from '../api/client'
-import { useAction, useSources, useStatus } from '../api/hooks'
+import { useAction, useSources, useStatus, useTelegram } from '../api/hooks'
 import type { CategoryNodeDto, CategorySiteDto, FocusTargetDto, FollowInputDto, ProductQuery } from '../api/types'
 import { useI18n } from '../i18n'
 import { canRead, isStopped, SaveLink, useDomain } from './domain'
@@ -26,8 +26,25 @@ export function NoTelegram() {
   return (
     <p className="text-sm text-muted">
       <span>{t('watch.noTelegram')}</span>{' '}
-      <Link to="/settings/alerts" className={linkClass}>
+      <Link to="/settings#phone" className={linkClass}>
         {t('watch.connect')}
+      </Link>
+    </p>
+  )
+}
+
+/** Whether a price drop of My list or a saved search reaches the phone: said before saving, so nobody waits for a message that never comes. */
+export function PhoneLine() {
+  const { t } = useI18n()
+  const telegram = useTelegram().data
+  if (!telegram) return null
+  if (!telegram.tokenSet || !telegram.chatLinked) return <NoTelegram />
+  if (telegram.kinds.includes('drops')) return <p className="text-sm text-muted">{t('phone.line.sent')}</p>
+  return (
+    <p className="text-sm text-muted">
+      <span>{t('phone.line.off')}</span>{' '}
+      <Link to="/settings#phone" className={linkClass}>
+        {t('phone.line.switch')}
       </Link>
     </p>
   )

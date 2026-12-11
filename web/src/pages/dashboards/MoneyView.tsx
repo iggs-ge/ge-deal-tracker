@@ -88,6 +88,7 @@ function Money({ data }: { data: DashboardMoneyDto }) {
             {/* Money that came in and went out; the rest of the budget choice is no money, so it is a line below, never a tile (task test of 0.12). */}
             <StatTile
               label={t('myMoney.sold')}
+              to="/resell/books"
               value={f.gel(data.soldFor)}
               change={
                 <span className="text-sm">
@@ -115,6 +116,11 @@ function Money({ data }: { data: DashboardMoneyDto }) {
             </Link>
           </p>
         )}
+        <p className="mt-2 text-sm">
+          <Link to="/resell/books" className={`inline-flex min-h-6 items-center ${linkClass}`}>
+            {t('money.books')}
+          </Link>
+        </p>
       </div>
       <BudgetBar data={data} />
       <ResultLine data={data} />

@@ -30,7 +30,7 @@ internal static class SystemEndpoints
     public static async Task<AppSettings> AppSettingsAsync(this AppDbContext db, CancellationToken ct) =>
         (await db.Settings.AsNoTracking().SingleAsync(ct)).Data;
 
-    private static async Task<StatusDto> StatusAsync(AppDbContext db, JobQueue queue, ShopBoard shops, IAlertService alerts, Backup backup, TimeProvider clock, CancellationToken ct)
+    private static async Task<StatusDto> StatusAsync(AppDbContext db, JobQueue queue, ShopBoard shops, IAlertService alerts, Backup backup, TimeProvider clock, IConfiguration configuration, CancellationToken ct)
     {
         var settings = await db.AppSettingsAsync(ct);
         var since = await db.ListingSnapshots.MinAsync(s => (DateTimeOffset?)s.SeenAt, ct);
@@ -49,15 +49,19 @@ internal static class SystemEndpoints
             await db.Listings.MaxAsync(l => (DateTimeOffset?)l.FirstSeen, ct),
             await db.CurrentDeals().Where(d => d.Status == DealStatus.New).Select(d => d.Listing!.DuplicateKey ?? d.ListingId.ToString()).Distinct().CountAsync(ct),
             await db.Database.SqlQueryRaw<long>("select pg_database_size(current_database()) as \"Value\"").SingleAsync(ct),
-            backup.LastAt, Path.Combine(ProjectPaths.Root, "extension"), queue.ReadsSites,
+            backup.LastAt, ServerMode.IsOn(configuration) ? "" : Path.Combine(ProjectPaths.Root, "extension"), queue.ReadsSites,
             await db.Alerts.CountAsync(a => a.Kind == AlertKind.ShopPrice && a.SeenAt == null, ct), await db.ShopItems.CountAsync(ct),
-            restore?.At, restore?.Ok, copy.At, copy.Folder, rate is null ? null : AbroadHealthRules.DaysOld(rate.ValidFrom, today));
+            restore?.At, restore?.Ok, copy.At, copy.Folder, rate is null ? null : AbroadHealthRules.DaysOld(rate.ValidFrom, today),
+            ServerMode.IsOn(configuration));
     }
 
     private static async Task<IResult> SaveSettingsAsync(AppSettings input, AppDbContext db, JobQueue queue, IDisks disks, Backup backup, TimeProvider clock, CancellationToken ct)
     {
         var check = new Validation();
         var before = await db.AppSettingsAsync(ct);
+        // What goes to the phone is changed only through /api/telegram (docs/PLAN_0.13.md, section 7.3).
+        // The status of the books only through /api/books/status (section 8.5).
+        input = input with { Phone = before.Phone, Books = before.Books };
         // A drive from the list, or the one that was chosen before, also while it is not connected.
         check.Check(input.BackupCopyFolder is null || input.BackupCopyFolder == before.BackupCopyFolder || disks.Drives(backup.Folder).Any(d => d.Root == input.BackupCopyFolder),
             "backupCopyFolder", "Choose a drive from the list.");

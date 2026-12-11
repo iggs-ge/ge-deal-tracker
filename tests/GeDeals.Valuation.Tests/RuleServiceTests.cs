@@ -102,7 +102,7 @@ public class RuleServiceTests(TestDatabase database) : DatabaseTest(database)
     [Fact]
     public async Task What_is_there_when_watching_begins_is_nothing_new()
     {
-        Telegram.Configured = true;
+        await PhoneOnAsync();
         var target = Target(Categories.Cars, AlertChannel.Telegram, Private);
         target.LastEvaluatedAt = null;
         await SaveAsync(Car(15000), target);
@@ -266,15 +266,15 @@ public class RuleServiceTests(TestDatabase database) : DatabaseTest(database)
     [Fact]
     public async Task Best_score_is_sent_first_suspicious_last_and_the_rest_is_not_sent()
     {
-        Telegram.Configured = true;
         var target = Target(Categories.Cars, AlertChannel.Telegram, Private);
         await SettingsAsync(Settings with { TelegramMaxPerRun = 2 });
+        await PhoneOnAsync();
         await SaveAsync([.. MarketAt20000(), Car(16000), Car(15000), Car(4000), target]);
         await RecomputeAsync();
         Assert.Equal(3, await EvaluateAsync(target));
         Assert.Equal(2, Telegram.Sent.Count);
-        Assert.Contains("Price: 15,000 GEL", Telegram.Sent[0]);
-        Assert.Contains("Price: 16,000 GEL", Telegram.Sent[1]);
+        Assert.Contains("15,000 ₾", Telegram.Sent[0]); // the phone text
+        Assert.Contains("16,000 ₾", Telegram.Sent[1]);
         var alerts = await Alerts();
         Assert.Equal([AlertStatus.Sent, AlertStatus.Sent, AlertStatus.NotSent], alerts.Select(a => a.Status));
         Assert.Equal([null, null, "limit_reached"], alerts.Select(a => a.StatusDetail));
@@ -286,7 +286,7 @@ public class RuleServiceTests(TestDatabase database) : DatabaseTest(database)
     [Fact]
     public async Task A_failed_message_is_recorded_and_not_repeated()
     {
-        Telegram.Configured = true;
+        await PhoneOnAsync();
         Telegram.Error = "Telegram answered HTTP 400";
         var target = Target(Categories.Cars, AlertChannel.Telegram, Private);
         await SaveAsync(Car(15000), target);

@@ -1,11 +1,12 @@
 import { useMutation } from '@tanstack/react-query'
-import { useState } from 'react'
+import { lazy, Suspense, useState } from 'react'
 import { Link } from 'react-router'
 import { api } from '../api/client'
 import { useImportRules, useSettings, useShops } from '../api/hooks'
 import type { ImportCostDto, ImportCostInputDto, LandedDto, LandedUse, ShopPriceDto } from '../api/types'
 import { useI18n } from '../i18n'
-import { pathOf } from '../lib/shops'
+import { emptyFlip } from '../lib/flipDraft'
+import { pathOf, resaleCategory } from '../lib/shops'
 import { NumberField, Segmented, SelectField } from './forms'
 import { KindPicker } from './ShopKinds'
 import { useShopWords } from './shops'
@@ -94,7 +95,7 @@ export function LandedBreakdown({ landed }: { landed: LandedDto }) {
 type Against = Pick<ShopPriceDto, 'price' | 'shopName' | 'seenOn' | 'seenAt'> & { doubt?: Pick<ShopPriceDto, 'price' | 'shopName'> | null }
 
 /** Both uses of one price: the one shown is chosen, the other total stays beside it (section 5.3). On a product, set against its cheapest Georgian price. */
-export function ImportCostAnswer({ cost, against = null }: { cost: ImportCostDto; against?: Against | null }) {
+export function ImportCostAnswer({ cost, against = null, plan = null }: { cost: ImportCostDto; against?: Against | null; plan?: { title: string; kind: string } | null }) {
   const { t } = useI18n()
   const [use, setUse] = useState<LandedUse>(cost.show === 'own' ? 'own' : 'resell')
   const shown = cost.show === 'both' ? use : cost.show
@@ -120,6 +121,12 @@ export function ImportCostAnswer({ cost, against = null }: { cost: ImportCostDto
       )}
       {against && <AgainstGeorgia landed={shown === 'own' ? cost.own : cost.resell} against={against} />}
       <LandedBreakdown landed={shown === 'own' ? cost.own : cost.resell} />
+      {plan && cost.resell.totalGel !== null && (
+        <div className="flex flex-wrap items-center gap-x-3 gap-y-1 border-t border-line pt-3">
+          <AddAsPurchase landed={cost.resell} title={plan.title} kind={plan.kind} />
+          <span className="text-sm text-muted">{t('landed.addPurchaseHint')}</span>
+        </div>
+      )}
     </div>
   )
 }
@@ -239,7 +246,7 @@ export function ImportCostForm({ kind: kindOfProduct = null, against = null }: {
         </div>
         <ActionError error={count.error} />
       </form>
-      {count.data && <ImportCostAnswer cost={count.data} against={against} />}
+      {count.data && <ImportCostAnswer cost={count.data} against={against} plan={kind === null ? null : { title: kinds.find((x) => x.code === kind)?.name ?? kind, kind }} />}
     </div>
   )
 }
@@ -261,6 +268,37 @@ export function ImportCostButton({ kind, cheapest = null }: { kind: string; chea
           <p className="mb-4 text-muted">{t('import.cost.lead')}</p>
           <ImportCostForm kind={kind} against={cheapest} />
         </Dialog>
+      )}
+    </>
+  )
+}
+
+/** Loaded when a purchase is first made from a landed cost. */
+const FlipDialog = lazy(() => import('./FlipDialog').then((m) => ({ default: m.FlipDialog })))
+
+/**
+ * "Add as a purchase" (docs/PLAN_0.13.md, section 8.1): a planned purchase whose buy price is the item and whose cost lines are the other landed parts
+ * (US tax, US shipping, freight, duty, VAT, fees), so the books count each once. He can change every line before saving.
+ */
+export function AddAsPurchase({ landed, title, kind = '', category, pieces = 1 }: { landed: LandedDto; title: string; kind?: string; category?: string; pieces?: number }) {
+  const { t } = useI18n()
+  const kinds = useShops().data?.kinds ?? []
+  const [open, setOpen] = useState(false)
+  if (landed.totalGel === null) return null
+  const item = landed.parts.find((x) => x.part === 'item')
+  const costs = landed.parts.filter((x) => x !== item && x.gel > 0).map((x) => ({ name: x.name, amountGel: x.gel }))
+  return (
+    <>
+      <Button onClick={() => setOpen(true)}>
+        {t('landed.addPurchase')}
+      </Button>
+      {open && (
+        <Suspense>
+          <FlipDialog
+            initial={{ ...emptyFlip(category ?? resaleCategory(kinds, kind)), title, pieces, planned: true, buyPriceGel: item?.gel ?? landed.totalGel, actualCosts: costs }}
+            onClose={() => setOpen(false)}
+          />
+        </Suspense>
       )}
     </>
   )

@@ -31,7 +31,14 @@ public class ApiFactory : WebApplicationFactory<Program>, IAsyncLifetime
 
     private readonly string _folder = Path.Combine(Path.GetTempPath(), "ge-deals-tests", Guid.NewGuid().ToString("N"));
 
+    /// <summary>A folder of this test, deleted at the end.</summary>
+    protected string Folder => _folder;
+    /// <summary>The app makes its own KeyStore (server mode makes it in Paths:Data). Without it the tests' secrets file stands in.</summary>
+    public bool AppKeyStore { get; set; }
+
     public bool WithWorker { get; set; }
+    /// <summary>Services a test puts in place of the app's, after all others.</summary>
+    public Action<IServiceCollection>? MoreServices { get; set; }
     /// <summary>The plan for the shops too. Without it nothing of a shop is ever due.</summary>
     public bool WithShops { get; set; }
     public string PgDump { get; set; } = Backup.PgDump;
@@ -44,6 +51,8 @@ public class ApiFactory : WebApplicationFactory<Program>, IAsyncLifetime
     public TestDatabase Database { get; } = new();
     internal JumpClock Clock { get; } = new(Start);
     internal FakeSites Sites { get; } = new();
+    /// <summary>Stands for api.telegram.org: recorded answers only. A request that a test does not expect fails, so no real bot is ever called.</summary>
+    internal FakeSites TelegramApi { get; } = new();
     /// <summary>The drives of this PC: none but the one of the backups, with room enough, until a test says otherwise.</summary>
     internal FakeDisks Disks { get; } = new();
     internal JobQueue Queue => Services.GetRequiredService<JobQueue>();
@@ -59,7 +68,7 @@ public class ApiFactory : WebApplicationFactory<Program>, IAsyncLifetime
 
         builder.ConfigureAppConfiguration(config => config.AddInMemoryCollection(new Dictionary<string, string?>
         {
-            ["ConnectionStrings:Default"] = Database.ConnectionString,
+            ["ConnectionStrings:Default"] = TestDatabase.Guard(Database.ConnectionString),
             ["Telegram:BotToken"] = "",
             ["Telegram:ChatId"] = "",
             ["WebDist"] = Path.Combine(_folder, "web"),
@@ -74,9 +83,14 @@ public class ApiFactory : WebApplicationFactory<Program>, IAsyncLifetime
             services.AddSingleton(new RawStore(Path.Combine(_folder, "raw")));
             services.AddSingleton(new Backup(Backups, PgDump, Database.ConnectionString));
             services.AddSingleton<IDisks>(Disks);
+            // Never the real folders of receipts.
+            services.AddSingleton(new GeDeals.Api.Books.ReceiptStore(Path.Combine(_folder, "receipts"), Path.Combine(Backups, "receipts")));
             services.AddHttpClient(SiteClient.HttpClientName).ConfigurePrimaryHttpMessageHandler(() => Sites);
-            services.AddSingleton(provider => new KeyStore(SecretsFile, AppHost.IsCopy(provider.GetRequiredService<IConfiguration>())));
+            services.AddHttpClient(GeDeals.Valuation.TelegramBot.HttpClientName).ConfigurePrimaryHttpMessageHandler(() => TelegramApi);
+            if (!AppKeyStore)
+                services.AddSingleton(provider => new KeyStore(SecretsFile, AppHost.IsCopy(provider.GetRequiredService<IConfiguration>())));
             services.AddSingleton<Microsoft.Extensions.Logging.ILoggerProvider>(new ListLogger(Logs));
+            MoreServices?.Invoke(services);
         });
     }
 

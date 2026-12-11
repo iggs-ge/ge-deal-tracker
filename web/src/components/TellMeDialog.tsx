@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react'
 import { Link } from 'react-router'
 import { api } from '../api/client'
-import { useAction, useShopPrices, useShopProduct, useShops, useShopSuggest, useShopTargetPreview, useShopTargets, useStatus } from '../api/hooks'
+import { useAction, useShopPrices, useShopProduct, useShops, useShopSuggest, useShopTargetPreview, useShopTargets } from '../api/hooks'
 import type { ShopAudience, ShopTargetDto, ShopTargetInputDto } from '../api/types'
 import { useI18n, type Key } from '../i18n'
 import { daysSince, parseSize, sizeText, toTargetInput, WHOM } from '../lib/shops'
@@ -12,7 +12,7 @@ import { ShopTitle, ShopVerdictTag, useShopWords } from './shops'
 import { SuggestField, useProductOption } from './SuggestField'
 import { useToast } from './toast'
 import { ActionError, Button, Dialog, linkClass, Notice } from './ui'
-import { NoTelegram } from './WatchDialog'
+import { PhoneLine } from './WatchDialog'
 
 /** What the dialog begins with. `id`: a line that is already on the list. */
 export interface TellMeAbout extends Partial<ShopTargetInputDto> {
@@ -33,7 +33,6 @@ export function TellMeDialog({ about, onClose }: { about: TellMeAbout; onClose: 
   const words = useShopWords()
   const toast = useToast()
   const shops = useShops().data
-  const telegram = useStatus().data?.telegramConnected
   const [productId, setProduct] = useState(about.productId ?? null)
   const product = useShopProduct(productId === null ? '' : String(productId)).data
   const [kindCode, setKind] = useState(about.kindCode ?? null)
@@ -202,7 +201,7 @@ export function TellMeDialog({ about, onClose }: { about: TellMeAbout; onClose: 
             </div>
           </>
         ) : null}
-        {telegram === false && <NoTelegram />}
+        <PhoneLine />
         <div className="flex flex-wrap items-center justify-end gap-3">
           <ActionError error={save.error} />
           <Button onClick={onClose}>{t('common.cancel')}</Button>

@@ -1,4 +1,5 @@
 using System.Net;
+using System.Text;
 using GeDeals.Collectors.Abroad;
 using GeDeals.Core.Abroad;
 using GeDeals.Core.Config;
@@ -65,7 +66,8 @@ internal sealed class SiteClient(IHttpClientFactory factory, SiteLimiter limiter
 {
     public const string HttpClientName = "sites";
 
-    private const int LongestRobots = 100 * 1024;
+    /// <summary>RFC 9309, section 2.5: at least 500 KiB must be read.</summary>
+    private const int LongestRobots = 500 * 1024;
     /// <summary>Seconds. A site that wants more between two requests does not want this reading.</summary>
     private const decimal SlowestPause = 600;
 
@@ -319,7 +321,7 @@ internal sealed class SiteClient(IHttpClientFactory factory, SiteLimiter limiter
             using var request = newRequest();
             using var response = await factory.CreateClient(HttpClientName).SendAsync(request, ct);
             var status = (int)response.StatusCode;
-            var body = await response.Content.ReadAsStringAsync(ct);
+            var body = await TextAsync(response.Content, ct);
 
             if (refusal(response, body) is { } refused)
             {
@@ -343,6 +345,27 @@ internal sealed class SiteClient(IHttpClientFactory factory, SiteLimiter limiter
         catch (OperationCanceledException) when (!ct.IsCancellationRequested)
         {
             return (null, "Timeout.");
+        }
+    }
+
+    /// <summary>As ReadAsStringAsync, but a character set that .NET does not know, such as "utf8" of handcraft.ge, is read as UTF-8 and is no error.</summary>
+    internal static async Task<string> TextAsync(HttpContent content, CancellationToken ct)
+    {
+        if (content.Headers.ContentType?.CharSet?.Trim('"', ' ') is not { Length: > 0 } charset || Known(charset))
+            return await content.ReadAsStringAsync(ct);
+        return Encoding.UTF8.GetString(await content.ReadAsByteArrayAsync(ct)).TrimStart('﻿');
+
+        static bool Known(string name)
+        {
+            try
+            {
+                Encoding.GetEncoding(name);
+                return true;
+            }
+            catch (ArgumentException)
+            {
+                return false;
+            }
         }
     }
 

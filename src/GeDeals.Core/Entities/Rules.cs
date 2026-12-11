@@ -75,4 +75,8 @@ public class Alert
     /// <summary>The purchase that a message of "Hold or sell" is about (docs/PLAN_0.9.md, section 6.3). It also tells that it was told.</summary>
     public int? FlipId { get; set; }
     public Flip? Flip { get; set; }
+    /// <summary>What goes to the phone, when it must differ from <see cref="Text"/>: only the fields he chose, never his buying price, break-even or profit
+    /// (docs/PLAN_0.13.md, section 7.1). Not stored: it is sent at once or never.</summary>
+    [System.ComponentModel.DataAnnotations.Schema.NotMapped]
+    public string? PhoneText { get; set; }
 }

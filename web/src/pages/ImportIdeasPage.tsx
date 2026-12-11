@@ -8,7 +8,7 @@ import { Estimates } from '../components/AbroadOffers'
 import { MONEY } from '../components/Choices'
 import { Pager } from '../components/domain'
 import { Segmented, SelectField } from '../components/forms'
-import { LandedBreakdown, lari } from '../components/Landed'
+import { AddAsPurchase, LandedBreakdown, lari } from '../components/Landed'
 import { ResellFrame, SecondHandLines } from '../components/Resell'
 import { KindsPicker } from '../components/ShopKinds'
 import { Button, ButtonLink, Card, Dialog, EmptyState, ExternalLink, linkClass, Loaded, Notice, Tag } from '../components/ui'
@@ -192,6 +192,7 @@ export function Idea({ idea, pieces }: { idea: ImportIdeaDto; pieces?: number })
       <p className="text-sm text-muted">{t('usaIdeas.lowForUsa')}</p>
       <div className="flex flex-wrap items-center gap-3 border-t border-line pt-4">
         <IdeaCost idea={idea} pieces={pieces} />
+        <AddAsPurchase landed={landed} title={limit.name} category={idea.category} pieces={pieces ?? 1} />
         <ExternalLink href={offer.url}>{t('offers.open', { source: offer.sourceName })}</ExternalLink>
         {offer.attribution && <Tag>{offer.attribution}</Tag>}
       </div>

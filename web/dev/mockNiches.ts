@@ -1,6 +1,7 @@
 // Niches of "Buy to resell" and the sites of the shops page that the customer changes: made up, for `npm run dev:mock` and the tests.
 import type { LookDto, NicheChoices, NicheDto, NicheSign, NichesDto, NoRobotsDto, RulesAnswer, SourceDto, SourceStateDto, SourcesUpdateDto } from '../src/api/types'
 import type { MockResponse, Scenario } from './mock'
+import { speedOf } from './mockGone'
 import { dayIn, type createShops } from './mockShops'
 
 type Inside = ReturnType<typeof createShops>['inside']
@@ -19,7 +20,7 @@ export function createNiches(scenario: Scenario, inside: Inside) {
     const early = scenario === 'early'
     const base = (key: string, name: string, kindCode: string, part: Partial<NicheDto>): NicheDto => ({
       key, name, kindCode, condition: 'new', brand: null, facts: {}, goods: 0, sellers: 0, signs: [], against: [], begin: null, beginCount: 0, leftOver: null, leavesNothing: null, mostToPay: null, lowest: null,
-      lowestProductId: null, ideas: [], links: [], followed: marks.get(key)?.followed ?? false, hidden: marks.get(key)?.hidden ?? false, earlyUntil: null, firstShownOn: dayIn(-6), calculatedOn: dayIn(0), ...part,
+      lowestProductId: null, ideas: [], links: [], followed: marks.get(key)?.followed ?? false, hidden: marks.get(key)?.hidden ?? false, earlyUntil: null, firstShownOn: dayIn(-6), calculatedOn: dayIn(0), speed: speedOf(scenario, kindCode), ...part,
     })
     const later = (code: NicheSign['code'], days: number) => sign(code, { from: dayIn(days) })
     const sets = base('construction-sets|new|Kubi', 'Construction sets, Kubi', 'construction-sets', {

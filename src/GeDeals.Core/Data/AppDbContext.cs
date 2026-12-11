@@ -64,6 +64,12 @@ public class AppDbContext(DbContextOptions<AppDbContext> options) : DbContext(op
     public DbSet<MarketPair> MarketPairs => Set<MarketPair>();
     public DbSet<PriceChange> PriceChanges => Set<PriceChange>();
     public DbSet<KindIndexWeek> KindIndexWeeks => Set<KindIndexWeek>();
+    public DbSet<ItemDisappearance> ItemDisappearances => Set<ItemDisappearance>();
+    public DbSet<ListRound> ListRounds => Set<ListRound>();
+    public DbSet<IdeaMark> IdeaMarks => Set<IdeaMark>();
+    public DbSet<IdeaOutcome> IdeaOutcomes => Set<IdeaOutcome>();
+    public DbSet<MoneyEntry> MoneyEntries => Set<MoneyEntry>();
+    public DbSet<Receipt> Receipts => Set<Receipt>();
 
     public static void Configure(DbContextOptionsBuilder options, string connectionString) =>
         options.UseNpgsql(connectionString).UseSnakeCaseNamingConvention()
@@ -218,6 +224,7 @@ public class AppDbContext(DbContextOptions<AppDbContext> options) : DbContext(op
             e.Property(x => x.SellingFeePct).HasPrecision(5, 2);
             Json(e.Property(x => x.Sales)).HasDefaultValueSql("'[]'");
             Json(e.Property(x => x.Evidence));
+            e.Property(x => x.SellFacts).HasColumnType("jsonb");
             e.ToTable(t =>
             {
                 t.HasCheckConstraint("ck_flips_pieces", "pieces >= 1");
@@ -422,11 +429,64 @@ public class AppDbContext(DbContextOptions<AppDbContext> options) : DbContext(op
             Json(e.Property(x => x.Plan));
         });
 
+        // Goods that disappear (docs/PLAN_0.13.md, section 5.5): derived from shop_items, so deleting a site deletes its rows too.
+        model.Entity<ItemDisappearance>(e =>
+        {
+            e.HasIndex(x => new { x.KindCode, x.GoneOn });
+            e.HasIndex(x => x.ProductId);
+            e.HasIndex(x => x.ItemId).HasFilter("back_on is null");
+            e.HasOne(x => x.Item).WithMany().HasForeignKey(x => x.ItemId).OnDelete(DeleteBehavior.Cascade);
+            e.Property(x => x.RoundShare).HasPrecision(6, 4);
+        });
+
+        model.Entity<ListRound>(e =>
+        {
+            e.HasKey(x => new { x.SourceCode, x.ListKey, x.RoundDoneOn });
+            e.HasOne<Source>().WithMany().HasForeignKey(x => x.SourceCode).OnDelete(DeleteBehavior.Cascade);
+        });
+
+        // How ideas turned out (docs/PLAN_0.13.md, section 6.5): a deleted site or purchase leaves the mark, judged unknown. Once a day for each kind and
+        // thing is kept by IdeaMarkService.AddAsync, not by a unique index: a delete sets the keys of several marks of one day to null alike.
+        model.Entity<IdeaMark>(e =>
+        {
+            e.HasIndex(x => x.Day);
+            e.HasOne<ShopItem>().WithMany().HasForeignKey(x => x.ItemId).OnDelete(DeleteBehavior.SetNull);
+            e.HasOne<ShopProduct>().WithMany().HasForeignKey(x => x.ProductId).OnDelete(DeleteBehavior.SetNull);
+            e.HasOne<Flip>().WithMany().HasForeignKey(x => x.FlipId).OnDelete(DeleteBehavior.SetNull);
+        });
+
+        model.Entity<IdeaOutcome>(e =>
+        {
+            e.HasKey(x => new { x.MarkId, x.AfterDays });
+            e.HasOne(x => x.Mark).WithMany().HasForeignKey(x => x.MarkId).OnDelete(DeleteBehavior.Cascade);
+            e.Property(x => x.ChangePct).HasPrecision(8, 2);
+        });
+
+        // The books (docs/PLAN_0.13.md, section 8.5): a purchase or cost with receipts cannot be deleted before them, so no file is left without its row.
+        model.Entity<MoneyEntry>(e =>
+        {
+            e.HasIndex(x => x.Day);
+            e.Property(x => x.AmountGel).HasPrecision(12, 2);
+            e.ToTable(t => t.HasCheckConstraint("ck_money_entries_amount_gel", "amount_gel > 0"));
+        });
+
+        model.Entity<Receipt>(e =>
+        {
+            e.HasIndex(x => x.StoredName).IsUnique();
+            e.HasIndex(x => x.FlipId);
+            e.HasIndex(x => x.EntryId);
+            e.Property(x => x.Sha256).HasColumnType("char(64)");
+            e.HasOne<Flip>().WithMany().HasForeignKey(x => x.FlipId).OnDelete(DeleteBehavior.Restrict);
+            e.HasOne<MoneyEntry>().WithMany().HasForeignKey(x => x.EntryId).OnDelete(DeleteBehavior.Restrict);
+            e.ToTable(t => t.HasCheckConstraint("ck_receipts_one_owner", "(flip_id is null) <> (entry_id is null)"));
+        });
+
         model.Entity<SourceDay>(e =>
         {
             e.HasKey(x => new { x.SourceCode, x.Day });
             e.HasIndex(x => x.Day);
             e.Property(x => x.Seen2d).HasColumnName("seen_2d");
+            e.Property(x => x.Seen7d).HasColumnName("seen_7d");
             e.HasOne<Source>().WithMany().HasForeignKey(x => x.SourceCode).OnDelete(DeleteBehavior.Cascade);
         });
 

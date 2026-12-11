@@ -25,6 +25,8 @@ export function SavePage() {
     <>
       <BackLink to="/second-hand">{t('nav.secondHand')}</BackLink>
       <Page title={t('save.title')} lead={t('save.lead')}>
+        {/* Server mode (docs/PLAN_0.13.md, section 11): the extension talks only to the app on this PC. */}
+        {folder === '' && <Notice tone="warn">{t('save.notOnServer')}</Notice>}
         <Notice tone="warn">{t('save.notTried')}</Notice>
         <div className="grid gap-5 lg:grid-cols-2">
           <Section title={t('save.install')}>

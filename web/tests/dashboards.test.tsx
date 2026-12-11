@@ -878,7 +878,7 @@ const withHealth = (change: (answer: DashboardHealthDto) => void) => (url: strin
 // The first is the map; its twin under "Show as table" has the same name.
 /** The section of the table of each site under the map. */
 const sitePart = async () => within((await main().findByRole('heading', { name: 'Each site now' })).closest('section')!)
-const healthMap = async () => within((await main().findAllByRole('table', { name: 'Seen in 2 days, by site and day' }))[0])
+const healthMap = async () => within((await main().findAllByRole('table', { name: 'Seen in 7 days, by site and day' }))[0])
 
 describe('Data health (section 11, case 11)', () => {
   test('Data today and Data health give one first day and one usual-price day, in every scenario of the mock', () => {
@@ -895,26 +895,26 @@ describe('Data health (section 11, case 11)', () => {
     expect([0, 19.9, 20, 45, 60, 79.9, 80, 100].map(heatStep)).toEqual([1, 1, 2, 3, 4, 4, 5, 5])
   })
 
-  test('the share seen in 2 days is weighted by goods: 1,000 goods all seen and 9,000 none seen is 10%, not 50%', () => {
+  test('the share seen in 7 days is weighted by goods: 1,000 goods all seen and 9,000 none seen is 10%, not 50%', () => {
     const sources = createMock('full').handle('GET', '/api/sources').body as SourceDto[]
     const [a, b] = sources.filter((x) => x.market === 'GE')
-    const two = [{ ...a, goods: 1000, seenIn2DaysPct: 100, errorsLast24h: 0 }, { ...b, goods: 9000, seenIn2DaysPct: 0, errorsLast24h: 0 }]
+    const two = [{ ...a, goods: 1000, seenIn7DaysPct: 100, errorsLast24h: 0 }, { ...b, goods: 9000, seenIn7DaysPct: 0, errorsLast24h: 0 }]
     const answer = healthOf('early', two, new URLSearchParams()).body as DashboardHealthDto
-    expect(answer.days.at(-1)).toMatchObject({ sites: 2, goods: 10000, seen2d: 1000, sharePct: 10 })
+    expect(answer.days.at(-1)).toMatchObject({ sites: 2, goods: 10000, seen7d: 1000, sharePct: 10 })
     expect(answer.now.sharePct).toBe(10)
   })
 
   test('four tiles with ages and links, a line of the share per day with its gap, and a heatmap of 25 sites a page', async () => {
     const user = userEvent.setup()
     renderApp('/dashboards/data')
-    const seen = (await main().findByText('Most sites are read every 3 to 6 days, so under half seen in 2 days is normal.')).closest('div')!
+    const seen = (await main().findByText('Sites are planned to be read within 6 days. A site that fails still counts here for up to 7 days: see Sites that need a fix.')).closest('div')!
     expect(within(seen).getByText(/^as of \d+ \w+, \d\d:\d\d$/)).toBeTruthy()
-    expect(within(seen).getByText('Most sites are read every 3 to 6 days, so under half seen in 2 days is normal.')).toBeTruthy()
+    expect(within(seen).getByText('Sites are planned to be read within 6 days. A site that fails still counts here for up to 7 days: see Sites that need a fix.')).toBeTruthy()
     expect(main().getByRole('link', { name: /^Sites that need a fix/ }).getAttribute('href')).toBe('/dashboards/data?show=needsFix')
     expect(main().getByRole('link', { name: /^New sites to decide/ }).getAttribute('href')).toBe('/dashboards/data?show=toDecide')
     expect(main().getByText(/^since \d+ \w+$/)).toBeTruthy()
     // The PC was off 6 days ago in the mock: the line's table says so, and invents no share.
-    const shares = await main().findByRole('table', { name: 'Goods seen in 2 days, per day', hidden: true })
+    const shares = await main().findByRole('table', { name: 'Goods seen in 7 days, per day', hidden: true })
     expect(within(shares).getAllByText('not counted').length).toBe(1)
     const grid = await healthMap()
     expect(grid.getAllByRole('row')).toHaveLength(26)
@@ -934,7 +934,7 @@ describe('Data health (section 11, case 11)', () => {
       }),
     )
     const grid = await healthMap()
-    const cell = grid.getByRole('button', { name: /: 92% of 400 goods seen in 2 days, 2 failed runs$/ })
+    const cell = grid.getByRole('button', { name: /: 92% of 400 goods seen in 7 days, 2 failed runs$/ })
     expect(cell.className).toContain('bg-heat5')
     expect(cell.querySelector('svg')!.getAttribute('class')).toContain('text-on-heat5')
     expect(cell.querySelector('svg')!.getAttribute('class')).not.toContain('text-ink')
@@ -1016,7 +1016,7 @@ describe('Data health (section 11, case 11)', () => {
     renderApp('/dashboards/data?market=US')
     expect((await main().findAllByText('Offers held')).length).toBeGreaterThan(0)
     expect(main().getAllByText('May be shown').length).toBeGreaterThan(0)
-    expect(main().queryByRole('table', { name: 'Seen in 2 days, by site and day' })).toBeNull()
+    expect(main().queryByRole('table', { name: 'Seen in 7 days, by site and day' })).toBeNull()
     expect(await main().findByRole('region', { name: 'Data health of each source abroad' })).toBeTruthy()
   })
 
@@ -1064,7 +1064,7 @@ describe('Data health (section 11, case 11)', () => {
         x.days.forEach((d, i) => (d.sharePct = i === 4 ? 40 : i >= 10 ? 50 : null))
       }),
     )
-    const card = (await main().findByRole('heading', { name: 'Goods seen in 2 days, per day' })).closest('section')!
+    const card = (await main().findByRole('heading', { name: 'Goods seen in 7 days, per day' })).closest('section')!
     const curve = await waitFor(() => {
       const path = card.querySelector('path.recharts-line-curve')
       if (!path) throw new Error('no line yet')

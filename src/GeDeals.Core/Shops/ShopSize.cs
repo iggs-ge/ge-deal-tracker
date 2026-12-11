@@ -36,7 +36,9 @@ public static partial class ShopSize
     /// </summary>
     public static ShopAmount? Parse(string title)
     {
-        if (Portions().Match(title) is { Success: true } portions && ToAmount(Amount().Match(title, portions.Groups["each"].Index)) is { Unit: Kilo, Amount: <= LargestPortion } each)
+        // "47 ცალი x6035": a number behind the x, and no size of its own (liloshop.ge).
+        if (Portions().Match(title) is { Success: true } portions && Amount().Match(title, portions.Groups["each"].Index) is { Success: true } size
+            && ToAmount(size) is { Unit: Kilo, Amount: <= LargestPortion } each)
             return each with { Amount = each.Amount * int.Parse(portions.Groups["pieces"].Value, CultureInfo.InvariantCulture) };
         var found = Amount().Matches(title).Select(ToAmount).OfType<ShopAmount>().ToList();
         var measured = found.Where(a => a.Unit != Piece).Distinct().ToList();

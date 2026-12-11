@@ -41,7 +41,7 @@ const PAGES = [
   '/shops/kind/milk?brand=Nope&offers=1', '/shops/offers', '/shops/new-year', '/shops/new-year/table', '/shops/products/1', '/shops/products/16', '/shops/products/20', '/shops/products/9999', '/shops/add', '/shops/add?product=1', '/my-list', '/settings/shops', '/categories', '/categories/vehicles', '/categories/wheels-parts', '/categories/nothing', PRIUS, '/products?c=flats', '/products?c=chairs', '/products?c=nothing',
   '/products?c=cars&f=broken', '/checks/1', '/checks/99', '/new', '/new?show=dismissed', '/new?target=1', '/check', '/check?c=flats', '/check?c=tires', '/check?tab=own&c=chairs', '/check/99', '/listings',
   '/listings?focusTargetId=1&groupId=1&page=2', '/listings?categoryCode=cars', '/listings/1', '/listings/8', '/listings/11', '/listings/17', '/listings/41', '/listings/51', '/listings/90', '/market', '/market/1', '/market/2', '/market/5', '/flips',
-  '/flips?tab=costs', '/flips?tab=costs&category=real_estate', '/settings', '/settings/watch', '/settings/watch/1', '/settings/watch/2', '/settings/alerts', '/settings/sites', '/settings/data', '/save-page', '/nowhere', '/ideas/1', '/deals', '/focus/2', '/explore',
+  '/flips?tab=costs', '/flips?tab=costs&category=real_estate', '/settings', '/settings#phone', '/settings/watch', '/settings/watch/1', '/settings/watch/2', '/settings/alerts', '/settings/sites', '/settings/data', '/save-page', '/nowhere', '/ideas/1', '/deals', '/focus/2', '/explore',
   '/sources', '/rules', '/settings/import', '/resell', '/resell?money=20', '/resell?kind=tech&evidence=otherShop', '/resell?sort=price', '/resell/when', '/settings/money', '/shops/kind/milk?brand=Alazani|Kalaki',
   // 0.12, NAV: the new places, and the old addresses that lead there.
   '/resell/purchases', '/resell/costs', '/resell/costs?category=parts', '/resell/budget', '/resell/niches', '/brief', '/dashboards', '/dashboards/prices', '/dashboards/changes', '/dashboards/kinds', '/dashboards/money', '/dashboards/data',
@@ -52,6 +52,12 @@ const PAGES = [
   '/shops/find', '/shops/find?q=zzz', '/check?q=iphone%2013', '/settings/sites?market=US',
   // 0.12, PRICES: one product's prices, and a product that is not there.
   '/dashboards/prices?product=1', '/dashboards/prices?product=1&days=all&condition=used', '/dashboards/prices?product=9999',
+  // 0.13, GONE: goods that disappear.
+  '/dashboards/gone', '/dashboards/gone?window=30&kind=milk', '/dashboards/gone?shop=kalaki',
+  // 0.13, TRUST: how ideas did.
+  '/resell/books', '/resell/books?show=year', '/resell/books/2026', '/resell/ideas-results', '/resell/ideas-results?after=90', '/resell/ideas-results?after=30&kind=niche',
+  // 0.13, SELL: help me sell, a purchase without a shop price, one with a shop and used price, and a plan.
+  '/resell/purchases/1/sell', '/resell/purchases/6/sell', '/resell/purchases/4/sell',
 ]
 
 const consoleError = vi.spyOn(console, 'error').mockImplementation(() => {})
@@ -101,7 +107,7 @@ describe.each(SCENARIOS)('every screen renders: %s', (scenario) => {
 const ONE_PER_ROUTE = [
   '/', '/shops', '/shops/find', '/shops/kind/milk', '/shops/offers', '/shops/new-year', '/shops/products/1', '/shops/add', '/second-hand', '/my-list', '/new', PRIUS, '/categories', '/listings',
   '/listings/1', '/save-page', '/check', '/market', '/market/1', '/dashboards/prices', '/dashboards/changes', '/dashboards/kinds', '/dashboards/money', '/dashboards/data',
-  '/dashboards/usa', '/resell/purchases', '/resell/costs', '/resell', '/resell/budget', '/brief', '/resell/when', '/resell/niches', '/settings', '/settings/shops', '/settings/watch',
+  '/dashboards/usa', '/dashboards/gone', '/resell/ideas-results', '/resell/books', '/resell/books/2026', '/resell/purchases', '/resell/purchases/6/sell', '/resell/costs', '/resell', '/resell/budget', '/brief', '/resell/when', '/resell/niches', '/settings', '/settings/shops', '/settings/watch',
   '/settings/watch/1', '/settings/alerts', '/settings/sites', '/settings/import', '/settings/money', '/settings/data', '/nowhere',
 ]
 
@@ -1493,7 +1499,7 @@ describe('what the app cannot see', () => {
     else {
       expect((await within(dialog).findByText(hint)).textContent).toBeTruthy()
       expect(within(dialog).queryByRole('switch')).toBeNull()
-      expect(within(dialog).getByRole('link', { name: 'Connect Telegram' }).getAttribute('href')).toBe('/settings/alerts')
+      expect(within(dialog).getByRole('link', { name: 'Connect Telegram' }).getAttribute('href')).toBe('/settings#phone')
     }
     unmount()
     for (const path of ['/settings/watch', '/settings/watch/1']) {

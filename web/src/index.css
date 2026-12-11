@@ -131,3 +131,15 @@
     scroll-behavior: auto !important;
   }
 }
+
+/*
+ * A shadow at each edge of a sideways scroll where more lies beyond (DESIGN.md: never a cut without a cue). Only on a surface: the covers are its colour,
+ * scroll with the content and hide the shadow once an end is reached.
+ */
+.scroll-cue {
+  background:
+    linear-gradient(to right, var(--color-surface) 30%, transparent) left / 2.5rem 100% no-repeat local,
+    linear-gradient(to left, var(--color-surface) 30%, transparent) right / 2.5rem 100% no-repeat local,
+    radial-gradient(farthest-side at 0 50%, light-dark(rgb(0 0 0 / 0.16), rgb(0 0 0 / 0.6)), transparent) left / 0.875rem 100% no-repeat scroll,
+    radial-gradient(farthest-side at 100% 50%, light-dark(rgb(0 0 0 / 0.16), rgb(0 0 0 / 0.6)), transparent) right / 0.875rem 100% no-repeat scroll;
+}

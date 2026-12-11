@@ -1,4 +1,5 @@
 using System.Globalization;
+using GeDeals.Core.Config;
 using GeDeals.Core.Data;
 using GeDeals.Core.Dtos;
 using GeDeals.Core.Entities;
@@ -36,7 +37,7 @@ internal sealed class Disks : IDisks
 /// Proves that the newest daily backup can be read back, and writes a second copy of each daily backup to another drive (docs/PLAN_0.10.md, section 8.3).
 /// One check at a time, beside the other work: the reading goes on meanwhile.
 /// </summary>
-internal sealed class BackupChecker(Backup backup, IDisks disks, IServiceScopeFactory scopes, TimeProvider clock, ILogger<BackupChecker> logger)
+internal sealed class BackupChecker(Backup backup, IDisks disks, Books.ReceiptStore receipts, IServiceScopeFactory scopes, TimeProvider clock, ILogger<BackupChecker> logger)
 {
     /// <summary>The restore worked but there was nothing to compare it with. Not a failure: the web shows it apart by its first words.</summary>
     public const string NotCompared = "Restored, but not compared: this backup has no counts. It was made before version 0.10, or the tables could not be counted then.";
@@ -88,6 +89,13 @@ internal sealed class BackupChecker(Backup backup, IDisks disks, IServiceScopeFa
             else
                 await RestoreAsync(dump, check, ct);
         }
+        // The files of receipts are not in the dump: each must have its copy in the backups (docs/PLAN_0.13.md, section 8.2). The daily backup copies them
+        // first thing in its day, so only receipts added before that day must be there yet.
+        var added = await db.Receipts.AsNoTracking().ToListAsync(ct);
+        var day = Backup.DayOfDaily(backup.NewestDaily());
+        var missing = await receipts.MissingInMirrorAsync(added.Where(r => TbilisiTime.DayOf(r.AddedAt) < day), ct);
+        if (missing > 0)
+            check.Problem = (check.Problem is null ? "" : check.Problem + " ") + (missing == 1 ? "1 receipt file missing." : $"{missing} receipt files missing.");
         check.Ok = check.Problem is null;
         db.BackupChecks.Add(check);
         await db.SaveChangesAsync(CancellationToken.None);
@@ -150,6 +158,7 @@ internal sealed class BackupChecker(Backup backup, IDisks disks, IServiceScopeFa
             try
             {
                 backup.CopyTo(day, backup.CopyFolder(root));
+                receipts.CopyMirrorTo(Path.Combine(backup.CopyFolder(root), "receipts"));
             }
             catch (Exception e) when (e is IOException or UnauthorizedAccessException)
             {

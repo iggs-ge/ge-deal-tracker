@@ -243,7 +243,7 @@ public class ShopTargetTests(TestDatabase database) : ShopTest(database)
     [Fact]
     public async Task Telegram_gets_it_when_it_is_connected()
     {
-        Telegram.Configured = true;
+        await PhoneOnAsync();
         await AddAsync(Cola(3));
         await ReadAsync("2nabiji", Pepsi("2nabiji", 2));
         Assert.Contains("Cola, Pepsi, 2 l", Assert.Single(Telegram.Sent));

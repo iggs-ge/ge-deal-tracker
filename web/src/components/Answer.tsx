@@ -43,7 +43,7 @@ export function NormalPrice({
         {mostToPayGel === null && price.perM2 && price.confidence !== 'low' && <p>{t('normal.maxDepends')}</p>}
         {price.ownComparables > 0 && <p>{t('normal.own', { n: price.ownComparables })}</p>}
         {price.fromNeighbours > 0 && <p>{t('normal.neighbours', { n: price.fromNeighbours })}</p>}
-        {resaleTime?.state === 'ok' && <p>{t('normal.time', { time: domain.resale(resaleTime) })}</p>}
+        {resaleTime && <p>{resaleTime.state === 'ok' ? t('normal.time', { time: domain.resale(resaleTime) }) : t('normal.timeUnknown')}</p>}
         {trend?.state === 'ok' && trend.pct !== null && <p>{t('normal.trend', { trend: domain.trend(trend) })}</p>}
       </div>
       {children}

@@ -229,7 +229,8 @@ internal sealed class ShopViewService(AppDbContext db, ShopWords words, TimeProv
         var sql = new FindSql();
         // The list of a kind compares its prices, and a used phone is no cheaper phone. Other conditions are in /finds.
         var among = FindSql.And(["product_id is not null", kinds is null ? null : $"{sql.AnyOf("kind_code", kinds)} and condition = '{ShopCondition.New}'", query.Model is null ? null : $"product_id in (select id from shop_products where model_key = {sql.Add(query.Model)})",
-            onlyCurrent ? sql.Current(Today) : null, query.Part is null ? null : ShopSeason.Sql(sql, query.Part, Today), query.For is { } whom ? FindService.ForSql(whom) : null]);
+            onlyCurrent ? sql.Current(Today) : null, query.Part is null ? null : ShopSeason.Sql(sql, query.Part, Today), query.For is { } whom ? FindService.ForSql(whom) : null,
+            query.ProductIds is { } only ? $"product_id = any({sql.Add(only.ToArray())})" : null]);
 
         List<ShopRow> rows = [];
         if (asksWords && ShopSuggest.IsLink(query.Q!))

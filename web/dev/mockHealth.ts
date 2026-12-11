@@ -10,21 +10,21 @@ const ago = (ms: number) => new Date(Date.now() - ms).toISOString()
 const dayIn = (days: number) => new Date(Date.now() + 4 * HOUR + days * DAY).toISOString().slice(0, 10)
 const addDay = (day: string, days: number) => new Date(Date.parse(`${day}T00:00:00Z`) + days * DAY).toISOString().slice(0, 10)
 
-type HealthKey = 'seenIn2DaysPct' | 'unknownStockPct' | 'notRecognisedPct' | 'newSinceYesterday' | 'goneSinceYesterday' | 'siteGoodsTrusted' | 'shareOfSitePct'
+type HealthKey = 'seenIn7DaysPct' | 'unknownStockPct' | 'notRecognisedPct' | 'newSinceYesterday' | 'goneSinceYesterday' | 'siteGoodsTrusted' | 'shareOfSitePct'
 
 /** A small number that stays the same for one site. */
 const hash = (code: string) => [...code].reduce((sum, c) => (sum * 31 + c.charCodeAt(0)) % 997, 7)
 const pct = (part: number, whole: number) => (whole > 0 ? Math.round((1000 * part) / whole) / 10 : null)
 
-/** The health fields of a site, made up from what it has: a slow round has fewer goods seen in 2 days. */
+/** The health fields of a site, made up from what it has: a slow round has fewer goods seen in 7 days. */
 export function withHealth(site: Omit<SourceDto, HealthKey> & Partial<Pick<SourceDto, HealthKey>>): SourceDto {
   const h = hash(site.code)
   const read = site.goods > 0
-  const fresh = !read ? null : site.roundDays !== null && site.roundDays > 2 ? Math.min(99, Math.round(200 / site.roundDays) + (h % 20)) : 97 + (h % 3)
+  const fresh = !read ? null : site.roundDays !== null && site.roundDays > 6 ? Math.min(90, Math.round(600 / site.roundDays) + (h % 20)) : 95 + (h % 5)
   const trusted = site.siteGoods !== null && site.siteGoods > 0 && site.siteGoods >= site.goods
   return {
     ...site,
-    seenIn2DaysPct: site.seenIn2DaysPct ?? fresh,
+    seenIn7DaysPct: site.seenIn7DaysPct ?? fresh,
     unknownStockPct: site.unknownStockPct ?? (read ? (h % 4 === 0 ? 100 : h % 45) : null),
     notRecognisedPct: site.notRecognisedPct ?? pct(site.notRecognisedCount, site.shopItemCount),
     newSinceYesterday: site.newSinceYesterday ?? (read && site.lastSuccessAt ? h % 40 : null),
@@ -36,7 +36,7 @@ export function withHealth(site: Omit<SourceDto, HealthKey> & Partial<Pick<Sourc
 
 /** Not a shop: nothing of goods. */
 export const NO_HEALTH: Pick<SourceDto, HealthKey> = {
-  seenIn2DaysPct: null, unknownStockPct: null, notRecognisedPct: null, newSinceYesterday: null, goneSinceYesterday: null, siteGoodsTrusted: false, shareOfSitePct: null,
+  seenIn7DaysPct: null, unknownStockPct: null, notRecognisedPct: null, newSinceYesterday: null, goneSinceYesterday: null, siteGoodsTrusted: false, shareOfSitePct: null,
 }
 
 const DRIVES: DriveDto[] = [
@@ -77,11 +77,11 @@ export function createHealth(scenario: Scenario, sources: () => SourceDto[], set
     const all = sources()
     const shops = all.filter((s) => s.group === 'shop' && s.goods > 0)
     const goods = shops.reduce((sum, s) => sum + s.goods, 0)
-    const seen = shops.reduce((sum, s) => sum + (s.goods * (s.seenIn2DaysPct ?? 0)) / 100, 0)
+    const seen = shops.reduce((sum, s) => sum + (s.goods * (s.seenIn7DaysPct ?? 0)) / 100, 0)
     const products = Math.round(shopPrices() * 0.92)
     if (pending > 0 && --pending === 0) restore = { at: new Date().toISOString(), ok: true, file: `ge_deals-${dayIn(0)}.dump`, counts, problem: null }
     return {
-      shopPrices: shopPrices(), shops: shops.length, listings: listings(), seenIn2DaysPct: goods > 0 ? Math.round((1000 * seen) / goods) / 10 : null,
+      shopPrices: shopPrices(), shops: shops.length, listings: listings(), seenIn7DaysPct: goods > 0 ? Math.round((1000 * seen) / goods) / 10 : null,
       // The same first day as the dashboards of the mock; a scenario they give none keeps its own.
       historySince: shopPrices() > 0 ? (historyOf(scenario) ?? dayIn(full ? -3 : 0)) : null,
       usualFrom: shopPrices() > 0 ? addDay(historyOf(scenario) ?? dayIn(full ? -3 : 0), 14) : null,

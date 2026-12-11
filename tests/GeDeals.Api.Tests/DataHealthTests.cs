@@ -43,17 +43,19 @@ public class DataHealthTests : IAsyncLifetime
 
     // ---- 1: shares ----
 
+    /// <summary>A price is current for 7 days and every round ends within 6, so 7 days is fresh (docs/research/reading-check-2026-12-08.md).</summary>
     [Fact]
-    public async Task Eight_of_ten_goods_seen_in_two_days_is_80_percent()
+    public async Task Eight_of_ten_goods_seen_in_seven_days_is_80_percent()
     {
-        await ReadAsync(Old, [.. Enumerable.Range(1, 10).Select(i => Good(i, i <= 3 ? ShopStock.Unknown : ShopStock.InStock))]);
+        var week = Today.AddDays(-8);
+        await ReadAsync(week, [.. Enumerable.Range(1, 10).Select(i => Good(i, i <= 3 ? ShopStock.Unknown : ShopStock.InStock))]);
         await ReadAsync(Today, [.. Enumerable.Range(1, 8).Select(i => Good(i, i <= 3 ? ShopStock.Unknown : ShopStock.InStock))]);
 
         var site = await SiteAsync();
-        Assert.Equal((10, 80m, 30m), (site.Goods, site.SeenIn2DaysPct, site.UnknownStockPct));
+        Assert.Equal((10, 80m, 30m), (site.Goods, site.SeenIn7DaysPct, site.UnknownStockPct));
         var health = await _app.GetAsync<DataHealthDto>("/data/health");
-        Assert.Equal((10, 1, 80m), (health.ShopPrices, health.Shops, health.SeenIn2DaysPct));
-        Assert.Equal((Old, Old.AddDays(14)), (health.HistorySince, health.UsualFrom));
+        Assert.Equal((10, 1, 80m), (health.ShopPrices, health.Shops, health.SeenIn7DaysPct));
+        Assert.Equal((week, week.AddDays(14)), (health.HistorySince, health.UsualFrom));
         // Data today on Home and Dashboards, Data health say the same days: both from the first shop price.
         var board = await _app.GetAsync<DashboardHealthDto>("/dashboards/health");
         Assert.Equal((health.HistorySince, health.UsualFrom), (board.HistorySince, board.UsualFrom));
@@ -90,9 +92,9 @@ public class DataHealthTests : IAsyncLifetime
     public async Task A_site_without_goods_has_no_shares()
     {
         var site = await SiteAsync();
-        Assert.Equal((null, null, null, null, null), (site.SeenIn2DaysPct, site.UnknownStockPct, site.NotRecognisedPct, site.NewSinceYesterday, site.GoneSinceYesterday));
+        Assert.Equal((null, null, null, null, null), (site.SeenIn7DaysPct, site.UnknownStockPct, site.NotRecognisedPct, site.NewSinceYesterday, site.GoneSinceYesterday));
         var health = await _app.GetAsync<DataHealthDto>("/data/health");
-        Assert.Equal((0, null, null, null), (health.ShopPrices, health.SeenIn2DaysPct, health.HistorySince, health.LastRestoreCheck));
+        Assert.Equal((0, null, null, null), (health.ShopPrices, health.SeenIn7DaysPct, health.HistorySince, health.LastRestoreCheck));
         Assert.Equal(new SecondCopyDto(null, null, null, null), health.SecondCopy);
     }
 
@@ -108,7 +110,7 @@ public class DataHealthTests : IAsyncLifetime
             Assert.True(await SourceDays.WriteAsync(db, morning, default) > 1);
             Assert.Equal(0, await SourceDays.WriteAsync(db, morning.AddHours(3), default)); // a second run on the same day changes nothing
             var row = await db.SourceDays.SingleAsync(d => d.SourceCode == Site);
-            Assert.Equal((100, 100, 0, morning), (row.Goods, row.AllGoods, row.Seen2d, row.At));
+            Assert.Equal((100, 100, 0, 100, morning), (row.Goods, row.AllGoods, row.Seen2d, row.Seen7d, row.At)); // read 4 days before
         }
         await ReadAsync(Today, [.. Enumerable.Range(101, 12).Select(i => Good(i))]);
         await using (var db = _app.Db())
@@ -117,7 +119,7 @@ public class DataHealthTests : IAsyncLifetime
                 .ExecuteUpdateAsync(s => s.SetProperty(i => i.GoneOn, Today));
             Assert.True(await SourceDays.WriteAsync(db, ShopData.At(Today, SourceDays.Hour + 2), default) > 1);
             var row = await db.SourceDays.SingleAsync(d => d.SourceCode == Site && d.Day == Today);
-            Assert.Equal((109, 112, 12), (row.Goods, row.AllGoods, row.Seen2d));
+            Assert.Equal((109, 112, 12, 109), (row.Goods, row.AllGoods, row.Seen2d, row.Seen7d));
         }
         var site = await SiteAsync();
         Assert.Equal((12, 3), (site.NewSinceYesterday, site.GoneSinceYesterday));

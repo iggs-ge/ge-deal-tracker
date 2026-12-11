@@ -22,9 +22,10 @@ public sealed record ResellIdeasDto(
 /// <param name="Against">At most three.</param>
 /// <param name="Category">Second-hand category of a purchase of this.</param>
 /// <param name="SecondHand">Of phones, tablets and smart watches only. A line, never the reference.</param>
+/// <param name="Speed">Goes fast or goes slow, when its kind has that verdict (docs/PLAN_0.13.md, section 5.1). Null: no such verdict.</param>
 public sealed record ResellIdeaDto(
     ShopLineDto Line, decimal Reference, decimal Difference, decimal DifferencePct, decimal BreakEven,
-    IReadOnlyList<ResellEvidence> Evidence, IReadOnlyList<ResellDoubtDto> Against, string Category, bool Tracked, SecondHandDto? SecondHand = null);
+    IReadOnlyList<ResellEvidence> Evidence, IReadOnlyList<ResellDoubtDto> Against, string Category, bool Tracked, SecondHandDto? SecondHand = null, GoneSpeedDto? Speed = null);
 
 /// <param name="Days">Of PriceOld: since the last look.</param>
 public sealed record ResellDoubtDto(ResellDoubt Code, int? Days = null);

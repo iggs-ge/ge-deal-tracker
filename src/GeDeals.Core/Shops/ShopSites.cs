@@ -72,6 +72,8 @@ public sealed record ShopRow
     public int? Size { get; init; }
     /// <summary>There is a next page when this is there. Null: when a link with a higher number is there.</summary>
     public string? Next { get; init; }
+    /// <summary>HTML: the sign of a list that says itself that it has no goods. JSON needs none: an empty list with a total of 0; a row without a total has no such sign.</summary>
+    public string? Empty { get; init; }
     /// <summary>Links of other lists on the page, with a pattern whose first group is the path.</summary>
     public string? Learn { get; init; }
 

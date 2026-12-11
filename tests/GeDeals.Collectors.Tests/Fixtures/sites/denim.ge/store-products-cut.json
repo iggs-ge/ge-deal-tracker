@@ -1,31 +1,136 @@
 [
  {
+  "id": 3536,
+  "name": "test",
+  "slug": "test",
+  "parent": 0,
+  "type": "simple",
+  "variation": "",
+  "permalink": "https://denim.ge/shop/uncategorized/test/",
+  "sku": "",
+  "on_sale": false,
+  "prices": {
+   "price": "100",
+   "regular_price": "100",
+   "sale_price": "100",
+   "price_range": null,
+   "currency_code": "GEL",
+   "currency_symbol": "₾",
+   "currency_minor_unit": 2,
+   "currency_decimal_separator": ".",
+   "currency_thousand_separator": ",",
+   "currency_prefix": "₾ ",
+   "currency_suffix": ""
+  },
+  "price_html": "<span class=\"woocs_price_code\" data-currency=\"\" data-live=\"1\" data-price-currency=\"GEL\" data-product-id=\"3536\" data-redraw-id=\"6b1a5a2304f63\"><span class=\"woocommerce-Price-amount amount\"><span class=\"woocommerce-Price-currencySymbol\" dir=\"auto\">₾</span>&nbsp;1.00</span></span><div class=\"woocs_price_info\"><span class=\"woocs_price_info_icon\"></span><ul class=\"woocs_price_info_list\"><li><span>USD</span>: <span class=\"woocs_amount\">0.39&nbsp;&#36;</span></li></ul></div>",
+  "categories": [],
+  "tags": [],
+  "brands": [],
+  "attributes": [],
+  "variations": [],
+  "grouped_products": [],
+  "has_options": false,
+  "is_purchasable": true,
+  "is_in_stock": true,
+  "is_on_backorder": false,
+  "low_stock_remaining": null,
+  "stock_availability": {
+   "text": "",
+   "class": "in-stock"
+  },
+  "sold_individually": false,
+  "weight": "",
+  "dimensions": {
+   "length": "",
+   "width": "",
+   "height": ""
+  },
+  "formatted_weight": "N/A",
+  "formatted_dimensions": "N/A",
+  "add_to_cart": {
+   "text": "Add to cart",
+   "description": "Add to cart: &ldquo;test&rdquo;",
+   "url": "/wp-json/wc/store/v1/products?per_page=100&#38;page=1&#38;add-to-cart=3536",
+   "single_text": "Add to cart",
+   "minimum": 1,
+   "maximum": 9999,
+   "multiple_of": 1
+  },
+  "is_password_protected": false,
+  "_links": {
+   "self": [
+    {
+     "href": "https://denim.ge/wp-json/wc/store/v1/products/3536",
+     "targetHints": {
+      "allow": [
+       "GET"
+      ]
+     }
+    }
+   ],
+   "collection": [
+    {
+     "href": "https://denim.ge/wp-json/wc/store/v1/products"
+    }
+   ],
+   "related": [
+    {
+     "embeddable": true,
+     "href": "https://denim.ge/wp-json/wc/store/v1/products?related=3536&per_page=10"
+    }
+   ]
+  }
+ },
+ {
   "id": 3517,
   "name": "Trousers",
+  "slug": "trousers",
+  "parent": 0,
   "type": "variable",
+  "variation": "",
   "permalink": "https://denim.ge/shop/sport-wear/trousers/",
   "sku": "",
   "on_sale": false,
   "prices": {
-   "price": "5620",
-   "regular_price": "5620",
-   "sale_price": "5620",
+   "price": "14500",
+   "regular_price": "14500",
+   "sale_price": "14500",
    "price_range": null,
-   "currency_code": "USD",
-   "currency_symbol": "$",
+   "currency_code": "GEL",
+   "currency_symbol": "₾",
    "currency_minor_unit": 2,
    "currency_decimal_separator": ".",
    "currency_thousand_separator": ",",
-   "currency_prefix": "",
-   "currency_suffix": " $"
+   "currency_prefix": "₾ ",
+   "currency_suffix": ""
   },
-  "price_html": "<span class=\"woocs_price_code\" data-currency=\"\" data-redraw-id=\"6b12fb7d18183\" data-product-id=\"3517\" data-price-currency=\"USD\" data-live=\"1\"><span class=\"woocommerce-Price-amount amount\">56.20&nbsp;<span class=\"woocommerce-Price-currencySymbol\" dir=\"auto\">&#036;</span></span></span><div class=\"woocs_price_info\"><span class=\"woocs_price_info_icon\"></span><ul class=\"woocs_price_info_list\"><li><b>GEL</b>: <span class=\"woocs_amount\">₾&nbsp;145.00</span></li></ul></div>",
+  "price_html": "<span class=\"woocs_price_code\" data-currency=\"\" data-live=\"1\" data-price-currency=\"GEL\" data-product-id=\"3517\" data-redraw-id=\"6b1a5a230b575\"><span class=\"woocommerce-Price-amount amount\"><span class=\"woocommerce-Price-currencySymbol\" dir=\"auto\">₾</span>&nbsp;145.00</span></span><div class=\"woocs_price_info\"><span class=\"woocs_price_info_icon\"></span><ul class=\"woocs_price_info_list\"><li><b>USD</b>: <span class=\"woocs_amount\">21.80&nbsp;&#36;</span></li></ul></div>",
   "categories": [
    {
     "id": 31,
     "name": "Sport Wear",
     "slug": "sport-wear",
     "link": "https://denim.ge/product-category/sport-wear/"
+   }
+  ],
+  "tags": [
+   {
+    "id": 229,
+    "name": "denim.ge",
+    "slug": "denim-ge",
+    "link": "https://denim.ge/product-tag/denim-ge/"
+   },
+   {
+    "id": 224,
+    "name": "sport",
+    "slug": "sport",
+    "link": "https://denim.ge/product-tag/sport/"
+   },
+   {
+    "id": 204,
+    "name": "Sport Wear",
+    "slug": "sport-wear",
+    "link": "https://denim.ge/product-tag/sport-wear/"
    }
   ],
   "brands": [],
@@ -50,6 +155,16 @@
       "id": 40,
       "name": "S",
       "slug": "small"
+     },
+     {
+      "id": 115,
+      "name": "XL",
+      "slug": "x-l"
+     },
+     {
+      "id": 114,
+      "name": "XS",
+      "slug": "x-s"
      }
     ]
    },
@@ -73,6 +188,256 @@
       "id": 63,
       "name": "1.52",
       "slug": "1-52"
+     },
+     {
+      "id": 64,
+      "name": "1.53",
+      "slug": "1-53"
+     },
+     {
+      "id": 65,
+      "name": "1.54",
+      "slug": "1-54"
+     },
+     {
+      "id": 66,
+      "name": "1.55",
+      "slug": "1-55"
+     },
+     {
+      "id": 67,
+      "name": "1.56",
+      "slug": "1-56"
+     },
+     {
+      "id": 68,
+      "name": "1.57",
+      "slug": "1-57"
+     },
+     {
+      "id": 69,
+      "name": "1.58",
+      "slug": "1-58"
+     },
+     {
+      "id": 70,
+      "name": "1.59",
+      "slug": "1-59"
+     },
+     {
+      "id": 71,
+      "name": "1.60",
+      "slug": "1-60"
+     },
+     {
+      "id": 72,
+      "name": "1.61",
+      "slug": "1-61"
+     },
+     {
+      "id": 73,
+      "name": "1.62",
+      "slug": "1-62"
+     },
+     {
+      "id": 74,
+      "name": "1.63",
+      "slug": "1-63"
+     },
+     {
+      "id": 75,
+      "name": "1.64",
+      "slug": "1-64"
+     },
+     {
+      "id": 76,
+      "name": "1.65",
+      "slug": "1-65"
+     },
+     {
+      "id": 77,
+      "name": "1.66",
+      "slug": "1-66"
+     },
+     {
+      "id": 78,
+      "name": "1.67",
+      "slug": "1-67"
+     },
+     {
+      "id": 79,
+      "name": "1.68",
+      "slug": "1-68"
+     },
+     {
+      "id": 80,
+      "name": "1.69",
+      "slug": "1-69"
+     },
+     {
+      "id": 81,
+      "name": "1.70",
+      "slug": "1-70"
+     },
+     {
+      "id": 82,
+      "name": "1.71",
+      "slug": "1-71"
+     },
+     {
+      "id": 83,
+      "name": "1.72",
+      "slug": "1-72"
+     },
+     {
+      "id": 84,
+      "name": "1.73",
+      "slug": "1-73"
+     },
+     {
+      "id": 85,
+      "name": "1.74",
+      "slug": "1-74"
+     },
+     {
+      "id": 86,
+      "name": "1.75",
+      "slug": "1-75"
+     },
+     {
+      "id": 87,
+      "name": "1.76",
+      "slug": "1-76"
+     },
+     {
+      "id": 88,
+      "name": "1.77",
+      "slug": "1-77"
+     },
+     {
+      "id": 89,
+      "name": "1.78",
+      "slug": "1-78"
+     },
+     {
+      "id": 90,
+      "name": "1.79",
+      "slug": "1-79"
+     },
+     {
+      "id": 91,
+      "name": "1.80",
+      "slug": "1-80"
+     },
+     {
+      "id": 92,
+      "name": "1.81",
+      "slug": "1-81"
+     },
+     {
+      "id": 93,
+      "name": "1.82",
+      "slug": "1-82"
+     },
+     {
+      "id": 94,
+      "name": "1.83",
+      "slug": "1-83"
+     },
+     {
+      "id": 95,
+      "name": "1.84",
+      "slug": "1-84"
+     },
+     {
+      "id": 96,
+      "name": "1.85",
+      "slug": "1-85"
+     },
+     {
+      "id": 97,
+      "name": "1.86",
+      "slug": "1-86"
+     },
+     {
+      "id": 98,
+      "name": "1.87",
+      "slug": "1-87"
+     },
+     {
+      "id": 99,
+      "name": "1.88",
+      "slug": "1-88"
+     },
+     {
+      "id": 100,
+      "name": "1.89",
+      "slug": "1-89"
+     },
+     {
+      "id": 101,
+      "name": "1.90",
+      "slug": "1-90"
+     },
+     {
+      "id": 102,
+      "name": "1.91",
+      "slug": "1-91"
+     },
+     {
+      "id": 103,
+      "name": "1.92",
+      "slug": "1-92"
+     },
+     {
+      "id": 104,
+      "name": "1.93",
+      "slug": "1-93"
+     },
+     {
+      "id": 105,
+      "name": "1.94",
+      "slug": "1-94"
+     },
+     {
+      "id": 106,
+      "name": "1.95",
+      "slug": "1-95"
+     },
+     {
+      "id": 107,
+      "name": "1.96",
+      "slug": "1-96"
+     },
+     {
+      "id": 108,
+      "name": "1.97",
+      "slug": "1-97"
+     },
+     {
+      "id": 109,
+      "name": "1.98",
+      "slug": "1-98"
+     },
+     {
+      "id": 110,
+      "name": "1.99",
+      "slug": "1-99"
+     },
+     {
+      "id": 111,
+      "name": "2.0",
+      "slug": "2-0"
+     },
+     {
+      "id": 112,
+      "name": "2.1",
+      "slug": "2-1"
+     },
+     {
+      "id": 113,
+      "name": "2.2",
+      "slug": "2-2"
      }
     ]
    },
@@ -96,6 +461,316 @@
       "id": 117,
       "name": "37",
       "slug": "3-7"
+     },
+     {
+      "id": 118,
+      "name": "38",
+      "slug": "3-8"
+     },
+     {
+      "id": 119,
+      "name": "39",
+      "slug": "3-9"
+     },
+     {
+      "id": 120,
+      "name": "40",
+      "slug": "4-0"
+     },
+     {
+      "id": 121,
+      "name": "41",
+      "slug": "4-1"
+     },
+     {
+      "id": 122,
+      "name": "42",
+      "slug": "4-2"
+     },
+     {
+      "id": 123,
+      "name": "43",
+      "slug": "4-3"
+     },
+     {
+      "id": 124,
+      "name": "44",
+      "slug": "4-4"
+     },
+     {
+      "id": 125,
+      "name": "45",
+      "slug": "4-5"
+     },
+     {
+      "id": 126,
+      "name": "46",
+      "slug": "4-6"
+     },
+     {
+      "id": 127,
+      "name": "47",
+      "slug": "4-7"
+     },
+     {
+      "id": 128,
+      "name": "48",
+      "slug": "4-8"
+     },
+     {
+      "id": 129,
+      "name": "49",
+      "slug": "4-9"
+     },
+     {
+      "id": 130,
+      "name": "50",
+      "slug": "5-0"
+     },
+     {
+      "id": 131,
+      "name": "51",
+      "slug": "5-1"
+     },
+     {
+      "id": 132,
+      "name": "52",
+      "slug": "5-2"
+     },
+     {
+      "id": 133,
+      "name": "53",
+      "slug": "5-3"
+     },
+     {
+      "id": 134,
+      "name": "54",
+      "slug": "5-4"
+     },
+     {
+      "id": 135,
+      "name": "55",
+      "slug": "5-5"
+     },
+     {
+      "id": 136,
+      "name": "56",
+      "slug": "5-6"
+     },
+     {
+      "id": 137,
+      "name": "57",
+      "slug": "5-7"
+     },
+     {
+      "id": 138,
+      "name": "58",
+      "slug": "5-8"
+     },
+     {
+      "id": 139,
+      "name": "59",
+      "slug": "5-9"
+     },
+     {
+      "id": 140,
+      "name": "60",
+      "slug": "6-0"
+     },
+     {
+      "id": 141,
+      "name": "61",
+      "slug": "6-1"
+     },
+     {
+      "id": 142,
+      "name": "62",
+      "slug": "6-2"
+     },
+     {
+      "id": 143,
+      "name": "63",
+      "slug": "6-3"
+     },
+     {
+      "id": 144,
+      "name": "64",
+      "slug": "6-4"
+     },
+     {
+      "id": 145,
+      "name": "65",
+      "slug": "6-5"
+     },
+     {
+      "id": 146,
+      "name": "66",
+      "slug": "6-6"
+     },
+     {
+      "id": 147,
+      "name": "67",
+      "slug": "6-7"
+     },
+     {
+      "id": 148,
+      "name": "68",
+      "slug": "6-8"
+     },
+     {
+      "id": 149,
+      "name": "69",
+      "slug": "6-9"
+     },
+     {
+      "id": 150,
+      "name": "70",
+      "slug": "7-0"
+     },
+     {
+      "id": 151,
+      "name": "71",
+      "slug": "7-1"
+     },
+     {
+      "id": 152,
+      "name": "72",
+      "slug": "7-2"
+     },
+     {
+      "id": 153,
+      "name": "73",
+      "slug": "7-3"
+     },
+     {
+      "id": 154,
+      "name": "74",
+      "slug": "7-4"
+     },
+     {
+      "id": 155,
+      "name": "75",
+      "slug": "7-5"
+     },
+     {
+      "id": 156,
+      "name": "76",
+      "slug": "7-6"
+     },
+     {
+      "id": 157,
+      "name": "77",
+      "slug": "7-7"
+     },
+     {
+      "id": 158,
+      "name": "78",
+      "slug": "7-8"
+     },
+     {
+      "id": 159,
+      "name": "79",
+      "slug": "7-9"
+     },
+     {
+      "id": 160,
+      "name": "80",
+      "slug": "8-0"
+     },
+     {
+      "id": 161,
+      "name": "81",
+      "slug": "8-1"
+     },
+     {
+      "id": 162,
+      "name": "82",
+      "slug": "8-2"
+     },
+     {
+      "id": 163,
+      "name": "83",
+      "slug": "8-3"
+     },
+     {
+      "id": 164,
+      "name": "84",
+      "slug": "8-4"
+     },
+     {
+      "id": 165,
+      "name": "85",
+      "slug": "8-5"
+     },
+     {
+      "id": 166,
+      "name": "86",
+      "slug": "8-6"
+     },
+     {
+      "id": 167,
+      "name": "87",
+      "slug": "8-7"
+     },
+     {
+      "id": 168,
+      "name": "88",
+      "slug": "8-8"
+     },
+     {
+      "id": 169,
+      "name": "89",
+      "slug": "8-9"
+     },
+     {
+      "id": 170,
+      "name": "90",
+      "slug": "9-0"
+     },
+     {
+      "id": 171,
+      "name": "91",
+      "slug": "9-1"
+     },
+     {
+      "id": 172,
+      "name": "92",
+      "slug": "9-2"
+     },
+     {
+      "id": 173,
+      "name": "93",
+      "slug": "9-3"
+     },
+     {
+      "id": 174,
+      "name": "94",
+      "slug": "9-4"
+     },
+     {
+      "id": 175,
+      "name": "95",
+      "slug": "9-5"
+     },
+     {
+      "id": 176,
+      "name": "96",
+      "slug": "9-6"
+     },
+     {
+      "id": 177,
+      "name": "97",
+      "slug": "9-7"
+     },
+     {
+      "id": 178,
+      "name": "98",
+      "slug": "9-8"
+     },
+     {
+      "id": 179,
+      "name": "99",
+      "slug": "9-9"
      }
     ]
    }
@@ -119,36 +794,109 @@
     ]
    }
   ],
+  "grouped_products": [],
+  "has_options": true,
+  "is_purchasable": true,
   "is_in_stock": true,
-  "low_stock_remaining": null
+  "is_on_backorder": false,
+  "low_stock_remaining": null,
+  "stock_availability": {
+   "text": "",
+   "class": "in-stock"
+  },
+  "sold_individually": false,
+  "weight": "1.5",
+  "dimensions": {
+   "length": "",
+   "width": "",
+   "height": ""
+  },
+  "formatted_weight": "1.5 kg",
+  "formatted_dimensions": "N/A",
+  "add_to_cart": {
+   "text": "აირჩიეთ პარამეტრები",
+   "description": "Select options for &ldquo;Trousers&rdquo;",
+   "url": "https://denim.ge/shop/sport-wear/trousers/",
+   "single_text": "Add to cart",
+   "minimum": 1,
+   "maximum": 9999,
+   "multiple_of": 1
+  },
+  "is_password_protected": false,
+  "_links": {
+   "self": [
+    {
+     "href": "https://denim.ge/wp-json/wc/store/v1/products/3517",
+     "targetHints": {
+      "allow": [
+       "GET"
+      ]
+     }
+    }
+   ],
+   "collection": [
+    {
+     "href": "https://denim.ge/wp-json/wc/store/v1/products"
+    }
+   ],
+   "related": [
+    {
+     "embeddable": true,
+     "href": "https://denim.ge/wp-json/wc/store/v1/products?related=3517&per_page=10"
+    }
+   ]
+  }
  },
  {
   "id": 3490,
   "name": "Hoodie",
+  "slug": "hoodie",
+  "parent": 0,
   "type": "variable",
+  "variation": "",
   "permalink": "https://denim.ge/shop/sport-wear/hoodie/",
   "sku": "",
   "on_sale": false,
   "prices": {
-   "price": "5620",
-   "regular_price": "5620",
-   "sale_price": "5620",
+   "price": "14500",
+   "regular_price": "14500",
+   "sale_price": "14500",
    "price_range": null,
-   "currency_code": "USD",
-   "currency_symbol": "$",
+   "currency_code": "GEL",
+   "currency_symbol": "₾",
    "currency_minor_unit": 2,
    "currency_decimal_separator": ".",
    "currency_thousand_separator": ",",
-   "currency_prefix": "",
-   "currency_suffix": " $"
+   "currency_prefix": "₾ ",
+   "currency_suffix": ""
   },
-  "price_html": "<span class=\"woocs_price_code\" data-currency=\"\" data-redraw-id=\"6b12fb7d2d0c0\" data-product-id=\"3490\" data-price-currency=\"USD\" data-live=\"1\"><span class=\"woocommerce-Price-amount amount\">56.20&nbsp;<span class=\"woocommerce-Price-currencySymbol\" dir=\"auto\">&#036;</span></span></span><div class=\"woocs_price_info\"><span class=\"woocs_price_info_icon\"></span><ul class=\"woocs_price_info_list\"><li><b>GEL</b>: <span class=\"woocs_amount\">₾&nbsp;145.00</span></li></ul></div>",
+  "price_html": "<span class=\"woocs_price_code\" data-currency=\"\" data-live=\"1\" data-price-currency=\"GEL\" data-product-id=\"3490\" data-redraw-id=\"6b1a5a2310e59\"><span class=\"woocommerce-Price-amount amount\"><span class=\"woocommerce-Price-currencySymbol\" dir=\"auto\">₾</span>&nbsp;145.00</span></span><div class=\"woocs_price_info\"><span class=\"woocs_price_info_icon\"></span><ul class=\"woocs_price_info_list\"><li><b>USD</b>: <span class=\"woocs_amount\">21.80&nbsp;&#36;</span></li></ul></div>",
   "categories": [
    {
     "id": 31,
     "name": "Sport Wear",
     "slug": "sport-wear",
     "link": "https://denim.ge/product-category/sport-wear/"
+   }
+  ],
+  "tags": [
+   {
+    "id": 229,
+    "name": "denim.ge",
+    "slug": "denim-ge",
+    "link": "https://denim.ge/product-tag/denim-ge/"
+   },
+   {
+    "id": 224,
+    "name": "sport",
+    "slug": "sport",
+    "link": "https://denim.ge/product-tag/sport/"
+   },
+   {
+    "id": 204,
+    "name": "Sport Wear",
+    "slug": "sport-wear",
+    "link": "https://denim.ge/product-tag/sport-wear/"
    }
   ],
   "brands": [],
@@ -173,6 +921,16 @@
       "id": 40,
       "name": "S",
       "slug": "small"
+     },
+     {
+      "id": 115,
+      "name": "XL",
+      "slug": "x-l"
+     },
+     {
+      "id": 114,
+      "name": "XS",
+      "slug": "x-s"
      }
     ]
    },
@@ -196,6 +954,256 @@
       "id": 63,
       "name": "1.52",
       "slug": "1-52"
+     },
+     {
+      "id": 64,
+      "name": "1.53",
+      "slug": "1-53"
+     },
+     {
+      "id": 65,
+      "name": "1.54",
+      "slug": "1-54"
+     },
+     {
+      "id": 66,
+      "name": "1.55",
+      "slug": "1-55"
+     },
+     {
+      "id": 67,
+      "name": "1.56",
+      "slug": "1-56"
+     },
+     {
+      "id": 68,
+      "name": "1.57",
+      "slug": "1-57"
+     },
+     {
+      "id": 69,
+      "name": "1.58",
+      "slug": "1-58"
+     },
+     {
+      "id": 70,
+      "name": "1.59",
+      "slug": "1-59"
+     },
+     {
+      "id": 71,
+      "name": "1.60",
+      "slug": "1-60"
+     },
+     {
+      "id": 72,
+      "name": "1.61",
+      "slug": "1-61"
+     },
+     {
+      "id": 73,
+      "name": "1.62",
+      "slug": "1-62"
+     },
+     {
+      "id": 74,
+      "name": "1.63",
+      "slug": "1-63"
+     },
+     {
+      "id": 75,
+      "name": "1.64",
+      "slug": "1-64"
+     },
+     {
+      "id": 76,
+      "name": "1.65",
+      "slug": "1-65"
+     },
+     {
+      "id": 77,
+      "name": "1.66",
+      "slug": "1-66"
+     },
+     {
+      "id": 78,
+      "name": "1.67",
+      "slug": "1-67"
+     },
+     {
+      "id": 79,
+      "name": "1.68",
+      "slug": "1-68"
+     },
+     {
+      "id": 80,
+      "name": "1.69",
+      "slug": "1-69"
+     },
+     {
+      "id": 81,
+      "name": "1.70",
+      "slug": "1-70"
+     },
+     {
+      "id": 82,
+      "name": "1.71",
+      "slug": "1-71"
+     },
+     {
+      "id": 83,
+      "name": "1.72",
+      "slug": "1-72"
+     },
+     {
+      "id": 84,
+      "name": "1.73",
+      "slug": "1-73"
+     },
+     {
+      "id": 85,
+      "name": "1.74",
+      "slug": "1-74"
+     },
+     {
+      "id": 86,
+      "name": "1.75",
+      "slug": "1-75"
+     },
+     {
+      "id": 87,
+      "name": "1.76",
+      "slug": "1-76"
+     },
+     {
+      "id": 88,
+      "name": "1.77",
+      "slug": "1-77"
+     },
+     {
+      "id": 89,
+      "name": "1.78",
+      "slug": "1-78"
+     },
+     {
+      "id": 90,
+      "name": "1.79",
+      "slug": "1-79"
+     },
+     {
+      "id": 91,
+      "name": "1.80",
+      "slug": "1-80"
+     },
+     {
+      "id": 92,
+      "name": "1.81",
+      "slug": "1-81"
+     },
+     {
+      "id": 93,
+      "name": "1.82",
+      "slug": "1-82"
+     },
+     {
+      "id": 94,
+      "name": "1.83",
+      "slug": "1-83"
+     },
+     {
+      "id": 95,
+      "name": "1.84",
+      "slug": "1-84"
+     },
+     {
+      "id": 96,
+      "name": "1.85",
+      "slug": "1-85"
+     },
+     {
+      "id": 97,
+      "name": "1.86",
+      "slug": "1-86"
+     },
+     {
+      "id": 98,
+      "name": "1.87",
+      "slug": "1-87"
+     },
+     {
+      "id": 99,
+      "name": "1.88",
+      "slug": "1-88"
+     },
+     {
+      "id": 100,
+      "name": "1.89",
+      "slug": "1-89"
+     },
+     {
+      "id": 101,
+      "name": "1.90",
+      "slug": "1-90"
+     },
+     {
+      "id": 102,
+      "name": "1.91",
+      "slug": "1-91"
+     },
+     {
+      "id": 103,
+      "name": "1.92",
+      "slug": "1-92"
+     },
+     {
+      "id": 104,
+      "name": "1.93",
+      "slug": "1-93"
+     },
+     {
+      "id": 105,
+      "name": "1.94",
+      "slug": "1-94"
+     },
+     {
+      "id": 106,
+      "name": "1.95",
+      "slug": "1-95"
+     },
+     {
+      "id": 107,
+      "name": "1.96",
+      "slug": "1-96"
+     },
+     {
+      "id": 108,
+      "name": "1.97",
+      "slug": "1-97"
+     },
+     {
+      "id": 109,
+      "name": "1.98",
+      "slug": "1-98"
+     },
+     {
+      "id": 110,
+      "name": "1.99",
+      "slug": "1-99"
+     },
+     {
+      "id": 111,
+      "name": "2.0",
+      "slug": "2-0"
+     },
+     {
+      "id": 112,
+      "name": "2.1",
+      "slug": "2-1"
+     },
+     {
+      "id": 113,
+      "name": "2.2",
+      "slug": "2-2"
      }
     ]
    },
@@ -219,6 +1227,316 @@
       "id": 117,
       "name": "37",
       "slug": "3-7"
+     },
+     {
+      "id": 118,
+      "name": "38",
+      "slug": "3-8"
+     },
+     {
+      "id": 119,
+      "name": "39",
+      "slug": "3-9"
+     },
+     {
+      "id": 120,
+      "name": "40",
+      "slug": "4-0"
+     },
+     {
+      "id": 121,
+      "name": "41",
+      "slug": "4-1"
+     },
+     {
+      "id": 122,
+      "name": "42",
+      "slug": "4-2"
+     },
+     {
+      "id": 123,
+      "name": "43",
+      "slug": "4-3"
+     },
+     {
+      "id": 124,
+      "name": "44",
+      "slug": "4-4"
+     },
+     {
+      "id": 125,
+      "name": "45",
+      "slug": "4-5"
+     },
+     {
+      "id": 126,
+      "name": "46",
+      "slug": "4-6"
+     },
+     {
+      "id": 127,
+      "name": "47",
+      "slug": "4-7"
+     },
+     {
+      "id": 128,
+      "name": "48",
+      "slug": "4-8"
+     },
+     {
+      "id": 129,
+      "name": "49",
+      "slug": "4-9"
+     },
+     {
+      "id": 130,
+      "name": "50",
+      "slug": "5-0"
+     },
+     {
+      "id": 131,
+      "name": "51",
+      "slug": "5-1"
+     },
+     {
+      "id": 132,
+      "name": "52",
+      "slug": "5-2"
+     },
+     {
+      "id": 133,
+      "name": "53",
+      "slug": "5-3"
+     },
+     {
+      "id": 134,
+      "name": "54",
+      "slug": "5-4"
+     },
+     {
+      "id": 135,
+      "name": "55",
+      "slug": "5-5"
+     },
+     {
+      "id": 136,
+      "name": "56",
+      "slug": "5-6"
+     },
+     {
+      "id": 137,
+      "name": "57",
+      "slug": "5-7"
+     },
+     {
+      "id": 138,
+      "name": "58",
+      "slug": "5-8"
+     },
+     {
+      "id": 139,
+      "name": "59",
+      "slug": "5-9"
+     },
+     {
+      "id": 140,
+      "name": "60",
+      "slug": "6-0"
+     },
+     {
+      "id": 141,
+      "name": "61",
+      "slug": "6-1"
+     },
+     {
+      "id": 142,
+      "name": "62",
+      "slug": "6-2"
+     },
+     {
+      "id": 143,
+      "name": "63",
+      "slug": "6-3"
+     },
+     {
+      "id": 144,
+      "name": "64",
+      "slug": "6-4"
+     },
+     {
+      "id": 145,
+      "name": "65",
+      "slug": "6-5"
+     },
+     {
+      "id": 146,
+      "name": "66",
+      "slug": "6-6"
+     },
+     {
+      "id": 147,
+      "name": "67",
+      "slug": "6-7"
+     },
+     {
+      "id": 148,
+      "name": "68",
+      "slug": "6-8"
+     },
+     {
+      "id": 149,
+      "name": "69",
+      "slug": "6-9"
+     },
+     {
+      "id": 150,
+      "name": "70",
+      "slug": "7-0"
+     },
+     {
+      "id": 151,
+      "name": "71",
+      "slug": "7-1"
+     },
+     {
+      "id": 152,
+      "name": "72",
+      "slug": "7-2"
+     },
+     {
+      "id": 153,
+      "name": "73",
+      "slug": "7-3"
+     },
+     {
+      "id": 154,
+      "name": "74",
+      "slug": "7-4"
+     },
+     {
+      "id": 155,
+      "name": "75",
+      "slug": "7-5"
+     },
+     {
+      "id": 156,
+      "name": "76",
+      "slug": "7-6"
+     },
+     {
+      "id": 157,
+      "name": "77",
+      "slug": "7-7"
+     },
+     {
+      "id": 158,
+      "name": "78",
+      "slug": "7-8"
+     },
+     {
+      "id": 159,
+      "name": "79",
+      "slug": "7-9"
+     },
+     {
+      "id": 160,
+      "name": "80",
+      "slug": "8-0"
+     },
+     {
+      "id": 161,
+      "name": "81",
+      "slug": "8-1"
+     },
+     {
+      "id": 162,
+      "name": "82",
+      "slug": "8-2"
+     },
+     {
+      "id": 163,
+      "name": "83",
+      "slug": "8-3"
+     },
+     {
+      "id": 164,
+      "name": "84",
+      "slug": "8-4"
+     },
+     {
+      "id": 165,
+      "name": "85",
+      "slug": "8-5"
+     },
+     {
+      "id": 166,
+      "name": "86",
+      "slug": "8-6"
+     },
+     {
+      "id": 167,
+      "name": "87",
+      "slug": "8-7"
+     },
+     {
+      "id": 168,
+      "name": "88",
+      "slug": "8-8"
+     },
+     {
+      "id": 169,
+      "name": "89",
+      "slug": "8-9"
+     },
+     {
+      "id": 170,
+      "name": "90",
+      "slug": "9-0"
+     },
+     {
+      "id": 171,
+      "name": "91",
+      "slug": "9-1"
+     },
+     {
+      "id": 172,
+      "name": "92",
+      "slug": "9-2"
+     },
+     {
+      "id": 173,
+      "name": "93",
+      "slug": "9-3"
+     },
+     {
+      "id": 174,
+      "name": "94",
+      "slug": "9-4"
+     },
+     {
+      "id": 175,
+      "name": "95",
+      "slug": "9-5"
+     },
+     {
+      "id": 176,
+      "name": "96",
+      "slug": "9-6"
+     },
+     {
+      "id": 177,
+      "name": "97",
+      "slug": "9-7"
+     },
+     {
+      "id": 178,
+      "name": "98",
+      "slug": "9-8"
+     },
+     {
+      "id": 179,
+      "name": "99",
+      "slug": "9-9"
      }
     ]
    }
@@ -242,130 +1560,57 @@
     ]
    }
   ],
+  "grouped_products": [],
+  "has_options": true,
+  "is_purchasable": true,
   "is_in_stock": true,
-  "low_stock_remaining": null
- },
- {
-  "id": 3517,
-  "name": "Trousers",
-  "type": "variable",
-  "permalink": "https://denim.ge/shop/sport-wear/trousers/",
-  "sku": "",
-  "on_sale": false,
-  "prices": {
-   "price": "5620",
-   "regular_price": "5620",
-   "sale_price": "5620",
-   "price_range": null,
-   "currency_code": "USD",
-   "currency_symbol": "$",
-   "currency_minor_unit": 2,
-   "currency_decimal_separator": ".",
-   "currency_thousand_separator": ",",
-   "currency_prefix": "",
-   "currency_suffix": " $"
+  "is_on_backorder": false,
+  "low_stock_remaining": null,
+  "stock_availability": {
+   "text": "",
+   "class": "in-stock"
   },
-  "price_html": "<span class=\"woocs_price_code\" data-currency=\"\" data-redraw-id=\"6b12fb7d18183\" data-product-id=\"3517\" data-price-currency=\"USD\" data-live=\"1\"><span class=\"woocommerce-Price-amount amount\">56.20&nbsp;<span class=\"woocommerce-Price-currencySymbol\" dir=\"auto\">&#036;</span></span></span><div class=\"woocs_price_info\"><span class=\"woocs_price_info_icon\"></span><ul class=\"woocs_price_info_list\"><li><b>GEL</b>: <span class=\"woocs_amount\">₾&nbsp;145.00</span></li></ul></div>",
-  "categories": [
-   {
-    "id": 31,
-    "name": "Sport Wear",
-    "slug": "sport-wear",
-    "link": "https://denim.ge/product-category/sport-wear/"
-   }
-  ],
-  "brands": [],
-  "attributes": [
-   {
-    "id": 2,
-    "name": "Size",
-    "taxonomy": "pa_size",
-    "has_variations": true,
-    "terms": [
-     {
-      "id": 35,
-      "name": "L",
-      "slug": "large"
-     },
-     {
-      "id": 37,
-      "name": "M",
-      "slug": "medium"
-     },
-     {
-      "id": 40,
-      "name": "S",
-      "slug": "small"
+  "sold_individually": false,
+  "weight": "1.5",
+  "dimensions": {
+   "length": "",
+   "width": "",
+   "height": ""
+  },
+  "formatted_weight": "1.5 kg",
+  "formatted_dimensions": "N/A",
+  "add_to_cart": {
+   "text": "აირჩიეთ პარამეტრები",
+   "description": "Select options for &ldquo;Hoodie&rdquo;",
+   "url": "https://denim.ge/shop/sport-wear/hoodie/",
+   "single_text": "Add to cart",
+   "minimum": 1,
+   "maximum": 9999,
+   "multiple_of": 1
+  },
+  "is_password_protected": false,
+  "_links": {
+   "self": [
+    {
+     "href": "https://denim.ge/wp-json/wc/store/v1/products/3490",
+     "targetHints": {
+      "allow": [
+       "GET"
+      ]
      }
-    ]
-   },
-   {
-    "id": 3,
-    "name": "Height",
-    "taxonomy": "pa_height",
-    "has_variations": true,
-    "terms": [
-     {
-      "id": 61,
-      "name": "1.50",
-      "slug": "1-50"
-     },
-     {
-      "id": 62,
-      "name": "1.51",
-      "slug": "1-51"
-     },
-     {
-      "id": 63,
-      "name": "1.52",
-      "slug": "1-52"
-     }
-    ]
-   },
-   {
-    "id": 4,
-    "name": "Weight",
-    "taxonomy": "pa_weight",
-    "has_variations": true,
-    "terms": [
-     {
-      "id": 180,
-      "name": "100",
-      "slug": "1-0-0"
-     },
-     {
-      "id": 116,
-      "name": "36",
-      "slug": "3-6"
-     },
-     {
-      "id": 117,
-      "name": "37",
-      "slug": "3-7"
-     }
-    ]
-   }
-  ],
-  "variations": [
-   {
-    "id": 3518,
-    "attributes": [
-     {
-      "name": "Size",
-      "value": null
-     },
-     {
-      "name": "Height",
-      "value": null
-     },
-     {
-      "name": "Weight",
-      "value": null
-     }
-    ]
-   }
-  ],
-  "is_in_stock": true,
-  "low_stock_remaining": null
+    }
+   ],
+   "collection": [
+    {
+     "href": "https://denim.ge/wp-json/wc/store/v1/products"
+    }
+   ],
+   "related": [
+    {
+     "embeddable": true,
+     "href": "https://denim.ge/wp-json/wc/store/v1/products?related=3490&per_page=10"
+    }
+   ]
+  }
  }
 ]

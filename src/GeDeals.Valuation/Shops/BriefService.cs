@@ -75,7 +75,7 @@ internal sealed class BriefService(AppDbContext db, AlertDispatcher dispatcher, 
         var brief = await GetAsync(settings.Shops.Brief == BriefWhen.Week ? BriefPeriod.Week : BriefPeriod.Day, ct);
         if (brief.Empty)
             return;
-        await dispatcher.SaveAndSendAsync([new Alert { Kind = AlertKind.ShopPrice, Code = Code, CreatedAt = now, Text = Text(brief) }], settings.Data.TelegramMaxPerRun, ct);
+        await dispatcher.SaveAndSendAsync([new Alert { Kind = AlertKind.ShopPrice, Code = Code, CreatedAt = now, Text = Text(brief), PhoneText = PhoneText.Brief(brief.Day, brief.Chances.Count + brief.MoreChances, brief.Holdings.Count) }], settings.Data.TelegramMaxPerRun, ct);
     }
 
     private static Stored Read(Brief brief) => brief.Content.Deserialize<Stored>(JsonDefaults.Storage)!;

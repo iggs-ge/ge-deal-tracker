@@ -10,11 +10,12 @@ namespace GeDeals.Api;
 /// <summary>What happens to the database before the port opens.</summary>
 internal static class DatabaseStart
 {
-    public static async Task RunAsync(IServiceProvider services, ILogger logger)
+    /// <param name="server">Server mode passed its start checks (docs/PLAN_0.13.md, section 11.2).</param>
+    public static async Task RunAsync(IServiceProvider services, ILogger logger, bool server)
     {
         // Before any connection, dump, migration or repair: a copy on another port must never change ge_deals (docs/PLAN_0.10.md, section 8.4).
         var configuration = services.GetRequiredService<IConfiguration>();
-        if (AppHost.Refusal(AppHost.ConnectionString(configuration), AppHost.Port(configuration)) is { } refusal)
+        if (AppHost.Refusal(AppHost.ConnectionString(configuration), AppHost.Port(configuration), server) is { } refusal)
         {
             logger.LogCritical("{Refusal}", refusal);
             throw new InvalidOperationException(refusal);

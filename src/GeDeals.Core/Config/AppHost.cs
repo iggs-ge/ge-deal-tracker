@@ -22,7 +22,15 @@ public static partial class AppHost
     };
 
     /// <summary>Not the real app: no Telegram message, and never the database ge_deals.</summary>
-    public static bool IsCopy(IConfiguration configuration) => Port(configuration) != RealPort;
+    public static bool IsCopy(IConfiguration configuration) =>
+        IsCopy(configuration, ServerMode.IsOn(configuration) && ServerMode.Passed(configuration, ProjectPaths.FindRootOrNull()));
+
+    /// <summary>
+    /// A server-mode app that passed its start checks is the real one (docs/PLAN_0.13.md, section 11.2). Every other start keeps the rule of 0.10: another
+    /// port than 5080 is a copy, whatever App:Mode says.
+    /// </summary>
+    /// <param name="serverPassed">The result of <see cref="ServerMode.Passed"/>.</param>
+    public static bool IsCopy(IConfiguration configuration, bool serverPassed) => !serverPassed && Port(configuration) != RealPort;
 
     /// <summary>
     /// The connection string of the secrets file, with only the name of the database replaced when App:Database is set, so that the password is never typed
@@ -45,6 +53,10 @@ public static partial class AppHost
     public static string? Refusal(string connectionString, int port) =>
         new NpgsqlConnectionStringBuilder(connectionString).Database == RealDatabase && port != RealPort
             ? $"{RealDatabase} belongs to the app on port {RealPort}; set App__Database for a copy" : null;
+
+    /// <summary>As <see cref="Refusal(string, int)"/>, except for a server-mode start that passed its checks: that one is the real app on its server.</summary>
+    /// <param name="serverPassed">The result of <see cref="ServerMode.Passed"/>.</param>
+    public static string? Refusal(string connectionString, int port, bool serverPassed) => serverPassed ? null : Refusal(connectionString, port);
 
     [GeneratedRegex("^[a-z][a-z0-9_]{0,62}$")]
     private static partial Regex DatabaseName();

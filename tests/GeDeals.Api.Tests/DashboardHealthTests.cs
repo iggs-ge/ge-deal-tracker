@@ -19,8 +19,9 @@ public class DashboardHealthTests : IAsyncLifetime
 
     private Task<DashboardHealthDto> HealthAsync(string query = "") => _app.GetAsync<DashboardHealthDto>("/dashboards/health" + query);
 
-    private static SourceDay Row(string code, DateOnly day, int goods, int seen, int failed = 0) =>
-        new() { SourceCode = code, Day = day, At = new DateTimeOffset(day.ToDateTime(new TimeOnly(2, 0)), TimeSpan.Zero), Goods = goods, AllGoods = goods, Seen2d = seen, FailedRuns = failed };
+    /// <param name="seen">In 7 days. The 2 days of 0.10 are half of it, and count for nothing.</param>
+    private static SourceDay Row(string code, DateOnly day, int goods, int? seen, int failed = 0) =>
+        new() { SourceCode = code, Day = day, At = new DateTimeOffset(day.ToDateTime(new TimeOnly(2, 0)), TimeSpan.Zero), Goods = goods, AllGoods = goods, Seen2d = (seen ?? 0) / 2, Seen7d = seen, FailedRuns = failed };
 
     private async Task<string[]> GeorgiaAsync(int count)
     {
@@ -29,7 +30,7 @@ public class DashboardHealthTests : IAsyncLifetime
     }
 
     [Fact]
-    public async Task The_share_seen_in_2_days_is_weighted_by_goods_and_a_day_without_a_row_stays_empty()
+    public async Task The_share_seen_in_7_days_is_weighted_by_goods_and_a_day_without_a_row_stays_empty()
     {
         var (a, b) = await GeorgiaAsync(2) is [var x, var y] ? (x, y) : throw new InvalidOperationException();
         await _app.SaveAsync(Row(a, Today, 1_000, 1_000), Row(b, Today, 9_000, 0, failed: 2), Row(a, Yesterday, 1_000, 500));
@@ -40,7 +41,7 @@ public class DashboardHealthTests : IAsyncLifetime
         Assert.Equal(Enumerable.Range(0, 14).Select(i => health.From.AddDays(i)), health.Days.Select(d => d.Day));
         var today = health.Days[^1];
         // 1,000 of 10,000 goods, not the middle of 100% and 0%.
-        Assert.Equal((2, 10_000, 1_000, 10.0m, 2), (today.Sites, today.Goods, today.Seen2d, today.SharePct, today.FailedRuns));
+        Assert.Equal((2, 10_000, 1_000, 500, 10.0m, 2), (today.Sites, today.Goods, today.Seen7d, today.Seen2d, today.SharePct, today.FailedRuns));
         Assert.Equal(50.0m, health.Days[^2].SharePct);
         Assert.All(health.Days.SkipLast(2), d => Assert.Equal((0, (decimal?)null, (DateTimeOffset?)null), (d.Sites, d.SharePct, d.At)));
         Assert.Equal((10.0m, Today), (health.Now.SharePct, health.Now.Day));
@@ -51,6 +52,23 @@ public class DashboardHealthTests : IAsyncLifetime
         var siteB = all.Single(s => s.Code == b);
         Assert.Equal([new HealthCellDto(Today, 9_000, 0m, 2)], siteB.Cells);
         Assert.Equal([new HealthCellDto(Yesterday, 1_000, 50m, 0), new HealthCellDto(Today, 1_000, 100m, 0)], all.Single(s => s.Code == a).Cells);
+    }
+
+    /// <summary>A row of before 0.13 that cannot tell its 7 days has no share: the 2 days of then are no part of the 7 days now. A day with such a row has none either, so its share never rests on fewer goods than it shows.</summary>
+    [Fact]
+    public async Task A_row_that_cannot_tell_its_7_days_has_no_share()
+    {
+        var (a, b) = await GeorgiaAsync(2) is [var x, var y] ? (x, y) : throw new InvalidOperationException();
+        await _app.SaveAsync(Row(a, Yesterday, 1_000, null), Row(a, Today, 1_000, 900), Row(b, Today, 1_000, null));
+
+        var health = await HealthAsync("?show=all");
+
+        Assert.Equal((1, 1_000, (int?)null, (decimal?)null), (health.Days[^2].Sites, health.Days[^2].Goods, health.Days[^2].Seen7d, health.Days[^2].SharePct));
+        Assert.Equal((2, 2_000, (int?)null, (decimal?)null), (health.Days[^1].Sites, health.Days[^1].Goods, health.Days[^1].Seen7d, health.Days[^1].SharePct));
+        var all = new List<HealthSiteDto>();
+        for (var page = 1; page <= health.Pages; page++)
+            all.AddRange((await HealthAsync($"?show=all&page={page}")).Sites);
+        Assert.Equal([new HealthCellDto(Yesterday, 1_000, null, 0), new HealthCellDto(Today, 1_000, 90m, 0)], all.Single(s => s.Code == a).Cells);
     }
 
     [Fact]

@@ -333,7 +333,7 @@ export function createShops(scenario: Scenario) {
     kinds: [], shops: [], hiddenWords: [], audiences: ['women', 'men', 'children'], sizes: [], goodPricePct: 10,
     // The money brief is hidden at first, as on the server; the full scenario shows it.
     blocks: ['glance', 'brief', 'myList', 'newYear', 'ideas', 'worthALook', 'endsSoon', 'secondHand', 'toSell', 'cheaper', 'dataToday'].map((code) => ({ code, shown: !['toSell', 'cheaper'].includes(code) && (code !== 'dataToday' || scenario === 'full'), rows: 3, value: null })), hintClosed: scenario === 'today',
-    savedSearches: scenario === 'full' ? [{ name: 'Winter boots in 42', path: '/shops/kind/boots?size=42&order=price' }, { name: 'Milk up to 3 ₾', path: '/shops/kind/milk?max=3' }] : [], orders: [], smallestDifferenceGel: 10, lanes: 8, firstGroups: [],
+    savedSearches: scenario === 'full' ? [{ name: 'Winter boots in 42', path: '/shops/kind/boots?size=42&order=price' }, { name: 'Milk up to 3 ₾', path: '/shops/kind/milk?max=3' }, { name: 'iPhone 15 in shops', path: '/shops/find?kind=phones&q=iphone%2015' }, { name: 'Consoles and phones', path: '/shops/find?kind=game-consoles|phones&max=2000' }, { name: 'Cheap ski gear', path: '/shops/kind/winter-sport?max=300' }, { name: 'Prius in Tbilisi', path: '/products?c=cars&q=prius' }] : [], orders: [], smallestDifferenceGel: 10, lanes: 8, firstGroups: [],
     // The money brief as a message (docs/PLAN_0.9.md, section 8): every morning, as for a new customer.
     brief: 'day',
     // New chances (docs/PLAN_0.9.md, section 7): on in the full scenario, so the Budget page shows the switch on.

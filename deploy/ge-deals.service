@@ -1,0 +1,25 @@
+# Without containers: the app as a systemd service of its own user (docs/guide/server.md, "Without Docker").
+# Copy to /etc/systemd/system/ge-deals.service, then: sudo systemctl daemon-reload && sudo systemctl enable --now ge-deals
+[Unit]
+Description=GE Deal Tracker (server mode)
+After=network.target postgresql.service
+
+[Service]
+WorkingDirectory=/opt/ge-deals
+ExecStart=/usr/bin/dotnet /opt/ge-deals/GeDeals.Api.dll
+Restart=always
+RestartSec=10
+KillSignal=SIGTERM
+SyslogIdentifier=ge-deals
+User=ge-deals
+Environment=ASPNETCORE_ENVIRONMENT=Production
+Environment=DOTNET_NOLOGO=true
+Environment=App__Mode=Server
+Environment=App__Urls=http://127.0.0.1:8080
+Environment=App__PublicHost=deals.example.ge
+Environment=Paths__Data=/var/lib/ge-deals
+Environment=Paths__PgBin=/usr/lib/postgresql/17/bin
+Environment=Worker__Enabled=false
+
+[Install]
+WantedBy=multi-user.target

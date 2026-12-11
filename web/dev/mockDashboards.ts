@@ -309,9 +309,9 @@ function actionOf(x: SourceDto): HealthAction {
   return 'nothing'
 }
 
-/** One row a site and day, made up from what each site has today: its share seen in 2 days moves a little from day to day. */
+/** One row a site and day, made up from what each site has today: its share seen in 7 days moves a little from day to day. */
 function cellsOf(x: SourceDto, days: string[]): HealthCellDto[] {
-  const base = x.seenIn2DaysPct ?? (x.goods > 0 ? 50 : 0)
+  const base = x.seenIn7DaysPct ?? (x.goods > 0 ? 50 : 0)
   return days.map((day, i) => {
     const h = spread(x.code + day)
     const pct = i === days.length - 1 ? base : Math.max(0, Math.min(100, base + (h % 31) - 15))
@@ -351,7 +351,7 @@ export function healthOf(scenario: Scenario, sources: SourceDto[], query: URLSea
     const cells = sites.flatMap((x) => x.cells.filter((c) => c.day === d))
     const goods = cells.reduce((sum, c) => sum + c.goods, 0)
     const seen = cells.reduce((sum, c) => sum + Math.round(((c.sharePct ?? 0) * c.goods) / 100), 0)
-    return { day: d, sites: cells.length, goods, seen2d: seen, sharePct: share(seen, goods), failedRuns: cells.reduce((sum, c) => sum + c.failedRuns, 0), pages: cells.length * 12, at: cells.length ? at(d) : null }
+    return { day: d, sites: cells.length, goods, seen2d: Math.round(seen / 2), seen7d: seen, sharePct: share(seen, goods), failedRuns: cells.reduce((sum, c) => sum + c.failedRuns, 0), pages: cells.length * 12, at: cells.length ? at(d) : null }
   })
   const last = days.findLast((d) => d.sites > 0)
   const fix = here.filter(needsFix)

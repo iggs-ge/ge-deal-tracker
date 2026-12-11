@@ -13,8 +13,13 @@ public class SourceDay
     public int Goods { get; set; }
     /// <summary>All goods that were ever read there, gone ones too. New goods since the day before are the growth of this number.</summary>
     public int AllGoods { get; set; }
-    /// <summary>Seen in the 2 days before <see cref="At"/>.</summary>
+    /// <summary>Seen in the 2 days before <see cref="At"/>. Kept as in 0.10, so that the rows stay comparable; the share shown is <see cref="Seen7d"/>.</summary>
     public int Seen2d { get; set; }
+    /// <summary>
+    /// Seen in the 7 days before <see cref="At"/>: a price is current for 7 days, and every round ends within 6 (docs/research/reading-check-2026-12-08.md).
+    /// Null: a row of before 0.13 that cannot be told. Abroad: the offers that may be shown, as <see cref="Seen2d"/>.
+    /// </summary>
+    public int? Seen7d { get; set; }
     public int UnknownStock { get; set; }
     /// <summary>Of all goods, as "not recognised" on the page Sites.</summary>
     public int NotRecognised { get; set; }

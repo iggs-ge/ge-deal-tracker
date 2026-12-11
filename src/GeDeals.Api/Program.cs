@@ -8,10 +8,16 @@ using GeDeals.Valuation;
 using Microsoft.Extensions.FileProviders;
 
 var builder = WebApplication.CreateBuilder(args);
-builder.Configuration.AddJsonFile(ProjectPaths.SecretsFile, optional: false);
-// Set in code, so that no setting or environment variable can open the app to the network.
-// The port is App:Port, 5080 without it: a copy beside the real app takes another one (docs/PLAN_0.10.md, section 8.4).
-builder.WebHost.ConfigureKestrel(kestrel => LocalOnly.Listen(kestrel, AppHost.Port(builder.Configuration)));
+// "--set-owner <user>" on a server's command line: the owner's login of server mode, and nothing else (docs/PLAN_0.13.md, section 11.2).
+if (builder.Configuration["set-owner"] is { } owner)
+    return await OwnerLogin.SetOwnerAsync(OwnerLogin.SecretsFileFor(builder.Configuration), owner, OwnerLogin.ReadHidden, Console.Out);
+// On this PC the secrets file of the project; in server mode Paths:Data/secrets.json. Without Paths:Data the start check below refuses.
+if (AppPaths.SecretsFile(builder.Configuration) is { } secretsFile)
+    builder.Configuration.AddJsonFile(secretsFile, optional: ServerMode.IsOn(builder.Configuration));
+// Set in code, so that no setting or environment variable alone can open the app to the network. On this PC: 127.0.0.1 and App:Port, 5080 without it
+// (a copy beside the real app takes another port, docs/PLAN_0.10.md, section 8.4). Only server mode listens elsewhere (App:Urls), and it does not start
+// without an owner login, a public host and a data folder on a machine without the project folder (ServerHost.Check, docs/PLAN_0.13.md, section 11.2).
+builder.WebHost.ConfigureKestrel((context, kestrel) => ServerHost.Listen(kestrel, context.Configuration));
 
 // The secrets file comes after the environment variables, but it has no "App" part, so App__Database can name the database of a copy.
 builder.Services.AddDbContext<AppDbContext>((services, options) =>
@@ -32,10 +38,23 @@ builder.Services.AddGeDealsValuation();
 builder.Services.AddSingleton(services =>
 {
     var database = AppHost.ConnectionString(services.GetRequiredService<IConfiguration>());
-    return new Backup(Backup.FolderOf(database), Backup.PgDump, database);
+    var configuration = services.GetRequiredService<IConfiguration>();
+    return new Backup(Backup.FolderOf(database, AppPaths.DailyBackups(configuration)), AppPaths.PgDump(configuration), database);
 });
 // The owner's API keys: only in the part "Keys" of the secrets file, never on a copy (docs/PLAN_0.11.md, section 4.3).
-builder.Services.AddSingleton(services => new GeDeals.Core.Config.KeyStore(ProjectPaths.SecretsFile, AppHost.IsCopy(services.GetRequiredService<IConfiguration>())));
+builder.Services.AddSingleton(services =>
+{
+    var configuration = services.GetRequiredService<IConfiguration>();
+    return new GeDeals.Core.Config.KeyStore(AppPaths.SecretsFile(configuration) ?? ProjectPaths.SecretsFile, AppHost.IsCopy(configuration));
+});
+// Receipts of the books: outside OneDrive, copied into the backups (docs/PLAN_0.13.md, section 8.2).
+builder.Services.AddSingleton(services =>
+{
+    var configuration = services.GetRequiredService<IConfiguration>();
+    return GeDeals.Api.Books.ReceiptStore.For(AppHost.ConnectionString(configuration), AppPaths.Tools(configuration));
+});
+builder.Services.AddSingleton(new ProjectFolder(ProjectPaths.FindRootOrNull()));
+builder.Services.AddOwnerLogin();
 builder.Services.AddSingleton<IDisks, Disks>();
 builder.Services.AddSingleton<BackupChecker>();
 builder.Services.AddSingleton<JobQueue>();
@@ -48,13 +67,21 @@ builder.Services.AddHostedService<ShopLanes>();
 
 var app = builder.Build();
 
-await DatabaseStart.RunAsync(app.Services, app.Logger);
+var server = ServerHost.Check(app);
+await DatabaseStart.RunAsync(app.Services, app.Logger, server);
 
+if (server)
+{
+    app.UseForwardedHeaders(ServerHost.Forwarded(app.Configuration));
+    app.UseHsts();
+}
 app.UseExceptionHandler();
 app.UseStatusCodePages();
 app.UseLocalOnly();
+if (server)
+    app.UseOwnerLogin();
 
-var webFolder = app.Configuration["WebDist"] ?? ProjectPaths.WebDist;
+var webFolder = AppPaths.WebDist(app.Configuration);
 if (Directory.Exists(webFolder))
 {
     var files = new StaticFileOptions
@@ -82,6 +109,7 @@ api.MapCollecting();
 api.MapPageImports();
 api.MapRules();
 api.MapFlips();
+api.MapSell();
 api.MapResell();
 api.MapShops();
 api.MapFinds();
@@ -90,8 +118,13 @@ api.MapData();
 api.MapDashboards();
 api.MapAbroad();
 api.MapImport();
+api.MapTelegram();
+api.MapBooks();
+if (server)
+    api.MapOwnerLogin();
 api.Map("/{**path}", () => Results.NotFound());
 
 app.Run();
+return 0;
 
 public partial class Program;

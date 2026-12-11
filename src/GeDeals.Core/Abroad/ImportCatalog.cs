@@ -22,12 +22,14 @@ public sealed record ImportRule(string Code, string Topic, string Says, string S
 /// <param name="UncheckedDutyPct">The highest rate, for a kind whose heading was not checked.</param>
 /// <param name="ResaleSmallFeeGel">Counted for a parcel up to the limit declared for resale: no fee was found for it.</param>
 /// <param name="OutsideGroups">Kinds (and what is below them) outside groups 28 to 97: never free.</param>
+/// <param name="HolidayNames">The name of a holiday by its "MM-dd" (Labour Code Art. 30); <paramref name="HolidayOther"/> for one that moves (Easter).</param>
 /// <param name="FoodRule">Kinds (and what is below them) of food with its own limit for own use, not counted; <see cref="NotFoodRule"/> are below them but not in it.</param>
 public sealed record ImportRules(
     DateOnly Read, decimal LimitGel, decimal LimitKg, decimal VatPct, DateOnly VatExemptUntil, decimal UncheckedDutyPct, IReadOnlyList<decimal> DutyRates,
     IReadOnlyList<StateFeeBand> StateFees, decimal ResaleSmallFeeGel, IReadOnlyList<string> OutsideGroups,
     IReadOnlyList<string> FoodRule, IReadOnlyList<string> NotFoodRule, IReadOnlyList<KindDuty> Duties,
-    IReadOnlyDictionary<int, IReadOnlyList<DateOnly>> Holidays, IReadOnlyList<ImportRule> Rules);
+    IReadOnlyDictionary<int, IReadOnlyList<DateOnly>> Holidays, IReadOnlyList<ImportRule> Rules,
+    IReadOnlyDictionary<string, string>? HolidayNames = null, string? HolidayOther = null);
 
 /// <summary>A forwarder as its own pages said (forwarders.json). Null: not published.</summary>
 /// <param name="State">Two letters of the US state of its warehouse. Null: not given.</param>

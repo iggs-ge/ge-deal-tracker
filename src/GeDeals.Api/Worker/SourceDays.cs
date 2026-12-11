@@ -23,12 +23,12 @@ internal static class SourceDays
         var today = TbilisiTime.DayOf(now);
         if (await db.SourceDays.AnyAsync(d => d.Day == today, ct))
             return 0;
-        var (fresh, failedSince, yesterday) = (now - Fresh, now - FailedWithin, today.AddDays(-1));
+        var (fresh, current, failedSince, yesterday) = (now - Fresh, now - Endpoints.SourceEndpoints.SeenRecently, now - FailedWithin, today.AddDays(-1));
         var goods = (await db.ShopItems.GroupBy(i => new { i.ReadOn, i.KindCode })
                 .Select(g => new
                 {
                     g.Key.ReadOn, g.Key.KindCode, All = g.Count(), Here = g.Count(i => i.GoneOn == null),
-                    Seen = g.Count(i => i.GoneOn == null && i.SeenAt >= fresh), Unknown = g.Count(i => i.GoneOn == null && i.Stock == ShopStock.Unknown),
+                    Seen = g.Count(i => i.GoneOn == null && i.SeenAt >= fresh), Current = g.Count(i => i.GoneOn == null && i.SeenAt >= current), Unknown = g.Count(i => i.GoneOn == null && i.Stock == ShopStock.Unknown),
                 })
                 .ToListAsync(ct))
             .ToLookup(g => g.ReadOn);
@@ -48,14 +48,14 @@ internal static class SourceDays
                 var (held, shown) = offers.TryGetValue(code, out var o) ? (o.Held, o.Shown) : (0, 0);
                 return new SourceDay
                 {
-                    SourceCode = code, Day = today, At = now, Goods = held, AllGoods = held, Seen2d = shown,
+                    SourceCode = code, Day = today, At = now, Goods = held, AllGoods = held, Seen2d = shown, Seen7d = shown,
                     FailedRuns = failed.GetValueOrDefault(code), Pages = pages.GetValueOrDefault(code),
                 };
             }
             var kinds = goods[code].ToList();
             return new SourceDay
             {
-                SourceCode = code, Day = today, At = now, Goods = kinds.Sum(k => k.Here), AllGoods = kinds.Sum(k => k.All), Seen2d = kinds.Sum(k => k.Seen),
+                SourceCode = code, Day = today, At = now, Goods = kinds.Sum(k => k.Here), AllGoods = kinds.Sum(k => k.All), Seen2d = kinds.Sum(k => k.Seen), Seen7d = kinds.Sum(k => k.Current),
                 UnknownStock = kinds.Sum(k => k.Unknown), NotRecognised = kinds.Where(k => ShopKinds.IsRest(k.KindCode)).Sum(k => k.All),
                 FailedRuns = failed.GetValueOrDefault(code), Pages = pages.GetValueOrDefault(code),
             };

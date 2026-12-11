@@ -204,7 +204,210 @@ export interface AppSettings {
   approvals: Record<string, SourceApproval>
   /** Import costs: forwarder, US side, weights per kind, which taxes the product page shows. */
   import: ImportSettings
+  /** What goes to the phone by Telegram. Changed only through /telegram (docs/PLAN_0.13.md, section 7). */
+  phone: PhoneSettings
+  /** The books. Changed only through /books/status (docs/PLAN_0.13.md, section 8). */
+  books: BooksSettings
 }
+
+// ---- the books (docs/PLAN_0.13.md, section 8) ----
+
+/** What he says he is for the tax office. It changes only which limit notes show; it is never sent anywhere. */
+export type SellerStatus = 'unknown' | 'notRegistered' | 'individual' | 'micro' | 'small' | 'vat'
+
+export interface BooksSettings {
+  status: SellerStatus
+}
+
+/** The sums of a month or a year. Planned purchases are in none. */
+export interface BookSumsDto {
+  boughtGel: number
+  /** Costs of the purchases: counted in the month of the purchase. */
+  itemCostsGel: number
+  otherCostsGel: number
+  /** Money in. */
+  soldGel: number
+  feesGel: number
+  costOfSoldGel: number
+  /** Money in − fees − cost of what sold − other costs. */
+  resultGel: number
+  /** Bought + item costs + other costs. */
+  moneyOutGel: number
+  piecesBought: number
+  piecesSold: number
+  medianDaysHeld: number | null
+}
+
+/** Only months with something in them. */
+export interface BookMonthDto {
+  /** 1 to 12. */
+  month: number
+  sums: BookSumsDto
+}
+
+export interface ReceiptDto {
+  id: number
+  flipId: number | null
+  entryId: number | null
+  /** The cleaned name he gave it: only a label. */
+  fileName: string
+  contentType: string
+  sizeBytes: number
+  addedAt: DateTime
+}
+
+/** transport, fees, ads, packaging, phone, other. */
+export interface MoneyEntryDto {
+  id: number
+  day: DateOnly
+  kind: string
+  amountGel: number
+  note: string | null
+  receipts: ReceiptDto[]
+}
+
+export interface MoneyEntryInputDto {
+  day: DateOnly
+  kind: string
+  amountGel: number
+  note: string | null
+}
+
+export interface BooksDto {
+  year: number
+  /** This year first. */
+  years: number[]
+  empty: boolean
+  totals: BookSumsDto
+  months: BookMonthDto[]
+  piecesHeld: number
+  heldCostGel: number
+  /** Today for this year, else the last day of the year. */
+  heldOn: DateOnly
+  entries: MoneyEntryDto[]
+  status: SellerStatus
+}
+
+export interface BookGroupDto {
+  name: string
+  soldGel: number
+  /** Before other costs. */
+  resultGel: number
+  piecesSold: number
+}
+
+export interface BooksYearDto {
+  year: number
+  empty: boolean
+  totals: BookSumsDto
+  months: BookMonthDto[]
+  byKind: BookGroupDto[]
+  byWhere: BookGroupDto[]
+  piecesHeld: number
+  heldCostGel: number
+  heldOn: DateOnly
+  purchases: number
+  purchasesWithoutReceipt: number
+  receipts: number
+  keepUntilYear: number
+  keepRule: SellerRuleDto
+}
+
+/** An official rule, as read on matsne.gov.ge. */
+export interface SellerRuleDto {
+  id: string
+  topic: string
+  rule: string
+  articles: string
+  link: string
+  readIn: string
+  checked: DateOnly
+  /** Read over a year ago: check it again. */
+  stale: boolean
+}
+
+/** vat, micro, small; business and filing are always there, folded. */
+export interface LimitNoteDto {
+  code: string
+  warn: boolean
+  folded: boolean
+  salesGel: number | null
+  limitGel: number | null
+  rules: string[]
+}
+
+export interface LimitsDto {
+  status: SellerStatus
+  today: DateOnly
+  salesLast12Gel: number
+  last12From: DateOnly
+  salesThisYearGel: number
+  notes: LimitNoteDto[]
+  rules: SellerRuleDto[]
+}
+
+export interface BooksStatusInputDto {
+  status: SellerStatus
+}
+
+// ---- messages on the phone (docs/PLAN_0.13.md, section 7) ----
+
+export type PhoneKind = 'drops' | 'chances' | 'sites' | 'brief' | 'hold'
+
+export interface PhoneSettings {
+  kinds: PhoneKind[]
+  /** 10, 20 or 50. */
+  perDay: number
+  /** When the first kind was switched on: only alerts made after it are sent. */
+  onSince: DateTime | null
+}
+
+export type TelegramLinkState = 'waiting' | 'linked' | 'expired' | 'webhook' | 'refused'
+
+/** The token itself is never in an answer. */
+export interface TelegramDto {
+  tokenSet: boolean
+  botName: string | null
+  chatLinked: boolean
+  /** The old part "Telegram" of the secrets file holds a token too. */
+  oldPlaceSet: boolean
+  kinds: PhoneKind[]
+  perDay: number
+  heldToday: number
+  onSince: DateTime | null
+  isCopy: boolean
+  lastSent: DateTime | null
+  lastError: string | null
+}
+
+export interface TelegramTokenInputDto {
+  token: string
+}
+
+export interface TelegramBotDto {
+  botName: string
+}
+
+export interface TelegramLinkDto {
+  link: string
+  until: DateTime
+}
+
+export interface TelegramLinkStateDto {
+  state: TelegramLinkState
+  secondsLeft: number
+}
+
+export interface TelegramKindsDto {
+  kinds: PhoneKind[]
+  perDay: number
+}
+
+export interface TelegramTestDto {
+  sent: boolean
+  error: string | null
+}
+
 
 // ---- status ----
 
@@ -244,6 +447,8 @@ export interface StatusDto {
   secondCopyFolder: string | null
   /** Days from usdRateValidFrom to today in Tbilisi. Null: no rate. */
   usdRateDaysOld: number | null
+  /** Server mode: the app asks for a sign-in. On this PC false, and /api/me is never asked. */
+  signIn: boolean
 }
 
 // ---- data health (docs/PLAN_0.10.md, section 8) ----
@@ -255,8 +460,8 @@ export interface DataHealthDto {
   /** Sites with goods that are offered now. */
   shops: number
   listings: number
-  /** Of the goods offered now, seen in the last 2 days. Null without any. */
-  seenIn2DaysPct: number | null
+  /** Of the goods offered now, seen in the last 7 days: their prices are current. Null without any. */
+  seenIn7DaysPct: number | null
   /** The first day of our own history of shop prices. */
   historySince: DateOnly | null
   /** From this day a usual price can be known. */
@@ -398,8 +603,8 @@ export interface SourceDto {
   moved: MovedListDto[]
   /** Shops only: the last day on which a price of it was seen. Its prices are current for 7 days from then. */
   lastSeenOn: DateOnly | null
-  /** Of its goods offered now, seen in the last 2 days. Null without any. */
-  seenIn2DaysPct: number | null
+  /** Of its goods offered now, seen in the last 7 days: their prices are current. Null without any. */
+  seenIn7DaysPct: number | null
   unknownStockPct: number | null
   notRecognisedPct: number | null
   /** From the rows of the last two days. Null when they are missing. */
@@ -1086,6 +1291,8 @@ export interface ResellIdeaDto {
   tracked: boolean
   /** Of phones, tablets and smart watches only. A line, never the reference. */
   secondHand?: SecondHandDto | null
+  /** Goes fast or goes slow, when its kind has that verdict (docs/PLAN_0.13.md, section 5.1). */
+  speed?: GoneSpeedDto | null
 }
 
 /** What used ones of the same model are asked for (docs/PLAN_0.9.md, section 5). Asked prices, never "sold for". The numbers are of private ads only, and only when known. */
@@ -2187,6 +2394,8 @@ export interface NicheDto {
   earlyUntil: DateOnly | null
   firstShownOn: DateOnly
   calculatedOn: DateOnly
+  /** Goes fast or goes slow, when its kind has that verdict (docs/PLAN_0.13.md, section 5.1). */
+  speed?: GoneSpeedDto | null
 }
 
 export interface NicheMoreDto {
@@ -3896,14 +4105,17 @@ export interface DashboardHealthDto {
   at: DateTime
 }
 
-/** All sites of the market on one day. Abroad: goods are offers held, seen in 2 days the offers that may be shown. */
+/** All sites of the market on one day. Abroad: goods are offers held, seen the offers that may be shown. */
 export interface HealthDayDto {
   day: DateOnly
   /** Sites with a row that day. 0: the day was not counted. */
   sites: number
   goods: number
+  /** Seen in the 2 days before, as in 0.10. */
   seen2d: number
-  /** Weighted by goods. Null: no row or no goods. */
+  /** Seen in the 7 days before. Null: no row of that day can tell it (before 0.13). */
+  seen7d: number | null
+  /** Of goods seen in 7 days, weighted by goods. Null: no row, no goods, or no row that can tell it. */
   sharePct: number | null
   failedRuns: number
   /** Pages read (calls, abroad) the day before. */
@@ -4011,4 +4223,402 @@ export interface UsaRowDto {
   /** Landed minus Georgia: below 0 when landed is cheaper. Never a profit. */
   differenceGel: number | null
   differencePct: number | null
+}
+
+// ---- goods that disappear (docs/PLAN_0.13.md, section 5). Always "disappeared", never "sold": we see asking prices, not sales. ----
+
+/** Fast: at least half disappeared within 14 days. Slow: at most 10% within 30 days. Between: neither. */
+export type GoneVerdict = 'fast' | 'slow' | 'between' | 'notEnough' | 'tooEarly'
+
+/** Why a disappearance or an item is not counted (docs/PLAN_0.13.md, section 5.2). */
+/** relisted: within 14 days of the card going, the same shop offered the same product under another card. */
+export type GoneReason = 'startedBefore' | 'rareReads' | 'siteTrouble' | 'aggregator' | 'rotatingList' | 'cameBack' | 'waiting' | 'cannotTell' | 'relisted'
+
+export interface GoneShareDto {
+  /** Of cases, disappeared within the window. */
+  gone: number
+  /** Clean items first seen long enough ago to judge the window: the cohort. */
+  cases: number
+}
+
+export interface GoneLeftOutDto {
+  reason: GoneReason
+  count: number
+}
+
+export interface GoneKindDto {
+  kind: string
+  name: string
+  /** Of the window chosen. */
+  cohort: number
+  shops: number
+  within14: GoneShareDto | null
+  within30: GoneShareDto | null
+  /** Of those that disappeared within the window chosen: the last day seen minus the first, plus one. */
+  medianDays: number | null
+  /** Seen again within 14 days of being noticed gone: not counted. */
+  cameBack: number
+  verdict: GoneVerdict
+  /** Cases a verdict needs. */
+  needed: number
+  tooEarlyFrom: DateOnly | null
+  firstDay: DateOnly | null
+  lastDay: DateOnly | null
+}
+
+export interface GoneChoiceDto {
+  code: string
+  name: string
+}
+
+export interface GoneSecondHandDto {
+  /** Second-hand ads that we saw go. */
+  removed: number
+  sitesRead: number
+  sitesStopped: number
+}
+
+/** Dashboards, Disappeared (docs/PLAN_0.13.md, section 5.1). */
+export interface DashboardGoneDto {
+  /** Counted live at this time. */
+  asOf: DateTime
+  window: number
+  /** The cohort of the window: clean items, old enough to judge. */
+  cases: number
+  within: number
+  medianDays: number | null
+  /** With no case yet: the first day the window can be judged. */
+  tooEarlyFrom: DateOnly | null
+  leftOut: GoneLeftOutDto[]
+  kinds: GoneKindDto[]
+  kindChoices: GoneChoiceDto[]
+  shopChoices: GoneChoiceDto[]
+  secondHand: GoneSecondHandDto
+  /** The first day disappearances were kept. Those before it are partly lost. */
+  keptSince: DateOnly | null
+  /** Only items first seen from this day on are counted. */
+  periodFrom: DateOnly
+  /** With one kind chosen: its products with a counted case, those that can be judged first, the fastest first, at most 50. Else empty. */
+  products: GoneProductRowDto[]
+  /** With one kind chosen: all its products with a counted case. */
+  productCount: number
+}
+
+/** One product of the chosen kind, from the same counts as a product page: the 14-day window. */
+export interface GoneProductRowDto {
+  productId: number
+  /** The title of one of its shop items. */
+  name: string
+  cohort: number
+  shops: number
+  within14: GoneShareDto | null
+  medianDays: number | null
+  verdict: GoneVerdict
+  tooEarlyFrom: DateOnly | null
+}
+
+export interface GoneCaseDto {
+  shop: string
+  firstSeen: DateOnly
+  lastSeen: DateOnly
+  goneOn: DateOnly
+  backOn: DateOnly | null
+  /** Why it is not counted. Null: it counts. */
+  leftOut: GoneReason | null
+  /** Not left out, but its good is too young for the 14-day cohort: it counts from this day. Null: it counts now, or it is left out. */
+  countsFrom: DateOnly | null
+}
+
+/** A product page, How fast it disappears: each shop of it is one case. */
+export interface ProductGoneDto {
+  verdict: GoneVerdict
+  cohort: number
+  shops: number
+  within14: GoneShareDto | null
+  needed: number
+  neededShops: number
+  tooEarlyFrom: DateOnly | null
+  cases: GoneCaseDto[]
+}
+
+/** The tag of an idea row: only fast or slow, with its numbers. */
+export interface GoneSpeedDto {
+  verdict: GoneVerdict
+  gone: number
+  cases: number
+  /** 14 for fast, 30 for slow. */
+  window: number
+}
+
+// ---- how ideas turned out (docs/PLAN_0.13.md, section 6) ----
+
+/** chance, budget, niche, good, usa, hold. */
+export type IdeaKind = 'chance' | 'budget' | 'niche' | 'good' | 'usa' | 'hold'
+/** held, shrank, gone, unknown. */
+export type IdeaResult = 'held' | 'shrank' | 'gone' | 'unknown'
+
+/** Resell, How ideas did: every kind of idea after one window. Asking prices, not sales; only Flips is money really made. */
+export interface IdeasResultsDto {
+  asOf: DateTime
+  /** 7, 30 or 90. */
+  after: number
+  kind: string | null
+  written: number
+  writtenSince: DateOnly | null
+  judged: number
+  held: number
+  /** Of the judged, those with no price or no gap: nothing was measured, so shares leave them out. */
+  unknown: number
+  /** With all kinds, good prices are left out: they compare the lowest price seen later with their own price. */
+  medianChangePct: number | null
+  /** The judged cases with a change that the middle change rests on (unknown ones have none). */
+  medianOf: number
+  /** Nothing of the window can be judged before this day. */
+  tooEarlyFrom: DateOnly | null
+  /** A share and a bar need so many judged cases of a kind. */
+  needed: number
+  kinds: IdeaKindResultDto[]
+  flips: FlipSummaryDto
+}
+
+export interface IdeaKindResultDto {
+  kind: string
+  written: number
+  judged: number
+  held: number
+  shrank: number
+  gone: number
+  unknown: number
+  medianChangePct: number | null
+  medianOf: number
+  /** The next look of an idea not judged yet, tomorrow at the earliest. */
+  tooEarlyFrom: DateOnly | null
+  enough: boolean
+}
+
+export interface IdeaRowsDto {
+  rows: IdeaRowDto[]
+  total: number
+  page: number
+  pageSize: number
+}
+
+export interface IdeaRowDto {
+  id: number
+  day: DateOnly
+  kind: string
+  productId: number | null
+  name: string | null
+  price: number | null
+  priceSeenAt: DateTime | null
+  reference: number | null
+  /** When the compared-to shop price was seen. Null for a usual price (good) or a break-even (hold). */
+  referenceSeenAt: DateTime | null
+  reason: string | null
+  /** No longer on sale since this day: a fact, never a result. */
+  disappearedOn: DateOnly | null
+  looks: IdeaLookDto[]
+}
+
+export interface IdeaLookDto {
+  after: number
+  due: DateOnly
+  result: string | null
+  referenceNow: number | null
+  lowestNow: number | null
+  changePct: number | null
+}
+
+// ---- help me sell (docs/PLAN_0.13.md, section 9) ----
+
+export type SellCondition = 'newSealed' | 'newOpened' | 'usedLikeNew' | 'usedWorn'
+
+export type SellWarranty = 'none' | 'shop' | 'maker'
+
+export type SellCity = 'tbilisi' | 'batumi' | 'kutaisi' | 'rustavi' | 'zugdidi' | 'gori' | 'other'
+
+export type SellBasis = 'shop' | 'used' | 'none'
+
+/** His choices, saved on the purchase. */
+export interface SellFactsDto {
+  condition: SellCondition
+  withBox: boolean
+  warranty: SellWarranty
+  /** "2027-05". Only with a warranty. */
+  warrantyUntil: string | null
+  included: string[]
+  city: SellCity
+  canTalk: boolean
+  georgian: boolean
+  note: string | null
+}
+
+export interface SellShopDto {
+  price: number
+  shopName: string
+  seenAt: DateTime
+  /** Seen at most 7 days ago. False: shown with its age, used for nothing. */
+  current: boolean
+}
+
+export interface SellPriceDto {
+  top: number | null
+  bottom: number
+  start: number | null
+  basis: SellBasis
+  below: boolean
+  firstOfferPct: number
+  shop: SellShopDto | null
+  used: SecondHandDto | null
+  usedFrom: DateOnly | null
+  usedTo: DateOnly | null
+  breakEven: number
+  buyPriceGel: number
+  costsGel: number
+  sellingFeePct: number
+  pieces: number
+  hoped: number | null
+}
+
+export interface SellTextDto {
+  en: string
+  ka: string | null
+  price: number | null
+  removedPhone: boolean
+}
+
+export interface SellSiteDto {
+  code: string
+  name: string
+  url: string
+  ads: number
+  lastSeen: DateTime | null
+  canRead: boolean
+}
+
+export interface SellDto {
+  flipId: number
+  title: string
+  name: string
+  place: string
+  piecesLeft: number
+  facts: SellFactsDto
+  includedChoices: string[]
+  /** Packed goods: the choice of the box and its sentence. False for cars, car parts and real estate. */
+  boxed: boolean
+  price: SellPriceDto
+  text: SellTextDto
+  sites: SellSiteDto[]
+}
+
+// ---- When prices move, from our own history (docs/PLAN_0.13.md, section 10) ----
+
+/** One full week, Monday to Sunday in Tbilisi, of shop offers that started. */
+export interface TimingWeekDto {
+  /** The Monday. */
+  week: DateOnly
+  starts: number
+  /** Of the goods of the shop sites, the part seen in the 7 days up to the end of the week (0 to 1). Null: no row can tell. */
+  seenShare: number | null
+  /** Fewer than half of the goods were seen: "Few sites read", never a low week. */
+  gap: boolean
+  /** The first day of a holiday period with a day in this week. */
+  holiday: DateOnly | null
+}
+
+/** Public holidays less than 14 days apart, as one period. */
+export interface TimingPeriodDto {
+  first: DateOnly
+  last: DateOnly
+  names: string[]
+}
+
+/** The last 8 weeks of the kind's index that have a link. */
+export interface TimingLatelyDto {
+  weeks: number
+  down: number
+  up: number
+  firstWeek: DateOnly
+  lastWeek: DateOnly
+  from: number
+  to: number
+}
+
+export interface TimingHolidayDto {
+  period: TimingPeriodDto
+  /** From 7 days before its first day to 7 days after its last. */
+  windowStarts: number
+  /** In the 7 days before its first day. */
+  weekBefore: number
+  /** Against the usual week. Null: the usual week has no start. */
+  times: number | null
+  more: boolean
+}
+
+export interface TimingHolidaysDto {
+  periods: number
+  more: number
+  usualWeek: number
+  times: number | null
+  /** More in at least 2 of every 3 periods. Else "no clear change". */
+  met: boolean
+  seen: TimingHolidayDto[]
+}
+
+export interface TimingMonthDto {
+  year: number
+  month: number
+  changePct: number
+  weeks: number
+}
+
+/** The first day each part can say something. Null: it can already, or the day is not known. */
+export interface TimingTooEarlyDto {
+  offers: DateOnly | null
+  lately: DateOnly | null
+  holidays: DateOnly | null
+  months: DateOnly | null
+}
+
+export interface TimingProductDto {
+  id: number
+  name: string
+  /** Offers of it that started in the last 30 days. */
+  starts: number
+  shops: number
+  lastEnded: DateOnly | null
+}
+
+/** Resell, When to buy, From our prices. */
+export interface TimingDto {
+  asOf: DateTime
+  kindCode: string
+  kindName: string
+  product: TimingProductDto | null
+  historyFrom: DateOnly | null
+  weeks: number
+  weeksNeeded: number
+  holidaysSeen: number
+  holidaysNeeded: number
+  monthsSeen: number
+  monthsNeeded: number
+  /** Offers that started in the last 28 days, up to yesterday. */
+  recentStarts: number
+  offerWeeks: TimingWeekDto[]
+  periods: TimingPeriodDto[]
+  lately: TimingLatelyDto | null
+  holidays: TimingHolidaysDto | null
+  months: TimingMonthDto[] | null
+  tooEarlyFrom: TimingTooEarlyDto
+}
+
+// ---- server mode: the owner's login (docs/PLAN_0.13.md, section 11.3). On this PC these routes answer 404. ----
+
+export interface LoginDto {
+  user: string
+  password: string
+}
+
+export interface MeDto {
+  user: string
 }

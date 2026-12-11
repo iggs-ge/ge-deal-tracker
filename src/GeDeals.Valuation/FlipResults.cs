@@ -13,12 +13,12 @@ public static class FlipResults
     private const int MinFlipsForReason = 5;
 
     /// <summary>Rows without single sales were sold at once, as before version 0.8.</summary>
-    private static IReadOnlyList<FlipSale> SalesOf(Flip x) =>
+    public static IReadOnlyList<FlipSale> SalesOf(Flip x) =>
         x.Sales.Count > 0 || x.SellPriceGel is null ? x.Sales : [new(x.SoldAt ?? x.BoughtAt, x.Pieces, x.SellPriceGel.Value, x.SoldWhere)];
 
     public static int PiecesLeft(Flip x) => x.Pieces - SalesOf(x).Sum(s => s.Pieces);
 
-    internal static decimal TiedUp(Flip x) => x.BuyPriceGel + x.ActualCosts.Sum(c => c.AmountGel);
+    public static decimal TiedUp(Flip x) => x.BuyPriceGel + x.ActualCosts.Sum(c => c.AmountGel);
 
     /// <param name="shopNow">Of its product.</param>
     /// <param name="secondHand">Of its product.</param>

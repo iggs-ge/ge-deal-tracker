@@ -264,6 +264,7 @@ public class NicheFinderTests(TestDatabase database) : ShopTest(database)
         Assert.Equal(Vacuums, Assert.Single((await NichesAsync(s => s.GetAsync(null, default))).Begin).Key);
 
         // Following remembers what is true at the next calculation, and tells only what changes later.
+        await PhoneOnAsync(PhoneKind.Chances);
         await NichesAsync(s => s.MarkAsync(Vacuums, NicheAction.Follow, default));
         await CalculateAsync();
         GoTo(Dec4.AddDays(1));
@@ -273,5 +274,6 @@ public class NicheFinderTests(TestDatabase database) : ShopTest(database)
         var told = Assert.Single(await ReadAsync(db => db.Alerts.Where(a => a.Code == NicheFinder.Message).ToListAsync()));
         // The large differences are gone, so the niche is gone with them.
         Assert.Equal(["Vacuum cleaners", "No longer met: other shops ask more.", NicheView.NoSales], told.Text.Split('\n'));
+        Assert.Equal(told.Text, Assert.Single(Telegram.Sent)); // no price in it, so nothing to date
     }
 }

@@ -374,9 +374,10 @@ internal sealed partial class ShopReader(AppDbContext db, SiteClient client, Pag
         var ended = !read.HasNext || page >= list.LastPage || repeats;
         var firstRound = state.RoundDoneOn is null;
         var missing = read.Seen == 0 && page <= state.TotalPages; // there were goods, or the page before said so
+        var emptyAsBefore = read.Empty && state.TotalPages is null or 0; // a category that says it is empty and had no goods: read completely
         var cut = read.Cut || (!list.GoesOn && (read.TotalPages > list.LastPage || (read.HasNext && page >= list.LastPage)));
         (state.KindCode, state.FailedAt, state.LeftOut, state.Cut) = (list.Kind, null, 0, cut || (!ended && state.Cut));
-        state.TotalPages = read.TotalPages ?? (ended ? Math.Max(1, read.Seen == 0 || repeats ? page - 1 : page) : state.TotalPages);
+        state.TotalPages = read.Empty ? 0 : read.TotalPages ?? (ended ? Math.Max(1, read.Seen == 0 || repeats ? page - 1 : page) : state.TotalPages);
         state.NextPage = ended ? list.FirstPage : page + 1;
         if (page == list.FirstPage)
             (state.RoundBeganAt, state.RoundCards) = (asked, 0);
@@ -387,7 +388,7 @@ internal sealed partial class ShopReader(AppDbContext db, SiteClient client, Pag
         {
             state.RoundDoneOn = TbilisiTime.DayOf(now);
             var whole = !state.Cut && !list.Partial && state.RoundBeganAt is { } began
-                && (read.Seen > 0 || await db.ShopItems.AnyAsync(i => i.ReadOn == run.SourceCode && i.ListKey == key && i.RoundSeenAt >= began, ct));
+                && (read.Seen > 0 || emptyAsBefore || await db.ShopItems.AnyAsync(i => i.ReadOn == run.SourceCode && i.ListKey == key && i.RoundSeenAt >= began, ct));
             var few = whole && state.WholeCards >= FewestToCompare && state.RoundCards * 2 < state.WholeCards;
             if (whole)
             {
@@ -409,7 +410,11 @@ internal sealed partial class ShopReader(AppDbContext db, SiteClient client, Pag
         }
         await db.SaveChangesAsync(ct);
         if (ended)
+        {
+            // The round's own row first, so the goods it lost belong to it (docs/PLAN_0.13.md, section 5.5).
+            await Disappearances.RoundEndedAsync(db, run.SourceCode, key, TbilisiTime.DayOf(now), ct);
             Add(products, await GoneAsync(run.SourceCode, now, ct));
+        }
         if (page == list.FirstPage && read.Goods is { } goods && connector.Row is { HasCopies: false } && connector.Lists.Count(l => l.Key != "variants") == 1)
             await db.Sources.Where(s => s.Code == run.SourceCode && s.SiteGoods != goods).ExecuteUpdateAsync(s => s.SetProperty(x => x.SiteGoods, goods), ct);
         if (ended && firstRound && connector.Row is not null)
@@ -519,11 +524,13 @@ internal sealed partial class ShopReader(AppDbContext db, SiteClient client, Pag
         return await GoneAsync(db.ShopItems.Where(i => i.ReadOn == source && i.SeenAt < now && i.ExternalId.StartsWith(number + "|")), now, ct);
     }
 
-    private static async Task<IReadOnlyList<long>> GoneAsync(IQueryable<ShopItem> items, DateTimeOffset now, CancellationToken ct)
+    /// <summary>Marks them gone, and keeps each as a case with its reasons (docs/PLAN_0.13.md, section 5.5), in the same transaction.</summary>
+    private async Task<IReadOnlyList<long>> GoneAsync(IQueryable<ShopItem> items, DateTimeOffset now, CancellationToken ct)
     {
         var gone = await items.Where(i => i.GoneOn == null).ToListAsync(ct);
         foreach (var item in gone)
             item.GoneOn = TbilisiTime.DayOf(now);
+        await Disappearances.AddAsync(db, gone, TbilisiTime.DayOf(now), now, ct);
         return [.. gone.Select(i => i.ProductId)];
     }
 

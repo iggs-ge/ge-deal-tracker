@@ -141,9 +141,15 @@ internal sealed class FlipService(AppDbContext db, AlertDispatcher dispatcher, T
                 continue;
             if (flip.ShopProductId is not null
                 && FlipHold.BreakEven(flip, hold, shopNow, shopDays, Today, told[(flip.Id, FlipHold.BreakEvenCode)].MaxBy(a => a.CreatedAt)) is { } breakEven)
+            {
+                breakEven.PhoneText = PhoneText.HoldBelow(flip.Title, shopNow!.Price, shopNow.SeenOn, Today);
                 alerts.Add(breakEven);
+            }
             if (FlipHold.SellBy(flip, hold, told[(flip.Id, FlipHold.SellByCode)].Any()) is { } sellBy)
+            {
+                sellBy.PhoneText = PhoneText.HoldPastDay(flip.Title);
                 alerts.Add(sellBy);
+            }
         }
         if (alerts.Count == 0)
             return;

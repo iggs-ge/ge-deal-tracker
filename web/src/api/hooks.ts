@@ -3,11 +3,24 @@ import { useLater } from '../lib/useParams'
 import { api } from './client'
 import type {
   AlertDto,
+  LoginDto,
+  MeDto,
+  TelegramDto,
+  TelegramLinkStateDto,
   ChangeKindDto,
   DashboardChangesDto,
   DashboardHealthDto,
   DashboardKindsDto,
   DashboardMoneyDto,
+  DashboardGoneDto,
+  BooksDto,
+  BooksYearDto,
+  LimitsDto,
+  ReceiptDto,
+  SellDto,
+  SellFactsDto,
+  IdeaRowsDto,
+  IdeasResultsDto,
   DashboardUsaDto,
   DashboardTodayDto,
   IndexKindDto,
@@ -50,6 +63,7 @@ import type {
   OwnPriceDto,
   PagedDto,
   ProductQuery,
+  ProductGoneDto,
   ProductViewDto,
   RuleDto,
   ResaleSumDto,
@@ -57,6 +71,7 @@ import type {
   ResellIdeasDto,
   SearchDto,
   SeasonsDto,
+  TimingDto,
   ShopHomeDto,
   ShopKindOfDto,
   ShopNewYearDto,
@@ -230,6 +245,8 @@ export const useLook = (code: string | null) =>
     refetchInterval: (query) => (query.state.data?.step === 'begun' || query.state.data?.step === 'goods' ? 3000 : false),
   })
 export const useSeasons = () => useGet<SeasonsDto>('/resell/seasons')
+/** When prices move, from our own prices (docs/PLAN_0.13.md, section 10): of a kind, or of a product. */
+export const useTiming = (query: { kind?: string; product?: string }) => useGet<TimingDto>('/resell/timing', query)
 /** The money brief of today. The server builds it once a day and period. */
 export const useBrief = (period: BriefPeriod) => useQuery({ queryKey: ['/brief', period], queryFn: () => api.get<BriefDto>('/brief', { period }) })
 /** All sums about buying to resell come from the server. Null: the form is not complete yet. */
@@ -304,3 +321,63 @@ export const useMoneyBoard = (days: string) => useGet<DashboardMoneyDto>('/dashb
 export const useHealthBoard = (query: { days?: string; market?: string; show?: string; page?: number }) => useGet<DashboardHealthDto>('/dashboards/health', query)
 /** USA vs Georgia (docs/PLAN_0.12.md, section 12): a live snapshot of eBay offers paired with Georgian products, in eBay's order. */
 export const useUsaBoard = (query: { use?: string; kind?: string; page?: number }) => useGet<DashboardUsaDto>('/dashboards/usa', query)
+/** Disappeared (docs/PLAN_0.13.md, section 5.1): shop offers we saw appear and then disappear, only the cases we can trust. */
+export const useGoneBoard = (query: { kind?: string; window?: string; shop?: string }) => useGet<DashboardGoneDto>('/dashboards/gone', query)
+/** How ideas did (docs/PLAN_0.13.md, section 6). */
+export const useIdeasResults = (query: { after?: string; kind?: string }) => useGet<IdeasResultsDto>('/resell/ideas-results', query)
+export const useIdeaRows = (query: { kind?: string; page?: string }) => useGet<IdeaRowsDto>('/resell/ideas-results/rows', query)
+/** How fast it disappears, on a product page: asked only when its block is opened. */
+export const useProductGone = (id: number, enabled: boolean) => useGetOne<ProductGoneDto>(`/shops/products/${id}/gone`, enabled)
+
+// ---- messages on the phone (docs/PLAN_0.13.md, section 7) ----
+
+export const useTelegram = () => useGet<TelegramDto>('/telegram')
+/** While the app waits for "/start code": asked every second until it is linked, expired or refused. */
+export const useTelegramLink = (waiting: boolean) =>
+  useQuery({
+    queryKey: ['/telegram/link'],
+    queryFn: () => api.get<TelegramLinkStateDto>('/telegram/link'),
+    enabled: waiting,
+    refetchInterval: (query) => (query.state.data?.state === 'waiting' ? 1000 : false),
+  })
+
+// ---- the books (docs/PLAN_0.13.md, section 8) ----
+
+export const useBooks = (year: string) => useGet<BooksDto>('/books', { year })
+export const useBooksYear = (year: number) => useGetOne<BooksYearDto>(`/books/${year}`)
+export const useLimits = () => useGet<LimitsDto>('/books/limits')
+/** Every receipt: few, so My purchases asks once and shows each purchase its own. */
+export const useReceipts = () => useGet<ReceiptDto[]>('/receipts')
+
+// ---- help me sell (docs/PLAN_0.13.md, section 9) ----
+const sellPath = (id: number) => `/flips/${id}/sell`
+export const useSell = (id: number) => useGetOne<SellDto>(sellPath(id), Number.isInteger(id) && id > 0)
+/** Saves his choices one after the other; the answer, with the new text, takes the place of the page's. */
+export function useSaveSell(id: number) {
+  const client = useQueryClient()
+  return useMutation({
+    mutationFn: (facts: SellFactsDto) => api.put<SellDto>(`/flips/${id}/sell-facts`, facts),
+    scope: { id: sellPath(id) },
+    onSuccess: (answer) => client.setQueryData([sellPath(id), {}], answer),
+  })
+}
+
+// ---- server mode (docs/PLAN_0.13.md, section 11.3) ----
+
+/**
+ * Who is signed in. Asked only when the status says the app has a sign-in (server mode); on this PC the route does not exist and is never asked. Asked once;
+ * any other answer 401 asks it again (api/queryClient.ts).
+ */
+export function useMe() {
+  const signIn = useStatus().data?.signIn === true
+  return useQuery({ queryKey: ['/me'], queryFn: () => api.get<MeDto>('/me'), enabled: signIn, staleTime: Infinity, retry: false, refetchOnWindowFocus: false })
+}
+/** Everything is read again after a sign-in or a sign-out: the answers belong to who is signed in. */
+export function useSignIn() {
+  const client = useQueryClient()
+  return useMutation({ mutationFn: (input: LoginDto) => api.post<void>('/login', input), onSuccess: () => client.resetQueries() })
+}
+export function useSignOut() {
+  const client = useQueryClient()
+  return useMutation({ mutationFn: () => api.post<void>('/logout', {}), onSuccess: () => client.resetQueries() })
+}

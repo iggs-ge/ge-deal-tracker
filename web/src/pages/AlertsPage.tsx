@@ -253,21 +253,9 @@ function Telegram() {
           <Card className="space-y-4 p-5 sm:p-6">
             <Tag tone={connected ? 'good' : 'neutral'}>{t(connected ? 'telegram.connected' : 'telegram.notConnected')}</Tag>
             <p className="max-w-[65ch] text-muted">{t(connected ? 'telegram.connectedText' : 'telegram.notConnectedText')}</p>
-            {!connected && (
-              <details>
-                <summary className={`w-fit ${linkClass}`}>{t('telegram.how')}</summary>
-                <ol className="mt-3 max-w-[70ch] list-decimal space-y-2 pl-5 text-sm">
-                  <li>{t('telegram.step1')}</li>
-                  <li>{t('telegram.step2')}</li>
-                  <li>{t('telegram.step3')}</li>
-                  <li>
-                    {t('telegram.step4')}
-                    <pre className="mt-2 overflow-x-auto rounded-lg bg-well p-3 text-xs">{'"Telegram": {\n  "BotToken": "…",\n  "ChatId": "…"\n}'}</pre>
-                  </li>
-                  <li>{t('telegram.step5')}</li>
-                </ol>
-              </details>
-            )}
+            <ButtonLink to="/settings#phone" kind={connected ? 'plain' : 'primary'} className={connected ? '-ml-2' : ''}>
+              {t('telegram.setUp')}
+            </ButtonLink>
           </Card>
         )}
       </Loaded>
@@ -310,7 +298,15 @@ function AlertRow({ alert }: { alert: AlertDto }) {
   const domain = useDomain()
   const site = alert.sourceCode ? domain.sourceName(alert.sourceCode) : ''
   const detail =
-    alert.statusDetail === 'telegram_not_connected' ? t('alerts.notConnected') : alert.statusDetail === 'limit_reached' ? t('alerts.limit') : alert.statusDetail
+    alert.statusDetail === 'telegram_not_connected'
+      ? t('alerts.notConnected')
+      : alert.statusDetail === 'limit_reached'
+        ? t('alerts.limit')
+        : alert.statusDetail === 'not_chosen'
+          ? t('alerts.notChosen')
+          : alert.statusDetail === 'daily_line'
+            ? t('alerts.dailyLine')
+            : alert.statusDetail
   // The message begins with the answer and its doubt. Like the price of that day they stand nowhere else.
   const lines = alert.text.split('\n')
   const answer = /^(Good deal|Cheap, check it first)/.test(lines[0]) ? lines[0] : ''
@@ -323,7 +319,7 @@ function AlertRow({ alert }: { alert: AlertDto }) {
       <div className="min-w-0 space-y-1">
         {alert.kind === 'shopPrice' ? <ShopMessage alert={alert} /> : <h3 className="font-medium break-words">
           {alert.listingId === null ? (
-            alert.kind === 'health' && !alert.sourceCode ? t('alerts.backup') : isCode(alert.code) ? t(`alerts.code.${alert.code}`, { site }) : t('alerts.code.other', { site })
+            alert.code === 'healthDay' ? alert.text : alert.kind === 'health' && !alert.sourceCode ? t('alerts.backup') : isCode(alert.code) ? t(`alerts.code.${alert.code}`, { site }) : t('alerts.code.other', { site })
           ) : (
             <Link to={`/listings/${alert.listingId}`} className="hover:text-link">
               {alert.listingName ?? t('alerts.openListing')}

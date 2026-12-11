@@ -15,7 +15,7 @@ describe('Settings, Data', () => {
     renderApp('/settings/data')
     const line = within((await main().findByRole('heading', { level: 2, name: 'Data today' })).closest('section')!)
     expect(await line.findByText(/^[0-9,]+ shop prices from [0-9]+ sites and [0-9,]+ second-hand ads\.$/)).toBeTruthy()
-    expect(line.getByText(/seen in the last 2 days\. History since .* \(\d+ days\): long enough for a usual price\./)).toBeTruthy()
+    expect(line.getByText(/seen in the last 7 days\. History since .* \(\d+ days\): long enough for a usual price\./)).toBeTruthy()
     expect(line.getByText(/ in 2 or more shops \([0-9.]+%\)\.$/)).toBeTruthy()
     expect(line.getByText(/^last checked restore: .*, all rows there$/)).toBeTruthy()
     expect(line.getByText(/^second copy missing since /).className).toContain('text-warn')

@@ -11,17 +11,20 @@ import { Icon } from './icons'
 import { ShopFacts, SiteTitle, useShopWords } from './shops'
 import { TrackButton } from './TellMeDialog'
 import { useToast } from './toast'
+import { SpeedTag } from './Gone'
 import { ActionError, Button, Page, TabBar } from './ui'
 
 /** Loaded when a plan is first made: the dialog is large and most visits make none (first load under 750 KB, docs/PLAN_0.12.md, section 7.5). */
 const FlipDialog = lazy(() => import('./FlipDialog').then((m) => ({ default: m.FlipDialog })))
 
-/** In the order of docs/PLAN_0.12.md, 5.4: the first four always show, so My purchases is never under More. */
+/** In the order of docs/PLAN_0.12.md, 5.4 and docs/PLAN_0.13.md, 4.1 and 13: the first four always show, so My purchases is never under More. */
 const TABS = [
   ['/resell/budget', 'budget.title'],
   ['/resell', 'resell.ideas'],
   ['/resell/purchases', 'nav.flips'],
   ['/resell/niches', 'niche.tab'],
+  ['/resell/books', 'books.tab'],
+  ['/resell/ideas-results', 'ideasDid.tab'],
   ['/resell/when', 'resell.when'],
   ['/resell/costs', 'flips.tabCosts'],
   ['/brief', 'brief.title'],
@@ -31,14 +34,16 @@ const TABS = [
  * A page of "Buy to resell": one `h1` for all of them, the tab bar (links, so each one has an address), and the tab's own name as the `h2` and as the
  * title of the document (docs/PLAN_0.12.md, section 5.4). "From the USA" only while the USA is on.
  */
-export function ResellFrame({ lead, actions, children }: { lead?: ReactNode; actions?: ReactNode; children: ReactNode }) {
+export function ResellFrame({ lead, actions, docTitle, children }: { lead?: ReactNode; actions?: ReactNode; /** A page under a tab: "Books 2026". */ docTitle?: string; children: ReactNode }) {
   const { t } = useI18n()
   const usaOn = useUsaOn()
-  const tabs = (usaOn ? [...TABS.slice(0, 4), ['/resell/usa', 'usaIdeas.tab'] as const, ...TABS.slice(4)] : TABS).map(([to, label]) => ({ to, label: t(label) }))
-  const { pathname } = useLocation()
+  const tabs = (usaOn ? [...TABS.slice(0, 7), ['/resell/usa', 'usaIdeas.tab'] as const, ...TABS.slice(7)] : TABS).map(([to, label]) => ({ to, label: t(label) }))
+  const { pathname: path } = useLocation()
+  // A year of the books is under the Books tab, and "Help me sell" under My purchases.
+  const pathname = path.startsWith('/resell/books/') ? '/resell/books' : path.startsWith('/resell/purchases/') ? '/resell/purchases' : path
   const name = tabs.find((x) => x.to === pathname)?.label ?? t('resell.page')
   return (
-    <Page title={t('resell.page')} docTitle={name} actions={actions}>
+    <Page title={t('resell.page')} docTitle={docTitle ?? name} actions={actions}>
       <div className="space-y-6">
         <TabBar label={t('resell.page')} tabs={tabs} current={pathname} />
         <div>
@@ -101,6 +106,7 @@ export function IdeaRow({ idea, toCheck = false, short = false }: { idea: Resell
             {line.name}
           </Link>
         </h3>
+        <SpeedTag speed={idea.speed} />
         <SiteTitle of={line} />
         <p>
           <strong className="font-semibold tabular-nums">{f.price(price.price)}</strong> {words.priceFor(price)}

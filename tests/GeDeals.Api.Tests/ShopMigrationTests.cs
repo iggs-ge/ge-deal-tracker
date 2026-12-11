@@ -17,7 +17,7 @@ public class ShopMigrationTests(TestDatabase database) : IClassFixture<TestDatab
         AllShops = "20261204204734_AllShops", Version09 = "20261205234402_Version09", Version09Brief = "20261206030254_Brief", Version010Sites = "20261206115645_Version010Sites", Version010Right = "20261206183000_Version010Right",
         Version010Now = "20261206214401_Version010Now", Version010Health = "20261207002153_Version010Health", Version010Same = "20261207021700_Version010Same",
         Version011Markets = "20261207095106_Version011Markets", Version011Offers = "20261207181056_Version011Offers", Version011Pairs = "20261207201825_Version011Pairs",
-        Version011Barcode = "20261208080231_Version011Barcode";
+        Version011Barcode = "20261208080231_Version011Barcode", Version012Changes = "20261209022229_Version012Changes", Version013Fresh = "20261210080704_Version013Fresh", Version013Gone = "20261210092427_Version013Gone", Version013Marks = "20261210125705_Version013Marks", Version013MarkSeen = "20261210154539_Version013MarkSeen";
 
     [Fact]
     public async Task Every_old_row_is_the_same_after_the_upgrade_and_after_the_way_back()
@@ -495,7 +495,8 @@ public class ShopMigrationTests(TestDatabase database) : IClassFixture<TestDatab
 
         await MigrateAsync(null);
         Assert.Equal(old, await HashesAsync(old));
-        Assert.Equal(indexes, (await IndexesAsync()).Where(i => !i.StartsWith("price_changes", StringComparison.Ordinal) && !i.StartsWith("kind_index_weeks", StringComparison.Ordinal)));
+        // The tables of later versions (0.13: item_disappearances, list_rounds, idea_marks, idea_outcomes) have their own test.
+        Assert.Equal(indexes, (await IndexesAsync()).Where(i => !new[] { "price_changes", "kind_index_weeks", "item_disappearances", "list_rounds", "idea_marks", "idea_outcomes", "money_entries", "receipts" }.Any(t => i.StartsWith(t + ".", StringComparison.Ordinal))));
         await using (var db = database.NewContext())
         {
             var cascades = await db.Database.SqlQueryRaw<string>("""
@@ -516,6 +517,201 @@ public class ShopMigrationTests(TestDatabase database) : IClassFixture<TestDatab
     {
         await using var db = database.NewContext();
         return await db.Database.SqlQueryRaw<string>("""select tablename || '.' || indexname as "Value" from pg_indexes where schemaname = 'public' order by 1""").ToListAsync();
+    }
+
+    /// <summary>
+    /// Freshness of 0.13 (docs/research/reading-check-2026-12-08.md): one column of source_days, told for old rows only where it is sure, and no old value
+    /// changes. A site whose goods were all first read at most 7 days before the row had them all seen in 7 days; abroad it is the offers that may be shown.
+    /// </summary>
+    [Fact]
+    public async Task Freshness_of_0_13_adds_one_column_and_tells_old_rows_only_where_it_is_sure()
+    {
+        await MigrateAsync(Before);
+        await MigrateAsync(null);
+        await using (var db = database.NewContext())
+        {
+            await DatabaseSeeder.EnsureAsync(db, TimeProvider.System);
+            await ShopData.ReadAsync(db, SourceCodes.Nabiji, new(2026, 12, 4), ShopData.Milk("2nabiji", 3));
+        }
+        await MigrateAsync(Version012Changes);
+        await using (var db = database.NewContext())
+            await db.Database.ExecuteSqlRawAsync("""
+                update sources set market = 'US' where code = 'bestbuy'; -- a way back below 0.11 leaves it in GE
+                insert into source_days (source_code, day, at, goods, all_goods, seen_2d, unknown_stock, not_recognised, failed_runs, pages) values
+                ('2nabiji', '2026-12-07', '2026-12-07 02:00+00', 10, 10, 4, 0, 0, 0, 0),
+                ('2nabiji', '2026-12-20', '2026-12-20 02:00+00', 10, 10, 2, 0, 0, 0, 0),
+                ('bestbuy', '2026-12-07', '2026-12-07 02:00+00', 3, 3, 2, 0, 0, 0, 0),
+                ('ssge', '2026-12-07', '2026-12-07 02:00+00', 0, 0, 0, 0, 0, 0, 0)
+                """);
+        var old = await HashesAsync(null);
+
+        await MigrateAsync(null);
+        Assert.Equal(old, await HashesAsync(old));
+        await using (var db = database.NewContext())
+        {
+            var rows = await db.SourceDays.AsNoTracking().ToDictionaryAsync(d => $"{d.SourceCode} {d.Day:MM-dd}", d => d.Seen7d);
+            Assert.Equal((10, null, 2, null), (rows["2nabiji 12-07"], rows["2nabiji 12-20"], rows["bestbuy 12-07"], rows["ssge 12-07"]));
+        }
+        await MigrateAsync(Version012Changes);
+        Assert.Equal(old, await HashesAsync(null));
+        await MigrateAsync(null);
+    }
+
+    /// <summary>
+    /// Goods that disappear (docs/PLAN_0.13.md, section 5.5): two new tables with cascading keys; the backfill writes only them: the last round of each
+    /// list, and one case for each item gone at the upgrade.
+    /// </summary>
+    [Fact]
+    public async Task Goods_that_disappear_add_two_tables_and_backfill_only_them()
+    {
+        await MigrateAsync(Before);
+        await MigrateAsync(null);
+        await using (var db = database.NewContext())
+        {
+            await DatabaseSeeder.EnsureAsync(db, TimeProvider.System);
+            await ShopData.ReadAsync(db, SourceCodes.Nabiji, new(2026, 12, 4), ShopData.Milk("2nabiji", 3), ShopData.Milk("2nabiji", 5, number: 2));
+        }
+        await MigrateAsync(Version013Fresh);
+        await using (var db = database.NewContext())
+            await db.Database.ExecuteSqlRawAsync("""
+                insert into shop_lists (source_code, key, next_page, round_done_on, left_out, cut, round_cards) values ('2nabiji', 'test-list', 1, '2026-12-06', 0, false, 0);
+                update shop_items set gone_on = '2026-12-06' where external_id = '2nabiji-milk-1';
+                """);
+        var old = await HashesAsync(null);
+        var indexes = await IndexesAsync();
+        Assert.DoesNotContain("item_disappearances", old.Keys);
+
+        await MigrateAsync(null);
+        Assert.Equal(old, await HashesAsync(old));
+        Assert.Equal(indexes, (await IndexesAsync()).Where(i => !new[] { "item_disappearances", "list_rounds", "idea_marks", "idea_outcomes", "money_entries", "receipts" }.Any(t => i.StartsWith(t + ".", StringComparison.Ordinal))));
+        await using (var db = database.NewContext())
+        {
+            var gone = await db.ItemDisappearances.AsNoTracking().SingleAsync();
+            Assert.Equal((true, new DateOnly(2026, 12, 6), (DateOnly?)new DateOnly(2026, 12, 6)), (gone.Backfilled, gone.GoneOn, gone.RoundOn));
+            var round = await db.ListRounds.AsNoTracking().SingleAsync();
+            Assert.Equal((1, 1), (round.LiveItems, round.GoneItems));
+        }
+        await MigrateAsync(Version013Fresh);
+        Assert.Equal(old, await HashesAsync(null));
+        await MigrateAsync(null);
+    }
+
+    /// <summary>
+    /// How ideas turned out (docs/PLAN_0.13.md, section 6.5): two new tables and nothing else. A deleted item, product or purchase leaves its mark with an
+    /// empty key (judged unknown); an outcome goes with its mark.
+    /// </summary>
+    [Fact]
+    public async Task Ideas_written_down_add_two_tables_and_keep_their_marks_when_a_thing_is_deleted()
+    {
+        await MigrateAsync(Before);
+        await MigrateAsync(null);
+        await using (var db = database.NewContext())
+        {
+            await DatabaseSeeder.EnsureAsync(db, TimeProvider.System);
+            await ShopData.ReadAsync(db, SourceCodes.Nabiji, new(2026, 12, 4), ShopData.Milk("2nabiji", 3));
+        }
+        await MigrateAsync(Version013Gone);
+        var old = await HashesAsync(null);
+        var indexes = await IndexesAsync();
+        Assert.DoesNotContain("idea_marks", old.Keys);
+
+        await MigrateAsync(null);
+        Assert.Equal(old, await HashesAsync(old));
+        Assert.Equal(indexes, (await IndexesAsync()).Where(i => !new[] { "idea_marks", "idea_outcomes", "money_entries", "receipts" }.Any(t => i.StartsWith(t + ".", StringComparison.Ordinal))));
+        await MigrateAsync(Version013Gone);
+        Assert.Equal(old, await HashesAsync(null));
+        await MigrateAsync(null);
+        await using (var db = database.NewContext())
+        {
+            var item = await db.ShopItems.SingleAsync();
+            var flip = new Flip { Title = "Milk", Category = "general", BuyPriceGel = 3, BoughtAt = new(2026, 12, 4), CreatedAt = DateTimeOffset.UtcNow };
+            db.Flips.Add(flip);
+            await db.SaveChangesAsync();
+            var (day, at) = (new DateOnly(2026, 12, 12), DateTimeOffset.UtcNow);
+            db.IdeaMarks.AddRange(
+                new IdeaMark { Kind = IdeaKinds.Good, Day = day, ItemId = item.Id, ProductId = item.ProductId, Price = 3, Reference = 4, WrittenAt = at },
+                new IdeaMark { Kind = IdeaKinds.Hold, Day = day, FlipId = flip.Id, ProductId = item.ProductId, Price = 3, Reference = 3, Reason = HoldAdvice.Hold, WrittenAt = at });
+            await db.SaveChangesAsync();
+            var mark = await db.IdeaMarks.FirstAsync(m => m.Kind == IdeaKinds.Good);
+            db.IdeaOutcomes.Add(new IdeaOutcome { MarkId = mark.Id, AfterDays = 7, JudgedOn = day.AddDays(7), Result = IdeaResults.Held, WrittenAt = at });
+            await db.SaveChangesAsync();
+            // The same kind, day and thing once only: kept by the code that adds marks, not by a unique index (a delete sets the keys of several marks to null alike).
+            Assert.Equal(0, await GeDeals.Valuation.Shops.IdeaMarkService.AddAsync(db, [new IdeaMark { Kind = IdeaKinds.Hold, Day = day, FlipId = flip.Id, ProductId = item.ProductId, WrittenAt = at }], default));
+        }
+        await using (var db = database.NewContext())
+        {
+            await db.Database.ExecuteSqlRawAsync("delete from flips; delete from shop_prices; delete from shop_items; delete from shop_products");
+            var marks = await db.IdeaMarks.AsNoTracking().OrderBy(m => m.Kind).ToListAsync();
+            Assert.Equal([(IdeaKinds.Good, null, null, null), (IdeaKinds.Hold, null, null, null)], marks.Select(m => (m.Kind, m.ItemId, m.ProductId, m.FlipId)));
+            Assert.Equal(1, await db.IdeaOutcomes.CountAsync());
+            await db.Database.ExecuteSqlRawAsync("delete from idea_marks");
+            Assert.Equal(0, await db.IdeaOutcomes.CountAsync());
+        }
+        await MigrateAsync(Version013Gone);
+        Assert.DoesNotContain("idea_marks", (await HashesAsync(null)).Keys);
+        await MigrateAsync(null);
+    }
+
+    /// <summary>The age of the price an idea was compared to (docs/PLAN_0.13.md, section 6.1): one column of idea_marks, empty for old marks, and no old value changes.</summary>
+    [Fact]
+    public async Task The_seen_day_of_the_compared_to_price_adds_one_column()
+    {
+        await MigrateAsync(Before);
+        await MigrateAsync(Version013Marks);
+        await using (var db = database.NewContext())
+            await db.Database.ExecuteSqlRawAsync("insert into idea_marks (day, kind, price, reference, written_at) values ('2026-12-12', 'usa', 100, 150, now())");
+        var old = await HashesAsync(null);
+        var indexes = await IndexesAsync();
+
+        await MigrateAsync(null);
+        Assert.Equal(old, await HashesAsync(old));
+        Assert.Equal(indexes, (await IndexesAsync()).Where(i => !i.StartsWith("money_entries.", StringComparison.Ordinal) && !i.StartsWith("receipts.", StringComparison.Ordinal)));
+        await using (var db = database.NewContext())
+            Assert.Null((await db.IdeaMarks.AsNoTracking().SingleAsync()).ReferenceSeenAt);
+        await MigrateAsync(Version013Marks);
+        Assert.Equal(old, await HashesAsync(null));
+        await MigrateAsync(null);
+    }
+
+    /// <summary>
+    /// The books (docs/PLAN_0.13.md, section 8.5): two new tables and one nullable column of flips, and no old value changes. A purchase or cost with a receipt
+    /// cannot be deleted before it (restrict), and a receipt belongs to exactly one of the two.
+    /// </summary>
+    [Fact]
+    public async Task The_books_add_two_tables_and_one_empty_column()
+    {
+        await MigrateAsync(Before);
+        await MigrateAsync(Version013MarkSeen);
+        await using (var db = database.NewContext())
+            await db.Database.ExecuteSqlRawAsync("""
+                insert into flips (title, category, buy_price_gel, bought_at, actual_costs, sales, created_at, selling_fee_pct, planned)
+                values ('Drill', 'general', 400, '2027-01-05', '[{{"name":"Transport","amountGel":20}}]', '[]', now(), 5, false)
+                """);
+        var old = await HashesAsync(null);
+        var indexes = await IndexesAsync();
+        Assert.DoesNotContain("receipts", old.Keys);
+
+        await MigrateAsync(null);
+        Assert.Equal(old, await HashesAsync(old));
+        Assert.Equal(indexes, (await IndexesAsync()).Where(i => !i.StartsWith("money_entries.", StringComparison.Ordinal) && !i.StartsWith("receipts.", StringComparison.Ordinal)));
+        await using (var db = database.NewContext())
+        {
+            var flip = await db.Flips.SingleAsync();
+            Assert.Null(flip.SellFacts);
+            var entry = new MoneyEntry { Day = new(2027, 2, 3), Kind = MoneyKinds.Transport, AmountGel = 15, CreatedAt = DateTimeOffset.UtcNow };
+            db.MoneyEntries.Add(entry);
+            await db.SaveChangesAsync();
+            db.Receipts.Add(new Receipt { FlipId = flip.Id, FileName = "a.pdf", ContentType = "application/pdf", SizeBytes = 4, Sha256 = new string('a', 64), StoredName = "2027/a.pdf", AddedAt = DateTimeOffset.UtcNow });
+            await db.SaveChangesAsync();
+            await Assert.ThrowsAsync<Npgsql.PostgresException>(() => db.Database.ExecuteSqlRawAsync("delete from flips"));
+            await Assert.ThrowsAsync<Npgsql.PostgresException>(() => db.Database.ExecuteSqlRawAsync(
+                $"insert into receipts (flip_id, entry_id, file_name, content_type, size_bytes, sha256, stored_name, added_at) values ({flip.Id}, {entry.Id}, 'b', 'image/png', 1, '{new string('b', 64)}', 'b', now())"));
+            await Assert.ThrowsAsync<Npgsql.PostgresException>(() => db.Database.ExecuteSqlRawAsync("insert into money_entries (day, kind, amount_gel, created_at) values ('2027-01-01', 'ads', 0, now())"));
+            await db.Database.ExecuteSqlRawAsync("delete from receipts; delete from money_entries");
+        }
+        await MigrateAsync(Version013MarkSeen);
+        Assert.Equal(old, await HashesAsync(null));
+        await MigrateAsync(null);
     }
 
     private async Task MigrateAsync(string? to)

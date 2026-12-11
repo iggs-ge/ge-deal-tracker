@@ -148,3 +148,17 @@ public enum AlertChannel { App, Telegram }
 public enum DealStatus { New, Seen, Dismissed }
 public enum AlertKind { Deal, Health, ShopPrice }
 public enum AlertStatus { Sent, NotSent, Failed }
+/// <summary>What the owner chose to get on his phone (docs/PLAN_0.13.md, section 7.1). Told apart by the fields of an alert, not by a new alert kind.</summary>
+public enum PhoneKind
+{
+    /// <summary>Price drops of My list and of saved searches of shop goods.</summary>
+    Drops,
+    /// <summary>Good prices and new chances, second-hand deals and niche news.</summary>
+    Chances,
+    /// <summary>Sites that stopped: one silent message a day at 09:00.</summary>
+    Sites,
+    /// <summary>The money brief is ready.</summary>
+    Brief,
+    /// <summary>Hold or sell.</summary>
+    Hold,
+}

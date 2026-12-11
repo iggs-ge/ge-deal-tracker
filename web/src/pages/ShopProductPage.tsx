@@ -7,6 +7,7 @@ import { LookInUsaButton } from '../components/Abroad'
 import { UsaBlock, useUsaOn } from '../components/AbroadPairs'
 import { ImportCostButton } from '../components/Landed'
 import { Age, Meta } from '../components/domain'
+import { ProductGone } from '../components/Gone'
 import { PriceOverTime } from '../components/PriceOverTime'
 import { Answers, PlanButton } from '../components/Resell'
 import { ConditionNote, factsOf, ShopFacts, ShopLines, ShopLink, ShopVerdictTag, useShopWords, type Voice } from '../components/shops'
@@ -102,8 +103,13 @@ function Product({ product }: { product: ShopProductDto }) {
           <div className="space-y-5">
             <SoldOut product={product} />
             {(product.history.length > 0 || product.soldOutSince === null) && <PriceOverTime product={product} usLanded={usLanded} />}
+            <Link to={`/resell/when?product=${product.id}`} className={`inline-block text-sm ${linkClass}`}>
+              {t('timing.whenMoves')}
+            </Link>
           </div>
         </Section>
+
+        <ProductGone productId={product.id} />
 
         {product.prices.length > 0 && (
           <Section title={t('product.where')} hint={product.joinedByTitles ? `${t('prices.branch')} ${t('product.joinedByTitles')}` : t('prices.branch')}>

@@ -34,6 +34,8 @@ internal sealed record ShopPage(IReadOnlyList<ShopDraft> Drafts, bool HasNext = 
     /// <summary>Everything that stood on the page, also what is left out.</summary>
     public int? Cards { get; init; }
     public int Seen => Cards ?? Drafts.Count + Skipped;
+    /// <summary>The list says itself that it has no goods: an empty category, not a changed page.</summary>
+    public bool Empty { get; init; }
     /// <summary>Lists that this page taught us.</summary>
     public IReadOnlyList<ShopList> NewLists { get; init; } = [];
 }

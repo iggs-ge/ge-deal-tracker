@@ -1,11 +1,12 @@
-import { useState } from 'react'
-import { Link } from 'react-router'
-import { useCostProfiles, useFocusTargets, useSaveShopSettings, useShopSettings, useStatus } from '../api/hooks'
+import { useEffect, useRef, useState } from 'react'
+import { Link, useLocation } from 'react-router'
+import { useCostProfiles, useFocusTargets, useMe, useSaveShopSettings, useShopSettings, useSignOut, useStatus } from '../api/hooks'
 import type { ShopSettings } from '../api/types'
 import { useDomain } from '../components/domain'
 import { NumberField } from '../components/forms'
 import { Icon } from '../components/icons'
 import { MarketsSection } from '../components/Abroad'
+import { PhoneSection } from '../components/Phone'
 import { Preferences } from '../components/Preferences'
 import { useToast } from '../components/toast'
 import { ActionError, BackLink, Button, Card, Loaded, Page, RowList, Section } from '../components/ui'
@@ -58,11 +59,51 @@ export function SettingsPage() {
       <Section title={t('settings.moneyGroup')}>
         <Lines lines={money} />
       </Section>
+      <PhoneSection />
       <MarketsSection />
       <Section title={t('settings.app')}>
-        <Lines lines={app} />
+        <div className="space-y-4">
+          <Lines lines={app} />
+          {/* No page of its own: a guide to read once, kept with the project. */}
+          <Card className="space-y-1 px-4 py-3.5 sm:px-5">
+            <h3 className="font-medium">{t('settings.server')}</h3>
+            <p className="max-w-[65ch] text-sm text-muted">
+              {t('settings.serverText')} <code className="rounded bg-well px-1 py-0.5 text-caption break-all text-ink">docs/guide/server.md</code>
+            </p>
+          </Card>
+        </div>
       </Section>
+      <SignInSection />
     </Page>
+  )
+}
+
+/** Server mode only (docs/PLAN_0.13.md, section 11.1): who is signed in, and Sign out. On this PC there is no login and nothing shows. */
+function SignInSection() {
+  const { t } = useI18n()
+  const user = useMe().data?.user
+  const signOut = useSignOut()
+  const { hash } = useLocation()
+  const place = useRef<HTMLDivElement>(null)
+  useEffect(() => {
+    if (user && hash === '#sign-in') place.current?.scrollIntoView?.({ block: 'start' })
+  }, [user, hash])
+  if (!user) return null
+  return (
+    <div id="sign-in" ref={place} className="scroll-mt-20">
+      <Section title={t('signIn.section')}>
+        <Card className="flex flex-wrap items-center justify-between gap-x-6 gap-y-3 px-4 py-3.5 sm:px-5">
+          <span className="min-w-0">
+            <span className="block font-medium">{t('signIn.as', { user })}</span>
+            <span className="block text-sm text-muted">{t('signIn.outNote')}</span>
+          </span>
+          <Button busy={signOut.isPending} onClick={() => signOut.mutate()}>
+            {signOut.isPending ? t('signIn.outBusy') : t('signIn.out')}
+          </Button>
+        </Card>
+        <ActionError error={signOut.error} />
+      </Section>
+    </div>
   )
 }
 

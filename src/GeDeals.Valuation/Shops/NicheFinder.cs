@@ -397,6 +397,7 @@ internal sealed class NicheFinder(AppDbContext db, AlertDispatcher dispatcher, T
                 {
                     Kind = AlertKind.ShopPrice, Code = Message, CreatedAt = clock.GetUtcNow(),
                     Text = $"{NicheView.Name(NicheKey.Parse(mark.Key)!, niche.Niche?.Facts)}\n{news}\n{NicheView.NoSales}",
+                    PhoneText = $"{NicheView.Name(NicheKey.Parse(mark.Key)!, niche.Niche?.Facts)}\n{NicheView.Change(told, met, niche.Cheapest, phone: true)}\n{NicheView.NoSales}",
                 });
             }
         }

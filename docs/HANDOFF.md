@@ -1,22 +1,154 @@
-# Handoff — 2026-12-09
+# Handoff — 2026-12-11
 
-Read [OVERVIEW.md](OVERVIEW.md) first. Version 0.12: [PLAN_0.12.md](PLAN_0.12.md) (what and why, and what was built differently in section 20) and [DESIGN.md](../DESIGN.md). Version 0.11: [PLAN_0.11.md](PLAN_0.11.md) (what and why, and what was built differently in section 19), the research behind it: [research/usa-sources.md](research/usa-sources.md) (the US sources) and [research/usa-import-costs.md](research/usa-import-costs.md) (the cost rules, each with its source and day). Version 0.10: [PLAN_0.10.md](PLAN_0.10.md) (what and why, and what was built differently in sections 4.7, 5.6, 6.6, 7.7, 8.7, 9.6, 17 and 18), [TECHNICAL_SHOPS.md](TECHNICAL_SHOPS.md), section 28 (how). Version 0.9: [PLAN_0.9.md](PLAN_0.9.md) (what and why), [TECHNICAL_SHOPS.md](TECHNICAL_SHOPS.md), section 27 (how, and what was built differently). Version 0.8: [PLAN_0.8.md](PLAN_0.8.md) and [PLAN_MARKET.md](PLAN_MARKET.md), [TECHNICAL_SHOPS.md](TECHNICAL_SHOPS.md), sections 21 to 26, sites: [research/market.md](research/market.md) and [research/shops.md](research/shops.md). Shops of 0.7: [PRODUCT_SHOPS.md](PRODUCT_SHOPS.md). Second-hand: [PRODUCT.md](PRODUCT.md), [TECHNICAL.md](TECHNICAL.md), [PRODUCT_REVIEW.md](PRODUCT_REVIEW.md). How to run: [README](../README.md).
+Read [OVERVIEW.md](OVERVIEW.md) first. Version 0.13: [PLAN_0.13.md](PLAN_0.13.md) (what and why, and at its end "What was built differently"), the server: [SERVER.md](SERVER.md) and [guide/server.md](guide/server.md), the tax rules behind the books: [research/georgia-seller-rules.md](research/georgia-seller-rules.md), the reading fixes: [research/reading-check-2026-12-08.md](research/reading-check-2026-12-08.md). Version 0.12: [PLAN_0.12.md](PLAN_0.12.md) (what and why, and what was built differently in section 20) and [DESIGN.md](../DESIGN.md). Version 0.11: [PLAN_0.11.md](PLAN_0.11.md) (what and why, and what was built differently in section 19), the research behind it: [research/usa-sources.md](research/usa-sources.md) (the US sources) and [research/usa-import-costs.md](research/usa-import-costs.md) (the cost rules, each with its source and day). Version 0.10: [PLAN_0.10.md](PLAN_0.10.md) (what and why, and what was built differently in sections 4.7, 5.6, 6.6, 7.7, 8.7, 9.6, 17 and 18), [TECHNICAL_SHOPS.md](TECHNICAL_SHOPS.md), section 28 (how). Version 0.9: [PLAN_0.9.md](PLAN_0.9.md) (what and why), [TECHNICAL_SHOPS.md](TECHNICAL_SHOPS.md), section 27 (how, and what was built differently). Version 0.8: [PLAN_0.8.md](PLAN_0.8.md) and [PLAN_MARKET.md](PLAN_MARKET.md), [TECHNICAL_SHOPS.md](TECHNICAL_SHOPS.md), sections 21 to 26, sites: [research/market.md](research/market.md) and [research/shops.md](research/shops.md). Shops of 0.7: [PRODUCT_SHOPS.md](PRODUCT_SHOPS.md). Second-hand: [PRODUCT.md](PRODUCT.md), [TECHNICAL.md](TECHNICAL.md), [PRODUCT_REVIEW.md](PRODUCT_REVIEW.md). How to run: [README](../README.md).
 
-Contents: [Current state](#current-state) · [What changed in 0.12](#what-changed-in-012) · [What was checked in 0.12](#what-was-checked-in-012) · [Not proven in 0.12](#not-proven-in-012) · [Upgrade to 0.12](#upgrade-to-012) · [Way back to 0.11](#way-back-to-011) · [What changed in 0.11](#what-changed-in-011) · [What was checked in 0.11](#what-was-checked-in-011) · [Not proven in 0.11](#not-proven-in-011) · [Keys you must get](#keys-you-must-get-and-how) · [Decide (0.11)](#decide-011) · [Upgrade to 0.11](#upgrade-to-011) · [Start 0.10 again](#start-010-again-before-the-upgrade) · [Way back to 0.10](#way-back-to-010) · [What changed in 0.10](#what-changed-in-010) · [What was checked in 0.10](#what-was-checked-in-010) · [Not proven in 0.10](#not-proven-in-010) · [Upgrade to 0.10](#upgrade-to-010) · [Start 0.9 again](#start-09-again-before-the-upgrade) · [Way back to 0.9](#way-back-to-09) · [What changed in 0.9](#what-changed-in-09) · [What was checked in 0.9](#what-was-checked-in-09) · [Not proven in 0.9](#not-proven-in-09) · [Upgrade to 0.9](#upgrade-to-09) · [Start 0.8 again](#start-08-again-before-the-upgrade) · [Way back to 0.8](#way-back-to-08) · [Decide before the upgrade (0.8)](#decide-before-the-upgrade) · [What changed in 0.8](#what-changed-in-08) · [What was checked in 0.8](#what-was-checked-in-08) · [Not proven in 0.8](#not-proven-in-08) · [Upgrade to 0.8](#upgrade-to-08) · [Start 0.7 again](#start-07-again-before-the-upgrade) · [Way back to 0.7](#way-back-to-07) · [What changed in 0.7](#what-changed-in-07) · [What was checked in 0.7](#what-was-checked-in-07) · [Not proven in 0.7](#not-proven-in-07) · [Upgrade to 0.7](#upgrade-to-07) · [Way back to 0.6](#way-back-to-06) · [Next steps](#next-steps) · [Rules that stay](#rules-that-stay) · [Try "Save this page"](#try-save-this-page-on-one-real-page) · [User decisions](#user-decisions-2026-12-03) · [History](#history)
+Contents: [Current state](#current-state) · [What changed in 0.13](#what-changed-in-013) · [What was checked in 0.13](#what-was-checked-in-013) · [Not proven in 0.13](#not-proven-in-013) · [Make the Telegram bot](#make-the-telegram-bot-and-add-the-token) · [Upgrade to 0.13](#upgrade-to-013) · [Way back to 0.12](#way-back-to-012) · [What changed in 0.12](#what-changed-in-012) · [What was checked in 0.12](#what-was-checked-in-012) · [Not proven in 0.12](#not-proven-in-012) · [Upgrade to 0.12](#upgrade-to-012) · [Way back to 0.11](#way-back-to-011) · [What changed in 0.11](#what-changed-in-011) · [What was checked in 0.11](#what-was-checked-in-011) · [Not proven in 0.11](#not-proven-in-011) · [Keys you must get](#keys-you-must-get-and-how) · [Decide (0.11)](#decide-011) · [Upgrade to 0.11](#upgrade-to-011) · [Start 0.10 again](#start-010-again-before-the-upgrade) · [Way back to 0.10](#way-back-to-010) · [What changed in 0.10](#what-changed-in-010) · [What was checked in 0.10](#what-was-checked-in-010) · [Not proven in 0.10](#not-proven-in-010) · [Upgrade to 0.10](#upgrade-to-010) · [Start 0.9 again](#start-09-again-before-the-upgrade) · [Way back to 0.9](#way-back-to-09) · [What changed in 0.9](#what-changed-in-09) · [What was checked in 0.9](#what-was-checked-in-09) · [Not proven in 0.9](#not-proven-in-09) · [Upgrade to 0.9](#upgrade-to-09) · [Start 0.8 again](#start-08-again-before-the-upgrade) · [Way back to 0.8](#way-back-to-08) · [Decide before the upgrade (0.8)](#decide-before-the-upgrade) · [What changed in 0.8](#what-changed-in-08) · [What was checked in 0.8](#what-was-checked-in-08) · [Not proven in 0.8](#not-proven-in-08) · [Upgrade to 0.8](#upgrade-to-08) · [Start 0.7 again](#start-07-again-before-the-upgrade) · [Way back to 0.7](#way-back-to-07) · [What changed in 0.7](#what-changed-in-07) · [What was checked in 0.7](#what-was-checked-in-07) · [Not proven in 0.7](#not-proven-in-07) · [Upgrade to 0.7](#upgrade-to-07) · [Way back to 0.6](#way-back-to-06) · [Next steps](#next-steps) · [Rules that stay](#rules-that-stay) · [Try "Save this page"](#try-save-this-page-on-one-real-page) · [User decisions](#user-decisions-2026-12-03) · [History](#history)
 
 ## Current state
 
-- **Port 5080 ran version 0.11** since the upgrade of 2026-12-08 at 13:56 (`backups\daily\before-update-2026-12-08-135624.dump`; `backups\program-0.10` was made before it). **It is not running now**: the PC was restarted on 2026-12-09 and nobody started it again. Do not start it with `start.ps1` before you choose (next point).
-- **Choose before the next start.** `src\GeDeals.Api\bin\Release` still holds the program of 0.11 (`GeDeals.Api.dll` of 2026-12-08 13:56), but `web\dist` holds a build of 0.12 (2026-12-09 08:45): someone ran `npm run build` in the working folder. The 0.11 API with this web app would show 0.12 screens that ask for addresses 0.11 does not have. The web app of 0.11 was never copied and 0.11 is not committed, so it cannot be built again. Two ways:
-  1. **Upgrade to 0.12** ([steps](#upgrade-to-012)): `start.ps1` builds both parts of 0.12 and adds its tables. This is the way the work was made for.
-  2. **Stay on 0.11 for a while**: start the copy in `backups\program-0.11` ([way back to 0.11](#way-back-to-011)). It takes the web app from its own folder, which has none: copy `web\dist` there first, and its screens are those of 0.12 (pages that need new addresses, such as Dashboards, say they could not load). Not tried.
-- **`backups\program-0.11` was made on 2026-12-09 at 21:34**, while the app was stopped: `GeDeals.sln`, `src\GeDeals.Api\bin` (the program of 0.11) and `ge_deals.dump` (a fresh read-only `pg_dump` of `ge_deals`, 45 MB, its list checked: 366 entries). It has **no** `.secrets` folder and no `web\dist` (see above). Copy `.secrets\appsettings.Local.json` into it yourself before you use it.
-- **The working folder holds 0.12** ([what changed](#what-changed-in-012)), built and tested there only, never run against `ge_deals`. One new migration, `Version012Changes`: it only adds the tables `price_changes` and `kind_index_weeks`.
-- **Commits**: 0.10 is committed (253e766). 0.11 and 0.12 are only in the working folder, not committed. Commit when the owner asks.
-- **No US key is set.** The USA is off; eBay and Best Buy say "Read its rules first".
-- **Six second-hand sites are stopped** (myauto, mymarket, myparts, myhome and autopapa refused, ss.ge limited us). Only gancxadebebi.ge is read.
-- Price history of shops began on 2026-12-04. Most judgements say "Too early to say" until about 18 December; the first week of Prices by kind is written on Monday 14 December, its first change on 21 December.
-- **Not ours**: on 2026-12-09 two Vite dev servers answered on ports 5183 and 5197 (processes 10532 and 13844). They were not started by this work and were left alone.
+- **Port 5080 runs version 0.12** since the upgrade of **2026-12-10 at 11:08** (`backups\daily\before-update-2026-12-10-110830.dump`). On 2026-12-11 after the restart of the PC it answered again: `GET /api/status` said 8 days of history, the newest daily backup of 11 Dec 00:00, `telegramConnected` false, six second-hand sites stopped. The notes below about 0.11 and "choose before the next start" are history.
+- **`backups\program-0.12`** was made on 2026-12-10 at 11:09: `GeDeals.sln`, `.secrets\appsettings.Local.json`, `src\GeDeals.Api\bin` (the program of 0.12, `GeDeals.Api.dll` of 2026-12-10 11:08) and `web\dist`. It has **no database dump** yet: step 2 of [Upgrade to 0.13](#upgrade-to-013) makes one.
+- **The working folder holds 0.13** ([what changed](#what-changed-in-013)), built and tested there only. It never ran against `ge_deals`. Looks with real data were made only on copies restored from daily dumps, on ports 5081 and 5082, with reading off; each copy was stopped and dropped after. Five new migrations, each only adds.
+- `src\GeDeals.Api\bin\Release` and `web\dist` of the working folder still hold the program of 0.12 that runs (the work of 0.13 built into `.artifacts\<name>` only). `scripts\start.ps1` would build 0.13 over them: run it only for the upgrade.
+- **Commits**: commit 86b7259 ("0.11 version", 2026-12-10 11:04) holds the code of 0.11 **and 0.12** (`PLAN_0.12.md`, `DESIGN.md`, the migration `Version012Changes` are in it). 0.13 is only in the working folder, not committed. Commit when the owner asks.
+- **No US key is set.** The USA is off. **No Telegram token is set**; no message was ever sent.
+- **Six second-hand sites are stopped** (myauto, mymarket, myparts, myhome, autopapa, ss.ge). Only gancxadebebi.ge is read.
+- Price history of shops began on 2026-12-04. The first week of Prices by kind is written on Monday 14 December, its first change on 21 December.
+
+## What changed in 0.13
+
+The owner chose seven things: signs that goods sold (always said as "disappeared"), messages on his phone through Telegram, help to sell what he holds, when prices usually move, how past ideas turned out, his own books, and a way to run the app on a server later. Markets stay Georgia and the USA; no new site and no new source is read. What and why: [PLAN_0.13.md](PLAN_0.13.md); what was built differently: its last section. Every screen follows [DESIGN.md](../DESIGN.md). No new npm package; the extension and `scripts\start.ps1`, `stop.ps1` did not change.
+
+| Part | What is new |
+|---|---|
+| Goods that disappear (`GONE`) | **Dashboards, More, Disappeared** (`/dashboards/gone`): a shop offer that a whole round of its site no longer has is kept as a case with its return (table `item_disappearances`, rounds in `list_rounds`). Only clean cases count: seen appear, noticed within 3 days, list read at least every 3 days, no site trouble, no aggregator (pricechek, ekalata), no rotating list, not seen again within 14 days, not offered again by the shop under another card. Per kind: the share of a cohort that disappeared within 14 or 30 days, the middle number of days, **Goes fast** (≥ 50% in 14 days), **Goes slow** (≤ 10% in 30 days), In between, "Not enough cases: 7 of the 20 needed" (20 goods of 3 shops), or "Too early to say: from <day>". The reasons left out are counted. A block **How fast it disappears** on a product page, and a tag Goes fast / Goes slow on ideas, budget lines and niches. Never "sold": "A shop offer that disappeared may be out of stock or moved". Dashboards now has 4 tabs and More (Disappeared, Data health, USA vs Georgia); Data health is still one click from the Home tile and the data line |
+| How ideas turned out (`TRUST`) | **Resell, More, How ideas did** (`/resell/ideas-results`). A new job `Marks` (daily from 07:00, reads no site) writes down chances, budget lines, niche ideas, good prices (at most 200 a day), ideas from the USA (only while the USA is on) and hold-or-sell advice (tables `idea_marks`, `idea_outcomes`), and looks at each again after 7, 30 and 90 days on asking prices: held up, shrank, gone, unknown. Per kind of idea: how many cases, the share held up (from 10 judged cases with a price), the middle change, "Too early to say: from <day>". "Real purchases" shows what you really made, from 5 sales per reason |
+| Messages on your phone (`PHONE`) | **Settings, Messages on your phone (Telegram)** (`/settings#phone`), four steps: make your bot with @BotFather, paste the token (**Check and save** calls `getMe` once), **Link my chat** (a one-time link, 5 minutes), **What to send**: price drops of My list and saved searches, good prices and new chances, sites that stopped (one silent line a day at 09:00), the money brief, hold or sell; most 10, 20 or 50 a day. All off at first; only alerts made after the first switch-on are sent, never the old ones. Token and chat in the part `Keys:telegram` of the secrets file, read at every send (no restart). Phone texts never hold seller data, buying prices, break-even, money totals, profit, receipts or keys. Send a test message, Remove Telegram. On a copy every button says "Only in the real app on port 5080." |
+| Books (`BOOKS`) | **Resell, More, Books** (`/resell/books`, a year at `/resell/books/<year>`): money in, money out, result on what sold, pieces held; per month bought, item costs, other costs, sold, fees, cost of what sold, result, days held. **Add a cost** (day, kind from a list, amount, a short note). **Receipts** (PDF, JPG, PNG, at most 10 MB) on a purchase or a cost, kept as files in `%USERPROFILE%\ge-deal-tools\receipts` (outside OneDrive), copied by the daily backup into `backups\receipts`, counted by the weekly restore check. Year summary, **Download CSV**. **Your status** (a list) and **limit notes** from 70% of an official limit (VAT 100,000 ₾ in 12 months, micro business 30,000 ₾, small business 500,000 ₾), each with its article, source and "read on 10 Dec 2026", and "We are not tax advisers". **Add as a purchase** from Cost of a US price and a US idea fills the landed parts as cost lines |
+| Help me sell (`SELL`) | **Help me sell** on each purchase that is not all sold (`/resell/purchases/<id>/sell`): a suggested asking range from break-even to the current shop price (new) or the used middle (used), each reason with its age and cases, "This is a suggestion, not a forecast."; ad text in English, and Georgian if chosen, from choices (condition, box, warranty, included, city, price can be talked over) and a short note of his own (phone numbers taken out), each with **Copy**; the Georgian second-hand sites for the category with the ads we saw there. The app never posts |
+| When prices move (`TIMING`) | **Resell, More, When to buy** opens on **From our prices**; the Geostat view of 0.11 is the second choice (`/resell/when?view=official`). Shop offers started per week with holiday periods, "Lately", "Around holidays", "Month to month", each "Not enough history yet: from <day>" until its rule is met (about 4 Jan for the chart, 8 Feb for Lately, 1 Mar for months, April for holidays). A product page links "When does it move?". Our history only; no Geostat number is mixed in |
+| Ready for a server (`SERVER`) | Server mode, off unless `App__Mode=Server` **and** an owner login, a public host, a data folder and no project folder: then a login, HTTPS behind Caddy, files under one data folder. The package in `deploy/` and the guides [SERVER.md](SERVER.md) and [guide/server.md](guide/server.md). Locally nothing changes; on a server only a sign-in page and Sign out in Settings |
+| Reading fixes | From [research/reading-check-2026-12-08.md](research/reading-check-2026-12-08.md): zoommer.ge learns its lists from whole addresses; gtlpalace.ge reads goods that each stand in an object of their own; itworks.ge takes the number of a thing from its link; usmobi.ge reads its laptop and tablet lists; liloshop.ge reads the parts of its fashion list; denim.ge reads its lari prices; an explicit empty list is an empty category, not a changed page (gamatech, bellemaison, megamart, glimtrex); a robots.txt up to 500 KiB is read (ebuy.ge, RFC 9309); a character set .NET does not know, such as "utf8", is read as UTF-8 (handcraft.ge); an error of our own is logged with its whole exception. Each with a cut of the kept page as a fixture |
+| Fresh data | Data health and Data today count goods **seen in the last 7 days** (`source_days.seen_7d`; 0.12 counted 2 days, which measured the length of the rounds, not their health). Older rows are filled only where it is sure, the rest say "not counted that day" |
+| Database | Five migrations, each only adds: `20261210080704_Version013Fresh` (`source_days.seen_7d`), `20261210092427_Version013Gone` (`item_disappearances`, `list_rounds`, and the backfill of the goods gone today), `20261210125705_Version013Marks` (`idea_marks`, `idea_outcomes`), `20261210154539_Version013MarkSeen` (`idea_marks.reference_seen_at`), `20261210193029_Version013Money` (`money_entries`, `receipts`, `flips.sell_facts`). New settings in the jsonb row: `Phone` (all off) and `Books` (status "I don't know") |
+| Not changed | Every rule of a verdict, an idea, the budget, niches and landed cost; the US APIs; the extension (1.3); `start.ps1`, `stop.ps1`; the local app has no login and listens on `127.0.0.1:5080` as before |
+
+**The seven new tasks** ([PLAN_0.13.md, section 13](PLAN_0.13.md#13-task-test-after)), counted from Home at 1280 px with made-up data (the mock). A step is one click, one chosen option or one typed field.
+
+| # | Task | Steps | Path |
+|---|---|---|---|
+| 11 | Which kinds disappear fast from shops | 3 | Dashboards, More, Disappeared |
+| 12 | Get a message on the phone when a tracked TV gets cheaper | 7, plus Start in Telegram | Settings, Messages on your phone, paste the token, Check and save, Link my chat (Start on the phone), switch Price drops, Send a test message |
+| 13 | What should I ask for a thing I hold, and the ad text | 5 | Resell, My purchases, Help me sell, Condition, Copy |
+| 14 | When do laptop prices usually drop | 4 | Resell, More, When to buy, Kind laptops: "Not enough history yet: from …" |
+| 15 | Which kinds of idea held up | 3 | Resell, More, How ideas did |
+| 16 | What did I earn this year, and am I near a limit | 3 | Resell, More, Books |
+| 17 | Add a receipt to a purchase | 4 | Resell, My purchases, Add receipt, choose the file |
+
+These are the step counts of the plan. Only task 13 is recorded as run for this count (by keyboard at 390 px: 5 steps, no request outside the app). The new views were looked at feature by feature in the mock, with screenshots under `%USERPROFILE%\ge-deal-tools\ui013\` (light and dark, 1280 and 390 px); the steps of tasks 11, 12 and 14 to 17 were not counted again here, and the ten tasks of 0.12 were not run again.
+
+## What was checked in 0.13
+
+| Check | Result |
+|---|---|
+| All .NET tests of the working folder, 2026-12-11, while these documents were written | **All 4,042 pass** (`dotnet test GeDeals.sln -c Release -m:1`, exit 0): 1,015 valuation, 1,768 collectors, 1,259 API, none failed or skipped. 0.12 had 3,721 |
+| Web, same day | **All 5,874 web tests pass** (27 files, `npm test`); `npm run lint` (oxlint, warnings denied) and `npx tsc -b` pass. 0.12 had 5,185 in 20 files |
+| Web build | `vite build` into a folder of its own (not `web\dist`), then deleted: first load `index-*.js` **794.03 KB** (gzip 238.97 KB). **Over the limit of 750 KB** that 0.12 kept (747.40 KB): see [Not proven in 0.13](#not-proven-in-013) |
+| Disappearances | `DisappearanceTests` and `GoneCountTests`: the clean-case rules one by one (seen appear, 3 days to notice, a list read every 6 days gives no case and never "Goes slow", site trouble, aggregator, a rotating list only on lists of 30 or more with a third back, came back within 14 days, relisted), the cohort with its wait of window + 3 + 14 days, the verdicts at 20 cases of 3 shops, the backfill once, delete by cascade |
+| How ideas did | `IdeaMarksTests` and `IdeaJudgeTests`: once a day per thing, written again only after 14 days, held / shrank / gone / unknown at 7, 30 and 90 days on prices seen at most 7 days before, the 200 a day cap of good prices, a missed day caught up, a share only from 10 cases with a price |
+| Telegram | `TelegramTests` and `PhoneTests`, with **recorded answers only** (a test fails on any request it was not given): the token form before any call, `getMe` refused or unreachable saves nothing, the link only from a private chat with the exact code within 5 minutes, a webhook switched off only from the button, 429 and 403, nothing older than the first switch-on is sent, the sites only as one silent line a day, the phone text of hold or sell holds neither the buying price nor the break-even, the day's limit, the token in no log, answer, row or error, the real secrets file keeps its SHA-256 |
+| Books | `BooksTests`, `BookMathTests`, `ReceiptsTests`, `LimitsTests`: the months and the year of the plan's example (result 60 ₾ = real profit 75 ₾ − other costs 15 ₾), planned purchases in no sum, the CSV; a renamed PNG and a file over 10 MB refused, a path in the name cut off, opened as an attachment, a delete with receipts asks first, the backup mirror and "1 receipt file missing"; the notes from 70% and 90%, 12 months in a row, the article and "read on 10 Dec 2026" on each, the VAT source the PDF of the code, "check it again" after 12 months |
+| Help me sell | `SellHelperTests` and `SellEndpointTests`: break-even 1,147.37 ₾ rounded up to 1,148 ₾, the range from the shop price seen within 7 days or the used middle of My purchases, no range under break-even, a phone number taken out of the note, the Georgian kind word, the sites of the branch; only `PUT /sell-facts` writes |
+| Timing | `TimingTests` and `TimingEndpointTests`: holiday periods joined (1, 2, 7 and 19 Jan are one), "Around holidays" at 1.5 times in 2 of 3, gap weeks, the first days of each statement, no Geostat call |
+| Server mode | `ServerModeTests`: the local default unchanged, the start refused for each missing part and where the project folder is, login, cookie, rate limit, forwarded headers, the package files ([SERVER.md](SERVER.md#what-was-checked)) |
+| Reading fixes | `ReadingFixTests` with eight kept pages (`tests/GeDeals.Collectors.Tests/Fixtures/reading`), and in `ShopReaderTests`: an unknown character set read as UTF-8, a robots.txt of up to 500 KiB read, an internal error logged with its exception, an empty list that does not stop the proof of the others |
+| Migrations | `ShopMigrationTests`: each of the five migrations adds only what it names on a made-up database, and old tables keep their content; the fill of `seen_7d` and the backfill of `Version013Gone` write only the new column and tables |
+| Speed on copies | Restored daily dumps, reading off, Release builds on ports 5081 and 5082 ([PLAN_0.13.md, What was built differently](PLAN_0.13.md#what-was-built-differently)): Disappeared 0.28 to 0.37 s with the rounds as the migration seeds them; How ideas did with 91,250 made-up marks median 173 to 275 ms, max 346 ms; When to buy, the biggest kind, median 199 to 223 ms, max 288 ms; job `Marks` writing 15 to 20 s, judging 750 looks 2.4 s. On its first run on real data `Marks` wrote 26 marks |
+| The screens | Every new view in the web mock, light and dark, at 1280 and 390 px, by keyboard; screenshots under `%USERPROFILE%\ge-deal-tools\ui013\` |
+
+## Not proven in 0.13
+
+- **0.13 never ran on `ge_deals`.** Its screens were seen with real data only on copies, and not every one: the books, Help me sell and the phone card had no real purchases or token to show (0 purchases today).
+- **No Telegram message was ever sent** and no real bot was asked: every test uses recorded answers. The first real link, the first message and Telegram's limits are untried.
+- **Disappeared on a full history**: with every good of the period in scope (one earlier round added per list on a copy) the board took 0.8 to 1.5 s, over the 500 ms limit. Today's history is short, so it answers in under 0.4 s; time it again in January. The thresholds (30% rotation, 3 days, 14 days, 20 cases of 3 shops, 50% and 10%) were not yet checked on real numbers: in December almost every kind says "Too early to say" (first verdicts about 9 January).
+- **How ideas did** judges its first looks 7 days after the first marks; 30-day looks from about January, 90-day looks from March 2027. Until then the page is mostly "Too early to say".
+- **When to buy, From our prices** says "Not enough history yet" for weeks and months. Its query grows with the goods first seen since reading began: time it again after some months. The holiday list ends in 2028.
+- **Books**: the limit notes rest only on matsne.gov.ge, read on 10 Dec 2026; rs.ge could not be read. The rows of the month table do not yet link to that month's lines. Server mode keeps receipts under its data folder, but that path was tested only in a test host.
+- **Help me sell**: the Georgian text comes from fixed phrases and may read stiffly; check it before you post.
+- **Server mode**: nothing was built, rented or deployed; see [SERVER.md, Not proven](SERVER.md#not-proven).
+- **The first load of the web app is 794 KB**, over the 750 KB limit of [PLAN_0.12.md](PLAN_0.12.md) (747 KB in 0.12). The new pages load when first opened, but the first chunk still grew. Not fixed in this work.
+- **Reading fixes** were tested on the kept pages only. Whether the sites read well again shows in Data health some days after the upgrade.
+- **Disappearances before the upgrade are partly lost**: only the goods gone on the upgrade day are backfilled; their earlier returns are unknown.
+
+## Make the Telegram bot and add the token
+
+Optional. Nothing is sent until you do all four steps and switch something on. We never make an account or a bot for you.
+
+1. **Make the bot** (in Telegram, on the phone or the PC): open **@BotFather**, send `/newbot`, give it a name, then a username that ends in `bot` (for example `giorgi_deals_bot`). BotFather answers with a **token** like `123456789:AA…` (digits, a colon, then about 35 letters, digits, `_` or `-`). Official steps: https://core.telegram.org/bots/features#creating-a-new-bot.
+2. **Paste the token** in the app: Settings, **Messages on your phone (Telegram)**, step 2, **Check and save**. The app checks its form first, then asks Telegram once (`getMe`). "Token works: @your_bot" means it is saved, in the part `Keys:telegram` of `.secrets\appsettings.Local.json`. No restart is needed. The token is never shown again or sent to the browser. That file is in your OneDrive folder, so the token goes to the cloud too.
+3. **Link my chat**: press it, open the link it shows (on the phone or in Telegram Desktop) and press **Start** within 5 minutes. "Linked." The app keeps only the chat number, not your name.
+4. **What to send**: switch on what you want, choose the most messages a day (20 at first), then **Send a test message**.
+
+Only the real app on port 5080 can do this; a copy answers "Only in the real app on port 5080.". If the token may have leaked, send `/token` to @BotFather for a new one and paste it again; to stop the bot for good, `/revoke`. **Remove Telegram** in the card removes the token and the chat from this PC. The old way of 0.12 (a part `"Telegram": { "BotToken", "ChatId" }` in the secrets file, read at start) still works; the card then says that there is also a token there.
+
+## Upgrade to 0.13
+
+**Not done.** `<user>` and the password, which the programs ask for, are in `.secrets\appsettings.Local.json`. **These steps were not run as a whole.**
+
+**1. Stop the app, keep the database running**
+```powershell
+cd "$env:USERPROFILE\OneDrive\Desktop\Personal\ge-deal-tracker"
+powershell -ExecutionPolicy Bypass -File scripts\stop.ps1 -KeepDatabase
+```
+
+**2. The copy of 0.12**, before `start.ps1`, because it builds over `src\GeDeals.Api\bin` and `web\dist`. `backups\program-0.12` exists since 2026-12-10 11:09 (see [Current state](#current-state)). The first block makes it only if it is missing; the second always adds a fresh dump of the database and checks it.
+```powershell
+$old = "$env:USERPROFILE\ge-deal-tools\backups\program-0.12"
+$pg  = "$env:USERPROFILE\ge-deal-tools\postgres\pgsql\bin"
+if (-not (Test-Path "$old\src\GeDeals.Api\bin\Release\net10.0\GeDeals.Api.dll")) {
+  New-Item -ItemType Directory "$old\.secrets", "$old\src\GeDeals.Api", "$old\web" -Force
+  Copy-Item GeDeals.sln $old
+  Copy-Item src\GeDeals.Api\bin "$old\src\GeDeals.Api" -Recurse
+  Copy-Item web\dist "$old\web" -Recurse
+}
+Copy-Item .secrets\appsettings.Local.json "$old\.secrets" -Force
+& "$pg\pg_dump.exe" -Fc -h 127.0.0.1 -p 5433 -U <user> -f "$old\ge_deals.dump" ge_deals
+& "$pg\pg_restore.exe" --list "$old\ge_deals.dump" | Select-Object -First 12
+dir $old, "$old\src\GeDeals.Api\bin\Release\net10.0\GeDeals.Api.dll", "$old\web\dist\index.html", "$old\ge_deals.dump"
+```
+Go on only when the list of the dump is shown, the files are there, and `GeDeals.Api.dll` is of 2026-12-10. The daily dump was 46 MB on 11 Dec, so it takes some minutes. The copy has the password of the database, so do not share this folder.
+
+**3. Start 0.13**: `powershell -ExecutionPolicy Bypass -File scripts\start.ps1`. It builds the web app and the backend. Before the app changes the tables it saves `backups\daily\before-update-<time>.dump`; if that fails, it changes nothing and does not start. Then the five migrations of 0.13. `Version013Gone` writes one case for each good that is gone that day (890 on 10 Dec) and seeds `list_rounds` from the lists. Reading goes on where it stopped. Nothing is sent to a phone: Telegram is off until you add it.
+
+**4. The extension** did not change (1.3). Nothing to do.
+
+**5. Look at**
+- the newest `logs\app-*.log`: no error after "The database is saved before it is updated". After 07:00 a line "Ideas written down: …" of the job `Marks`.
+- Home, a search, a product page (the folded block "How fast it disappears" and the link "When does it move?" under Price over time), My list.
+- Dashboards: 4 tabs and **More**; More, **Disappeared** says "Too early to say: from …" and counts the reasons left out. Data health and the Home tile still open; the share is now of 7 days.
+- Resell, More: **Books** ("Nothing in the books yet"), **How ideas did** (written down, "Too early to say"), **When to buy** (From our prices first, Official prices second).
+- Settings: the card **Messages on your phone (Telegram)**, steps 1 and 2 open, nothing linked.
+- The next day: `backups\daily` has the dump of the day. After a receipt is added: `backups\receipts` gets its copy at the next daily backup.
+- Some days later: Data health for zoommer.ge, gtlpalace.ge, itworks.ge, usmobi.ge, liloshop.ge, denim.ge, ebuy.ge and handcraft.ge (the reading fixes).
+
+**If `start.ps1` stops while it builds**, the database is not changed. As long as `backups\daily` has no new `before-update-*.dump`, start the copy of 0.12 on `ge_deals` itself (below, without `createdb`, `pg_restore` and the change of the name).
+
+## Way back to 0.12
+
+The program of 0.12 never runs on the upgraded database. Its copy goes into a **new** database, and `ge_deals` stays as it is. What was read, bought, sold or typed after the upgrade is not in the copy. The program finds its files from its own folder (the `GeDeals.sln` there), so it serves `program-0.12\web\dist`. **Not tried.**
+
+```powershell
+cd "$env:USERPROFILE\OneDrive\Desktop\Personal\ge-deal-tracker"
+powershell -ExecutionPolicy Bypass -File scripts\stop.ps1 -KeepDatabase
+$old = "$env:USERPROFILE\ge-deal-tools\backups\program-0.12"
+$pg  = "$env:USERPROFILE\ge-deal-tools\postgres\pgsql\bin"
+& "$pg\createdb.exe" -h 127.0.0.1 -p 5433 -U <user> ge_deals_012
+& "$pg\pg_restore.exe" --no-owner -h 127.0.0.1 -p 5433 -U <user> -d ge_deals_012 "$old\ge_deals.dump"
+notepad "$old\.secrets\appsettings.Local.json"      # change the name of the database from ge_deals to ge_deals_012, save
+$env:DOTNET_ROOT = "$env:USERPROFILE\ge-deal-tools\dotnet"
+& "$env:DOTNET_ROOT\dotnet.exe" "$old\src\GeDeals.Api\bin\Release\net10.0\GeDeals.Api.dll"
+```
+It runs while the window is open, on port 5080, with reading on; Ctrl+C stops it. `$old\ge_deals.dump` is the dump of step 2; `backups\daily\before-update-<time>.dump` of the upgrade holds the same. Things of 0.13 that live outside the database stay where they are and are not used by 0.12: the receipt files in `%USERPROFILE%\ge-deal-tools\receipts` and `backups\receipts`, and a Telegram token in `Keys:telegram` (0.12 reads only the part `Telegram`, so it sends nothing with it).
 
 ## What changed in 0.12
 
@@ -81,6 +213,8 @@ The owner asked: "change ui/ux to be easier and intuitive, get best practices an
 - The first load of the web app is 747 KB (limit 750 KB), measured on 2026-12-09.
 
 ## Upgrade to 0.12
+
+**Done on 2026-12-10 at 11:08** (`backups\daily\before-update-2026-12-10-110830.dump`; `backups\program-0.12` made at 11:09). The steps as they were written before:
 
 **Not done.** `<user>` and the password are in `.secrets\appsettings.Local.json`. **These steps were not run as a whole.**
 
@@ -797,6 +931,18 @@ $env:Worker__Enabled = 'false'                      # the same as -NoCollect
 To keep second-hand data that came after the upgrade, the migration can be taken back on a copy: [TECHNICAL_SHOPS.md, section 18](TECHNICAL_SHOPS.md#18-upgrade-and-way-back).
 
 ## Next steps
+
+**After 0.13** (the older points follow):
+
+- Decide the open points of [PLAN_0.13.md, 17.1](PLAN_0.13.md#171-decisions-for-the-owner) and look at the screens of 0.13 in the mock, then [upgrade to 0.13](#upgrade-to-013).
+- After the upgrade: Data health for the eight sites of the reading fixes; on Monday 14 December the first week of Prices by kind.
+- If you want messages: [make the Telegram bot](#make-the-telegram-bot-and-add-the-token).
+- Enter your purchases and sales in My purchases, and other costs in Books, so that Books, Help me sell and How ideas did have real numbers.
+- In January: the first verdicts of Disappeared (about 9 January), and its speed on a longer history; the 30-day looks of How ideas did. Check the thresholds of `GONE` on real numbers.
+- Before 2028 ends: the holidays of 2029 from matsne into `import-rules.json`. Once a year: read the rules of [research/georgia-seller-rules.md](research/georgia-seller-rules.md) again (the books say "check it again" after 12 months).
+- Commit 0.13 when the owner asks.
+
+**Older points:**
 
 1. 0.10 runs since 2026-12-07. Still to do: the look at real data (PLAN_0.10.md, section 12, Part 4; [README](../README.md#run-a-copy-beside-the-app)), which counts the repair, the kinds and the pairs of "Same product?" and times the first start. D1 to D3 of 0.8 are still open ([above](#decide-before-the-upgrade)).
 2. Commit the work when the owner asks. Without it there is no other complete copy of the code of 0.6 to 0.10.

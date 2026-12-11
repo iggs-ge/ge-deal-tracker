@@ -141,6 +141,43 @@ public class ImportIdeaTests(ApiFactory factory) : IClassFixture<ApiFactory>, IA
         Assert.Equal(phone, idea.Limit.ProductId);
     }
 
+    /// <summary>How ideas turned out (docs/PLAN_0.13.md, section 6): an idea from the USA is written down with its landed cost against the cheapest Georgian shop,
+    /// only while the USA is on.</summary>
+    [Fact]
+    public async Task An_idea_from_the_USA_is_written_down_only_while_the_USA_is_on()
+    {
+        var phone = await PhoneAsync();
+        async Task<List<IdeaMark>> WriteAsync()
+        {
+            await using var db = factory.Db();
+            await db.IdeaMarks.ExecuteDeleteAsync();
+            var settings = await db.Settings.SingleAsync();
+            settings.Shops = settings.Shops with { Niches = new NicheChoices { Risk = NicheRisk.Normal } };
+            await db.SaveChangesAsync();
+            await using (var scope = factory.Services.CreateAsyncScope())
+                await scope.ServiceProvider.GetRequiredService<GeDeals.Valuation.Shops.IIdeaMarkService>().WriteAsync(default);
+            return await db.IdeaMarks.AsNoTracking().Where(m => m.Kind == IdeaKinds.Usa).ToListAsync();
+        }
+
+        var mark = Assert.Single(await WriteAsync());
+        Assert.Equal((phone, 2006.29m, 2899m, (string?)null, Today), (mark.ProductId!.Value, mark.Price!.Value, mark.Reference!.Value, mark.SourceCode, mark.Day));
+        // The compared-to price is the Georgian shop as seen then: its age is kept.
+        Assert.Equal(factory.Clock.GetUtcNow(), mark.ReferenceSeenAt);
+
+        // As chances: one product listed for weeks is written again only after 14 days, whatever the rate does to its landed cost.
+        foreach (var (before, count) in new[] { (13, 1), (14, 2) })
+        {
+            await using var db = factory.Db();
+            await db.IdeaMarks.ExecuteUpdateAsync(x => x.SetProperty(m => m.Day, Today.AddDays(-before)).SetProperty(m => m.Price, 1990m));
+            await using (var scope = factory.Services.CreateAsyncScope())
+                await scope.ServiceProvider.GetRequiredService<GeDeals.Valuation.Shops.IIdeaMarkService>().WriteAsync(default);
+            Assert.Equal(count, await db.IdeaMarks.CountAsync(m => m.Kind == IdeaKinds.Usa));
+        }
+
+        await ResetAsync(factory, MarketCodes.Georgia);
+        Assert.Empty(await WriteAsync());
+    }
+
     [Fact]
     public async Task A_used_offer_is_never_paired_and_no_idea()
     {

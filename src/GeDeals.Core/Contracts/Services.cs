@@ -161,6 +161,12 @@ public interface IAlertService
 
     /// <summary>Records a health alert when the given runs failed, were blocked or suddenly returned nothing.</summary>
     Task CheckHealthAsync(IReadOnlyList<int> runIds, CancellationToken ct);
+
+    /// <summary>
+    /// The daily line of sites that stopped (docs/PLAN_0.13.md, section 7.2): one silent alert "healthDay" naming the sites whose trouble is new since
+    /// yesterday, only when there is one. Health alerts are never sent one by one.
+    /// </summary>
+    Task TellSitesAsync(IReadOnlyList<string> newProblemSites, CancellationToken ct);
 }
 
 // Shops with new goods (docs/TECHNICAL_SHOPS.md). Implemented in GeDeals.Valuation.
@@ -203,6 +209,9 @@ public sealed record ShopPriceQuery(
 {
     /// <summary>Stands between several values.</summary>
     public const char Or = '|';
+
+    /// <summary>Only these products. Internal: the price drops of saved searches (docs/PLAN_0.13.md, section 7.2); the API has no such filter.</summary>
+    public IReadOnlyCollection<long>? ProductIds { get; init; }
 }
 
 /// <param name="Money">For one piece.</param>
@@ -271,6 +280,15 @@ public interface IFlipService
     Task<FlipDto?> OneAsync(int id, CancellationToken ct);
     /// <summary>The messages breakEven and sellBy of open purchases. After shop prices were judged, and on a new day.</summary>
     Task TellAsync(CancellationToken ct);
+}
+
+/// <summary>Implemented in GeDeals.Valuation. "Help me sell" (docs/PLAN_0.13.md, section 9). Calls no site and never posts.</summary>
+public interface ISellService
+{
+    /// <summary>The price range, the ad text of his saved choices and the sites, for a purchase with pieces left. Writes nothing.</summary>
+    Task<SellDto> AnswerAsync(Flip flip, CancellationToken ct);
+    /// <summary>Saves his choices on the tracked purchase, his note without phone numbers, and answers with them.</summary>
+    Task<SellDto> SaveAsync(Flip flip, SellFactsDto facts, CancellationToken ct);
 }
 
 /// <param name="Saved">Null: the mix of now differs from the one that was shown, and nothing was saved.</param>
@@ -498,4 +516,40 @@ public interface IAbroadReader
 
     /// <summary>What it asks each source of the market for one line, in words. Null for a source that cannot be asked for it.</summary>
     Task<IReadOnlyDictionary<int, IReadOnlyDictionary<string, string?>>> AsksAsync(IReadOnlyList<AbroadSearch> searches, CancellationToken ct);
+}
+
+/// <summary>
+/// Implemented in GeDeals.Valuation. Messages on the phone through the owner's own Telegram bot (docs/PLAN_0.13.md, section 7). The token and the chat are
+/// kept only in the part "Keys" of the secrets file; the token is never given back, logged or stored anywhere else. On a copy nothing is changed.
+/// </summary>
+public interface ITelegramService
+{
+    Task<Dtos.TelegramDto> GetAsync(CancellationToken ct);
+
+    /// <summary>Checks the form, then calls getMe once. Saved only when it works.</summary>
+    Task<(Dtos.TelegramTokenOutcome Outcome, string? BotName)> SaveTokenAsync(string token, CancellationToken ct);
+
+    /// <summary>A new one-time code; waits at most 5 minutes for "/start code" in a private chat. Null: no token saved.</summary>
+    Dtos.TelegramLinkDto? StartLink();
+
+    Dtos.TelegramLinkStateDto LinkState();
+
+    /// <summary>Only from the button: Telegram stops sending the updates of the bot to another program.</summary>
+    Task<bool> WebhookOffAsync(CancellationToken ct);
+
+    /// <summary>False: no token and chat yet.</summary>
+    Task<bool> SetKindsAsync(Dtos.TelegramKindsDto kinds, CancellationToken ct);
+
+    /// <summary>Null when the test message was sent, else a short error.</summary>
+    Task<string?> TestAsync(CancellationToken ct);
+
+    /// <summary>Removes Keys:telegram and switches every kind off.</summary>
+    Task RemoveAsync(CancellationToken ct);
+}
+
+/// <summary>Implemented in GeDeals.Valuation. Price drops of saved searches of shop goods (docs/PLAN_0.13.md, section 7.2).</summary>
+public interface ISavedSearchDrops
+{
+    /// <summary>After the job Changes: the new drops (price_changes above <paramref name="afterId"/>), one alert per matching saved search. Returns the alerts made.</summary>
+    Task<int> TellAsync(long afterId, CancellationToken ct);
 }

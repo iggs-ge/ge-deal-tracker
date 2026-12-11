@@ -1,12 +1,13 @@
 import { useEffect, useState } from 'react'
 import { Link, useLocation } from 'react-router'
 import { api } from '../api/client'
-import { useAction, useCostProfiles, useFlips } from '../api/hooks'
+import { useAction, useCostProfiles, useFlips, useReceipts } from '../api/hooks'
 import type { CostItem, CostProfileDto, CostProfileInputDto, FlipAccuracyDto, FlipDto, FlipReasonDto, FlipsDto } from '../api/types'
 import { costTypes, costUnit, type CostDraft } from '../components/CostsDialog'
 import { Meta, useDomain } from '../components/domain'
 import { BuyDialog, CostNameField, emptyFlip, FlipDialog, SaleDialog } from '../components/FlipDialog'
 import { NumberField, RemoveButton, SelectField } from '../components/forms'
+import { Receipts } from '../components/Receipts'
 import { Icon } from '../components/icons'
 import { ResellFrame, SecondHandLines, ShopUsedLine, useReasonWords } from '../components/Resell'
 import { useToast } from '../components/toast'
@@ -105,7 +106,15 @@ function FlipList({ data }: { data: FlipsDto }) {
             value={bought.some((x) => x.piecesLeft > 0 && x.piecesLeft < x.pieces) ? t('flips.soldPieces', { n: soldPieces, total: pieces }) : t('flips.soldCount', { n: summary.soldCount })}
             change={summary.averageDaysHeld === null ? undefined : t('flips.averageIn', { days: t('time.day', { n: Math.round(summary.averageDaysHeld) }) })}
           />
-          <StatTile label={t('flips.realProfit')} value={!items.some((x) => x.realProfitGel !== null) ? '–' : f.signedPrice(summary.realProfitGel)} />
+          <StatTile
+            label={t('flips.realProfitTile')}
+            value={!items.some((x) => x.realProfitGel !== null) ? '–' : f.signedPrice(summary.realProfitGel)}
+            change={
+              <Link to="/resell/books" className={`inline-flex min-h-6 items-center text-sm ${linkClass}`}>
+                {t('flips.afterOther')}
+              </Link>
+            }
+          />
         </div>
         <Link to="/dashboards/money" className={`inline-flex min-h-6 items-center text-sm ${linkClass}`}>
           {t('flips.myMoney')}
@@ -200,7 +209,9 @@ function FlipRow({ flip }: { flip: FlipDto }) {
   const reason = useReasonWords()
   const toast = useToast()
   const [dialog, setDialog] = useState<'edit' | 'delete' | 'buy' | 'sale' | null>(null)
-  const remove = useAction(() => api.delete(`/flips/${flip.id}`))
+  const receipts = (useReceipts().data ?? []).filter((x) => x.flipId === flip.id)
+  // With receipts the server deletes only after a yes to them too (docs/PLAN_0.13.md, section 8.2).
+  const remove = useAction(() => api.delete(`/flips/${flip.id}${receipts.length > 0 ? '?withReceipts=true' : ''}`))
   const undoSale = useAction((index: number) => api.delete(`/flips/${flip.id}/sales/${index}`))
   const { planned, pieces, piecesLeft, shopNow, evidence } = flip
   const open = piecesLeft > 0
@@ -260,9 +271,19 @@ function FlipRow({ flip }: { flip: FlipDto }) {
         )}
         {evidence && <p className="text-sm text-muted">{t(planned ? 'flips.planBecause' : 'flips.because', { reason: reason(evidence, true) })}</p>}
         {flip.notes && <p className="text-sm break-words text-muted">{flip.notes}</p>}
+        {!planned && (
+          <div className="pt-1">
+            <Receipts owner={{ flipId: flip.id }} name={flip.title} receipts={receipts} />
+          </div>
+        )}
         <div className="flex flex-wrap items-center gap-2 pt-1">
           {planned && <Button onClick={() => setDialog('buy')}>{t('plan.bought')}</Button>}
           {!planned && open && <Button onClick={() => setDialog('sale')}>{t(piecesLeft > 1 ? 'sale.some' : 'sale.one')}</Button>}
+          {!planned && open && (
+            <ButtonLink to={`/resell/purchases/${flip.id}/sell`} aria-label={t('sell.buttonLabel', { name: flip.title })}>
+              {t('sell.button')}
+            </ButtonLink>
+          )}
           <Button kind="plain" onClick={() => setDialog('edit')}>
             {t('common.edit')}
           </Button>
@@ -315,7 +336,7 @@ function FlipRow({ flip }: { flip: FlipDto }) {
       {dialog === 'delete' && (
         <ConfirmDialog
           title={t(planned ? 'flips.deletePlan' : 'flips.deleteTitle')}
-          text={t(planned ? 'flips.deletePlanText' : 'flips.deleteText', { name: flip.title })}
+          text={[t(planned ? 'flips.deletePlanText' : 'flips.deleteText', { name: flip.title }), receipts.length > 0 && t('flips.deleteReceipts', { n: receipts.length })].filter(Boolean).join(' ')}
           confirm={t('common.delete')}
           busy={remove.isPending}
           error={remove.error}

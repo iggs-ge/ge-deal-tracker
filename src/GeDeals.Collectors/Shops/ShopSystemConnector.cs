@@ -80,8 +80,18 @@ internal static partial class JsonGoods
                 if (list.GetArrayLength() > best.Count && new JsonCard(list[0]) is var first && first.Text(row.Id) is not null && first.Text(row.Title) is not null)
                     best = [.. list.EnumerateArray()];
             }
+        if (best.Count == 0 && !known)
+            best = Each(row, text);
         return best.Count > 0 || known ? (best, default) : throw new FormatException("The goods are not where they were.");
     }
+
+    /// <summary>No list: each thing stands in an object of its own after the name, as "product":{"id":…} of gtlpalace.ge. Those with a number and a title, each once.</summary>
+    private static List<JsonElement> Each(ShopRow row, string text) =>
+        [.. Regex.Matches(text, $$"""(?:"(?:{{row.Goods}})"\s*:)\s*(?=\{)""")
+            .Select(name => Value(text, name.Index + name.Length))
+            .OfType<JsonElement>()
+            .Where(o => o.ValueKind == JsonValueKind.Object && new JsonCard(o) is var card && card.Text(row.Id) is not null && card.Text(row.Title) is not null)
+            .DistinctBy(o => new JsonCard(o).Text(row.Id))];
 
     private static JsonElement? Value(string text, int from)
     {
@@ -194,6 +204,7 @@ internal sealed class ShopSystemConnector : IShopConnector
         int? total = null, last = null;
         bool? more = null;
         IReadOnlyList<ShopList> learned = [];
+        bool empty;
         if (Row.Card is not null)
         {
             var html = HtmlGoods.Page(answer.Page);
@@ -203,6 +214,7 @@ internal sealed class ShopSystemConnector : IShopConnector
             last = HighestPage(from, part, links);
             more = Row.Next is not null ? html.All.Has(Row.Next) : last is null ? null : last > page;
             learned = Learned(links);
+            empty = html.All.Has(Row.Empty);
         }
         else
         {
@@ -214,8 +226,11 @@ internal sealed class ShopSystemConnector : IShopConnector
             var (goods, root) = JsonGoods.Read(Row, answer.Page);
             cards = [.. goods.Select(g => new JsonCard(g))];
             total = Row.Total is null ? null : root.ValueKind == JsonValueKind.Undefined ? TotalIn(answer.Page) : Number(new JsonCard(root).Text(Row.Total));
+            // The list of goods is there and empty, and the site counts its goods and says 0. Without a count an empty list can be a broken page.
+            empty = Row.Total is not null && total == 0;
         }
-        if (cards.Count == 0 && page == list.FirstPage && learned.Count == 0)
+        // A list that says itself that it is empty is an empty category, not a changed page (docs/research/reading-check-2026-12-08.md).
+        if (cards.Count == 0 && page == list.FirstPage && learned.Count == 0 && !empty)
             throw new FormatException("The page has no cards.");
         var (drafts, skipped) = Drafts(cards, from, part);
         var pages = answer.Pages ?? (total is { } t && Row.Size is { } size ? (t + size - 1) / size : null);
@@ -224,7 +239,7 @@ internal sealed class ShopSystemConnector : IShopConnector
         var next = paged && (pages is not null ? page < pages : more ?? (cards.Count > 0 && (Row.Size is null || cards.Count >= Row.Size)));
         return new(drafts, next, paged ? pages : 1, skipped)
         {
-            NewLists = learned, Goods = answer.Goods ?? total, Cards = cards.Count,
+            NewLists = learned, Goods = answer.Goods ?? total, Cards = cards.Count, Empty = empty && cards.Count == 0 && page == list.FirstPage,
             Cut = !paged && total > cards.Count, // its number of pages is too low now
         };
     }

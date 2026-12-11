@@ -6,6 +6,7 @@ import { useI18n, type Key } from '../i18n'
 import { FACT } from '../lib/finds'
 import { PlanButton } from './Resell'
 import { useToast } from './toast'
+import { SpeedTag } from './Gone'
 import { ActionError, Button, ExternalLink, linkClass, Tag } from './ui'
 
 /** The choices that decide whether a sign counts. */
@@ -68,6 +69,7 @@ export function NicheCard({ niche, choices, all = false }: { niche: NicheDto; ch
               </Link>
             )}
           </h3>
+          <SpeedTag speed={niche.speed} />
           <p className="text-sm text-muted">
             <Link to={nicheFindPath(niche)} className={linkClass}>
               {t('niche.goods', { n: niche.goods, count: f.num(niche.goods), sellers: niche.sellers })}

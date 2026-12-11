@@ -26,6 +26,8 @@ internal sealed class SiteHarness : HttpMessageHandler, IAsyncDisposable
     private readonly ServiceProvider _services;
 
     public JumpClock Clock { get; } = new(Start);
+    /// <summary>What the services wrote to the log, with the exception.</summary>
+    public List<(Microsoft.Extensions.Logging.LogLevel Level, string Text, Exception? Error)> Logs { get; } = [];
     public List<SentRequest> Sent { get; } = [];
     public string RawFolder { get; } = Path.Combine(Path.GetTempPath(), "ge-deals-tests", Guid.NewGuid().ToString("N"));
     /// <summary>On a file of the test, never the real secrets file.</summary>
@@ -37,7 +39,7 @@ internal sealed class SiteHarness : HttpMessageHandler, IAsyncDisposable
     {
         _database = database;
         var services = new ServiceCollection();
-        services.AddLogging().AddSingleton<TimeProvider>(Clock).AddScoped(_ => database.NewContext()).AddGeDealsCollectors();
+        services.AddLogging(b => Microsoft.Extensions.Logging.LoggingBuilderExtensions.AddProvider(b, new ListLogger(Logs))).AddSingleton<TimeProvider>(Clock).AddScoped(_ => database.NewContext()).AddGeDealsCollectors();
         services.AddSingleton(new RawStore(RawFolder));
         Directory.CreateDirectory(RawFolder);
         services.AddSingleton(Keys = new GeDeals.Core.Config.KeyStore(Path.Combine(RawFolder, "appsettings.Local.json"), false));
@@ -278,4 +280,18 @@ internal sealed record Car(int Id, decimal Price = 10000, string Bumped = "2026-
 internal sealed record Goods(int Id, string Title, params (string Id, string Name)[] Path)
 {
     public decimal Price { get; init; } = 100;
+}
+
+/// <summary>Keeps every line of the log in a list.</summary>
+internal sealed class ListLogger(List<(Microsoft.Extensions.Logging.LogLevel, string, Exception?)> lines) : Microsoft.Extensions.Logging.ILoggerProvider, Microsoft.Extensions.Logging.ILogger
+{
+    public Microsoft.Extensions.Logging.ILogger CreateLogger(string categoryName) => this;
+    public IDisposable? BeginScope<TState>(TState state) where TState : notnull => null;
+    public bool IsEnabled(Microsoft.Extensions.Logging.LogLevel logLevel) => true;
+    public void Log<TState>(Microsoft.Extensions.Logging.LogLevel logLevel, Microsoft.Extensions.Logging.EventId eventId, TState state, Exception? exception, Func<TState, Exception?, string> formatter)
+    {
+        lock (lines)
+            lines.Add((logLevel, formatter(state, exception), exception));
+    }
+    public void Dispose() { }
 }

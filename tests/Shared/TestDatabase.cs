@@ -16,7 +16,18 @@ public sealed class TestDatabase : IAsyncLifetime
 
     // Dropping a database waits for a checkpoint, which can take more than the normal 30 s while all test projects start.
     public TestDatabase() =>
-        ConnectionString = new NpgsqlConnectionStringBuilder(ProjectPaths.ConnectionString()) { Database = Name, CommandTimeout = 180 }.ConnectionString;
+        ConnectionString = Guard(new NpgsqlConnectionStringBuilder(ProjectPaths.ConnectionString()) { Database = Name, CommandTimeout = 180 }.ConnectionString);
+
+    public const string Prefix = "ge_deals_test_";
+
+    /// <summary>
+    /// Tests share the PostgreSQL server of the live app and only swap the name of the database (docs/PLAN_0.13.md, section 11.4, test 6): a connection string
+    /// of a test that names any other database than ge_deals_test_* is refused before anything connects.
+    /// </summary>
+    public static string Guard(string connectionString) =>
+        new NpgsqlConnectionStringBuilder(connectionString).Database is { } name && name.StartsWith(Prefix, StringComparison.Ordinal) && name.Length > Prefix.Length
+            ? connectionString
+            : throw new InvalidOperationException("A test may use only a database named ge_deals_test_*.");
 
     public AppDbContext NewContext()
     {

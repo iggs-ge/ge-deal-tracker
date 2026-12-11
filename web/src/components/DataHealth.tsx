@@ -56,7 +56,7 @@ export function HealthLine({ health }: { health: DataHealthDto }) {
         {t('dataHealth.prices', { count: f.num(health.shopPrices), n: health.shopPrices, shopCount: f.num(health.shops), shops: health.shops, listingCount: f.num(health.listings), listings: health.listings })}
       </p>
       <p>
-        {health.seenIn2DaysPct === null ? t('dataHealth.noPrices') : t('dataHealth.fresh', { pct: f.pct(health.seenIn2DaysPct, 0) })}{' '}
+        {health.seenIn7DaysPct === null ? t('dataHealth.noPrices') : t('dataHealth.fresh', { pct: f.pct(health.seenIn7DaysPct, 0) })}{' '}
         {health.historySince && health.usualFrom && days !== null && (
           now >= health.usualFrom
             ? t('dataHealth.historyReady', { since: f.dayMonth(health.historySince), n: days })
@@ -398,7 +398,7 @@ export function SiteHealthTable({ sites, picker = true, pageSize }: { sites: Sou
                     <span className="sr-only">. {t('siteHealth.notKnownHint')}</span>
                   </span>
                 ),
-                pct(x.seenIn2DaysPct),
+                pct(x.seenIn7DaysPct),
                 x.roundDays === null ? '–' : <span key="round" className={x.roundDays > SLOW_DAYS ? 'text-warn' : ''}>{t('siteHealth.days', { n: x.roundDays })}</span>,
                 <span key="last">
                   {x.lastSuccessAt ? f.relative(x.lastSuccessAt) : t('siteHealth.never')}

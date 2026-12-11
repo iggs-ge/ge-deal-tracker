@@ -1,6 +1,6 @@
 # GE Deal Tracker
 
-Collects prices with their history in Georgia and shows what is worth buying, where, and for how much: new goods in shops (food, clothes, electronics, everything for New Year) and second-hand listings. Version 0.11 adds the USA: offers of eBay and Best Buy through their official APIs, with your own keys, each also as a landed price in lari in Tbilisi. Version 0.12 makes the screens easier and adds dashboards: price changes per product, the biggest changes of the market, a price index per kind, your money, data health, and USA vs Georgia.
+Collects prices with their history in Georgia and shows what is worth buying, where, and for how much: new goods in shops (food, clothes, electronics, everything for New Year) and second-hand listings. Version 0.11 adds the USA: offers of eBay and Best Buy through their official APIs, with your own keys, each also as a landed price in lari in Tbilisi. Version 0.12 makes the screens easier and adds dashboards: price changes per product, the biggest changes of the market, a price index per kind, your money, data health, and USA vs Georgia. Version 0.13 helps to buy now and sell later: which kinds disappear fast from shops, how past ideas turned out, messages on your phone through your own Telegram bot, your books with receipts and notes near official limits, help to price and word an ad, when prices move from our own history, and a server mode for later that is off unless set.
 
 The app runs on this PC only, at http://127.0.0.1:5080. Other devices cannot open it. Everything is in English, with places in Latin letters. The search also understands Georgian words.
 
@@ -10,7 +10,7 @@ To understand the whole thing (product, business, system design, technical flow)
 
 ## Run
 
-**Version 0.11 ran from 2026-12-08 and is stopped now** ([way back to 0.11](docs/HANDOFF.md#way-back-to-011)). **This folder holds 0.12**, built here and not running: `start.ps1` would build it and add its tables. Read [the current state](docs/HANDOFF.md#current-state) and [upgrade to 0.12](docs/HANDOFF.md#upgrade-to-012) first.
+**Version 0.12 runs since 2026-12-10** (its program is copied in `%USERPROFILE%\ge-deal-tools\backups\program-0.12`). **This folder holds 0.13**, built here and not running: `start.ps1` would build it and add its five migrations. Read [the current state](docs/HANDOFF.md#current-state) and [upgrade to 0.13](docs/HANDOFF.md#upgrade-to-013) first; [way back to 0.12](docs/HANDOFF.md#way-back-to-012).
 
 In PowerShell, in this folder:
 
@@ -36,6 +36,8 @@ powershell -ExecutionPolicy Bypass -File scripts\stop.ps1 -KeepDatabase # stop o
 **The USA (0.11):** off at first. Switch it on in Settings, Markets. It is read only through official APIs, never a US website: eBay (Browse API) and Best Buy (Products API). Each needs your own key and stays off until you read its rules, (for eBay) say that eBay approved you, add the key and switch it on: [keys you must get](docs/HANDOFF.md#keys-you-must-get-and-how). Only the lines of "What to look for in the USA" are asked, within the calls of the day (eBay 400, Best Buy 300 at first), 3 seconds apart. US offers are short copies: eBay's are shown 6 hours and deleted after 24, Best Buy's shown 24 hours and deleted after 48; no seller data is kept, and the daily copies never hold them. "Cost of a US price" (Settings, Markets, Import costs) needs no key: you give a price you saw. [What changed](docs/HANDOFF.md#what-changed-in-011).
 
 **Easier screens and dashboards (0.12):** the menu is Home, Shops, Dashboards, Resell, My list (Second-hand on wide screens; Settings at the foot of the sidebar, or the gear on a phone). Home starts with four tiles. **Dashboards** has six views: Product prices, Biggest changes, Prices by kind, My money, Data health, USA vs Georgia. They read only the app's own database; two small jobs fill their tables (`Changes` every 30 minutes, `KindIndex` on Mondays from 06:00) and read no site. Old addresses lead to the new places: `/flips` to `/resell/purchases`, `/flips?tab=costs` to `/resell/costs`, Settings, Sites, view Data health to `/dashboards/data`. The rules of the look: [DESIGN.md](DESIGN.md). [What changed](docs/HANDOFF.md#what-changed-in-012).
+
+**Sell and learn (0.13):** Dashboards gets **Disappeared** (under More, with Data health and USA vs Georgia): how fast shop offers of a kind disappear, from clean cases only, never called "sold". Resell, More gets **Books** and **How ideas did**; **When to buy** opens on **From our prices**. Each purchase not all sold has **Help me sell**. Settings has **Messages on your phone (Telegram)**. Two jobs that read no site: `Marks` daily from 07:00 and `PhoneSites` at 09:00 (only when chosen). Receipts are files in `%USERPROFILE%\ge-deal-tools\receipts`, outside OneDrive, copied into `backups\receipts` by the daily backup. Reading fixes for eight shop sites and empty categories; Data health counts goods seen in 7 days. [What changed](docs/HANDOFF.md#what-changed-in-013).
 
 ## Save a page
 
@@ -78,17 +80,20 @@ After a new version of the app: restart the app first, then open `chrome://exten
 | Costs, negotiation discount, minimum profit | Resell, More, Costs (`/resell/costs`, 0.12), Settings, "Costs and smallest profit", or "Enter costs" on any listing |
 | Choices of a dashboard: period, kind, market, which sites (0.12) | The row of choices on each dashboard; they stay in the address, so a view can be kept as a bookmark |
 | Messages and the rules for them | Settings, Alerts and rules |
-| Database connection, Telegram bot | `.secrets/appsettings.Local.json` (not in git, never share it). Restart the app after a change |
+| Messages on your phone: bot token, link your chat, what to send, most a day (0.13) | Settings, Messages on your phone (Telegram). [How to make the bot](docs/HANDOFF.md#make-the-telegram-bot-and-add-the-token) |
+| Other costs, receipts, your status for the limit notes (0.13) | Resell, More, Books; receipts also on each purchase in My purchases |
+| Ad choices of a thing you hold (0.13) | Help me sell on the purchase; kept for the next visit |
+| Database connection | `.secrets/appsettings.Local.json` (not in git, never share it). Restart the app after a change |
 | Keys of eBay and Best Buy (0.11) | Typed on the card of the source, which writes them into the part `Keys` of `.secrets/appsettings.Local.json`. No restart needed. Never on a copy of the app |
 | Log levels | `src/GeDeals.Api/appsettings.json` |
 
-Telegram is optional. Add this next to `ConnectionStrings` in the secrets file. Without it, alerts are listed in the app as "not sent":
+Telegram is optional. From 0.13 you set it in **Settings, Messages on your phone (Telegram)**: the app writes the token and the chat into the part `Keys:telegram` of the secrets file and reads them at every send, so no restart is needed. Nothing is sent until you choose what. Without it, alerts are listed in the app as "not sent". The old way still works (read at start, restart after a change):
 
 ```json
 "Telegram": { "BotToken": "...", "ChatId": "..." }
 ```
 
-The app itself adds the part `Keys` when you save a key on a card (0.11): `"Keys": { "ebay-us": { "AppId": "...", "CertId": "..." }, "bestbuy": { "ApiKey": "..." } }`. It writes the whole file again: every other part stays, but comments in the file are lost. The folder is in OneDrive, so a key in it goes to the cloud too.
+The app itself adds the part `Keys` when you save a key on a card (0.11): `"Keys": { "ebay-us": { "AppId": "...", "CertId": "..." }, "bestbuy": { "ApiKey": "..." } }`. It writes the whole file again: every other part stays, but comments in the file are lost. The folder is in OneDrive, so a key or a bot token in it goes to the cloud too.
 
 ## Files
 
@@ -99,6 +104,7 @@ The app itself adds the part `Keys` when you save a key on a card (0.11): `"Keys
 | `%USERPROFILE%\ge-deal-tools\pgdata` | The database with the price history |
 | `%USERPROFILE%\ge-deal-tools\backups\daily` | A copy of the database for each day the app ran: the last 14 and the first of every month. Since 0.11 without the rows of `abroad_offers` (US offers that their licences make us delete) |
 | `<drive>\ge-deal-tracker-backups` | The second copy of these, when a drive is chosen in Settings, Data (0.10) |
+| `%USERPROFILE%\ge-deal-tools\receipts` | Receipts you added (0.13), as files, outside OneDrive. Their copies, named by SHA-256, are in `backups\receipts` |
 | `%USERPROFILE%\ge-deal-tools\failed-pages` | Pages of shops that the app could not read, without phones and e-mail addresses, kept 7 days to fix the reader (0.10) |
 
 ## Restore a copy
@@ -112,7 +118,7 @@ createdb -h 127.0.0.1 -p 5433 -U <user> ge_deals_restored
 pg_restore --no-owner -h 127.0.0.1 -p 5433 -U <user> -d ge_deals_restored <file>.dump
 ```
 
-To use it, change the database name in the secrets file to `ge_deals_restored` and start the app. Its daily copies then go to a subfolder with that name. The present program updates an older copy when it starts. To use version 0.11 again after the upgrade to 0.12: [way back](docs/HANDOFF.md#way-back-to-011). Version 0.10: [way back](docs/HANDOFF.md#way-back-to-010). Version 0.9: [way back](docs/HANDOFF.md#way-back-to-09). Version 0.8: [way back](docs/HANDOFF.md#way-back-to-08). Version 0.7: [way back](docs/HANDOFF.md#way-back-to-07). Version 0.6: [way back](docs/HANDOFF.md#way-back-to-06).
+To use it, change the database name in the secrets file to `ge_deals_restored` and start the app. Its daily copies then go to a subfolder with that name. The present program updates an older copy when it starts. To use version 0.12 again after the upgrade to 0.13: [way back](docs/HANDOFF.md#way-back-to-012). Version 0.11: [way back](docs/HANDOFF.md#way-back-to-011). Version 0.10: [way back](docs/HANDOFF.md#way-back-to-010). Version 0.9: [way back](docs/HANDOFF.md#way-back-to-09). Version 0.8: [way back](docs/HANDOFF.md#way-back-to-08). Version 0.7: [way back](docs/HANDOFF.md#way-back-to-07). Version 0.6: [way back](docs/HANDOFF.md#way-back-to-06).
 
 ## Run a copy beside the app
 
@@ -126,7 +132,11 @@ App__Port=5081 App__Database=ge_deals_copy Worker__Enabled=false WebDist="$PWD/.
   dotnet .artifacts/copy/bin/GeDeals.Api/release/GeDeals.Api.dll
 ```
 
-Open http://127.0.0.1:5081. The copy reads no site (that is the default on any port but 5080; `Worker__Enabled=false` only says it twice), sends no Telegram message (it writes it to its log) and makes its daily copies in `backups\daily\ge_deals_copy`. It refuses to start on another port than 5080 with the database `ge_deals`. It never reads or writes a key of eBay or Best Buy (0.11): it shares the secrets file with the real app. To develop the web against it: `GEDEALS_API=http://127.0.0.1:5081 npm run dev` in `web/`. `scripts/start.ps1` stays the script of the real app.
+Open http://127.0.0.1:5081. The copy reads no site (that is the default on any port but 5080; `Worker__Enabled=false` only says it twice), sends no Telegram message (it writes it to its log) and makes its daily copies in `backups\daily\ge_deals_copy`. It refuses to start on another port than 5080 with the database `ge_deals`. It never reads or writes a key of eBay or Best Buy (0.11) or a Telegram token (0.13): it shares the secrets file with the real app. Its receipts go to `receipts\<database>`. To develop the web against it: `GEDEALS_API=http://127.0.0.1:5081 npm run dev` in `web/`. `scripts/start.ps1` stays the script of the real app.
+
+## On a server (later)
+
+The app stays on this PC without a login. Version 0.13 adds a server mode that is off by default and never starts from this folder: in short [docs/SERVER.md](docs/SERVER.md), every step in [docs/guide/server.md](docs/guide/server.md), and the files in `deploy/`. Nothing is rented or deployed.
 
 ## Develop
 
@@ -141,7 +151,8 @@ cd web && npm test && npm run lint && npm run build
 - Status, upgrade, what was checked: [docs/HANDOFF.md](docs/HANDOFF.md)
 - Second-hand: [product document](docs/PRODUCT.md) and [technical design with the API](docs/TECHNICAL.md)
 - Shops: [plan](docs/PRODUCT_SHOPS.md) and [technical design](docs/TECHNICAL_SHOPS.md)
-- Version 0.12, easier screens and dashboards, not running yet: [plan](docs/PLAN_0.12.md), what was built differently in its section 20; the look: [DESIGN.md](DESIGN.md); files and tests: [TECHNICAL_SHOPS.md](docs/TECHNICAL_SHOPS.md), section 30
+- Version 0.13, sell and learn, not running yet: [plan](docs/PLAN_0.13.md), what was built differently at its end; server mode: [docs/SERVER.md](docs/SERVER.md); official rules behind the books: [research](docs/research/georgia-seller-rules.md)
+- Version 0.12, easier screens and dashboards, running since 2026-12-10: [plan](docs/PLAN_0.12.md), what was built differently in its section 20; the look: [DESIGN.md](DESIGN.md); files and tests: [TECHNICAL_SHOPS.md](docs/TECHNICAL_SHOPS.md), section 30
 - Version 0.11, the USA: [plan](docs/PLAN_0.11.md), what was built differently in its section 19; US sources: [research](docs/research/usa-sources.md); cost rules: [research](docs/research/usa-import-costs.md)
 - Version 0.10: [plan](docs/PLAN_0.10.md). How it was built: [TECHNICAL_SHOPS.md](docs/TECHNICAL_SHOPS.md), section 28
 - Version 0.9: [plan](docs/PLAN_0.9.md). How it was built: [TECHNICAL_SHOPS.md](docs/TECHNICAL_SHOPS.md), section 27

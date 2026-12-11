@@ -58,10 +58,13 @@ public class AlertServiceTests(TestDatabase database) : DatabaseTest(database)
         await Run(RunStatus.Ok, 30);
         await CheckHealthAsync(await Run(RunStatus.Ok, kind: RunKind.Sweep), await Run(RunStatus.Ok, source: "mymarket"));
         Assert.Empty(await Alerts());
-        Telegram.Configured = true;
+        await PhoneOnAsync();
         await CheckHealthAsync(await Run(RunStatus.Ok));
-        Assert.Equal(AlertStatus.Sent, Assert.Single(await Alerts()).Status);
-        Assert.Contains("gave no listings", Assert.Single(Telegram.Sent));
+        // Never one by one on the phone: only the daily line (docs/PLAN_0.13.md, section 7.2).
+        var alert = Assert.Single(await Alerts());
+        Assert.Equal((AlertStatus.NotSent, "daily_line"), (alert.Status, alert.StatusDetail));
+        Assert.Contains("gave no listings", alert.Text);
+        Assert.Empty(Telegram.Sent);
     }
 
     [Fact]
@@ -133,7 +136,7 @@ public class AlertServiceTests(TestDatabase database) : DatabaseTest(database)
         var handler = new FakeHandler(_ => new HttpResponseMessage(HttpStatusCode.OK));
         var (sender, log) = Sender(handler);
         Assert.True(sender.Configured);
-        Assert.Null(await sender.SendAsync(new string('a', 5000), default));
+        Assert.Null(await sender.SendAsync(new string('a', 5000), false, default));
         var (url, body) = Assert.Single(handler.Requests);
         Assert.Equal($"https://api.telegram.org/bot{Token}/sendMessage", url);
         Assert.Equal($$"""{"chat_id":"42","text":"{{new string('a', 4096)}}"}""", body);
@@ -143,12 +146,12 @@ public class AlertServiceTests(TestDatabase database) : DatabaseTest(database)
     [Fact]
     public async Task Telegram_errors_never_contain_the_token()
     {
-        Assert.Equal("Telegram answered HTTP 401", await Sender(new FakeHandler(_ => new HttpResponseMessage(HttpStatusCode.Unauthorized))).Sender.SendAsync("x", default));
-        Assert.Equal("Telegram could not be reached", await Sender(new FakeHandler(r => throw new HttpRequestException("no route to " + r.RequestUri))).Sender.SendAsync("x", default));
-        Assert.Equal("Telegram did not answer in time", await Sender(new FakeHandler(_ => throw new TaskCanceledException())).Sender.SendAsync("x", default));
+        Assert.Equal("Telegram refused: the bot was blocked or the token is wrong", await Sender(new FakeHandler(_ => new HttpResponseMessage(HttpStatusCode.Unauthorized))).Sender.SendAsync("x", false, default));
+        Assert.Equal("Telegram could not be reached", await Sender(new FakeHandler(r => throw new HttpRequestException("no route to " + r.RequestUri))).Sender.SendAsync("x", false, default));
+        Assert.Equal("Telegram did not answer in time", await Sender(new FakeHandler(_ => throw new TaskCanceledException())).Sender.SendAsync("x", false, default));
         using var stopped = new CancellationTokenSource();
         await stopped.CancelAsync();
-        await Assert.ThrowsAnyAsync<OperationCanceledException>(() => Sender(new FakeHandler(_ => throw new TaskCanceledException())).Sender.SendAsync("x", stopped.Token));
+        await Assert.ThrowsAnyAsync<OperationCanceledException>(() => Sender(new FakeHandler(_ => throw new TaskCanceledException())).Sender.SendAsync("x", false, stopped.Token));
     }
 
     /// <summary>A copy of the app beside the real one writes its messages to the log (docs/PLAN_0.10.md, section 8.6, test 9).</summary>
@@ -157,13 +160,13 @@ public class AlertServiceTests(TestDatabase database) : DatabaseTest(database)
     {
         var handler = new FakeHandler(_ => new HttpResponseMessage(HttpStatusCode.OK));
         var (sender, log) = Sender(handler, port: "5081");
-        Assert.Equal("Not sent: this is a copy of the app on port 5081", await sender.SendAsync("Milk is cheaper at 2nabiji", default));
+        Assert.Equal("Not sent: this is a copy of the app on port 5081", await sender.SendAsync("Milk is cheaper at 2nabiji", false, default));
         Assert.Empty(handler.Requests);
         Assert.Contains(log.Lines, l => l.Contains("Milk is cheaper at 2nabiji") && l.Contains("5081"));
         Assert.DoesNotContain(log.Lines, l => l.Contains(Token));
 
         var (real, _) = Sender(handler, port: "5080");
-        Assert.Null(await real.SendAsync("x", default));
+        Assert.Null(await real.SendAsync("x", false, default));
         Assert.Single(handler.Requests);
     }
 }

@@ -41,7 +41,21 @@ public sealed class KeyStore(string path, bool isCopy)
 
     public Task RemoveAsync(string source, CancellationToken ct) => ChangeAsync(keys => keys.Remove(source), ct);
 
-    private async Task ChangeAsync(Action<JsonObject> change, CancellationToken ct)
+    /// <summary>
+    /// The owner's login of server mode (docs/PLAN_0.13.md, section 11.2): the part "Owner" with the user name and a PBKDF2 hash, never the password. Only
+    /// <c>--set-owner</c> on the server's command line writes it.
+    /// </summary>
+    public Task SetOwnerAsync(string user, string hash, CancellationToken ct) =>
+        ChangeFileAsync(file => file["Owner"] = new JsonObject { ["User"] = user, ["Hash"] = hash }, ct);
+
+    private Task ChangeAsync(Action<JsonObject> change, CancellationToken ct) => ChangeFileAsync(file =>
+    {
+        if (file[Part] is not JsonObject keys)
+            file[Part] = keys = new JsonObject();
+        change(keys);
+    }, ct);
+
+    private async Task ChangeFileAsync(Action<JsonObject> change, CancellationToken ct)
     {
         if (isCopy)
             throw new InvalidOperationException("This is a copy: keys are set only in the real app.");
@@ -49,11 +63,12 @@ public sealed class KeyStore(string path, bool isCopy)
         try
         {
             var file = File.Exists(path) ? Read() : new JsonObject();
-            if (file[Part] is not JsonObject keys)
-                file[Part] = keys = new JsonObject();
-            change(keys);
+            change(file);
             var temporary = path + ".tmp";
             await File.WriteAllTextAsync(temporary, file.ToJsonString(Indented), ct);
+            // On a server only its own user may read it.
+            if (!OperatingSystem.IsWindows())
+                File.SetUnixFileMode(temporary, UnixFileMode.UserRead | UnixFileMode.UserWrite);
             File.Move(temporary, path, overwrite: true);
         }
         finally

@@ -29,10 +29,21 @@ public static class ValuationRegistration
         services.AddScoped<IImportService, Abroad.ImportService>();
         services.AddScoped<IChanceService, ChanceService>();
         services.AddScoped<IFlipService, FlipService>();
+        services.AddScoped<ISellService, SellService>();
         services.AddScoped<IBriefService, BriefService>();
+        services.AddScoped<IGoneService, GoneService>();
+        services.AddScoped<ITimingService, TimingService>();
+        services.AddScoped<IIdeaMarkService, IdeaMarkService>();
         services.AddSingleton<ShopWords>();
+        services.AddScoped<ISavedSearchDrops, SavedSearchDrops>();
+        services.AddScoped<ITelegramService, TelegramService>();
         // The bot token is part of the URL, so requests to Telegram must not be logged.
-        services.AddHttpClient<TelegramSender>(nameof(ITelegramSender), http => http.Timeout = TimeSpan.FromSeconds(15)).RemoveAllLoggers();
+        services.AddHttpClient(TelegramBot.HttpClientName, http => http.Timeout = TimeSpan.FromSeconds(15)).RemoveAllLoggers();
+        services.AddSingleton<TelegramPace>();
+        services.AddSingleton(s => new TelegramPlace(s.GetService<KeyStore>(), s.GetRequiredService<IConfiguration>()));
+        services.AddSingleton(s => new TelegramBot(s.GetRequiredService<IHttpClientFactory>(), s.GetService<TimeProvider>() ?? TimeProvider.System, s.GetRequiredService<TelegramPace>()));
+        services.AddSingleton(s => new TelegramLinker(s.GetRequiredService<TelegramBot>(), s.GetRequiredService<TelegramPlace>(), s.GetService<TimeProvider>() ?? TimeProvider.System));
+        services.AddTransient<TelegramSender>();
         services.AddTransient<CopyTelegram>();
         // A copy beside the real app writes its messages to the log (docs/PLAN_0.10.md, section 8.4).
         services.AddTransient<ITelegramSender>(s => AppHost.IsCopy(s.GetRequiredService<IConfiguration>()) ? s.GetRequiredService<CopyTelegram>() : s.GetRequiredService<TelegramSender>());

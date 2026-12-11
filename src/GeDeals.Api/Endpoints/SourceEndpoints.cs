@@ -240,8 +240,11 @@ internal static class SourceEndpoints
     private static async Task<IResult> OneAsync(AppDbContext db, string code, IShopReader shops, KeyStore keys, TimeProvider clock, CancellationToken ct) =>
         Results.Ok((await ToDtosAsync(db, await db.Sources.AsNoTracking().Where(s => s.Code == code).ToListAsync(ct), shops, keys, clock, ct)).Single());
 
-    /// <summary>What counts as fresh in the data health (docs/PLAN_0.10.md, section 8.2).</summary>
-    public static readonly TimeSpan SeenRecently = TimeSpan.FromDays(2);
+    /// <summary>
+    /// What counts as fresh in the data health: seen in the last 7 days. A price is current for 7 days and every round ends within 6 (ShopPlan.LongestRound), so a
+    /// site that is read as planned has all its goods fresh. 2 days, as in 0.10, measured the rounds and not the reading (docs/research/reading-check-2026-12-08.md).
+    /// </summary>
+    public static readonly TimeSpan SeenRecently = TimeSpan.FromDays(7);
 
     /// <summary>A share in percent with one decimal. Null without a whole.</summary>
     public static decimal? Pct(int part, int whole) => whole > 0 ? Math.Round(100m * part / whole, 1) : null;

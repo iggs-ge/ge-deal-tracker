@@ -41,7 +41,8 @@ internal static class NicheView
     }
 
     /// <summary>What a message about a followed niche says. Null: nothing new.</summary>
-    public static string? Change(NicheTold told, NicheSignCode[] met, decimal? cheapest)
+    /// <param name="phone">For the phone: the age of the cheapest price is not known here, so the price is left out (docs/PLAN_0.13.md, section 7.1).</param>
+    public static string? Change(NicheTold told, NicheSignCode[] met, decimal? cheapest, bool phone = false)
     {
         var lines = new List<string>();
         if (met.Except(told.Met).ToList() is { Count: > 0 } added)
@@ -49,7 +50,8 @@ internal static class NicheView
         if (told.Met.Except(met).ToList() is { Count: > 0 } lost)
             lines.Add("No longer met: " + string.Join(", ", lost.Select(Said)) + ".");
         if (cheapest < told.Cheapest)
-            lines.Add($"One of its goods costs {cheapest.Value.ToString("#,0.00", CultureInfo.InvariantCulture)} ₾ now, less than all since you follow it.");
+            lines.Add(phone ? "One of its goods has a lower price than all since you follow it. Open it on your PC to see the price and when it was seen."
+                : $"One of its goods costs {cheapest.Value.ToString("#,0.00", CultureInfo.InvariantCulture)} ₾ now, less than all since you follow it.");
         return lines.Count == 0 ? null : string.Join(' ', lines);
     }
 

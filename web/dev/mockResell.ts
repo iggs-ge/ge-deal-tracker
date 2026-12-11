@@ -25,6 +25,7 @@ import type {
 } from '../src/api/types'
 import type { MockResponse, Scenario } from './mock'
 import { createBudget } from './mockBudget'
+import { speedOf } from './mockGone'
 import { below, dayIn, round, type createShops, type Item } from './mockShops'
 
 const DAY = 86_400_000
@@ -94,6 +95,7 @@ export function createResell(scenario: Scenario, shops: ReturnType<typeof create
     return {
       line: lineDto(x, 1, false), reference, difference: round(reference - price), differencePct: below(price, reference), breakEven: least, category, tracked: isTracked(x.productId),
       secondHand: [secondHand(x.productId)].find((s) => s && s.state !== 'notComparable') ?? null,
+      speed: speedOf(scenario, x.spec.kind),
       evidence: [
         ...all,
         ...(used ? [{ code: 'used' as const, amountGel: used.offer.price, source: nameOf(used.offer.shop), day: dayIn(0), until: null }] : []),
@@ -322,5 +324,5 @@ export function createResell(scenario: Scenario, shops: ReturnType<typeof create
     }
   }
 
-  return { handle, budget: budget.handle, flipOf: (listingId: number) => flips.find((x) => x.listingId === listingId)?.id ?? null, toSell: () => ranked(flips).filter((x) => x.hold).toSorted((a, b) => a.hold!.order - b.hold!.order), ideas }
+  return { handle, budget: budget.handle, flips: () => flips, flipOf: (listingId: number) => flips.find((x) => x.listingId === listingId)?.id ?? null, toSell: () => ranked(flips).filter((x) => x.hold).toSorted((a, b) => a.hold!.order - b.hold!.order), ideas }
 }

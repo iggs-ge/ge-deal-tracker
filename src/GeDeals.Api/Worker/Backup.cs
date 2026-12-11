@@ -23,11 +23,18 @@ internal sealed partial class Backup(string folder, string program, string conne
     /// <summary>The folder of the second copy on another drive.</summary>
     public const string CopyFolderName = "ge-deal-tracker-backups";
 
-    public static string PgDump => Path.Combine(ProjectPaths.Tools, "postgres", "pgsql", "bin", "pg_dump.exe");
+    /// <summary>pg_dump of this PC. A server names its own folder in Paths:PgBin (<see cref="AppPaths.PgDump"/>).</summary>
+    public static string PgDump => AppPaths.LocalPgDump;
 
     /// <summary>A copy of the app with another database would replace the file of the day, and then the real one would have none.</summary>
-    public static string FolderOf(string connectionString) => new NpgsqlConnectionStringBuilder(connectionString).Database is { } name and not AppHost.RealDatabase
-        ? Path.Combine(ProjectPaths.DailyBackups, name) : ProjectPaths.DailyBackups;
+    public static string FolderOf(string connectionString) => FolderOf(connectionString, ProjectPaths.DailyBackups);
+
+    /// <param name="daily">The folder of the daily dumps of the real app: on a server under Paths:Data.</param>
+    public static string FolderOf(string connectionString, string daily) => new NpgsqlConnectionStringBuilder(connectionString).Database is { } name and not AppHost.RealDatabase
+        ? Path.Combine(daily, name) : daily;
+
+    /// <summary>pg_restore, beside pg_dump and with its ending: pg_restore.exe on Windows, pg_restore on Linux.</summary>
+    public string PgRestore => Path.Combine(Path.GetDirectoryName(program) ?? "", "pg_restore" + Path.GetExtension(program));
 
     public string Folder => folder;
 
@@ -142,7 +149,7 @@ internal sealed partial class Backup(string folder, string program, string conne
 
     /// <summary>pg_restore of a dump into a database of <see cref="CreateScratchAsync"/>, without owners and rights: it belongs to the user of the app.</summary>
     public Task RestoreAsync(string dump, string database, CancellationToken ct) =>
-        RunAsync(Path.Combine(Path.GetDirectoryName(program) ?? "", "pg_restore.exe"), ["--no-owner", "--no-privileges", "--exit-on-error", "-d", Plain(database), dump], ct);
+        RunAsync(PgRestore, ["--no-owner", "--no-privileges", "--exit-on-error", "-d", Plain(database), dump], ct);
 
     private async Task OnServerAsync(string sql, CancellationToken ct)
     {
@@ -215,6 +222,10 @@ internal sealed partial class Backup(string folder, string program, string conne
             throw;
         }
     }
+
+    /// <summary>The day in the name of a daily file; the first day of all when there is none.</summary>
+    public static DateOnly DayOfDaily(string? file) => file is not null && DailyFile().Match(Path.GetFileName(file)) is { Success: true } match
+        ? DateOnly.ParseExact(match.Groups[1].Value, DayFormat, CultureInfo.InvariantCulture) : DateOnly.MinValue;
 
     /// <summary>The last 14 stay, and the first one of every month. The counts go with their dump.</summary>
     public static void DeleteOld(string folder)

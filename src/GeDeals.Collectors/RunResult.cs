@@ -47,4 +47,9 @@ internal static class RunResult
                 break;
         }
     }
+
+    /// <summary>No answer of a site and no stop: an error of our own, which <see cref="Finish(CollectionRun, Exception, CancellationToken)"/> calls "Internal error".</summary>
+    public static bool IsInternal(Exception e, CancellationToken ct) =>
+        e is not (SiteBlockedException or DailyLimitException or SiteWaitsException or SourceOffException or SiteErrorException or SiteTroubleException or FormatException or JsonException)
+        && !(e is OperationCanceledException && ct.IsCancellationRequested);
 }

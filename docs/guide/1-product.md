@@ -1,10 +1,10 @@
 # GE Deal Tracker: Product
 
-Written for **version 0.12**, which is built in the working folder and **not running yet** (2026-12-09): it changes how the screens look and how things are found, and adds six **Dashboards** ([section 4.13](#413-dashboards-new-in-012)). The screens below are those of 0.12; where 0.11 was different, the text says so. **Version 0.11** (the USA market, [section 4.12](#412-the-usa-version-011)) ran on this PC from 2026-12-08 until the PC restarted on 2026-12-09; the USA was off and no key was set, so its dollar prices below are made up. Numbers of real data were read from the app (`http://127.0.0.1:5080/api/...`) on 2026-12-07 or 2026-12-08, as each says, and are rounded. How to upgrade to 0.12: [HANDOFF](../HANDOFF.md#upgrade-to-012).
+Written for **version 0.12**, which runs on this PC since 2026-12-10: it changes how the screens look and how things are found, and adds six **Dashboards** ([section 4.13](#413-dashboards-new-in-012)). The screens below are those of 0.12; where 0.11 was different, the text says so. **Version 0.13** (disappeared goods, how ideas did, messages on the phone, books, help me sell, when prices move, a server mode) is built in the working folder and **not running yet** (2026-12-11): its screens are in [section 4.15](#415-version-013-the-new-screens-not-running-yet) and use cases 5.16 to 5.22. **Version 0.11** (the USA market, [section 4.12](#412-the-usa-version-011)) ran on this PC from 2026-12-08 until the PC restarted on 2026-12-09; the USA was off and no key was set, so its dollar prices below are made up. Numbers of real data were read from the app (`http://127.0.0.1:5080/api/...`) on 2026-12-07 or 2026-12-08, as each says, and are rounded. How to upgrade to 0.13: [HANDOFF](../HANDOFF.md#upgrade-to-013).
 
 The guides: **1. Product** (this one) · [2. Business](2-business.md) · [3. System design](3-system-design.md) · [4. Technical flow](4-technical-flow.md).
 
-Contents: [What it is](#1-what-it-is-and-who-it-is-for) · [The problem](#2-the-problem-it-solves) · [Map of the screens](#3-map-of-the-screens) · [Every screen](#4-every-screen) · [The USA](#412-the-usa-version-011) · [Dashboards](#413-dashboards-new-in-012) · [The look](#414-the-look-design-system-of-012) · [Use cases](#5-everyday-use-cases) · [What it never does](#6-what-the-app-will-never-do) · [Glossary](#7-glossary)
+Contents: [What it is](#1-what-it-is-and-who-it-is-for) · [The problem](#2-the-problem-it-solves) · [Map of the screens](#3-map-of-the-screens) · [Every screen](#4-every-screen) · [The USA](#412-the-usa-version-011) · [Dashboards](#413-dashboards-new-in-012) · [The look](#414-the-look-design-system-of-012) · [0.13](#415-version-013-the-new-screens-not-running-yet) · [Use cases](#5-everyday-use-cases) · [What it never does](#6-what-the-app-will-never-do) · [Glossary](#7-glossary)
 
 ---
 
@@ -29,7 +29,7 @@ It runs only on the owner's PC, at `http://127.0.0.1:5080`. There is no login, n
 | Sources set up | 275 (240 on, 35 off) |
 | Second-hand ads | about 890 (about 650 active, all from gancxadebebi.ge; about 240 older ss.ge ads read before ss.ge stopped the app) |
 | Price history of shops since | 4 December 2026 |
-| Prices seen in the last 2 days | 98% |
+| Prices seen in the last 2 days (the measure until 0.12; from 0.13 the share is of 7 days) | 98% |
 | Products sold by 2 or more shops | about 2,600 (about 1%) |
 
 Two markets live side by side and are never mixed:
@@ -44,6 +44,8 @@ Two markets live side by side and are never mixed:
 **Version 0.11 adds a third side, the USA** (it ran from 2026-12-08, with the USA off and no key): offers of eBay and Best Buy, read only through their official APIs with the owner's own keys, never mixed into the Georgian lists, and each shown as a **landed price in lari in Tbilisi**. US prices are never kept as history: their licences allow only short copies.
 
 **Version 0.12** (built, not running yet) takes nothing away. The owner asked: "change ui/ux to be easier and intuitive" and "i want to have some kind of dashboards where i can visually see price changes for products and maybe other dashboards". So it brings a menu of his daily places, a Home that starts with "what should I look at today", shorter screens, and six dashboards: product prices, biggest changes, prices by kind, my money, data health, and USA vs Georgia. Every old address still opens, at its new place.
+
+**Version 0.13** (built, not running yet) adds what the owner chose for buying now and selling later: signs that goods go fast or slow from shops (always "disappeared", never "sold"), how past ideas turned out after 7, 30 and 90 days, messages on his phone through a Telegram bot of his own, his books with receipts and notes near official limits, help to price and word an ad for a thing he holds, when prices of a kind usually move from our own history, and a server mode for later that is off unless set. No new market and no new site.
 
 Who pays for it, what it is worth and where it could go: [2. Business](2-business.md). How it is built: [3. System design](3-system-design.md).
 
@@ -62,6 +64,12 @@ Who pays for it, what it is worth and where it could go: [2. Business](2-busines
 | "Is this second-hand offer cheap?" | **Check a price**: a normal price from similar listings, the most to pay, and what to check before you pay. |
 | Many sites refuse programs. | The app stops at once and never gets around it. For those sites there is the Chrome extension or "Add a price yourself". |
 | "Is it cheaper to bring it from the USA? Above 300 lari there are taxes and fees." (0.11) | Every US price also as **landed in Tbilisi**, part by part, with the official 300 ₾ rule, the forwarder by weight and the National Bank rate; set against the cheapest Georgian shop. |
+| "Does this kind sell fast?" (0.13) | **Disappeared**: how many shop offers of a kind disappeared within 14 or 30 days, from clean cases only, with Goes fast or Goes slow. Never called a sale. |
+| "Did the ideas of this app make money?" (0.13) | **How ideas did**: every idea written down on its day and looked at after 7, 30 and 90 days, with how many cases. |
+| "Tell me on my phone." (0.13) | **Messages on your phone**: Telegram, with your own bot, only what you switch on. |
+| "What did I earn this year, and am I near a tax limit?" (0.13) | **Books**: months and years of your own numbers, receipts, a CSV, and notes from official limits with their source and day. "We are not tax advisers." |
+| "What should I ask for this, and what do I write?" (0.13) | **Help me sell**: an asking range with its reasons, the ad text in English and Georgian, and where to post. |
+| "When do these get cheaper?" (0.13) | **When to buy, From our prices**: shop offers per week around holidays, and how a kind moved, from our own history; "Not enough history yet" until there is. |
 | "I want to see price changes, not read tables." (0.12) | **Dashboards**: the price of one product over time across shops, the biggest drops and rises of the market, a weekly index per kind, my money, data health, USA vs Georgia. Each chart has its table, and every price its age. |
 
 ---
@@ -108,15 +116,16 @@ flowchart LR
     D4[My money]
     D5[Data health]
     D6[USA vs Georgia]
+    D7["Disappeared (0.13)"]
   end
-  D --> D1 & D2 & D3 & D4 & D5 & D6
+  D --> D1 & D2 & D3 & D4 & D5 & D6 & D7
 
   subgraph Resell[Buy to resell]
     B[Spend my budget]
     I[Ideas]
     MP[My purchases<br/>plans, hold or sell]
     N[Niches]
-    MORE["More: From the USA (USA on),<br/>When to buy, Costs, Money brief"]
+    MORE["More: Books, How ideas did (0.13),<br/>When to buy, From the USA (USA on),<br/>Costs, Money brief"]
   end
   R --> B & I & MP & N & MORE
   P --> USB["More: Look in the USA,<br/>Cost of a US price (0.11)"]
@@ -131,6 +140,7 @@ flowchart LR
   ST --> SI[Sites]
   SI --> NS["Not sorted: Categories,<br/>Title and site disagree,<br/>Same product?,<br/>Same in the USA? (0.11)"]
   SI --> AS[Add a shop]
+  ST --> PH["Messages on your phone (0.13)"]
   ST --> SP[Save a page]
   ST --> DA["Data: Data today,<br/>backups, download"]
   ST --> MK2["Markets (0.11):<br/>Georgia, USA"]
@@ -371,8 +381,8 @@ Until an update is read, every screen shows the price from the database with its
 
 **Data health** (new in 0.10) answers "can I trust the data today?" in three places:
 
-- **Data today**: one line on Settings, Data (and an optional Home block). On 2026-12-07: *about 249,000 shop prices from 217 sites and 890 second-hand ads; 98% seen in the last 2 days; history since 4 Dec, "usual price" from 18 Dec; about 2,600 products in 2 or more shops (1%); 53 sites need you, 25 have errors; no checked restore yet.* In 0.12 "need you" is split in two links, "33 need a fix · 26 to decide" (the mix of 8 Dec), which open Dashboards, Data health with that filter.
-- **Dashboards, Data health** (0.12; in 0.10 and 0.11 it was Settings, Sites, view "Data health", and that address leads there now): the share seen per day and a map of sites by days ([4.13](#413-dashboards-new-in-012)), and under them the table per site of 0.10: goods we hold, what the site says it has, seen in 2 days, days for a full round, last success and failures, stock unknown, kind not recognised, new and gone since yesterday, and **one action** each ("Read its rules", "Yes, read it", "Leave it out", "Switch on", "Nothing to do"), 25 sites a page. Filters: needs a fix, to decide, errors, stopped, slow (and "needs you" for old links, which is both needs a fix and to decide).
+- **Data today**: one line on Settings, Data (and an optional Home block). On 2026-12-07: *about 249,000 shop prices from 217 sites and 890 second-hand ads; 98% seen in the last 2 days (from 0.13 the line counts 7 days); history since 4 Dec, "usual price" from 18 Dec; about 2,600 products in 2 or more shops (1%); 53 sites need you, 25 have errors; no checked restore yet.* In 0.12 "need you" is split in two links, "33 need a fix · 26 to decide" (the mix of 8 Dec), which open Dashboards, Data health with that filter.
+- **Dashboards, Data health** (0.12; in 0.10 and 0.11 it was Settings, Sites, view "Data health", and that address leads there now): the share seen per day and a map of sites by days ([4.13](#413-dashboards-new-in-012)), and under them the table per site of 0.10: goods we hold, what the site says it has, seen in 7 days (2 days until 0.12), days for a full round, last success and failures, stock unknown, kind not recognised, new and gone since yesterday, and **one action** each ("Read its rules", "Yes, read it", "Leave it out", "Switch on", "Nothing to do"), 25 sites a page. Filters: needs a fix, to decide, errors, stopped, slow (and "needs you" for old links, which is both needs a fix and to decide).
 - **Settings, Data, Backups**: a copy of the database every night (last 14 and the first of each month), a **checked restore** every Sunday at 05:00 or on a button, and an optional **second copy** on another drive you pick.
 
 **Same product?** (Settings, Sites, Not sorted, third tab). New phones, tablets, smart watches and consoles from different shops that may be one product, 30 pairs a page, with both titles, shops, prices and sizes. **Same** joins them for good, **Not the same** never asks again, **Skip** asks again in 7 days. Nothing is joined by a guess. On 2026-12-07 it offered about 2,430 pairs; how many of them are really one product was not counted yet.
@@ -555,7 +565,7 @@ Rules that every view keeps:
 | **Biggest changes** | `/dashboards/changes` | Period 1, 7 (first), 30 or 90 days; a kind (only kinds with a change, with their count); All, Drops or Rises; by % or by ₾; two switches, "Also changes to check first (n)" and "Also shop offers starting or ending (n)", both off | Tiles **Changes**, **Drops**, **Rises**, **Middle change**; bars of the 10 largest drops (left, ▼) and 10 largest rises (right, ▲) on one zero line, each a link to the product; a table of 20 a page: product, shop, was, now, change in ₾ and %, between which days, and the tags "Shop offer", "Offer ended: back to the shop's old price", "Check it first" |
 | **Prices by kind** | `/dashboards/kinds` | Up to 3 kinds from a list with search (phones, laptops, tires, TVs first; kinds with too few prices at the end); 12, 26 or 52 weeks | Tiles **Index now**, **Change last week**, **Products compared last week**; one line per kind on one index axis (100 in its first week); the number of products compared under it; and a table of all kinds for the last full week, sorted by change, where each row can add its kind to the chart. Until the first change of the index (21 Dec 2026): "Too early to say: from 21 Dec." and **Changes by kind** in its place |
 | **My money** | `/dashboards/money` | Period 30 days, 90 days or All (first) | Tiles **Tied up in goods**, **Result of sales**, **Waiting, if it sells at your price** ("Your number, not a forecast."), **Sold**; a bar of your budget choice split into tied up and the rest ("A choice, not cash in hand"), plans as a line apart; the result of sales as a step line from the first sale; your holdings, each with the days left to your sell-by day as a bar and tags ("Past your day", "Shops now below your break-even", falling or rising, or "Too early to say, judge on <day>"). Empty: "Nothing bought yet" with links to Spend my budget and My purchases |
-| **Data health** | `/dashboards/data` | Market Georgia (first) or USA; 14 (first), 30 or 90 days; which sites: all, needs a fix, to decide, errors, stopped, slow (each with its count) | Tiles **Seen in 2 days** ("Most sites are read every 3 to 6 days, so under half seen in 2 days is normal."), **Sites that need a fix**, **New sites to decide**, **History**; a line of the share of goods seen in 2 days, per day; a map of sites by days (darker blue = more seen in light mode, lighter in dark mode, a mark where a run failed, an empty dashed cell where no row exists), the worst sites first, 25 a page, each with its one action; then the table per site of 0.10 (4.8). For the USA: four counts of the newest day and the table of each source |
+| **Data health** | `/dashboards/data` | Market Georgia (first) or USA; 14 (first), 30 or 90 days; which sites: all, needs a fix, to decide, errors, stopped, slow (each with its count) | Tiles **Seen in 7 days** (0.13; 2 days in 0.12) ("Sites are planned to be read within 6 days. A site that fails still counts here for up to 7 days: see Sites that need a fix."), **Sites that need a fix**, **New sites to decide**, **History**; a line of the share of goods seen in 7 days, per day; a map of sites by days (darker blue = more seen in light mode, lighter in dark mode, a mark where a run failed, an empty dashed cell where no row exists), the worst sites first, 25 a page, each with its one action; then the table per site of 0.10 (4.8). For the USA: four counts of the newest day and the table of each source |
 | **USA vs Georgia** | `/dashboards/usa` | A kind; To resell (first) or For your own use | Tiles **Paired products**, **Cheaper landed from the USA**, **Cheaper in a Georgian shop**; one row per Georgian product with a paired eBay offer, in eBay's own order: two dots on a lari scale from 0 (landed price in Tbilisi, cheapest current Georgian shop), both written with their ages, a thin bar of the landed parts in 4 groups (US price, transport, taxes, fees) and **Every part** with its source and "estimate". With the USA off or no key: "The USA is off" or "No key yet", what it needs, and **Cost of a US price** in place |
 
 **Where the numbers come from.** No dashboard asks a site or a US API. Each reads the app's own database:
@@ -616,6 +626,103 @@ flowchart LR
 - **Big enough to tap**: on a phone, chips and main actions are at least 44 px tall, links at least 24 px. Dates in forms are also written out ("8 Dec 2026").
 - **Keyboard and calm**: every control can be reached with Tab, the focus ring shows, and with "reduce motion" set in Windows nothing moves.
 - **Plain words**: sentence case, short words, "Too early to say" with its day, "Asking prices, not sales".
+
+### 4.15 Version 0.13: the new screens (not running yet)
+
+Built in the working folder on 2026-12-10 and 11, **not running yet**: the screens below were seen with made-up data (the mock) and some on copies of the real data. What and why: [PLAN_0.13.md](../PLAN_0.13.md). How to upgrade: [HANDOFF](../HANDOFF.md#upgrade-to-013). Every new view keeps the rules of 4.13 (a lead line, one row of choices, tiles, one chart with its table, the age of every price) and says how many cases each number rests on.
+
+```mermaid
+flowchart LR
+    D[Dashboards] --> DM["More: Disappeared,<br/>Data health, USA vs Georgia"]
+    R[Resell] --> RM["More: Books, How ideas did,<br/>When to buy, From the USA,<br/>Costs, Money brief"]
+    MP[My purchases] --> HS["Help me sell<br/>(each purchase not all sold)"]
+    MP --> RC[Add receipt]
+    P[Product page] --> HF["How fast it disappears<br/>(folded)"]
+    P --> WM["When does it move?"]
+    ST[Settings] --> PH["Messages on your phone<br/>(Telegram)"]
+    SV["Server mode only"] --> SI[Sign-in page]
+```
+
+**Tabs.** Dashboards has seven views now, so its tab bar shows four (Product prices, Biggest changes, Prices by kind, My money) and **More** (Disappeared, Data health, USA vs Georgia). Data health is still one click away from the Home tile and the data line under the menu. Buy to resell shows Spend my budget, Ideas, My purchases, Niches, and under More: Books, How ideas did, When to buy, From the USA (while the USA is on), Costs, Money brief. When the open page is under More, the button says so ("More: Books").
+
+#### Disappeared
+
+`/dashboards/gone`. "An offer that disappeared may be out of stock or moved: we cannot tell which. We count only cases we can trust. Asking prices, not sales."
+
+- **Choices**: a kind (only kinds with a case), the window **14 days** or **30 days**, all shops or one.
+- **Tiles**: Cases we can count; Disappeared within 14 (or 30) days, as a share and "x of n"; Days until it disappeared, the middle case; Left out, with why.
+- **Chart**: one bar per kind, the share that disappeared within the window, labelled "x of n", at most 20 kinds; a bar opens its kind alone. Kinds with too few cases are named under it.
+- **Table**: per kind the cases, within 14 and 30 days, the middle number of days, how many came back, the verdict and the first and last day of its cases.
+- **Verdicts**: **Goes fast** (at least half disappeared within 14 days), **Goes slow** (at most 1 in 10 within 30 days), **In between**, "Not enough cases: 7 of the 20 needed" (a kind needs 20 goods from 3 shops), or "Too early to say: from <day>".
+- **Why some are left out**, counted: was already on sale when we began; read too rarely to say when; site had trouble; aggregator (pricechek, ekalata) says only that a shop is no longer listed; list changes a lot; came back; waiting to see if it comes back; site or list cannot show what is gone; the shop still offered it under another card.
+- A line for **second-hand**: how many of its sites are stopped and how many ads were seen to go (none yet).
+
+On a **product page**, the folded block **How fast it disappears** says, for example, "Disappeared from 3 of 5 shops within 14 days (5 cases, 12 to 28 Dec)", or "Too early to say", and lists each case with its shop and days. Ideas, budget lines and niches carry a tag **Goes fast** or **Goes slow** only when their kind has that verdict, with its numbers in the tooltip.
+
+**When it can say something.** A case counts only when we saw the good appear (after the first whole round of its list), noticed it gone within 3 days, and it did not come back within 14 days. So the first verdicts come about **9 January 2027**, later for slowly read sites. In December almost every kind says "Too early to say".
+
+#### How ideas did
+
+`/resell/ideas-results`. "Each idea is written down on the day it is shown and looked at again later. Asking prices, not sales: 'held up' means the price gap was still there, not that anyone earned it."
+
+- **Choices**: After **7**, **30** or **90** days; a kind of idea: Chances, Budget lines, Niche ideas, Good prices, From the USA, Hold or sell.
+- **Tiles**: Ideas judged ("of 210 written down since 12 Dec"); Held up; Middle change of the price it was compared to; Real purchases with a result.
+- **Chart**: one bar per kind of idea, split into held up, shrank, gone and unknown, with counts. A kind with fewer than 10 judged cases with a price has no bar: "Not enough cases: 4 of the 10 needed".
+- **Every idea** (folded, 20 a page): the day, the thing, its price then with its age, what it was compared to (cheapest other shop, cheapest Georgian shop, usual price or break-even), and each look after 7, 30 and 90 days with its day.
+- **Real purchases**: "What you really made, from your own sales", per reason to buy from 5 sold purchases.
+
+What "held up" means per kind: a chance, budget line or US idea held up when the gap to the compared price is still at least half of what it was; a good price when no like shop asked more than 3% less later; a niche when it is still shown with the same sign; hold-or-sell advice when shop prices stayed within 3% the way it said. The first 7-day looks come a week after the first marks; 90-day looks from March 2027.
+
+#### Messages on your phone (Telegram)
+
+Settings, **Messages on your phone (Telegram)** (`/settings#phone`). "Price drops, good prices and sites that stopped, sent by a Telegram bot of your own. Nothing is sent until you choose what." Four steps; each shows "Done" when done:
+
+1. **Make your bot**: in Telegram, @BotFather, `/newbot`, a name and a username that ends in "bot"; copy the token. "We never make an account for you."
+2. **Paste the token**, **Check and save**: "Token works: @your_bot", or "This does not look like a bot token", "Telegram refused this token", "Telegram could not be reached. Nothing was saved." The token is never shown again. "Saved in the secrets file on this PC. That file is in your OneDrive folder, so it goes to the cloud too."
+3. **Link my chat**: a link to open in Telegram and press Start; "Waiting… (4:32 left)"; "Linked. We keep only the chat number, not your name."
+4. **What to send** (all off at first): **Price drops of My list and saved searches** (with a line how many saved searches can send them: shop searches and kind lists without a condition or a detail chosen); **Good prices and new chances**; **Sites that stopped** (one message a day at 09:00, without a sound); **The money brief** (a short line that it is ready); **Hold or sell** (when shops fall below what you need). **Most messages a day**: 10, 20 or 50; "Not sent today because of the limit: 7. They are in the app." Then **Send a test message** and **Remove Telegram**.
+
+"Messages hold only what you choose: never seller data, your buying prices, break-even, profit, receipts or keys. Links go to the shop, because the app itself opens only on your PC." A message reads, for example: "TV Samsung 55" QE55Q60: 1,299 ₾ at Zoommer (was 1,449 ₾), seen 2 h ago." plus the shop's link. Only alerts made after you first switch something on are sent. On a copy of the app every button is off: "Only in the real app on port 5080." The Alerts page links to this card.
+
+#### Books
+
+`/resell/books`; a year at `/resell/books/2026`. "Your own numbers, as you typed them."
+
+- **Choices**: the year; **Months** or **Whole year**.
+- **Tiles**: Money in from sales; Money out (bought and costs); **Result on what sold** (after costs and fees); Pieces held now (or at year end).
+- **Chart**: the result per month as bars from zero; a month below zero is labelled with its minus. Months with nothing are empty.
+- **Months**: bought, item costs, other costs, sold, fees, cost of what sold, result, pieces bought and sold, middle days held. "Item costs count in the month you bought the thing."
+- **Add a cost**: day, kind (Transport, Fees and commissions, Ads, Packaging, Phone and internet, Other), amount in ₾, an optional note of 80 characters without phone numbers.
+- **Receipts**: on each purchase (My purchases) and each cost, **Add receipt** (PDF, JPG or PNG, up to 10 MB), Open, Remove. "Your own papers; we never read inside them." Deleting a purchase or cost with receipts asks first.
+- **Year summary and CSV**: totals, the months, sales by kind and by where sold, held at year end, "12 receipts, 3 purchases of 9 without one", how long to keep the papers, and **Download CSV**.
+- **Your status**: I don't know (first), Not registered, Individual entrepreneur, Micro business, Small business, VAT payer. "It changes only which notes show."
+- **Limit notes**, from 70% of a limit and stronger from 90%: VAT (100,000 ₾ of sales in any 12 months in a row, Tax Code Art. 165; for any status but VAT payer), micro business (30,000 ₾ a year) and small business (500,000 ₾ a year), each only when it is your status; and, folded, "Is this a business?" and the filing days. Each names its article and source and "read on 10 Dec 2026", says "Your sales as you typed them, not income as the law counts it." and ends with **"We are not tax advisers. Ask the Revenue Service (rs.ge) or an accountant."**
+
+On **Cost of a US price** and a US idea, **Add as a purchase** fills a planned purchase with the landed parts as cost lines.
+
+#### Help me sell
+
+On each purchase that is not all sold: **Help me sell** (`/resell/purchases/<id>/sell`). Three parts:
+
+1. **Asking price**: a range, for example "1,148 to 1,299 ₾", and "Start at 1,299 ₾; people often offer about 5% less." Its reasons, each with its age and cases: the cheapest new price in a shop (used only when seen in the last 7 days), the used middle of the same model (the one My purchases shows), what you need to break even, your hoped price. When shops ask less than your break-even there is no range, only a warning. "This is a suggestion, not a forecast. Asking prices, not sales."
+2. **Ad text**: choose Condition, Box, Warranty, Included (chips by kind), City, whether the price can be talked over, **Also in Georgian**, and your note (up to 200 characters; phone numbers are taken out). The text in English (and Georgian) is ready, each with **Copy**. "Check the Georgian text before you post it." Your choices are kept for the next visit.
+3. **Where to post**: the Georgian second-hand sites for its category, with how many ads we saw there and when, sites we can read first. "Ads we saw, not buyers." The app never posts and never logs in to a site.
+
+#### When to buy, From our prices
+
+Resell, More, **When to buy** now opens on **From our prices**; **Official prices (Geostat)** is the second choice, as in 0.11 (`/resell/when?view=official`). "From our own prices. Official prices are in the other view."
+
+- **Choice**: a kind (the tree of kinds), or a product from its page ("When does it move?").
+- **Tiles**: Weeks compared ("1 of the 8 needed"); Shop offers that started in the last 4 weeks; Holiday periods seen ("0 of the 3 needed"); Months of our history.
+- **Chart**: shop offers started per week, with holiday periods marked and named ("1 to 19 Jan: New Year, Christmas, Epiphany"); a week with few sites read is a labelled gap, not a low week.
+- **Statements**, each "Not enough history yet: from <day>" until its rule is met: **Lately** ("Down in 5 of the last 8 weeks compared"), from about 8 Feb 2027; **Around holidays** ("Offers started more often in the week before 3 of 3 holiday periods"), from about April 2027; **Month to month**, from about 1 Mar 2027.
+- On a product: how often it was on offer in 30 days, at how many shops, and when the last offer ended.
+
+It never guesses makers' sales seasons or new models, and never mixes in Geostat. "What we saw, not what will happen."
+
+#### Server mode: sign in
+
+Only on a server you rent yourself, later, and only if you switch server mode on ([server.md](server.md)): a sign-in page (user name, password, **Sign in**), "Signed in as giorgi" at the foot of the sidebar, and **Sign out** at the end of Settings. On this PC nothing of it shows.
 
 ---
 
@@ -752,6 +859,50 @@ In 0.11 this was not possible: no screen listed changes across the market.
 2. Tied up, result of sales, what waits if it sells at your price, and what you sold. The bar shows how much of your budget choice is tied up.
 3. Each holding with its days left. Open **My purchases** to record a sale.
 
+### 5.16 "Which kinds of goods go fast from shops?" (0.13)
+
+1. **Dashboards**, **More**, **Disappeared**.
+2. Before about 9 January 2027 it says "Too early to say: from …" and counts why cases are left out, so you see it is working.
+3. Later: the bars per kind, "x of n" on each; choose a kind for its products. **Goes fast** means at least half of the shop offers we saw appear disappeared within 14 days, not that they sold.
+
+### 5.17 "Get a message on my phone when a tracked TV gets cheaper" (0.13)
+
+1. In Telegram: @BotFather, `/newbot`, copy the token ([HANDOFF](../HANDOFF.md#make-the-telegram-bot-and-add-the-token)).
+2. **Settings**, **Messages on your phone**, paste the token, **Check and save**.
+3. **Link my chat**, open the link, press **Start** in Telegram.
+4. Switch on **Price drops of My list and saved searches**, then **Send a test message**.
+5. The TV must be on My list with a "Tell me when" (5.2). Its next drop comes to the phone with its shop, price, age and link.
+
+### 5.18 "What should I ask for the phone I hold, and what do I write?" (0.13)
+
+1. **Resell**, **My purchases**, **Help me sell** on the phone.
+2. Choose **Condition** (for example "Used, like new"): the range changes to the used middle and your break-even.
+3. Choose box, warranty, what is included, city; switch **Also in Georgian** if you want.
+4. **Copy** the text and post it yourself on the site the list puts first.
+
+### 5.19 "When do laptop prices usually drop?" (0.13)
+
+1. **Resell**, **More**, **When to buy** (it opens on **From our prices**).
+2. Kind **Laptops**. Today: "Not enough history yet: from …" for each statement, and the weeks of offer starts so far.
+3. For the official view: **Official prices (Geostat)**.
+
+### 5.20 "Which kinds of idea held up?" (0.13)
+
+1. **Resell**, **More**, **How ideas did**.
+2. Choose **After** 7, 30 or 90 days. Each kind shows how many were judged and how many held up, or "Not enough cases: 4 of the 10 needed".
+3. **Real purchases** shows what you really made, once you record sales.
+
+### 5.21 "What did I earn this year, and am I near a limit?" (0.13)
+
+1. **Resell**, **More**, **Books**.
+2. Read the tiles and the months. Set **Your status** once.
+3. A note above the tiles shows only near a limit, with its article and day. **Year summary and CSV** for your accountant.
+
+### 5.22 "Add a receipt to a purchase" (0.13)
+
+1. **Resell**, **My purchases**, **Add receipt** on the purchase.
+2. Choose the PDF, JPG or PNG. It is kept on this PC outside OneDrive and copied by the next daily backup.
+
 ---
 
 ## 6. What the app will never do
@@ -783,6 +934,13 @@ These are rules of the product, and the screens use the words above to keep them
 | **reads the end of a sale as a market rise** (0.12) | Shop offers starting or ending are counted apart and hidden at first in Biggest changes and on the Home tile. |
 | **ranks US offers by how much cheaper they are** (0.11, 0.12) | USA vs Georgia keeps eBay's own order until eBay answers whether ranking is allowed. |
 | **lets colour alone carry meaning** (0.12) | Down and up are blue and orange with ▼, ▲, a sign and words; every chart has its table. |
+| **says a thing sold** (0.13) | We see asking prices. A shop offer that is no longer there "disappeared"; it may be out of stock or moved. Only clean cases count, and each number names its cases. |
+| **posts an ad, or logs in to a site for you** (0.13) | Help me sell gives the text and the sites; you post it yourself. |
+| **tells you what tax you owe** (0.13) | Books show only official limits read on matsne.gov.ge, with their article and day. "We are not tax advisers." |
+| **sends your money or private data to the phone** (0.13) | Messages hold prices, shops, ages and shop links only; never seller data, your buying prices, break-even, profit, receipts or keys. Nothing goes out until you choose what. |
+| **makes a bot or an account for you** (0.13) | You make your bot with @BotFather; the app only uses its token. |
+| **reads inside a receipt** (0.13) | It keeps the file as it is, shows it only on its own row, and sends it nowhere. |
+| **forecasts a season** (0.13) | When to buy says what our own prices showed, with "Not enough history yet" until there is enough; it never guesses makers' sales or new models. |
 
 How these rules are enforced in the code: [3. System design](3-system-design.md) and [4. Technical flow](4-technical-flow.md).
 
@@ -867,11 +1025,22 @@ How these rules are enforced in the code: [3. System design](3-system-design.md)
 | **Middle change** (0.12) | The median of the changes shown, in %. |
 | **Index of a kind** (0.12) | Asking prices of the same goods of a kind, week to week, 100 in the first week. Not Geostat's index. |
 | **Too few prices** (0.12) | A week of the index with fewer than 20 products or 3 shops compared: no value. |
-| **Seen in 2 days** (0.12) | The share of all goods of a market that the app saw in the last 2 days, weighted by goods. Under half is normal. |
+| **Seen in 7 days** (0.12 counted 2 days; 7 from 0.13) | The share of all goods of a market that the app saw in the last 7 days, weighted by goods. A planned round is 6 days or less, so nearly all goods of a site read as planned are in it. A full share does not prove that nothing failed: the goods of a site that stopped still count for up to 7 days; Sites that need a fix shows it at once. |
 | **Needs a fix / To decide** (0.12) | A site with trouble (stopped, pages changed, no prices…) / a new site that waits for you to read its rules or answer about robots.txt. Nothing is broken there. |
 | **Waiting** (0.12) | What is left over if every held piece with a hoped price sells at that price. Your number, not a forecast. |
 | **Budget choice** (0.12) | The money you gave Spend my budget. A choice, not cash in hand. |
+| **Disappeared** (0.13) | A shop offer that a whole round of its site no longer had. It may have sold, sold out or moved: we cannot tell which. |
+| **Clean case** (0.13) | A disappearance we can trust: we saw the good appear, noticed it gone within 3 days, the site had no trouble, it is not an aggregator or a rotating list, and it did not come back within 14 days. |
+| **Goes fast / Goes slow** (0.13) | Of at least 20 goods of a kind from 3 shops: half or more disappeared within 14 days / at most 1 in 10 within 30 days. |
+| **Held up / shrank / gone / unknown** (0.13) | How an idea looked after 7, 30 or 90 days: the price gap still at least half, smaller, none, or no price to compare. On asking prices, not money earned. |
+| **Mark** (0.13) | An idea written down on the day it was shown, with its price and what it was compared to. |
+| **Books** (0.13) | Your purchases, sales and costs by month and year, as you typed them. |
+| **Result on what sold** (0.13) | Money in from sales less fees, less what the sold pieces cost, less other costs. The same result as My purchases. |
+| **Limit note** (0.13) | A note in Books when your sales reach 70% of an official limit, with its article, source and the day it was read. |
+| **Help me sell** (0.13) | A suggested asking range, the ad text and the sites to post on, for a thing you hold. |
+| **Not enough history yet** (0.13) | When to buy, From our prices: the rule needs more weeks, months or holiday periods; it names the day. |
+| **Server mode** (0.13) | A way to run the app on a server you rent yourself later, with a login and HTTPS. Off unless set, never on this PC. |
 
 ---
 
-**Detailed documents.** Shops, verdicts and words: [PRODUCT_SHOPS.md](../PRODUCT_SHOPS.md). Second-hand rules: [PRODUCT.md](../PRODUCT.md). Budget, hold or sell, chances, brief: [PLAN_0.9.md](../PLAN_0.9.md). Niches and the whole market: [PLAN_0.8.md](../PLAN_0.8.md), [PLAN_MARKET.md](../PLAN_MARKET.md). Update now, data health, same product: [PLAN_0.10.md](../PLAN_0.10.md). The USA, landed cost, ideas from the USA: [PLAN_0.11.md](../PLAN_0.11.md). Easier screens and the dashboards: [PLAN_0.12.md](../PLAN_0.12.md); the look: [DESIGN.md](../../DESIGN.md). What is proven and what is not: [HANDOFF.md](../HANDOFF.md). Start in four minutes: [OVERVIEW.md](../OVERVIEW.md).
+**Detailed documents.** Shops, verdicts and words: [PRODUCT_SHOPS.md](../PRODUCT_SHOPS.md). Second-hand rules: [PRODUCT.md](../PRODUCT.md). Budget, hold or sell, chances, brief: [PLAN_0.9.md](../PLAN_0.9.md). Niches and the whole market: [PLAN_0.8.md](../PLAN_0.8.md), [PLAN_MARKET.md](../PLAN_MARKET.md). Update now, data health, same product: [PLAN_0.10.md](../PLAN_0.10.md). The USA, landed cost, ideas from the USA: [PLAN_0.11.md](../PLAN_0.11.md). Easier screens and the dashboards: [PLAN_0.12.md](../PLAN_0.12.md); the look: [DESIGN.md](../../DESIGN.md). Disappeared, how ideas did, phone messages, books, help me sell, timing and server mode: [PLAN_0.13.md](../PLAN_0.13.md), [SERVER.md](../SERVER.md). What is proven and what is not: [HANDOFF.md](../HANDOFF.md). Start in four minutes: [OVERVIEW.md](../OVERVIEW.md).

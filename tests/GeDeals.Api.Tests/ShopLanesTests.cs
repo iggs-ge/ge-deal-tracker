@@ -202,6 +202,7 @@ public sealed class ShopLanesTests : IAsyncDisposable
         Task<FlipsDto> IFlipService.ListAsync(CancellationToken ct) => throw new NotSupportedException();
         Task<FlipDto?> IFlipService.OneAsync(int id, CancellationToken ct) => throw new NotSupportedException();
         Task IAlertService.CheckHealthAsync(IReadOnlyList<int> runIds, CancellationToken ct) => Task.CompletedTask;
+        Task IAlertService.TellSitesAsync(IReadOnlyList<string> newProblemSites, CancellationToken ct) => Task.CompletedTask;
         Task<string?> IShopLookService.NextAsync(CancellationToken ct) => Task.FromResult(Look);
 
         Task IShopLookService.ReadAsync(string code, CancellationToken ct)

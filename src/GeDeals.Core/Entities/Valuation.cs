@@ -223,5 +223,10 @@ public class Flip
     public decimal? MarketPriceAtBuyGel { get; set; }
     public decimal? ExpectedResaleGel { get; set; }
     public decimal? ExpectedProfitGel { get; set; }
+    /// <summary>
+    /// The choices of "Help me sell" (docs/PLAN_0.13.md, section 9.3) as JSON, so the next visit starts where he left. Null: none yet. Kept as text here so the
+    /// sell helper can give it its own shape without another migration.
+    /// </summary>
+    public string? SellFacts { get; set; }
     public DateTimeOffset CreatedAt { get; set; }
 }

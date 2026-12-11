@@ -94,7 +94,10 @@ public sealed class ShopIngestor(AppDbContext db)
         var page = await PageAsync(known.ReadOn, null, [known.ExternalId], now, ct);
         var item = page.Items[known.ExternalId];
         if (item.GoneOn is not null)
+        {
             item.ListKey = null; // it is still sold, but no list has it, so no list can say that it is gone
+            page.Back.Add(item.Id);
+        }
         (item.Stock, item.SeenAt, item.SeenOn, item.GoneOn) = (stock, now, page.Today, null);
         if (stock != ShopStock.SoldOut)
         {
@@ -168,6 +171,7 @@ public sealed class ShopIngestor(AppDbContext db)
             Describe(product, [.. product.Items.OrderBy(i => i.Id)], page.Shops);
         await SaveStockAsync(page, ct);
         await db.SaveChangesAsync(ct);
+        await Disappearances.BackAsync(db, page.Back, page.Today, ct);
         if (transaction is not null)
             await transaction.CommitAsync(ct);
         return new ShopStored([.. page.Touched.Select(p => p.Id)], page.New, page.Changed, page.Skipped);
@@ -183,6 +187,8 @@ public sealed class ShopIngestor(AppDbContext db)
         public ShopFinder Shops => shops;
         public Dictionary<string, string>? Brands { get; set; }
         public Dictionary<string, ShopItem> Items { get; } = [];
+        /// <summary>Items that were gone and are seen again: their open case gets its return (docs/PLAN_0.13.md, section 5.5).</summary>
+        public HashSet<long> Back { get; } = [];
         public Dictionary<ShopItem, ShopPrice> Newest { get; } = [];
         /// <summary>Everything that a thing of this page can belong to, with all its items. So no thing needs a question of its own.</summary>
         public List<ShopProduct> Known { get; } = [];
@@ -444,6 +450,8 @@ public sealed class ShopIngestor(AppDbContext db)
         item.ShopCode = shop.Code;
         (item.Title, item.KindCode, item.Brand, item.MakerCode, item.Barcode, item.SizeAmount, item.SizeUnit) =
             (title, kind.Code, brand, makerCode, barcode, size?.Amount, size?.Unit);
+        if (item.GoneOn is not null)
+            page.Back.Add(item.Id);
         (item.Url, item.Place, item.SeenAt, item.SeenOn, item.GoneOn) = (draft.Url ?? item.Url, draft.Place, page.Now, page.Today, null);
         SetStock(page, item, draft.Stock, draft.StockCount, isNew);
         (item.Condition, item.PriceFrom, item.PublishedOn) = (draft.Condition, draft.PriceFrom, draft.PublishedOn ?? item.PublishedOn);

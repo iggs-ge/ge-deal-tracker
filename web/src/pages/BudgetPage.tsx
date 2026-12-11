@@ -10,6 +10,7 @@ import { ResellFrame, SecondHandLines, useReasonWords } from '../components/Rese
 import { ShopFacts, SiteTitle } from '../components/shops'
 import { useToast } from '../components/toast'
 import { SelectField, Switch } from '../components/forms'
+import { SpeedTag } from '../components/Gone'
 import { ActionError, Button, Card, EmptyState, linkClass, Loaded, Notice } from '../components/ui'
 import { useI18n } from '../i18n'
 import { Idea } from './ImportIdeasPage'
@@ -259,6 +260,7 @@ function Line({ line, onLeaveOut }: { line: BudgetLineDto; onLeaveOut: () => voi
               {idea.line.name}
             </Link>
           </h3>
+          <SpeedTag speed={idea.speed} />
           <SiteTitle of={idea.line} />
           <p className="text-sm text-muted">{t('budget.at', { price: f.price(price.price), shop: price.shopName })}</p>
           <ShopFacts price={price} />

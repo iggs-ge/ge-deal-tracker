@@ -1,0 +1,79 @@
+# GE Deal Tracker on a server of your own (docs/guide/server.md). Only Caddy publishes ports (80 and 443); the app and the database are reachable only
+# inside this network. Nothing here is started by the project: you run it yourself on your server.
+#
+#   DOMAIN=deals.example.ge docker compose -f deploy/compose.yaml up -d --build
+#   docker compose -f deploy/compose.yaml run --rm -it app --set-owner <user>
+
+name: ge-deals
+
+services:
+  app:
+    build:
+      context: ..
+      dockerfile: deploy/Dockerfile
+    restart: unless-stopped
+    depends_on:
+      - db
+    environment:
+      App__Mode: Server
+      App__Urls: http://0.0.0.0:8080
+      App__PublicHost: ${DOMAIN:?Set DOMAIN to your host name, such as deals.example.ge}
+      # Caddy's address in the network below: only it may say "this came over https".
+      App__TrustedProxy: 172.30.0.0/24
+      Paths__Data: /data
+      Paths__PgBin: /usr/lib/postgresql/17/bin
+      # One reader at a time: switch it on here only after reading is stopped at home (docs/guide/server.md, step 9).
+      Worker__Enabled: "false"
+      ASPNETCORE_ENVIRONMENT: Production
+    volumes:
+      - app-data:/data
+    networks:
+      - inside
+
+  db:
+    image: postgres:17
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: ge_deals
+      POSTGRES_DB: ge_deals
+      POSTGRES_PASSWORD_FILE: /run/secrets/db_password
+    secrets:
+      - db_password
+    volumes:
+      - db-data:/var/lib/postgresql/data
+    networks:
+      - inside
+
+  caddy:
+    image: caddy:2
+    restart: unless-stopped
+    depends_on:
+      - app
+    environment:
+      DOMAIN: ${DOMAIN:?Set DOMAIN to your host name, such as deals.example.ge}
+    ports:
+      - "80:80"
+      - "443:443"
+    volumes:
+      - ./Caddyfile:/etc/caddy/Caddyfile:ro
+      - caddy-data:/data
+      - caddy-config:/config
+    networks:
+      - inside
+
+secrets:
+  # One line, the password of the database; the same one is in the app's secrets.json (ConnectionStrings:Default). chmod 600.
+  db_password:
+    file: ./db_password.txt
+
+volumes:
+  app-data:
+  db-data:
+  caddy-data:
+  caddy-config:
+
+networks:
+  inside:
+    ipam:
+      config:
+        - subnet: 172.30.0.0/24

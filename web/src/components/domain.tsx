@@ -590,14 +590,27 @@ export function Pager({ page, pageSize, total, onPage }: { page: number; pageSiz
 
 /** A compact table on a surface; scrolls sideways on narrow screens instead of breaking the page. */
 /** "stack": below the sm breakpoint each row is a card of "label: value" lines, so that a wide table needs no sideways scroll on a phone. */
-export function Table({ caption, head, rows, stack = false }: { caption: string; head: string[]; rows: { key: string; cells: ReactNode[] }[]; stack?: boolean }) {
+/** "cue": a shadow at each edge where more columns are, for a table on a surface (DESIGN.md: never a cut without a cue). */
+export function Table({
+  caption,
+  head,
+  rows,
+  stack = false,
+  cue = false,
+}: {
+  caption: string
+  head: string[]
+  rows: { key: string; cells: ReactNode[] }[]
+  stack?: boolean
+  cue?: boolean
+}) {
   const cellClass = stack
     ? 'px-4 py-2.5 align-top whitespace-nowrap tabular-nums sm:px-5 max-sm:flex max-sm:gap-3 max-sm:py-1 max-sm:whitespace-normal max-sm:before:w-28 max-sm:before:shrink-0 max-sm:before:text-muted max-sm:before:content-[attr(data-label)]'
     : 'px-4 py-2.5 align-top whitespace-nowrap tabular-nums sm:px-5'
   return (
     // Focusable, so that the keyboard can scroll it too. Relative: text only for screen readers (sr-only) is placed in it, else it widens the whole page.
     // eslint-disable-next-line jsx-a11y/no-noninteractive-tabindex
-    <div role="region" aria-label={caption} tabIndex={0} className="relative overflow-x-auto">
+    <div role="region" aria-label={caption} tabIndex={0} className={cue ? 'scroll-cue relative overflow-x-auto' : 'relative overflow-x-auto'}>
       <table className={stack ? 'w-full text-left text-sm max-sm:block' : 'w-full text-left text-sm'}>
         <caption className="sr-only">{caption}</caption>
         <thead className={stack ? 'max-sm:hidden' : undefined}>

@@ -11,7 +11,7 @@ using Microsoft.EntityFrameworkCore;
 namespace GeDeals.Api.Endpoints;
 
 /// <summary>
-/// Dashboards, Data health (docs/PLAN_0.12.md, section 11): the share of goods seen in 2 days per day, and each site day by day with its one action.
+/// Dashboards, Data health (docs/PLAN_0.12.md, section 11): the share of goods seen in 7 days per day, and each site day by day with its one action.
 /// Reads the rows of <c>source_days</c> and the state of the sites with the rule of the page Sites (<see cref="SourceEndpoints.TroublesAsync"/>), never
 /// <see cref="SourceEndpoints.ToDtosAsync"/>, which counts all goods.
 /// </summary>
@@ -60,7 +60,7 @@ internal static class HealthDashboard
         var sites = sources.ConvertAll(s => new Site(
             s, troubles.TryGetValue(s.Code, out var t) ? t.Trouble : null, troubles.TryGetValue(s.Code, out var m) && m.Moved,
             health.TryGetValue(s.Code, out var h) && h.Health == SourceHealth.Error, rounds?.GetValueOrDefault(s.Code)?.Days > SlowDays,
-            [.. cells[s.Code].OrderBy(r => r.Day).Select(r => new HealthCellDto(r.Day, r.Goods, SourceEndpoints.Pct(r.Seen2d, r.Goods), r.FailedRuns))]));
+            [.. cells[s.Code].OrderBy(r => r.Day).Select(r => new HealthCellDto(r.Day, r.Goods, r.Seen7d is { } seen ? SourceEndpoints.Pct(seen, r.Goods) : null, r.FailedRuns))]));
         bool Fits(Site s, string filter) => filter switch
         {
             "needsFix" => s.NeedsFix,
@@ -88,8 +88,10 @@ internal static class HealthDashboard
         List<HealthDayDto> dayRows = [.. Enumerable.Range(0, period).Select(i =>
         {
             var (day, of) = (from.AddDays(i), byDay[from.AddDays(i)].ToList());
-            var (goods, seen) = (of.Sum(r => r.Goods), of.Sum(r => r.Seen2d));
-            return new HealthDayDto(day, of.Count, goods, seen, SourceEndpoints.Pct(seen, goods), of.Sum(r => r.FailedRuns), of.Sum(r => r.Pages), of.Count > 0 ? of.Max(r => r.At) : null);
+            // A row with goods that cannot tell its 7 days leaves the day without a share: it would rest on fewer goods than the day shows.
+            var told = of.Any(r => r.Seen7d is not null) && of.All(r => r.Seen7d is not null || r.Goods == 0);
+            var (goods, seen) = (of.Sum(r => r.Goods), told ? of.Sum(r => r.Seen7d ?? 0) : (int?)null);
+            return new HealthDayDto(day, of.Count, goods, of.Sum(r => r.Seen2d), seen, seen is { } s ? SourceEndpoints.Pct(s, goods) : null, of.Sum(r => r.FailedRuns), of.Sum(r => r.Pages), of.Count > 0 ? of.Max(r => r.At) : null);
         })];
         var newest = dayRows.LastOrDefault(d => d.Sites > 0);
         var fix = sites.Where(s => s.NeedsFix).ToList();

@@ -1,7 +1,8 @@
 import { useQueryClient } from '@tanstack/react-query'
 import { lazy, Suspense, useEffect, useRef, type ComponentType } from 'react'
 import { Link, Navigate, NavLink, Outlet, Route, Routes, useLocation, useParams } from 'react-router'
-import { useDashboardToday, useFocusTargets, useStatus } from './api/hooks'
+import { ApiError } from './api/client'
+import { useDashboardToday, useFocusTargets, useMe, useStatus } from './api/hooks'
 import { useDomain } from './components/domain'
 import { Icon, type IconName } from './components/icons'
 import { Preferences } from './components/Preferences'
@@ -14,6 +15,7 @@ import { MyListPage } from './pages/MyListPage'
 import { FindPage, ShopKindPage } from './pages/FindPage'
 import { ShopProductPage } from './pages/ShopProductPage'
 import { ShopsPage } from './pages/ShopsPage'
+import { SignInPage } from './pages/SignInPage'
 import { WatchPage } from './pages/WatchPage'
 
 /**
@@ -46,6 +48,10 @@ const LiveCheckPage = lazyPage(() => import('./pages/LiveCheckPage'), 'LiveCheck
 const BriefPage = lazyPage(() => import('./pages/BriefPage'), 'BriefPage')
 const BudgetPage = lazyPage(() => import('./pages/BudgetPage'), 'BudgetPage')
 const ImportIdeasPage = lazyPage(() => import('./pages/ImportIdeasPage'), 'ImportIdeasPage')
+const IdeasResultsPage = lazyPage(() => import('./pages/IdeasResultsPage'), 'IdeasResultsPage')
+const BooksPage = lazyPage(() => import('./pages/BooksPage'), 'BooksPage')
+const BooksYearPage = lazyPage(() => import('./pages/BooksYearPage'), 'BooksYearPage')
+const SellPage = lazyPage(() => import('./pages/SellPage'), 'SellPage')
 const ProductPage = lazyPage(() => import('./pages/ProductPage'), 'ProductPage')
 const ResellPage = lazyPage(() => import('./pages/ResellPage'), 'ResellPage')
 const SavePage = lazyPage(() => import('./pages/SavePage'), 'SavePage')
@@ -99,6 +105,12 @@ const settingsEntry: MenuEntry = { to: '/settings', icon: 'settings', label: 'na
 const WITH_SEARCH = ['/', '/shops', '/second-hand']
 
 export function App() {
+  // Server mode only (docs/PLAN_0.13.md, section 11): 401 means nobody is signed in. On this PC no answer is 401, /api/me is never asked, and nothing changes.
+  const status = useStatus()
+  const me = useMe()
+  if ([status.error, me.error].some((error) => error instanceof ApiError && error.status === 401)) return <SignInPage />
+  // Server mode: nothing until "who is signed in" answers, so the menu does not show before it is known. On this PC signIn is false and nothing waits.
+  if (status.data?.signIn && me.isPending) return null
   return (
     <Routes>
       <Route element={<Shell />}>
@@ -126,10 +138,14 @@ export function App() {
         <Route path="dashboards" element={<Navigate replace to="/dashboards/prices" />} />
         <Route path="dashboards/:view" element={<DashboardsPage />} />
         <Route path="resell/purchases" element={<FlipsPage />} />
+        <Route path="resell/purchases/:id/sell" element={<SellPage />} />
         <Route path="resell/costs" element={<FlipsPage />} />
         <Route path="resell" element={<ResellPage />} />
         <Route path="resell/budget" element={<BudgetPage />} />
         <Route path="resell/usa" element={<ImportIdeasPage />} />
+        <Route path="resell/ideas-results" element={<IdeasResultsPage />} />
+        <Route path="resell/books" element={<BooksPage />} />
+        <Route path="resell/books/:year" element={<BooksYearPage />} />
         <Route path="brief" element={<BriefPage />} />
         <Route path="resell/when" element={<WhenToBuyPage />} />
         <Route path="resell/niches" element={<NichesPage />} />
@@ -241,6 +257,7 @@ function Shell() {
         <div className="mt-4 space-y-4 px-3">
           <CollectingStatus />
           <Preferences />
+          <SignedInAs />
         </div>
       </aside>
 
@@ -319,6 +336,20 @@ function SideLink({ item, here }: { item: MenuEntry; here: string }) {
       <Icon name={item.icon} />
       {t(item.label)}
     </Link>
+  )
+}
+
+/** "Signed in as giorgi" at the foot of the sidebar, in server mode only. Sign out is in Settings. */
+function SignedInAs() {
+  const { t } = useI18n()
+  const user = useMe().data?.user
+  if (!user) return null
+  return (
+    <p className="text-sm text-muted">
+      <Link to="/settings#sign-in" className="hover:text-ink hover:underline">
+        {t('signIn.as', { user })}
+      </Link>
+    </p>
   )
 }
 

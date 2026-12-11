@@ -1,6 +1,6 @@
 # GE Deal Tracker: Business
 
-How the collected prices are meant to turn into money, how one deal is judged, and what is proven and what is not. State of version 0.10, 2026-12-07; of version 0.11 (the USA, section 3.7), which ran from 2026-12-08 with the USA off until the PC restarted on 2026-12-09; and of version 0.12 (easier screens and dashboards, built in the working folder but not running yet, 2026-12-09: section 3.8). 0.12 changes no rule of how a deal is judged: it shows the same numbers in an easier way, and adds views of the market over time.
+How the collected prices are meant to turn into money, how one deal is judged, and what is proven and what is not. State of version 0.10, 2026-12-07; of version 0.11 (the USA, section 3.7), which ran from 2026-12-08 with the USA off until the PC restarted on 2026-12-09; of version 0.12 (easier screens and dashboards, running since 2026-12-10: section 3.8); and of version 0.13 (built in the working folder, not running yet, 2026-12-11: section 3.9). 0.12 and 0.13 change no rule of how a deal is judged. 0.12 shows the same numbers in an easier way and adds views of the market over time; 0.13 adds signs of how fast goods go, a record of how ideas turned out, the owner's books, help to sell, timing from our own prices, phone messages and a server mode for later.
 
 Other guides: [1. Product](1-product.md) (what the screens do) · [3. System design](3-system-design.md) (parts and data) · [4. Technical flow](4-technical-flow.md) (how a price travels through the code).
 
@@ -204,10 +204,41 @@ The owner asked to "visually see price changes for products". 0.12 adds no new w
 | Biggest changes | Where did asking prices move since yesterday or in the last 7, 30, 90 days? A fresh drop may start an idea; a rise of what you hold may help a sale | A change is found when the shop is read, so it may be days old. Most changes are shop offers starting or ending (537 of 582 on 8 Dec 2026), so they are counted apart |
 | Prices by kind | Is a whole kind getting cheaper or dearer, week to week, on the same goods? Helps to time season buying | Thin kinds (TVs, tires) will have gaps for weeks; first value 21 Dec 2026 |
 | My money | How much is tied up, what sales brought, what waits if pieces sell at your price, against the money you gave Spend my budget | "Waiting" is your number, not a forecast; the budget choice is not cash |
-| Data health | Can today's numbers be trusted? Share of goods seen in 2 days, sites that need a fix | Under half seen in 2 days is normal while most sites are read every 3 to 6 days |
+| Data health | Can today's numbers be trusted? Share of goods seen in 7 days (2 days until 0.12), sites that need a fix | A planned round is 6 days or less, so nearly all goods should be seen in 7 days; a site that fails still counts for up to 7 days, so read the share with "Sites that need a fix" |
 | USA vs Georgia | Is it cheaper to bring it? | Needs eBay's approval and a key; until then use Cost of a US price |
 
 The same honesty rules hold: asking prices, not sales; "Too early to say" with its day; gaps stay gaps; no forecast.
+
+### 3.9 Selling, learning and keeping count (0.13, not running yet)
+
+The owner buys now to sell later, in Georgia and from the USA. 0.13 adds no new market and no new source. It closes the loop of buy, hold, sell and learn, from data the app already collects:
+
+```mermaid
+flowchart LR
+    I["Ideas, budget, niches,<br/>good prices, USA ideas"] -->|"written down<br/>(How ideas did)"| T["Looked at after<br/>7, 30, 90 days"]
+    I --> B[You buy]
+    B --> BK["Books: costs,<br/>receipts, months"]
+    B --> H[Hold or sell]
+    H --> S["Help me sell:<br/>asking range, ad text,<br/>where to post"]
+    S --> SL[You sell and record it]
+    SL --> BK
+    SL --> R["Real purchases:<br/>what you really made"]
+    G["Disappeared:<br/>goes fast / slow"] --> I
+    W["When to buy:<br/>from our prices"] --> B
+    P["Messages on your phone"] -.-> B & H
+```
+
+| Feature | Business question | What it cannot say |
+|---|---|---|
+| **Disappeared** | Which kinds and products go fast from shops (a sign of demand), so that a resale can be planned for weeks, not months | Whether anything sold: a disappearance may be "sold out" or "moved". Only clean cases count; most kinds say "Too early to say" until about 9 January 2027. Second-hand gives no signal while 6 of 7 boards are stopped |
+| **How ideas did** | Which kinds of idea (chances, budget lines, niches, good prices, USA, hold or sell) kept their gap after 7, 30 and 90 days, and what real purchases made | Money earned: "held up" is about asking prices. A share needs 10 judged cases with a price; 90-day looks from March 2027 |
+| **Books** | What came in and went out, per month and year, after costs and fees, with receipts; how near an official limit the sales are | Tax owed, or whether selling is a business: "We are not tax advisers." Only rules read on matsne.gov.ge on 10 Dec 2026 (VAT 100,000 ₾ in any 12 months in a row, Art. 165; micro business 30,000 ₾; small business 500,000 ₾); rs.ge could not be read |
+| **Help me sell** | What to ask for a thing held, why, and what to write, in English and Georgian | What it will sell for: "a suggestion, not a forecast". The top of the range is an asking price of a shop or of used ads |
+| **When to buy, from our prices** | When offers of a kind start (around holidays) and how its prices moved week to week | What will happen. Needs weeks and months of history ("Not enough history yet: from <day>"); never Geostat mixed in, never makers' seasons guessed |
+| **Messages on your phone** | Not to miss a drop, a good price or a stopped site when away from the PC | Anything about your money: the phone text never holds buying prices, break-even, profit or totals |
+| **Server mode** | Later, to use the app away from the PC | Nothing is rented; a server costs about 10 to 25 € a month plus a domain (prices seen on 10 Dec 2026) |
+
+The same honesty rules hold, and two more: a disappearance is never called a sale, and every number says how many cases it rests on.
 
 ---
 
@@ -375,6 +406,11 @@ Our shop history began on **4 December 2026**. Many answers simply need time.
 | Biggest changes over 7, 30, 90 days (0.12) | Shop history as long as the period | 11 Dec 2026, 3 Jan 2027, 4 Mar 2027 |
 | Index of a kind (0.12) | Two full weeks, 20 products in 3 shops each week | First week written 14 Dec, first change 21 Dec 2026; thin kinds later or never |
 | Data health over 14 days (0.12) | Rows of `source_days`, written each morning since 7 Dec | 20 Dec 2026 |
+| Goes fast / Goes slow per kind (0.13) | Clean cases of 20 goods from 3 shops, first seen after their list's first round, waited 14 + 3 + 14 days (30-day window: 30 + 3 + 14) | About 9 Jan 2027 for the first kinds; slowly read sites later or never |
+| How ideas did (0.13) | Marks from the upgrade day; 10 judged cases with a price per kind and window | 7 days after the first marks; 30-day looks a month after; 90-day looks from March 2027 |
+| Timing from our prices (0.13) | 4 full weeks of offer starts; 8 weeks of the index; 3 full months; holiday periods with enough offer starts | Chart about 4 Jan 2027; Lately about 8 Feb; Month to month about 1 Mar; Around holidays about April 2027 |
+| Help me sell (0.13) | A shop price seen in the last 7 days, or 12 used ads of the model; your costs | At once for goods in shops; used prices wait for the boards |
+| Books and limit notes (0.13) | Your purchases, sales and costs | As soon as you type them |
 
 ```mermaid
 gantt
@@ -391,6 +427,9 @@ gantt
     First change of the index per kind     :milestone, m5, 2026-12-21, 0d
     section Later
     Check the rules with real numbers      :a3, 2027-01-01, 2027-01-31
+    First Goes fast or slow (0.13)         :milestone, m6, 2027-01-09, 0d
+    Timing Lately (0.13)                   :milestone, m7, 2027-02-08, 0d
+    Timing month to month (0.13)           :milestone, m8, 2027-03-01, 0d
     Same month last year                   :milestone, m3, 2027-12-04, 0d
 ```
 
@@ -417,6 +456,10 @@ gantt
 | **No key, or a refused one** (0.11) | eBay may refuse the approval, Best Buy wants a company e-mail | "Cost of a US price" works without a key; the rest stays empty |
 | **US versions** (0.11) | A US iPhone has no SIM tray, US plugs and 110 to 120 V, US keyboards; no Georgian warranty | General notes under "against" on each line |
 | **Parcels added up** (0.11) | Customs may add up parcels of the same shop on the same flight | Said under "against"; nothing suggests splitting parcels |
+| **A disappearance is not a sale** (0.13) | Goods leave a shop page for many reasons: sold out, moved, a list that rotates, a site we read rarely | Only clean cases count; the reasons left out are counted; never the word "sold" |
+| **Telegram is not private** (0.13) | Telegram keeps messages on its servers, not end-to-end encrypted; anyone with the token can use the bot | Messages hold only prices, shops and links; the token is in the secrets file (in OneDrive); /token in @BotFather makes a new one |
+| **Tax rules change** (0.13) | Limits and articles can change; only matsne.gov.ge was read | Each note names its article and the day it was read, and says "check it again" after 12 months. "We are not tax advisers." |
+| **Receipts hold names** (0.13) | A receipt may show the person you bought from or sold to | Kept as your own file on this PC, never read, never sent, never in the CSV |
 | **Nothing proven** | No plan, no purchase, no sale yet | The first real test is the owner's (section 10) |
 
 ---
@@ -429,7 +472,7 @@ Georgian sites overwrite a price when it changes. The app keeps every price with
 |---|---|
 | Shop offers (items) kept | about 249,000 (one product at one shop, gone ones included), each with its price periods |
 | Products | about 244,000, read on 217 sites |
-| Seen in the last 2 days | 98% |
+| Seen in the last 2 days (the measure until 0.12; from 0.13 the share is of 7 days) | 98% |
 | History since | 4 December 2026 |
 | Database size | about 0.8 to 0.9 GB (it grew during the day; the Data page shows it in MB), backed up daily |
 
@@ -458,11 +501,13 @@ Some measures exist in the app today; others are suggestions.
 | Were the plans right? | Expected result against the real result, per category | **Yes**, after sales |
 | Which reasons work? | "Of 6 bought because another shop asked more, 4 brought more than they cost" | **Yes**, from 5 sold of one reason |
 | How long is money tied up? | Days held, money in unsold items | **Yes** |
-| Is the data fresh and complete? | Share seen in 2 days (98% on 2026-12-07, 44.5% weighted by goods on 2026-12-08), sources with errors (25), "needs you" (53; in 0.12 split into 33 that need a fix and 26 to decide, 8 Dec) | **Yes**, Data health; from 0.12 day by day on Dashboards |
+| Is the data fresh and complete? | Share seen in 7 days from 0.13 (in 2 days until 0.12: 98% on 2026-12-07, 44.5% weighted by goods on 2026-12-08), sources with errors (25), "needs you" (53; in 0.12 split into 33 that need a fix and 26 to decide, 8 Dec) | **Yes**, Data health; from 0.12 day by day on Dashboards |
 | How much does the market move? | Price changes found per day, apart from shop offers; index per kind | **Yes** from 0.12 (Biggest changes, Prices by kind), not stored as a measure of the app |
 | How much can be compared? | Products in 2+ shops (2,611), compared goods in the budget (1,790) | **Yes** |
 | How much of a budget can be placed? | Placed of 2,000 ₾ with Careful (about 1,590 ₾ on 2026-12-07) | Shown on the page, not stored over time |
-| Do ideas last? | Share of ideas still standing after 7 and 14 days | **No**, an idea to build |
+| Do ideas last? | Share of ideas whose gap held up after 7, 30 and 90 days, per kind of idea, with how many cases | **Yes from 0.13** (How ideas did), not running yet |
+| How fast does a kind go? | Share of clean cases that disappeared within 14 or 30 days | **Yes from 0.13** (Disappeared), not running yet |
+| What did a year bring? | Result per month and year, costs, receipts | **Yes from 0.13** (Books), not running yet |
 | Is "Check it first" right? | Share of flagged prices that were real | **No**, measured once by hand (8 of 50) |
 | Do sellers lower prices to sell? | Asked price against the price really received | Partly: the accuracy per category shows the usual discount after 3 sales |
 
@@ -477,7 +522,7 @@ Everything in this section is an idea. Nothing of it is built or agreed.
 1. **Set costs first.** Transport and fees per category. Without them every number is too optimistic.
 2. **A small real test** after 18 December, when own history begins: 2,000 ₾ with Careful, compared with the Ideas of the same day (also in [OVERVIEW.md](../OVERVIEW.md#what-could-come-next)). Record each sale to start the learning loop.
 3. **More products in two shops.** Work through "Same product?" for phones, tablets and consoles. This adds comparisons for Normal (not for Careful).
-4. **Sources that show sales speed.** The boards that could carry sign A are off until a person reads their rules (decision D2 in [HANDOFF.md](../HANDOFF.md#decide-before-the-upgrade)). Without them the app cannot say how fast anything sells.
+4. **Sources that show sales speed.** The boards that could carry sign A are off until a person reads their rules (decision D2 in [HANDOFF.md](../HANDOFF.md#decide-before-the-upgrade)). Without them the app cannot say how fast anything sells. (0.13 adds a sign from shops, Disappeared, which says how fast offers go, never that they sold.)
 5. **Season buying.** Winter clothes and shoes are cheapest in August and September. A season list could be tried then, with small amounts.
 6. **Check the rules with real numbers in January** (10%, 40%, 14 days, the 100-times band), once there are weeks of history.
 7. **Abroad.** First parked ("lets stay in georgia for now"), then asked for by the owner and built in 0.11 for the USA (section 3.7), which ran from 2026-12-08 with the USA off and no key. Next: apply to the eBay Partner Network, try "Cost of a US price" on things you know, and compare a few landed prices with a real parcel's bill. Other countries, Amazon through Keepa (paid) and Careful ideas from the USA are not in 0.11.
@@ -496,5 +541,6 @@ Everything in this section is an idea. Nothing of it is built or agreed.
 | Data gathering, data health | [PLAN_0.10.md](../PLAN_0.10.md) |
 | The USA, landed cost, ideas from the USA | [PLAN_0.11.md](../PLAN_0.11.md), [research/usa-import-costs.md](../research/usa-import-costs.md) |
 | Dashboards: changes, index per kind, my money, data health, USA vs Georgia | [PLAN_0.12.md](../PLAN_0.12.md), sections 7 to 12 and 20 |
+| Disappeared, how ideas did, phone messages, books, help me sell, timing, server mode | [PLAN_0.13.md](../PLAN_0.13.md); the tax rules: [research/georgia-seller-rules.md](../research/georgia-seller-rules.md); the server: [SERVER.md](../SERVER.md) |
 | Second-hand good deal | [PRODUCT.md](../PRODUCT.md), section 5 |
 | What is proven and what is not | [HANDOFF.md](../HANDOFF.md) |

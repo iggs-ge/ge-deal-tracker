@@ -8,7 +8,7 @@ export const isToDecide = (trouble: SiteTrouble | null) => trouble === 'readRule
 /** A site with any other trouble: stopped, page changed, sold out, no prices, moved, key refused, and so on. */
 export const needsFix = (site: Pick<SourceDto, 'needsYou'>) => site.needsYou !== null && !isToDecide(site.needsYou)
 
-/** The step of the heat ramp for a share seen in 2 days: 1 under 20%, … 5 from 80% (DESIGN.md, Heat 1 to 5). */
+/** The step of the heat ramp for a share seen in 7 days: 1 under 20%, … 5 from 80% (DESIGN.md, Heat 1 to 5). */
 export const heatStep = (pct: number) => Math.min(5, Math.max(1, Math.floor(pct / 20) + 1)) as 1 | 2 | 3 | 4 | 5
 
 /** Tailwind needs whole class names: the fill and the colour of an icon on it, per step. */

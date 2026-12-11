@@ -3,25 +3,50 @@ import { api } from '../api/client'
 import { useAction, useSeasons, useShops, useShopTargets } from '../api/hooks'
 import type { SeasonDto, SeasonsDto, ShopTargetDto } from '../api/types'
 import { Table } from '../components/domain'
+import { Segmented } from '../components/forms'
 import { Icon } from '../components/icons'
 import { ResellFrame } from '../components/Resell'
+import { OurPrices } from '../components/Timing'
 import { useToast } from '../components/toast'
 import { ActionError, Button, Card, EmptyState, linkClass, Loaded, Section } from '../components/ui'
 import { useI18n } from '../i18n'
 import { today } from '../lib/format'
 import { kindPath } from '../lib/shops'
+import { useFilterParams } from '../lib/useParams'
 
 const MONTHS = Array.from({ length: 12 }, (_, i) => i + 1)
 
-/** How the average prices of the country go up and down in a year. It is about the past, and about many goods at once. */
+/**
+ * When to buy (docs/PLAN_0.13.md, section 10): first from our own prices, then, apart, the official prices of Geostat, unchanged. The two views never
+ * mix their numbers.
+ */
 export function WhenToBuyPage() {
   const { t } = useI18n()
-  const seasons = useSeasons()
+  const { get, set } = useFilterParams()
+  const view = get('view') === 'official' ? 'official' : 'ours'
   return (
-    <ResellFrame lead={t('when.lead')}>
-      <Loaded query={seasons}>{(data) => (data.seasons.length === 0 ? <EmptyState title={t('when.none')}>{t('when.noneText')}</EmptyState> : <Seasons data={data} />)}</Loaded>
+    <ResellFrame lead={view === 'ours' ? t('timing.lead') : t('when.lead')}>
+      <div className="space-y-6">
+        <Segmented
+          label={t('timing.view')}
+          value={view}
+          onChange={(next) => set({ view: next === 'ours' ? '' : next })}
+          options={[
+            { value: 'ours', label: t('timing.ours') },
+            { value: 'official', label: t('timing.official') },
+          ]}
+        />
+        {view === 'ours' ? <OurPrices /> : <Official />}
+      </div>
     </ResellFrame>
   )
+}
+
+/** How the average prices of the country go up and down in a year. It is about the past, and about many goods at once. */
+function Official() {
+  const { t } = useI18n()
+  const seasons = useSeasons()
+  return <Loaded query={seasons}>{(data) => (data.seasons.length === 0 ? <EmptyState title={t('when.none')}>{t('when.noneText')}</EmptyState> : <Seasons data={data} />)}</Loaded>
 }
 
 function Seasons({ data }: { data: SeasonsDto }) {

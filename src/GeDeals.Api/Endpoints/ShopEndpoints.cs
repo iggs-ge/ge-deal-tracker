@@ -7,6 +7,7 @@ using GeDeals.Core.Dtos;
 using GeDeals.Core.Entities;
 using GeDeals.Core.Model;
 using GeDeals.Core.Shops;
+using GeDeals.Valuation.Shops;
 using Microsoft.EntityFrameworkCore;
 
 namespace GeDeals.Api.Endpoints;
@@ -28,6 +29,9 @@ internal static class ShopEndpoints
         shops.MapGet("/prices", PricesAsync);
         shops.MapGet("/products/{id:long}", async (long id, IShopViewService view, CancellationToken ct) =>
             await view.GetProductAsync(id, ct) is { } product ? Results.Ok(product) : Results.NotFound());
+        // How fast it disappears (docs/PLAN_0.13.md, section 5.1).
+        shops.MapGet("/products/{id:long}/gone", async (long id, AppDbContext db, IGoneService gone, CancellationToken ct) =>
+            await db.ShopProducts.AnyAsync(p => p.Id == id, ct) ? Results.Ok(await gone.ProductAsync(id, ct)) : Results.NotFound());
         shops.MapGet("/search", async (string? q, IShopViewService view, CancellationToken ct) =>
         {
             var check = new Validation();

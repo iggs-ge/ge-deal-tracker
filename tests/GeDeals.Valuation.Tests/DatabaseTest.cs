@@ -48,6 +48,16 @@ public abstract class DatabaseTest(TestDatabase database) : IClassFixture<TestDa
         await db.SaveChangesAsync();
     }
 
+    /// <summary>Telegram linked, and these kinds of message (all without any) chosen long ago (docs/PLAN_0.13.md, section 7.2).</summary>
+    protected async Task PhoneOnAsync(params PhoneKind[] kinds)
+    {
+        Telegram.Configured = true;
+        await using var db = NewContext();
+        var row = await db.Settings.SingleAsync();
+        row.Data = row.Data with { Phone = new PhoneSettings { Kinds = kinds.Length > 0 ? kinds : Enum.GetValues<PhoneKind>(), OnSince = new DateTimeOffset(2000, 1, 1, 0, 0, 0, TimeSpan.Zero) } };
+        await db.SaveChangesAsync();
+    }
+
     protected async Task<T> ReadAsync<T>(Func<AppDbContext, Task<T>> query)
     {
         await using var db = NewContext();
@@ -110,9 +120,13 @@ internal sealed class FakeTelegram : ITelegramSender
     public string? Error { get; set; }
     public List<string> Sent { get; } = [];
 
-    public Task<string?> SendAsync(string text, CancellationToken ct)
+    /// <summary>Of each message: sent without a sound.</summary>
+    public List<bool> Silent { get; } = [];
+
+    public Task<string?> SendAsync(string text, bool silent, CancellationToken ct)
     {
         Sent.Add(text);
+        Silent.Add(silent);
         return Task.FromResult(Error);
     }
 }

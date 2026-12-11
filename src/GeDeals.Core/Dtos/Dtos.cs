@@ -30,7 +30,8 @@ public sealed record StatusDto(
     bool TelegramConnected, IReadOnlyList<string> BlockedSources,
     DateTimeOffset? LastNewListingAt, int NewDealCount, long DatabaseBytes, DateTimeOffset? LastBackupAt, string ExtensionFolder, bool ReadsSites,
     int NewShopFindCount, int ShopPriceCount,
-    DateTimeOffset? LastRestoreCheckAt, bool? LastRestoreCheckOk, DateTimeOffset? SecondCopyAt, string? SecondCopyFolder, int? UsdRateDaysOld);
+    DateTimeOffset? LastRestoreCheckAt, bool? LastRestoreCheckOk, DateTimeOffset? SecondCopyAt, string? SecondCopyFolder, int? UsdRateDaysOld,
+    bool SignIn);
 
 // Settings use Model.AppSettings as request and response.
 
@@ -39,7 +40,7 @@ public sealed record StatusDto(
 /// <summary>The whole database in one line.</summary>
 /// <param name="ShopPrices">Goods of shops with a price, as on the page Data.</param>
 /// <param name="Shops">Sites with goods that are offered now.</param>
-/// <param name="SeenIn2DaysPct">Of the goods that are offered now. Null without any.</param>
+/// <param name="SeenIn7DaysPct">Of the goods that are offered now, seen in the last 7 days. Null without any.</param>
 /// <param name="HistorySince">The first day of our own history of shop prices.</param>
 /// <param name="UsualFrom">From this day a usual price can be known: 14 days of history.</param>
 /// <param name="Products">Products with goods that are offered now.</param>
@@ -49,7 +50,7 @@ public sealed record StatusDto(
 /// <param name="RestoreCheckRunning">A restore is being checked now.</param>
 /// <param name="Markets">The markets abroad, also those that are off (docs/PLAN_0.11.md, section 9). Georgia is the rest of this answer.</param>
 public sealed record DataHealthDto(
-    int ShopPrices, int Shops, int Listings, decimal? SeenIn2DaysPct, DateOnly? HistorySince, DateOnly? UsualFrom, int Products, int InTwoOrMoreShops,
+    int ShopPrices, int Shops, int Listings, decimal? SeenIn7DaysPct, DateOnly? HistorySince, DateOnly? UsualFrom, int Products, int InTwoOrMoreShops,
     int NeedYou, int Errors, RestoreCheckDto? LastRestoreCheck, bool RestoreCheckRunning, SecondCopyDto SecondCopy, IReadOnlyList<MarketHealthDto> Markets);
 /// <param name="File">The name of the daily backup.</param>
 /// <param name="Counts">Rows of each counted table in the restored copy.</param>
@@ -102,7 +103,7 @@ public sealed record OptionDto(string Value, string Label, string? ParentValue);
 /// <param name="TroubleSince">The first day of the trouble behind <paramref name="NeedsYou"/>, when it is one of its pages.</param>
 /// <param name="Moved">Its lists that the site sends to another address for good, and that are not left out (docs/PLAN_0.10.md, section 4.5).</param>
 /// <param name="LastSeenOn">Shops only: the last day on which a price of it was seen. Its prices are current for 7 days from then.</param>
-/// <param name="SeenIn2DaysPct">Of its goods that are offered now, seen in the last 2 days (docs/PLAN_0.10.md, section 8.2). Null without any.</param>
+/// <param name="SeenIn7DaysPct">Of its goods that are offered now, seen in the last 7 days: its prices are current (docs/research/reading-check-2026-12-08.md). Null without any.</param>
 /// <param name="UnknownStockPct">Of its goods that are offered now, without a word about the stock.</param>
 /// <param name="NotRecognisedPct">Of all its goods, of no kind that the app knows.</param>
 /// <param name="NewSinceYesterday">From the rows of source_days of today or yesterday and the day before. Null when they are missing.</param>
@@ -118,7 +119,7 @@ public sealed record SourceDto(
     SourceGroup Group, int ReadEveryDays, int ShopItemCount, int NotRecognisedCount, int? RoundDays, DateOnly? RoundDoneOn, int CutLists,
     string? Reader, bool Own, IReadOnlyList<string> Sells, int? SiteGoods, int Goods, DateOnly? NextOn, SiteTrouble? NeedsYou, string? TermsUrl, bool FirstForMe,
     string? ShopGroup, string? OffBecause, DateOnly? TroubleSince, IReadOnlyList<MovedListDto> Moved, DateOnly? LastSeenOn,
-    decimal? SeenIn2DaysPct, decimal? UnknownStockPct, decimal? NotRecognisedPct, int? NewSinceYesterday, int? GoneSinceYesterday, bool SiteGoodsTrusted, decimal? ShareOfSitePct,
+    decimal? SeenIn7DaysPct, decimal? UnknownStockPct, decimal? NotRecognisedPct, int? NewSinceYesterday, int? GoneSinceYesterday, bool SiteGoodsTrusted, decimal? ShareOfSitePct,
     string Market, AbroadSourceDto? Abroad);
 /// <summary>A list of a shop that moved for good.</summary>
 /// <param name="List">Its key, as in shop_lists.</param>

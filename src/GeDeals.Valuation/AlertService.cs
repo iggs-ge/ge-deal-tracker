@@ -1,3 +1,4 @@
+using GeDeals.Core.Config;
 using GeDeals.Core.Contracts;
 using GeDeals.Core.Data;
 using GeDeals.Core.Entities;
@@ -40,6 +41,17 @@ internal sealed class AlertService(AppDbContext db, ITelegramSender telegram, Al
             });
         }
         await dispatcher.SaveAndSendAsync(alerts, alerts.Count, ct);
+    }
+
+    public async Task TellSitesAsync(IReadOnlyList<string> newProblemSites, CancellationToken ct)
+    {
+        if (newProblemSites.Count == 0)
+            return;
+        var start = TbilisiTime.StartOfDayUtc(TbilisiTime.Today(clock));
+        if (await db.Alerts.AnyAsync(a => a.Kind == AlertKind.Health && a.Code == PhoneKinds.HealthDay && a.CreatedAt >= start, ct))
+            return;
+        var text = PhoneText.Sites(newProblemSites);
+        await dispatcher.SaveAndSendAsync([new Alert { Kind = AlertKind.Health, Code = PhoneKinds.HealthDay, CreatedAt = clock.GetUtcNow(), Text = text }], 1, ct);
     }
 
     private async Task<bool> SuddenlyEmptyAsync(CollectionRun run, CancellationToken ct) =>

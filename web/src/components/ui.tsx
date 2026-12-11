@@ -105,13 +105,13 @@ export function Page({ title, docTitle = title, lead, actions, children }: { tit
   )
 }
 
-/** `folded`: closed until opened, with the heading in the line that opens it. */
-export function Section({ title, hint, actions, folded, children }: { title: string; hint?: ReactNode; actions?: ReactNode; folded?: boolean; children: ReactNode }) {
+/** `folded`: closed until opened, with the heading in the line that opens it. `onOpen`: told each time it is opened, so it can load then. */
+export function Section({ title, hint, actions, folded, onOpen, children }: { title: string; hint?: ReactNode; actions?: ReactNode; folded?: boolean; onOpen?: () => void; children: ReactNode }) {
   const id = useId()
   if (folded)
     return (
       <section aria-labelledby={id}>
-        <details className="group">
+        <details className="group" onToggle={(e) => e.currentTarget.open && onOpen?.()}>
           <summary className="inline-flex min-h-11 cursor-pointer items-center gap-1.5">
             <Icon name="forward" className="size-4 text-muted transition-transform group-open:rotate-90" />
             <h2 id={id} className="text-xl font-semibold">
@@ -242,12 +242,15 @@ export function StatTile({ label, value, change, age, to, more }: { label: strin
   )
 }
 
-/** "Too early to say: from 3 Jan." It always names its day, so the type asks for it. */
-export function TooEarly({ day, children }: { day: string; children?: ReactNode }) {
+/**
+ * "Too early to say: from 3 Jan." It always names its day, so the type asks for it. `year`: "12 Mar 2027" when the day is in another year.
+ * `history`: "Not enough history yet: from 3 Jan." (When to buy, from our prices).
+ */
+export function TooEarly({ day, year = false, history = false, children }: { day: string; year?: boolean; history?: boolean; children?: ReactNode }) {
   const { t, f } = useI18n()
   return (
     <Notice>
-      {t('tooEarly.from', { day: f.dayShort(day) })}
+      {t(history ? 'tooEarly.history' : 'tooEarly.from', { day: year ? f.dayNear(day) : f.dayShort(day) })}
       {children && <> {children}</>}
     </Notice>
   )

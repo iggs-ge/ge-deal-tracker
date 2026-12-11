@@ -40,7 +40,14 @@ import { createHealth, NO_HEALTH } from './mockHealth'
 import { createNiches, createSiteChanges } from './mockNiches'
 import { brief } from './mockBrief'
 import { createMoves, healthOf, moneyOf, todayOf } from './mockDashboards'
+import { createPhone } from './mockPhone'
+import { createServer } from './mockServer'
+import { createGone } from './mockGone'
+import { createTiming } from './mockTiming'
+import { createIdeas } from './mockIdeas'
 import { createResell } from './mockResell'
+import { createBooks } from './mockBooks'
+import { createSell } from './mockSell'
 import { createShops } from './mockShops'
 import { codesBelow, kindOf } from './mockTree'
 
@@ -363,12 +370,13 @@ const reason = (part: Partial<Reason> & Pick<Reason, 'signal'>): Reason => ({ va
 const settings: AppSettings = {
   sweepPagesPerDay: 20, focusMaxPages: 5, focusStopAfterUnchanged: 15, heartbeatHours: 24, directChecksPerSourcePerDay: 30, directCheckAfterDays: 3, minComparables: 12,
   comparableWindowDays: 30, minHistoryDays: 14, minRemovedForResaleTime: 5, firstOfferPct: 5, suspiciousBelowPct: 30, marginPct: 10, oldAdDays: 90, rotationEnabled: true, liveCheckMaxPages: 10, telegramMaxPerRun: 10,
-  backupCopyFolder: null, markets: ['GE'], abroadIdeaProducts: 50, approvals: {}, import: IMPORT_SETTINGS,
+  backupCopyFolder: null, markets: ['GE'], abroadIdeaProducts: 50, approvals: {}, import: IMPORT_SETTINGS, phone: { kinds: [], perDay: 20, onSince: null }, books: { status: 'unknown' },
 }
 
 export const problem = (status: number, detail: string, errors?: Record<string, string[]>, code?: string): MockResponse => ({ status, body: { title: 'Problem', status, detail, code, errors } })
 
-export function createMock(scenario: Scenario) {
+/** server: play the app in server mode (dev/mockServer.ts): a sign-in first. */
+export function createMock(scenario: Scenario, { server = false }: { server?: boolean } = {}) {
   const full = scenario === 'full' || scenario === 'running'
   const today = scenario === 'today'
   const compared = full || today
@@ -378,6 +386,8 @@ export function createMock(scenario: Scenario) {
   // The full data has a second copy on a USB stick that is not in (docs/PLAN_0.10.md, section 8.3).
   // The full data reads the USA too: Best Buy with a key, eBay waiting for its approval (docs/PLAN_0.11.md, section 4).
   let appSettings: AppSettings = { ...settings, backupCopyFolder: full ? 'F:\\' : null, markets: full ? ['GE', 'US'] : ['GE'], approvals: full ? { 'ebay-us': { state: 'waiting', on: null } } : {} }
+  const phone = createPhone(scenario, (next) => (appSettings = { ...appSettings, phone: next }))
+  appSettings = { ...appSettings, phone: phone.settings() }
   let nextId = 100
 
   const listings = hasListings ? makeListings(scenario) : []
@@ -425,6 +435,9 @@ export function createMock(scenario: Scenario) {
   const health = createHealth(scenario, () => sources, () => appSettings, () => shops.priceCount(), () => listings.length, () => abroad.health())
   const niches = createNiches(scenario, shops.inside)
   const moves = createMoves(scenario, shops.inside)
+  const gone = createGone(scenario)
+  const timing = createTiming(scenario)
+  const ideas = createIdeas(scenario, () => (handle('GET', '/api/flips').body as FlipsDto).summary)
   const importCosts = createImport(scenario, () => appSettings)
   const abroad = createAbroad(scenario, () => appSettings, importCosts.landed)
 
@@ -463,12 +476,14 @@ export function createMock(scenario: Scenario) {
 
   const resell = createResell(scenario, shops, () => profiles, niches.choices, (risk) => (abroad.usaOn() ? abroad.usaIdeas(risk) : null))
   shops.connect(resell)
+  const sell = createSell(resell.flips, () => sources)
+  const books = createBooks(scenario, resell.flips, (code) => catalog(true).categories.find((c) => c.code === code)?.label ?? code)
 
   const status = (): StatusDto => ({
     collectingSince: hasListings ? ago(Math.max(historyDays * DAY, today ? 9 * 60 * MINUTE : 40 * MINUTE)) : null, historyDays, minHistoryDays: appSettings.minHistoryDays, trendsState: full ? 'ok' : 'collecting',
     listingCount: listings.length, activeListingCount: listings.filter((l) => l.status === 'active').length, snapshotCount: listings.length * 3, runningJob: scenario === 'running' ? 'livecheck:1' : compared ? null : 'focus:1', queuedJobs: 0,
-    usdRate: RATE, usdRateValidFrom: RATE_DAY(), usdRateDaysOld: 2, telegramConnected: false, blockedSources: sources.filter((s) => s.blockedAt).map((s) => s.code),
-    lastNewListingAt: today ? ago(8 * 60 * MINUTE) : hasListings ? ago(14 * MINUTE) : null, newDealCount: deals.filter((d) => d.status === 'new').length, databaseBytes: 10_200_000, lastBackupAt: hasListings ? ago(9 * 60 * MINUTE) : null, extensionFolder: 'C:\\ge-deal-tracker\\extension', readsSites: true, newShopFindCount: shops.newFinds(), shopPriceCount: shops.priceCount(),
+    usdRate: RATE, usdRateValidFrom: RATE_DAY(), usdRateDaysOld: 2, telegramConnected: phone.connected(), blockedSources: sources.filter((s) => s.blockedAt).map((s) => s.code),
+    lastNewListingAt: today ? ago(8 * 60 * MINUTE) : hasListings ? ago(14 * MINUTE) : null, newDealCount: deals.filter((d) => d.status === 'new').length, databaseBytes: 10_200_000, lastBackupAt: hasListings ? ago(9 * 60 * MINUTE) : null, extensionFolder: 'C:\\ge-deal-tracker\\extension', readsSites: true, signIn: false, newShopFindCount: shops.newFinds(), shopPriceCount: shops.priceCount(),
     ...health.status(),
   })
 
@@ -594,7 +609,7 @@ export function createMock(scenario: Scenario) {
       return ok(moneyOf(handle('GET', '/api/flips').body as FlipsDto, niches.choices().money, set, days === 'all' ? null : Number(days)))
     }
     if (method === 'GET' && pathname === '/api/dashboards/health') return healthOf(scenario, handle('GET', '/api/sources').body as SourceDto[], query)
-    const answer = moves.handle(method, pathname.slice('/api'.length), query) ?? abroad.handle(method, pathname.slice('/api'.length), query, body, () => sources) ?? importCosts.handle(method, pathname.slice('/api'.length), body) ?? health.handle(method, pathname.slice('/api'.length)) ?? siteChanges.handle(method, resource, id, action, part, body) ?? resell.budget(method, pathname.slice('/api'.length), query, body) ?? niches.handle(method, resource, id, action, part, query, body) ?? shops.handle(method, pathname.slice('/api'.length), query, body) ?? resell.handle(method, resource, id, action, part, query, body) ?? market.handle(method, resource, id, action, query, body)
+    const answer = sell.handle(method, pathname.slice('/api'.length), body) ?? books.handle(method, pathname.slice('/api'.length), query, body) ?? phone.handle(method, pathname.slice('/api'.length), body) ?? gone.handle(method, pathname.slice('/api'.length), query) ?? timing.handle(method, pathname.slice('/api'.length), query) ?? ideas.handle(method, pathname.slice('/api'.length), query) ?? moves.handle(method, pathname.slice('/api'.length), query) ?? abroad.handle(method, pathname.slice('/api'.length), query, body, () => sources) ?? importCosts.handle(method, pathname.slice('/api'.length), body) ?? health.handle(method, pathname.slice('/api'.length)) ?? siteChanges.handle(method, resource, id, action, part, body) ?? resell.budget(method, pathname.slice('/api'.length), query, body) ?? niches.handle(method, resource, id, action, part, query, body) ?? shops.handle(method, pathname.slice('/api'.length), query, body) ?? resell.handle(method, resource, id, action, part, query, body) ?? market.handle(method, resource, id, action, query, body)
     if (answer) return answer
 
     if (method === 'GET') {
@@ -626,7 +641,7 @@ export function createMock(scenario: Scenario) {
     }
 
     switch (`${method} ${resource}`) {
-      case 'PUT settings': appSettings = body as AppSettings; return ok(appSettings)
+      case 'PUT settings': appSettings = { ...(body as AppSettings), phone: appSettings.phone }; return ok(appSettings)
       case 'PUT sources': return ok(Object.assign(sources.find((s) => s.code === id)!, body, { readEveryDays: (body as SourceUpdateDto).readEveryDays ?? sources.find((s) => s.code === id)!.readEveryDays }))
       case 'POST sources': return ok(Object.assign(sources.find((s) => s.code === id)!, { blockedAt: null, blockedReason: null, health: 'warning' }))
       case 'POST focus-targets': {
@@ -647,5 +662,5 @@ export function createMock(scenario: Scenario) {
     }
   }
 
-  return { handle }
+  return { handle: server ? createServer(handle) : handle }
 }

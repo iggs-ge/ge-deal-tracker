@@ -32,7 +32,8 @@ public class WorkerTests : IAsyncLifetime
             .AddSingleton<ICollectionService>(_recorder).AddSingleton<IRateService>(_recorder).AddSingleton<IValuationService>(_recorder)
             .AddSingleton<IRuleService>(_recorder).AddSingleton<IAlertService>(_recorder)
             .AddSingleton<ILiveCheckService>(_recorder).AddSingleton<IEvidenceCollector>(_recorder)
-            .AddSingleton<IShopPriceService>(_recorder).AddSingleton<IShopTargetService>(_recorder).AddSingleton<INicheService>(_recorder).AddSingleton<IFlipService>(_recorder).AddSingleton<IChanceService>(_recorder).BuildServiceProvider();
+            .AddSingleton<IShopPriceService>(_recorder).AddSingleton<IShopTargetService>(_recorder).AddSingleton<INicheService>(_recorder).AddSingleton<IFlipService>(_recorder).AddSingleton<IChanceService>(_recorder)
+            .AddSingleton<IBriefService>(_recorder).AddSingleton<GeDeals.Valuation.Shops.IIdeaMarkService>(_recorder).BuildServiceProvider();
         _runner = NewRunner();
     }
 
@@ -44,7 +45,7 @@ public class WorkerTests : IAsyncLifetime
 
     private JobRunner NewRunner(Backup? backup = null) => new(
         _services.GetRequiredService<IServiceScopeFactory>(), Queue, new ShopBoard(), backup ?? _app.Services.GetRequiredService<Backup>(),
-        _app.Services.GetRequiredService<BackupChecker>(), Clock, NullLogger<JobRunner>.Instance);
+        _app.Services.GetRequiredService<BackupChecker>(), _app.Services.GetRequiredService<GeDeals.Api.Books.ReceiptStore>(), Clock, NullLogger<JobRunner>.Instance);
 
     /// <summary>Runs everything that is due and returns the calls.</summary>
     private async Task<string> RunAllAsync()
@@ -542,7 +543,7 @@ public class WorkerTests : IAsyncLifetime
         Assert.DoesNotContain("shops", await RunAllAsync()); // there is nothing to judge
         await using (var db = _app.Db())
             await ShopData.ReadAsync(db, SourceCodes.Nabiji, new(2026, 12, 2), ShopData.Milk("2nabiji", 3));
-        Assert.Equal("shops:all myList tell chances shops:day myList tell chances", await RunAllAsync()); // first the facts, because another version of the data files is there
+        Assert.Equal("shops:all myList tell chances shops:day myList tell chances brief marks", await RunAllAsync()); // first the facts, because another version of the data files is there
         Assert.Equal("", await RunAllAsync());
         await using (var db = _app.Db())
             Assert.Equal(ShopFacts.Version, (await db.Settings.SingleAsync()).FactsVersion);
@@ -553,6 +554,22 @@ public class WorkerTests : IAsyncLifetime
         Assert.Contains("shops:day myList tell chances", await RunAllAsync());
         Queue.Add(new Job(JobKind.ShopVerdicts)); // another limit for a good price
         Assert.Equal("shops:all myList tell chances", await RunAllAsync());
+    }
+
+    /// <summary>How ideas turned out (docs/PLAN_0.13.md, section 6.4): the ideas are written down once a day from 07:00 in Tbilisi, also without reading.</summary>
+    [Fact]
+    public async Task Ideas_are_written_down_once_a_day_from_7_also_without_reading_any_site()
+    {
+        Queue.ReadsSites = false;
+        Assert.DoesNotContain("marks", await RunAllAsync()); // nothing to write down or judge
+        await using (var db = _app.Db())
+            await ShopData.ReadAsync(db, SourceCodes.Nabiji, new(2026, 12, 2), ShopData.Milk("2nabiji", 3));
+        Assert.Contains("marks", await RunAllAsync()); // 22:00 in Tbilisi
+        Assert.DoesNotContain("marks", await RunAllAsync());
+        Clock.Advance(TimeSpan.FromHours(9) - TimeSpan.FromMinutes(1)); // 06:59 the next day
+        Assert.DoesNotContain("marks", await RunAllAsync());
+        Clock.Advance(TimeSpan.FromMinutes(1));
+        Assert.Contains("marks", await RunAllAsync());
     }
 
     [Fact]
@@ -590,7 +607,7 @@ public class WorkerTests : IAsyncLifetime
 
     /// <summary>Writes down the calls and leaves the same marks in the database as the real services.</summary>
     private sealed class Recorder : ICollectionService, IRateService, IValuationService, IRuleService, IAlertService, ILiveCheckService, IEvidenceCollector, IShopPriceService, IShopTargetService,
-        INicheService, IFlipService, IChanceService
+        INicheService, IFlipService, IChanceService, IBriefService, GeDeals.Valuation.Shops.IIdeaMarkService
     {
         public Func<Core.Data.AppDbContext> Db = null!;
         public TimeProvider Clock = null!;
@@ -708,6 +725,24 @@ public class WorkerTests : IAsyncLifetime
         Task<NicheChoices> INicheService.SaveChoicesAsync(NicheChoices choices, CancellationToken ct) => throw new NotSupportedException();
         Task<bool> INicheService.MarkAsync(string key, NicheAction action, CancellationToken ct) => throw new NotSupportedException();
 
+        Task<int> GeDeals.Valuation.Shops.IIdeaMarkService.WriteAsync(CancellationToken ct)
+        {
+            Call("marks");
+            return Task.FromResult(0);
+        }
+
+        Task<int> GeDeals.Valuation.Shops.IIdeaMarkService.JudgeAsync(CancellationToken ct) => Task.FromResult(0);
+
+        Task IBriefService.SendAsync(CancellationToken ct)
+        {
+            Call("brief");
+            return Task.CompletedTask;
+        }
+
+        Task<BriefDto> IBriefService.GetAsync(BriefPeriod period, CancellationToken ct) => throw new NotSupportedException();
+        Task<IdeasResultsDto> GeDeals.Valuation.Shops.IIdeaMarkService.ResultsAsync(int after, string? kind, CancellationToken ct) => throw new NotSupportedException();
+        Task<IdeaRowsDto> GeDeals.Valuation.Shops.IIdeaMarkService.RowsAsync(string? kind, int page, CancellationToken ct) => throw new NotSupportedException();
+
         Task IShopTargetService.EvaluateAsync(CancellationToken ct)
         {
             Call("myList");
@@ -773,6 +808,8 @@ public class WorkerTests : IAsyncLifetime
             Call($"rules:{focusTargetId}");
             return Task.FromResult(0);
         }
+
+        public Task TellSitesAsync(IReadOnlyList<string> newProblemSites, CancellationToken ct) => Task.CompletedTask;
 
         public Task CheckHealthAsync(IReadOnlyList<int> runIds, CancellationToken ct)
         {

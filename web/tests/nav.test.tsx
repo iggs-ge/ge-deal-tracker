@@ -158,7 +158,19 @@ describe('the tab bars', () => {
     expect(screen.getByRole('link', { name: 'Money brief' }).getAttribute('href')).toBe('/brief')
   })
 
-  test('Dashboards shows its six views, each with its own address and title', async () => {
+  test('Books is the first tab under More of Resell, and a year of the books stays under it (docs/PLAN_0.13.md, section 13)', async () => {
+    const user = userEvent.setup()
+    renderApp('/resell/books/2026')
+    const tabs = within(await screen.findByRole('navigation', { name: 'Buy to resell' }))
+    const more = await tabs.findByRole('button', { name: /More/ }, { timeout: 10_000 })
+    expect(more.textContent).toMatch(/More: Books/)
+    await user.click(more)
+    expect(links(tabs).slice(4).map((x: (string | null)[]) => x[0])).toEqual(['Books', 'How ideas did', 'When to buy', 'From the USA', 'Costs', 'Money brief'])
+    expect(tabs.getByRole('link', { name: 'Books' }).getAttribute('aria-current')).toBe('page')
+  })
+
+  test('Dashboards shows 4 of its seven views and the rest under More, each with its own address and title', async () => {
+    const user = userEvent.setup()
     renderApp('/dashboards')
     const tabs = within(await screen.findByRole('navigation', { name: 'Dashboards' }))
     expect(links(tabs)).toEqual([
@@ -166,9 +178,14 @@ describe('the tab bars', () => {
       ['Biggest changes', '/dashboards/changes'],
       ['Prices by kind', '/dashboards/kinds'],
       ['My money', '/dashboards/money'],
+    ])
+    await user.click(tabs.getByRole('button', { name: 'More' }))
+    expect(links(tabs).slice(4)).toEqual([
+      ['Disappeared', '/dashboards/gone'],
       ['Data health', '/dashboards/data'],
       ['USA vs Georgia', '/dashboards/usa'],
     ])
+    await user.keyboard('{Escape}')
     expect(tabs.getByRole('link', { name: 'Product prices' }).getAttribute('aria-current')).toBe('page')
     // Product prices is built (docs/PLAN_0.12.md, section 8): My list as a board, then the lists to choose another product.
     expect(await main().findByRole('heading', { name: 'My list' })).toBeTruthy()
@@ -181,18 +198,22 @@ describe('the tab bars', () => {
       '/resell': 'Ideas',
       '/resell/purchases': 'My purchases',
       '/resell/niches': 'Niches',
+      '/resell/ideas-results': 'How ideas did',
+      '/resell/books': 'Books',
+      '/resell/books/2026': 'Books 2026',
       '/resell/when': 'When to buy',
       '/resell/costs': 'Costs',
       '/brief': 'Money brief',
       '/dashboards/prices': 'Product prices',
       '/dashboards/data': 'Data health',
+      '/dashboards/gone': 'Disappeared',
     }
     for (const [path, name] of Object.entries(pages)) {
       const { unmount } = renderApp(path)
       await waitFor(() => expect(document.title).toBe(`${name} – GE Deal Tracker`))
       unmount()
     }
-    expect(new Set(Object.values(pages)).size).toBe(9)
+    expect(new Set(Object.values(pages)).size).toBe(13)
   })
 })
 

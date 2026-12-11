@@ -1,6 +1,6 @@
 # GE Deal Tracker: System design
 
-For version 0.10. Written on 2026-12-07. All numbers from the running app are from that day, between 09:37 and 09:56 Tbilisi time. Version 0.11 (the USA market) was added on 2026-12-08 and ran from that day until the PC restarted on 2026-12-09, with the USA off and no key, so it has no US numbers of its own. Its parts are marked "0.11". Version 0.12 (easier screens and dashboards) was added on 2026-12-09: it is built in the working folder and **not running yet**. Its parts are marked "0.12": two jobs, two tables, eight read-only endpoints and the design system in the web app.
+For version 0.10. Written on 2026-12-07. All numbers from the running app are from that day, between 09:37 and 09:56 Tbilisi time. Version 0.11 (the USA market) was added on 2026-12-08 and ran from that day until the PC restarted on 2026-12-09, with the USA off and no key, so it has no US numbers of its own. Its parts are marked "0.11". Version 0.12 (easier screens and dashboards) was added on 2026-12-09 and runs on this PC since 2026-12-10. Its parts are marked "0.12": two jobs, two tables, eight read-only endpoints and the design system in the web app. Version 0.13 was added on 2026-12-11: it is built in the working folder and **not running yet**. Its parts are marked "0.13": six new tables and one column, two jobs that read no site, Telegram set from the screen, receipts as files, and a server mode that is off by default.
 
 This guide explains how the parts of the app fit together, what is stored, and why it was built this way. The other guides:
 
@@ -9,7 +9,7 @@ This guide explains how the parts of the app fit together, what is stored, and w
 - 3. System design: this page.
 - [4. Technical flow](4-technical-flow.md): step by step, how one page of a site becomes a price on the screen.
 
-> **Version note.** The upgrade to 0.10 ran on 2026-12-07 at 09:37 (the log line "Repair of 0.10" and the file `backups\daily\before-update-2026-12-07-093726.dump`), the upgrade to 0.11 on 2026-12-08 at 13:56 (`before-update-2026-12-08-135624.dump`). Since the PC restarted on 2026-12-09 the app is not running; the working folder holds 0.12. The current state is in [HANDOFF](../HANDOFF.md#current-state).
+> **Version note.** The upgrade to 0.10 ran on 2026-12-07 at 09:37 (the log line "Repair of 0.10" and the file `backups\daily\before-update-2026-12-07-093726.dump`), the upgrade to 0.11 on 2026-12-08 at 13:56 (`before-update-2026-12-08-135624.dump`). The upgrade to 0.12 ran on 2026-12-10 at 11:08 (`before-update-2026-12-10-110830.dump`). The working folder holds 0.13. The current state is in [HANDOFF](../HANDOFF.md#current-state).
 
 Contents: [1. In one minute](#1-in-one-minute) · [2. The big picture](#2-the-big-picture) · [3. Data model](#3-data-model) · [4. Key design decisions](#4-key-design-decisions-and-why) · [5. Non-functional](#5-non-functional-qualities) · [6. A later move off this PC](#6-a-later-move-off-this-pc-future) · [7. Read more](#7-read-more)
 
@@ -25,6 +25,7 @@ Contents: [1. In one minute](#1-in-one-minute) · [2. The big picture](#2-the-bi
 - **History is the asset.** It cannot be read again later, so it is never deleted, and a copy of the database is made every day.
 - **0.11: the USA beside Georgia.** Two US sources, eBay and Best Buy, are asked only through their official APIs, with the owner's own keys, and only for the lines of "What to look for in the USA". Their offers are short copies that are deleted, never history. A pure calculation turns each US price into a landed price in lari.
 - **0.12: dashboards from the own database.** Two small jobs that read no site write derived tables, `price_changes` (every 30 minutes) and `kind_index_weeks` (once a week). The dashboards read those, `source_days`, the plans and purchases, and the US offers held. No dashboard calls a site or an API.
+- **0.13: signals, messages and money from the own database.** Disappearances of shop goods are kept as events with their return, and ideas are written down and judged after 7, 30 and 90 days (two jobs and four tables, no site read). Telegram is set from the screen, with the owner's own bot. The owner's books and receipts (files outside OneDrive). A server mode exists but is off unless set, and refuses to start where the project folder is.
 
 ---
 
@@ -43,11 +44,17 @@ Contents: [1. In one minute](#1-in-one-minute) · [2. The big picture](#2-the-bi
 | **API** | HTTP endpoints under `/api`, the guard that keeps the app local, and the files of the web app | `src/GeDeals.Api/Endpoints`, `LocalOnly.cs`, `Program.cs` |
 | **Web app** | React 19, built with Vite into `web/dist` and served by the API. All text in English | `web/src` |
 | **Extension** | "GE Deal Tracker" 1.3 for Chrome. Saves the page the owner has open. It asks the site for nothing | `extension/` |
-| **Alerts** | Messages in the app, and on Telegram if a bot is set up (not set up on 2026-12-07) | `src/GeDeals.Valuation/AlertDispatcher.cs`, `TelegramSender.cs` |
+| **Alerts** | Messages in the app, and on Telegram if a bot is set up (not set up on 2026-12-11). 0.13: the owner sets his bot in Settings and chooses what is sent | `src/GeDeals.Valuation/AlertDispatcher.cs`, `TelegramSender.cs` |
 | **Backups** | A daily `pg_dump`, a dump before every upgrade, a weekly checked restore, an optional second copy on another drive | `src/GeDeals.Api/Worker/Backup.cs`, `BackupChecker.cs` |
 | **Markets** (0.11) | Georgia and the USA, each on or off in the settings. The US sources are rows of `sources` with `market = 'US'`; while a market is off its sources are never read | `src/GeDeals.Core/Abroad/markets.json`, `abroad-sources.json`, `AbroadCatalog.cs` |
 | **US readers** (0.11) | eBay Browse API (a token from eBay's OAuth, then searches) and Best Buy Products API. They go through the same `SiteClient` as Georgian sites, with the run kind `Api` | `src/GeDeals.Collectors/Abroad` |
 | **Keys** (0.11) | The owner's keys, in the part `Keys` of the secrets file, never in the database or a log | `src/GeDeals.Core/Config/KeyStore.cs` |
+| **Disappearances** (0.13) | A case for each shop item that a whole round no longer has, with its return; counted live, only when clean | `src/GeDeals.Core/Shops/Disappearances.cs`, `src/GeDeals.Valuation/Shops/GoneService.cs`, `GoneCount.cs` |
+| **Idea marks** (0.13) | The job `Marks` writes down the ideas of the day and judges them after 7, 30 and 90 days | `src/GeDeals.Valuation/Shops/IdeaMarkService.cs`, `IdeaJudge.cs` |
+| **Phone messages** (0.13) | The Settings card, the link of the chat, the choice of what to send, a phone text of its own, the daily line of sites | `src/GeDeals.Valuation/TelegramService.cs`, `TelegramLinker.cs`, `TelegramSender.cs`, `PhoneText.cs`, `Shops/SavedSearchDrops.cs` |
+| **Books and receipts** (0.13) | Months and years of his own numbers, limit notes from official rules with their day, receipts as files | `src/GeDeals.Valuation/Books`, `src/GeDeals.Core/Books/seller-rules.json`, `src/GeDeals.Api/Books/ReceiptStore.cs` |
+| **Sell helper and timing** (0.13) | An asking range and ad text; when offers start and prices move, from our own prices | `src/GeDeals.Valuation/Shops/SellHelper.cs`, `SellService.cs`, `Timing.cs`, `TimingService.cs` |
+| **Server mode** (0.13) | Off unless `App:Mode=Server` and every start check passes: listen behind a proxy, one owner's login, files under one data folder | `src/GeDeals.Core/Config/ServerMode.cs`, `src/GeDeals.Api/ServerHost.cs`, `OwnerLogin.cs`, `deploy/` |
 | **Landed cost and US ideas** (0.11) | The landed price of a US price (pure, no database), pairs of US offers with Georgian products, ideas from the USA | `src/GeDeals.Valuation/Abroad`; rules and tariffs in `src/GeDeals.Core/Abroad/import-rules.json`, `forwarders.json`, `parcel-weights.json`, `us-versions.json` |
 
 The four .NET projects have strict borders. `Collectors` and `Valuation` do not know each other. They meet only in the database and in the host. `Core` holds what both need (tables, data files, rules for kinds and sizes) and never calls a site. More: [TECHNICAL.md, section 1](../TECHNICAL.md#1-architecture) and [TECHNICAL_SHOPS.md, section 2](../TECHNICAL_SHOPS.md#2-parts-of-the-code).
@@ -65,7 +72,7 @@ flowchart TB
     official["Official sources<br/>National Bank, Geostat, NHTSA"]
     usapi["US official APIs (0.11)<br/>eBay Browse, Best Buy Products<br/>off until the owner's key"]
     rules[("Rules and tariffs in the code (0.11)<br/>Georgian customs, forwarders,<br/>parcel weights")]
-    tg["Telegram<br/>(optional, not set up)"]
+    tg["Telegram Bot API<br/>(optional, the owner's own bot;<br/>0.13: set in Settings, not set up)"]
     chrome["Owner's Chrome<br/>with the extension"]
 
     owner -- "uses in the browser<br/>127.0.0.1:5080" --> app
@@ -86,7 +93,7 @@ What crosses the border:
 |---|---|---|
 | App to sites | Anonymous requests, nearly all GET (the mymarket API takes a POST with the search; mymarket is stopped today). No login, cookies or tokens | One request at a time per site, 3 seconds or more between them (5 for shops), a page limit per day |
 | Extension to app | Facts of the page the owner has open | Only the extension may send them (its fixed id), and only to the `/api/page-imports` routes |
-| App to Telegram | Text of an alert | Only from the real app on port 5080. A copy writes the message to its log |
+| App to Telegram | Text of an alert | Only from the real app on port 5080. A copy writes the message to its log. **0.13**: also `getMe` once when a token is saved, `getUpdates` for at most 5 minutes while the chat is linked, `deleteWebhook` only from its button. Only kinds the owner chose, only alerts made after that, at most 10, 20 or 50 a day; the phone text never holds seller data, his buying prices, break-even, money totals, profit, receipts or keys |
 | App to eBay and Best Buy (0.11) | Searches of "What to look for in the USA" (a barcode, a maker code, a model, words), the owner's key, and for eBay the ZIP 19726 of USA2Georgia's warehouse for the shipping price | Only while the USA and the source are on, its rules answered (and eBay's approval said), within the calls of the day (eBay 400, Best Buy 300 at first) and 3 seconds apart. A refused key stops the source. A copy of the app never reads a key, so it never calls them |
 | Owner to app | Everything else | Only from this PC |
 
@@ -172,7 +179,7 @@ The other jobs of the worker. Most run once a Tbilisi day; some only when there 
 
 | Job | When | What it does |
 |---|---|---|
-| `Backup` | Once a day, first. If it fails, again every hour | `pg_dump` of the day. The lanes pause while it runs; each site's next page is kept, so nothing is lost |
+| `Backup` | Once a day, first. If it fails, again every hour | `pg_dump` of the day. The lanes pause while it runs; each site's next page is kept, so nothing is lost. 0.13: then copies new receipt files into `backups\receipts` |
 | `SourceDays` | Once a day, from 06:00 | Data health for every site |
 | Rates | Every 6 hours and on a new day. If it fails, again after 15 minutes | Exchange rates from the National Bank |
 | `Valuation` | Once a day | Second-hand normal prices and verdicts |
@@ -183,8 +190,10 @@ The other jobs of the worker. Most run once a Tbilisi day; some only when there 
 | `Brief` | Once a day, from 08:00 | The money brief |
 | `Evidence` | Once a day | Geostat and NHTSA facts |
 | Restore check | Sundays from 05:00, beside the other work | See [5.5](#55-backups-and-restore) |
-| `Changes` (0.12) | At once after a start, then 30 minutes after its last finished run. After a failure it waits an hour, so it never holds back the reading. It comes after the queued jobs and before watched items and sweeps | Reads the new rows of `shop_prices` above its own mark and adds each like-for-like price change to `price_changes`. Reads no site, so it runs also with reading off and on a copy |
+| `Changes` (0.12) | At once after a start, then 30 minutes after its last finished run. After a failure it waits an hour, so it never holds back the reading. It comes after the queued jobs and before watched items and sweeps | Reads the new rows of `shop_prices` above its own mark and adds each like-for-like price change to `price_changes`. Reads no site, so it runs also with reading off and on a copy. 0.13: when a run added rows, the new drops are matched to saved searches for the phone (only while Price drops is chosen) |
 | `KindIndex` (0.12) | At its first chance on or after Monday 06:00 when a full week (Monday to Sunday) is not written yet; right after `SourceDays`. After a failure: an hour, at most 3 tries a day | Writes every missing full week into `kind_index_weeks`, oldest first, so a PC that was off on Monday loses nothing. Reads no site |
+| `Marks` (0.13) | Once a day from 07:00, with or without reading, when there are shop goods, purchases or marks | Writes down the ideas of the day into `idea_marks` and judges those whose 7, 30 or 90 days have come into `idea_outcomes`, 500 at a time. Reads no site |
+| `PhoneSites` (0.13) | Once a day from 09:00, only while "Sites that stopped" is chosen in Settings, Messages on your phone | One silent Telegram line with the sites whose trouble began since yesterday. Reads no site |
 
 Every site has a **daily page limit** (2 to 200 pages, median 40 on 2026-12-07) and a **pause** (shops: 5 to 10 seconds). Until 20:00 the round leaves 1/20 of each site's pages free for "Update now". The step-by-step flow is in [4. Technical flow](4-technical-flow.md).
 
@@ -244,6 +253,8 @@ flowchart LR
 Wrong input to any of them gives 400 with the name of the field. The shapes of the answers are in `src/GeDeals.Core/Dtos/DashboardDtos.cs` and, for the web, in `web/src/api/types.ts`; a test (`ContractTests`) keeps the two the same.
 
 **The design system.** [DESIGN.md](../../DESIGN.md) holds the rules of the look; the code follows them through tokens in `web/src/index.css` (`@theme`): named type sizes (`text-figure`, `text-title`, `text-body`, `text-caption`, `text-tab`), a radius name, colours as light and dark pairs (`light-dark()`), a diverging pair for direction (`down` blue, `up` orange), a blue ramp for amounts (`heat1` to `heat5`, with an icon colour per step) and five series colours, checked for colour blindness. Shared parts in `web/src/components`: `TabBar` (with More from 7 tabs), `StatTile`, `Age`, `TooEarly`, `Change`, `FilterRow`, `ChartCard`, and `seriesColour` in `web/src/lib/colours.ts`, which gives a shop the same colour whatever other shops are hidden. A web test fails if a file in `src` uses a size or radius outside the tokens.
+
+**0.13 in the web app.** Dashboards has 4 tabs and More (Disappeared, Data health, USA vs Georgia); Buy to resell has 4 tabs and More (Books, How ideas did, When to buy, From the USA while the USA is on, Costs, Money brief). New pages: Disappeared, How ideas did, Books and a year of it, Help me sell, the view From our prices in When to buy, the card Messages on your phone in Settings, and, only in server mode, a sign-in page. The Books and timing charts are HTML columns, not Recharts. Each view follows [DESIGN.md](../../DESIGN.md): a lead line, one filter row, stat tiles, one chart with its table, ages on every price, "Too early to say: from <day>" or "Not enough history yet: from <day>" with its day.
 
 ---
 
@@ -479,6 +490,76 @@ What each one holds, in words:
 
 Blank sizes were not read for this guide (only GET requests to the app were made; the database was not queried).
 
+**The tables of 0.13** (not running yet). Five migrations, each only adds: `Version013Fresh`, `Version013Gone`, `Version013Marks`, `Version013MarkSeen`, `Version013Money`.
+
+```mermaid
+erDiagram
+    SHOP_ITEMS ||--o{ ITEM_DISAPPEARANCES : "cascade"
+    SHOP_LISTS ||..o{ LIST_ROUNDS : "one per finished round"
+    IDEA_MARKS ||--o{ IDEA_OUTCOMES : "after 7, 30, 90 days"
+    FLIPS |o..o{ IDEA_MARKS : "hold or sell (set null)"
+    FLIPS |o--o{ RECEIPTS : "restrict"
+    MONEY_ENTRIES |o--o{ RECEIPTS : "restrict"
+    ITEM_DISAPPEARANCES {
+        bigint item_id FK
+        date first_seen_on
+        date last_seen_on
+        date gone_on
+        date back_on "null until seen again"
+        text why_left_out "null: counted"
+        bool backfilled
+    }
+    LIST_ROUNDS {
+        text source_code PK
+        text list_key PK
+        date round_done_on PK
+        int live_items
+        int gone_items
+        int back_next_round
+        bool rotating
+    }
+    IDEA_MARKS {
+        bigint id PK
+        date day
+        text kind "chance, budget, niche, good, usa, hold"
+        numeric price
+        numeric reference "compared to"
+        timestamptz reference_seen_at
+    }
+    IDEA_OUTCOMES {
+        bigint mark_id PK
+        smallint after_days PK
+        text result "held, shrank, gone, unknown"
+        numeric change_pct
+    }
+    MONEY_ENTRIES {
+        int id PK
+        date day
+        text kind
+        numeric amount_gel
+        text note "at most 80"
+    }
+    RECEIPTS {
+        int id PK
+        text file_name "a label only"
+        text sha256
+        text stored_name "guid.ext"
+    }
+```
+
+| Table | One row is | Notes |
+|---|---|---|
+| `item_disappearances` (0.13) | A shop item that a whole round of its site no longer had: first seen, last seen, noticed gone, back on, the round of its list, why it is left out (or null), backfilled or not | **Derived** from `shop_items`, so `ON DELETE CASCADE`. Written by the reader in the same transaction that marks the item gone; the return by the ingestor. At the upgrade, one backfilled row per item gone that day |
+| `list_rounds` (0.13) | One finished round of one list: live and gone goods, how many of those came back the next round, rotating or not | Seeded from `shop_lists` by the migration |
+| `idea_marks` (0.13) | One idea on the day it was shown: kind, thing (item, product, niche or purchase), price, what it was compared to and when that was seen, reason | Only grows. A deleted site or purchase sets its keys to null; the mark stays and is judged "unknown". Once a day per thing is kept by the code, not by an index |
+| `idea_outcomes` (0.13) | One look at a mark after 7, 30 or 90 days: result, the price compared to then, the lowest asked, the change | Only grows; `CASCADE` with its mark |
+| `money_entries` (0.13) | A cost not tied to a purchase: day, kind (transport, fees, ads, packaging, phone and internet, other), amount, a short note | `amount_gel > 0` |
+| `receipts` (0.13) | A file of the owner's: its cleaned name (a label), type, size, SHA-256 and the stored name | Exactly one of `flip_id`, `entry_id` (a check); both `RESTRICT`, so a purchase with receipts cannot be deleted by accident. The file itself is outside the database |
+| `flips.sell_facts` (0.13) | The choices of Help me sell (condition, box, warranty, included, city, note, Georgian or not) | A nullable jsonb column |
+| `source_days.seen_7d` (0.13) | Goods of the site seen in the last 7 days | Null where it cannot be told for old rows |
+
+New settings live in the jsonb row of `settings`: `Phone` (kinds chosen, most a day, since when) and `Books` (the status). The Telegram token and chat are not in the database: they are in the part `Keys:telegram` of the secrets file.
+
 ### 3.3 Kinds
 
 A **kind** is a list such as "Milk" or "Mobile phones". For shops, kinds are **not a table**. They live in a data file in the code, `src/GeDeals.Core/Shops/shop-kinds.json` (about 350 kinds and groups, up to three levels), with their words in English and Georgian. A product stores only the code (`kind_code`).
@@ -556,7 +637,7 @@ Seen in the running app on 2026-12-07:
 |---|---|
 | Shop items / products offered now / products offered in 2 or more shops | about 249,000 / 244,000 / 2,600 |
 | Shop sites that gave goods | 217 |
-| Items seen in the last 2 days | 98% |
+| Items seen in the last 2 days (the measure until 0.12; from 0.13 the share is of 7 days) | 98% |
 | Second-hand listings | 890 (651 active) |
 | Database | 0.83 GB |
 | Daily dump (packed) | 34 MB (`ge_deals-2026-12-07.dump`) |
@@ -582,6 +663,8 @@ Growth: the plan estimated about 2.5 GB of database after a year with all sites 
 
 **0.12.** The limit for every dashboard answer is the same: median under 300 ms, none over 500 ms. Only Data health was timed on real data (a copy of the dump of 9 Dec on port 5081, 5 tries each): median 0.17 to 0.18 s, at most 0.43 s; the USA market 0.03 s. Biggest changes, Prices by kind, My money, USA vs Georgia and the Home tiles were not timed on real data, nor the jobs `Changes` and `KindIndex`. No new view and no Home tile asks `/api/data/health` or `/api/shops/home` (about 4 s each in one sample on 8 Dec); the older Home blocks still come from `/api/shops/home`, and the page does not wait for them. The first load of the web app is about 747 KB (limit 750 KB); dashboards, Buy to resell, Settings and second-hand pages load when first opened.
 
+**0.13, timed on copies restored from daily dumps** (reading off; limit: median under 300 ms, none over 500 ms): Disappeared 0.28 to 0.37 s with today's short history, but 0.8 to 1.5 s when every good of the period is in scope, so it must be timed again as the history grows; How ideas did with 91,250 made-up marks a median of 173 to 275 ms; When to buy, the biggest kind, a median of about 200 ms; the job `Marks` 15 to 20 s to write and 2.4 s to judge a day of 750 looks. Help me sell, Books and the Telegram card were not timed on real data.
+
 ### 5.2 Memory
 
 **Not measured for this guide.** What the code does to keep it low:
@@ -601,9 +684,14 @@ Growth: the plan estimated about 2.5 GB of database after a year with all sites 
 | A test copy changes the real data | A copy runs on another port with its own database. The app refuses to start with `ge_deals` on any port but 5080, before any connection. A copy reads no site unless told to, and never sends a Telegram message (it writes it to its log) |
 | The password leaks | It lives in `.secrets/appsettings.Local.json` and in the copies of that file inside `backups\program-0.7`, `-0.8` and `-0.9` (made by hand at each upgrade); never in logs. **The project folder is in OneDrive, so the first file may be copied to the cloud.** The copies are in `ge-deal-tools`, outside OneDrive |
 | A bad upgrade | A dump before the migrations. If the dump fails, nothing changes and the app does not start |
+| The Telegram token leaks (0.13) | Kept only in the part `Keys:telegram` of the secrets file; typed into a password field, checked for its form before any call, never sent back to the browser, never in the database, a dump, an alert row or a log (the `HttpClient` of Telegram has no loggers, because the token is part of the URL). **In OneDrive, so in the cloud too**; the card says so. If it may have leaked: `/token` in @BotFather, then paste the new one; Remove Telegram deletes it from this PC |
+| A stranger presses Start on the bot (0.13) | Only a private chat whose text is exactly `/start <code>`, with the one-time code of the last 5 minutes, is linked. Only the chat number is kept |
+| A receipt file that is not what it says (0.13) | Accepted only when its first bytes match PDF, JPEG or PNG, at most 10 MB; stored under a new name; opened only as a download (`attachment`), never shown inline; the app never reads inside it |
 | A US key leaks (0.11) | Kept only in the secrets file (part `Keys`); typed into password fields and never sent back to the browser, never in the database, a dump or a log. Best Buy's key travels in the address of its request, so addresses that are stored are kept without it. A copy of the app may not save one (409) and never reads one. **In OneDrive, so in the cloud too**; the card says so. Remove the key on its card, and ask the source for a new one if it may have leaked |
 
 There is no login. Any program running on this PC as this user can reach the app and the database anyway.
+
+**Server mode (0.13, off by default).** Only `App:Mode=Server` changes the rows above, and only when the app also has an owner login (a PBKDF2 hash in the part `Owner` of its secrets file), a public host and a data folder, on a machine without the project folder: otherwise it refuses to start before any connection. Then it listens on `App:Urls` behind Caddy (HTTPS), answers only its public host, takes changes only from `https://<host>`, needs the owner's cookie (`__Host-`, HttpOnly, Secure, SameSite=Strict, 30 days) on every `/api` route but the login, allows 5 tries of the login a minute per address, sends HSTS, and believes forwarded headers only from loopback or `App:TrustedProxy`. All its files are under `Paths:Data`. How to run it on a server of your own: [server.md](server.md). On this PC it can never be on.
 
 ### 5.4 Privacy
 
@@ -612,6 +700,7 @@ There is no login. Any program running on this PC as this user can reach the app
 - Shop titles lose Georgian mobile numbers. A page saved with the extension is cleaned more strictly, because it can be any page.
 - Raw answers of second-hand sites are kept in `data/raw` only after scrubbing. Shop answers are not kept, except a page that failed to read: 7 days, at most 3 per site, without phones and e-mail addresses, so a reader can be fixed without asking the site again. Never for boards of private sellers.
 - Official records with owners' names (the Public Registry) are only linked, never read. Of a car's VIN only the first 11 characters are ever sent.
+- **0.13**: phone messages hold only what the owner chose (prices, shops, ages and the shop's link), never seller data, his buying prices, break-even, money totals, profit, receipts or keys. The bot keeps only the chat number, never the sender's name. A receipt may hold the name of the person he bought from or sold to: it is his own paper, kept as a file on this PC (outside OneDrive) and in its backups, never read, never shown outside its row, never sent, never in the CSV. A note of a cost with a phone number in it is refused ("Leave out phone numbers."); the note of an ad loses its phone numbers. Disappearances say "disappeared", never "sold": nothing about a buyer is known or kept.
 - **0.11**: of a US offer no seller name or id, no feedback, no picture and no description is kept: only facts of the offer such as price, shipping, delivery days, condition, title, codes, weight, box, the end of the listing and the link. The US APIs get only the searches of the owner's list, never his purchases or Georgian prices.
 
 ### 5.5 Backups and restore
@@ -626,7 +715,9 @@ flowchart LR
     offers[("abroad_offers (0.11)<br/>its rows are never in a dump")]
 ```
 
-Since 0.11 the daily dump has `--exclude-table-data=abroad_offers`: the table is in it, its rows are not, as the licences of eBay and Best Buy ask. A restore therefore has no US offers; they come back at the next reading. The keys are not in a dump either (they are in the secrets file). The two tables of 0.12, `price_changes` and `kind_index_weeks`, are in the dump with their rows.
+Since 0.11 the daily dump has `--exclude-table-data=abroad_offers`: the table is in it, its rows are not, as the licences of eBay and Best Buy ask. A restore therefore has no US offers; they come back at the next reading. The keys are not in a dump either (they are in the secrets file). The two tables of 0.12, `price_changes` and `kind_index_weeks`, are in the dump with their rows, and so are the tables of 0.13.
+
+**Receipts (0.13)** are files, not rows: `pg_dump` holds their rows only. After each daily dump the backup job copies every new receipt file into `backups\receipts\`, named by its SHA-256, and never deletes there; with a second drive chosen, the copies go there too. The weekly checked restore also checks that every receipt row older than the newest dump has its file there, and says "n receipt files missing" otherwise.
 
 | What | Rule | State on 2026-12-07 |
 |---|---|---|
@@ -635,7 +726,7 @@ Since 0.11 the daily dump has `--exclude-table-data=abroad_offers`: the table is
 | Row counts | Of `shop_prices`, `shop_items`, `shop_stock`, `listings`, `flips`, written before and after the dump. A restore must land between the two | First dump with counts: the next daily one |
 | Checked restore | Into a scratch database, needs free disk of about twice the database | **Never run on real data yet** |
 | Second copy | On another drive, chosen in Settings, Data | **Not set up.** Today all copies are on drive C:, next to the database |
-| Program copies | `backups\program-0.7`, `-0.8`, `-0.9` (and `-0.10` at the upgrade to 0.11), made by hand at each upgrade, to go back: the program, the secrets file, a dump of the database (`ge_deals.dump`) and the row counts before (`counts-before.txt`) | Present. Dumps: 0.7 1.3 MB, 0.8 34 MB, 0.9 38 MB |
+| Program copies | `backups\program-0.7`, `-0.8`, `-0.9` (and `-0.10`, `-0.11`, `-0.12` at the later upgrades), made by hand at each upgrade, to go back: the program, the secrets file, a dump of the database (`ge_deals.dump`) and the row counts before (`counts-before.txt`) | Present. Dumps: 0.7 1.3 MB, 0.8 34 MB, 0.9 38 MB |
 
 How to restore by hand: [README, Restore a copy](../../README.md#restore-a-copy). Never restore over `ge_deals`; always into a new database. The way back to 0.9: [HANDOFF](../HANDOFF.md#way-back-to-09). The way back from 0.11 to 0.10: [HANDOFF](../HANDOFF.md#way-back-to-010).
 
@@ -657,18 +748,18 @@ How to restore by hand: [README, Restore a copy](../../README.md#restore-a-copy)
 
 ## 6. A later move off this PC (future)
 
-**Nothing of this is planned in detail or built.** The owner said: "for now it is in this pc but dont worry we will move on next stage later not right now". 0.10 only made two steps that make a move easier: the port and database settings, and the second copy of the backups.
+The owner said: "for now it is in this pc but dont worry we will move on next stage later not right now". 0.10 made two steps that make a move easier: the port and database settings, and the second copy of the backups. **0.13 builds a server mode and a package, but rents and deploys nothing**: it is off unless `App:Mode=Server`, and it refuses to start without an owner login, a public host and a data folder, or where the project folder is ([5.3](#53-safety)). The short page: [SERVER.md](../SERVER.md); every step: [server.md](server.md). The table below says what server mode answers to each tie to this PC.
 
 What is tied to this PC today, and what a move would have to change:
 
 | Today | Would change |
 |---|---|
-| Listens on `127.0.0.1`, no login | A real login, HTTPS, and a new review of the origin checks |
-| Secrets in a local file (in OneDrive) | A secret store of the host |
+| Listens on `127.0.0.1`, no login | A real login, HTTPS, and a new review of the origin checks. **0.13 server mode**: one owner's cookie login with a rate limit, HTTPS by Caddy, only the public host and its `https://` origin |
+| Secrets in a local file (in OneDrive) | A secret store of the host. **0.13 server mode**: `secrets.json` (mode 600) under `Paths:Data` |
 | PostgreSQL in a portable folder on drive C: | A managed or separate database server; restore tested there first |
 | Worker, lanes and web in one process | Perhaps reading in a process of its own, so a slow job does not slow the screens. The rule "one request at a time per site" must then hold across processes |
-| Backups on the same disk (second copy optional) | Copies in another place by default |
-| Extension allowed only for `127.0.0.1:5080` | A new host permission and a new way to prove the extension |
+| Backups on the same disk (second copy optional) | Copies in another place by default. **0.13**: `deploy/backup.sh` copies dumps and receipts off the server, encrypted |
+| Extension allowed only for `127.0.0.1:5080` | A new host permission and a new way to prove the extension. **0.13**: not done; Save a page works only with the app on the PC |
 | Requests come from the owner's home internet | A server address may be treated differently by the sites. `robots.txt`, the pauses and the page limits stay the same |
 | Times and days in Tbilisi time | No change needed: already stored in UTC and turned into Tbilisi days in one place |
 
@@ -688,5 +779,7 @@ What is tied to this PC today, and what a move would have to change:
 | Why 0.10 was built, and what was left out | [PLAN_0.10.md](../PLAN_0.10.md) |
 | The USA, landed cost, and what 0.11 built differently (section 19) | [PLAN_0.11.md](../PLAN_0.11.md) |
 | Easier screens, the dashboards, and what 0.12 built differently (section 20) | [PLAN_0.12.md](../PLAN_0.12.md) |
+| Disappeared goods, how ideas did, phone messages, books, help me sell, timing, server mode, and what 0.13 built differently | [PLAN_0.13.md](../PLAN_0.13.md) |
+| Server mode in short, and every step on a server | [SERVER.md](../SERVER.md), [server.md](server.md) |
 | The look: tokens, colours, charts, wording | [DESIGN.md](../../DESIGN.md) |
 | All shops: load, size, speed | [PLAN_MARKET.md](../PLAN_MARKET.md) |

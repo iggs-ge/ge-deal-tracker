@@ -101,6 +101,22 @@ public class FlipHoldTests(TestDatabase database) : ShopTest(database)
         Assert.All(await AlertsAsync(), a => Assert.Null(a.FlipId));
     }
 
+    /// <summary>docs/PLAN_0.13.md, section 7.4, test 7: the phone gets the shop's price and its age, never what he paid or needs.</summary>
+    [Fact]
+    public async Task On_the_phone_hold_or_sell_never_shows_his_buying_price_or_break_even()
+    {
+        await ReadDaysAsync(Dec4, Dec20, _ => 1_049);
+        await AddAsync(Purchase(await ProductAsync()));
+        await PhoneOnAsync(PhoneKind.Hold);
+        await ReadDaysAsync(Dec20.AddDays(1), new(2026, 12, 28), d => d.Day == 28 ? 999 : 1_049, tell: true);
+
+        var sent = Assert.Single(Telegram.Sent);
+        Assert.Equal("Hold or sell: Shops now ask 999 ₾ for iPhone 15 128GB (seen today), below what you need. Your numbers are in the app.", sent);
+        foreach (var his in new[] { "1,049", "1049", "1,125", "1125", "2,098", "2098", "2,138", "40" })
+            Assert.DoesNotContain(his, sent);
+        Assert.Contains("break-even 1,125.27 GEL", Assert.Single(await AlertsAsync()).Text); // the app keeps his numbers
+    }
+
     [Fact]
     public async Task The_line_is_the_cheapest_shop_of_the_day_he_bought_also_when_he_paid_more()
     {

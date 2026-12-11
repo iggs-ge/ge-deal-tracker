@@ -47,6 +47,7 @@ internal sealed class ChanceService(AppDbContext db, AlertDispatcher dispatcher,
             var today = TbilisiTime.Today(clock);
             var start = TbilisiTime.StartOfDayUtc(today);
             var left = chances.MostADay - await db.Alerts.CountAsync(a => a.Code == Code && a.CreatedAt >= start, ct);
+            var pages = await db.ShopItems.AsNoTracking().Where(i => items.Contains(i.Id)).Select(i => new { i.Id, i.SeenAt, i.Url }).ToDictionaryAsync(i => i.Id, ct);
             alerts.AddRange(fit
                 .Where(x => !told.Contains(x.Pick.Candidate.ItemId))
                 .Take(Math.Max(0, left))
@@ -54,6 +55,7 @@ internal sealed class ChanceService(AppDbContext db, AlertDispatcher dispatcher,
                 {
                     Kind = AlertKind.ShopPrice, Code = Code, ShopItemId = x.Pick.Candidate.ItemId, CreatedAt = now,
                     Text = Text(x.Idea, x.Pick, choices.Money, found.Profiles.GetValueOrDefault(x.Idea.Category)?.CostsSet == true, JudgeOn(x.Idea, x.FirstSeen, today)),
+                    PhoneText = Phone(x.Idea, x.Pick, pages.GetValueOrDefault(x.Pick.Candidate.ItemId)?.SeenAt, pages.GetValueOrDefault(x.Pick.Candidate.ItemId)?.Url, now),
                 }));
         }
 
@@ -109,6 +111,11 @@ internal sealed class ChanceService(AppDbContext db, AlertDispatcher dispatcher,
         lines.Add("We see prices and stock, not sales.");
         return string.Join('\n', lines);
     }
+
+    /// <summary>The phone text (docs/PLAN_0.13.md, section 7.1): the price, the shop, its age and what it is compared with; never his budget or what is left over.</summary>
+    internal static string Phone(ResellIdeaDto idea, BudgetPick pick, DateTimeOffset? seen, string? url, DateTimeOffset now) =>
+        PhoneText.Chance(idea.Line.Name, pick.Candidate.Price, idea.Line.Price.ShopName, seen,
+            Source(BudgetMix.SellFrom(idea.Evidence[0], idea.Reference, pick.FromSecondHand ? pick.Candidate.SecondHand : null), idea.SecondHand).Replace(" GEL", " ₾"), url, now);
 
     /// <param name="secondHand">How a price of private ads is made: the lower quarter less the negotiation (SecondHandPrices.Rule), not a usual asking price.</param>
     private static string Source(ResellEvidence from, SecondHandDto? secondHand)

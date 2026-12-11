@@ -5,7 +5,7 @@ using Microsoft.AspNetCore.Server.Kestrel.Core;
 namespace GeDeals.Api;
 
 /// <summary>
-/// The app has no login. It listens on this PC only, and these checks keep pages of other websites that are open in the
+/// On this PC the app has no login. It listens on this PC only, and these checks keep pages of other websites that are open in the
 /// same browser from using it. There is no CORS policy, so they cannot read answers either.
 /// </summary>
 internal static class LocalOnly
@@ -30,11 +30,18 @@ internal static class LocalOnly
         var origins = Hosts.Select(h => $"http://{h}:{port}").ToList();
         if (app.Environment.IsDevelopment())
             origins.AddRange(Hosts.Select(h => $"http://{h}:5173")); // npm run dev
+        // Server mode (docs/PLAN_0.13.md, section 11.2): only the public host, and changes only from its https:// origin. Nothing else.
+        var hosts = Hosts.ToList();
+        if (ServerMode.IsOn(app.Configuration) && ServerMode.PublicHost(app.Configuration) is { } publicHost)
+        {
+            hosts = [publicHost];
+            origins = [$"https://{publicHost}"];
+        }
 
         app.Use(async (context, next) =>
         {
             // Another name that points to 127.0.0.1 (DNS rebinding).
-            if (!Hosts.Contains(context.Request.Host.Host, StringComparer.OrdinalIgnoreCase))
+            if (!hosts.Contains(context.Request.Host.Host, StringComparer.OrdinalIgnoreCase))
             {
                 context.Response.StatusCode = StatusCodes.Status400BadRequest;
                 return;

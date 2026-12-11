@@ -10,6 +10,8 @@ import { NumberField, SelectField, TextField } from './forms'
 import { Icon } from './icons'
 import { useToast } from './toast'
 import { ActionError, Button, Dialog, linkClass } from './ui'
+import { canSendDrops } from './Phone'
+import { PhoneLine } from './WatchDialog'
 
 const MOST = 30
 const MAX_NAME = 100
@@ -104,6 +106,7 @@ function SaveDialog({ settings, path, proposed, onClose }: { settings: ShopSetti
         ) : (
           <p className="text-sm text-muted">{t('saved.noMessages')}</p>
         )}
+        {(known || line || canSendDrops(path)) && <PhoneLine />}
         <div className="flex flex-wrap items-center justify-end gap-3">
           <ActionError error={save.error ?? track.error} />
           <Button onClick={onClose}>{t('common.cancel')}</Button>

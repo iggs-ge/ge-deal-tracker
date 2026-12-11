@@ -10,6 +10,7 @@
 
   <ItemGroup>
     <InternalsVisibleTo Include="GeDeals.Valuation.Tests" />
+    <InternalsVisibleTo Include="GeDeals.Api.Tests" />
   </ItemGroup>
 
 </Project>

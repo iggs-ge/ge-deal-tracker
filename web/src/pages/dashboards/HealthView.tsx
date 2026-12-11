@@ -19,7 +19,7 @@ const addDays = (day: string, days: number) => new Date(Date.parse(`${day}T00:00
 const timeOf = (day: string) => Date.parse(`${day}T00:00:00Z`)
 
 /**
- * Dashboards, Data health (docs/PLAN_0.12.md, section 11): how much of the goods the app saw in 2 days, day by day, weighted by goods; each site day by
+ * Dashboards, Data health (docs/PLAN_0.12.md, section 11): how much of the goods the app saw in 7 days, day by day, weighted by goods; each site day by
  * day with its one action; then the health table of each site as it was under Settings, Sites. The USA: counts only.
  */
 export function HealthView() {

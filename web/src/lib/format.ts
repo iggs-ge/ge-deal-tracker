@@ -99,6 +99,11 @@ export function createFormat(t: (key: Key, params?: Params) => string) {
       const [, month, day] = value.split('-').map(Number)
       return `${day} ${MONTHS[month - 1]}`
     },
+    /** "8 Dec" this year, "8 Dec 2026" otherwise (DESIGN.md, Wording). */
+    dayNear(value: string) {
+      const [year, month, day] = value.split('-').map(Number)
+      return `${day} ${MONTHS[month - 1]}${String(year) === today().slice(0, 4) ? '' : ` ${year}`}`
+    },
     /** A YYYY-MM-DD day with its weekday: "Tue 8 Dec". */
     weekDay(value: string) {
       const [year, month, day] = value.split('-').map(Number)

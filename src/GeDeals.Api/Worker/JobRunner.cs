@@ -11,7 +11,7 @@ namespace GeDeals.Api.Worker;
 
 /// <summary>Decides what is due and runs it, one job at a time (docs/TECHNICAL.md, section 5).</summary>
 internal sealed class JobRunner(
-    IServiceScopeFactory scopes, JobQueue queue, ShopBoard shops, Backup backup, BackupChecker checker, TimeProvider clock, ILogger<JobRunner> logger)
+    IServiceScopeFactory scopes, JobQueue queue, ShopBoard shops, Backup backup, BackupChecker checker, Books.ReceiptStore receipts, TimeProvider clock, ILogger<JobRunner> logger)
 {
     private static readonly TimeSpan RatesEvery = TimeSpan.FromHours(6), RatesRetry = TimeSpan.FromMinutes(15),
         RotationEvery = TimeSpan.FromMinutes(15), RotationRecomputeEvery = TimeSpan.FromHours(1), ExpiredEvery = TimeSpan.FromHours(1),
@@ -23,6 +23,10 @@ internal sealed class JobRunner(
     private const int CatalogEveryDays = 7, TriesADay = 3;
     /// <summary>The checked restore of every Sunday, after the daily backup of midnight (docs/PLAN_0.10.md, section 8.3).</summary>
     private const int RestoreCheckHour = 5;
+    /// <summary>The ideas of the day are written down and the old ones judged from this hour in Tbilisi (docs/PLAN_0.13.md, section 6.4).</summary>
+    private const int MarksHour = 7;
+    /// <summary>The daily line of sites that stopped, on the phone (docs/PLAN_0.13.md, section 7.2).</summary>
+    internal const int PhoneSitesHour = 9;
     private static readonly TimeSpan DailyRetry = TimeSpan.FromHours(1);
 
     // Doing these again after a restart is harmless: the limits for requests are counted in the database.
@@ -201,6 +205,15 @@ internal sealed class JobRunner(
         if (DueToday(JobKind.Brief, today, now) && now.ToOffset(TbilisiTime.Offset).Hour >= IBriefService.MorningHour
             && (await db.ShopItems.AnyAsync(ct) || await db.Flips.AnyAsync(ct)))
             return new Job(JobKind.Brief);
+        // How ideas turned out (docs/PLAN_0.13.md, section 6.4): from 07:00, on its own (it uses nothing of the 08:00 brief, so it usually runs before it);
+        // reads no site, so also without reading.
+        if (DueToday(JobKind.Marks, today, now) && now.ToOffset(TbilisiTime.Offset).Hour >= MarksHour
+            && (await db.ShopItems.AnyAsync(ct) || await db.Flips.AnyAsync(ct) || await db.IdeaMarks.AnyAsync(ct)))
+            return new Job(JobKind.Marks);
+        // Reads no site, so also without reading. Only while the owner chose this message (Settings, Messages on your phone).
+        if (DueToday(JobKind.PhoneSites, today, now) && now.ToOffset(TbilisiTime.Offset).Hour >= PhoneSitesHour
+            && ((await db.Settings.AsNoTracking().SingleOrDefaultAsync(ct))?.Data.Phone.Kinds.Contains(PhoneKind.Sites) ?? false))
+            return new Job(JobKind.PhoneSites);
         if (reads && DueToday(JobKind.Evidence, today, now) && (plan.Usable(SourceCodes.Nhtsa) || plan.Usable(SourceCodes.Geostat)))
             return new Job(JobKind.Evidence);
         if (_rotated.Count > 0 && !(now < _rotationRecomputedAt + RotationRecomputeEvery))
@@ -275,6 +288,7 @@ internal sealed class JobRunner(
             case JobKind.Backup:
                 var day = TbilisiTime.Today(clock);
                 await shops.WhileClosedAsync(() => BackupAsync(db, day, ct), ct);
+                await MirrorReceiptsAsync(db, ct);
                 // After the lanes opened again: a USB stick can be slow.
                 if (backup.HasDay(day))
                     await checker.CopyAsync(day, ct);
@@ -283,10 +297,13 @@ internal sealed class JobRunner(
                 logger.LogInformation("Data health of the day written for {Sites} sites", await SourceDays.WriteAsync(db, clock.GetUtcNow(), ct));
                 break;
             case JobKind.Changes:
+                var lastChange = await db.PriceChanges.MaxAsync(c => (long?)c.Id, ct) ?? 0;
                 var (added, mark) = await PriceChanges.FindAsync(db, _changesMark, clock.GetUtcNow(), ct);
                 _changesMark = mark;
                 queue.ChangesAsOf = clock.GetUtcNow();
                 logger.LogInformation("Changes of shop prices: {Added} found, read up to {Mark}", added, mark);
+                if (added > 0)
+                    await services.GetRequiredService<ISavedSearchDrops>().TellAsync(lastChange, ct); // price drops of saved searches, when chosen
                 break;
             case JobKind.KindIndex:
                 var weeks = await KindIndex.WriteAsync(db, clock.GetUtcNow(), ct);
@@ -348,11 +365,22 @@ internal sealed class JobRunner(
                     shops.Judging.Release();
                 }
                 break;
+            case JobKind.Marks:
+                var marks = services.GetRequiredService<GeDeals.Valuation.Shops.IIdeaMarkService>();
+                var written = await marks.WriteAsync(ct);
+                logger.LogInformation("Ideas written down: {Written}; looks after 7, 30 and 90 days added: {Judged}", written, await marks.JudgeAsync(ct));
+                break;
             case JobKind.Evaluate:
                 await services.GetRequiredService<IRuleService>().EvaluateAsync(job.TargetId!.Value, ct);
                 break;
             case JobKind.Brief:
                 await services.GetRequiredService<IBriefService>().SendAsync(ct);
+                break;
+            case JobKind.PhoneSites:
+                var troubles = await Endpoints.SourceEndpoints.TroublesAsync(db, MarketCodes.Georgia, TbilisiTime.Today(clock), ct);
+                var fresh = troubles.Where(t => !Endpoints.SourceEndpoints.IsToDecide(t.Trouble) && t.Since >= TbilisiTime.Today(clock).AddDays(-1)).Select(t => t.Code).ToList();
+                var names = await db.Sources.AsNoTracking().Where(s => fresh.Contains(s.Code)).OrderBy(s => s.Name).Select(s => s.Name).ToListAsync(ct);
+                await services.GetRequiredService<IAlertService>().TellSitesAsync(names, ct);
                 break;
         }
     }
@@ -435,6 +463,21 @@ internal sealed class JobRunner(
             {
                 logger.LogError(e, "The rules of target {Target} could not be evaluated", id);
             }
+        }
+    }
+
+    /// <summary>pg_dump holds the rows of receipts, not their files: each new file goes into the backups by its SHA-256 (docs/PLAN_0.13.md, section 8.2).</summary>
+    private async Task MirrorReceiptsAsync(AppDbContext db, CancellationToken ct)
+    {
+        try
+        {
+            var copied = await receipts.MirrorAsync(await db.Receipts.AsNoTracking().ToListAsync(ct), ct);
+            if (copied > 0)
+                logger.LogInformation("{Count} receipt files copied into the backups", copied);
+        }
+        catch (Exception e) when (e is IOException or UnauthorizedAccessException)
+        {
+            logger.LogError(e, "Receipt files could not be copied into the backups. They are tried again with the next daily backup");
         }
     }
 

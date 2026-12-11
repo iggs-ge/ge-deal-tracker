@@ -149,6 +149,12 @@ public sealed record AppSettings
     /// <summary>Import costs: the forwarder, the US side, the weights per kind and which taxes are shown (docs/PLAN_0.11.md, section 5.1). Old JSON reads as the defaults.</summary>
     public ImportSettings Import { get; init; } = new();
 
+    /// <summary>Messages on the phone (docs/PLAN_0.13.md, section 7). Changed only through /api/telegram. Old JSON reads as all off.</summary>
+    public PhoneSettings Phone { get; init; } = new();
+
+    /// <summary>The books (docs/PLAN_0.13.md, section 8). Changed only through /api/books/status. Old JSON reads as "I don't know".</summary>
+    public BooksSettings Books { get; init; } = new();
+
     /// <summary>By value, also of the list and the dictionary: two settings with the same markets are the same settings.</summary>
     public bool Equals(AppSettings? other) => other is not null && Text(this) == Text(other);
 
@@ -160,6 +166,28 @@ public sealed record AppSettings
             Approvals = new SortedDictionary<string, SourceApproval>(settings.Approvals.ToDictionary(), StringComparer.Ordinal),
             Import = settings.Import with { Weights = new SortedDictionary<string, ParcelSize>(settings.Import.Weights.ToDictionary(), StringComparer.Ordinal) },
         }, Config.JsonDefaults.Storage);
+}
+
+/// <summary>What goes to the phone by Telegram. The token and the chat are in the secrets file (Keys:telegram), never here.</summary>
+/// <param name="Kinds">Switched on. All off at first.</param>
+/// <param name="PerDay">Most messages a day: 10, 20 or 50.</param>
+/// <param name="OnSince">When the first kind was switched on: only alerts made after it are sent, so nothing old goes out.</param>
+public sealed record PhoneSettings
+{
+    public static readonly int[] PerDayChoices = [10, 20, 50];
+
+    public IReadOnlyList<PhoneKind> Kinds { get; init; } = [];
+    public int PerDay { get; init; } = 20;
+    public DateTimeOffset? OnSince { get; init; }
+}
+
+/// <summary>What the owner says he is for the tax office. It changes only which limit notes the books show; it is never sent anywhere.</summary>
+public enum SellerStatus { Unknown, NotRegistered, Individual, Micro, Small, Vat }
+
+/// <summary>The books (docs/PLAN_0.13.md, section 8.5).</summary>
+public sealed record BooksSettings
+{
+    public SellerStatus Status { get; init; } = SellerStatus.Unknown;
 }
 
 /// <summary>How the cost of bringing a thing from abroad is counted (docs/PLAN_0.11.md, section 5.1). Every value is chosen from a list.</summary>

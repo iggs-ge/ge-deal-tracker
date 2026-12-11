@@ -344,7 +344,7 @@ public class AbroadHealthTests(ApiFactory factory) : IClassFixture<ApiFactory>, 
         await using var db = factory.Db();
         Assert.True(await SourceDays.WriteAsync(db, Now, default) > 0);
         var days = await db.SourceDays.AsNoTracking().Where(d => d.Day == Today && (d.SourceCode == BestBuy || d.SourceCode == Ebay)).ToDictionaryAsync(d => d.SourceCode);
-        Assert.Equal((3, 3, 2, 12), (days[BestBuy].Goods, days[BestBuy].AllGoods, days[BestBuy].Seen2d, days[BestBuy].Pages));
+        Assert.Equal((3, 3, 2, 2, 12), (days[BestBuy].Goods, days[BestBuy].AllGoods, days[BestBuy].Seen2d, days[BestBuy].Seen7d, days[BestBuy].Pages));
         Assert.Equal((0, 0), (days[Ebay].Goods, days[Ebay].Pages)); // a token is no call
     }
 

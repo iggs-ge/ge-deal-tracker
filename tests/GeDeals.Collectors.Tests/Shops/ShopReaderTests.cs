@@ -1,4 +1,5 @@
 using System.Net;
+using System.Text;
 using GeDeals.Core.Contracts;
 using GeDeals.Core.Entities;
 using GeDeals.Core.Model;
@@ -27,6 +28,8 @@ public class ShopReaderTests(TestDatabase database) : IClassFixture<TestDatabase
         {
             if (body.StartsWith("other"))
                 throw new FormatException("Made up.");
+            if (body.StartsWith("bug"))
+                throw new InvalidOperationException("Made up.");
             var parts = body.Split('|');
             var cards = parts[0].Split(',', StringSplitOptions.RemoveEmptyEntries | StringSplitOptions.TrimEntries).Select(c => c.Split(' ')).ToList();
             return new([.. cards.Where(c => c.Length > 1).Select(c => new ShopDraft(c[0], $"თოჯინა {c[0]}", decimal.Parse(c[1]))
@@ -35,7 +38,7 @@ public class ShopReaderTests(TestDatabase database) : IClassFixture<TestDatabase
                     Stock = SoldOut is null ? ShopStock.Unknown : int.Parse(c[0]) <= SoldOut ? ShopStock.SoldOut : ShopStock.InStock,
                 })], parts.Contains("next"), parts.Contains("pages") ? page : Array.Find(parts, p => p.StartsWith("of ")) is { } all ? int.Parse(all[3..]) : null, cards.Count(c => c.Length == 1))
             {
-                NoFilter = parts.Contains("nofilter"), Cut = parts.Contains("cut"),
+                NoFilter = parts.Contains("nofilter"), Cut = parts.Contains("cut"), Empty = parts.Contains("empty"),
                 NewLists = [.. parts.Where(p => p.StartsWith("learn:")).Select(p => new ShopList(p[6..], "milk", 0))],
             };
         }
@@ -129,6 +132,25 @@ public class ShopReaderTests(TestDatabase database) : IClassFixture<TestDatabase
             Assert.Equal((6m, 2), (await db.ShopPrices.AsNoTracking().Where(p => p.Item!.ExternalId == "2").ToListAsync()) is [var only] ? (only.Price, only.LookDays) : default);
     }
 
+    /// <summary>Goods that disappear (docs/PLAN_0.13.md, section 5.5): the reader keeps the case with its round, and the look that brings it back its return.</summary>
+    [Fact]
+    public async Task A_good_that_is_gone_is_kept_as_a_case_of_its_round_with_its_return()
+    {
+        await using var h = await HarnessAsync(database, Shop());
+        var first = GeDeals.Core.Config.TbilisiTime.Today(h.Clock);
+        await DaysAsync(h, "1 5, 2 6|next/3 7", "1 5|next/3 7", "1 5, 2 6|next/3 7");
+        await using var db = h.Db();
+        var gone = Assert.Single(await db.ItemDisappearances.AsNoTracking().ToListAsync());
+        // First seen in the first round of its list: it was on sale before our first whole look, so it is kept but left out (GoneCountTests).
+        Assert.Equal((first, first, first.AddDays(1), (DateOnly?)first.AddDays(2), (DateOnly?)first.AddDays(1), (string?)GoneWhy.StartedBefore, false),
+            (gone.FirstSeenOn, gone.LastSeenOn, gone.GoneOn, gone.BackOn, gone.RoundOn, gone.WhyLeftOut, gone.Backfilled));
+        var rounds = await db.ListRounds.AsNoTracking().Where(r => r.ListKey == "a").OrderBy(r => r.RoundDoneOn).ToListAsync();
+        Assert.Equal([first, first.AddDays(1), first.AddDays(2)], rounds.Select(r => r.RoundDoneOn));
+        // The round of the second day had 3 goods and lost one; the third saw it again. 3 goods are too few to rotate.
+        Assert.Equal((3, 1, (int?)1, (bool?)false), (rounds[1].LiveItems, rounds[1].GoneItems, rounds[1].BackNextRound, rounds[1].Rotating));
+        Assert.Equal((0, (int?)null, (bool?)null), (rounds[2].GoneItems, rounds[2].BackNextRound, rounds[2].Rotating));
+    }
+
     [Theory]
     [InlineData("1 5|next/404")] // a page that is closed
     [InlineData("1 5|next/3 7|cut")] // more than the site shows
@@ -198,6 +220,26 @@ public class ShopReaderTests(TestDatabase database) : IClassFixture<TestDatabase
         Assert.Contains("a, page 1: only 1 of 4 cards could be read.", Assert.Single(await h.RunsAsync()).Error);
     }
 
+    /// <summary>A category that says itself that it has no goods is read completely, so the other lists of the site still prove what is gone.</summary>
+    [Fact]
+    public async Task A_list_that_says_it_is_empty_does_not_stop_the_proof_of_the_others()
+    {
+        await using var h = await HarnessAsync(database, Shop(2, "b"));
+        await DaysAsync(h, "1 5, 2 6;|empty", "1 5;|empty");
+        Assert.Equal("2", await GoneAsync(h));
+    }
+
+    /// <summary>A list that had goods and says once that it is empty proves nothing yet: it can be a fault of the site. The second time it does.</summary>
+    [Fact]
+    public async Task A_list_that_had_goods_and_says_it_is_empty_proves_it_the_second_time()
+    {
+        await using var h = await HarnessAsync(database, Shop(2, "b"));
+        await DaysAsync(h, "1 5;3 7", "1 5;|empty");
+        Assert.Equal("", await GoneAsync(h));
+        await DaysAsync(h, "1 5;|empty");
+        Assert.Equal("3", await GoneAsync(h));
+    }
+
     [Fact]
     public async Task A_list_that_shows_only_a_part_proves_nothing()
     {
@@ -238,6 +280,62 @@ public class ShopReaderTests(TestDatabase database) : IClassFixture<TestDatabase
         await ReadAllAsync(h);
         Assert.Equal(2, h.Sent.Count(IsRobots));
         Assert.Equal(6, h.Sent.Count);
+    }
+
+    /// <summary>An answer in UTF-8 that names its character set "utf8", which .NET does not know: read as UTF-8, never an internal error (handcraft.ge).</summary>
+    [Fact]
+    public async Task An_unknown_character_set_is_read_as_utf8()
+    {
+        await using var h = await HarnessAsync(database, new MadeUp(SourceCodes.Domino, new ShopList("a", null, 1, 1, Daily: true)));
+        static HttpResponseMessage Utf8(string body, string type)
+        {
+            var content = new ByteArrayContent(Encoding.UTF8.GetBytes(body));
+            content.Headers.TryAddWithoutValidation("Content-Type", $"{type}; charset=utf8");
+            return new(HttpStatusCode.OK) { Content = content };
+        }
+        h.Answer = r => IsRobots(r) ? Utf8("User-agent: *\n# წესები\nDisallow: /cart", "text/plain") : Utf8("1 5", "text/html");
+
+        Assert.Equal(1, await ReadAllAsync(h));
+
+        var run = Assert.Single(await h.RunsAsync());
+        Assert.Equal((RunStatus.Ok, 1, null), (run.Status, run.ItemsSeen, run.Error));
+        Assert.Equal("User-agent: *\n# წესები\nDisallow: /cart", (await SourceAsync(h, SourceCodes.Domino)).RobotsText);
+    }
+
+    /// <summary>RFC 9309, section 2.5: a parser must read at least 500 KiB. ebuy.ge sends 116,605 bytes. More than 500 KiB is still no list of rules.</summary>
+    [Theory]
+    [InlineData(116_605, RunStatus.Ok)]
+    [InlineData(500 * 1024, RunStatus.Ok)]
+    [InlineData(500 * 1024 + 1, RunStatus.Failed)]
+    public async Task A_robots_txt_of_up_to_500_KiB_is_read(int bytes, RunStatus status)
+    {
+        await using var h = await HarnessAsync(database, new MadeUp(SourceCodes.Domino, new ShopList("a", null, 1, 1, Daily: true)));
+        var rules = "User-agent: *\nDisallow: /cart\n";
+        rules += new string('#', bytes - rules.Length - 1) + "\n";
+        Assert.Equal(bytes, Encoding.UTF8.GetByteCount(rules));
+        h.Answer = r => IsRobots(r) ? Html(rules) : Html("1 5");
+
+        await ReadAsync(h);
+
+        var run = Assert.Single(await h.RunsAsync());
+        Assert.Equal(status, run.Status);
+        if (status == RunStatus.Failed)
+            Assert.Equal("robots.txt: It is no list of rules.", run.Error);
+    }
+
+    /// <summary>An error of our own is named in the run by its type, and the log has the whole exception for whoever fixes it.</summary>
+    [Fact]
+    public async Task An_internal_error_is_logged_with_its_exception()
+    {
+        await using var h = await HarnessAsync(database, new MadeUp(SourceCodes.Domino, new ShopList("a", null, 1, 1, Daily: true)));
+        h.Answer = r => IsRobots(r) ? Status(404) : Html("bug");
+
+        await ReadAsync(h);
+
+        Assert.Equal("a, page 1: Internal error (InvalidOperationException).", Assert.Single(await h.RunsAsync()).Error);
+        var line = Assert.Single(h.Logs, l => l.Error is not null);
+        Assert.Equal(Microsoft.Extensions.Logging.LogLevel.Error, line.Level);
+        Assert.IsType<InvalidOperationException>(line.Error);
     }
 
     [Fact]

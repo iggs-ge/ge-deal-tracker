@@ -171,14 +171,16 @@ public sealed record DashboardHealthDto(
     string Market, int Period, DateOnly From, DateOnly? FirstDay, DateOnly? HistorySince, DateOnly? UsualFrom, IReadOnlyList<HealthDayDto> Days, HealthNowDto Now,
     HealthCountsDto Counts, string Show, int Total, IReadOnlyList<HealthSiteDto> Sites, int Page, int Pages, DateTimeOffset At);
 
-/// <summary>All sites of the market on one day. For a market abroad goods are the offers held and seen in 2 days the offers that may be shown.</summary>
+/// <summary>All sites of the market on one day. For a market abroad goods are the offers held and seen the offers that may be shown.</summary>
 /// <param name="Sites">Sites with a row that day.</param>
-/// <param name="SharePct">Of all their goods, the share seen in the 2 days before the row: weighted by goods, so a large site counts as it weighs.
-/// Null: no row or no goods.</param>
+/// <param name="Seen2d">Seen in the 2 days before the rows, as in 0.10.</param>
+/// <param name="Seen7d">Seen in the 7 days before the rows. Null: no row of that day can tell it (before 0.13).</param>
+/// <param name="SharePct">Of all their goods, the share seen in the 7 days before the row: weighted by goods, so a large site counts as it weighs.
+/// Null: no row, no goods, or no row that can tell it.</param>
 /// <param name="FailedRuns">Runs that failed or were refused in the 24 hours before the rows.</param>
 /// <param name="Pages">Pages read (calls, abroad) the day before.</param>
 /// <param name="At">When the rows were written. Null: no row.</param>
-public sealed record HealthDayDto(DateOnly Day, int Sites, int Goods, int Seen2d, decimal? SharePct, int FailedRuns, int Pages, DateTimeOffset? At);
+public sealed record HealthDayDto(DateOnly Day, int Sites, int Goods, int Seen2d, int? Seen7d, decimal? SharePct, int FailedRuns, int Pages, DateTimeOffset? At);
 
 /// <param name="NeedFix">Sites with a trouble that is not "read the rules" or "no robots page" (section 5.1).</param>
 /// <param name="NewSinceYesterday">Of those, the ones whose trouble began yesterday or today.</param>

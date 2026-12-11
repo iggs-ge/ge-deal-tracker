@@ -12,10 +12,12 @@ export class ApiError extends Error {
 type Query = Record<string, string | number | boolean | null | undefined>
 
 async function request<T>(method: string, path: string, body?: unknown): Promise<T> {
+  // A form (a file) goes as it is: the browser sets its own type with the boundary.
+  const form = typeof FormData !== 'undefined' && body instanceof FormData
   const response = await fetch(`/api${path}`, {
     method,
-    headers: body === undefined ? undefined : { 'Content-Type': 'application/json' },
-    body: body === undefined ? undefined : JSON.stringify(body),
+    headers: body === undefined || form ? undefined : { 'Content-Type': 'application/json' },
+    body: body === undefined ? undefined : form ? body : JSON.stringify(body),
   })
   const text = await response.text()
   if (!response.ok) {
@@ -40,4 +42,11 @@ export const api = {
   put: <T>(path: string, body: unknown) => request<T>('PUT', path, body),
   patch: <T>(path: string, body: unknown) => request<T>('PATCH', path, body),
   delete: (path: string) => request<void>('DELETE', path),
+  /** A file as a form, with its other fields. */
+  upload: <T>(path: string, fields: Record<string, string>, file: File) => {
+    const form = new FormData()
+    for (const [key, value] of Object.entries(fields)) form.set(key, value)
+    form.set('file', file, file.name)
+    return request<T>('POST', path, form)
+  },
 }

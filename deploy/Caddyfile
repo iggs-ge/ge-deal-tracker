@@ -1,0 +1,4 @@
+# HTTPS with Let's Encrypt for your own domain; Caddy passes the host and X-Forwarded-For / X-Forwarded-Proto to the app.
+{$DOMAIN} {
+	reverse_proxy app:8080
+}

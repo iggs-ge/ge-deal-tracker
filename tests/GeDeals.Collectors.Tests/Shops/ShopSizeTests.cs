@@ -39,6 +39,8 @@ public class ShopSizeTests
     [InlineData("Razor 3 pcs", 3, "piece")]
     [InlineData("ჩაი შავი ერთჯ ელ გრეი  20ც ლოიდ", 20, "piece")]
     [InlineData("1 კგ 1000 გრ", 1, "kg")]
+    // The "6" behind "x" looked like the size of each piece, and it has none (liloshop.ge, docs/research/reading-check-2026-12-08.md).
+    [InlineData("მაგნიტური სამშენებლო ბლოკები 47 ცალი x6035 Xinaida Engineering", 47, "piece")]
     public void Reads_the_size_from_a_title(string title, double amount, string unit) => Assert.Equal(new ShopAmount((decimal)amount, unit), ShopSize.Parse(title));
 
     [Theory]

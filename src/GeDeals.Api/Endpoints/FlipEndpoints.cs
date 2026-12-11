@@ -117,8 +117,10 @@ internal static class FlipEndpoints
             return Results.Ok(await ToDtoAsync(flip, flips, ct));
         });
 
-        api.MapDelete("/flips/{id:int}", async (int id, AppDbContext db, CancellationToken ct) =>
-            await db.Flips.Where(f => f.Id == id).ExecuteDeleteAsync(ct) > 0 ? Results.NoContent() : Results.NotFound());
+        // With receipts only after a yes to deleting them too (docs/PLAN_0.13.md, section 8.2).
+        api.MapDelete("/flips/{id:int}", async (int id, bool? withReceipts, AppDbContext db, Books.ReceiptStore store, CancellationToken ct) =>
+            !await db.Flips.AnyAsync(f => f.Id == id, ct) ? Results.NotFound()
+                : await BooksEndpoints.DeleteWithReceiptsAsync(db, store, db.Receipts.Where(r => r.FlipId == id), withReceipts == true, () => db.Flips.Where(f => f.Id == id).ExecuteDeleteAsync(ct), ct));
     }
 
     private static async Task<FlipDto> ToDtoAsync(Flip flip, IFlipService flips, CancellationToken ct) => (await flips.OneAsync(flip.Id, ct))!;

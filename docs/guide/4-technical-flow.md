@@ -1,6 +1,6 @@
 # GE Deal Tracker: Technical flow
 
-How the app works, step by step, for version 0.10. Written on 2026-12-07, the day the app on this PC was upgraded to 0.10 (09:37 Tbilisi time). Section 15 and the parts marked "0.11" were added on 2026-12-08 for version 0.11, the USA market, which ran from that day until the PC restarted on 2026-12-09, with the USA off and no key: they come from the code and its tests, not from a US source. Section 16 and the parts marked "0.12" were added on 2026-12-09 for version 0.12 (easier screens and dashboards), which is built in the working folder but **not running yet**: they come from the code and its tests.
+How the app works, step by step, for version 0.10. Written on 2026-12-07, the day the app on this PC was upgraded to 0.10 (09:37 Tbilisi time). Section 15 and the parts marked "0.11" were added on 2026-12-08 for version 0.11, the USA market, which ran from that day until the PC restarted on 2026-12-09, with the USA off and no key: they come from the code and its tests, not from a US source. Section 16 and the parts marked "0.12" were added on 2026-12-09 for version 0.12 (easier screens and dashboards), which runs on this PC since 2026-12-10. Section 17 and the parts marked "0.13" were added on 2026-12-11 for version 0.13 (disappeared goods, how ideas did, messages on the phone, books, help me sell, when prices move, server mode), which is built in the working folder but **not running yet**: they come from the code and its tests.
 
 This guide follows the data: from a page of a shop to a price in the database, to a verdict, a message, a backup. It names the classes that do each step, so you can open the code. It does not repeat every rule: each section links to the detailed document.
 
@@ -13,7 +13,7 @@ The other guides:
 
 Numbers marked "seen" come from the running app (`GET http://127.0.0.1:5080/api/...`) on 2026-12-07 at about 09:40, a few minutes after the upgrade. They are rounded. "Not proven" means it is in the code and the tests, but nobody has watched it work on real data yet.
 
-Contents: [1 Who does what](#1-who-does-what-and-when) · [2 A reading round](#2-a-reading-round-of-a-shop-site) · [3 Update now](#3-update-now-end-to-end) · [4 Search](#4-search) · [5 Same product](#5-joining-the-same-product-across-shops) · [6 Good price](#6-a-good-price-verdict) · [7 Spend my budget](#7-spend-my-budget) · [8 Alerts](#8-alerts-and-messages) · [9 Money brief](#9-the-money-brief) · [10 Backup](#10-the-daily-backup-and-the-checked-restore) · [11 Start, upgrade, way back](#11-start-upgrade-and-way-back) · [12 A copy](#12-a-copy-on-another-port) · [13 Build, test, logs, data](#13-build-test-logs-and-data) · [14 Code map](#14-code-map) · [15 The USA (0.11)](#15-the-usa-011-from-a-search-line-to-a-landed-price-and-an-idea) · [16 Dashboards (0.12)](#16-dashboards-012-from-a-price-period-to-a-chart)
+Contents: [1 Who does what](#1-who-does-what-and-when) · [2 A reading round](#2-a-reading-round-of-a-shop-site) · [3 Update now](#3-update-now-end-to-end) · [4 Search](#4-search) · [5 Same product](#5-joining-the-same-product-across-shops) · [6 Good price](#6-a-good-price-verdict) · [7 Spend my budget](#7-spend-my-budget) · [8 Alerts](#8-alerts-and-messages) · [9 Money brief](#9-the-money-brief) · [10 Backup](#10-the-daily-backup-and-the-checked-restore) · [11 Start, upgrade, way back](#11-start-upgrade-and-way-back) · [12 A copy](#12-a-copy-on-another-port) · [13 Build, test, logs, data](#13-build-test-logs-and-data) · [14 Code map](#14-code-map) · [15 The USA (0.11)](#15-the-usa-011-from-a-search-line-to-a-landed-price-and-an-idea) · [16 Dashboards (0.12)](#16-dashboards-012-from-a-price-period-to-a-chart) · [17 Version 0.13](#17-version-013-a-disappearance-a-mark-a-message-the-books-an-ad-a-season-a-login)
 
 ---
 
@@ -137,7 +137,9 @@ sequenceDiagram
 
 A real run (seen in `/api/sources`): 2nabiji.ge, run 934, started 2026-12-07 at 00:11 Tbilisi time, 20 pages in about 2 minutes, 206 items, status "ok". That site has 884 goods and its round takes 6 days.
 
-Every morning from 06:00 the job `SourceDays` writes one row per site: goods, goods seen in the last 2 days, stock unknown, not recognised, failed runs, pages of yesterday. "New and gone since yesterday" in Data health comes from two such rows. Seen on 2026-12-07: 275 rows written at 09:37, 98% of the goods seen in the last 2 days.
+Every morning from 06:00 the job `SourceDays` writes one row per site: goods, goods seen in the last 2 days (`seen_2d`, kept as in 0.10) and, from 0.13, in the last 7 days (`seen_7d`), stock unknown, not recognised, failed runs, pages of yesterday. "New and gone since yesterday" in Data health comes from two such rows. Seen on 2026-12-07: 275 rows written at 09:37, 98% of the goods seen in the last 2 days.
+
+**0.13: the share is of 7 days.** Data health and Data today show `seen_7d`: a price is current for 7 days and a planned round ends within 6, so 2 days measured the length of the rounds rather than the reading. The migration `Version013Fresh` only adds the column and fills old rows where it is sure (abroad: the old number; in Georgia: a site whose first good was read at most 7 days before the row); other old rows stay empty, "not counted that day". A day with such a row among rows with goods has no share, so a share never rests on fewer goods than the day shows. A full share does not prove that nothing failed: the goods of a site that stopped count as seen for up to 7 days, and "Sites that need a fix" shows it at once.
 
 More: [TECHNICAL_SHOPS.md, section 8 (reading)](../TECHNICAL_SHOPS.md#8-reading), [6 (prices and history)](../TECHNICAL_SHOPS.md#6-prices-and-history), [4.1 (kinds)](../TECHNICAL_SHOPS.md#41-kinds), [28.3 (kinds in 0.10)](../TECHNICAL_SHOPS.md#283-kinds-the-product-before-its-accessories), [PLAN_0.10.md, section 4 (broken sites)](../PLAN_0.10.md#4-sites-broken-sites-back).
 
@@ -455,6 +457,8 @@ flowchart LR
 
 The Telegram bot token and chat id live in `.secrets/appsettings.Local.json`. The error text of a failed send never contains the token. Seen on 2026-12-07: Telegram is not connected, so all alerts are listed in the app only (of the last 30: 28 health "failed" and 2 money briefs, all "not sent"). No Telegram message was ever sent.
 
+**0.13** changes the sending side: the token and chat are set from Settings, Messages on your phone, and kept in the part `Keys:telegram` (read at every send, no restart); only kinds the owner switched on, only alerts made after that, at most 10, 20 or 50 a day, with a phone text of its own; health alerts only as one line a day. See [section 17.3](#173-an-alert-becomes-a-phone-message).
+
 More: [TECHNICAL_SHOPS.md, section 10](../TECHNICAL_SHOPS.md#10-my-list-and-messages).
 
 ---
@@ -658,11 +662,14 @@ Result of the working folder with 0.12: see [HANDOFF, What was checked in 0.12](
 | PostgreSQL start log | `logs\pg_ctl.log`, `%USERPROFILE%\ge-deal-tools\postgres.log` |
 | Database files (PostgreSQL 17, port 5433) | `%USERPROFILE%\ge-deal-tools\pgdata` |
 | Daily and before-update dumps | `%USERPROFILE%\ge-deal-tools\backups\daily` |
-| Programs of earlier versions | `%USERPROFILE%\ge-deal-tools\backups\program-0.7`, `-0.8`, `-0.9`, `-0.10`, `-0.11` |
+| Programs of earlier versions | `%USERPROFILE%\ge-deal-tools\backups\program-0.7`, `-0.8`, `-0.9`, `-0.10`, `-0.11`, `-0.12` |
+| Receipts (0.13) and their copies | `%USERPROFILE%\ge-deal-tools\receipts\<year>\`; copies by SHA-256 in `backups\receipts\` |
+| Rules of the books (0.13): official limits with their source and day | `src\GeDeals.Core\Books\seller-rules.json` |
+| The server package (0.13) | `deploy\` (never used on this PC) |
 | Rules of the look (0.12) | `DESIGN.md` in the project folder; tokens in `web\src\index.css` |
 | Pages of shops that failed, 7 days | `%USERPROFILE%\ge-deal-tools\failed-pages` (none yet at 09:41) |
 | Second-hand answers without personal data | `data\raw` |
-| Connection string, Telegram keys, and (0.11) the keys of eBay and Best Buy in its part `Keys` | `.secrets\appsettings.Local.json` (never share; the folder is in OneDrive) |
+| Connection string, Telegram keys, and (0.11) the keys of eBay and Best Buy in its part `Keys` (0.13: the Telegram token and chat in `Keys:telegram`) | `.secrets\appsettings.Local.json` (never share; the folder is in OneDrive) |
 | Rules of 0.11: markets, US sources, forwarders, customs, parcel weights, US versions | `src\GeDeals.Core\Abroad\*.json` |
 | Log levels | `src\GeDeals.Api\appsettings.json` |
 | Built program | `src\GeDeals.Api\bin\Release\net10.0` |
@@ -946,3 +953,116 @@ No new endpoint: `GET /api/shops/products/{id}` gives the price periods, now wit
 | `/settings/sites?view=health` | leads to `/dashboards/data` with the same `show` and `market` | |
 
 Dashboards, Buy to resell, Settings and the second-hand pages are lazy routes (`React.lazy` with one `Suspense`), so the first load stays under 750 KB. Tests: `web/tests/dashboards.test.tsx`, `nav.test.tsx`, `look.test.tsx`, `easier.test.tsx`, `usa-board.test.tsx`, and `screens.test.tsx`, which opens every address (old ones too) in six made-up scenarios and checks that every document title is unique.
+
+## 17. Version 0.13: a disappearance, a mark, a message, the books, an ad, a season, a login
+
+Plan: [PLAN_0.13.md](../PLAN_0.13.md); what was built differently: its last section; status and upgrade: [HANDOFF](../HANDOFF.md#what-changed-in-013). All of this is in the code of the working folder and its tests; it has **not run on `ge_deals`** (written on 2026-12-11). Looks with real data were made only on copies restored from daily dumps. No step asks a site that 0.12 did not ask, and no new source is read.
+
+| Feature | Job or writer | Tables | Endpoints | Web |
+|---|---|---|---|---|
+| Disappeared | `ShopReader` and `ShopIngestor` through `Disappearances` | `item_disappearances`, `list_rounds` | `GET /api/dashboards/gone`, `/api/shops/products/{id}/gone`; `speed` on ideas (`GoneTags`) | `dashboards/GoneView.tsx`, `components/Gone.tsx` |
+| How ideas did | job `Marks` (daily from 07:00), `IdeaMarkService`, `IdeaJudge` | `idea_marks`, `idea_outcomes` | `GET /api/resell/ideas-results`, `/ideas-results/rows` | `IdeasResultsPage.tsx` |
+| Messages on your phone | `AlertDispatcher`, `PhoneText`, `SavedSearchDrops`, job `PhoneSites` (09:00) | none (settings `Phone`; token in the secrets file) | `/api/telegram` (`GET`, `PUT /token`, `POST`/`GET /link`, `POST /webhook-off`, `PUT /kinds`, `POST /test`, `DELETE`) | `components/Phone.tsx` |
+| Books | `BookMath`, `BookLimits`, `BookCsv`, `ReceiptStore`; the daily `Backup` job mirrors receipts | `money_entries`, `receipts` | `/api/books` (`?year=`, `/{year}`, `/{year}.csv`, `/limits`, `PUT /status`, `/entries`), `/api/receipts` | `BooksPage.tsx`, `BooksYearPage.tsx`, `components/Receipts.tsx` |
+| Help me sell | `SellService`, `SellHelper` | `flips.sell_facts` | `GET /api/flips/{id}/sell`, `PUT /api/flips/{id}/sell-facts` | `SellPage.tsx` |
+| When to buy, from our prices | `TimingService`, `Timing` (pure) | none | `GET /api/resell/timing?kind=` or `?product=` | `components/Timing.tsx` in `WhenToBuyPage.tsx` |
+| Server mode | `ServerMode` (Core), `ServerHost`, `OwnerLogin`, `LoginTries` (Api) | none (`Owner` in the secrets file) | `POST /api/login`, `POST /api/logout`, `GET /api/me`, only in server mode | `SignInPage.tsx` |
+
+### 17.1 A disappearance becomes a verdict
+
+```mermaid
+sequenceDiagram
+    participant R as ShopReader (a round ends)
+    participant D as Disappearances
+    participant I as ShopIngestor (a later look)
+    participant T as item_disappearances / list_rounds
+    participant G as GoneService + GoneCount
+    participant W as Disappeared view
+    R->>D: GoneAsync marks items gone (every list proved it)
+    D->>T: one case per item (first seen, last seen, gone on, reason known now)
+    D->>T: RoundEndedAsync: one list_rounds row (live, gone)
+    I->>D: item seen again: BackAsync
+    D->>T: back_on = today on its open case
+    W->>G: GET /api/dashboards/gone?kind=&window=14|30&shop=
+    G->>T: cases, rounds, site trouble (source_days, sources), items first seen in 120 days
+    G-->>W: cohort, within 14 / 30 days, middle days, verdict or tooEarlyFrom, left out by reason
+```
+
+1. When a whole round of a site no longer has an item, `ShopReader.GoneAsync` sets `ShopItem.GoneOn` as in 0.12 and, in the same transaction, `Disappearances.AddAsync` writes one `item_disappearances` row with what is known then: `aggregator` (pricechek, ekalata), `started_before`, `rare_reads`. `RoundEndedAsync` writes the round of the list with its live and gone counts; the next round tells how many came back, and `Disappearances.Rotates` (a list of 30 or more, over 30% gone, at least a third back) marks a rotating round.
+2. When a later look clears `GoneOn` (`ShopIngestor`), `Disappearances.BackAsync` gives the open case its `back_on`.
+3. Nothing is counted by a job. `GoneService` loads the cases and the items first seen in the last 120 days of the chosen kind or shop, and `GoneCount` applies the rules of [PLAN_0.13.md, 5.2](../PLAN_0.13.md#52-rules-and-numbers) and their changes: the list read at most 3 days apart over the item's time, no site trouble, not back within 14 days, not relisted by the same shop, a cohort old enough (window + 3 + 14 days). Verdicts need 20 goods from 3 shops (a product: 5 from 2). A site that cannot show what is gone leaves its goods out as `cannot_tell`.
+4. Idea rows, budget lines and niches get `speed` from `GoneTags`, served from memory and counted again in the background when older than 30 minutes.
+5. The backfill is in the migration `Version013Gone`: one backfilled case per item gone on the upgrade day, and `list_rounds` seeded from `shop_lists`.
+
+### 17.2 An idea is written down and judged
+
+1. The job `Marks` is due once a day from 07:00 Tbilisi time (`JobRunner`, `MarksHour`), with or without reading. `IdeaMarkService.WriteAsync` writes the ideas of the day: chances since yesterday, budget lines at the saved choice, niches first shown since yesterday, good prices whose current price began since yesterday (at most 200, the largest gaps), ideas from the USA only while the USA is on, and hold-or-sell for purchases with a shop price now. The same thing at the same price is written again only after 14 days.
+2. Each mark keeps its price, what it was compared to (the cheapest other shop like for like, seen in the last 7 days; for the USA the cheapest Georgian shop) and when that was seen (`reference_seen_at`).
+3. `IdeaMarkService.JudgeAsync` then takes marks whose day + 7, + 30 or + 90 has come, 500 at a time, reads only their products' price periods as of the due day, and `IdeaJudge` (pure) gives `held`, `shrank`, `gone` or `unknown`. One `idea_outcomes` row per mark and window; both tables only grow. The log says "Ideas written down: n; looks after 7, 30 and 90 days added: m".
+4. `GET /api/resell/ideas-results?after=7|30|90&kind=` counts in the database (grouped by kind, result and change); a share needs 10 judged cases with a price. "Real purchases" reuses `FlipResults`.
+
+### 17.3 An alert becomes a phone message
+
+```mermaid
+flowchart LR
+    A[An alert is made<br/>My list, saved search drop,<br/>chance, brief, hold or sell] --> S[(alerts)]
+    S --> D{AlertDispatcher}
+    D -->|kind not chosen| N1["not sent: not_chosen"]
+    D -->|made before onSince| N2[stays not sent]
+    D -->|Health alert| N3["daily_line: only in the<br/>09:00 line of job PhoneSites"]
+    D -->|over the day's limit| N4["not sent: limit_reached"]
+    D -->|chosen, new, within limit| P[PhoneText<br/>only allowed fields]
+    P --> TB[TelegramBot.SendAsync<br/>1 a second, plain text]
+    TB --> TG[(api.telegram.org)]
+    K[TelegramPlace<br/>Keys:telegram, read at every call] --> TB
+```
+
+1. **Saving the token** (`PUT /api/telegram/token`, `TelegramService`): the form `^\d+:[A-Za-z0-9_-]{30,}$` is checked first, so nothing that is not a token reaches a URL. Then one `getMe`; only an answer 200 with `ok` saves `botToken` and `botName` through `KeyStore` into `Keys:telegram`. A copy of the app answers 409.
+2. **Linking** (`POST /api/telegram/link`, `TelegramLinker`): a code of 16 characters, a link `https://t.me/<bot>?start=<code>`, then `getUpdates` with a 10-second long poll (`LinkPollSeconds`, inside the 15-second timeout of its `HttpClient`) for at most 5 minutes. Only a private chat whose text is exactly `/start <code>` is taken; the chat id is kept as a string; no name is read. A 409 means a webhook: `deleteWebhook` is called only from the button.
+3. **Choosing** (`PUT /api/telegram/kinds`): `AppSettings.Phone` keeps the kinds, the most a day (10, 20, 50) and `OnSince`, set the first time a kind is switched on.
+4. **Sending**: `AlertDispatcher` saves alerts first, then sends those of a chosen kind made after `OnSince`, at most `TelegramMaxPerRun` (10 at first) a run and the day's limit; the message that reaches the limit says so. `PhoneText` writes the phone text apart from the text in the app. `TelegramPlace` reads `Keys:telegram` at every call and falls back to the old part `Telegram` of the configuration. On 429 it waits once if Telegram asks for 30 s or less; 401 and 403 give "Telegram refused: the bot was blocked or the token is wrong". The `HttpClient` of Telegram has no loggers, because the token is part of the URL.
+5. **Saved searches**: after the job `Changes` added rows, `SavedSearchDrops.TellAsync` takes the new drops (like for like, never "check first") and matches them to each saved search whose path is `/shops/find` or `/shops/kind/{code}` without a condition or a fact filter, through the query of `/api/shops/prices` narrowed to those products: one alert per search, at most 3 drops listed, cheapest first.
+6. **Sites**: health alerts are never sent one by one. The job `PhoneSites` (from 09:00, scheduled only while "Sites that stopped" is chosen) makes one silent `healthDay` line from the sites whose trouble began since yesterday.
+
+### 17.4 A purchase in the books
+
+1. `GET /api/books?year=` works the months out on each request (`BookMath`) from the purchases, their sales (as `FlipResults` counts them, so the books and My purchases never differ), their cost lines (counted in the month of purchase) and `money_entries`. Planned purchases are in no sum. The year is the sum of its months.
+2. `BookLimits` reads `src/GeDeals.Core/Books/seller-rules.json` (rules G1 to G16, each with its article, link and the day it was read) and the status in `AppSettings.Books`; it answers codes (`vat`, `micro`, `small`, `business`, `filing`) with sums and limits; the words are in the web. VAT counts sales of the last 12 months in a row.
+3. `GET /api/books/{year}.csv` (`BookCsv`): UTF-8 with a BOM, one row per line, receipts only counted.
+4. **Receipts** (`POST /api/receipts`, multipart): `ReceiptStore` checks the first bytes (`%PDF`, JPEG, PNG), at most 10 MB, stores the file as `<guid>.<ext>` under `%USERPROFILE%\ge-deal-tools\receipts\<year>\` (outside OneDrive), keeps the cleaned name only as a label, and opens it as an attachment. After each daily dump, `JobRunner` copies new receipt files into `backups\receipts\` named by SHA-256 (never deleted there); the weekly restore check (`BackupChecker`) reports "n receipt files missing". Deleting a purchase or a cost with receipts answers 409 until `?withReceipts=true`.
+
+### 17.5 Help me sell
+
+`GET /api/flips/{id}/sell` (`SellService`) reads the purchase, the cheapest counting new shop price of its product (used only when seen in the last 7 days), the same used middle that My purchases shows (`ResellService.SecondHand`, only when Known), and the ads of the second-hand sites of the kind's branch in `category-tree.json`. `SellHelper` (pure) gives the range (bottom: break-even rounded up to whole lari; top: the shop price for new conditions, the used middle for used ones), the English and Georgian text from fixed phrases and his choices, and the order of the sites. His note passes `PhoneNumbers.RedactAll`. `PUT /api/flips/{id}/sell-facts` saves the choices in `flips.sell_facts` and answers the page again. Nothing is posted anywhere.
+
+### 17.6 When to buy, from our prices
+
+`GET /api/resell/timing?kind=` or `?product=` (`TimingService`) reads offer starts per day (`price_changes` with `offer_started`, and first price periods with `reduced` of goods first seen after the first round of their list), the part of goods seen per week (`source_days.seen_7d`), and the kind's index weeks (`kind_index_weeks`). `Timing` (pure) builds the weeks (a week with fewer than half the goods seen is a gap), the holiday periods from `import-rules.json` (holidays less than 14 days apart join), and the three statements with their first days. Geostat is not called. On a copy the biggest kind answered in a median of about 200 ms.
+
+### 17.7 Server mode at start
+
+```mermaid
+flowchart TD
+    S[Program start] --> M{App:Mode = Server?}
+    M -->|no| L["0.12 path: 127.0.0.1 and App:Port,<br/>no login, Windows paths"]
+    M -->|yes| C{"ServerMode.Refusal:<br/>owner login, public host,<br/>data folder, no GeDeals.sln above?"}
+    C -->|something missing| X[Stop with a message<br/>that names it, never a value]
+    C -->|all there| SV["ServerHost.Listen on App:Urls,<br/>forwarded headers, HSTS,<br/>OwnerLogin cookie, LoginTries,<br/>AppPaths under Paths:Data"]
+```
+
+The check runs right after `Build()`, before the database and before Kestrel. `ProjectFolder` (a service) finds `GeDeals.sln`; only code can replace it, which one test does. `AppHost.IsCopy` and `AppHost.Refusal` take the result, so on this PC server mode never turns a copy into the real app. `--set-owner <user>` reads the password twice from the keyboard (12 characters or more) and writes a PBKDF2 hash into the part `Owner` of the secrets file. The guide: [server.md](server.md).
+
+### 17.8 Web: routes of 0.13
+
+| Route | Page | API |
+|---|---|---|
+| `/dashboards/gone` | `GoneView` (under More) | `/api/dashboards/gone` |
+| `/shops/products/:id` (block "How fast it disappears", link "When does it move?") | `ShopProductPage` with `ProductGone` | `/api/shops/products/{id}/gone` |
+| `/resell/ideas-results` | `IdeasResultsPage` | `/api/resell/ideas-results`, `/rows` |
+| `/resell/books`, `/resell/books/:year` | `BooksPage`, `BooksYearPage` | `/api/books…`, `/api/receipts` |
+| `/resell/purchases/:id/sell` | `SellPage` | `/api/flips/{id}/sell`, `/sell-facts` |
+| `/resell/when` (`?view=official` for Geostat, `?product=<id>`) | `WhenToBuyPage` with `Timing` | `/api/resell/timing`, the Geostat endpoints of 0.11 |
+| `/settings#phone` | `SettingsPage` with `Phone` | `/api/telegram` |
+| any page, server mode only, when not signed in | `SignInPage` | `/api/login`, `/api/me`, `/api/logout` |
+
+Tests: `web/tests/gone.test.tsx`, `ideas-results.test.tsx`, `settings-phone.test.tsx`, `books.test.tsx`, `sell.test.tsx`, `timing.test.tsx`, `server.test.tsx`, and `screens.test.tsx` and `nav.test.tsx` with the new addresses and tabs. The mock answers are in `web/dev/mockGone.ts`, `mockIdeas.ts`, `mockPhone.ts`, `mockBooks.ts`, `mockSell.ts`, `mockTiming.ts` and `mockServer.ts` (`/__mock/server` plays server mode).

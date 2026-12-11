@@ -23,6 +23,22 @@ internal static class DashboardEndpoints
         api.MapGet("/dashboards/usa", UsaAsync);
         api.MapMarketDashboards();
         api.MapHealthDashboard();
+        api.MapGet("/dashboards/gone", GoneAsync);
+    }
+
+    /// <summary>
+    /// Disappeared (docs/PLAN_0.13.md, section 5.1): shop offers we saw appear and then disappear, only the cases we can trust. <paramref name="window"/>:
+    /// 14 (the default) or 30 days; <paramref name="kind"/>: a kind code; <paramref name="shop"/>: a shop code.
+    /// </summary>
+    private static async Task<IResult> GoneAsync(string? kind, int? window, string? shop, AppDbContext db, IGoneService gone, CancellationToken ct)
+    {
+        var check = new Validation();
+        check.Check(window is null or 14 or 30, "window", "Choose 14 or 30.");
+        check.Check(string.IsNullOrEmpty(kind) || ShopKinds.Find(kind) is not null, "kind", "This kind does not exist.");
+        check.Check(string.IsNullOrEmpty(shop) || await db.Shops.AnyAsync(s => s.Code == shop, ct), "shop", "This shop does not exist.");
+        if (check.Failed)
+            return check.Problem();
+        return Results.Ok(await gone.BoardAsync(new GoneQuery(string.IsNullOrEmpty(kind) ? null : kind, window ?? 14, string.IsNullOrEmpty(shop) ? null : shop), ct));
     }
 
     /// <summary>

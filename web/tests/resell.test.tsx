@@ -1,7 +1,7 @@
 import { screen, waitFor, within } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { readFileSync } from 'node:fs'
-import { describe, expect, test, vi } from 'vitest'
+import { describe, expect, onTestFinished, test, vi } from 'vitest'
 import { createMock } from '../dev/mock'
 import type { FlipsDto, SearchDto, ShopPricesDto, ShopSearchDto, ShopSettings, ShopSuggestDto, ShopTargetDto } from '../src/api/types'
 import { renderApp } from './renderApp'
@@ -469,7 +469,7 @@ describe('a plan', () => {
 describe('when to buy', () => {
   test('describes the past in a table too, and reminds in the cheap month', async () => {
     const user = userEvent.setup()
-    const { changes } = renderApp('/resell/when')
+    const { changes } = renderApp('/resell/when?view=official')
     expect(await screen.findByText('Lowest in June, 24% below December')).toBeTruthy()
     expect(within(screen.getAllByRole('table', { hidden: true })[0]).getAllByRole('cell', { hidden: true }).map((x) => x.textContent)).toContain('76')
     await user.click(screen.getAllByRole('button', { name: /Egg: Remind me in June/ })[0])
@@ -480,6 +480,12 @@ describe('when to buy', () => {
 
 describe('settings', () => {
   test('Undo takes back only its own change', async () => {
+    // The message with Undo goes after 8 s; on a busy machine the steps to another page take longer. It stays here so the test checks the undo, not the clock.
+    const wait = globalThis.setTimeout
+    vi.spyOn(globalThis, 'setTimeout').mockImplementation(((run: () => void, ms?: number) => wait(run, ms === 8000 ? 600_000 : ms)) as typeof setTimeout)
+    onTestFinished(() => {
+      vi.restoreAllMocks()
+    })
     const user = userEvent.setup()
     let now: ShopSettings | undefined
     const { changes } = renderApp('/settings/shops', 'full', (url, answer) => void (url === '/api/shops/settings' && (now = answer as ShopSettings)))

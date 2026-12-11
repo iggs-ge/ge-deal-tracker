@@ -278,7 +278,25 @@ internal sealed class ResellService(AppDbContext db, TimeProvider clock) : IRese
     /// </summary>
     private SecondHandDto SecondHandOf(UsedGoods used, ShopProduct product, decimal negotiationPct)
     {
-        var item = product.Items.OrderBy(i => i.ReadOn == ShopItem.Typed).ThenBy(i => i.StateOf(Today) != ShopState.Current).ThenBy(i => i.Price).ThenBy(i => i.Id).FirstOrDefault();
+        var item = TitleItem(product);
         return SecondHandPrices.For(used, product, item?.Title ?? "", negotiationPct, item?.StateOf(Today) == ShopState.Current ? item.Price : null);
+    }
+
+    private ShopItem? TitleItem(ShopProduct product) =>
+        product.Items.OrderBy(i => i.ReadOn == ShopItem.Typed).ThenBy(i => i.StateOf(Today) != ShopState.Current).ThenBy(i => i.Price).ThenBy(i => i.Id).FirstOrDefault();
+
+    /// <summary>
+    /// <see cref="SecondHandAsync"/> with the first and last day the counted private ads were seen ("Help me sell", docs/PLAN_0.13.md, section 9.2).
+    /// The same rule and the same ads, so the sell page and My purchases never show two asking prices. Null: no such product.
+    /// </summary>
+    internal async Task<(SecondHandDto Price, DateOnly? From, DateOnly? To)?> SecondHandWithDaysAsync(long productId, CancellationToken ct)
+    {
+        if (await db.ShopProducts.AsNoTracking().Include(p => p.Items).SingleOrDefaultAsync(p => p.Id == productId, ct) is not { } product)
+            return null;
+        var category = ResellIdeas.CategoryOf(product);
+        var negotiation = (await db.CostProfiles.AsNoTracking().SingleOrDefaultAsync(p => p.Category == category, ct))?.NegotiationPct ?? SecondHandPrices.DefaultNegotiation;
+        var used = UsedGoods.Comparable(product) ? await UsedGoods.LoadAsync(db, Today, ct) : new UsedGoods([]);
+        var ads = used.Ads(product, TitleItem(product)?.Title ?? "");
+        return (SecondHandOf(used, product, negotiation), ads.Count == 0 ? null : ads.Min(a => a.SeenOn), ads.Count == 0 ? null : ads.Max(a => a.SeenOn));
     }
 }
